@@ -1,0 +1,10 @@
+{
+  "math": {
+    "repository": "KomorebiP/komorebi-math",
+    "revision": "a3aa04ac18a523f30c50c7f5dba709f88e904eff"
+  },
+  "polyphase": {
+    "repository": "KomorebiP/polyphase-float",
+    "revision": "40a04b7fe95ee350aeb2778e317ef0aa93ad4a9e"
+  }
+}
