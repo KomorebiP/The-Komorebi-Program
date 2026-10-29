@@ -13,8 +13,8 @@
   "artifacts": {
     "manuscript": {
       "path": "docs/essays/MACHINE_NATIVE_MATHEMATICS.md",
-      "sha256": "e364102c75a54d42185b112683173f4fe2616cf20365d29a1069e4c99e52c4eb",
-      "git_blob_sha1": "7117dc403fc3b8d0c34bd69bbb56de7cd0999ba3"
+      "sha256": "be69a633c8b46c6f8928b364b467051ca19fa21fcd865b7f46cb9d83d50a9a22",
+      "git_blob_sha1": "3cc08201216d1103b2dfd325416f2b02eb0f7ea7"
     },
     "latex": {
       "path": "publication/machine-native-mathematics/main.tex",
@@ -28,8 +28,8 @@
     },
     "build_record": {
       "path": "publication/machine-native-mathematics/build-record.json",
-      "sha256": "811fa7e567f32abe0edc2250827ec1ff371b69fe264aba4e631cc4d6a11f305c",
-      "git_blob_sha1": "e586bbccb9042a39a732df17b10e362f3ab8be52"
+      "sha256": "4e92e9ede2f2b975d9d5a342db1b07a359a8b484b51bc1bcb5e3285c194a2c5b",
+      "git_blob_sha1": "e62dfe0c31e1971c5d1b3061de1b310bf1cf06a2"
     }
   },
   "review": {
@@ -75,8 +75,8 @@
       "version": "1.0.0",
       "revision": "02b9509f006df41ede2861657b97ef2ed4daf2b9",
       "path": "papers/paper-x/current/README.md",
-      "sha256": "1bfe996d8b8214c72ef2c6136e06a060ec49e8820b6645a660f71532ae378624",
-      "git_blob_sha1": "25bfc46a769a45c6807dad9f3231f13607e3c58a",
+      "sha256": "51e3e20f27a581574d9a2e1b6886a452ee4a5253df0cbb15c72e09870b83ebeb",
+      "git_blob_sha1": "8467cb384dd08ceef4dc77dc9586f54644069139",
       "passage": "current release scope",
       "url": "https://github.com/KomorebiP/Operation-KOMOREBI/blob/02b9509f006df41ede2861657b97ef2ed4daf2b9/papers/paper-x/current/README.md"
     },
@@ -85,8 +85,8 @@
       "version": "1.1.0",
       "revision": "02b9509f006df41ede2861657b97ef2ed4daf2b9",
       "path": "papers/paper-xi/current/README.md",
-      "sha256": "9903d7a7709962ba62a184ff4bfb9cba7803d67bd7326e45979524e26e816670",
-      "git_blob_sha1": "bbc81564eb19a5781d3a805e859301737ecf1ced",
+      "sha256": "62a0f15100556463d0e6a354d2ee79aa3d646f21a592e0051475c88caef168c1",
+      "git_blob_sha1": "9a304f4aee07472abc21b957bd08313e1dab656e",
       "passage": "current release scope",
       "url": "https://github.com/KomorebiP/Operation-KOMOREBI/blob/02b9509f006df41ede2861657b97ef2ed4daf2b9/papers/paper-xi/current/README.md"
     },
@@ -191,5 +191,10 @@
       "url": "https://github.com/KomorebiP/Operation-KOMOREBI/blob/02b9509f006df41ede2861657b97ef2ed4daf2b9/research/stratified-relational-workspace/README.md"
     }
   ],
-  "current_work_check": "Authenticated retained sources and reconciled the revised descriptions with their stated scopes. No new full-paper proof audit or formal replay."
+  "current_work_check": "Authenticated retained sources and reconciled the revised descriptions with their stated scopes. No new full-paper proof audit or formal replay.",
+  "linked_worked_example": {
+    "manuscript": "docs/demonstrations/EULER_PACKETS.md",
+    "record": "manifests/euler-packets-worked-example-2026-10-29.json",
+    "relationship": "separate extended companion"
+  }
 }
