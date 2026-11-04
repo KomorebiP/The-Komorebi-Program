@@ -1,0 +1,1074 @@
+{
+  "schema": 1,
+  "edition": "reconstructed-editorial-2026-11-04",
+  "date": "2026-11-04",
+  "title": "Machine-Native Reasoning",
+  "author": "Komorebi P.",
+  "pages": 977,
+  "parts": 13,
+  "assets": {
+    "pdf": {
+      "filename": "Machine_Native_Reasoning_Reconstructed_Editorial_Edition_2026-11-04.pdf",
+      "bytes": 5302780,
+      "sha256": "65a0a736e3422102f83bfc96883dcb81d2a7dacc42663c78e002718ebb7278db",
+      "parts": [
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/pdf-001.bin",
+          "bytes": 524288,
+          "sha256": "a123d81797b1e111f177092e59720a353ede8ff790b61bd4aba16cea7e9aa856"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/pdf-002.bin",
+          "bytes": 524288,
+          "sha256": "4a83d56ecf8ddd10601f65ce48ed7af34dd480cbd55bf6dd9a0c72b825de2c2d"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/pdf-003.bin",
+          "bytes": 524288,
+          "sha256": "0eefcd1b58cee229feaceefde627e90ec5a776bf52ef8d60acd0c1425a3b0349"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/pdf-004.bin",
+          "bytes": 524288,
+          "sha256": "3f3fa32f12602c12aea92821a1a523596e235f2ee74a0daf59841ea94dee438a"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/pdf-005.bin",
+          "bytes": 524288,
+          "sha256": "0229ec7f5f7354bbe4f4e3d2407e71f11d035e8ec0356f9e9001835e7d446e57"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/pdf-006.bin",
+          "bytes": 524288,
+          "sha256": "79267d8513794aa8abda41aaa7db41b51b2e3b14a4e209096c88e4c86eb3bbc2"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/pdf-007.bin",
+          "bytes": 524288,
+          "sha256": "8d8d16e39cb7be0794965dca5d61d0fb69afa43c4c3021f914569f8a2663c85c"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/pdf-008.bin",
+          "bytes": 524288,
+          "sha256": "ab15a4a0e1b90a23cd4756e3e14cf68c430900017687fe34c224cf3900f960bc"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/pdf-009.bin",
+          "bytes": 524288,
+          "sha256": "9c595efe3206584c6acbd8c7502d06328a4948022071733d5688fe610c75894e"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/pdf-010.bin",
+          "bytes": 524288,
+          "sha256": "c44031be67ead08bcf11dd54f02563db1ca0ce6dd6b53471a5be4e9ed3d92f00"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/pdf-011.bin",
+          "bytes": 59900,
+          "sha256": "442ba46dc3a32929458efef959d42d8d113a49608306d97043bf1fa60618f373"
+        }
+      ]
+    },
+    "source": {
+      "filename": "Machine_Native_Reasoning_Reconstructed_Source_2026-11-04.zip",
+      "bytes": 30622500,
+      "sha256": "21333e87d788d77189ce6e2ceadb92a3048b46fd2772f0b6923c8fffa4591a0b",
+      "parts": [
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-001.bin",
+          "bytes": 524288,
+          "sha256": "d65bd19299c18e90ac2723479f230ae700fc7bb3c32fb7b002222692c8d5b753"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-002.bin",
+          "bytes": 524288,
+          "sha256": "4b04da97a1c9ca69bc6c2bf434cd4c6573c7c3a8ed563f0d88a80d033c598e9d"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-003.bin",
+          "bytes": 524288,
+          "sha256": "83feeda07b15983bd0914eebc7a99f83bf639482aa8d6e0b425db94ce7f17453"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-004.bin",
+          "bytes": 524288,
+          "sha256": "87c4ffaadb89d56665eb9ea05bf24fb8a9ea9572d633b1f9b23cbb0598f15f26"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-005.bin",
+          "bytes": 524288,
+          "sha256": "73564071419e7936773ca62cae74eb2d0061db55fc2944dd9294a4b7b764248f"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-006.bin",
+          "bytes": 524288,
+          "sha256": "e37947b608b4fd097aee15c97bf3b67f7bcb018dca201238bb71505e84b3c136"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-007.bin",
+          "bytes": 524288,
+          "sha256": "951f59ecf6fb9e12b3c90cc1b4796ab979e1c59a6cc927dc1d36c4a472b90360"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-008.bin",
+          "bytes": 524288,
+          "sha256": "3b71f9e0a811121524e26ef09732fe18e9ac72f1a9ec32f40d728c3ff2775cc6"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-009.bin",
+          "bytes": 524288,
+          "sha256": "94469961a482281f194ef44e562a0db7e57abc0139e577b669007838c4248771"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-010.bin",
+          "bytes": 524288,
+          "sha256": "784682b0141e8cae8e16350c9eaba3a3dc7cfc03da7222eb2dfdc52ef35f1694"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-011.bin",
+          "bytes": 524288,
+          "sha256": "8bd1add5123495607dc63c80efb2bfdd5ece0ec65294ee76329a869278974a72"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-012.bin",
+          "bytes": 524288,
+          "sha256": "250682c5263218e198b0329972bfbe1cc063f6baf8510a5b299702a07b3800fd"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-013.bin",
+          "bytes": 524288,
+          "sha256": "ca82c3c40c9c0ad8a0efe23ff7d8c0318a9b5872aa8e4c50257d1d4c1866eded"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-014.bin",
+          "bytes": 524288,
+          "sha256": "6794c04d1c50e0188ed910e86cb370bac1dda4aabce10f592e8fb769cfd512ae"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-015.bin",
+          "bytes": 524288,
+          "sha256": "84d39a3fac1a1fcac44db6e372b9032a0026ace2bc4fd05c2cece2690ecea1d9"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-016.bin",
+          "bytes": 524288,
+          "sha256": "611c97b553f515ab0bc172364a806f8670944e4e1101a83957250f7ff39d6203"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-017.bin",
+          "bytes": 524288,
+          "sha256": "44018ff6e407baeb501463c2ced23a7af4edf338a9c6c7a76aa5a2ecc23bae72"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-018.bin",
+          "bytes": 524288,
+          "sha256": "03ed577fb655ea5648ada635c1bb3e43adbb50b5ac51f36eb9f211cd66543012"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-019.bin",
+          "bytes": 524288,
+          "sha256": "1318da4282cf473c7853e5f1750f9dcada7947640a8160c3448861cbef1d6043"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-020.bin",
+          "bytes": 524288,
+          "sha256": "4744ff8750991bb250af8b24f1e0711ca478a992b1a94b41fe59fe2a6a4c9b6c"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-021.bin",
+          "bytes": 524288,
+          "sha256": "a5bc7219633ff18f732ddf9c3fd8dfe1fb68bda8af4653ed19958998f359b42a"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-022.bin",
+          "bytes": 524288,
+          "sha256": "bee777493cc5e868105397c1b0e64d0b9a220b7a358819b7d3510301607629fa"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-023.bin",
+          "bytes": 524288,
+          "sha256": "24e48e5269253aeae76aae394eaaa59ed7484fd18b78a8f12dedc5dd3eb2fabc"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-024.bin",
+          "bytes": 524288,
+          "sha256": "c6e2283c8ee43bcb6be11c57c6fe1f155c8af044d5ce2e2f221728b14b044147"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-025.bin",
+          "bytes": 524288,
+          "sha256": "3c294ad293c8d729434ec8ff4e232091bc8faccc6fb6e52db20149b532dac358"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-026.bin",
+          "bytes": 524288,
+          "sha256": "ad51c07b702e0db5ea06e90804fef3e957f4ea585f637f398d4d11e8a1119ea2"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-027.bin",
+          "bytes": 524288,
+          "sha256": "4e5df15feeff0fa49c15bfb0a2604d14756afd7e9b6a4bde2576264e364afc2c"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-028.bin",
+          "bytes": 524288,
+          "sha256": "b3bfa692fd41ba3668d9018dd62d42ee0e55187b53b84c454d1dfadd5f8f5a39"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-029.bin",
+          "bytes": 524288,
+          "sha256": "4c59db8ce1cd2b2f2497463e5b3117ad2a380938753ba73e355fdde1131b0184"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-030.bin",
+          "bytes": 524288,
+          "sha256": "e32a9c1a26838d9786c6608f07ecc7845d45eb8a519cb220023e7575d6a7f3ac"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-031.bin",
+          "bytes": 524288,
+          "sha256": "d01435097e47f51831a0e1ccc9163dd371a91a79a5b8dc21dcee4421af9a077e"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-032.bin",
+          "bytes": 524288,
+          "sha256": "cbb7287a7bdc7209ecefa726d76cbf711d119c8eaa2cec33b16e9b15c459d363"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-033.bin",
+          "bytes": 524288,
+          "sha256": "ca579b42c74058c2673778b5f1045feb556f0924a9ff4057d8e9716c1b0b3996"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-034.bin",
+          "bytes": 524288,
+          "sha256": "d8a5acd88def9d9cbcc7ce41123432001a1ca4295061b6b6d6ab54d582fe9d59"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-035.bin",
+          "bytes": 524288,
+          "sha256": "b1c4ce2c0a355fb6e88c45e1bd35fa0b1916d630694ad560f1ab39adefce68ff"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-036.bin",
+          "bytes": 524288,
+          "sha256": "9abd6bbcd253010450b8d8db5dcdd09e95c1cf01bb1ac9197a797fa52f494a14"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-037.bin",
+          "bytes": 524288,
+          "sha256": "f1cb60058d3efa30727c19289eca49ed59efee81ab779189464fd3655810d9b6"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-038.bin",
+          "bytes": 524288,
+          "sha256": "1437affc668391d7868d1bebab3d5fb0b34ef3eae1dfe7c0af86b7124d10c3fa"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-039.bin",
+          "bytes": 524288,
+          "sha256": "3a81307173d3a7873585a1ebd7f27d5305268591b48cb99d88886a18aa4d399b"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-040.bin",
+          "bytes": 524288,
+          "sha256": "a8dcc302ccb8b4f5cdc2e3fbd9358f8da9665c23a20c75800e3718736cc20ce0"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-041.bin",
+          "bytes": 524288,
+          "sha256": "4ac4912ba5d00e211100fb63c50c43a74baf8bbdb5b1d4a9b3f42cd58f4d3a71"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-042.bin",
+          "bytes": 524288,
+          "sha256": "0be2751a881d2cc49d834ba8059213001536c046a788dcd6fd85d12200ddd0ad"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-043.bin",
+          "bytes": 524288,
+          "sha256": "56b198ec13405a5c707cf0ae578a84c42fa6d3151f116e924ffd4aa5d471dff2"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-044.bin",
+          "bytes": 524288,
+          "sha256": "259a6dc6815818701b18235efc69d688e87541c765ccaf73c7e72d5f604889a4"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-045.bin",
+          "bytes": 524288,
+          "sha256": "f32fc251073489cb41e4603ddbab09da25c9c5791e0bc6b2e0489131ac3fe3bf"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-046.bin",
+          "bytes": 524288,
+          "sha256": "1c310c8896905d769e39f6fe4660ecad8cf6225033caf2fa88741bd5088e1d7e"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-047.bin",
+          "bytes": 524288,
+          "sha256": "434a873ab8a33e5d10467961901b0830c61b4c47742b832cf5c0109d4c464376"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-048.bin",
+          "bytes": 524288,
+          "sha256": "87ea515da0ed563342f383d21d16df5b811015ba8012ac977b77014b34c643b7"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-049.bin",
+          "bytes": 524288,
+          "sha256": "24acbee9c4f03c3bbae8d2df08d41d103a8420a0b53be6e347435d2242063b68"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-050.bin",
+          "bytes": 524288,
+          "sha256": "196f2e89b2f9d6f606679787878dbd89447bcaa70bf86fa16d7c9535c6e3ffe1"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-051.bin",
+          "bytes": 524288,
+          "sha256": "09ac402c048487f645fc2fd560fdcd05369052795565fb0a6cb7a5004f69e24c"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-052.bin",
+          "bytes": 524288,
+          "sha256": "c0c1713a76c97870a859176bf7ed7c4853d1fc9fdb3c0ca0e066c8f6e6a753b5"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-053.bin",
+          "bytes": 524288,
+          "sha256": "3da0eab1e7da2f75c4fa006920aa5e31edbca11d67d56b0ef6a32ac64e3534b3"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-054.bin",
+          "bytes": 524288,
+          "sha256": "49ba9df601195f569bcafddd44e018906a63e03af4a963a4cce2424e2d397a8f"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-055.bin",
+          "bytes": 524288,
+          "sha256": "82791a9f7f61dd588bd5a5d289d5e5290571e44ac81e25e42502bde11c6767ed"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-056.bin",
+          "bytes": 524288,
+          "sha256": "65810c804a583630cf86286cebd4e16497799976003806a9913401f952be866a"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-057.bin",
+          "bytes": 524288,
+          "sha256": "9f6618c254c1ea7823f47f0341787a40ba8db9d008c7d22a518fbf9e2a76a0c1"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-058.bin",
+          "bytes": 524288,
+          "sha256": "1c0be9ff8d2e8d6ae514e62ec101c6884b24ea74be3e185bf23ece8452e3151b"
+        },
+        {
+          "path": "publication/machine-native-reasoning-reconstructed/2026-11-04/source-059.bin",
+          "bytes": 213796,
+          "sha256": "7b368e167b33bc25b62ee12d0b09a2a2d954539e54c826417b5b1536709c128e"
+        }
+      ]
+    }
+  },
+  "chapters": [
+    {
+      "number": 1,
+      "title": "From evidence to a reusable state",
+      "part": "I Evidence, methods, and correction",
+      "physical_page": 14,
+      "printed_page": "2"
+    },
+    {
+      "number": 2,
+      "title": "Operations must survive their representations",
+      "part": "I Evidence, methods, and correction",
+      "physical_page": 17,
+      "printed_page": "5"
+    },
+    {
+      "number": 3,
+      "title": "Memory that remains open to correction",
+      "part": "I Evidence, methods, and correction",
+      "physical_page": 21,
+      "printed_page": "9"
+    },
+    {
+      "number": 4,
+      "title": "From corrected records to decisions and explanations",
+      "part": "I Evidence, methods, and correction",
+      "physical_page": 28,
+      "printed_page": "16"
+    },
+    {
+      "number": 5,
+      "title": "One investigation, one resource budget",
+      "part": "I Evidence, methods, and correction",
+      "physical_page": 30,
+      "printed_page": "18"
+    },
+    {
+      "number": 6,
+      "title": "Improving discovery without changing its meaning",
+      "part": "I Evidence, methods, and correction",
+      "physical_page": 36,
+      "printed_page": "24"
+    },
+    {
+      "number": 7,
+      "title": "What remains valid after a revision",
+      "part": "I Evidence, methods, and correction",
+      "physical_page": 39,
+      "printed_page": "27"
+    },
+    {
+      "number": 8,
+      "title": "Shared work and maintained obligations",
+      "part": "I Evidence, methods, and correction",
+      "physical_page": 42,
+      "printed_page": "30"
+    },
+    {
+      "number": 9,
+      "title": "One finite reasoning chain",
+      "part": "I Evidence, methods, and correction",
+      "physical_page": 45,
+      "printed_page": "33"
+    },
+    {
+      "number": 10,
+      "title": "A common contract for stochastic and legal operations",
+      "part": "II Composition, control, and revision",
+      "physical_page": 48,
+      "printed_page": "36"
+    },
+    {
+      "number": 11,
+      "title": "Preserving an ending strategy under safe continuation",
+      "part": "II Composition, control, and revision",
+      "physical_page": 52,
+      "printed_page": "40"
+    },
+    {
+      "number": 12,
+      "title": "Transporting safe continuation through a quotient",
+      "part": "II Composition, control, and revision",
+      "physical_page": 56,
+      "printed_page": "44"
+    },
+    {
+      "number": 13,
+      "title": "Changing a representation without losing correctability",
+      "part": "II Composition, control, and revision",
+      "physical_page": 60,
+      "printed_page": "48"
+    },
+    {
+      "number": 14,
+      "title": "Proof fields, closure, and executable certificates",
+      "part": "III Proof and interpretation",
+      "physical_page": 65,
+      "printed_page": "53"
+    },
+    {
+      "number": 15,
+      "title": "Transporting derivations between languages",
+      "part": "III Proof and interpretation",
+      "physical_page": 69,
+      "printed_page": "57"
+    },
+    {
+      "number": 16,
+      "title": "A finite language of executable methods",
+      "part": "III Proof and interpretation",
+      "physical_page": 72,
+      "printed_page": "60"
+    },
+    {
+      "number": 17,
+      "title": "From checked claims to guarded execution",
+      "part": "III Proof and interpretation",
+      "physical_page": 75,
+      "printed_page": "63"
+    },
+    {
+      "number": 18,
+      "title": "From the finite chain to the wider theory",
+      "part": "III Proof and interpretation",
+      "physical_page": 78,
+      "printed_page": "66"
+    },
+    {
+      "number": 19,
+      "title": "Realizations and their obstructions",
+      "part": "IV Komorebi Space: realization, obstruction, and repair",
+      "physical_page": 81,
+      "printed_page": "69"
+    },
+    {
+      "number": 20,
+      "title": "Resolution, repair, and retained detail",
+      "part": "IV Komorebi Space: realization, obstruction, and repair",
+      "physical_page": 95,
+      "printed_page": "83"
+    },
+    {
+      "number": 21,
+      "title": "Symmetry and effective descent",
+      "part": "IV Komorebi Space: realization, obstruction, and repair",
+      "physical_page": 118,
+      "printed_page": "106"
+    },
+    {
+      "number": 22,
+      "title": "The geometry of exact realization",
+      "part": "IV Komorebi Space: realization, obstruction, and repair",
+      "physical_page": 135,
+      "printed_page": "123"
+    },
+    {
+      "number": 23,
+      "title": "From approximation to exact realization",
+      "part": "IV Komorebi Space: realization, obstruction, and repair",
+      "physical_page": 160,
+      "printed_page": "148"
+    },
+    {
+      "number": 24,
+      "title": "Worked realization problems",
+      "part": "IV Komorebi Space: realization, obstruction, and repair",
+      "physical_page": 201,
+      "printed_page": "189"
+    },
+    {
+      "number": 25,
+      "title": "Evidence before representation",
+      "part": "V Grounded abstraction and the limits of learning",
+      "physical_page": 213,
+      "printed_page": "201"
+    },
+    {
+      "number": 26,
+      "title": "New questions and the memory needed to correct them",
+      "part": "V Grounded abstraction and the limits of learning",
+      "physical_page": 219,
+      "printed_page": "207"
+    },
+    {
+      "number": 27,
+      "title": "Noisy evidence and quantitative justification",
+      "part": "V Grounded abstraction and the limits of learning",
+      "physical_page": 224,
+      "printed_page": "212"
+    },
+    {
+      "number": 28,
+      "title": "Grounded continuation without complete identification",
+      "part": "V Grounded abstraction and the limits of learning",
+      "physical_page": 231,
+      "printed_page": "219"
+    },
+    {
+      "number": 29,
+      "title": "Quantitative grounding with finite retained memory",
+      "part": "V Grounded abstraction and the limits of learning",
+      "physical_page": 241,
+      "printed_page": "229"
+    },
+    {
+      "number": 30,
+      "title": "A consolidated grounding contract",
+      "part": "V Grounded abstraction and the limits of learning",
+      "physical_page": 249,
+      "printed_page": "237"
+    },
+    {
+      "number": 31,
+      "title": "Realization and predictive closure",
+      "part": "VI Large Signal Model: realization and predictive inference",
+      "physical_page": 254,
+      "printed_page": "242"
+    },
+    {
+      "number": 32,
+      "title": "Learning, stability, and coherent expansion",
+      "part": "VI Large Signal Model: realization and predictive inference",
+      "physical_page": 267,
+      "printed_page": "255"
+    },
+    {
+      "number": 33,
+      "title": "Controlled stochastic realization",
+      "part": "VI Large Signal Model: realization and predictive inference",
+      "physical_page": 282,
+      "printed_page": "270"
+    },
+    {
+      "number": 34,
+      "title": "Certified probability domains and robust inference",
+      "part": "VI Large Signal Model: realization and predictive inference",
+      "physical_page": 295,
+      "printed_page": "283"
+    },
+    {
+      "number": 35,
+      "title": "Curved domains and continuous observations",
+      "part": "VI Large Signal Model: realization and predictive inference",
+      "physical_page": 308,
+      "printed_page": "296"
+    },
+    {
+      "number": 36,
+      "title": "Certificate discovery, approximation, and evidence",
+      "part": "VI Large Signal Model: realization and predictive inference",
+      "physical_page": 322,
+      "printed_page": "310"
+    },
+    {
+      "number": 37,
+      "title": "Robust curved certificates and noisy geometry",
+      "part": "VI Large Signal Model: realization and predictive inference",
+      "physical_page": 333,
+      "printed_page": "321"
+    },
+    {
+      "number": 38,
+      "title": "Data-supported domains and smaller repairs",
+      "part": "VI Large Signal Model: realization and predictive inference",
+      "physical_page": 343,
+      "printed_page": "331"
+    },
+    {
+      "number": 39,
+      "title": "Interaction structure and exact nonlinear quotients",
+      "part": "VII Nonlinear interaction quotients and Bayesian refinement",
+      "physical_page": 354,
+      "printed_page": "342"
+    },
+    {
+      "number": 40,
+      "title": "Analytic fields, rooted trees, and quotient flows",
+      "part": "VII Nonlinear interaction quotients and Bayesian refinement",
+      "physical_page": 363,
+      "printed_page": "351"
+    },
+    {
+      "number": 41,
+      "title": "Positive observations and exact filtering",
+      "part": "VII Nonlinear interaction quotients and Bayesian refinement",
+      "physical_page": 367,
+      "printed_page": "355"
+    },
+    {
+      "number": 42,
+      "title": "Dynamical and Bayesian approximation",
+      "part": "VII Nonlinear interaction quotients and Bayesian refinement",
+      "physical_page": 372,
+      "printed_page": "360"
+    },
+    {
+      "number": 43,
+      "title": "Posterior certificates and hyperedge compression",
+      "part": "VII Nonlinear interaction quotients and Bayesian refinement",
+      "physical_page": 378,
+      "printed_page": "366"
+    },
+    {
+      "number": 44,
+      "title": "Algorithms and worked nonlinear filters",
+      "part": "VII Nonlinear interaction quotients and Bayesian refinement",
+      "physical_page": 383,
+      "printed_page": "371"
+    },
+    {
+      "number": 45,
+      "title": "Relations, limitations, and further problems",
+      "part": "VII Nonlinear interaction quotients and Bayesian refinement",
+      "physical_page": 393,
+      "printed_page": "381"
+    },
+    {
+      "number": 46,
+      "title": "Representations and implemented use",
+      "part": "VIII Machine understanding and explanatory transfer",
+      "physical_page": 398,
+      "printed_page": "386"
+    },
+    {
+      "number": 47,
+      "title": "Explanation, inquiry, and correction",
+      "part": "VIII Machine understanding and explanatory transfer",
+      "physical_page": 409,
+      "printed_page": "397"
+    },
+    {
+      "number": 48,
+      "title": "Common witnesses and charged resources",
+      "part": "VIII Machine understanding and explanatory transfer",
+      "physical_page": 425,
+      "printed_page": "413"
+    },
+    {
+      "number": 49,
+      "title": "Interpretation and scope",
+      "part": "VIII Machine understanding and explanatory transfer",
+      "physical_page": 436,
+      "printed_page": "424"
+    },
+    {
+      "number": 50,
+      "title": "Proof fields and certificates",
+      "part": "IX Proof paths and mathematical memory",
+      "physical_page": 440,
+      "printed_page": "428"
+    },
+    {
+      "number": 51,
+      "title": "Coherent realization and information",
+      "part": "IX Proof paths and mathematical memory",
+      "physical_page": 451,
+      "printed_page": "439"
+    },
+    {
+      "number": 52,
+      "title": "Compression, representation, and memory",
+      "part": "IX Proof paths and mathematical memory",
+      "physical_page": 474,
+      "printed_page": "462"
+    },
+    {
+      "number": 53,
+      "title": "Revision, review, and inquiry",
+      "part": "IX Proof paths and mathematical memory",
+      "physical_page": 486,
+      "printed_page": "474"
+    },
+    {
+      "number": 54,
+      "title": "Examples, implementation, and boundaries",
+      "part": "IX Proof paths and mathematical memory",
+      "physical_page": 495,
+      "printed_page": "483"
+    },
+    {
+      "number": 55,
+      "title": "Correction, dimension, and admissibility",
+      "part": "X Constructive repair and exact certificates",
+      "physical_page": 504,
+      "printed_page": "492"
+    },
+    {
+      "number": 56,
+      "title": "Faithful transport and exact search",
+      "part": "X Constructive repair and exact certificates",
+      "physical_page": 511,
+      "printed_page": "499"
+    },
+    {
+      "number": 57,
+      "title": "Rational certificates and constructive attainment",
+      "part": "X Constructive repair and exact certificates",
+      "physical_page": 520,
+      "printed_page": "508"
+    },
+    {
+      "number": 58,
+      "title": "Costed covers and proof-carrying branch search",
+      "part": "X Constructive repair and exact certificates",
+      "physical_page": 526,
+      "printed_page": "514"
+    },
+    {
+      "number": 59,
+      "title": "The object that improves",
+      "part": "XI Self-improvement and the discovery of methods",
+      "physical_page": 536,
+      "printed_page": "524"
+    },
+    {
+      "number": 60,
+      "title": "Discovering and transporting repair",
+      "part": "XI Self-improvement and the discovery of methods",
+      "physical_page": 540,
+      "printed_page": "528"
+    },
+    {
+      "number": 61,
+      "title": "Improving the procedure that discovers repairs",
+      "part": "XI Self-improvement and the discovery of methods",
+      "physical_page": 549,
+      "printed_page": "537"
+    },
+    {
+      "number": 62,
+      "title": "Learning a compiler's rejection rule",
+      "part": "XI Self-improvement and the discovery of methods",
+      "physical_page": 555,
+      "printed_page": "543"
+    },
+    {
+      "number": 63,
+      "title": "Improving how discovery rules are acquired",
+      "part": "XI Self-improvement and the discovery of methods",
+      "physical_page": 563,
+      "printed_page": "551"
+    },
+    {
+      "number": 64,
+      "title": "Keeping a revision's guarantees applicable",
+      "part": "XI Self-improvement and the discovery of methods",
+      "physical_page": 571,
+      "printed_page": "559"
+    },
+    {
+      "number": 65,
+      "title": "Evidence and recursive continuation",
+      "part": "XI Self-improvement and the discovery of methods",
+      "physical_page": 575,
+      "printed_page": "563"
+    },
+    {
+      "number": 66,
+      "title": "A bounded route toward general intelligence",
+      "part": "XI Self-improvement and the discovery of methods",
+      "physical_page": 581,
+      "printed_page": "569"
+    },
+    {
+      "number": 67,
+      "title": "Foundational thesis",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 588,
+      "printed_page": "576"
+    },
+    {
+      "number": 68,
+      "title": "Static core and transfer theory",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 593,
+      "printed_page": "581"
+    },
+    {
+      "number": 69,
+      "title": "Exact shared cores",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 598,
+      "printed_page": "586"
+    },
+    {
+      "number": 70,
+      "title": "Approximate workspaces",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 605,
+      "printed_page": "593"
+    },
+    {
+      "number": 71,
+      "title": "Gauge invariance and abstract identity",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 614,
+      "printed_page": "602"
+    },
+    {
+      "number": 72,
+      "title": "Dynamic workspace theory",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 618,
+      "printed_page": "606"
+    },
+    {
+      "number": 73,
+      "title": "Relational irreducibility",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 623,
+      "printed_page": "611"
+    },
+    {
+      "number": 74,
+      "title": "Causal efficacy and reentry",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 627,
+      "printed_page": "615"
+    },
+    {
+      "number": 75,
+      "title": "Formal workspace definition",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 631,
+      "printed_page": "619"
+    },
+    {
+      "number": 76,
+      "title": "Persistence",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 633,
+      "printed_page": "621"
+    },
+    {
+      "number": 77,
+      "title": "Reconstruction and resilience",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 638,
+      "printed_page": "626"
+    },
+    {
+      "number": 78,
+      "title": "Identity through time and replacement",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 644,
+      "printed_page": "632"
+    },
+    {
+      "number": 79,
+      "title": "Gluing and workspaces of workspaces",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 650,
+      "printed_page": "638"
+    },
+    {
+      "number": 80,
+      "title": "Scaffolded and endogenous formation",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 662,
+      "printed_page": "650"
+    },
+    {
+      "number": 81,
+      "title": "Boundary formation and stability",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 669,
+      "printed_page": "657"
+    },
+    {
+      "number": 82,
+      "title": "Agency, counterfactual control, and self-maintenance",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 673,
+      "printed_page": "661"
+    },
+    {
+      "number": 83,
+      "title": "Decomposition, coarse-graining, and robust relationality",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 685,
+      "printed_page": "673"
+    },
+    {
+      "number": 84,
+      "title": "Specification robustness, identifiability, and statistical certification",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 692,
+      "printed_page": "680"
+    },
+    {
+      "number": 85,
+      "title": "Summary of main results",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 704,
+      "printed_page": "692"
+    },
+    {
+      "number": 86,
+      "title": "Conjectures and open mathematical directions",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 712,
+      "printed_page": "700"
+    },
+    {
+      "number": 87,
+      "title": "Empirical certification and reporting protocol",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 716,
+      "printed_page": "704"
+    },
+    {
+      "number": 88,
+      "title": "Integrated worked examples and case studies",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 726,
+      "printed_page": "714"
+    },
+    {
+      "number": 89,
+      "title": "Relation to prior work",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 743,
+      "printed_page": "731"
+    },
+    {
+      "number": 90,
+      "title": "Theory hierarchy",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 760,
+      "printed_page": "748"
+    },
+    {
+      "number": 91,
+      "title": "Unified formulation",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 762,
+      "printed_page": "750"
+    },
+    {
+      "number": 92,
+      "title": "Discussion, limitations, and philosophical consequences",
+      "part": "XII Relational workspaces and distributed reasoning",
+      "physical_page": 763,
+      "printed_page": "751"
+    },
+    {
+      "number": 93,
+      "title": "Realization and abstraction",
+      "part": "XIII Machine societies and accountable organization",
+      "physical_page": 770,
+      "printed_page": "758"
+    },
+    {
+      "number": 94,
+      "title": "Institutions and collective choice",
+      "part": "XIII Machine societies and accountable organization",
+      "physical_page": 787,
+      "printed_page": "775"
+    },
+    {
+      "number": 95,
+      "title": "Continuity, compatibility, and knowledge",
+      "part": "XIII Machine societies and accountable organization",
+      "physical_page": 815,
+      "printed_page": "803"
+    },
+    {
+      "number": 96,
+      "title": "Authority and joint feasibility",
+      "part": "XIII Machine societies and accountable organization",
+      "physical_page": 839,
+      "printed_page": "827"
+    },
+    {
+      "number": 97,
+      "title": "Accountability and the limits of persistence",
+      "part": "XIII Machine societies and accountable organization",
+      "physical_page": 855,
+      "printed_page": "843"
+    }
+  ],
+  "original_reading_pdf_sha256": "db0d6c7460ad0be500678932e002bf7faa9fd4e51e4018fc3ca23612252f0be3",
+  "original_tex_archive_recovered": false,
+  "original_tex_required_to_build": false,
+  "selected_core": "27/27 original selected source results accepted in the separate Reviewed Mathematical Core v1.0.0 on 25 October 2026.",
+  "assurance": "The expanded book retains component-specific assurance. Reconstruction and publication add no new Lean run, independent whole-book proof audit, or empirical validation.",
+  "verification": {
+    "source_files": 527,
+    "proof_environments": 527,
+    "signal_proposition_proof_pairs": 87,
+    "zero_undefined_references": true,
+    "zero_missing_glyphs": true,
+    "zero_overfull_boxes": true,
+    "all_pdf_internal_links_valid": true,
+    "clean_source_regeneration": "PASS",
+    "clean_package_rebuild": "All 977 pages match in text, page geometry, content streams and rendered pixels at 36 dpi; outline trees match.",
+    "archive_crc_and_sha256": "PASS"
+  },
+  "build": "Tectonic 0.17.0, clean generated intermediates and exactly three TeX passes."
+}
