@@ -1,7 +1,7 @@
 {
   "schema": "komorebi-smith-final-reading-v1",
   "base_revision": "280e492ca6e1e58bd6d812980a4907be54018032",
-  "input_semantic_sha256": "cee8b7c863e113c7aa1db1447f8c97be2d620227eaad280cb6e182df01b59905",
+  "input_semantic_sha256": "c537ee94c6bfe30e3f5af3508792f178f8692eb3cf784af32c1066dd043a7d8c",
   "edits": [
     {
       "block": "B0000",
@@ -2569,6 +2569,16 @@
     {
       "pattern": "\\bthe coordinate speeds all vanish and every partition\\b",
       "replacement": "the coordinate speeds all vanish, and every partition",
+      "expected_count": 1
+    },
+    {
+      "pattern": "Ctrl/Cmd\\+Z\\ undoes\\ an\\ edit,\\ Ctrl/Cmd\\+Shift\\+Z\\ or\\ Ctrl\\+Y\\ redoes\\ it\\.",
+      "replacement": "Ctrl/Cmd+Z undoes an edit. Ctrl/Cmd+Shift+Z or Ctrl+Y redoes it.",
+      "expected_count": 1
+    },
+    {
+      "pattern": "previous\\ selected\\ load\\.",
+      "replacement": "previously selected load.",
       "expected_count": 1
     }
   ]
