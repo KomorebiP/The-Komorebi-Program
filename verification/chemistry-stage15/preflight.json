@@ -16,7 +16,7 @@
     },
     {
       "path": "tools/chemistry_responses_data.py",
-      "sha256": "c7736f46de6e8a4b354b834e8e8912fb5f7b1604cb882ce08a081bc2f93859b3"
+      "sha256": "611d5daa66f49321ce42c30b75777f4e246eb02d225f991026e878627bc52a3f"
     },
     {
       "path": "website/assets/chemistry-responses-core.mjs",
@@ -32,7 +32,7 @@
     },
     {
       "path": "website/assets/chemistry/responses-v1.json",
-      "sha256": "536c317df681f848f8a7ebb47d011c5ff834526911035bbe3facb50fa2cdbe18"
+      "sha256": "b096a6a9a552dff7970bde02113ebe5fbf89bfe7c996c35d6fc36de645b6fc1c"
     },
     {
       "path": "research/computational-chemistry/stage15/RESPONSE_CERTIFICATES.md",
