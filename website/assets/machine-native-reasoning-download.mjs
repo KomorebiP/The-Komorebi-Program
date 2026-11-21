@@ -2,13 +2,13 @@
 // every bounded part and the complete file before opening or saving it.
 const EDITIONS = [{pages: 977, prefix: 'publication/machine-native-reasoning-reconstructed/2026-11-04/', hashes: {
   pdf: '65a0a736e3422102f83bfc96883dcb81d2a7dacc42663c78e002718ebb7278db',
-  source: '14e635a4e910ab3062e5618b084841eff2e0504f048130cfd336985a7c94ef25'
+  source: '21333e87d788d77189ce6e2ceadb92a3048b46fd2772f0b6923c8fffa4591a0b'
 }}, {pages: 977, prefix: 'publication/mnr-synchronized/v1.0.0/parts/', hashes: {
   pdf: '92f4a6aa03d0c9e5ef6bc5e9c24026090f3b3d9280576cf5d87c4f906ecc5e14',
-  source: '0a6b6120f3fd4900529ef696c49030fe621532695edfc68de6d83e16d5169c09'
+  source: '5c82fa5f3b8108547615394cf53b9db4687361562c1c83562c201dad00c68c03'
 }}, {pages: 976, prefix: 'publication/mnr-synchronized/v1.0.1/parts/', hashes: {
   pdf: '40e4059ce27cf99dcb0001b568734019166d2de2f1990e7eaa1aa1c2490a55f2',
-  source: 'a5e3e33b02f75004ec59fee3460b7b302778522a059c9f2c3bc8621951b5a63c'
+  source: '9b7759eab69cf26b1f55bb937bc2c0ff7cac8b9d024a6d19f2225e651fec3897'
 }}];
 export async function sha256(bytes) {
   return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), b => b.toString(16).padStart(2, '0')).join('');
@@ -41,7 +41,7 @@ export async function assembleAsset(kind, asset, { revision, fetcher = fetch, si
     while (next < asset.parts.length) {
       controller.signal.throwIfAborted();
       const i = next++, p = asset.parts[i];
-      const response = await fetcher('https://raw.githubusercontent.com/KomorebiP/Operation-KOMOREBI/' + revision + '/' + p.path, { signal: controller.signal, credentials: 'omit' });
+      const response = await fetcher('https://raw.githubusercontent.com/KomorebiP/The-Komorebi-Program/' + revision + '/' + p.path, { signal: controller.signal, credentials: 'omit' });
       if (!response.ok) throw Error('A download could not be retrieved (' + response.status + ')');
       const raw = new Uint8Array(await response.arrayBuffer());
       if (raw.byteLength !== p.bytes || await sha256(raw) !== p.sha256) throw Error('Download integrity check failed');

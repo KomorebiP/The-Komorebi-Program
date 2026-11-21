@@ -5,7 +5,7 @@ from pathlib import Path
 PREFIX='publication/mnr-synchronized/v1.0.1/'
 MANIFEST=PREFIX+'RELEASE.json'
 PDF_SHA256='40e4059ce27cf99dcb0001b568734019166d2de2f1990e7eaa1aa1c2490a55f2'
-SOURCE_SHA256='a5e3e33b02f75004ec59fee3460b7b302778522a059c9f2c3bc8621951b5a63c'
+SOURCE_SHA256='9b7759eab69cf26b1f55bb937bc2c0ff7cac8b9d024a6d19f2225e651fec3897'
 HISTORICAL_RECORD='documents/mnr-reconstructed-2026-11-04.json'
 HISTORICAL_BOOK='read/research-machine-native-reasoning-wider/book-2026-11-04.html'
 sha=lambda raw:hashlib.sha256(raw).hexdigest()
@@ -52,7 +52,7 @@ def publish(site,previous,reader_body):
     book=(site.output/BOOK).read_text(encoding='utf-8')
     book=book.replace('<h1>Machine-Native Reasoning</h1>','<h1>Machine-Native Reasoning</h1><p class="eyebrow">Synchronized reconstructed edition · v1.0.1</p>',1)
     book=book.replace('Download editable TeX (30.6 MB)','Download editable TeX ('+f'{data["assets"]["source"]["bytes"]/1000000:.1f}'+' MB)')
-    book=book.replace('<section id="mnr-delivery"','<p><a href="'+e(site.rel(HISTORICAL_BOOK,BOOK),quote=True)+'">Earlier PDF and full archival source</a> · <a href="'+e(record['release_url'],quote=True)+'">Version record</a> · <a href="https://github.com/KomorebiP/Operation-KOMOREBI/releases/tag/mnr-reconstructed-v1.0.0">Previous v1.0.0 release</a></p><section id="mnr-delivery"',1)
+    book=book.replace('<section id="mnr-delivery"','<p><a href="'+e(site.rel(HISTORICAL_BOOK,BOOK),quote=True)+'">Earlier PDF and full archival source</a> · <a href="'+e(record['release_url'],quote=True)+'">Version record</a> · <a href="https://github.com/KomorebiP/The-Komorebi-Program/releases/tag/mnr-reconstructed-v1.0.0">Previous v1.0.0 release</a></p><section id="mnr-delivery"',1)
     site.write(BOOK,book)
     return record
 
