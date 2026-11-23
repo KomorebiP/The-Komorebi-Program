@@ -41,8 +41,8 @@
     },
     {
       "path": "manifests/reader-site-libraries.json",
-      "sha256": "e8b4e12f010f5774462139d5e136cbf3d258cb483eaab3bcb4676879a36f6f5f",
-      "git_blob_sha1": "abe6802dab6ea99f9b2cc3e2384415f32da38193"
+      "sha256": "a8dafab7fa8cec8ad27da671e2d0efb3b9e2834ab186c5884598e581265e76b5",
+      "git_blob_sha1": "cd26540490b828b08976aa2f23ab7166ec05a89a"
     },
     {
       "path": "verification/euler-packets/CLOSEOUT.md",
@@ -201,13 +201,13 @@
     },
     {
       "path": "verification/euler-packets/cross-check-001/manifest.json",
-      "sha256": "d43d55005701864d89f40522d0770e0851a8030accc7e07375ef8dccdd267256",
-      "git_blob_sha1": "bf78789e3b9245600c9b79ecaf933077a8fc3905"
+      "sha256": "0efb6922c89bcc63b521303e9f5bd84ac27f184c5bc667b8a78ae5602f0cfebe",
+      "git_blob_sha1": "d9fa97709275ee3733834027373f5eb3fc730086"
     },
     {
       "path": "verification/euler-packets/cross-check-001/results.json",
-      "sha256": "62821dec5c6eb040d7b246a8f6a9402fae89da34f2a4c66f056a16e6158821d7",
-      "git_blob_sha1": "19ff88832b485ff59e06bdaf734268703b256a34"
+      "sha256": "b69c39c4d0e16b5d3a9441f6dca7a9481f8258d4c3f1f2fe1352abbbe2473a96",
+      "git_blob_sha1": "e18d3beebe7f22ce1f9066547843bbeb8244d331"
     },
     {
       "path": "verification/euler-packets/cross-check-001/stderr.txt",
@@ -216,18 +216,18 @@
     },
     {
       "path": "verification/euler-packets/cross-check-001/stdout.txt",
-      "sha256": "b2c40c98453554c8e9b90f191d19345833cd397b40e578722f30f07a32d31671",
-      "git_blob_sha1": "1adcf817ee8a815d4fb57783490640a740020811"
+      "sha256": "6f634115177bf05908cd29f345afc02e4d96c358b8f35b4d83f574c49311f3ad",
+      "git_blob_sha1": "b25cd42eba5babcf3ef7226aafc9faab9a205b3b"
     },
     {
       "path": "verification/euler-packets/cross-check-002/manifest.json",
-      "sha256": "f87c858e4c37709c25a34306b6585e2a94050326ff1802ee35224e32f6ad7136",
-      "git_blob_sha1": "b8ed2884c5d22d0358484ba600e1958c3ba9863d"
+      "sha256": "b3e98a49a3036675470ed0f73c36a26fc70ec048460c2bad0eaa268496b88aea",
+      "git_blob_sha1": "19fbd530ea203889c2d737e80d26b84267215d53"
     },
     {
       "path": "verification/euler-packets/cross-check-002/results.json",
-      "sha256": "6d46b8d35e3153053d0e68818d36087fbb490a9d72ac795e0ff91a1d9234f9b9",
-      "git_blob_sha1": "5ad1d8b228399b2728e36f4f7ce3c94ca4d70348"
+      "sha256": "e1d0d6da95feb4528bfe167cff2fff9ed3022e5b74b4001c09d9fb2ede8f6575",
+      "git_blob_sha1": "e7f1d4c9800c79a6662b962974eb734c613a52da"
     },
     {
       "path": "verification/euler-packets/cross-check-002/stderr.txt",
@@ -236,18 +236,18 @@
     },
     {
       "path": "verification/euler-packets/cross-check-002/stdout.txt",
-      "sha256": "a0f31b69d65045f1eb3672f72201898009a891c842c8a584426465b48b63f154",
-      "git_blob_sha1": "eedb506e5e571580c6872d4bc779f39d231057d8"
+      "sha256": "61c5ef497df241235c8eac7908d64f8f64609896cda0f28f4c009c3cc897acee",
+      "git_blob_sha1": "697f8a492c67a8ca6c66b4d5b67ac8c6128c63ba"
     },
     {
       "path": "verification/euler-packets/cross-check-003/manifest.json",
-      "sha256": "d5c3d366760dc473cf59e1824ab8b448bf5b1b4c37c09d758545048dc1d5158c",
-      "git_blob_sha1": "0a7aa481392e375c1f6af17242e86f231a9e0ec7"
+      "sha256": "ef71f3a1eebe3931838201b4988b081453154b1e11b04738582c8c85126815a7",
+      "git_blob_sha1": "0eab49ed2e7c3f75b909f2bf83cb09f467757f90"
     },
     {
       "path": "verification/euler-packets/cross-check-003/results.json",
-      "sha256": "7fb2d81a76861858a1339add3f670a98fc9a8be1ba6b8082a7858fcc5937bb55",
-      "git_blob_sha1": "9b1ddb06ec946bdd43915e99ba93377d14043028"
+      "sha256": "cb4d19108a67d1781cfde05257cf6edce2c701e419456488d1ee57da5c614772",
+      "git_blob_sha1": "7d35ae81d1d35c754a73e9294e22325f0e8ddaec"
     },
     {
       "path": "verification/euler-packets/cross-check-003/stderr.txt",
@@ -256,8 +256,8 @@
     },
     {
       "path": "verification/euler-packets/cross-check-003/stdout.txt",
-      "sha256": "ba148295f37aaa5537cfcbbd9854b93da0773f4396518cff638570715d3323f0",
-      "git_blob_sha1": "504b92a60da7aa11b49a671102fe4846bfadf474"
+      "sha256": "0fa14729a373d5aab2fa86fd1e8654822eacb7c2880cc7d63b2d51102f501bea",
+      "git_blob_sha1": "5d4767b1a898faba1499f3fed3fc9cad50e8fe4d"
     },
     {
       "path": "verification/euler-packets/cross-check-004/inputs/tools/check_euler_case.py",
@@ -266,13 +266,13 @@
     },
     {
       "path": "verification/euler-packets/cross-check-004/manifest.json",
-      "sha256": "4ce8b806347a12e627f441366654bdb96e3afe8839bdd4f67205b76935892737",
-      "git_blob_sha1": "22f8c7e5038300fb56ff3fe029c77a58e2d9a172"
+      "sha256": "9cafa36e2eee0b4023389640c4724445c81bec3ebf1692c85184fd3f3cacf997",
+      "git_blob_sha1": "59938d1a3528e74dd0cf35be8d50c23d25a1d5f8"
     },
     {
       "path": "verification/euler-packets/cross-check-004/stderr.txt",
-      "sha256": "19e96eaf1a055630bb2dbd47dddf7678484045b9865dad01ab122eee376aa74d",
-      "git_blob_sha1": "79e4cbf5ef9d1cfef7d90b09b2bd0b9ea6d46ef5"
+      "sha256": "45810d566fec1f76bb2ecaaccaac601ad574826e9e55e1cea7bbe4a5042a5c2a",
+      "git_blob_sha1": "f069c05e58efab1cb5a94d141f87b161ea9e7c99"
     },
     {
       "path": "verification/euler-packets/cross-check-004/stdout.txt",
@@ -281,13 +281,13 @@
     },
     {
       "path": "verification/euler-packets/cross-check-004b/manifest.json",
-      "sha256": "97a188f627ed8f4056c1a6f563d180547d0832afe0ff4ae59cb08193bfe4b9e7",
-      "git_blob_sha1": "8fb4145e6b066f6965c98744352716de3be2ada2"
+      "sha256": "111105f9738585c716a8c7bd7856cb61091f6b13c8442814568244035f770591",
+      "git_blob_sha1": "e5bde3043d64f031e89e1b5cbbfe9294888f4c8b"
     },
     {
       "path": "verification/euler-packets/cross-check-004b/results.json",
-      "sha256": "11e82c9f6b07108821eeb82bd11fa796efbaf421786f6afcf42019e0c8af86e2",
-      "git_blob_sha1": "83b0c37947564becae1aca47b4e118a88bf06763"
+      "sha256": "ef4777217b582e7927ae9fdad9d0600863c58db56828e86d68e54f07adb9e4ec",
+      "git_blob_sha1": "82f46896a46c2a1926a6fecd99400ee33bb2b775"
     },
     {
       "path": "verification/euler-packets/cross-check-004b/stderr.txt",
@@ -296,18 +296,18 @@
     },
     {
       "path": "verification/euler-packets/cross-check-004b/stdout.txt",
-      "sha256": "6bd23c35ffa3d9a4bc784d796e9e2bce53430650cc4c42dee389967a79c4b824",
-      "git_blob_sha1": "76bd52d0a4c3a269d8a4f0a6917da361491dbaf1"
+      "sha256": "a4cc45caf5f6b9587661703cbe68980e195850205c4e98a4cb1dc2d1c9511365",
+      "git_blob_sha1": "576d14959fa7bf02457a9bc34d6ef4cd8b94c132"
     },
     {
       "path": "verification/euler-packets/cross-check-005/manifest.json",
-      "sha256": "ea98ac30463b0a1b6e9f16742b5892cdfa15eecdfea76b1fc7c270aea0c2fcef",
-      "git_blob_sha1": "4c18755f138f85ed24962b4dbd6b4a435aa6b184"
+      "sha256": "788a127e8b180434a098dc863bd5a0b1a61ff7fe1d091ba4ad9fbeaacac95283",
+      "git_blob_sha1": "9575d0b5fea9b26f864dd33ed6422d5719d51612"
     },
     {
       "path": "verification/euler-packets/cross-check-005/results.json",
-      "sha256": "3a69ddfcd882bcb38cd9bd45926aa3cca050e0ccf6208288c39799c8597d917a",
-      "git_blob_sha1": "b0537eeb09fe584d8d52a8a8a5c10d881992db34"
+      "sha256": "cb8f3d933109488e0cc65e53b89c3f123b8bb21ec988d4d8798346fd82eb561c",
+      "git_blob_sha1": "d01833da6418d54e09db1f5d1be71a2459422221"
     },
     {
       "path": "verification/euler-packets/cross-check-005/stderr.txt",
@@ -316,18 +316,18 @@
     },
     {
       "path": "verification/euler-packets/cross-check-005/stdout.txt",
-      "sha256": "90b645d231ca05592803675e9a1a84af940a4a4cf9890152285b0af81124fa44",
-      "git_blob_sha1": "09819ecce2ad30187a8a7063e324ef6a4775fe78"
+      "sha256": "74c772ab8923b5ebecfb74ba426bd0b17f7cd53f1d98f66bcbb673bbf5a8ab5a",
+      "git_blob_sha1": "35fb2aade8d72c13dc97f15a2c1a70e0bd7d7d4b"
     },
     {
       "path": "verification/euler-packets/cross-check-006/manifest.json",
-      "sha256": "c2ea9105c8147c1c7b67bbc39d5dcb8e1daadb80f84894953ff9cd24e0aa15a2",
-      "git_blob_sha1": "26c82caf2d091c98e5427630ef6a6c5f9d93a497"
+      "sha256": "f0c5e042f943bf8465f62afacc032346d89f96020f9b0a95e196fd97f7ff0175",
+      "git_blob_sha1": "b895469690178e6e7c681acc00d5c9b72780224b"
     },
     {
       "path": "verification/euler-packets/cross-check-006/results.json",
-      "sha256": "0d7d85297357aff92c2c45e7a059e7679a3cb534a074763844515618faf084d3",
-      "git_blob_sha1": "fbcc602880e50a4a5e93c764c3c76695a24d7944"
+      "sha256": "fbff349223b34dc711f978b8631a3115cc0ef7658a6d7eaacccfb235a7fee92d",
+      "git_blob_sha1": "004bfda6465ee22fb3d01f91153b82e4022b773e"
     },
     {
       "path": "verification/euler-packets/cross-check-006/stderr.txt",
@@ -336,18 +336,18 @@
     },
     {
       "path": "verification/euler-packets/cross-check-006/stdout.txt",
-      "sha256": "b4b6fd3350ac586ae92d12a196c8647ecce3696eb78f45fc7fe532f44ff24fef",
-      "git_blob_sha1": "43a91fa9d8957e7b51e9ab2b927f30e065e0996a"
+      "sha256": "209e1d6dcd127a16c0338cad95253222d1f2c8e627ed3ad62794ad48fed04b9b",
+      "git_blob_sha1": "def46e816b7868fb2de2e976b488309c281c1f2d"
     },
     {
       "path": "verification/euler-packets/cross-check-007/manifest.json",
-      "sha256": "5a2652cb6ffe3d1b08882df34212e55373e96f0181ded2b8d28321c3406f3030",
-      "git_blob_sha1": "3fafb3e74cdd0dafccb9de1b028dcc9f5181525f"
+      "sha256": "273611e4f2885790d57d755d194f0d91ba1330b528de00004cb079cbe1ba090d",
+      "git_blob_sha1": "ca09b668fde752532d9d972a834529867e24be93"
     },
     {
       "path": "verification/euler-packets/cross-check-007/results.json",
-      "sha256": "a5035ec76db571c3588fcbd57a64c8c6ebf15337873f7db136c5807e6b7b471d",
-      "git_blob_sha1": "45d2a7f73fe1d7f442956a1d1e0e658b0beadf9e"
+      "sha256": "8016868ca659310a2e6d19e182a1cf5fed627a7a47e423d09af44ed3e0e0e64d",
+      "git_blob_sha1": "acbb9fd08239e03f932ddc73d1eb42a12c19cf87"
     },
     {
       "path": "verification/euler-packets/cross-check-007/stderr.txt",
@@ -356,8 +356,8 @@
     },
     {
       "path": "verification/euler-packets/cross-check-007/stdout.txt",
-      "sha256": "d13a0705e2758aa1709b85da39e408c178691ff55be76b556645310ed719370e",
-      "git_blob_sha1": "20d27c5564ffef82ebc5d2d4ef3f595b468ffa96"
+      "sha256": "64f8179a63ba0939796c430f64d12bd1c3838124d6a5a2b50adb83df458f73c0",
+      "git_blob_sha1": "4a48755953b4bc5e247be78eb08ba28f19d26f8e"
     },
     {
       "path": "verification/euler-packets/cross-contract-002.json",
@@ -401,8 +401,8 @@
     },
     {
       "path": "verification/euler-packets/run-001/manifest.json",
-      "sha256": "a3e023d85619505967c318cc1bc0c725c6331c140a160edbec438fde3fec1284",
-      "git_blob_sha1": "140616bc40ced2a3200de937defe868a137795d0"
+      "sha256": "ef96af01325c31944a2f3ea2afd6d36d7d1faa56434bbc95525bc5a2d377629e",
+      "git_blob_sha1": "5c8ca7fb4d7247e59c937c79caa20608ca011cdd"
     },
     {
       "path": "verification/euler-packets/run-001/power-polynomials.csv",
@@ -436,8 +436,8 @@
     },
     {
       "path": "verification/euler-packets/run-002/manifest.json",
-      "sha256": "b69e0c0cf83326845d0a1e78ecd517eb3d555c6c839c716217f238f0775ebb81",
-      "git_blob_sha1": "dd094c40a7224c050df2739617b43d1e3aaffe6a"
+      "sha256": "4fee44864f48c3315f6430ba43a616d6afc78e7f669171ac85156aaa3d560931",
+      "git_blob_sha1": "2a0136f2307828d6b387a2a473f563fe2939f9b9"
     },
     {
       "path": "verification/euler-packets/run-002/power-polynomials.csv",
@@ -481,8 +481,8 @@
     },
     {
       "path": "verification/euler-packets/run-003/manifest.json",
-      "sha256": "5adc0fad06442265df8d4b12e3c9ce0231ea55e2834a769a7324e1c2b068e5ca",
-      "git_blob_sha1": "edb36c10b688f53b7db9e551a3925fe465b2f9d9"
+      "sha256": "77c67098bea49c085db8030385150595aebf30551b8c0d58b0a1bc01ee4e3e0c",
+      "git_blob_sha1": "26cd0a0f52a7fb8859ea0c4704b020d8aea1749c"
     },
     {
       "path": "verification/euler-packets/run-003/power-polynomials.csv",
@@ -531,8 +531,8 @@
     },
     {
       "path": "verification/euler-packets/run-004/manifest.json",
-      "sha256": "693dbf2a88cb41169ddc45172602ac87433da53788746fb0e969d260498ca2db",
-      "git_blob_sha1": "fc5bdc8f69724e32bb3c186e8c18398968b4f54a"
+      "sha256": "53e59daebaaa301860db59297eeb00a6c2ba4e9a4c54be5e2d79ec9f0917ffea",
+      "git_blob_sha1": "fb76b94ab7b0f05bd0ed083c1c46ca42d7615c4f"
     },
     {
       "path": "verification/euler-packets/run-004/power-polynomials.csv",
@@ -586,8 +586,8 @@
     },
     {
       "path": "verification/euler-packets/run-005/manifest.json",
-      "sha256": "be4cbca1cd6725dac74f3d0626b7afe94a965ac1cb11cf01bf2b9fde08a861bc",
-      "git_blob_sha1": "aa0c20f0eba9b7f26b4700cf464b46203cec984c"
+      "sha256": "867a3d15725b9eb01ae5c8e3ea79a4bed6f876cbd3b0891384c125cf1a0307b9",
+      "git_blob_sha1": "afaced1993a8599007a3b4896d73d3ae3fb0735f"
     },
     {
       "path": "verification/euler-packets/run-005/polynomial-calculus.csv",
@@ -656,8 +656,8 @@
     },
     {
       "path": "verification/euler-packets/run-006/manifest.json",
-      "sha256": "5676dbd49ad0edeada7ab7c6efe41075463b0718054b707ec3f4543b0b026e86",
-      "git_blob_sha1": "8931634efb084f62f410c430371dcd121c2f476a"
+      "sha256": "c23b9a8ab2c2aec2c0dc967128b93fbcd852606ebc9920e7cf088100b11f6795",
+      "git_blob_sha1": "95798c717c8f1f55bc8ffb38803be15942783544"
     },
     {
       "path": "verification/euler-packets/run-006/polynomial-calculus.csv",
@@ -736,8 +736,8 @@
     },
     {
       "path": "verification/euler-packets/run-007/manifest.json",
-      "sha256": "44332e1470b40e7b23c13559657320d24ee00c25c14b22a74a53d3193a870fa8",
-      "git_blob_sha1": "9cb70b61e4d6b83f7829f3c4710d28e9a5defdf3"
+      "sha256": "3ed184fcb5a42f7926d2aee5d992d3a5d3ae1cbb55929f1dfddd8a06ef152d36",
+      "git_blob_sha1": "281b6a9c0a4e66e44e4227d0e2a8a0b0346d6718"
     },
     {
       "path": "verification/euler-packets/run-007/polynomial-calculus.csv",
@@ -781,13 +781,13 @@
     },
     {
       "path": "verification/euler-packets/completion-run-2026-10-30/manifest.json",
-      "sha256": "b79aa39b03dff4c2c7182e6c668d1a159a0b7c6a6440890750bfa5bbd843cb88",
-      "git_blob_sha1": "b13882ebad0ae3163b2236b89619b4d2740bc054"
+      "sha256": "bd16bc203ec4bff5a9a003f4f7da99496ff85fe02b0f1df791598eacbaca7dc7",
+      "git_blob_sha1": "8a86d4f02255062a082c702046ce4eefb347fee0"
     },
     {
       "path": "verification/euler-packets/completion-run-2026-10-30/results.json",
-      "sha256": "95417e1c9e08c8be9ae34ec79c54676cef634ab664148d129b8212cd15089023",
-      "git_blob_sha1": "cb4177ae61951ecde41160bbe74bd41987ea8a77"
+      "sha256": "8afd3dfd73b0aea0a9809af343870a242b4241e6bfb02b1e74acc18437597f6e",
+      "git_blob_sha1": "0fc7b684a4255b1ca3b5b9e63ea9047ba6d03ef9"
     },
     {
       "path": "verification/euler-packets/completion-run-2026-10-30/stderr.txt",
@@ -796,13 +796,13 @@
     },
     {
       "path": "verification/euler-packets/completion-run-2026-10-30/stdout.txt",
-      "sha256": "0dad4348315142f97165b12f405e386f1a08ec26c59f7dc60cb7e5432ca0322a",
-      "git_blob_sha1": "181d2d151754ebb9b28965414361edb5e46611d6"
+      "sha256": "1b0114fa4cdd06c0f1051709cbb02369724e4bca40aa0db2a945e502f82994ad",
+      "git_blob_sha1": "56d7634316b69909567bba17963758bc29857238"
     },
     {
       "path": "verification/euler-packets/completion-check-2026-10-30/library-comparison.json",
-      "sha256": "a5035ec76db571c3588fcbd57a64c8c6ebf15337873f7db136c5807e6b7b471d",
-      "git_blob_sha1": "45d2a7f73fe1d7f442956a1d1e0e658b0beadf9e"
+      "sha256": "8016868ca659310a2e6d19e182a1cf5fed627a7a47e423d09af44ed3e0e0e64d",
+      "git_blob_sha1": "acbb9fd08239e03f932ddc73d1eb42a12c19cf87"
     },
     {
       "path": "verification/euler-packets/completion-check-2026-10-30/live-before.json",
@@ -831,8 +831,8 @@
     },
     {
       "path": "verification/euler-packets/polyphase-taps-001/manifest.json",
-      "sha256": "06f3c9fd12eb1120644b13ec53af390492b09883707286b0589c1f6ab9672706",
-      "git_blob_sha1": "3f9ef41d7378f3c6ca1ee62c23c917910d0d94fc"
+      "sha256": "78d62951024a51ece5d36cc7a7fc9870c3db263a8ea3bb9053c7dc14eac0a0e5",
+      "git_blob_sha1": "bdcdff64e7c1a9f36ea2931b6f6c21d642de1d23"
     },
     {
       "path": "verification/euler-packets/polyphase-taps-001/results.json",
@@ -851,8 +851,8 @@
     },
     {
       "path": "verification/euler-packets/polyphase-taps-002/manifest.json",
-      "sha256": "7510a855685b6e31c228973b1ab40a2272ec3a9b2f7d4e51cf5d2142735e8130",
-      "git_blob_sha1": "08e03e7753486b1dd83e48ebb91bacb2748ec341"
+      "sha256": "b3a391c36b26fe3ecb90a8893b7de814c2c5ac64965543fb3c00ec8a37ee3d52",
+      "git_blob_sha1": "644783672715c63f757a0a458a59a51822eb7b0c"
     },
     {
       "path": "verification/euler-packets/polyphase-taps-002/results.json",
@@ -871,13 +871,13 @@
     },
     {
       "path": "verification/euler-packets/cross-check-008/manifest.json",
-      "sha256": "9aaa01343b10875a76f34329cd0e484f468871932bd0c168a3142cbed606feee",
-      "git_blob_sha1": "b65c384af97bb5a1336d43e803e7181d5cf11c34"
+      "sha256": "9031d05c5b0d18a6eac6ceb1d479aed3702804be85200ffe2f02ea4951d8bf55",
+      "git_blob_sha1": "1570c3c2ac04fadfdd2eb165a38e2ca88e11fd73"
     },
     {
       "path": "verification/euler-packets/cross-check-008/results.json",
-      "sha256": "19780d01fe77ac9dfe6cdd2b946aa6ca2837726ec5f76e39ce0a165790e593a5",
-      "git_blob_sha1": "b89db22503da6dc3e085e35a547536958d2ca97b"
+      "sha256": "f54bfaeded825d17f7742299c2faf122a38b6f0dc17575e1c83626707ba34bbe",
+      "git_blob_sha1": "e55083812c252c8b88b22ad547851cb9738523b6"
     },
     {
       "path": "verification/euler-packets/cross-check-008/stderr.txt",
@@ -886,8 +886,8 @@
     },
     {
       "path": "verification/euler-packets/cross-check-008/stdout.txt",
-      "sha256": "35150b96a66d1e52d017b404ce769d04775217f3ed9b6af0363e2364f74e2255",
-      "git_blob_sha1": "7296a66f066a1ca989cf3b3a01f95b10cc7b8e5a"
+      "sha256": "23dba99ae1e30270413df089c621c79b07764464c4d91a64aa96160e828ab138",
+      "git_blob_sha1": "9d766aa5af6c11605d856483709da33c27acb3e1"
     },
     {
       "path": "verification/demonstrations/PROOFREADING_2026-11-01.txt",
@@ -901,13 +901,13 @@
     },
     {
       "path": "verification/euler-packets/cross-check-009/manifest.json",
-      "sha256": "ea18b06f1b6e1506e5aafa236dbcab0506503b3b54ae81aef00981567955fe62",
-      "git_blob_sha1": "2d114cea4e646209cf24f80d4b3b4761fa391cdd"
+      "sha256": "a84b7bc9b93a61a30d2baff597ad326c2d120baf4608524909fbf5ebd11365a3",
+      "git_blob_sha1": "8414a83836143dde8992eec362c20b08040871f8"
     },
     {
       "path": "verification/euler-packets/cross-check-009/results.json",
-      "sha256": "06fdc601aa3c95bf4add3b65b9fa1ed10c56fb502080d2d0503fe33fde67b971",
-      "git_blob_sha1": "d82affeacf92cb225a3658b4e1aafe199d61580f"
+      "sha256": "67090f3237ea6f91dc19e7c994320d0dbf791161e3b5d3e0134d24b30e2ecd84",
+      "git_blob_sha1": "07e1fb9586a4c1ec01e91847286df5e6fb9744d5"
     },
     {
       "path": "verification/euler-packets/cross-check-009/stderr.txt",
@@ -916,8 +916,8 @@
     },
     {
       "path": "verification/euler-packets/cross-check-009/stdout.txt",
-      "sha256": "9a799c619e4b4282ce230bb97d0a67516333660cd8e884b67944cc95c9011c05",
-      "git_blob_sha1": "086976e84b2e36426f5210fb04781992b4611d8f"
+      "sha256": "2d1314a3ba7d6c7613fc9ed4ceb1864f8d0b456cb06489619c48b18262d83bed",
+      "git_blob_sha1": "cd046c1c6eed36eec21fcf1f955981f7e0f85f88"
     },
     {
       "path": "verification/launch-citations/SOURCE_CHECK_2026-11-03.json",
@@ -926,8 +926,8 @@
     },
     {
       "path": "docs/SOURCES_AND_CONTRIBUTIONS.md",
-      "sha256": "b7410ab727f44e2937072e302fde0e457e4857b684410560e36a8c2c826493a3",
-      "git_blob_sha1": "773ae5432d6e67b82cb02581e9888c5f7fb284f7"
+      "sha256": "476344f060e005a6141c401025ed1659df20c4ac7f2e76a4334fc9e91a7e38ec",
+      "git_blob_sha1": "31c35573c7849c5cd0c444f002f290fca27566c2"
     }
   ],
   "accepted_runs": [

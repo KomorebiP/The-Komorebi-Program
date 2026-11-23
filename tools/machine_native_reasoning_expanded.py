@@ -19,7 +19,7 @@ PAGE='read/'+WORK+'/reconstructed-edition.html'
 MANIFEST='publication/machine-native-reasoning-reconstructed/2026-11-04/PUBLICATION.json'
 RECORD='documents/machine-native-reasoning-reconstructed.json'
 PDF_SHA256='65a0a736e3422102f83bfc96883dcb81d2a7dacc42663c78e002718ebb7278db'
-SOURCE_SHA256='14e635a4e910ab3062e5618b084841eff2e0504f048130cfd336985a7c94ef25'
+SOURCE_SHA256='21333e87d788d77189ce6e2ceadb92a3048b46fd2772f0b6923c8fffa4591a0b'
 BOOK=PAGE.replace('reconstructed-edition.html','book.html')
 SCRIPT='assets/machine-native-reasoning-download.mjs'
 
@@ -116,7 +116,7 @@ def publish(site):
         body+='<li id="chapter-'+str(chapter['number'])+'"><a href="'+e(target,quote=True)+'">'+e(chapter['title'])+'</a> <span class="muted">(printed page '+e(chapter['printed_page'])+')</span></li>'
         site.search.append(dict(title='Machine-Native Reasoning / Chapter '+str(chapter['number'])+'. '+chapter['title'],
           group='Collection',kind='Papers and source',work_ids=[WORK],url=PAGE+'#chapter-'+str(chapter['number']),
-          text=chapter['title']+' '+part+' Expanded reconstructed monograph, PDF chapter and complete editable TeX source.'))
+          text=chapter['title']+' '+part+' Expanded reconstructed monograph, PDF chapter, and complete editable TeX source.'))
     body+='</ol></details><h2 id="verification">Build and source checks</h2>'
     body+='<p>The source package regenerates the active TeX exactly. A clean build reproduced all 977 pages in text, page geometry, content streams, and rendered pixels at 36 dpi, with matching outline trees. Page-boundary checks and all internal PDF links passed. These are reproduction and production checks, not an independent proof audit.</p>'
     body+='<p>'+link('Download the publication record',RECORD)+' · <a href="'+e(github(REPOSITORY,site.revision,MANIFEST),quote=True)+'">Source identities and full chapter map on GitHub</a></p>'
