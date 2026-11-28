@@ -1,0 +1,83 @@
+{
+  "claim_id": "KCE-02",
+  "mathematics": {
+    "assertion_tested": "Every accepted source-conditional model satisfies proved integer/domain rules; independent arithmetic matches every archived term; the distinct label union preserves all accepted prior models and records only disjoint marginal labels.",
+    "coefficient_domain": "exact Z and Q",
+    "conventions": "Original cohort and offsets; original 88646-label baseline plus KCE-01 prior128 retained byte-for-byte; uncertain source headers excluded",
+    "inputs": [
+      "KSR-03 full source projection",
+      "17 source-bound elementary parent definitions",
+      "KCE-01 baseline and prior bindings"
+    ],
+    "bounds": {
+      "population": 401918,
+      "previous_union": 88774,
+      "parent_index_cap": 4096,
+      "sum_scale_max": 64,
+      "EGF_coefficient_cap": 240,
+      "minimum_recurrence_noninitial_checks": 5
+    },
+    "non_claims": [
+      "No independent OEIS identity proof from finite terms",
+      "No independent theorem referee or formal kernel run",
+      "No historical novelty claim",
+      "No promotion of conjectural source blocks"
+    ]
+  },
+  "execution_artifacts": [
+    "workspaces/Komorebi_OEIS_Coverage_Expansion/data/coverage_ledger.jsonl",
+    "workspaces/Komorebi_OEIS_Coverage_Expansion/data/new_sequence_models.jsonl",
+    "workspaces/Komorebi_OEIS_Coverage_Expansion/inputs/scalar_models.jsonl.gz",
+    "workspaces/Komorebi_OEIS_Coverage_Expansion/inputs/uncovered_catalogue.jsonl.gz",
+    "workspaces/Komorebi_Stage22_Recovered/research/sequence-proof-stage22/data/oeis_formula_catalogue.sqlite",
+    "workspaces/continuation_02_coverage_expansion/data/models.jsonl",
+    "workspaces/continuation_02_coverage_expansion/data/new_ids.json",
+    "workspaces/continuation_02_coverage_expansion/data/parents.jsonl",
+    "workspaces/continuation_02_coverage_expansion/data/sources.jsonl",
+    "workspaces/continuation_03_source_recovery/results/recovery_v2/source_rows.jsonl.gz",
+    "workspaces/continuation_04_full_source_coverage/inputs/KCE01_PROOFS.md",
+    "workspaces/continuation_04_full_source_coverage/inputs/legacy_coverage.py",
+    "workspaces/continuation_04_full_source_coverage/inputs/recovered_parent_models.json",
+    "workspaces/continuation_04_full_source_coverage/inputs/supplemental_retrieval.json",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/anchors/PROOFS.md",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/anchors/anchor_models.json",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/anchors/anchor_models6.py",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/anchors/recovery_models.json",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/closure/admissions.json",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/closure/closure6.py",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/closure/verification_receipt.json",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/coverage_delta.sqlite",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/source_excerpt.sqlite",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/support_v5/arithmetic/anchor_specifications.json",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/support_v5/arithmetic/seeds5.py",
+    "workspaces/continuation_04_full_source_coverage/src/check_delta.py",
+    "workspaces/continuation_04_full_source_coverage/src/egf_sources.py",
+    "workspaces/continuation_04_full_source_coverage/src/expressions.py",
+    "workspaces/continuation_04_full_source_coverage/src/finite_sums.py",
+    "workspaces/continuation_04_full_source_coverage/src/independent_math.py",
+    "workspaces/continuation_04_full_source_coverage/src/rational_sources.py",
+    "workspaces/continuation_04_full_source_coverage/src/recurrences.py",
+    "workspaces/continuation_04_full_source_coverage/src/scan.py",
+    "workspaces/continuation_04_full_source_coverage/src/seeds.py",
+    "workspaces/continuation_04_full_source_coverage/src/source_context.py",
+    "workspaces/continuation_04_full_source_coverage/src/validate_full_run.py",
+    "workspaces/continuation_04_full_source_coverage/src/validate_run.py",
+    "workspaces/continuation_04_full_source_coverage/src/verify_package.py",
+    "workspaces/continuation_04_full_source_coverage/tests/test_compilers.py"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "SymPy",
+      "version": "1.14.0"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

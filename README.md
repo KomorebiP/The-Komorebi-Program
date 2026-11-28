@@ -8,6 +8,10 @@ Realization Calculus develops the mathematics of decomposition, transfer, refine
 
 [Open the reading website](https://KomorebiP.github.io/The-Komorebi-Program/).
 
+[Sequence coverage](https://KomorebiP.github.io/The-Komorebi-Program/sequence-coverage.html):
+89,491 distinct labels in the fixed 401,918-label population, including 717 new
+source-conditional admissions. [Proofs, exact records and reproduction scope](research/sequence-coverage-2026-11-28/README.md).
+
 ## Future Developments
 
 My [future research plans](docs/FUTURE_DEVELOPMENTS.md) focus on Hilbert's 12th

@@ -1,0 +1,5 @@
+{
+  "model_records": "../models.jsonl",
+  "certificate_rules": "../../PROOFS.md",
+  "source_identity": "CONDITIONAL"
+}

@@ -1,0 +1,388 @@
+{
+  "schema_version": 2,
+  "claim_id": "KCE-02",
+  "mathematics": {
+    "assertion_tested": "Every accepted source-conditional model satisfies proved integer/domain rules; independent arithmetic matches every archived term; the distinct label union preserves all accepted prior models and records only disjoint marginal labels.",
+    "coefficient_domain": "exact Z and Q",
+    "conventions": "Original cohort and offsets; original 88646-label baseline plus KCE-01 prior128 retained byte-for-byte; uncertain source headers excluded",
+    "inputs": [
+      "KSR-03 full source projection",
+      "17 source-bound elementary parent definitions",
+      "KCE-01 baseline and prior bindings"
+    ],
+    "bounds": {
+      "population": 401918,
+      "previous_union": 88774,
+      "parent_index_cap": 4096,
+      "sum_scale_max": 64,
+      "EGF_coefficient_cap": 240,
+      "minimum_recurrence_noninitial_checks": 5
+    },
+    "non_claims": [
+      "No independent OEIS identity proof from finite terms",
+      "No independent theorem referee or formal kernel run",
+      "No historical novelty claim",
+      "No promotion of conjectural source blocks"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-28T16:39:04.729077+00:00",
+    "runtime_seconds": 64.062,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 240.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "workspaces/Komorebi_OEIS_Coverage_Expansion/data/coverage_ledger.jsonl",
+    "workspaces/Komorebi_OEIS_Coverage_Expansion/data/new_sequence_models.jsonl",
+    "workspaces/Komorebi_OEIS_Coverage_Expansion/inputs/scalar_models.jsonl.gz",
+    "workspaces/Komorebi_OEIS_Coverage_Expansion/inputs/uncovered_catalogue.jsonl.gz",
+    "workspaces/Komorebi_Stage22_Recovered/research/sequence-proof-stage22/data/oeis_formula_catalogue.sqlite",
+    "workspaces/continuation_02_coverage_expansion/data/models.jsonl",
+    "workspaces/continuation_02_coverage_expansion/data/new_ids.json",
+    "workspaces/continuation_02_coverage_expansion/data/parents.jsonl",
+    "workspaces/continuation_02_coverage_expansion/data/sources.jsonl",
+    "workspaces/continuation_03_source_recovery/results/recovery_v2/source_rows.jsonl.gz",
+    "workspaces/continuation_04_full_source_coverage/inputs/KCE01_PROOFS.md",
+    "workspaces/continuation_04_full_source_coverage/inputs/legacy_coverage.py",
+    "workspaces/continuation_04_full_source_coverage/inputs/recovered_parent_models.json",
+    "workspaces/continuation_04_full_source_coverage/inputs/supplemental_retrieval.json",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/anchors/PROOFS.md",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/anchors/anchor_models.json",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/anchors/anchor_models6.py",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/anchors/recovery_models.json",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/closure/admissions.json",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/closure/closure6.py",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/closure/verification_receipt.json",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/coverage_delta.sqlite",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/source_excerpt.sqlite",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/support_v5/arithmetic/anchor_specifications.json",
+    "workspaces/continuation_04_full_source_coverage/inputs/vi/support_v5/arithmetic/seeds5.py",
+    "workspaces/continuation_04_full_source_coverage/src/check_delta.py",
+    "workspaces/continuation_04_full_source_coverage/src/egf_sources.py",
+    "workspaces/continuation_04_full_source_coverage/src/expressions.py",
+    "workspaces/continuation_04_full_source_coverage/src/finite_sums.py",
+    "workspaces/continuation_04_full_source_coverage/src/independent_math.py",
+    "workspaces/continuation_04_full_source_coverage/src/rational_sources.py",
+    "workspaces/continuation_04_full_source_coverage/src/recurrences.py",
+    "workspaces/continuation_04_full_source_coverage/src/scan.py",
+    "workspaces/continuation_04_full_source_coverage/src/seeds.py",
+    "workspaces/continuation_04_full_source_coverage/src/source_context.py",
+    "workspaces/continuation_04_full_source_coverage/src/validate_full_run.py",
+    "workspaces/continuation_04_full_source_coverage/src/validate_run.py",
+    "workspaces/continuation_04_full_source_coverage/src/verify_package.py",
+    "workspaces/continuation_04_full_source_coverage/tests/test_compilers.py"
+  ],
+  "output_directory": "workspaces/continuation_04_full_source_coverage/results/validation_v1",
+  "declared_results": [
+    "workspaces/continuation_04_full_source_coverage/results/validation_v1/validation.json",
+    "workspaces/continuation_04_full_source_coverage/results/validation_v1/independent.json",
+    "workspaces/continuation_04_full_source_coverage/results/validation_v1/accepted/models.jsonl",
+    "workspaces/continuation_04_full_source_coverage/results/validation_v1/accepted/sources.jsonl",
+    "workspaces/continuation_04_full_source_coverage/results/validation_v1/accepted/parents.jsonl",
+    "workspaces/continuation_04_full_source_coverage/results/validation_v1/accepted/union_covered_ids.json",
+    "workspaces/continuation_04_full_source_coverage/results/validation_v1/accepted/marginal_ids.json",
+    "workspaces/continuation_04_full_source_coverage/results/validation_v1/accepted/summary.json",
+    "workspaces/continuation_04_full_source_coverage/results/validation_v1/production/source_context_exclusions.jsonl"
+  ],
+  "outputs": [
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/results/validation_v1/stdout.txt",
+      "sha256": "3012760a707d2617fb7a4f773b2af872246bca39a403c13e0e4b0bcffe51d8f1",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/results/validation_v1/stderr.txt",
+      "sha256": "5b4bedcca6a3af32e02ae9be0e15497d2b99ba2b1af2b71d813c0eb24a0e7043",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/results/validation_v1/validation.json",
+      "sha256": "48ec1b83f937e2098723abe98c7fb3b3e811ef4e222aae91b5e8e7ebd15b5e68",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/results/validation_v1/independent.json",
+      "sha256": "850197f8c906f411e17bca8d90332b47e655096f06390c5fc186e707610ec48f",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/results/validation_v1/accepted/models.jsonl",
+      "sha256": "79366feb308fe0a7f779d39271007a301de49c990a4c422b0310f568557000bb",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/results/validation_v1/accepted/sources.jsonl",
+      "sha256": "e309efac8a7f5617613f889e824ab03548a68b740c7a03dabcfdada5a8eba649",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/results/validation_v1/accepted/parents.jsonl",
+      "sha256": "de45e64e19298ffbd084fed231c7a7ac0e5b1a1b226bfa5fcb2ee18f7607d9da",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/results/validation_v1/accepted/union_covered_ids.json",
+      "sha256": "00c7135c49086eaf784d51c4d91b303787082759bb340b4c34d1a18c9f11953c",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/results/validation_v1/accepted/marginal_ids.json",
+      "sha256": "a2f195b4717c81a60f1cc98a83f1140129fa0936c0761bc24b373316a0362c37",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/results/validation_v1/accepted/summary.json",
+      "sha256": "48ec1b83f937e2098723abe98c7fb3b3e811ef4e222aae91b5e8e7ebd15b5e68",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/results/validation_v1/production/source_context_exclusions.jsonl",
+      "sha256": "09623d109230dcbec5697a43c9bf5e4e2d83a00525d9efbe025edec755dabcf4",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ],
+  "projection_note": "Public projection omits machine paths and environment. Original local bounded-run manifest retained; its SHA-256 is below.",
+  "original_manifest_sha256": "03e20d648c17e432fe0ba00f6dabe791111207c0b1ee27cb632b26726174dc38",
+  "input_artifacts": [
+    {
+      "path": "workspaces/Komorebi_OEIS_Coverage_Expansion/data/coverage_ledger.jsonl",
+      "sha256": "a004d7313b63e791162d56e6144ba712f36f8bafed172b48acd277d2884551dd",
+      "bytes": 101288121
+    },
+    {
+      "path": "workspaces/Komorebi_OEIS_Coverage_Expansion/data/new_sequence_models.jsonl",
+      "sha256": "2b3a26a22825f0925c21aaa5b09113a3bde8fe77d9b84fdd981daaf12cf0effb",
+      "bytes": 1174316
+    },
+    {
+      "path": "workspaces/Komorebi_OEIS_Coverage_Expansion/inputs/scalar_models.jsonl.gz",
+      "sha256": "f8be15a5a2df571aa93edca4c8467e3646972bc0f6b471dd1edeba1b91a66e07",
+      "bytes": 7409330
+    },
+    {
+      "path": "workspaces/Komorebi_OEIS_Coverage_Expansion/inputs/uncovered_catalogue.jsonl.gz",
+      "sha256": "7958a85ec970c9769c086ea7a695a6fa6db16190f92a5a11693e66f13a6793c9",
+      "bytes": 22657384
+    },
+    {
+      "path": "workspaces/Komorebi_Stage22_Recovered/research/sequence-proof-stage22/data/oeis_formula_catalogue.sqlite",
+      "sha256": "90a2d5253b0a4e7992675b3959fc1c7c7a4e8bec4f995facd94cb0487859a532",
+      "bytes": 255770624
+    },
+    {
+      "path": "workspaces/continuation_02_coverage_expansion/data/models.jsonl",
+      "sha256": "12ea69329dd37311fb4a6d01af3672f781a6e0904708ec766403e216e2875817",
+      "bytes": 124454
+    },
+    {
+      "path": "workspaces/continuation_02_coverage_expansion/data/new_ids.json",
+      "sha256": "972f6817af1466ce7e66240db26e2878e164b118550b181ec0bb0a6223898953",
+      "bytes": 849
+    },
+    {
+      "path": "workspaces/continuation_02_coverage_expansion/data/parents.jsonl",
+      "sha256": "4e7e91b1beec380a8d342c1e5912c69581c63ef1981bfa41652180e7b9b62e0b",
+      "bytes": 7994
+    },
+    {
+      "path": "workspaces/continuation_02_coverage_expansion/data/sources.jsonl",
+      "sha256": "e3d8899709fb2a4ecea62e3fe82d87752cd5e3ee2f7b4dd6d2861874c99c3c91",
+      "bytes": 160100
+    },
+    {
+      "path": "workspaces/continuation_03_source_recovery/results/recovery_v2/source_rows.jsonl.gz",
+      "sha256": "b907be844fe8060107d52a3693e6df986e441d5199fef35fc94d3e1d09062309",
+      "bytes": 71871433
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/inputs/KCE01_PROOFS.md",
+      "sha256": "212aa4c1ed588c49908803cfe978ece1bab2ac4ef681b90b89627b02e2ff97b0",
+      "bytes": 9841
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/inputs/legacy_coverage.py",
+      "sha256": "3ffe5df68c6abe983f9cb221e50b318cba1f4ff442c91fcedb63331a70464810",
+      "bytes": 28477
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/inputs/recovered_parent_models.json",
+      "sha256": "b91dea6d66ba265955accfd47e86ecb4da5ff143bf4f1084d0f31809a3d07ba7",
+      "bytes": 22068
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/inputs/supplemental_retrieval.json",
+      "sha256": "e37472e838f329cd07eabf787704ebb7c1a7021d64c99e84bf787121b5b43513",
+      "bytes": 4299
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/inputs/vi/anchors/PROOFS.md",
+      "sha256": "869324bca0bd559b64f399882448b026008ac86bbb3acd33fd12a8a332ee91a2",
+      "bytes": 30350
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/inputs/vi/anchors/anchor_models.json",
+      "sha256": "b2eb71f747d9f1ce567986552c8a79bfbd82f7253f55b9e3bab766a69dde2b7e",
+      "bytes": 172545
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/inputs/vi/anchors/anchor_models6.py",
+      "sha256": "d49ce3762dc82159016d0d54e1a63a6bfa77b8f900e5733ce44c1494e63c1c25",
+      "bytes": 23392
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/inputs/vi/anchors/recovery_models.json",
+      "sha256": "1ae3fd5f6e1995edff59a83e707958eeb38a7e1f3e55a0efb1bd60ba287bc54b",
+      "bytes": 6767
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/inputs/vi/closure/admissions.json",
+      "sha256": "2ba2b59a476fe21e3c9377cdac57c9456f2ce64215cbe80594365f15f5c7e38a",
+      "bytes": 698480
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/inputs/vi/closure/closure6.py",
+      "sha256": "d75db794ed2ab3958568900f93bf08c812aaeb5d1bec69e0f9f54c635f9bd542",
+      "bytes": 16435
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/inputs/vi/closure/verification_receipt.json",
+      "sha256": "bcae2321db0b9441694ec7dc3c185c764983c752a76efc84c0e8ffe270c6f875",
+      "bytes": 581
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/inputs/vi/coverage_delta.sqlite",
+      "sha256": "eb7ebc417f5f3cbf7983a06f8ca43aa1c093e4cd5417d1965a671eafc426b923",
+      "bytes": 6017024
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/inputs/vi/source_excerpt.sqlite",
+      "sha256": "44ae3f9fbfd9e6415a009df1333e06a4fc9e6a9557bb123d1d34531c74ad51d7",
+      "bytes": 1552384
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/inputs/vi/support_v5/arithmetic/anchor_specifications.json",
+      "sha256": "c306e349b3e427e37d9e487827d08f9b50ab9bebb5eb63c3c1a7aa04f522f8f8",
+      "bytes": 38187
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/inputs/vi/support_v5/arithmetic/seeds5.py",
+      "sha256": "873f77e51bf5a09535377a2757f9254db44f23cecf355a3238b36d7334c47e3d",
+      "bytes": 15250
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/src/check_delta.py",
+      "sha256": "bf76394f23ac6e004462d5a7f6596cb43aa3843c02ef73b15cb0316ad4837a7b",
+      "bytes": 6946
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/src/egf_sources.py",
+      "sha256": "13147abb01325544e5c8c19b38839486a30a160406e9f0d8a9c11ed0a0b5af19",
+      "bytes": 5353
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/src/expressions.py",
+      "sha256": "a43a9519caef182ed39e08a0461119f284923945d4e5fca288761344d3f8b6ba",
+      "bytes": 11794
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/src/finite_sums.py",
+      "sha256": "c511092c6d5aae00caec4a23b28a3fb3bb6654911f775327756efa350bdb8a85",
+      "bytes": 3652
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/src/independent_math.py",
+      "sha256": "aac6ed3acecfa30e9b39b80bc68e0c870e54ad7ed4ad9afa4859fe29b59f62e8",
+      "bytes": 11536
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/src/rational_sources.py",
+      "sha256": "822d6d1f2534e76246710cdd2ac2e94f8186d2eb54b0b46e9f9fdc5943e569db",
+      "bytes": 2998
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/src/recurrences.py",
+      "sha256": "cb174c2b2cbef0cf6ddfb2e42f864ff25a73172e2529d013eec4c65a2ae6c1dd",
+      "bytes": 2488
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/src/scan.py",
+      "sha256": "373343bef4ef69b6cf2530d53028da79edc897c51020f0acb9e2178269d5ab90",
+      "bytes": 14889
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/src/seeds.py",
+      "sha256": "466e6e74502fe0ae5150d0c75ab8e808213bdfbfc8caa8ca7bc788eb8378bbbf",
+      "bytes": 3395
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/src/source_context.py",
+      "sha256": "4f68e4feb2f1621b2726849b04a738df18f1400d0c1937e193b47ceb12250932",
+      "bytes": 720
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/src/validate_full_run.py",
+      "sha256": "ccf9b733e1fc98a1aace7275d3d25fd4cfb209e30e95b34864b8b35eed9626b5",
+      "bytes": 4012
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/src/validate_run.py",
+      "sha256": "e4fd0e1f7beb299b0f17698e837df3d902fc90d2895e898e235ecd80f83b344c",
+      "bytes": 972
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/src/verify_package.py",
+      "sha256": "8cd66f722059ddb32d7e0c409594c640d8cad0fe6b58c43fbcb6b56ad8a2990a",
+      "bytes": 727
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/tests/test_compilers.py",
+      "sha256": "7f087d2c51c73933f1d725ba141b28a233610316e1091a5a25a7cd33103d557f",
+      "bytes": 5210
+    }
+  ],
+  "command": "python -B src/validate_full_run.py --base PREDECESSOR --out OUTPUT --source-rows PROJECTION --database DATABASE --prior-data KCE01_DATA",
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "SymPy",
+      "version": "1.14.0"
+    }
+  ]
+}
