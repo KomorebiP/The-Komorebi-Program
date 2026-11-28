@@ -1,0 +1,39 @@
+{
+  "lanes": 4,
+  "models": 41013,
+  "denominator_groups": 10293,
+  "radical_groups": 9001,
+  "divisibility_checks": 105214,
+  "divisibility_edges": 77168,
+  "counts": {
+    "constant_tail": 120029991,
+    "constant_full": 88862935,
+    "polynomial_tail": 325295546,
+    "polynomial_full": 271056776
+  },
+  "factored_39870_recount": {
+    "constant_tail": 118922175,
+    "constant_full": 88121825,
+    "polynomial_tail": 318875127,
+    "polynomial_full": 265514853
+  },
+  "noncausal_extra": {
+    "constant_tail": 29444721,
+    "constant_full": 21432739,
+    "polynomial_tail": 72614883,
+    "polynomial_full": 59679928
+  },
+  "factored_noncausal_extra": {
+    "constant_tail": 29042243,
+    "constant_full": 21214101,
+    "polynomial_tail": 68075664,
+    "polynomial_full": 55760692
+  },
+  "causal_union": {
+    "constant_tail": 1389332587,
+    "constant_full": 1381320605,
+    "polynomial_tail": 1432502749,
+    "polynomial_full": 1419567794
+  },
+  "elapsed": 11.55731156100046
+}

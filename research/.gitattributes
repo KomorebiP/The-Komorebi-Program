@@ -1,3 +1,4 @@
 # Preserve the hash-bound restored-source coverage edition without changing
 # the root attributes file retained by earlier publication receipts.
 sequence-coverage-2026-11-28/** -text !eol -whitespace
+sequence-federation-2026-11-28/** -text !eol -whitespace

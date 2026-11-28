@@ -1,0 +1,44 @@
+{
+  "run": {
+    "started_at": "2026-11-28T18:05:29.117146+00:00",
+    "runtime_seconds": 0.75,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 60.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "software": [
+    {
+      "name": "runner-python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    }
+  ],
+  "original_local_manifest_sha256": "45401f813c15e53cabbbc0ae626058c204bdf75051b464c34b7bccb05a761951",
+  "note": "Public projection omits machine paths; original local run manifest is retained."
+}
