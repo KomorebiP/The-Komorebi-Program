@@ -14,8 +14,11 @@ def read_rows(p):return [json.loads(v) for v in p.read_text(encoding='utf-8').sp
 def load(root):
     folder=root/EDITION
     manifest=json.loads((folder/'MANIFEST_SHA256.json').read_bytes())
-    for name,digest in manifest.items():
-        if sha((folder/name).read_bytes())!=digest:raise ValueError('Coverage snapshot changed: '+name)
+    for row in manifest['files']:
+        name=row['path'];target=(folder/name).resolve()
+        if not target.is_relative_to(folder.resolve()) or not target.is_file():raise ValueError('Unsafe coverage inventory path: '+name)
+        raw=target.read_bytes()
+        if len(raw)!=row['size_bytes'] or sha(raw)!=row['sha256']:raise ValueError('Coverage snapshot changed: '+name)
     s=json.loads((folder/'STATUS.json').read_bytes())
     data=folder/'data'
     models=read_rows(data/'models.jsonl');sources={r['id']:r for r in read_rows(data/'sources.jsonl')}
