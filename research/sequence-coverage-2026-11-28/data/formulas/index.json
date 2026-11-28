@@ -1,0 +1,5 @@
+{
+  "formula_declarations": "../models.jsonl",
+  "verbatim_sources": "../sources.jsonl",
+  "counts_are_distinct_labels": true
+}

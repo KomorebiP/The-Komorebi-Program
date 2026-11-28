@@ -1,0 +1,11 @@
+{
+  "excluded_pilot_ids": [
+    "A257956",
+    "A272266",
+    "A272267",
+    "A272398"
+  ],
+  "evidence": "explicit conjecture scopes",
+  "pilot_total": 849,
+  "accepted_total": 845
+}

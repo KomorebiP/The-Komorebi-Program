@@ -74,6 +74,7 @@ def site_navigation(page):
                   ('Worked examples', 'collection/HAND_WORKED_EXAMPLES.html')]),
         ('Look up', [('Claims', 'claims.html'),
                      ('Sequence library', 'sequence-library.html'),
+                     ('Sequence coverage', 'sequence-coverage.html'),
                      ('Inspect Lean', 'lean/index.html'),
                      ('Notation', 'notation.html')]),
         ('Use', [('Signal laboratory', 'signal-lab.html'),
@@ -786,6 +787,8 @@ class Site:
         sequence_atlas = build_sequence_atlas(self)
         from graph_formula_atlas import build as build_graph_formula_atlas
         graph_formula_atlas = build_graph_formula_atlas(self)
+        from sequence_coverage import build as build_sequence_coverage
+        sequence_coverage = build_sequence_coverage(self)
         from jspace_lab import build as build_jspace_lab
         jspace_lab = build_jspace_lab(self)
         self.indexes()
@@ -810,6 +813,7 @@ class Site:
         result['chemistry_responses'] = chemistry_responses
         result['sequence_atlas'] = sequence_atlas
         result['graph_formula_atlas'] = graph_formula_atlas
+        result['sequence_coverage'] = sequence_coverage
         result['search'] = self.search_summary
         result['discovery'] = discovery
         self.write('build-info.json',json.dumps(result,indent=2)+'\n')
