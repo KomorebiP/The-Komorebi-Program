@@ -1,0 +1,30 @@
+{
+  "checkpoint": "SINS-01",
+  "outcome": "implementation and finite assertion verified in the stated range",
+  "models_serialization_checked": 41013,
+  "ordered_test_cases": 1069,
+  "outcomes": {
+    "excluded": 288,
+    "certified": 778,
+    "unavailable": 3
+  },
+  "independent_series_positions": 9336,
+  "rejected_mutations": 1554,
+  "arithmetic": "JS BigInt producer; independent Python sparse integer polynomial identity and Fraction formal-series check",
+  "source_identity": "CONDITIONAL",
+  "scope": "1024 deterministic archived pairs with input degree <=64; six named endpoint cases; three large-model guard cases; 36 synthetic pairs. Not all model pairs.",
+  "new_oeis_labels": 0,
+  "evidence": "COMPUTATIONAL implementation checks plus EXACT fixed-model construction under stated assumptions",
+  "new_coverage_labels": 0,
+  "coverage_union": 89491,
+  "coverage_population": 401918,
+  "federated_collection_counts": {
+    "interactive": 2333,
+    "generalized": 46,
+    "graph": 537,
+    "coverage": 845,
+    "rational": 41013
+  },
+  "strongest_result": "Constructive causal regular-rational multiplier between two fixed aligned-local Q models when the valuation criterion admits it.",
+  "proof_review": "Same-agent argument and mathematical-prose self-review; no independent proof referee or Lean kernel claim."
+}

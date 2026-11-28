@@ -1,0 +1,7 @@
+{
+  "record_id": "SINS-01:transfers:index",
+  "description": "Only the 1069 bounded test cases are materialized; full census is unchanged",
+  "audit_result": "results/audit.json",
+  "witness_result": "results/witnesses.json",
+  "source_identity": "CONDITIONAL"
+}

@@ -24,6 +24,10 @@ class DeliveryTests(unittest.TestCase):
                  'documents/files/original/source.json': data, 'documents/files/original/book.pdf': source,
                  'notation/data/book.json': data, 'notation/reader/book.json': data,
                  'notation/search.json': data, 'search-index.json': data, 'side-reader-index.json': data,
+                 'sequence-models/data/00.json': data, 'sequence-models/discovery.json': data,
+                 'assets/sequence-library-data.json': data, 'assets/sequence-generalized-data.json': data,
+                 'assets/sequence-formulas.json': data, 'assets/sequence-formula-source.zip': b'exact sequence source archive',
+                 'downloads/komorebi-sequence-inspector-sins01.zip': b'exact model audit archive',
                  'downloads/book.zip': b'byte-identical archive'}
         bundle = dict(work='book', url='downloads/book.zip', archive_bytes=len(files['downloads/book.zip']),
                       archive_sha256=hashlib.sha256(files['downloads/book.zip']).hexdigest(), files=[{'path': 'book.pdf'}])
@@ -45,6 +49,8 @@ class DeliveryTests(unittest.TestCase):
             report = package(root, assets)
             manifest = verify(root, assets)
             self.assertTrue(report['byte_identity_verified'])
+            self.assertIn('sequence-models/data/00.json',manifest['files'])
+            self.assertIn('assets/sequence-formula-source.zip',manifest['files'])
             for path in ('documents/files/original/source.json', 'documents/files/original/book.pdf'):
                 self.assertEqual((root/path).read_bytes(), original[path])
             for path, record in manifest['files'].items():

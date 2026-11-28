@@ -2,6 +2,25 @@
 
 ## Unified entry and census scopes
 
+The shared finder searches five separate namespaces: 2,333 interactive records,
+46 generalized families, 537 graph/array formulas, 845 coverage admissions and
+41,013 rational model labels. It does not merge these counts into unique formulas.
+Rational models are indexed by A-number, offset and valuation; topic/name search
+uses the other collections. The established advanced interactive search remains
+available below for exact term matching and specialized filters.
+
+`tools/sequence_model_inspector.py` publishes exact decimal-string P/Q shards
+and `sequence-models/index.html`, including static pages usable without JavaScript.
+`?model=A000045#sh-model-panel` opens a model, and
+`?source=A000079&target=A000045#transfer-census` opens a causal pair. The browser
+constructs N/D and verifies N*P_source*Q_target=D*P_target*Q_source using BigInt.
+It retains archived offsets without aligning absolute OEIS indices. A witness
+is an exact fixed-model result over Q, with conditional OEIS source binding.
+Input degree, coefficient digits and operation counts are capped. A construction
+limit leaves the valuation criterion intact and is not a mathematical rejection.
+The independently checked finite scope and source packet are in
+`research/sequence-inspector-2026-11-28/`. The accepted coverage union is unchanged.
+
 Use `sequence-library.html` as the canonical entry point. Its shared navigation
 connects Overview, Find formulas, Transfers and congruences, Tools, and Proofs
 and downloads. All earlier sequence, graph, coverage and family routes remain
