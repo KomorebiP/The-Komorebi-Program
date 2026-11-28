@@ -1,5 +1,35 @@
 # Unified sequence and formula library
 
+## Unified entry and census scopes
+
+Use `sequence-library.html` as the canonical entry point. Its shared navigation
+connects Overview, Find formulas, Transfers and congruences, Tools, and Proofs
+and downloads. All earlier sequence, graph, coverage and family routes remain
+available. The global lookup menu has one Sequence Library entry.
+
+`tools/sequence_hub.py` renders the collection overview and census and adds a
+shared navigation outside original reading articles. `tools/sequence_library.py`
+retains the established interactive record search and calculators. The frozen
+inventory is `research/sequence-federation-2026-11-28/`; use a new edition for
+later census changes. Do not change the root attributes file or archived inputs.
+
+The 1,419,567,794 full-index and 1,432,502,749 tail counts are alternative scoped
+endpoint unions, not counts of unique formula records. Modulo 900 has 984,131,333
+causal endpoint pairs; 984,104,292 overlap its comparable rational causal class
+and 27,041 lie outside that class. No disjointness from the larger four-lane
+union is inferred. Different moduli and the 853,585,213 stable quotient count
+must not be summed. All source-label identities remain conditional.
+
+The browser pair lookup implements only the causal-rational criterion on the
+fixed 41,013-label aligned-local cohort. It does not decide all other transfer
+grammars. The downloadable packet contains source receipts, proofs, exact model
+inputs and the bounded counting audit. See its GAPS.md for unexecuted replays.
+
+Run `python -B -m unittest discover -s tools -p 'test_sequence_hub.py' -v` and the
+existing sequence/library reader checks before publication. Then verify the
+deployed revision, counts, all shared navigation targets, pair lookup, legacy
+search, mobile layouts, no-JavaScript access and archive hashes.
+
 `sequence-library.html` searches 2,333 local records: the original 38 KSEQ
 entries, 90 recovered KOM records, and 2,205 KFOR parameter records. It indexes
 7,126 recorded representations, including term formulas, finite sums,

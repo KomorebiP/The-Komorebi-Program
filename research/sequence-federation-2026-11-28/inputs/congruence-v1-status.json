@@ -1,0 +1,272 @@
+{
+  "author": "Komorebi P.",
+  "checkpoint": "CU1",
+  "date": "2026-11-27",
+  "exact_theorem_contracts": 7,
+  "new_lean_verification": false,
+  "corpus": {
+    "cohort": 41013,
+    "eligible": 41012,
+    "excluded_nonunit_denominator": 1,
+    "max_homogenization_degree": 19602,
+    "prime_power_cap": 256,
+    "distinct_mod2_local_rational_functions": 7144,
+    "equal_mod2_ordered_nonself_label_pairs": 65855588,
+    "equal_mod2_but_distinct_original_local_rational_functions_pairs": 65855540,
+    "causal_mod2_ordered_nonself_pairs": 1197643851,
+    "original_causal_same_cohort": 1359815336,
+    "causal_intersection_same_cohort": 1149863128,
+    "mod2_causal_only_pairs": 47780723,
+    "original_causal_only_pairs": 209952208,
+    "binomial_classification": {
+      "2": {
+        "yes": 20365,
+        "no": 20647
+      },
+      "4": {
+        "yes": 16971,
+        "no": 24041
+      },
+      "8": {
+        "yes": 15351,
+        "no": 25661
+      }
+    },
+    "mod2_degree_histogram": {
+      "-1": 4286,
+      "0": 4940,
+      "1": 4706,
+      "2": 2002,
+      "3": 1696,
+      "4": 698,
+      "5": 446,
+      "6": 327,
+      "7": 467,
+      "8": 192,
+      "9": 96,
+      "10": 61,
+      "11": 60,
+      "12": 33,
+      "13": 25,
+      "14": 17,
+      "15": 146,
+      "16": 21,
+      "17": 12,
+      "18": 2,
+      "19": 1,
+      "20": 5,
+      "21": 3,
+      "23": 1,
+      "25": 1,
+      "26": 2,
+      "28": 1,
+      "29": 4,
+      "30": 1,
+      "31": 35,
+      "32": 2,
+      "33": 2,
+      "34": 1,
+      "35": 1,
+      "36": 1,
+      "37": 1,
+      "38": 1,
+      "39": 1,
+      "40": 1,
+      "41": 1,
+      "42": 1,
+      "43": 1,
+      "44": 1,
+      "45": 1,
+      "46": 1,
+      "47": 1,
+      "48": 1,
+      "49": 1,
+      "50": 1,
+      "51": 1,
+      "52": 1,
+      "53": 1,
+      "54": 1,
+      "55": 1,
+      "56": 1,
+      "57": 1,
+      "58": 1,
+      "59": 1,
+      "60": 1,
+      "61": 1,
+      "62": 1,
+      "63": 5,
+      "64": 2,
+      "65": 1,
+      "66": 1,
+      "67": 1,
+      "68": 1,
+      "69": 1,
+      "70": 1,
+      "71": 1,
+      "72": 1,
+      "73": 1,
+      "74": 1,
+      "75": 1,
+      "76": 1,
+      "77": 1,
+      "78": 1,
+      "79": 1,
+      "80": 1,
+      "81": 1,
+      "82": 1,
+      "83": 1,
+      "84": 1,
+      "85": 1,
+      "86": 1,
+      "87": 1,
+      "88": 1,
+      "89": 1,
+      "90": 1,
+      "91": 1,
+      "92": 1,
+      "93": 1,
+      "94": 1,
+      "95": 1,
+      "96": 1,
+      "97": 1,
+      "98": 1,
+      "99": 1,
+      "100": 1,
+      "128": 1,
+      "255": 1
+    },
+    "largest_mod2_classes": [
+      {
+        "num_hex": "1",
+        "den_hex": "3",
+        "labels": 4940
+      },
+      {
+        "num_hex": "0",
+        "den_hex": "1",
+        "labels": 4286
+      },
+      {
+        "num_hex": "1",
+        "den_hex": "1",
+        "labels": 2772
+      },
+      {
+        "num_hex": "1",
+        "den_hex": "5",
+        "labels": 2447
+      },
+      {
+        "num_hex": "2",
+        "den_hex": "5",
+        "labels": 2259
+      },
+      {
+        "num_hex": "3",
+        "den_hex": "1",
+        "labels": 1013
+      },
+      {
+        "num_hex": "1",
+        "den_hex": "f",
+        "labels": 726
+      },
+      {
+        "num_hex": "2",
+        "den_hex": "3",
+        "labels": 666
+      },
+      {
+        "num_hex": "2",
+        "den_hex": "f",
+        "labels": 581
+      },
+      {
+        "num_hex": "1",
+        "den_hex": "7",
+        "labels": 535
+      }
+    ],
+    "hidden_lift_examples": {
+      "hidden_mod4": {
+        "label": 42,
+        "P": [
+          1
+        ],
+        "Q": [
+          1,
+          -11,
+          10
+        ],
+        "mod2_degree": 0,
+        "failure": {
+          "ok": false,
+          "failure_digit": 1,
+          "residual_numerator": [
+            0,
+            1
+          ],
+          "mod_p_remainder": [
+            1
+          ],
+          "digits": [
+            [
+              1
+            ]
+          ]
+        }
+      },
+      "hidden_mod8": {
+        "label": 42,
+        "P": [
+          1
+        ],
+        "Q": [
+          1,
+          -11,
+          10
+        ],
+        "mod2_degree": 0,
+        "failure": {
+          "ok": false,
+          "failure_digit": 1,
+          "residual_numerator": [
+            0,
+            1
+          ],
+          "mod_p_remainder": [
+            1
+          ],
+          "digits": [
+            [
+              1
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "equivalence": {
+    "2": {
+      "distinct_local_modular_models": 7144,
+      "equal_ordered_nonself_pairs": 65855588,
+      "equal_pairs_distinct_original_models": 65855540
+    },
+    "4": {
+      "distinct_local_modular_models": 16345,
+      "equal_ordered_nonself_pairs": 8221968,
+      "equal_pairs_distinct_original_models": 8221920
+    },
+    "8": {
+      "distinct_local_modular_models": 24832,
+      "equal_ordered_nonself_pairs": 1578866,
+      "equal_pairs_distinct_original_models": 1578818
+    }
+  },
+  "verification_assertion_events": {
+    "mathematical_fixtures": 19313,
+    "digit_and_registry_checks": 42415
+  },
+  "source_binding": "CONDITIONAL",
+  "new_integer_coverage_claim": null
+}

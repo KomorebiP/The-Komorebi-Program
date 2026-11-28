@@ -1,0 +1,157 @@
+{
+  "canonical": {
+    "labels": 41013,
+    "canonical_aligned_local_gfs": 40989,
+    "canonical_offset_and_local_gfs": 41008,
+    "shape_classes_nonzero": 37821,
+    "zero_labels": 1,
+    "equal_gf_label_pairs": 48,
+    "nonzero_constant_label_pairs": 19190,
+    "nonzero_causal_monomial_label_pairs": 22350,
+    "causal_rational_label_pairs": 1359887866,
+    "canonical_causal_rational_pairs": 1358283713,
+    "canonical_nonzero_constant_pairs": 19080,
+    "canonical_nonzero_causal_monomial_pairs": 22226,
+    "valuation_histogram": {
+      "None": 1,
+      "0": 31519,
+      "1": 6344,
+      "2": 1916,
+      "3": 530,
+      "4": 335,
+      "5": 151,
+      "6": 83,
+      "8": 34,
+      "7": 47,
+      "9": 18,
+      "10": 15,
+      "12": 7,
+      "11": 7,
+      "15": 1,
+      "13": 2,
+      "30": 1,
+      "18": 1,
+      "14": 1
+    },
+    "canonical_valuation_histogram": {
+      "0": 31500,
+      "1": 6341,
+      "7": 47,
+      "6": 83,
+      "8": 34,
+      "2": 1915,
+      "3": 529,
+      "4": 335,
+      "5": 151,
+      "18": 1,
+      "10": 15,
+      "12": 7,
+      "9": 18,
+      "11": 7,
+      "13": 2,
+      "None": 1,
+      "15": 1,
+      "14": 1,
+      "30": 1
+    }
+  },
+  "dyadic": {
+    "label_pairs": {
+      "population": 41013,
+      "profiles": 280,
+      "membership_masks": {
+        "0": 322137290,
+        "1": 70843465,
+        "2": 0,
+        "3": 27090828,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 1261953573
+      },
+      "individual": {
+        "1": 1359887866,
+        "2": 1289044401,
+        "4": 1261953573
+      },
+      "union": 1359887866,
+      "outside": 322137290
+    },
+    "canonical_pairs": {
+      "population": 40989,
+      "profiles": 280,
+      "membership_masks": {
+        "0": 321773419,
+        "1": 70800606,
+        "2": 0,
+        "3": 27075051,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 1260408056
+      },
+      "individual": {
+        "1": 1358283713,
+        "2": 1287483107,
+        "4": 1260408056
+      },
+      "union": 1358283713,
+      "outside": 321773419
+    }
+  },
+  "old_exact_bindings": 40717,
+  "new_reductions": 296,
+  "scope": "Q, aligned local indices, fixed endpoint models; source semantic binding conditional",
+  "canonical_fallbacks": [
+    [
+      129,
+      145,
+      "ImportError"
+    ],
+    [
+      93,
+      113,
+      "ImportError"
+    ],
+    [
+      144,
+      148,
+      "ImportError"
+    ],
+    [
+      417,
+      449,
+      "ImportError"
+    ],
+    [
+      160,
+      190,
+      "ImportError"
+    ],
+    [
+      107,
+      136,
+      "ImportError"
+    ],
+    [
+      134,
+      163,
+      "ImportError"
+    ],
+    [
+      134,
+      163,
+      "ImportError"
+    ],
+    [
+      79,
+      101,
+      "ImportError"
+    ],
+    [
+      139,
+      176,
+      "ImportError"
+    ]
+  ]
+}
