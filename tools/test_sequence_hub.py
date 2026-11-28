@@ -1,9 +1,12 @@
-import json,pathlib,shutil,tempfile,unittest
+import json,pathlib,shutil,tempfile,unittest,subprocess,sys
 from sequence_hub import load,build,navigation,add_navigation,EDITION,overview,census,tools_and_sources
 from graph_formula_atlas import PreviewSite
 from check_reader_site import Page
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 class SequenceHubTests(unittest.TestCase):
+    def test_navigation_import_needs_only_standard_library(self):
+        code="import sys; sys.path.insert(0,'tools'); from sequence_hub import navigation,render_source; assert 'transfer-census' in navigation('sequence-library.html'); assert '<h2>' in render_source('# Source title')"
+        subprocess.run([sys.executable,'-S','-B','-c',code],cwd=ROOT,check=True,capture_output=True,text=True)
     def test_scoped_counts_and_generated_structure(self):
         folder,d=load(ROOT)
         self.assertEqual(d['full_transfer_union'],1419567794)

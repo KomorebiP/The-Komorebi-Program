@@ -1,11 +1,22 @@
 """One front door for sequence tools and scoped inventories. Author: Komorebi P."""
 import hashlib,html,json,posixpath,re,shutil,zipfile
 from pathlib import Path
-import markdown
 EDITION='research/sequence-federation-2026-11-28'
 ARCHIVE='downloads/komorebi-sequence-library-federation-shub01.zip'
 SECTIONS=[('Overview','collections'),('Find formulas','library-search'),('Transfers & congruences','transfer-census'),('Tools','sequence-tools'),('Proofs & downloads','sequence-sources')]
 e=lambda x:html.escape(str(x),quote=True)
+def render_source(text):
+    """Preserve the source's headings, paragraphs and code without a dependency."""
+    def inline(s):return re.sub(r'`([^`]+)`',r'<code>\1</code>',e(s))
+    out=[]
+    for block in re.split(r'\n\s*\n',text.strip()):
+        lines=block.splitlines();heading=re.match(r'^(#{1,6})\s+(.*)',lines[0])
+        if heading:
+            level=min(6,len(heading[1])+1);out.append('<h'+str(level)+'>'+inline(heading[2])+'</h'+str(level)+'>')
+            if len(lines)>1:out.append('<p>'+inline(' '.join(lines[1:]))+'</p>')
+        elif block.startswith('```') or block.startswith('    '):out.append('<pre class="sh-source-text">'+e(block)+'</pre>')
+        else:out.append('<p>'+inline(' '.join(lines))+'</p>')
+    return ''.join(out)
 def load(root):
     folder=root/EDITION
     for row in json.loads((folder/'MANIFEST_SHA256.json').read_bytes())['files']:
@@ -52,8 +63,7 @@ def build(site):
     site.write('sequence-federation/archive.json',json.dumps(archive))
     body='<h1>Sequence federation: counting proofs and source scopes</h1><p><a href="../sequence-library.html#transfer-census">Back to the Sequence Library census</a></p>'
     for name in ('PROOFS.md','GAPS.md','inputs/round2-proofs.md','inputs/congruence-v2-proofs.md','inputs/congruence-v3-proofs.md'):
-        rendered=markdown.markdown((folder/name).read_text(encoding='utf-8'),extensions=['fenced_code','tables'])
-        rendered=re.sub(r'<(/?)h([1-6])([^>]*)>',lambda m:'<'+m[1]+'h'+str(min(6,int(m[2])+1))+m[3]+'>',rendered);body+='<article>'+rendered+'</article>'
+        body+='<article>'+render_source((folder/name).read_text(encoding='utf-8'))+'</article>'
     site.page('sequence-federation/proofs.html','Sequence federation proofs and scopes',body)
     site.search.append(dict(title='Sequence transfer and congruence census',group='Collection',kind='Examples',url='sequence-library.html#transfer-census',text='1,419,567,794 full-index rational transfer endpoint pairs; 984,131,333 causal pairs modulo 900. Scoped counts, overlap and causal model lookup.',work_ids=[]))
     return dict(full_transfer_union=d['full_transfer_union'],tail_transfer_union=d['tail_transfer_union'],cohort_labels=d['cohort_labels'],moduli=len(d['modular']),coverage_labels=d['coverage_labels'],archive=archive)
