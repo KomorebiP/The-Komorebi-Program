@@ -20,6 +20,9 @@ Input degree, coefficient digits and operation counts are capped. A construction
 limit leaves the valuation criterion intact and is not a mathematical rejection.
 The independently checked finite scope and source packet are in
 `research/sequence-inspector-2026-11-28/`. The accepted coverage union is unchanged.
+The maintained renderer explicitly calls P=0 the zero polynomial. Its historical
+snapshot in the sealed packet used a degree-0 display convention for that case;
+the coefficient data, exact witness producer and accepted audit are unchanged.
 
 Use `sequence-library.html` as the canonical entry point. Its shared navigation
 connects Overview, Find formulas, Transfers and congruences, Tools, and Proofs
