@@ -1,0 +1,210 @@
+{
+  "prime_powers": {
+    "2": {
+      "modulus": 2,
+      "eligible": 41012,
+      "principal_ideal_classes": 19,
+      "class_edges_including_self": 190,
+      "causal_pairs": 1197643851,
+      "reversible_pairs": 713344570,
+      "integer_causal_same_cohort": 1359815336,
+      "intersection_integer_causal": 1149863128,
+      "modular_only": 47780723,
+      "integer_only": 209952208,
+      "zero_labels": 4286
+    },
+    "4": {
+      "modulus": 4,
+      "eligible": 41012,
+      "principal_ideal_classes": 154,
+      "class_edges_including_self": 4083,
+      "causal_pairs": 1144975062,
+      "reversible_pairs": 676732288,
+      "integer_causal_same_cohort": 1359815336,
+      "intersection_integer_causal": 1124043007,
+      "modular_only": 20932055,
+      "integer_only": 235772329,
+      "zero_labels": 1737
+    },
+    "8": {
+      "modulus": 8,
+      "eligible": 41012,
+      "principal_ideal_classes": 427,
+      "class_edges_including_self": 18161,
+      "causal_pairs": 1119283044,
+      "reversible_pairs": 664916390,
+      "integer_causal_same_cohort": 1359815336,
+      "intersection_integer_causal": 1109199629,
+      "modular_only": 10083415,
+      "integer_only": 250615707,
+      "zero_labels": 854
+    },
+    "16": {
+      "modulus": 16,
+      "eligible": 41012,
+      "principal_ideal_classes": 790,
+      "class_edges_including_self": 43424,
+      "causal_pairs": 1106693335,
+      "reversible_pairs": 660649050,
+      "integer_causal_same_cohort": 1359815336,
+      "intersection_integer_causal": 1101308237,
+      "modular_only": 5385098,
+      "integer_only": 258507099,
+      "zero_labels": 448
+    },
+    "3": {
+      "modulus": 3,
+      "eligible": 41013,
+      "principal_ideal_classes": 19,
+      "class_edges_including_self": 190,
+      "causal_pairs": 1251420605,
+      "reversible_pairs": 820816054,
+      "integer_causal_same_cohort": 1359887866,
+      "intersection_integer_causal": 1221079659,
+      "modular_only": 30340946,
+      "integer_only": 138808207,
+      "zero_labels": 1917
+    },
+    "9": {
+      "modulus": 9,
+      "eligible": 41013,
+      "principal_ideal_classes": 181,
+      "class_edges_including_self": 5694,
+      "causal_pairs": 1209339701,
+      "reversible_pairs": 792303148,
+      "integer_causal_same_cohort": 1359887866,
+      "intersection_integer_causal": 1201245541,
+      "modular_only": 8094160,
+      "integer_only": 158642325,
+      "zero_labels": 514
+    },
+    "27": {
+      "modulus": 27,
+      "eligible": 41013,
+      "principal_ideal_classes": 501,
+      "class_edges_including_self": 24194,
+      "causal_pairs": 1195127082,
+      "reversible_pairs": 786833016,
+      "integer_causal_same_cohort": 1359887866,
+      "intersection_integer_causal": 1191985041,
+      "modular_only": 3142041,
+      "integer_only": 167902825,
+      "zero_labels": 186
+    },
+    "5": {
+      "modulus": 5,
+      "eligible": 41013,
+      "principal_ideal_classes": 19,
+      "class_edges_including_self": 190,
+      "causal_pairs": 1305195009,
+      "reversible_pairs": 928364862,
+      "integer_causal_same_cohort": 1359887866,
+      "intersection_integer_causal": 1290124438,
+      "modular_only": 15070571,
+      "integer_only": 69763428,
+      "zero_labels": 662
+    },
+    "25": {
+      "modulus": 25,
+      "eligible": 41013,
+      "principal_ideal_classes": 181,
+      "class_edges_including_self": 6721,
+      "causal_pairs": 1282115389,
+      "reversible_pairs": 911027470,
+      "integer_causal_same_cohort": 1359887866,
+      "intersection_integer_causal": 1279677065,
+      "modular_only": 2438324,
+      "integer_only": 80210801,
+      "zero_labels": 98
+    },
+    "7": {
+      "modulus": 7,
+      "eligible": 41013,
+      "principal_ideal_classes": 19,
+      "class_edges_including_self": 190,
+      "causal_pairs": 1326941871,
+      "reversible_pairs": 971858586,
+      "integer_causal_same_cohort": 1359887866,
+      "intersection_integer_causal": 1317939221,
+      "modular_only": 9002650,
+      "integer_only": 41948645,
+      "zero_labels": 301
+    }
+  },
+  "composites": {
+    "6": {
+      "factors": [
+        2,
+        3
+      ],
+      "eligible": 41012,
+      "joint_ideal_classes": 126,
+      "causal_pairs": 1071607793,
+      "reversible_pairs": 550359096,
+      "intersection_integer_causal": 1060527157,
+      "modular_only": 11080636
+    },
+    "12": {
+      "factors": [
+        4,
+        3
+      ],
+      "eligible": 41012,
+      "joint_ideal_classes": 402,
+      "causal_pairs": 1043316790,
+      "reversible_pairs": 541459458,
+      "intersection_integer_causal": 1038222582,
+      "modular_only": 5094208
+    },
+    "72": {
+      "factors": [
+        8,
+        9
+      ],
+      "eligible": 41012,
+      "joint_ideal_classes": 1155,
+      "causal_pairs": 1011865684,
+      "reversible_pairs": 536010870,
+      "intersection_integer_causal": 1010901612,
+      "modular_only": 964072
+    },
+    "432": {
+      "factors": [
+        16,
+        27
+      ],
+      "eligible": 41012,
+      "joint_ideal_classes": 1963,
+      "causal_pairs": 998368476,
+      "reversible_pairs": 534490876,
+      "intersection_integer_causal": 997922648,
+      "modular_only": 445828
+    },
+    "30": {
+      "factors": [
+        2,
+        3,
+        5
+      ],
+      "eligible": 41012,
+      "joint_ideal_classes": 374,
+      "causal_pairs": 1026953298,
+      "reversible_pairs": 500991564,
+      "intersection_integer_causal": 1025182598,
+      "modular_only": 1770700
+    },
+    "900": {
+      "factors": [
+        4,
+        9,
+        25
+      ],
+      "eligible": 41012,
+      "joint_ideal_classes": 1425,
+      "causal_pairs": 984131333,
+      "reversible_pairs": 493822738,
+      "intersection_integer_causal": 984104292,
+      "modular_only": 27041
+    }
+  }
+}

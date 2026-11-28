@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "assertion_tested": "Pinned inputs, exact cohort and canonical-object cardinalities, independent causal count, union arithmetic and per-modulus overlap arithmetic.",
+  "models": 41013,
+  "modular_receipts": 16,
+  "causal_pairs": 1359887866,
+  "full_union": 1419567794,
+  "tail_union": 1432502749,
+  "scope_limit": "Recomputed model distinctness, valuations and causal count; checked archived union arithmetic and modular intersection identities. Polynomial-lane and modular ideal incidence were not rerun.",
+  "checkpoint": "SHUB-01",
+  "source_identity": "CONDITIONAL",
+  "new_oeis_labels": 0
+}

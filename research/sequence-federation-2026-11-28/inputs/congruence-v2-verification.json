@@ -1,0 +1,16 @@
+{
+  "assertion_events": 13294,
+  "counts": {
+    "random_monic_nilindex": 576,
+    "repeated_root_exact": 392,
+    "dyadic_closed": 56,
+    "independent_truncated_transfer": 10913,
+    "signature_constructive_agreement": 1200,
+    "CRT_planted_transfer": 100,
+    "stable_local_bezout_obstruction": 24,
+    "stable_local_content_obstruction": 12,
+    "stable_local_positive": 12,
+    "census_monotonicity": 3,
+    "CRT_census_upper_bound": 6
+  }
+}

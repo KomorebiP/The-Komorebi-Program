@@ -1,0 +1,1 @@
+The first runner launcher failed before experiment launch because its scripts directory was not on sys.path (ModuleNotFoundError: validate_manifest). The corrected launcher completed the bounded run. The earlier direct audit was a pilot; validation_v1 is the bounded acceptance record.

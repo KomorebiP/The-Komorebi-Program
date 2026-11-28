@@ -230,9 +230,11 @@ Realization Calculus develops the mathematics of decomposition, transfer, refine
 
 [Open the reading website](https://KomorebiP.github.io/The-Komorebi-Program/).
 
-[Sequence coverage](https://KomorebiP.github.io/The-Komorebi-Program/sequence-coverage.html):
-89,491 distinct labels in the fixed 401,918-label population, including 717 new
-source-conditional admissions. [Proofs, exact records and reproduction scope](research/sequence-coverage-2026-11-28/README.md).
+[Sequence Library](https://KomorebiP.github.io/The-Komorebi-Program/sequence-library.html):
+one entry for formulas, transfers, congruences, tools and coverage. The archived
+research includes 1,419,567,794 full-index transfer endpoint pairs and 984,131,333
+causal pairs modulo 900, with overlapping scopes. Coverage is 89,491/401,918 labels.
+[Counting units, proofs and source receipts](research/sequence-federation-2026-11-28/README.md).
 
 ## Future Developments
 

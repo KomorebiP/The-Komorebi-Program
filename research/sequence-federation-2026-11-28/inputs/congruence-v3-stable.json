@@ -1,0 +1,19 @@
+{
+  "eligible": 41012,
+  "excluded": [
+    114969
+  ],
+  "signature_classes_nonzero": 11502,
+  "original_factorized_bad_primitives": 9828,
+  "original_unfactored_bad_primitives": 50,
+  "known_factor_dictionary": 9504,
+  "modular_divisibility_checks": 56404,
+  "exact_division_checks": 0,
+  "remaining_nonunit_residual_classes": 50,
+  "residual_gcd_checks": 1165,
+  "deferred_residual_comparisons": 0,
+  "ordered_nonself_stable_lower_bound": 853585213,
+  "ordered_nonself_stable_upper_bound": 853585213,
+  "exact": true,
+  "elapsed_seconds": 12.83
+}
