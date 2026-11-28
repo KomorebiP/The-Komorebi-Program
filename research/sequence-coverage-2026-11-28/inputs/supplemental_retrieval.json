@@ -1,0 +1,70 @@
+{
+  "retrieved_utc": "2026-11-27",
+  "network_justification": "234606 original labels lack carried source windows; recovery of exact historical source inputs is necessary for a larger source-bound coverage expansion.",
+  "working_release": {
+    "url": "https://github.com/KomorebiP/The-Komorebi-Program/releases/tag/sequence-v2-2026-11-25",
+    "asset": {
+      "url": "https://api.github.com/repos/KomorebiP/The-Komorebi-Program/releases/assets/793524967",
+      "id": 793524967,
+      "node_id": "RA_kwDOU_vmjM4vTDrn",
+      "name": "Komorebi_Sequence_v2_Working.zip",
+      "label": "",
+      "uploader": {
+        "login": "KomorebiP",
+        "id": 52508850,
+        "node_id": "MDQ6VXNlcjUyNTA4ODUw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/52508850?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/KomorebiP",
+        "html_url": "https://github.com/KomorebiP",
+        "followers_url": "https://api.github.com/users/KomorebiP/followers",
+        "following_url": "https://api.github.com/users/KomorebiP/following{/other_user}",
+        "gists_url": "https://api.github.com/users/KomorebiP/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/KomorebiP/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/KomorebiP/subscriptions",
+        "organizations_url": "https://api.github.com/users/KomorebiP/orgs",
+        "repos_url": "https://api.github.com/users/KomorebiP/repos",
+        "events_url": "https://api.github.com/users/KomorebiP/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/KomorebiP/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 31360513,
+      "digest": "sha256:1c2da1fc36d3897a1d6a0a1c4a360861c24bee7ae8191ad25a013de22bad9cfe",
+      "download_count": 4,
+      "created_at": "2026-11-25T23:18:16Z",
+      "updated_at": "2026-11-25T23:18:18Z",
+      "browser_download_url": "https://github.com/KomorebiP/The-Komorebi-Program/releases/download/sequence-v2-2026-11-25/Komorebi_Sequence_v2_Working.zip"
+    },
+    "local_path": "downloads/Komorebi_Sequence_v2_Working.zip",
+    "verified_sha256": "1c2da1fc36d3897a1d6a0a1c4a360861c24bee7ae8191ad25a013de22bad9cfe",
+    "verified_bytes": 31360513,
+    "zip_members": 315,
+    "zip_crc": "PASS",
+    "payload_hashes": 314,
+    "catalogue_hashes": 5
+  },
+  "complete_continuation": {
+    "library_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-f3a18a4d0a788191a87d7d0124328f0f_2dd7de0c36a48191b001975922940e59&account_id=personal",
+    "local_path": "downloads/Komorebi_Sequence_Research_Complete_Continuation_2026-11-25.zip",
+    "verified_sha256": "4ec2a1d729ac3d9f7ab0fa76e399ff5c1f8ceca5f06dbd6eda3ba8e57ad7646b",
+    "verified_bytes": 164612181,
+    "zip_members": 113,
+    "payload_hashes": 112,
+    "zip_crc": "PASS"
+  },
+  "stage22_lead": {
+    "name": "Komorebi_OEIS_Proof_Automation_Stage22_2026-11-24.zip",
+    "library_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-6ccc57d44a0881918798ee26ff924439_2dd7de0c36a48191b001975922940e59&account_id=personal",
+    "status": "FOUND_REFERENCE_NOT_DOWNLOADED",
+    "expected_sha256": "63862266feafba66b8ca0973d1b8fe87548c6c8ef245b11226aae6482e007a9e",
+    "expected_bytes": 156679140,
+    "hash_authority": "Komorebi_Sequence_v2_Working/history/consolidation_v1/SOURCE_INDEX.json, itself verified by the 314-member release manifest"
+  },
+  "browser_end": "Computer Use stopped because it could not determine the current browser URL on Windows with enough confidence to enforce policy. No further browser actions taken.",
+  "ui_error": "A browser focus error sent the older complete-continuation Library URL as a message in the prior research chat. This was disclosed during the session; no intentional request was sent to generate new research.",
+  "note": "An intermediate extraction of identically named Stage 21 transfer databases flattened their parent paths and overwrote disposable extracted copies. Those copies were never used as coverage inputs. The original nested ZIP bytes remain intact."
+}
