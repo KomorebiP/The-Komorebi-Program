@@ -74,7 +74,6 @@ def site_navigation(page):
                   ('Worked examples', 'collection/HAND_WORKED_EXAMPLES.html')]),
         ('Look up', [('Claims', 'claims.html'),
                      ('Sequence library', 'sequence-library.html'),
-                     ('Sequence coverage', 'sequence-coverage.html'),
                      ('Inspect Lean', 'lean/index.html'),
                      ('Notation', 'notation.html')]),
         ('Use', [('Signal laboratory', 'signal-lab.html'),
@@ -306,6 +305,8 @@ class Site:
     def page(self,path,title,body,source=None):
         esc=html.escape
         from smith_chart_unified import ALIASES as smith_aliases
+        from sequence_hub import add_navigation
+        body=add_navigation(self,path,body)
         from reading_list import enhance, saveable
         body=enhance(self,path,title,body)
         reading_list_assets=''
@@ -783,6 +784,8 @@ class Site:
         chemistry_lab = build_chemistry_lab(self)
         from chemistry_responses import build as build_chemistry_responses
         chemistry_responses = build_chemistry_responses(self)
+        from sequence_hub import build as build_sequence_hub
+        sequence_hub=build_sequence_hub(self)
         from sequence_atlas import build as build_sequence_atlas
         sequence_atlas = build_sequence_atlas(self)
         from graph_formula_atlas import build as build_graph_formula_atlas
@@ -814,6 +817,7 @@ class Site:
         result['sequence_atlas'] = sequence_atlas
         result['graph_formula_atlas'] = graph_formula_atlas
         result['sequence_coverage'] = sequence_coverage
+        result['sequence_hub'] = sequence_hub
         result['search'] = self.search_summary
         result['discovery'] = discovery
         self.write('build-info.json',json.dumps(result,indent=2)+'\n')

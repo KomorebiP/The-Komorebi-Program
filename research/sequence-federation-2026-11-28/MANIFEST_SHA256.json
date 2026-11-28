@@ -1,0 +1,149 @@
+{
+  "files": [
+    {
+      "path": "computation_contract.json",
+      "size_bytes": 2366,
+      "sha256": "261424746f9a090fae71576af76a0f7e1913bec45fb739c70d938689b6c76579"
+    },
+    {
+      "path": "data/cohort.json",
+      "size_bytes": 515200,
+      "sha256": "d25b71effad5f6b1f7aff1374fe06d71c75997506276d9e499908a19d02c2744"
+    },
+    {
+      "path": "data/inventory.json",
+      "size_bytes": 5552,
+      "sha256": "661eef2b936ca1698d1fadc9cf1ac1f23253613f26e88c46913b331f6ac0fc23"
+    },
+    {
+      "path": "GAPS.md",
+      "size_bytes": 901,
+      "sha256": "089e18c517b363913e9d7e469db23db410a7bf070cc51bfb36c7e29878c643fd"
+    },
+    {
+      "path": "HANDOFF.md",
+      "size_bytes": 848,
+      "sha256": "b2482c7625f631951a058542499b4e25dce7c1bc20c19c96af62b772cf20e8d8"
+    },
+    {
+      "path": "INPUT_SHA256.json",
+      "size_bytes": 3524,
+      "sha256": "315b99c4a0e25a9366344197af20b682c2a42f8ca02e4a46719da31a72e86195"
+    },
+    {
+      "path": "inputs/congruence-v1-status.json",
+      "size_bytes": 5162,
+      "sha256": "a50fdafb5b0180d18724622c2b5f37d3a813ef49d7b6b70cb442579e7d92555b"
+    },
+    {
+      "path": "inputs/congruence-v2-census.json",
+      "size_bytes": 5737,
+      "sha256": "127db29a29e1aa5725969538c3b728c2e46a70e953b71c6f8c7614829ab36a31"
+    },
+    {
+      "path": "inputs/congruence-v2-proofs.md",
+      "size_bytes": 9538,
+      "sha256": "e4de35da3330516f7fb383cf7d0f0103e025bc141749c7d5327724d7f2e1cda1"
+    },
+    {
+      "path": "inputs/congruence-v2-verification.json",
+      "size_bytes": 447,
+      "sha256": "5a12783a7b60ed9445ef8ad37d84ca7a234a7344ff6de961ea5bdf6b27aff09d"
+    },
+    {
+      "path": "inputs/congruence-v3-proofs.md",
+      "size_bytes": 12808,
+      "sha256": "da03a4e6eaec54fbab697c353e37169b532f8f635079a186fc2bfe458c42c375"
+    },
+    {
+      "path": "inputs/congruence-v3-stable.json",
+      "size_bytes": 548,
+      "sha256": "fac4e45597720e444473ee95865b3fe24d625ec387d2615d1d3098c035b7d8d4"
+    },
+    {
+      "path": "inputs/congruence-v3-verification.json",
+      "size_bytes": 137,
+      "sha256": "2952fd8864b7faa3a746d5fe3cc1130147ad4e017005f02a87760fa6c71be1bc"
+    },
+    {
+      "path": "inputs/coverage-status.json",
+      "size_bytes": 1351,
+      "sha256": "408e644534a5b3387dc734939d58fdbc27452933a9d3cde15da4d77ed4221d0c"
+    },
+    {
+      "path": "inputs/rational-canonical.json",
+      "size_bytes": 2809,
+      "sha256": "9cf5a467b6ec6e31cd229988d204e457d14b1a22b5f0042f9115a0ad1755295a"
+    },
+    {
+      "path": "inputs/rational-lanes4.json",
+      "size_bytes": 981,
+      "sha256": "b7b9178413a842e5bedf8be3abe6b710041b99fd5e36def768ac5a83afb82b3a"
+    },
+    {
+      "path": "inputs/rational-models.jsonl.gz",
+      "size_bytes": 2616664,
+      "sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8"
+    },
+    {
+      "path": "inputs/round2-gaps.md",
+      "size_bytes": 2871,
+      "sha256": "9d794f33a1de268f4cac7540762e0ab1f83a589dacdb161e5f5875b31220553f"
+    },
+    {
+      "path": "inputs/round2-handoff.md",
+      "size_bytes": 2222,
+      "sha256": "c300c0db01081145112f3ac672ae999d36101df950489be0e5674898774f21e2"
+    },
+    {
+      "path": "inputs/round2-proofs.md",
+      "size_bytes": 4376,
+      "sha256": "9e01e10cd10e13d46ee7fdf66f6dd3a5be95ddb35620603aa9d1a33b391dfac2"
+    },
+    {
+      "path": "inputs/round2-status.json",
+      "size_bytes": 21821,
+      "sha256": "ea069ce78737b4067f59569d1454055de16658c79327ab34ee143d053fe93975"
+    },
+    {
+      "path": "PROOFS.md",
+      "size_bytes": 1790,
+      "sha256": "73c46bb83b774035f28abb5f5c922a0978b505ea73507d22f1947d9ecf9f255a"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 1750,
+      "sha256": "007e721c788e64719d436c8d5d52d44a312a81c728614771efed1f6499271eec"
+    },
+    {
+      "path": "results/audit.json",
+      "size_bytes": 543,
+      "sha256": "9bd361cb0e0c750a2b87d5fbfc38ae00c303024306528b1b7edf2d1cdbad162a"
+    },
+    {
+      "path": "results/bounded_run.json",
+      "size_bytes": 1094,
+      "sha256": "4c4b79475cf8e05e8b9c523076e2f74d2a7c05e8f6d52dd5365ede4491d19cca"
+    },
+    {
+      "path": "results/SETUP_HISTORY.md",
+      "size_bytes": 287,
+      "sha256": "bad272e369f686eb8ec1a2c83f813cabe23fc038e260244c17ce573de5e3bec1"
+    },
+    {
+      "path": "src/audit_inventory.py",
+      "size_bytes": 4772,
+      "sha256": "b69ab9e572f59cfca693f4c426f8983245cc209f3e03a981a0e7120d96ea5fcd"
+    },
+    {
+      "path": "STATUS.json",
+      "size_bytes": 633,
+      "sha256": "72206916477e4ee20a0d12138aab86019f934ebc2e66f132d7c5b00f57bbd297"
+    },
+    {
+      "path": "tests/test_inventory.py",
+      "size_bytes": 791,
+      "sha256": "15e5c2744b6847c976856eed37089f7cb4be2fc5b2040660fe302626f0abbc15"
+    }
+  ]
+}

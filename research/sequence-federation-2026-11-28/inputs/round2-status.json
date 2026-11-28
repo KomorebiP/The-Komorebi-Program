@@ -1,0 +1,814 @@
+{
+  "author": "Komorebi P.",
+  "round": "II",
+  "date": "2026-11-27",
+  "input_audit": [
+    {
+      "filename": "Komorebi_Consolidated_Round_I.zip",
+      "sha256": "5f0253b0ee9feb01cee28f4baf3bf197b3ef92eb020a4810fd8f743127fc8cbf",
+      "entries": 40,
+      "bad": [],
+      "unlisted": [],
+      "missing": [],
+      "duplicate_of": null
+    },
+    {
+      "filename": "Komorebi_Round2_Coverage_Census_v2.zip",
+      "sha256": "9f2367431ca9b9db254709d8d89180c63bd5915890f9ed9c5506f188ec776e2c",
+      "entries": 59,
+      "bad": [],
+      "unlisted": [],
+      "missing": [],
+      "duplicate_of": null
+    },
+    {
+      "filename": "Komorebi_Round2_Multivariate_Diagonals_v2.zip",
+      "sha256": "31ed01568141af1bb34bcc3120739beca958d6f79ed787e9a94b7d05bd669d54",
+      "entries": 39,
+      "bad": [],
+      "unlisted": [],
+      "missing": [],
+      "duplicate_of": null
+    },
+    {
+      "filename": "Komorebi_Round2_Observability (1).zip",
+      "sha256": "b167073f7f421ff598efc075e279c46def11f57a2a68bc41821d6d682ef0500d",
+      "entries": 26,
+      "bad": [],
+      "unlisted": [],
+      "missing": [],
+      "duplicate_of": null
+    },
+    {
+      "filename": "Komorebi_Round2_Observability.zip",
+      "sha256": "b167073f7f421ff598efc075e279c46def11f57a2a68bc41821d6d682ef0500d",
+      "entries": 26,
+      "bad": [],
+      "unlisted": [],
+      "missing": [],
+      "duplicate_of": "Komorebi_Round2_Observability (1).zip"
+    },
+    {
+      "filename": "Komorebi_Round2_Observability_v2.zip",
+      "sha256": "3ac027ca0947c4df93c7f6e972736f915460d339f462d00eb8a3bf842ff46cd8",
+      "entries": 23,
+      "bad": [],
+      "unlisted": [],
+      "missing": [],
+      "duplicate_of": null
+    },
+    {
+      "filename": "Komorebi_Round2_Operator_Calculus.zip",
+      "sha256": "741306b4b1b9603d878557dd127f12279dbf72972250664c0d618afbfcb36967",
+      "entries": 82,
+      "bad": [],
+      "unlisted": [],
+      "missing": [],
+      "duplicate_of": null
+    },
+    {
+      "filename": "Komorebi_Round2_Optimal_Generators.zip",
+      "sha256": "5e41775561014a6ec44b7934fc35b32122a126bc031ce54b564e4c0d7d072b24",
+      "entries": 43,
+      "bad": [],
+      "unlisted": [],
+      "missing": [],
+      "duplicate_of": null
+    },
+    {
+      "filename": "Komorebi_Round2_Optimal_Generators_v2.zip",
+      "sha256": "130804eaeefd47d51eb2141468f425766047d28e67b210cfd40e0e1a1a97e86b",
+      "entries": 36,
+      "bad": [],
+      "unlisted": [],
+      "missing": [],
+      "duplicate_of": null
+    },
+    {
+      "filename": "Komorebi_Round2_Ore_Synthesis.zip",
+      "sha256": "ef586e4c9857a1f5574225b1060db1e8992ed6fa4173f515139b8bed01ca605b",
+      "entries": 54,
+      "bad": [],
+      "unlisted": [],
+      "missing": [],
+      "duplicate_of": null
+    },
+    {
+      "filename": "Komorebi_Round2_Recursive_Proof_Kernel_v2.zip",
+      "sha256": "384fa25d310e171ad4bd7b231870f3f82ec33c2f625116a5f0c3a13a1c76ed1e",
+      "entries": 37,
+      "bad": [],
+      "unlisted": [],
+      "missing": [],
+      "duplicate_of": null
+    }
+  ],
+  "archive_count_unique_round2": 9,
+  "baseline_round1_indexed_rows": 975527,
+  "round2_indexed_row_locations": 753073,
+  "round2_unique_serialized_record_payloads": 753044,
+  "round2_identical_payload_duplicates": 29,
+  "round2_indexed_by_type": {
+    "canonical_certificates": 40717,
+    "certificates": 67379,
+    "denominator_divisibility": 12690,
+    "denominator_groups": 12690,
+    "dyadic_profiles": 40717,
+    "formulas": 83183,
+    "obstructions": 9722,
+    "scalar_models": 40717,
+    "transfers": 67177,
+    "uncovered_catalogue": 314377,
+    "algebraic": 3,
+    "diagonals": 18,
+    "graphs": 692,
+    "parents": 9,
+    "states": 6,
+    "observability": 2,
+    "reconstruction": 1,
+    "advance_certificates": 1698,
+    "advance_transfers": 1698,
+    "forest_edges": 4310,
+    "global_kernels": 13,
+    "mixed_pareto": 12047,
+    "phase_certificates": 14647,
+    "phase_transfers": 14647,
+    "arithmetic_lattices": 4165,
+    "generator_profiles": 9599,
+    "arithmetic_boundaries": 6,
+    "arithmetic_obstructions": 15,
+    "arithmetic_transfers": 19,
+    "specialized": 25,
+    "proof_paths": 75,
+    "rules": 9
+  },
+  "round2_unique_payloads_by_type": {
+    "canonical_certificates": 40717,
+    "certificates": 67379,
+    "denominator_divisibility": 12690,
+    "denominator_groups": 12690,
+    "dyadic_profiles": 40717,
+    "formulas": 83183,
+    "obstructions": 9722,
+    "scalar_models": 40717,
+    "transfers": 67177,
+    "uncovered_catalogue": 314377,
+    "algebraic": 3,
+    "diagonals": 18,
+    "graphs": 692,
+    "parents": 9,
+    "states": 6,
+    "observability": 2,
+    "reconstruction": 1,
+    "advance_certificates": 1698,
+    "advance_transfers": 1698,
+    "forest_edges": 4310,
+    "global_kernels": 13,
+    "mixed_pareto": 12047,
+    "phase_certificates": 14647,
+    "phase_transfers": 14647,
+    "arithmetic_lattices": 4165,
+    "generator_profiles": 9599,
+    "arithmetic_boundaries": 6,
+    "arithmetic_obstructions": 15,
+    "arithmetic_transfers": 19,
+    "specialized": 25,
+    "proof_paths": 75,
+    "rules": 9
+  },
+  "round2_by_archive": {
+    "Komorebi_Round2_Coverage_Census_v2.zip": {
+      "data/canonical_certificates.jsonl.gz": 40717,
+      "data/certificates.jsonl": 9,
+      "data/denominator_divisibility.jsonl.gz": 12690,
+      "data/denominator_groups.jsonl.gz": 12690,
+      "data/dyadic_profiles.jsonl.gz": 40717,
+      "data/formulas.jsonl": 40717,
+      "data/obstructions.jsonl": 3,
+      "data/scalar_models.jsonl.gz": 40717,
+      "data/transfers.jsonl": 5,
+      "data/uncovered_catalogue.jsonl.gz": 314377
+    },
+    "Komorebi_Round2_Multivariate_Diagonals_v2.zip": {
+      "data/algebraic.jsonl": 3,
+      "data/certificates.jsonl": 20,
+      "data/diagonals.jsonl": 18,
+      "data/formulas.jsonl": 25,
+      "data/graphs.jsonl": 692,
+      "data/obstructions.jsonl": 9,
+      "data/parents.jsonl": 9,
+      "data/states.jsonl": 6,
+      "data/transfers.jsonl": 31
+    },
+    "Komorebi_Round2_Observability (1).zip": {
+      "data/certificates.jsonl": 6,
+      "data/formulas.jsonl": 18,
+      "data/obstructions.jsonl": 7,
+      "data/transfers.jsonl": 6
+    },
+    "Komorebi_Round2_Observability_v2.zip": {
+      "data/certificates.jsonl": 12,
+      "data/formulas.jsonl": 11,
+      "data/observability.jsonl": 2,
+      "data/obstructions.jsonl": 5,
+      "data/reconstruction.jsonl": 1,
+      "data/transfers.jsonl": 10
+    },
+    "Komorebi_Round2_Operator_Calculus.zip": {
+      "data/certificates.jsonl": 51235,
+      "data/formulas.jsonl": 40693,
+      "data/obstructions.jsonl": 8,
+      "data/transfers.jsonl": 51235,
+      "specialized/advance_certificates.jsonl": 1698,
+      "specialized/advance_transfers.jsonl": 1698,
+      "specialized/forest_edges.jsonl": 4310,
+      "specialized/global_kernels.jsonl": 13,
+      "specialized/mixed_pareto.jsonl": 12047,
+      "specialized/phase_certificates.jsonl": 14647,
+      "specialized/phase_transfers.jsonl": 14647
+    },
+    "Komorebi_Round2_Optimal_Generators.zip": {
+      "data/certificates.jsonl": 15695,
+      "data/formulas.jsonl": 1318,
+      "data/obstructions.jsonl": 141,
+      "data/transfers.jsonl": 15695
+    },
+    "Komorebi_Round2_Optimal_Generators_v2.zip": {
+      "data/arithmetic_lattices.jsonl": 4126,
+      "data/certificates.jsonl": 211,
+      "data/formulas.jsonl": 146,
+      "data/generator_profiles.jsonl": 9599,
+      "data/obstructions.jsonl": 9535,
+      "data/transfers.jsonl": 23
+    },
+    "Komorebi_Round2_Ore_Synthesis.zip": {
+      "data/arithmetic_boundaries.jsonl": 6,
+      "data/arithmetic_lattices.jsonl": 39,
+      "data/arithmetic_obstructions.jsonl": 15,
+      "data/arithmetic_transfers.jsonl": 19,
+      "data/certificates.jsonl": 38,
+      "data/formulas.jsonl": 21,
+      "data/obstructions.jsonl": 7,
+      "data/specialized.jsonl": 25,
+      "data/transfers.jsonl": 19
+    },
+    "Komorebi_Round2_Recursive_Proof_Kernel_v2.zip": {
+      "data/certificates.jsonl": 72,
+      "data/formulas.jsonl": 72,
+      "data/obstructions.jsonl": 2,
+      "data/proof_paths.jsonl": 1,
+      "data/rules.jsonl": 4,
+      "data/singular/certificates.jsonl": 81,
+      "data/singular/formulas.jsonl": 162,
+      "data/singular/obstructions.jsonl": 5,
+      "data/singular/proof_paths.jsonl": 74,
+      "data/singular/rules.jsonl": 5,
+      "data/singular/transfers.jsonl": 81,
+      "data/transfers.jsonl": 72
+    }
+  },
+  "round2_by_branch": {
+    "Coverage_Census": {
+      "canonical_certificates": 40717,
+      "certificates": 9,
+      "denominator_divisibility": 12690,
+      "denominator_groups": 12690,
+      "dyadic_profiles": 40717,
+      "formulas": 40717,
+      "obstructions": 3,
+      "scalar_models": 40717,
+      "transfers": 5,
+      "uncovered_catalogue": 314377
+    },
+    "Multivariate_Diagonals": {
+      "algebraic": 3,
+      "certificates": 20,
+      "diagonals": 18,
+      "formulas": 25,
+      "graphs": 692,
+      "obstructions": 9,
+      "parents": 9,
+      "states": 6,
+      "transfers": 31
+    },
+    "Observability": {
+      "certificates": 18,
+      "formulas": 29,
+      "obstructions": 12,
+      "transfers": 16,
+      "observability": 2,
+      "reconstruction": 1
+    },
+    "Operator_Calculus": {
+      "certificates": 51235,
+      "formulas": 40693,
+      "obstructions": 8,
+      "transfers": 51235,
+      "advance_certificates": 1698,
+      "advance_transfers": 1698,
+      "forest_edges": 4310,
+      "global_kernels": 13,
+      "mixed_pareto": 12047,
+      "phase_certificates": 14647,
+      "phase_transfers": 14647
+    },
+    "Optimal_Generators": {
+      "certificates": 15906,
+      "formulas": 1464,
+      "obstructions": 9676,
+      "transfers": 15718,
+      "arithmetic_lattices": 4126,
+      "generator_profiles": 9599
+    },
+    "Ore_Synthesis": {
+      "arithmetic_boundaries": 6,
+      "arithmetic_lattices": 39,
+      "arithmetic_obstructions": 15,
+      "arithmetic_transfers": 19,
+      "certificates": 38,
+      "formulas": 21,
+      "obstructions": 7,
+      "specialized": 25,
+      "transfers": 19
+    },
+    "Recursive_Proof_Kernel": {
+      "certificates": 153,
+      "formulas": 234,
+      "obstructions": 7,
+      "proof_paths": 75,
+      "rules": 9,
+      "transfers": 153
+    }
+  },
+  "record_version_conflicts_count": 0,
+  "revision_parent_mismatches": [
+    {
+      "child": "Komorebi_Round2_Optimal_Generators_v2.zip",
+      "parent": "Komorebi_Round2_Optimal_Generators.zip",
+      "expected": "132d4e695854319be0f028fde22f3a3d3719102a144b55ddc5da82e6c226d437",
+      "actual": "5e41775561014a6ec44b7934fc35b32122a126bc031ce54b564e4c0d7d072b24",
+      "embedded_prior_proofs_match": false,
+      "embedded_prior_status_match": false
+    },
+    {
+      "child": "Komorebi_Round2_Observability_v2.zip",
+      "parent": "Komorebi_Round2_Observability.zip",
+      "expected": "4d179c0502124e9a7483cded436c3c67f398080bfa040db8cb9df2d69adf2b90",
+      "actual": "b167073f7f421ff598efc075e279c46def11f57a2a68bc41821d6d682ef0500d",
+      "embedded_prior_proofs_match": null,
+      "embedded_prior_status_match": null
+    }
+  ],
+  "verified_rational_label_bindings": 81434,
+  "coverage": {
+    "archive_population": 401918,
+    "covered": 88646,
+    "new_round2_admissions": 0,
+    "historical_93191_missing": true
+  },
+  "fixed_bank": {
+    "full": {
+      "canonical_all": 67488,
+      "canonical_distinct": 26499,
+      "label_nonself": 26722
+    },
+    "old": {
+      "canonical_all": 67039,
+      "canonical_distinct": 26346,
+      "label_nonself": 26569
+    },
+    "delta": {
+      "canonical_all": 449,
+      "canonical_distinct": 153,
+      "label_nonself": 153
+    },
+    "masks": {
+      "FR": {
+        "canonical_all": 41729,
+        "canonical_distinct": 976,
+        "label_nonself": 1026
+      },
+      "P": {
+        "canonical_all": 8756,
+        "canonical_distinct": 8756,
+        "label_nonself": 8796
+      },
+      "M": {
+        "canonical_all": 5244,
+        "canonical_distinct": 5244,
+        "label_nonself": 5302
+      },
+      "FPR": {
+        "canonical_all": 147,
+        "canonical_distinct": 21,
+        "label_nonself": 21
+      },
+      "F": {
+        "canonical_all": 4939,
+        "canonical_distinct": 4939,
+        "label_nonself": 4968
+      },
+      "R": {
+        "canonical_all": 4580,
+        "canonical_distinct": 4580,
+        "label_nonself": 4610
+      },
+      "G": {
+        "canonical_all": 1442,
+        "canonical_distinct": 1442,
+        "label_nonself": 1455
+      },
+      "GP": {
+        "canonical_all": 60,
+        "canonical_distinct": 60,
+        "label_nonself": 60
+      },
+      "MP": {
+        "canonical_all": 304,
+        "canonical_distinct": 304,
+        "label_nonself": 304
+      },
+      "FGPR": {
+        "canonical_all": 48,
+        "canonical_distinct": 16,
+        "label_nonself": 16
+      },
+      "GMP": {
+        "canonical_all": 3,
+        "canonical_distinct": 3,
+        "label_nonself": 3
+      },
+      "MR": {
+        "canonical_all": 51,
+        "canonical_distinct": 51,
+        "label_nonself": 51
+      },
+      "FGR": {
+        "canonical_all": 97,
+        "canonical_distinct": 20,
+        "label_nonself": 23
+      },
+      "FP": {
+        "canonical_all": 22,
+        "canonical_distinct": 22,
+        "label_nonself": 22
+      },
+      "GPR": {
+        "canonical_all": 19,
+        "canonical_distinct": 19,
+        "label_nonself": 19
+      },
+      "FG": {
+        "canonical_all": 7,
+        "canonical_distinct": 7,
+        "label_nonself": 7
+      },
+      "PR": {
+        "canonical_all": 3,
+        "canonical_distinct": 3,
+        "label_nonself": 3
+      },
+      "FM": {
+        "canonical_all": 14,
+        "canonical_distinct": 14,
+        "label_nonself": 14
+      },
+      "GR": {
+        "canonical_all": 19,
+        "canonical_distinct": 19,
+        "label_nonself": 19
+      },
+      "FGMPR": {
+        "canonical_all": 1,
+        "canonical_distinct": 0,
+        "label_nonself": 0
+      },
+      "FGP": {
+        "canonical_all": 2,
+        "canonical_distinct": 2,
+        "label_nonself": 2
+      },
+      "FMP": {
+        "canonical_all": 1,
+        "canonical_distinct": 1,
+        "label_nonself": 1
+      }
+    },
+    "exact_crossproducts": 111362,
+    "rejected": 0,
+    "class_witness_counts": {
+      "F": 47030,
+      "R": 46713,
+      "G": 1852,
+      "P": 9827,
+      "M": 5940
+    },
+    "old_subgraph_exact_match": true,
+    "old_model_bindings": 40693,
+    "points": [
+      [
+        1000000007,
+        71239,
+        74995086
+      ],
+      [
+        1000000007,
+        72456,
+        249871901
+      ]
+    ],
+    "elapsed": 17.690972613000667
+  },
+  "polyphase": {
+    "1": {
+      "lanes": 1,
+      "models": 41013,
+      "denominator_groups": 12958,
+      "radical_groups": 10735,
+      "divisibility_checks": 409125,
+      "divisibility_edges": 240817,
+      "counts": {
+        "constant_tail": 74166203,
+        "constant_full": 55224986,
+        "polynomial_tail": 235751980,
+        "polynomial_full": 197550769
+      },
+      "factored_39870_recount": {
+        "constant_tail": 73440802,
+        "constant_full": 54748235,
+        "polynomial_tail": 230742836,
+        "polynomial_full": 193238644
+      },
+      "noncausal_extra": {
+        "constant_tail": 18805388,
+        "constant_full": 14110589,
+        "polynomial_tail": 53813861,
+        "polynomial_full": 45037366
+      },
+      "factored_noncausal_extra": {
+        "constant_tail": 18613112,
+        "constant_full": 14029840,
+        "polynomial_tail": 50326894,
+        "polynomial_full": 42035040
+      },
+      "causal_union": {
+        "constant_tail": 1378693254,
+        "constant_full": 1373998455,
+        "polynomial_tail": 1413701727,
+        "polynomial_full": 1404925232
+      },
+      "elapsed": 17.031275645000278
+    },
+    "2": {
+      "lanes": 2,
+      "models": 41013,
+      "denominator_groups": 10943,
+      "radical_groups": 9381,
+      "divisibility_checks": 148008,
+      "divisibility_edges": 104179,
+      "counts": {
+        "constant_tail": 101963794,
+        "constant_full": 75332135,
+        "polynomial_tail": 294593227,
+        "polynomial_full": 245212166
+      },
+      "factored_39870_recount": {
+        "constant_tail": 101014643,
+        "constant_full": 74704085,
+        "polynomial_tail": 288726299,
+        "polynomial_full": 240171275
+      },
+      "noncausal_extra": {
+        "constant_tail": 25272775,
+        "constant_full": 18613636,
+        "polynomial_tail": 66150511,
+        "polynomial_full": 54701080
+      },
+      "factored_noncausal_extra": {
+        "constant_tail": 24971469,
+        "constant_full": 18464800,
+        "polynomial_tail": 62029592,
+        "polynomial_full": 51158024
+      },
+      "causal_union": {
+        "constant_tail": 1385160641,
+        "constant_full": 1378501502,
+        "polynomial_tail": 1426038377,
+        "polynomial_full": 1414588946
+      },
+      "elapsed": 9.507144700000026
+    },
+    "4": {
+      "lanes": 4,
+      "models": 41013,
+      "denominator_groups": 10293,
+      "radical_groups": 9001,
+      "divisibility_checks": 105214,
+      "divisibility_edges": 77168,
+      "counts": {
+        "constant_tail": 120029991,
+        "constant_full": 88862935,
+        "polynomial_tail": 325295546,
+        "polynomial_full": 271056776
+      },
+      "factored_39870_recount": {
+        "constant_tail": 118922175,
+        "constant_full": 88121825,
+        "polynomial_tail": 318875127,
+        "polynomial_full": 265514853
+      },
+      "noncausal_extra": {
+        "constant_tail": 29444721,
+        "constant_full": 21432739,
+        "polynomial_tail": 72614883,
+        "polynomial_full": 59679928
+      },
+      "factored_noncausal_extra": {
+        "constant_tail": 29042243,
+        "constant_full": 21214101,
+        "polynomial_tail": 68075664,
+        "polynomial_full": 55760692
+      },
+      "causal_union": {
+        "constant_tail": 1389332587,
+        "constant_full": 1381320605,
+        "polynomial_tail": 1432502749,
+        "polynomial_full": 1419567794
+      },
+      "elapsed": 11.55731156100046
+    }
+  },
+  "canonical_dyadic": {
+    "canonical": {
+      "labels": 41013,
+      "canonical_aligned_local_gfs": 40989,
+      "canonical_offset_and_local_gfs": 41008,
+      "shape_classes_nonzero": 37821,
+      "zero_labels": 1,
+      "equal_gf_label_pairs": 48,
+      "nonzero_constant_label_pairs": 19190,
+      "nonzero_causal_monomial_label_pairs": 22350,
+      "causal_rational_label_pairs": 1359887866,
+      "canonical_causal_rational_pairs": 1358283713,
+      "canonical_nonzero_constant_pairs": 19080,
+      "canonical_nonzero_causal_monomial_pairs": 22226,
+      "valuation_histogram": {
+        "None": 1,
+        "0": 31519,
+        "1": 6344,
+        "2": 1916,
+        "3": 530,
+        "4": 335,
+        "5": 151,
+        "6": 83,
+        "8": 34,
+        "7": 47,
+        "9": 18,
+        "10": 15,
+        "12": 7,
+        "11": 7,
+        "15": 1,
+        "13": 2,
+        "30": 1,
+        "18": 1,
+        "14": 1
+      },
+      "canonical_valuation_histogram": {
+        "0": 31500,
+        "1": 6341,
+        "7": 47,
+        "6": 83,
+        "8": 34,
+        "2": 1915,
+        "3": 529,
+        "4": 335,
+        "5": 151,
+        "18": 1,
+        "10": 15,
+        "12": 7,
+        "9": 18,
+        "11": 7,
+        "13": 2,
+        "None": 1,
+        "15": 1,
+        "14": 1,
+        "30": 1
+      }
+    },
+    "dyadic": {
+      "label_pairs": {
+        "population": 41013,
+        "profiles": 280,
+        "membership_masks": {
+          "0": 322137290,
+          "1": 70843465,
+          "2": 0,
+          "3": 27090828,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 1261953573
+        },
+        "individual": {
+          "1": 1359887866,
+          "2": 1289044401,
+          "4": 1261953573
+        },
+        "union": 1359887866,
+        "outside": 322137290
+      },
+      "canonical_pairs": {
+        "population": 40989,
+        "profiles": 280,
+        "membership_masks": {
+          "0": 321773419,
+          "1": 70800606,
+          "2": 0,
+          "3": 27075051,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 1260408056
+        },
+        "individual": {
+          "1": 1358283713,
+          "2": 1287483107,
+          "4": 1260408056
+        },
+        "union": 1358283713,
+        "outside": 321773419
+      }
+    },
+    "old_exact_bindings": 40717,
+    "new_reductions": 296,
+    "scope": "Q, aligned local indices, fixed endpoint models; source semantic binding conditional",
+    "canonical_fallbacks": [
+      [
+        129,
+        145,
+        "ImportError"
+      ],
+      [
+        93,
+        113,
+        "ImportError"
+      ],
+      [
+        144,
+        148,
+        "ImportError"
+      ],
+      [
+        417,
+        449,
+        "ImportError"
+      ],
+      [
+        160,
+        190,
+        "ImportError"
+      ],
+      [
+        107,
+        136,
+        "ImportError"
+      ],
+      [
+        134,
+        163,
+        "ImportError"
+      ],
+      [
+        134,
+        163,
+        "ImportError"
+      ],
+      [
+        79,
+        101,
+        "ImportError"
+      ],
+      [
+        139,
+        176,
+        "ImportError"
+      ]
+    ]
+  },
+  "replay_exit_codes": {
+    "operator": 0,
+    "ore_registry": 0,
+    "ore_arithmetic": 0,
+    "generators_v1": 0,
+    "coverage": 0,
+    "observation_v1": 0,
+    "observation": 0,
+    "multivariate": 0,
+    "generators": 0,
+    "recursive": 0
+  },
+  "sqlite_integrity": "ok",
+  "global_novel_formula_count": null,
+  "formal_lean_verified_new": 0,
+  "scope": "Round II delta registry with complete rational cohort and Round I coverage; byte-backed versioned row locations; exact serialization hashes are not mathematical equivalence. Preserve original archives and baseline separately."
+}

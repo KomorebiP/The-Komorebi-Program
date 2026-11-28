@@ -1,0 +1,53 @@
+{
+  "claim_id": "SHUB-01",
+  "mathematics": {
+    "assertion_tested": "Exact cohort/canonical counts, causal weighted-incidence count, archived union arithmetic and 16 modular overlap arithmetic checks.",
+    "coefficient_domain": "Z counts and Q fixed aligned local rational models",
+    "conventions": "ordered nonself label endpoint pairs; different moduli and full/tail scopes not additive",
+    "inputs": [
+      "41013 archived rational models",
+      "Round II lane receipts",
+      "CU2 and CU3 receipts",
+      "KCE02 label census"
+    ],
+    "bounds": {
+      "models": 41013,
+      "moduli": 16
+    },
+    "non_claims": [
+      "Not a census of unique formula records",
+      "No rerun of polynomial-lane or modular ideal incidence algorithms",
+      "No new source identity proof or Lean execution"
+    ]
+  },
+  "execution_artifacts": [
+    "workspaces/continuation_05_sequence_hub/inputs/congruence-v1-status.json",
+    "workspaces/continuation_05_sequence_hub/inputs/congruence-v2-census.json",
+    "workspaces/continuation_05_sequence_hub/inputs/congruence-v2-proofs.md",
+    "workspaces/continuation_05_sequence_hub/inputs/congruence-v2-verification.json",
+    "workspaces/continuation_05_sequence_hub/inputs/congruence-v3-proofs.md",
+    "workspaces/continuation_05_sequence_hub/inputs/congruence-v3-stable.json",
+    "workspaces/continuation_05_sequence_hub/inputs/congruence-v3-verification.json",
+    "workspaces/continuation_05_sequence_hub/inputs/coverage-status.json",
+    "workspaces/continuation_05_sequence_hub/inputs/rational-canonical.json",
+    "workspaces/continuation_05_sequence_hub/inputs/rational-lanes4.json",
+    "workspaces/continuation_05_sequence_hub/inputs/rational-models.jsonl.gz",
+    "workspaces/continuation_05_sequence_hub/inputs/round2-gaps.md",
+    "workspaces/continuation_05_sequence_hub/inputs/round2-handoff.md",
+    "workspaces/continuation_05_sequence_hub/inputs/round2-proofs.md",
+    "workspaces/continuation_05_sequence_hub/inputs/round2-status.json",
+    "workspaces/continuation_05_sequence_hub/src/audit_inventory.py",
+    "workspaces/continuation_05_sequence_hub/INPUT_SHA256.json"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

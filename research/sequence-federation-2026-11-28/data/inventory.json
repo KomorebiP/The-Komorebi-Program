@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "author": "Komorebi P.",
+  "cohort_labels": 41013,
+  "canonical_rational_functions": 40989,
+  "offset_aware_objects": 41008,
+  "causal_rational_pairs": 1359887866,
+  "full_transfer_union": 1419567794,
+  "tail_transfer_union": 1432502749,
+  "stable_integral_quotient_pairs": 853585213,
+  "stable_eligible_labels": 41012,
+  "coverage_labels": 89491,
+  "coverage_population": 401918,
+  "modular": [
+    {
+      "modulus": 2,
+      "kind": "prime_powers",
+      "eligible": 41012,
+      "pairs": 1197643851,
+      "overlap_with_rational_causal": 1149863128,
+      "outside_rational_causal": 47780723
+    },
+    {
+      "modulus": 3,
+      "kind": "prime_powers",
+      "eligible": 41013,
+      "pairs": 1251420605,
+      "overlap_with_rational_causal": 1221079659,
+      "outside_rational_causal": 30340946
+    },
+    {
+      "modulus": 4,
+      "kind": "prime_powers",
+      "eligible": 41012,
+      "pairs": 1144975062,
+      "overlap_with_rational_causal": 1124043007,
+      "outside_rational_causal": 20932055
+    },
+    {
+      "modulus": 5,
+      "kind": "prime_powers",
+      "eligible": 41013,
+      "pairs": 1305195009,
+      "overlap_with_rational_causal": 1290124438,
+      "outside_rational_causal": 15070571
+    },
+    {
+      "modulus": 6,
+      "kind": "composites",
+      "eligible": 41012,
+      "pairs": 1071607793,
+      "overlap_with_rational_causal": 1060527157,
+      "outside_rational_causal": 11080636
+    },
+    {
+      "modulus": 7,
+      "kind": "prime_powers",
+      "eligible": 41013,
+      "pairs": 1326941871,
+      "overlap_with_rational_causal": 1317939221,
+      "outside_rational_causal": 9002650
+    },
+    {
+      "modulus": 8,
+      "kind": "prime_powers",
+      "eligible": 41012,
+      "pairs": 1119283044,
+      "overlap_with_rational_causal": 1109199629,
+      "outside_rational_causal": 10083415
+    },
+    {
+      "modulus": 9,
+      "kind": "prime_powers",
+      "eligible": 41013,
+      "pairs": 1209339701,
+      "overlap_with_rational_causal": 1201245541,
+      "outside_rational_causal": 8094160
+    },
+    {
+      "modulus": 12,
+      "kind": "composites",
+      "eligible": 41012,
+      "pairs": 1043316790,
+      "overlap_with_rational_causal": 1038222582,
+      "outside_rational_causal": 5094208
+    },
+    {
+      "modulus": 16,
+      "kind": "prime_powers",
+      "eligible": 41012,
+      "pairs": 1106693335,
+      "overlap_with_rational_causal": 1101308237,
+      "outside_rational_causal": 5385098
+    },
+    {
+      "modulus": 25,
+      "kind": "prime_powers",
+      "eligible": 41013,
+      "pairs": 1282115389,
+      "overlap_with_rational_causal": 1279677065,
+      "outside_rational_causal": 2438324
+    },
+    {
+      "modulus": 27,
+      "kind": "prime_powers",
+      "eligible": 41013,
+      "pairs": 1195127082,
+      "overlap_with_rational_causal": 1191985041,
+      "outside_rational_causal": 3142041
+    },
+    {
+      "modulus": 30,
+      "kind": "composites",
+      "eligible": 41012,
+      "pairs": 1026953298,
+      "overlap_with_rational_causal": 1025182598,
+      "outside_rational_causal": 1770700
+    },
+    {
+      "modulus": 72,
+      "kind": "composites",
+      "eligible": 41012,
+      "pairs": 1011865684,
+      "overlap_with_rational_causal": 1010901612,
+      "outside_rational_causal": 964072
+    },
+    {
+      "modulus": 432,
+      "kind": "composites",
+      "eligible": 41012,
+      "pairs": 998368476,
+      "overlap_with_rational_causal": 997922648,
+      "outside_rational_causal": 445828
+    },
+    {
+      "modulus": 900,
+      "kind": "composites",
+      "eligible": 41012,
+      "pairs": 984131333,
+      "overlap_with_rational_causal": 984104292,
+      "outside_rational_causal": 27041
+    }
+  ],
+  "record_inventory": {
+    "canonical_certificates": 40717,
+    "certificates": 67379,
+    "denominator_divisibility": 12690,
+    "denominator_groups": 12690,
+    "dyadic_profiles": 40717,
+    "formulas": 83183,
+    "obstructions": 9722,
+    "scalar_models": 40717,
+    "transfers": 67177,
+    "uncovered_catalogue": 314377,
+    "algebraic": 3,
+    "diagonals": 18,
+    "graphs": 692,
+    "parents": 9,
+    "states": 6,
+    "observability": 2,
+    "reconstruction": 1,
+    "advance_certificates": 1698,
+    "advance_transfers": 1698,
+    "forest_edges": 4310,
+    "global_kernels": 13,
+    "mixed_pareto": 12047,
+    "phase_certificates": 14647,
+    "phase_transfers": 14647,
+    "arithmetic_lattices": 4165,
+    "generator_profiles": 9599,
+    "arithmetic_boundaries": 6,
+    "arithmetic_obstructions": 15,
+    "arithmetic_transfers": 19,
+    "specialized": 25,
+    "proof_paths": 75,
+    "rules": 9
+  },
+  "indexed_locations": 753073,
+  "distinct_serialized_payloads": 753044,
+  "source_identity": "CONDITIONAL",
+  "new_formula_total_established": false,
+  "scope": "Ordered nonself label endpoint pairs on fixed aligned local models. Full and tail are alternative domains; moduli and grammars overlap. Counts are not unique formula records or operator maps.",
+  "verification_this_release": "Recomputed model distinctness, valuations and causal count; checked archived union arithmetic and modular intersection identities. Polynomial-lane and modular ideal incidence were not rerun.",
+  "original_provenance_limitations": "Two Round II revision-parent mismatches retained in round2-status.json; no invented direct lineage; no new Lean verification."
+}
