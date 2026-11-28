@@ -1,5 +1,5 @@
 """Publish the hash-bound restored-source coverage edition. Author: Komorebi P."""
-import argparse,csv,hashlib,html,io,json,shutil,zipfile
+import argparse,csv,hashlib,html,io,json,re,shutil,zipfile
 from pathlib import Path
 import markdown
 
@@ -81,9 +81,11 @@ def build(site):
 <section id="membership" hidden><h2>Check a label against the full union</h2><form id="cov-member-form"><label for="cov-member">OEIS identifier</label><div class="cov-query"><input id="cov-member" placeholder="A000045" maxlength="7" pattern="[Aa]?[0-9]{1,6}" required><button>Check membership</button></div></form><p id="cov-member-status" role="status" aria-live="polite"></p></section>
 <section id="coverage-records"><h2>Explore all 845 admissions</h2><p>Each record retains its offset, whole source clause, exact terms, parents and certificate. All records remain readable without JavaScript.</p><form id="cov-filter" hidden role="search"><label for="cov-query">Identifier, name, formula, parent or literal terms</label><input id="cov-query" type="search" placeholder="Try A000045 or binomial" maxlength="300"><div class="cov-filters"><label for="cov-family">Construction<select id="cov-family"><option value="">All constructions</option>'''+families+'''</select></label><label for="cov-cohort">Admission cohort<select id="cov-cohort"><option value="">All 845</option><option value="new">New 717</option><option value="prior">Prior 128</option></select></label><button type="reset">Clear filters</button></div></form><p id="cov-status" role="status" aria-live="polite">845 records. Open any record to inspect its source.</p><div id="cov-records">'''+''.join(articles)+'''</div><p><a href="#coverage-records">Back to filters</a></p></section>'''
     shell(PAGE,'Sequence coverage',body)
-    proofs='<p><a href="../'+PAGE+'">Back to sequence coverage</a></p>'
+    proofs='<h1>Sequence coverage proofs and gaps</h1><p><a href="../'+PAGE+'">Back to sequence coverage</a></p>'
     for name in ('PROOFS.md','GAPS.md','inputs/KCE01_PROOFS.md'):
-        proofs+='<article>'+markdown.markdown((folder/name).read_text(encoding='utf-8'),extensions=['fenced_code','tables'])+'</article>'
+        rendered=markdown.markdown((folder/name).read_text(encoding='utf-8'),extensions=['fenced_code','tables'])
+        rendered=re.sub(r'<(/?)h([1-6])([^>]*)>',lambda m:'<'+m[1]+'h'+str(min(6,int(m[2])+1))+m[3]+'>',rendered)
+        proofs+='<article>'+rendered+'</article>'
     shell(proofpage,'Sequence coverage proofs and gaps',proofs)
     site.search.append(dict(title='Sequence coverage and source declarations',group='Collection',kind='Examples',url=PAGE,text='89,491 labels; 717 new conditional source bindings; guarded finite sums, causal recurrences, generating functions and exact source records',work_ids=[]))
     return summary

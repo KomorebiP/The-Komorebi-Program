@@ -4,6 +4,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from graph_formula_atlas import PreviewSite
 from sequence_coverage import build,load,EDITION,ARCHIVE
+from check_reader_site import Page
 ROOT=Path(__file__).resolve().parents[1]
 class Inventory(HTMLParser):
     def __init__(self,text):
@@ -44,6 +45,10 @@ class CoveragePublication(unittest.TestCase):
             self.assertEqual((site.output/'sequence-coverage/sources/sources.jsonl').read_bytes(),(folder/'data/sources.jsonl').read_bytes())
             self.assertEqual(result['marginal_new_labels'],717)
             self.assertTrue((site.output/'sequence-coverage/proofs.html').is_file())
+            for route in ('sequence-coverage.html','sequence-coverage/proofs.html'):
+                parsed=Page((site.output/route).read_text(encoding='utf-8'))
+                self.assertEqual(parsed.h1,1,route)
+                self.assertEqual(parsed.main,1,route)
     def test_frozen_packet_rejects_source_mutation(self):
         import shutil
         with tempfile.TemporaryDirectory() as tmp:
