@@ -1,0 +1,1 @@
+Two independent pilot attempts were stopped after excessive EGF composition and per-term rational coefficient recomputation. No mismatch or acceptance result was produced by those attempts. The final bounded run uses cached EGF windows and a separate even/odd rational coefficient algorithm and completed. Pilot counts precede source-context exclusions.

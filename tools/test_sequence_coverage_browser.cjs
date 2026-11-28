@@ -1,0 +1,20 @@
+/* Responsive, keyboard, progressive-enhancement checks. Author: Komorebi P. */
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const base=process.argv[2]||'http://127.0.0.1:8842/',out=process.argv[3]||'coverage-browser-results';
+(async()=>{fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({headless:true,channel:'msedge'}),checks=[];
+try{const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto(new URL('sequence-coverage.html',base).href);await page.locator('#cov-filter').waitFor({state:'visible'});
+const data=await page.evaluate(async()=>await(await fetch('sequence-coverage/records.json')).json()),sample=data.find(r=>r.cohort==='new');
+for(const [cohort,count]of [['new',717],['prior',128],['',845]]){await page.selectOption('#cov-cohort',cohort);await page.waitForFunction(n=>document.querySelectorAll('.cov-record:not([hidden])').length===n,count);checks.push({cohort,count});}
+await page.fill('#cov-query','no such model zzzzzz');assert.match(await page.locator('#cov-status').textContent(),/^0 of 845/);
+await page.fill('#cov-query',sample.id);assert.equal(await page.locator('.cov-record:visible').count(),1);
+await page.locator('#'+sample.id+'>summary').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#'+sample.id).getAttribute('open'),'');
+await page.reload();await page.locator('#cov-filter').waitFor({state:'visible'});assert.equal(await page.inputValue('#cov-query'),sample.id);
+for(const [id,expected]of [[sample.id,'717 new'],['A000040','inherited baseline'],['A272266','outside this archived union']]){await page.fill('#cov-member',id);await page.locator('#cov-member-form button').click();await page.waitForFunction(s=>document.querySelector('#cov-member-status').textContent.includes(s),expected);checks.push({membership:id,expected});}
+await page.locator('#cov-filter button[type=reset]').click();await page.waitForFunction(()=>document.querySelectorAll('.cov-record:not([hidden])').length===845);
+for(const width of [1280,390,320]){await page.setViewportSize({width,height:900});await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});await page.evaluate(()=>scrollTo(0,0));assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'overflow '+width);await page.screenshot({path:path.join(out,`coverage-${width}.png`)});checks.push({width,noOverflow:true});}
+await page.fill('#cov-query',sample.id);await page.locator('#'+sample.id+'>summary').click();await page.locator('#'+sample.id).evaluate(el=>{el.open=true;el.scrollIntoView({block:'start'});});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await page.screenshot({path:path.join(out,'coverage-record-320.png')});
+await page.evaluate(()=>document.documentElement.style.fontSize='32px');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'large text overflow');checks.push({largeText:true});assert.deepEqual(errors,[]);
+const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:900}}),staticPage=await nojs.newPage();await staticPage.goto(new URL('sequence-coverage.html',base).href);assert.equal(await staticPage.locator('.cov-record').count(),845);await staticPage.locator('#'+sample.id+'>summary').click();assert.equal(await staticPage.locator('#'+sample.id).getAttribute('open'),'');assert.equal(await staticPage.locator('#cov-filter').isVisible(),false);assert.equal(await staticPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);checks.push({noJavaScriptRecords:845});await nojs.close();
+fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({checks,pageErrors:errors},null,2)+'\n');console.log(JSON.stringify({checks:checks.length,pageErrors:errors.length}));
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
