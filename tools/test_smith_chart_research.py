@@ -114,11 +114,20 @@ class ResearchReadingTest(unittest.TestCase):
             extra=root/'docs/demonstrations/figures/smith-two-packet-feasibility.svg'
             extra.parent.mkdir(parents=True)
             shutil.copyfile(ROOT/'docs/demonstrations/figures/smith-two-packet-feasibility.svg',extra)
-            target=next((root/'research/smith-chart/edition/figures').glob('*.svg'))
+            figures=json.loads((root/'research/smith-chart/edition/figures.json').read_bytes())['figures']
+            # Filesystem enumeration can select a mobile SVG. Select each role
+            # from its manifest so both checksum guards are tested explicitly.
+            target=root/'research/smith-chart'/figures[0]['edition']
             target.write_bytes(target.read_bytes()+b'tampered')
             with self.assertRaisesRegex(ValueError,'Vector edition source or output checksum mismatch'):
                 edition.load(root,self.files,research.HTML_NAME)
             shutil.copyfile(ROOT/'research/smith-chart/edition/figures'/target.name,target)
+            mobile=next(f['mobile_edition'] for f in figures if 'mobile_edition' in f)
+            target=root/'research/smith-chart'/mobile
+            original=target.read_bytes();target.write_bytes(original+b'tampered')
+            with self.assertRaisesRegex(ValueError,'Mobile vector checksum mismatch'):
+                edition.load(root,self.files,research.HTML_NAME)
+            target.write_bytes(original)
             helper=root/'research/smith-chart/edition/diagram_redesign.py'
             helper.write_bytes(helper.read_bytes()+b'\n# changed renderer\n')
             with self.assertRaisesRegex(ValueError,'Diagram generator differs'):
