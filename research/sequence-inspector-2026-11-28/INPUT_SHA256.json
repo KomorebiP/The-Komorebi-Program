@@ -1,0 +1,10 @@
+{
+  "files": [
+    {
+      "path": "inputs/rational-models.jsonl.gz",
+      "size_bytes": 2616664,
+      "sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+      "source": "SHUB-01 frozen rational-model projection; original Round II source binding retained"
+    }
+  ]
+}

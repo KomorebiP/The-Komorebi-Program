@@ -44,6 +44,7 @@ jobs:
             /website/
             /manifests/
             /research/sequence-*/
+            /research/graph-formula-atlas/
             /research/oeis-snapshot/
             /verification/sequence-library/hankel-compression/
             /monographs/special-functions/supporting-sources/projector-generated-special-functions-i-release/Projector_Generated_Special_Functions_I.tex
@@ -64,6 +65,8 @@ jobs:
           node-version: '24'
       - name: Check sequence definitions and exact data
         run: |
+          node --test tools/test_sequence_rational_core.mjs
+          python -B -m unittest discover -s tools -p 'test_sequence_model_inspector.py' -v
           mkdir -p .sequence-checks/reports
           python -B tools/verify_sequence_exceptional_hankel.py --certificate verification/sequence-library/hankel-compression/exceptional-certificate.json --output .sequence-checks/reports/exceptional-orders.json
           python -B tools/verify_sequence_interior_hankel.py --coefficients verification/sequence-library/hankel-compression/interior-coefficients.json --certificate verification/sequence-library/hankel-compression/interior-certificate.json --output .sequence-checks/reports/interior-orders.json
@@ -119,6 +122,7 @@ jobs:
           node tools/test_sequence_transfer_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/transfer-browser 2>&1 | tee .sequence-checks/reports/transfer-browser.log
           node tools/test_sequence_math_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/math-browser 2>&1 | tee .sequence-checks/reports/math-browser.log
           node tools/test_sequence_usability_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/usability-browser 2>&1 | tee .sequence-checks/reports/usability-browser.log
+          node tools/test_sequence_inspector_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/inspector-browser 2>&1 | tee .sequence-checks/reports/inspector-browser.log
           node tools/test_sequence_annotations_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/chart-annotations 2>&1 | tee .sequence-checks/reports/chart-annotations.log
           node tools/test_sequence_closed_forms_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/closed-forms-browser 2>&1 | tee .sequence-checks/reports/closed-forms-browser.log
           node tools/test_sequence_hankel_compression_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/hankel-compression-browser 2>&1 | tee .sequence-checks/reports/hankel-compression-browser.log
