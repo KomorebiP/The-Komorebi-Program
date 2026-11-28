@@ -16,6 +16,8 @@ class ModelInspectorTests(unittest.TestCase):
                     self.assertEqual(row['offset'],old['offset']);self.assertEqual(row['p'],list(map(str,old['p'])));self.assertEqual(row['q'],list(map(str,old['q'])));self.assertEqual(row['canonical_object_id'],old['canonical_object_id']);self.assertEqual(row['source_identity'],'CONDITIONAL');self.assertTrue(row['record_id'].startswith('SINS-01:'))
                     page=site.output/entry['path'].replace('data/','').replace('.json','.html');self.assertTrue(page.exists())
             self.assertEqual(seen,set(original));self.assertEqual(len(seen),41013)
+            zero_page=(site.output/'sequence-models/00.html').read_text(encoding='utf-8').split('<details id="A000004">',1)[1].split('</details>',1)[0]
+            self.assertIn('P is the zero polynomial',zero_page);self.assertNotIn('P degree 0',zero_page)
     def test_audited_core_and_public_packet_are_hash_bound(self):
         folder=ROOT/EDITION
         for row in json.loads((folder/'MANIFEST_SHA256.json').read_bytes())['files']:
