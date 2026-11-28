@@ -1,5 +1,5 @@
 """Check exact cohorts, source preservation, browser precision and static access."""
-import hashlib,json,tempfile,unittest,zipfile
+import hashlib,json,tempfile,unittest,zipfile,subprocess,sys
 from pathlib import Path
 from html.parser import HTMLParser
 from graph_formula_atlas import PreviewSite
@@ -17,6 +17,8 @@ class Inventory(HTMLParser):
 class CoveragePublication(unittest.TestCase):
     def test_census_sources_and_generated_downloads(self):
         folder,s,models,sources,prior,marginal,union=load(ROOT)
+        checked=subprocess.run([sys.executable,'-B',str(folder/'src/verify_package.py')],check=True,capture_output=True,text=True)
+        self.assertEqual(json.loads(checked.stdout)['status'],'PASS')
         self.assertEqual(len(union),89491);self.assertEqual(len(prior|marginal),845)
         self.assertFalse({257956,272266,272267,272398}&(prior|marginal))
         with tempfile.TemporaryDirectory() as out:

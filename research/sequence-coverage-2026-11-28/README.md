@@ -3,7 +3,7 @@
 Author: Komorebi P.
 
 KCE-02 adds 717 distinct source-conditional labels beyond the previous 88,774,
-yielding 89,491/401,918 (22.2659%). The accepted edition contains 845 admissions
+yielding 89,491/401,918 (about 22.2660%). The accepted edition contains 845 admissions
 relative to the original 88,646-label baseline, including all prior 128 with
 their exact original model/source bindings. Seventeen reconstructed parent
 definitions are baseline labels and are not counted as new coverage.
@@ -24,6 +24,7 @@ overlap and must not be added as distinct positions. All 845 formula mutations,
 
 With Python and the already installed SymPy 1.14.0:
 
+    python -B src/verify_package.py
     python -B -m unittest discover -s tests -v
     python -B src/check_delta.py --data data --result results/replayed.json
 
