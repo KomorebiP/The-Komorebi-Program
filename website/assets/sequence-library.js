@@ -561,7 +561,8 @@ if(!legacyRoute)try{
     setupReference(createReferenceClient());
   }
   else if($('search')||root.querySelector('#family-explorer-controls')||root.querySelector('#sr-transfer-tool')||root.querySelector('#comparison')||root.querySelector('#sl-oeis-form')||root.querySelector('#research-families')||['connections','identify','modular'].includes(root.dataset.page)){
-    const responses=await Promise.all([fetch(new URL('./sequence-library-data.json',import.meta.url)),fetch(new URL('./sequence-generalized-data.json',import.meta.url))]);
+    const read=globalThis.KomorebiReaderData?.fetch??fetch;
+    const responses=await Promise.all([read(new URL('./sequence-library-data.json',import.meta.url)),read(new URL('./sequence-generalized-data.json',import.meta.url))]);
     if(responses.some(r=>!r.ok))throw Error('The local sequence and family catalogue could not be loaded.');
     const [data,generalized]=await Promise.all(responses.map(r=>r.json()));
     const entries=familySearchEntries(data.entries,generalized.families),client=createReferenceClient();

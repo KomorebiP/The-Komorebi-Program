@@ -1,0 +1,7 @@
+{
+  "record_id": "SINS-01:formulas:index",
+  "description": "41013 exact P/Q models remain in inputs/rational-models.jsonl.gz; new projection IDs SINS-01:model:Axxxxxx",
+  "audit_result": "results/audit.json",
+  "witness_result": "results/witnesses.json",
+  "source_identity": "CONDITIONAL"
+}

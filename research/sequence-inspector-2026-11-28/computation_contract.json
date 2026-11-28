@@ -1,0 +1,49 @@
+{
+  "claim_id": "SINS-01",
+  "mathematics": {
+    "assertion_tested": "Input coefficient decimal round trip for 41013 models; exact witness construction/obstruction and independent polynomial/12-position series checks for 1069 deterministic cases, with rejected false-numerator and zero-denominator mutations.",
+    "coefficient_domain": "Q[[x]] and integer polynomials with exact arithmetic",
+    "conventions": "Ascending polynomial coefficients; aligned local series; archived offsets preserved separately. Model source identities conditional.",
+    "inputs": [
+      "41013 archived rational P/Q model records",
+      "1024 deterministic small-model pairs, 6 named pairs, 3 resource guards, 36 synthetic pairs"
+    ],
+    "bounds": {
+      "models": 41013,
+      "cases": 1069,
+      "series_positions_per_witness": 12,
+      "input_degree_cap": 256,
+      "input_decimal_digits_cap": 128,
+      "coefficient_product_cap": 1000000
+    },
+    "non_claims": [
+      "Not an all-pairs rerun of the 1.419 billion census",
+      "Not source identity proofs",
+      "Not modular or four-lane witnesses",
+      "No new labels or novelty result",
+      "Finite series checks do not replace the exact polynomial identity"
+    ]
+  },
+  "execution_artifacts": [
+    "workspaces/continuation_06_sequence_inspector/inputs/rational-models.jsonl.gz",
+    "workspaces/continuation_06_sequence_inspector/src/audit_witnesses.py",
+    "workspaces/continuation_06_sequence_inspector/src/produce_witnesses.mjs",
+    "workspaces/continuation_06_sequence_inspector/src/sequence-rational-core.mjs",
+    "workspaces/continuation_06_sequence_inspector/INPUT_SHA256.json"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "Node.js",
+      "version": "v24.22.3"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}
