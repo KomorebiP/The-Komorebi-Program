@@ -5,7 +5,7 @@
   const base = new URL('../', script.src);
   const nativeFetch = globalThis.fetch.bind(globalThis);
   let manifestPromise, fallbackPromise;
-  const selected = path => /^(?:notation\/(?:data|reader)\/[a-z0-9-]+\.json|notation\/(?:index|search)\.json|side-reader-index\.json|downloads\/selection\.json|search-index\.json)$/.test(path);
+  const selected = path => /^(?:notation\/(?:data|reader)\/[a-z0-9-]+\.json|notation\/(?:index|search)\.json|side-reader-index\.json|downloads\/selection\.json|search-index\.json|assets\/sequence-(?:library-data|generalized-data|formulas)\.json|sequence-models\/(?:discovery|data\/[0-9]{2})\.json)$/.test(path);
   function manifest() {
     manifestPromise ||= nativeFetch(new URL('delivery.json', base), {cache: 'no-cache'}).then(async response => {
       if (!response.ok) throw new Error('Reader download record unavailable');
@@ -68,7 +68,7 @@
     await authenticated(raw, record.sha256);
     return new Response(raw, {headers: {'Content-Type': 'application/json; charset=utf-8'}});
   }
-  globalThis.KomorebiReaderData = {fetch: read};
+  globalThis.KomorebiReaderData = {fetch: read, exportUrl: async path => (await manifest()).files[path]?.export_url || new URL(path, base).href};
   // Old bookmarked download routes retain an automatic browser handoff. The
   // ordinary release links on the 404 page also work with JavaScript disabled.
   document.addEventListener('DOMContentLoaded', async () => {
@@ -76,7 +76,7 @@
     const url = new URL(location.href);
     if (!url.pathname.startsWith(base.pathname)) return;
     const path = decodeURIComponent(url.pathname.slice(base.pathname.length));
-    if (!selected(path) && !/^downloads\/[a-z0-9-]+\.zip$/.test(path)) return;
+    if (!selected(path) && !/^downloads\/[a-z0-9-]+\.zip$/.test(path) && path !== 'assets/sequence-formula-source.zip') return;
     try {
       const record = (await manifest()).files[path];
       if (record) location.replace(record.export_url);

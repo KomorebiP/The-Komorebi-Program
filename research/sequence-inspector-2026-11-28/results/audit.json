@@ -1,0 +1,17 @@
+{
+  "checkpoint": "SINS-01",
+  "outcome": "implementation and finite assertion verified in the stated range",
+  "models_serialization_checked": 41013,
+  "ordered_test_cases": 1069,
+  "outcomes": {
+    "excluded": 288,
+    "certified": 778,
+    "unavailable": 3
+  },
+  "independent_series_positions": 9336,
+  "rejected_mutations": 1554,
+  "arithmetic": "JS BigInt producer; independent Python sparse integer polynomial identity and Fraction formal-series check",
+  "source_identity": "CONDITIONAL",
+  "scope": "1024 deterministic archived pairs with input degree <=64; six named endpoint cases; three large-model guard cases; 36 synthetic pairs. Not all model pairs.",
+  "new_oeis_labels": 0
+}

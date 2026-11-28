@@ -1,0 +1,154 @@
+{
+  "files": [
+    {
+      "path": "computation_contract.json",
+      "size_bytes": 1934,
+      "sha256": "4f79033a50436b7d4997ea69fcc844737baa48d3c6e25ff3d58384ccf4442e3f"
+    },
+    {
+      "path": "data/SINS-01-certificates.json",
+      "size_bytes": 276,
+      "sha256": "6ab225846d6870aeab1221edcf0e686b2e995ec7f2d9ad6e17d48ef4f63578a6"
+    },
+    {
+      "path": "data/SINS-01-formulas.json",
+      "size_bytes": 300,
+      "sha256": "a666e3ebc6a1ed96155effdbb322906bee2e633dfd12151c26fffbaf915e800a"
+    },
+    {
+      "path": "data/SINS-01-obstructions.json",
+      "size_bytes": 288,
+      "sha256": "357de81ee8cf26759cbd52e34a9ede43886b19a809fe1675fe81d0d794942b63"
+    },
+    {
+      "path": "data/SINS-01-specialized_records.json",
+      "size_bytes": 268,
+      "sha256": "b2fd702566802f3c58b7ffd6c09d564f896d9f1f268fecfb67b56675b200b292"
+    },
+    {
+      "path": "data/SINS-01-transfers.json",
+      "size_bytes": 270,
+      "sha256": "7c0ade299394d210528f7a98a5aa52e8d4347add8a1f12e31f1f30c88254ef69"
+    },
+    {
+      "path": "GAPS.md",
+      "size_bytes": 1366,
+      "sha256": "d25a97f7a008889cd9f278adb191bebb4c4ba10e40e8f2f5efe39be4fe5d2590"
+    },
+    {
+      "path": "HANDOFF.md",
+      "size_bytes": 1582,
+      "sha256": "94accc548f8707addcd2cc3aa3fa2581020e82c61a94dbb91650ee0b85377a9d"
+    },
+    {
+      "path": "INPUT_SHA256.json",
+      "size_bytes": 307,
+      "sha256": "f067b502c1ff28be5aefa53d2e39b7ea04abae83d25dc8eacc7d787b8e4773a1"
+    },
+    {
+      "path": "inputs/OEIS_LICENSE.txt",
+      "size_bytes": 20428,
+      "sha256": "4d1057fbcb1722ffd1bf001a66a16dadbec7f154153ba35b6bcf60277d24b9e9"
+    },
+    {
+      "path": "inputs/rational-models.jsonl.gz",
+      "size_bytes": 2616664,
+      "sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8"
+    },
+    {
+      "path": "PROOFS.md",
+      "size_bytes": 2947,
+      "sha256": "8bd24c6611c76ec387816c8940c59a85aa5b2992d507392a4f61e8ce4ba80463"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 2325,
+      "sha256": "149195532e3dc5bb0eef40dc9ae565ffc068e619dafd4e59053008eb5bb431c4"
+    },
+    {
+      "path": "results/audit.json",
+      "size_bytes": 710,
+      "sha256": "950c51af115e56a1bf36f5d5f2805e479e63768a1596b6150bd84f62d3bcd2c6"
+    },
+    {
+      "path": "results/bounded_run.json",
+      "size_bytes": 2133,
+      "sha256": "8913bfe4f73469cf1076f9fdecdc86b52cb04228a7d24bb8b68dbf507afac263"
+    },
+    {
+      "path": "results/cases.json",
+      "size_bytes": 268496,
+      "sha256": "9c7661fc91f8651e8e4dae1ce717c8be2700598f492f3a5f9e5d4074dab72a5e"
+    },
+    {
+      "path": "results/SELF_REVIEW.md",
+      "size_bytes": 503,
+      "sha256": "005e25f3afa73d5a39358f8e52003fb9e215e3e5f6f054d5b07c86d79b972744"
+    },
+    {
+      "path": "results/SETUP_HISTORY.md",
+      "size_bytes": 1371,
+      "sha256": "fd574d0b468fe11358f3ec51095e5ba4802348230532217a544f6dbc18f31983"
+    },
+    {
+      "path": "results/witnesses.json",
+      "size_bytes": 613558,
+      "sha256": "f6e97cdf63271bae1c8803e5ddf8feeb6575a5fd62606a18d4cbf06fb4bfe3e9"
+    },
+    {
+      "path": "src/audit_witnesses.py",
+      "size_bytes": 4599,
+      "sha256": "45cbac838e85ba30c836379959d596407aebd573f47b84392a37806c1896bf1a"
+    },
+    {
+      "path": "src/produce_witnesses.mjs",
+      "size_bytes": 741,
+      "sha256": "d86b2fcd3762064c6e9daa58207dd7f30430f9311b7ea213ac70558d7c9e4870"
+    },
+    {
+      "path": "src/reader-data.js",
+      "size_bytes": 5212,
+      "sha256": "706de53b41a63cf1a63bba4743f96f27afcbbec5122033cb3acb5d21ebc20f4a"
+    },
+    {
+      "path": "src/reader_delivery.py",
+      "size_bytes": 12281,
+      "sha256": "2f4d174c82b7f09f62a87d3a2148b248a554e74301db3f6f9975b8a2bb3c1b4c"
+    },
+    {
+      "path": "src/sequence-hub-ui.mjs",
+      "size_bytes": 8689,
+      "sha256": "8c2de3c46a05690205bc435f32be1f6a7b3098b0276919405892d2be32e90d80"
+    },
+    {
+      "path": "src/sequence-rational-core.mjs",
+      "size_bytes": 3570,
+      "sha256": "a52302c2ecc033165004c7dc0c3daedec766983a5f66a801441e47b59219593a"
+    },
+    {
+      "path": "src/sequence_model_inspector.py",
+      "size_bytes": 11710,
+      "sha256": "1d2e72c3d7238fd64f5a1f9fbdf2741ff19dc2d33794f2ff459c2335419ee6aa"
+    },
+    {
+      "path": "STATUS.json",
+      "size_bytes": 1356,
+      "sha256": "f88fb1a6aa295d428225b3b40c2feafc5f26f9009d5d00f34e18e01c3470bd90"
+    },
+    {
+      "path": "tests/test_sequence_inspector_browser.cjs",
+      "size_bytes": 4482,
+      "sha256": "83b64c0e60ea1378720f290c5a48168c81440e654f3db7114ae50c8c86767ce5"
+    },
+    {
+      "path": "tests/test_sequence_model_inspector.py",
+      "size_bytes": 2542,
+      "sha256": "072515757226b591a339564a5078d0353fe213d231046dc88e24bf29135849f9"
+    },
+    {
+      "path": "tests/test_sequence_rational_core.mjs",
+      "size_bytes": 2285,
+      "sha256": "081302ed0e1aeb0ebffa65bf460515c613e5d85d2eb7b84faed809871f2eea42"
+    }
+  ]
+}

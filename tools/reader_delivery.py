@@ -18,7 +18,13 @@ from urllib.parse import unquote, urlsplit
 REPOSITORY = 'KomorebiP/The-Komorebi-Program'
 BASE_PATH = '/The-Komorebi-Program/'
 JSON_FILES = {'notation/index.json', 'notation/search.json', 'side-reader-index.json',
-              'downloads/selection.json', 'search-index.json'}
+              'downloads/selection.json', 'search-index.json',
+              'assets/sequence-library-data.json', 'assets/sequence-generalized-data.json',
+              'assets/sequence-formulas.json', 'sequence-models/discovery.json'}
+SOURCE_ZIPS = {'assets/sequence-formula-source.zip',
+               'downloads/komorebi-sequence-library-federation-shub01.zip',
+               'downloads/komorebi-restored-source-coverage-kce02.zip',
+               'downloads/komorebi-sequence-inspector-sins01.zip'}
 
 
 def sha(raw):
@@ -26,7 +32,7 @@ def sha(raw):
 
 
 def compressed_json(path):
-    return path in JSON_FILES or bool(re.fullmatch(r'notation/(?:data|reader)/[a-z0-9-]+\.json', path))
+    return path in JSON_FILES or bool(re.fullmatch(r'(?:notation/(?:data|reader)/[a-z0-9-]+|sequence-models/data/[0-9]{2})\.json', path))
 
 
 def asset_name(path):
@@ -147,6 +153,7 @@ def package(root, artifacts):
     before = sum(path.stat().st_size for path in root.rglob('*') if path.is_file())
     paths = {path.relative_to(root).as_posix() for path in root.rglob('*.json')
              if compressed_json(path.relative_to(root).as_posix())}
+    paths.update(path for path in SOURCE_ZIPS if (root/path).is_file())
     bundles = json.loads((root/'downloads/index.json').read_bytes())
     for bundle in bundles:
         path = bundle['url']

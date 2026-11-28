@@ -1,0 +1,59 @@
+{
+  "status": "completed",
+  "run": {
+    "started_at": "2026-11-28T19:16:41.200312+00:00",
+    "runtime_seconds": 2.25,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 120.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "mathematics": {
+    "assertion_tested": "Input coefficient decimal round trip for 41013 models; exact witness construction/obstruction and independent polynomial/12-position series checks for 1069 deterministic cases, with rejected false-numerator and zero-denominator mutations.",
+    "coefficient_domain": "Q[[x]] and integer polynomials with exact arithmetic",
+    "conventions": "Ascending polynomial coefficients; aligned local series; archived offsets preserved separately. Model source identities conditional.",
+    "inputs": [
+      "41013 archived rational P/Q model records",
+      "1024 deterministic small-model pairs, 6 named pairs, 3 resource guards, 36 synthetic pairs"
+    ],
+    "bounds": {
+      "models": 41013,
+      "cases": 1069,
+      "series_positions_per_witness": 12,
+      "input_degree_cap": 256,
+      "input_decimal_digits_cap": 128,
+      "coefficient_product_cap": 1000000
+    },
+    "non_claims": [
+      "Not an all-pairs rerun of the 1.419 billion census",
+      "Not source identity proofs",
+      "Not modular or four-lane witnesses",
+      "No new labels or novelty result",
+      "Finite series checks do not replace the exact polynomial identity"
+    ]
+  },
+  "software": [
+    {
+      "name": "runner-python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "Node.js",
+      "version": "v24.22.3"
+    }
+  ],
+  "original_local_manifest_sha256": "709d75ac72d4f01bffb55f33e3ca54f30c086e0c6bd2b569789434e213ac5642",
+  "note": "Public projection omits machine paths. Original v2 runner manifest and earlier run are retained locally."
+}

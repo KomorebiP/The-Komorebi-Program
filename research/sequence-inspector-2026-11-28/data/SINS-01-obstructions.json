@@ -1,0 +1,7 @@
+{
+  "record_id": "SINS-01:obstructions:index",
+  "description": "288 valuation exclusions and 3 separate resource-limit cases; limits are not impossibility",
+  "audit_result": "results/audit.json",
+  "witness_result": "results/witnesses.json",
+  "source_identity": "CONDITIONAL"
+}
