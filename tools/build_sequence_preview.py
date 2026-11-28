@@ -36,7 +36,10 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     shutil.copytree(root/'website/assets', output/'assets', dirs_exist_ok=True)
     publish_mathjax(args.mathjax_root, output/'assets/mathjax')
+    from sequence_hub import build as build_hub
+    hub_report = build_hub(site)
     report = build(site)
+    report['federation'] = hub_report
     site.write('sequence-build-info.json', json.dumps(report, indent=2)+'\n')
     print(json.dumps(dict(output=str(output), sequence_atlas=report), indent=2))
 
