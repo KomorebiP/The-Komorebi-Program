@@ -1,0 +1,50 @@
+{
+  "checkpoint": "KPA-01",
+  "author": "Komorebi P.",
+  "outcome": "implementation and finite assertion verified in stated range",
+  "source_records": 133,
+  "source_identity": "CONDITIONAL",
+  "coverage_union": 89624,
+  "new_oeis_labels": 0,
+  "new_formula_records": 0,
+  "source_parser": "Independent character scanner, recursive-descent precedence grammar and structural constant-alias substitution",
+  "parser_imports": [
+    "dataclasses",
+    "fractions"
+  ],
+  "parser_unit_methods": 12,
+  "isolated_standard_library_tests": true,
+  "differential_cases": 1428,
+  "differential_scope": "Synthetic grammar expressions and alias/domain wrappers; not OEIS admissions",
+  "historical_malformed_controls": 3,
+  "historical_defect_classes": 1,
+  "historical_control_result": "Legacy END sentinel collision is reproduced; all three malformed controls rejected by the independent parser; none is a frozen accepted declaration",
+  "database": {
+    "status": "PASS",
+    "sequence_rows": 133,
+    "formula_rows": 187,
+    "sha256": "90a2d5253b0a4e7992675b3959fc1c7c7a4e8bec4f995facd94cb0487859a532"
+  },
+  "elapsed_seconds": 4.6710000000020955,
+  "source_tokens_checked": 3358,
+  "alias_declarations": 77,
+  "qualified_domains": 17,
+  "semantic_source_mutations_detected": 133,
+  "ast_mutations_detected": 133,
+  "unconsumed_suffix_mutations_rejected": 133,
+  "late_or_duplicate_domain_mutations_rejected": 133,
+  "reserved_or_duplicate_alias_mutations_rejected": 133,
+  "uncertain_context_mutations_rejected": 133,
+  "interval_positions": 6993,
+  "max_interval_bits": 64,
+  "squared_inequality_checks": 9446,
+  "independent_source_positions": 7001,
+  "exact_rational_fallback_positions": 8,
+  "non_claims": [
+    "Not formal verification of every parser input",
+    "Not an independent human theorem referee",
+    "Does not prove all-index OEIS source identities",
+    "The previous guard/compiler audit is retained, not replaced",
+    "No new labels or pair censuses"
+  ]
+}
