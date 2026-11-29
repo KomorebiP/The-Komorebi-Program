@@ -25,6 +25,8 @@ SOURCE_ZIPS = {'downloads/komorebi-source-parser-audit-kpa01.zip', 'downloads/ko
                'downloads/komorebi-sequence-library-federation-shub01.zip',
                'downloads/komorebi-restored-source-coverage-kce02.zip',
                'downloads/komorebi-sequence-inspector-sins01.zip'}
+PAPER_DOWNLOADS = {'assets/weighted-central-binomial-hankel.pdf',
+                   'assets/weighted-central-binomial-hankel.html'}
 
 
 def sha(raw):
@@ -154,6 +156,7 @@ def package(root, artifacts):
     paths = {path.relative_to(root).as_posix() for path in root.rglob('*.json')
              if compressed_json(path.relative_to(root).as_posix())}
     paths.update(path for path in SOURCE_ZIPS if (root/path).is_file())
+    paths.update(path for path in PAPER_DOWNLOADS if (root/path).is_file())
     bundles = json.loads((root/'downloads/index.json').read_bytes())
     for bundle in bundles:
         path = bundle['url']
@@ -225,7 +228,7 @@ def package(root, artifacts):
     (artifacts/'delivery-manifest.json').write_text(json.dumps(manifest, indent=2)+'\n', encoding='utf-8')
     (artifacts/'SHA256SUMS.txt').write_text(''.join(record['sha256']+'  '+record['asset']+'\n' for record in records.values()), encoding='utf-8')
     (artifacts/'RELEASE.md').write_text('Reader downloads for The Komorebi Program revision `'+revision+'`.\n\n'
-        'These are the byte-identical reading ZIPs and raw JSON exports validated before Pages packaging. '
+        'These are the byte-identical paper downloads, reading ZIPs and raw JSON exports validated before Pages packaging. '
         'The site retains its reading content and serves compressed copies of interactive indexes. '
         'Archive contents, source bytes, and SHA-256 identities are preserved.\n', encoding='utf-8')
     return report
