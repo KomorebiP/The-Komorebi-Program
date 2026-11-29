@@ -1,0 +1,1 @@
+{"context":["Conjectures:"],"id":367467,"source_clause":{"body":"a(n) = A049472(n) = floor(n*(1 + 1/sqrt(2))) - n, if n is not in A083051.","source_line":20,"source_ordinal":2,"source_record_id":"KSR03:F:A367467:L20"}}

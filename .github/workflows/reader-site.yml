@@ -77,6 +77,7 @@ jobs:
           python -B -m unittest discover -s tools -p 'test_sequence_atlas.py' -v
           python -B -m unittest discover -s tools -p 'test_sequence_library.py' -v
           python -B -m unittest discover -s tools -p 'test_sequence_coverage.py' -v
+          python -B -m unittest discover -s tools -p 'test_sequence_quadratic_coverage.py' -v
           python -B -m unittest discover -s tools -p 'test_sequence_hub.py' -v
           python -B -m unittest discover -s tools -p 'test_sequence_model_inspector.py' -v
           python -B -m unittest discover -s tools -p 'test_sequence_closed_forms.py' -v
