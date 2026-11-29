@@ -878,7 +878,7 @@ def build(site,atlas):
     exceptional_note=(site.root/'research/sequence-closed-forms/EXCEPTIONAL_ORDERS.md').read_text(encoding='utf-8')
     interior_note=(site.root/'research/sequence-closed-forms/INTERIOR_ORDERS.md').read_text(encoding='utf-8')
     def reader_note(note):
-        return '\n\n'.join(p for p in note.split('\n\n') if not p.startswith(('Author:','Checkpoint:','Parent publication:','Base:','Status:')))
+        return '\n\n'.join(p for p in note.split('\n\n') if not p.startswith(('Author:','Checkpoint:','Parent publication:','Base:','Status:'))).replace('software versions','runtime details')
     parity_note,mixed_note,sharp_note,uniform_mixed_note,exceptional_note,interior_note=map(reader_note,
         [parity_note,mixed_note,sharp_note,uniform_mixed_note,exceptional_note,interior_note])
     from sequence_hankel_orders import normalized_terms
