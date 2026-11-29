@@ -1,0 +1,72 @@
+{
+  "author": "Komorebi P.",
+  "checkpoint": "KPA-01",
+  "files": [
+    {
+      "path": "publication/research/sequence-quadratic-coverage-2026-11-29/data/models.jsonl",
+      "copy_path": "inputs/kce03/models.jsonl",
+      "bytes": 250008,
+      "sha256": "8f31949145ab8008cafa7c7b104051ea61aa5f6594520f120fe8341b92aa7dc2"
+    },
+    {
+      "path": "publication/research/sequence-quadratic-coverage-2026-11-29/data/sources.jsonl",
+      "copy_path": "inputs/kce03/sources.jsonl",
+      "bytes": 99984,
+      "sha256": "68adcf54560ecfa97ce9ec769a52ecadaa5dd08fdceb5d4f8601dfcd7c58fbd0"
+    },
+    {
+      "path": "publication/research/sequence-quadratic-coverage-2026-11-29/src/independent.py",
+      "copy_path": "inputs/kce03/independent.py",
+      "bytes": 6958,
+      "sha256": "d1e53ab1495763fe494af1629facdf2a269458b147b4d2290833357929a2ea27"
+    },
+    {
+      "path": "publication/research/sequence-quadratic-coverage-2026-11-29/src/quadratic.py",
+      "copy_path": "inputs/kce03/quadratic.py",
+      "bytes": 9565,
+      "sha256": "7e3b4c2af5ad992e1208d1fa1c4694a44b6619a8f8c4db0d4b79ce8ff79dbf32"
+    },
+    {
+      "path": "publication/research/sequence-quadratic-coverage-2026-11-29/src/legacy_expressions.py",
+      "copy_path": "inputs/kce03/legacy_expressions.py",
+      "bytes": 11794,
+      "sha256": "a43a9519caef182ed39e08a0461119f284923945d4e5fca288761344d3f8b6ba"
+    },
+    {
+      "path": "publication/research/sequence-quadratic-coverage-2026-11-29/PROOFS.md",
+      "copy_path": "inputs/kce03/PROOFS.md",
+      "bytes": 4804,
+      "sha256": "de9c1ac01c8619c42a10df2826544fdf03bb0792416e38b0ca96aa12d7678aa3"
+    },
+    {
+      "path": "publication/research/sequence-quadratic-coverage-2026-11-29/STATUS.json",
+      "copy_path": "inputs/kce03/STATUS.json",
+      "bytes": 2028,
+      "sha256": "93df18b36095ffc14f6b1eda905c9558fdab1d68fbd2ce51c8084da62c053d2b"
+    },
+    {
+      "path": "publication/research/sequence-quadratic-coverage-2026-11-29/inputs/OEIS_LICENSE.txt",
+      "copy_path": "inputs/kce03/OEIS_LICENSE.txt",
+      "bytes": 20428,
+      "sha256": "4d1057fbcb1722ffd1bf001a66a16dadbec7f154153ba35b6bcf60277d24b9e9"
+    },
+    {
+      "path": "publication/research/sequence-quadratic-coverage-2026-11-29/MANIFEST_SHA256.json",
+      "copy_path": "inputs/kce03/ORIGINAL_MANIFEST_SHA256.json",
+      "bytes": 6313,
+      "sha256": "4108d350ed06087a527cd583a9b4ceacaf58c49ef6171b0fcb864d8032d5338b"
+    },
+    {
+      "path": "exports/Komorebi_Quadratic_Source_Coverage_KCE03.zip",
+      "bytes": 622624,
+      "sha256": "ada1d84f0121e18b10557912c6b4689eacb40708316ae44ec70df9829b610d8f",
+      "external": true
+    },
+    {
+      "path": "workspaces/Komorebi_Stage22_Recovered/research/sequence-proof-stage22/data/oeis_formula_catalogue.sqlite",
+      "bytes": 255770624,
+      "sha256": "90a2d5253b0a4e7992675b3959fc1c7c7a4e8bec4f995facd94cb0487859a532",
+      "external": true
+    }
+  ]
+}
