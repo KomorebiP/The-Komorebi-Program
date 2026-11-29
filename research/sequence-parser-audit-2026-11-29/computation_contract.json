@@ -1,0 +1,58 @@
+{
+  "claim_id": "KPA-01-source-parser-audit",
+  "mathematics": {
+    "assertion_tested": "Independent parse of all 133 frozen declarations; exact source AST agreement, all 7001 source positions and 9446 normalized inequalities; deterministic synthetic differential cases, strict parser and context mutation controls; exact 133 database rows and 187 formula rows.",
+    "coefficient_domain": "Q with integer n and principal real square roots",
+    "conventions": "Complete source consumption, fixed declared precedence, structural closed aliases, full archived index offset, conditional source identity",
+    "inputs": [
+      "133 frozen KCE-03 source declarations and models",
+      "Independent parser grammar in PROOFS.md"
+    ],
+    "bounds": {
+      "records": 133,
+      "positions": 7001,
+      "source_characters": 4096,
+      "tokens": 512,
+      "literal_characters": 256,
+      "recursive_depth": 40
+    },
+    "non_claims": [
+      "Not universal formal verification of all parser inputs",
+      "No all-index OEIS identity proof",
+      "No independent human referee or Lean",
+      "No new labels, formula records or pair censuses"
+    ]
+  },
+  "execution_artifacts": [
+    "src/audit.py",
+    "src/source_context.py",
+    "src/source_parser.py",
+    "src/verify_package.py",
+    "tests/test_source_parser.py",
+    "inputs/kce03/independent.py",
+    "inputs/kce03/legacy_expressions.py",
+    "inputs/kce03/models.jsonl",
+    "inputs/kce03/OEIS_LICENSE.txt",
+    "inputs/kce03/ORIGINAL_MANIFEST_SHA256.json",
+    "inputs/kce03/PROOFS.md",
+    "inputs/kce03/quadratic.py",
+    "inputs/kce03/sources.jsonl",
+    "inputs/kce03/STATUS.json"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "SymPy",
+      "version": "1.14.0"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "scope": "Portable code/input inventory; the accepted full-run contract and external database pins are retained locally and in INPUT_SHA256.json."
+}

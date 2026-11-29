@@ -1,0 +1,17 @@
+test_alias_capture_chains_and_reservations_are_rejected (test_source_parser.SourceParserTests.test_alias_capture_chains_and_reservations_are_rejected) ... ok
+test_alias_is_structural_case_sensitive_substitution (test_source_parser.SourceParserTests.test_alias_is_structural_case_sensitive_substitution) ... ok
+test_attribution_and_token_spans_are_retained (test_source_parser.SourceParserTests.test_attribution_and_token_spans_are_retained) ... ok
+test_complete_suffix_consumption_and_no_sentinel_collision (test_source_parser.SourceParserTests.test_complete_suffix_consumption_and_no_sentinel_collision) ... ok
+test_domain_is_anchored_to_archived_offset (test_source_parser.SourceParserTests.test_domain_is_anchored_to_archived_offset) ... ok
+test_exact_decimals_and_factorials (test_source_parser.SourceParserTests.test_exact_decimals_and_factorials) ... ok
+test_explicit_resource_caps (test_source_parser.SourceParserTests.test_explicit_resource_caps) ... ok
+test_implicit_multiplication_has_product_precedence (test_source_parser.SourceParserTests.test_implicit_multiplication_has_product_precedence) ... ok
+test_input_types_and_no_silent_offset_conversion (test_source_parser.SourceParserTests.test_input_types_and_no_silent_offset_conversion) ... ok
+test_invalid_functions_arity_and_source_execution_are_rejected (test_source_parser.SourceParserTests.test_invalid_functions_arity_and_source_execution_are_rejected) ... ok
+test_power_associativity_and_unary_sign (test_source_parser.SourceParserTests.test_power_associativity_and_unary_sign) ... ok
+test_uncertain_sources_and_nested_contexts (test_source_parser.SourceParserTests.test_uncertain_sources_and_nested_contexts) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.005s
+
+OK
