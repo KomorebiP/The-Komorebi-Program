@@ -10,6 +10,21 @@ from sequence_math_reading import mathematical_reading_fragment
 ROOT=Path(__file__).resolve().parents[1]
 
 class PaperTests(unittest.TestCase):
+    def test_continuous_reading_paper_and_artifacts(self):
+        import re
+        from sequence_hankel_reading import assemble as reading,verify_artifacts as verify_reading,fragment
+        paper,report=reading(ROOT)
+        self.assertEqual(report['mathematical_token_changes'],0)
+        self.assertFalse(re.search(r'\b(?:edition|version(?:ed)?|checkpoint)\b',paper,re.I))
+        for name in ['K','L','M','N','O']:self.assertIn('**Theorem '+name+'.**',paper)
+        html,_=fragment(ROOT)
+        ids=re.findall(r'\bid="([^"]+)"',html)
+        refs=re.findall(r'href="#([^"]+)"',html)
+        self.assertEqual(len(ids),len(set(ids)))
+        self.assertFalse(set(refs)-set(ids))
+        self.assertIn('final-6-certificates-and-reproduction',ids)
+        self.assertEqual(verify_reading(ROOT)['paper_sha256'],report['paper_sha256'])
+
     def test_complete_edition_preserves_imported_mathematics_and_updates_scope(self):
         paper, report=assemble(ROOT)
         self.assertEqual(paper,(ROOT/EDITION/'PAPER.md').read_text(encoding='utf-8'))

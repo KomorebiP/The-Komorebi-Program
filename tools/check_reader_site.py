@@ -249,6 +249,16 @@ def check_image_sources(documents):
 
 
 FINAL_EDITION_HTML = 'assets/weighted-central-binomial-hankel-v1.0.html'
+READING_PAPER_HTML = 'assets/weighted-central-binomial-hankel.html'
+PAPER_HTML_DOWNLOADS = {FINAL_EDITION_HTML, READING_PAPER_HTML}
+
+
+def website_pages(root, files):
+    """Keep authenticated standalone downloads separate from website chrome."""
+    from jspace_lab import APP_URL as JSPACE_APP_URL
+    return {p:Page((root/p).read_text(encoding='utf-8')) for p in files
+            if p.endswith('.html') and not p.startswith('assets/pdfjs/')
+            and p not in PAPER_HTML_DOWNLOADS|{JSPACE_APP_URL}}
 
 
 def check_final_edition_downloads(root):
@@ -270,16 +280,32 @@ def check_final_edition_downloads(root):
                 authenticated_downloads=3, source_hashes_match=True, static_math_expressions=638)
 
 
+def check_hankel_reading_downloads(root):
+    reading=json.loads((Path(__file__).resolve().parents[1]/'research/sequence-closed-forms/reading/ARTIFACTS.json').read_bytes())
+    assert json.loads((root/'assets/weighted-central-binomial-hankel.json').read_bytes())==reading
+    for suffix,name in [('pdf','PAPER.pdf'),('html','PAPER.html'),('md','PAPER.md')]:
+        assert hashlib.sha256((root/('assets/weighted-central-binomial-hankel.'+suffix)).read_bytes()).hexdigest()==reading['files'][name],name
+    current=(root/READING_PAPER_HTML).read_text(encoding='utf-8')
+    assert '<script' not in current.lower() and current.count('<mjx-container')==reading['math_expressions']
+    page=Page(current)
+    assert page.language=='en' and page.title and (page.h1,page.main)==(1,1) and page.skip
+    assert len(page.ids)==len(set(page.ids)) and page.images_without_alt==0
+    for target in page.links:
+        if target.startswith('#'):assert unquote(target[1:]) in page.ids,(READING_PAPER_HTML,target)
+    return dict(authenticated_downloads=3,static_math_expressions=reading['math_expressions'])
+
+
 def inspect_site(root, *, compact_html=False, delivery_artifacts=None):
     files={p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
     from jspace_lab import APP_URL as JSPACE_APP_URL, verify as verify_jspace_lab
     jspace_lab = verify_jspace_lab(root)
     final_edition = check_final_edition_downloads(root)
+    check_hankel_reading_downloads(root)
     # The pinned third-party viewer has its own interface and localization markup.
     # Verify its integrity separately, while checking every link into it below.
     # Only authenticated frozen assets keep their original standalone interface.
     # Their reader-site entries still receive all accessibility and link checks.
-    pages={p:Page((root/p).read_text(encoding='utf-8')) for p in files if p.endswith('.html') and not p.startswith('assets/pdfjs/') and p not in {JSPACE_APP_URL, FINAL_EDITION_HTML}}
+    pages=website_pages(root, files)
     from site_metadata import verify as verify_metadata
     discovery=verify_metadata(root,pages)
     links=0;fragments=0
