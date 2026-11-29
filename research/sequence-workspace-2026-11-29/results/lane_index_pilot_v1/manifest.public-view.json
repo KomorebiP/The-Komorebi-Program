@@ -1,0 +1,223 @@
+{
+  "schema_version": 2,
+  "claim_id": "SWS09-four-lane-index-v1",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "-B",
+    "workspaces/continuation_09_sequence_workspace/src/build_lane_index.py",
+    "--output",
+    "workspaces/continuation_09_sequence_workspace/results/lane_index_pilot_v1"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "SymPy",
+        "version": "1.14.0"
+      }
+    ],
+    "hardware": "Windows-11-10.0.26300-SP0"
+  },
+  "mathematics": {
+    "assertion_tested": "Exact compact group incidence for all 41,013 pinned aligned-local models; independent certificate, edge completeness, label binding and histogram union checks; deterministic unit tests and rejected mutations.",
+    "coefficient_domain": "Q[x] and Q[[x]], exact integer polynomial arithmetic",
+    "conventions": "Ordered nonself label endpoints on 41,013 fixed aligned-local reduced rational models over Q. Union of regular causal rational multipliers and four-lane packets using all aligned source lanes, with arbitrary rational polynomial-in-lane-index forward shifts and independent target-lane reconstruction. Full index additionally imposes the source packet transient bound on the polynomial branch; eventual-tail ignores finite initial differences. Not independent same-lane causal multipliers, modular transfers, compression or universal solution-space maps. OEIS source identity remains CONDITIONAL.",
+    "inputs": [
+      "All 41,013 pinned reduced rational endpoint models",
+      "Pinned Round II four-lane theorem and factorization-free helpers"
+    ],
+    "bounds": {
+      "labels": 41013,
+      "unique_q": 12958,
+      "input_degree_max": 19602,
+      "input_coefficient_decimal_digits_max": 87,
+      "lanes": 4,
+      "wall_seconds": 180
+    },
+    "non_claims": [
+      "Not an all-pairs row expansion",
+      "No new coverage",
+      "Source identity remains CONDITIONAL",
+      "No modular claim, historical novelty, universal solution-space transfer, independent human referee or Lean"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-29T21:15:10.405944+00:00",
+    "runtime_seconds": 145.062,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 180.0,
+    "max_output_bytes": 131072,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "publication/research/sequence-federation-2026-11-28/inputs/rational-models.jsonl.gz",
+    "publication/research/sequence-federation-2026-11-28/inputs/rational-lanes4.json",
+    "publication/research/sequence-federation-2026-11-28/inputs/rational-canonical.json",
+    "publication/research/sequence-federation-2026-11-28/inputs/round2-proofs.md",
+    "workspaces/Round_II/src/bridge2.py",
+    "workspaces/Komorebi_Round2_Coverage_Census_v2/src/dyadic.py",
+    "workspaces/Komorebi_Round2_Coverage_Census_v2/src/shift_census.py",
+    "workspaces/Komorebi_Round2_Coverage_Census_v2/PROOFS.md",
+    "workspaces/continuation_09_sequence_workspace/src/build_lane_index.py",
+    "workspaces/continuation_09_sequence_workspace/src/verify_lane_index.py",
+    "workspaces/continuation_09_sequence_workspace/tests/test_lane_index.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "publication/research/sequence-federation-2026-11-28/inputs/rational-models.jsonl.gz",
+      "sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+      "sha256_after": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8"
+    },
+    {
+      "path": "publication/research/sequence-federation-2026-11-28/inputs/rational-lanes4.json",
+      "sha256": "b7b9178413a842e5bedf8be3abe6b710041b99fd5e36def768ac5a83afb82b3a",
+      "sha256_after": "b7b9178413a842e5bedf8be3abe6b710041b99fd5e36def768ac5a83afb82b3a"
+    },
+    {
+      "path": "publication/research/sequence-federation-2026-11-28/inputs/rational-canonical.json",
+      "sha256": "9cf5a467b6ec6e31cd229988d204e457d14b1a22b5f0042f9115a0ad1755295a",
+      "sha256_after": "9cf5a467b6ec6e31cd229988d204e457d14b1a22b5f0042f9115a0ad1755295a"
+    },
+    {
+      "path": "publication/research/sequence-federation-2026-11-28/inputs/round2-proofs.md",
+      "sha256": "9e01e10cd10e13d46ee7fdf66f6dd3a5be95ddb35620603aa9d1a33b391dfac2",
+      "sha256_after": "9e01e10cd10e13d46ee7fdf66f6dd3a5be95ddb35620603aa9d1a33b391dfac2"
+    },
+    {
+      "path": "workspaces/Round_II/src/bridge2.py",
+      "sha256": "8142dbf1862d6ebf7176f8e9966c1d6d9ace8a72d9c51ead2d7bf685014e2de1",
+      "sha256_after": "8142dbf1862d6ebf7176f8e9966c1d6d9ace8a72d9c51ead2d7bf685014e2de1"
+    },
+    {
+      "path": "workspaces/Komorebi_Round2_Coverage_Census_v2/src/dyadic.py",
+      "sha256": "c54706c2ddaf5c24c2d1e551dac0813ff0da78031e1dd921226ac8e96045ff2f",
+      "sha256_after": "c54706c2ddaf5c24c2d1e551dac0813ff0da78031e1dd921226ac8e96045ff2f"
+    },
+    {
+      "path": "workspaces/Komorebi_Round2_Coverage_Census_v2/src/shift_census.py",
+      "sha256": "25ee29b13768182cffa422d97da06622825e9cc604367cb7e6f8bafb2312dccf",
+      "sha256_after": "25ee29b13768182cffa422d97da06622825e9cc604367cb7e6f8bafb2312dccf"
+    },
+    {
+      "path": "workspaces/Komorebi_Round2_Coverage_Census_v2/PROOFS.md",
+      "sha256": "cf6b03c616f3d7751b3442121d3037701625d78ccdf3f11ff2ebfef990b90cdf",
+      "sha256_after": "cf6b03c616f3d7751b3442121d3037701625d78ccdf3f11ff2ebfef990b90cdf"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/src/build_lane_index.py",
+      "sha256": "e4addc86934afb35c2de16f4cfa00d5498acc7fe6908cd7f24c2b56dba51079e",
+      "sha256_after": "e4addc86934afb35c2de16f4cfa00d5498acc7fe6908cd7f24c2b56dba51079e"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/src/verify_lane_index.py",
+      "sha256": "958dc901a5634071022da802dd8274b0e54c83002a74aa3056229395808d427c",
+      "sha256_after": "958dc901a5634071022da802dd8274b0e54c83002a74aa3056229395808d427c"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/tests/test_lane_index.py",
+      "sha256": "77f5c60c31d5d1f5d8027908cd0e7a26be4e6ba511df8ab215bf0e5fe0ef862c",
+      "sha256_after": "77f5c60c31d5d1f5d8027908cd0e7a26be4e6ba511df8ab215bf0e5fe0ef862c"
+    }
+  ],
+  "output_directory": "workspaces/continuation_09_sequence_workspace/results/lane_index_pilot_v1",
+  "declared_results": [
+    "workspaces/continuation_09_sequence_workspace/results/lane_index_pilot_v1/lane-index.json",
+    "workspaces/continuation_09_sequence_workspace/results/lane_index_pilot_v1/lane-index.json.gz",
+    "workspaces/continuation_09_sequence_workspace/results/lane_index_pilot_v1/lane-index-audit.json",
+    "workspaces/continuation_09_sequence_workspace/results/lane_index_pilot_v1/lane-index-audit.json.gz",
+    "workspaces/continuation_09_sequence_workspace/results/lane_index_pilot_v1/verification.json",
+    "workspaces/continuation_09_sequence_workspace/results/lane_index_pilot_v1/unit-tests.json",
+    "workspaces/continuation_09_sequence_workspace/results/lane_index_pilot_v1/summary.json"
+  ],
+  "outputs": [
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/lane_index_pilot_v1/stdout.txt",
+      "sha256": "2b7f38ba6e4e0bd6a1c55442208d959ac71474da6d3ec8bbfa5a160e77337ecb",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/lane_index_pilot_v1/stderr.txt",
+      "sha256": "b5f50de86b895f5a575df166dda391a15fb24bd5f6ed8334cb0802cdb9c76358",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/lane_index_pilot_v1/lane-index.json",
+      "sha256": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/lane_index_pilot_v1/lane-index.json.gz",
+      "sha256": "6024bdd3c85ac196c1446e900a8b000d3e0fc27cc04adb3c3cc4d8fff8834800",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/lane_index_pilot_v1/lane-index-audit.json",
+      "sha256": "093b8e3961bcbdeb342b23e767703c0799a32fabe9145125104648202aeb6db5",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/lane_index_pilot_v1/lane-index-audit.json.gz",
+      "sha256": "ac86c706b3f6ed3c956ef5650141d153bce89bee741c9dd6721232cda8e51160",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/lane_index_pilot_v1/verification.json",
+      "sha256": "3a05e6e7d2582605d3431dc506b869eeaa7dec07bdad3acf8d2b3aa632b4596b",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/lane_index_pilot_v1/unit-tests.json",
+      "sha256": "d18b86cc2f54d1818c9026d3fc1849d220379dde18076d7a157764fe0b0a759a",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/lane_index_pilot_v1/summary.json",
+      "sha256": "a823e152b331e186a63b65565bcb04f6d49e9cef938cf2bfbdd9e65e0b19a169",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them."
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "schema_version": 2,
+  "claim_id": "UWS-01-modular-membership-index",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "-B",
+    "workspaces/continuation_09_sequence_workspace/src/build_modular_index.py",
+    "--out",
+    "workspaces/continuation_09_sequence_workspace/results/modular_index_pilot_v1"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.14"
+      }
+    ],
+    "hardware": "Windows-11-10.0.26300-SP0"
+  },
+  "mathematics": {
+    "assertion_tested": "Every one of 41013 pinned rational labels is assigned to its exact CU2 principal-ideal class or guarded exclusion at ten prime powers; all class incidences and six CRT intersections reproduce all sixteen archived eligible, ordered nonself pair, rational-causal intersection and outside counts.",
+    "coefficient_domain": "Z/p^kZ and six specified CRT products; exact integer arithmetic",
+    "conventions": "regular rational series over Z/mZ; unit endpoint denominator constants; aligned local index zero; ordered nonself label endpoint pairs; unrestricted regular rational causal multiplier; source binding CONDITIONAL; ascending polynomial coefficients; sorted numeric label IDs; -1 is an excluded class",
+    "inputs": [
+      "workspaces/continuation_05_sequence_hub/inputs/rational-models.jsonl.gz",
+      "workspaces/continuation_05_sequence_hub/data/inventory.json",
+      "CU1-T05 and CU2-T01-T02; archived exact signature/admissible functions"
+    ],
+    "bounds": {
+      "labels": 41013,
+      "prime_powers": 10,
+      "moduli": 16,
+      "wall_seconds": 180,
+      "log_bytes": 1048576,
+      "materialized_label_pairs": 0
+    },
+    "non_claims": [
+      "No new OEIS source identities or coverage",
+      "No exact integer equality inferred from modular membership",
+      "No bounded-cost or minimum multiplier assertion",
+      "No universal singular recurrence-space transfer completeness",
+      "No Lean verification"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-29T21:12:05.242458+00:00",
+    "runtime_seconds": 18.375,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 180.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "workspaces/continuation_09_sequence_workspace/src/build_modular_index.py",
+    "workspaces/continuation_09_sequence_workspace/src/verify_modular_index.py",
+    "workspaces/continuation_09_sequence_workspace/tests/test_modular_index.py",
+    "workspaces/continuation_05_sequence_hub/inputs/rational-models.jsonl.gz",
+    "workspaces/continuation_05_sequence_hub/data/inventory.json",
+    "workspaces/congruential_v2/src/core.py",
+    "workspaces/congruential_v2/src/census.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/src/build_modular_index.py",
+      "sha256": "f7b19bd46dc814ba03fc3f38ff4915c2a8734316a31ec0e75d68d9eb44cab79e",
+      "sha256_after": "f7b19bd46dc814ba03fc3f38ff4915c2a8734316a31ec0e75d68d9eb44cab79e"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/src/verify_modular_index.py",
+      "sha256": "0612fbed3f2c54ef6a151f9faaa5349ac0272e69577896cb2faf166c97476e0b",
+      "sha256_after": "0612fbed3f2c54ef6a151f9faaa5349ac0272e69577896cb2faf166c97476e0b"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/tests/test_modular_index.py",
+      "sha256": "ba94ad9fcc466d7e2b3359f900e4ae6ae4e3e37ab704d93f39c21ebee19ca456",
+      "sha256_after": "ba94ad9fcc466d7e2b3359f900e4ae6ae4e3e37ab704d93f39c21ebee19ca456"
+    },
+    {
+      "path": "workspaces/continuation_05_sequence_hub/inputs/rational-models.jsonl.gz",
+      "sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+      "sha256_after": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8"
+    },
+    {
+      "path": "workspaces/continuation_05_sequence_hub/data/inventory.json",
+      "sha256": "661eef2b936ca1698d1fadc9cf1ac1f23253613f26e88c46913b331f6ac0fc23",
+      "sha256_after": "661eef2b936ca1698d1fadc9cf1ac1f23253613f26e88c46913b331f6ac0fc23"
+    },
+    {
+      "path": "workspaces/congruential_v2/src/core.py",
+      "sha256": "128cb828262ab8dc178da0d159afcbe96993e8d27ca14780d166175c9a9ade05",
+      "sha256_after": "128cb828262ab8dc178da0d159afcbe96993e8d27ca14780d166175c9a9ade05"
+    },
+    {
+      "path": "workspaces/congruential_v2/src/census.py",
+      "sha256": "6bae4f986c2899a15f9a876d3f69133a938579557ed2d63a548745c38e12d532",
+      "sha256_after": "6bae4f986c2899a15f9a876d3f69133a938579557ed2d63a548745c38e12d532"
+    }
+  ],
+  "output_directory": "workspaces/continuation_09_sequence_workspace/results/modular_index_pilot_v1",
+  "declared_results": [
+    "workspaces/continuation_09_sequence_workspace/results/modular_index_pilot_v1/modular-membership-index.json",
+    "workspaces/continuation_09_sequence_workspace/results/modular_index_pilot_v1/modular-membership-audit.json",
+    "workspaces/continuation_09_sequence_workspace/results/modular_index_pilot_v1/modular-index-summary.json",
+    "workspaces/continuation_09_sequence_workspace/results/modular_index_pilot_v1/modular-index-verification.json"
+  ],
+  "outputs": [
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/modular_index_pilot_v1/stdout.txt",
+      "sha256": "316f8ccea5f41d642571fc83f7fab202e71e51aa2dd67bd0dc217b1b36da1a9a",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/modular_index_pilot_v1/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/modular_index_pilot_v1/modular-membership-index.json",
+      "sha256": "698f95338382fef1c9f5682f9d3b2ba5f8478f8c66b083aca95051f79ce503d5",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/modular_index_pilot_v1/modular-membership-audit.json",
+      "sha256": "0cead484a4d836d8f445033f1d7b3c51e7212c2f675ee862a32e0caa13541241",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/modular_index_pilot_v1/modular-index-summary.json",
+      "sha256": "e4dd3da09bd0db6a3b7f1c2cdad609962b133bc0dd23429c450d2d47a4d153e3",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/modular_index_pilot_v1/modular-index-verification.json",
+      "sha256": "8b24e7bc776d01e0cdf3fd7b99685dbcc1f22eb19ed24fcf7c24c905c6e4e371",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

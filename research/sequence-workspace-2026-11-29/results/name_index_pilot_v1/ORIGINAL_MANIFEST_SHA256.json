@@ -1,0 +1,6 @@
+{
+  "original_sha256": "ded5d9ec6a81199f760b9c36fee55dfbe6bbdcfe462337cc9e8df46b1a344617",
+  "original_bytes": 5730,
+  "public_view": "manifest.public-view.json",
+  "redaction": "Local executable and personal filesystem prefixes only; the original runner manifest is retained unchanged in the recovery workspace. This view is not byte-identical to that original."
+}

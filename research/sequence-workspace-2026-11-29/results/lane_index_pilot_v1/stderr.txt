@@ -1,0 +1,13 @@
+test_changed_packet_certificate_rejected (test_lane_index.LaneIndexTests.test_changed_packet_certificate_rejected) ... ok
+test_complete_incidence_and_rejected_edges (test_lane_index.LaneIndexTests.test_complete_incidence_and_rejected_edges) ... ok
+test_exact_division_and_gcd_mutations (test_lane_index.LaneIndexTests.test_exact_division_and_gcd_mutations) ... ok
+test_histogram_counts_against_direct_tiny_pairs_and_bitsets (test_lane_index.LaneIndexTests.test_histogram_counts_against_direct_tiny_pairs_and_bitsets) ... ok
+test_known_packet_denominators (test_lane_index.LaneIndexTests.test_known_packet_denominators) ... ok
+test_radical_and_content_sign (test_lane_index.LaneIndexTests.test_radical_and_content_sign) ... ok
+test_signed_products_against_naive_convolution (test_lane_index.LaneIndexTests.test_signed_products_against_naive_convolution) ... ok
+test_zero_negative_offset_and_transient (test_lane_index.LaneIndexTests.test_zero_negative_offset_and_transient) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.456s
+
+OK

@@ -1,0 +1,41 @@
+{
+  "record_id": "UWS-01:self-review:contracts-v1",
+  "author": "Komorebi P.",
+  "primary_verdict": "conditional on a named input",
+  "claim": "The workspace exposes the inherited fixed-model causal, four-lane full/tail union and 16 modular membership predicates without upgrading conditional OEIS source identities.",
+  "review_provenance": "Self-review of the new PROOFS.md and UI claims; independent executable checker implementations are separately described, not independent peer review.",
+  "dependencies": [
+    "Exact regular-series valuation criterion",
+    "Archived Round II four-lane polynomial forward-shift grammar and transient proof",
+    "CU1-T05 distinguished factor and monic quotient membership",
+    "CU2-T02 coefficientwise CRT",
+    "Hash-pinned archived rational models and separately recovered Stage22 metadata"
+  ],
+  "obligations": {
+    "zero_source_and_target": "passed",
+    "full_versus_tail_finite_support": "passed",
+    "opposite_root_maximum_multiplicity": "passed",
+    "modular_unit_and_precision_guards": "passed",
+    "nonself_label_counts_and_intersections": "passed finite complete index checks",
+    "exact_source_identity": "conditional",
+    "explicit_four_lane_operator_synthesis": "out of scope",
+    "universal_solution_space_transfer": "out of scope",
+    "singular_semantic_completeness": "not addressed",
+    "all_endpoint_presentations_reduced": "passed: all 41013 raw models, bounded reduced_models_v2; earlier v1 timeout preserved"
+  },
+  "decisive_examples": [
+    "A000035 to A069476 has a checked modulo-900 witness but fails the rational-causal valuation predicate",
+    "A000004 to A000007 separates full and tail scope",
+    "Noncanonical forged obstruction residues are rejected",
+    "Resource unavailability is not treated as mathematical nonmembership"
+  ],
+  "strongest_safe_statement": "Complete finite index classifications for the declared archived population, with bounded exact pair certificates and unchanged conditional source binding.",
+  "proofreading": "Self-review of new mathematical prose, assumptions, displays and cross-references; no mathematical token changes were made to predecessor proofs.",
+  "reviewed_proofs_sha256": "353786287e7faa0d17e53c665d89f3c733a467add0e425184ff8ec3405e22540",
+  "reviewed_browser_sources": {
+    "sequence-workspace-core.mjs": "3c8fa3e3de56df9ad55300aa9b283b5a0b1d71d437371f6c776739785a458c6d",
+    "sequence-workspace-ui.mjs": "4d570527aacab176a8254d8040ffd2d600c432c43b3d2b345c0d08b3a79173ce",
+    "sequence-modular-transfer-core.mjs": "1a9a766459b9c68880861fae96c1bedeaff0b115460a0b8c48422ee8db4bea7c",
+    "sequence-four-lane-core.mjs": "a971c058f70c592f23af233d32fb3f7ea20cd50d31daa8596e7f5ecdd982fef5"
+  }
+}
