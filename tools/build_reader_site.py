@@ -790,7 +790,7 @@ class Site:
         sequence_atlas = build_sequence_atlas(self)
         from graph_formula_atlas import build as build_graph_formula_atlas
         graph_formula_atlas = build_graph_formula_atlas(self)
-        from sequence_coverage import build as build_sequence_coverage
+        from sequence_coverage_extension import build as build_sequence_coverage
         sequence_coverage = build_sequence_coverage(self)
         from jspace_lab import build as build_jspace_lab
         jspace_lab = build_jspace_lab(self)
