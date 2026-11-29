@@ -38,15 +38,16 @@ def package(root):
       'files':{name:hashlib.sha256(data).hexdigest() for name,data in payload.items()}}
 
 def build(site):
+    from sequence_hankel_reading import quadratic_text,typeset_prose
     archive,receipt=package(site.root)
     target=site.output/'assets/sequence-quadratic-order-source.zip';target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(archive)
     site.write('assets/sequence-quadratic-order-source.json',json.dumps(receipt,indent=2)+'\n')
     for suffix,name in [('proof','QUADRATIC_MINIMAL_ORDERS.md'),('review','QUADRATIC_MINIMAL_ORDERS_REVIEW.md'),('reproduce','QUADRATIC_MINIMAL_ORDERS_REPRODUCE.md')]:
-        site.write('assets/sequence-quadratic-order-'+suffix+'.md',(site.root/(BASE+name)).read_text(encoding='utf-8'))
+        site.write('assets/sequence-quadratic-order-'+suffix+'.md',quadratic_text(site.root) if suffix=='proof' else (site.root/(BASE+name)).read_text(encoding='utf-8'))
     for name in ASSETS:site.write('assets/'+name,(site.root/'website/assets'/name).read_text(encoding='utf-8'))
     version=hashlib.sha256(b''.join((site.root/'website/assets'/name).read_bytes() for name in ASSETS)).hexdigest()[:12]
     source=(site.root/(BASE+'QUADRATIC_MINIMAL_ORDERS.md')).read_text(encoding='utf-8')
-    proof=mathematical_reading_fragment(source,include_outline=True,id_prefix='quadratic-proof-')
+    proof=mathematical_reading_fragment(typeset_prose(quadratic_text(site.root)),include_outline=True,id_prefix='quadratic-proof-')
     certificate=json.loads((site.root/'verification/sequence-library/quadratic-orders/certificate.json').read_text())
     assert hashlib.sha256(source.encode()).hexdigest()==certificate['proof_sha256']
     presets=[('Zero',('0','0','0')),('Order 7',('0','0','1')),('Order 3',('0','1','0')),('Collision 15',('0','3','2')),('Order 21',('0','1','1')),('Generic 63',('1','1','1'))]
@@ -55,13 +56,13 @@ def build(site):
     rows=''.join('<tr><th scope="row">'+escape(', '.join(e['parameters']))+'</th><td>'+str(e['order'])+'</td><td>'+str(e['recurrence_starts_at'])+'</td></tr>' for e in certificate['examples'])
     body=(f'<link rel="stylesheet" href="assets/sequence-final-edition.css?v={hashlib.sha256((site.root/"website/assets/sequence-final-edition.css").read_bytes()).hexdigest()[:12]}">'
       f'<link rel="stylesheet" href="assets/sequence-quadratic-orders.css?v={version}">'
-      '<article class="sf-paper sqo-proof"><p><a href="sequence-library.html#sequence-proof-path">Sequence Library</a> / Quadratic continuation</p>'
+      '<article class="sf-paper sqo-proof"><p><a href="sequence-hankel-final.html">Hankel determinants</a> / Quadratic weights</p>'
       '<h1>Exact orders for quadratic Hankel determinants</h1>'
-      '<p>Choose a quadratic weight, calculate its exact minimal recurrence order, and follow the proof. Theorem O gives a finite decision rule for every quadratic weight and a complete closed table when the constant term is zero.</p>'
-      '<nav class="sf-downloads" aria-label="Quadratic research sources"><a href="assets/sequence-quadratic-order-source.zip" download>Download sources</a><a href="assets/sequence-quadratic-order-proof.md" download>Proof source</a><a href="assets/sequence-quadratic-order-review.md" download>Review record</a><a href="sequence-hankel-final.html">Edition1.0 paper</a></nav>'
+      '<p>Find the exact minimal recurrence order for a quadratic weighted central-binomial Hankel sequence. Start with a worked example or enter rational coefficients below, then follow the proof of Theorem O.</p>'
+      '<nav class="sf-downloads" aria-label="Quadratic research sources"><a href="assets/sequence-quadratic-order-source.zip" download>Download sources</a><a href="assets/sequence-quadratic-order-proof.md" download>Proof source</a><a href="assets/sequence-quadratic-order-review.md" download>Review record</a><a href="sequence-hankel-final.html">Read the complete paper</a></nav>'
       '<section class="sqo-calculator" id="quadratic-calculator"><h2>Calculate the minimal order</h2>'
       r'<p class="arithmatex">\(P(m)=a+bm+cm(m-1)\)</p>'
-      '<p>Enter integers, fractions or finite decimals, using up to32 digits per coefficient. All calculations use exact rational arithmetic.</p>'
+      '<p>Enter integers, fractions or finite decimals, using up to 32 digits per coefficient. Calculations use exact rational arithmetic.</p>'
       '<form id="sqo-form"><fieldset class="sqo-fields" disabled><legend>Quadratic weight coefficients</legend>'
       +fields+'</fieldset><button type="submit" disabled>Calculate exact order</button></form>'
       '<div aria-label="Worked quadratic presets">'+buttons+'</div><p id="sqo-status" role="status" aria-live="polite">The exact calculator is loading.</p>'
@@ -70,11 +71,10 @@ def build(site):
       '<details><summary>Exact recurrence coefficients</summary><pre id="sqo-details" tabindex="0"></pre></details>'
       '<a id="sqo-download" download="quadratic-order.json" hidden>Download exact recurrence and generating function</a></div></section>'
       '<section id="quadratic-worked-examples"><h2>Worked orders</h2><div class="sar-scroll" tabindex="0" role="region" aria-label="Scrollable quadratic worked examples"><table><thead><tr><th scope="col">a, b, c</th><th scope="col">Minimal order</th><th scope="col">Starts at N</th></tr></thead><tbody>'+rows+'</tbody></table></div></section>'
-      '<p class="sqo-scope">The written uniform recurrence supplies the all-index guarantee. The calculator reduces its generating function; it does not fit a recurrence to sampled values. Review provenance remains project self-review.</p>'
+      '<p class="sqo-scope">Theorem K supplies the uniform recurrence. Theorem O reduces its generating function to obtain the minimal order. The proof covers every quadratic weight; the calculator evaluates rational inputs.</p>'
       '<section id="quadratic-order-proof">'+proof+'</section>'
-      '<p><a href="assets/sequence-quadratic-order-reproduce.md">Reproduction instructions</a> · <a href="sequence-hankel-compression.html">Mixed-family proof and explorer</a></p></article>'
+      '<p><a href="assets/sequence-quadratic-order-reproduce.md">Reproduction instructions</a> · <a href="sequence-hankel-compression.html">Mixed-family proof and explorer</a></p><p><small>Mathematical review: project self-review.</small></p></article>'
       f'<script type="module" src="assets/sequence-quadratic-orders.mjs?v={version}"></script>')
-    body=body.replace('Edition1.0','Edition 1.0').replace('up to32','up to 32')
     site.page('sequence-quadratic-orders.html','Exact quadratic Hankel orders',body)
     site.search.append(dict(title='Exact quadratic Hankel orders: Theorem O',group='Collection',url='sequence-quadratic-orders.html',kind='Mathematical derivations',work_ids=[],text='quadratic weights minimal recurrence orders degree63 exact gcd a zero boundary 0 3 7 15 21 collision calculator proof'))
     return receipt

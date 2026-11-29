@@ -29,7 +29,7 @@ class QuadraticReadingTests(unittest.TestCase):
             source=(site.output/'sequence-quadratic-orders.html').read_text(encoding='utf-8');parsed=Page(source)
             self.assertEqual((parsed.h1,parsed.main),(1,1));self.assertEqual(len(parsed.ids),len(set(parsed.ids)))
             for control in parsed.inputs:self.assertIn(control.get('id'),parsed.labels)
-            for text in ['Theorem O','quadratic-order-proof','quadratic-worked-examples','The written uniform recurrence','Project']:
+            for text in ['Theorem O','quadratic-order-proof','quadratic-worked-examples','Theorem K supplies the uniform recurrence','Project']:
                 if text!='Project':self.assertIn(text,source)
             self.assertEqual(len(site.search),1)
 

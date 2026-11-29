@@ -30,6 +30,8 @@ class DeliveryTests(unittest.TestCase):
                  'downloads/komorebi-sequence-inspector-sins01.zip': b'exact model audit archive',
                  'downloads/komorebi-quadratic-source-coverage-kce03.zip': b'exact quadratic audit archive',
                  'downloads/komorebi-source-parser-audit-kpa01.zip': b'exact independent parser audit archive',
+                 'assets/weighted-central-binomial-hankel.pdf': b'exact current paper PDF',
+                 'assets/weighted-central-binomial-hankel.html': b'<!doctype html><html><head><title>Paper</title></head><body>Exact paper</body></html>',
                  'sequence-workspace/lane-index.json': data, 'sequence-workspace/modular-membership-index.json': data,
                  'downloads/komorebi-sequence-workspace-uws01.zip': b'exact workspace archive',
                  'downloads/book.zip': b'byte-identical archive'}
@@ -38,6 +40,8 @@ class DeliveryTests(unittest.TestCase):
         files['downloads/index.json'] = json.dumps([bundle]).encode()
         page = ('<!doctype html><html><head><title>Reader</title></head><body><main><h1>Book</h1>'
                 '<a href="../downloads/book.zip">Download</a><a href=data/book.json download>JSON</a>'
+                '<a href="../assets/weighted-central-binomial-hankel.pdf">Paper PDF</a>'
+                '<a href="../assets/weighted-central-binomial-hankel.html">Offline HTML</a>'
                 '<form data-source="data/book.json"></form><p>Exact \\Phi and \u03b1</p></main></body></html>')
         files['notation/book.html'] = page.encode()
         files['404.html'] = b'<html><head><title>Missing page</title></head><body><main>Find a page</main></body></html>'
@@ -55,6 +59,8 @@ class DeliveryTests(unittest.TestCase):
             self.assertTrue(report['byte_identity_verified'])
             self.assertIn('sequence-models/data/00.json',manifest['files'])
             self.assertIn('assets/sequence-formula-source.zip',manifest['files'])
+            for name in ('pdf', 'html'):
+                self.assertIn('assets/weighted-central-binomial-hankel.'+name, manifest['files'])
             for path in ('documents/files/original/source.json', 'documents/files/original/book.pdf'):
                 self.assertEqual((root/path).read_bytes(), original[path])
             for path, record in manifest['files'].items():
@@ -69,6 +75,8 @@ class DeliveryTests(unittest.TestCase):
             self.assertIn('data-reader-delivery', page)
             self.assertIn('releases/download/reader-downloads-'+'a'*40+'/book.zip', page)
             self.assertIn('notation--data--book.json', page)
+            self.assertIn('assets--weighted-central-binomial-hankel.pdf', page)
+            self.assertIn('assets--weighted-central-binomial-hankel.html', page)
             self.assertIn('retained-downloads', (root/'404.html').read_text())
             bundle = json.loads((root/'downloads/index.json').read_bytes())[0]
             self.assertEqual(bundle['local_url'], 'downloads/book.zip')
