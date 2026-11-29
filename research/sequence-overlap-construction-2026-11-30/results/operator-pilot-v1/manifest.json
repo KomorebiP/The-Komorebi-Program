@@ -1,0 +1,153 @@
+{
+  "schema_version": 2,
+  "claim_id": "SOV01:bounded-construction-pilot",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "<user>\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-B",
+    "<project>\\workspaces\\continuation_10_overlap_construction\\src\\run_operator_pilot.py",
+    "--models",
+    "<project>\\publication\\research\\sequence-federation-2026-11-28\\inputs\\rational-models.jsonl.gz",
+    "--selection",
+    "<project>\\workspaces\\continuation_10_overlap_construction\\data\\operator-pairs.json",
+    "--output",
+    "<project>\\workspaces\\continuation_10_overlap_construction\\results\\operator-pilot-v1\\table.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "SymPy",
+        "version": "1.14.0"
+      }
+    ],
+    "hardware": "Windows-11-10.0.26300-SP0"
+  },
+  "mathematics": {
+    "assertion_tested": "For each successful certificate, independently prove four full-index fixed-model identities and two exact lane decompositions. Preserve all unavailable cases.",
+    "coefficient_domain": "Q, exact polynomial and rational function arithmetic",
+    "conventions": "Lane a_j(n)=a(4n+j), shift S a_j(n)=a_j(n+1), coefficient n^d multiplies after shift, aligned local n>=0; archived offsets unchanged",
+    "inputs": [
+      "Pinned archived rational P/Q and 15 declared ordered endpoint cases"
+    ],
+    "bounds": {
+      "input_degree": 32,
+      "forward_shift": 3,
+      "polynomial_degree": 3,
+      "columns": 64,
+      "identity_degree": 512,
+      "pilot_cases": 15
+    },
+    "non_claims": [
+      "No complete packet synthesis outside the bounded basis",
+      "No new OEIS coverage",
+      "No universal solution-space transfer",
+      "No minimal encoding or compression claim"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-29T23:32:30.226715+00:00",
+    "runtime_seconds": 56.859,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 180.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "workspaces/continuation_10_overlap_construction/src/construct.py",
+    "workspaces/continuation_10_overlap_construction/src/check_operator.py",
+    "workspaces/continuation_10_overlap_construction/src/run_operator_pilot.py",
+    "workspaces/continuation_10_overlap_construction/data/operator-pairs.json",
+    "publication/research/sequence-federation-2026-11-28/inputs/rational-models.jsonl.gz"
+  ],
+  "input_artifacts": [
+    {
+      "path": "workspaces/continuation_10_overlap_construction/src/construct.py",
+      "sha256": "e1e31b82b15ce144b88bc43102de851603a5519770be06a6a7a2a869b63df1c5",
+      "sha256_after": "e1e31b82b15ce144b88bc43102de851603a5519770be06a6a7a2a869b63df1c5"
+    },
+    {
+      "path": "workspaces/continuation_10_overlap_construction/src/check_operator.py",
+      "sha256": "f9a8f00f8125e0b4b661b33f870cbb946d304dd98b2d6f7d375c110a097145d8",
+      "sha256_after": "f9a8f00f8125e0b4b661b33f870cbb946d304dd98b2d6f7d375c110a097145d8"
+    },
+    {
+      "path": "workspaces/continuation_10_overlap_construction/src/run_operator_pilot.py",
+      "sha256": "f88a7a44d1ccf3802407bed7c071596f24989a6d875c15bdd3c536c0085deaa0",
+      "sha256_after": "f88a7a44d1ccf3802407bed7c071596f24989a6d875c15bdd3c536c0085deaa0"
+    },
+    {
+      "path": "workspaces/continuation_10_overlap_construction/data/operator-pairs.json",
+      "sha256": "308244ffc1736afaa5926adf22e3fa7dc1e9f7d25ff879bc18f59e5fd3bb7920",
+      "sha256_after": "308244ffc1736afaa5926adf22e3fa7dc1e9f7d25ff879bc18f59e5fd3bb7920"
+    },
+    {
+      "path": "publication/research/sequence-federation-2026-11-28/inputs/rational-models.jsonl.gz",
+      "sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+      "sha256_after": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8"
+    }
+  ],
+  "output_directory": "workspaces/continuation_10_overlap_construction/results/operator-pilot-v1",
+  "declared_results": [
+    "workspaces/continuation_10_overlap_construction/results/operator-pilot-v1/table.json"
+  ],
+  "outputs": [
+    {
+      "path": "workspaces/continuation_10_overlap_construction/results/operator-pilot-v1/stdout.txt",
+      "sha256": "53b1e239e056b1a867ddf4ba8ca9d27818ffacae7c4404994d4344c986a92660",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_10_overlap_construction/results/operator-pilot-v1/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_10_overlap_construction/results/operator-pilot-v1/table.json",
+      "sha256": "dca26f6bf28d07e29ec1cac02f2d7cae2f40180ce474ecaef09fdee64636c393",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

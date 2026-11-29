@@ -1,0 +1,1 @@
+{"record_id": "SOV01:independent-overlap-check:v1", "status": "PASS", "cohort": 41013, "target_signature_groups": 19010, "moduli": 16, "method": "transposed class incidences; weighted target signatures; explicit diagonal subtraction", "source_identity": "CONDITIONAL", "elapsed_seconds": 6.656}

@@ -1,0 +1,801 @@
+{
+  "schema": 1,
+  "record_id": "SOV01:scope-overlaps:v1",
+  "author": "Komorebi P.",
+  "unit": "ordered nonself model-label endpoint pairs",
+  "cohort": 41013,
+  "source_identity": "CONDITIONAL",
+  "rational": {
+    "causal": 1359887866,
+    "full": 1419567794,
+    "tail": 1432502749
+  },
+  "moduli": [
+    {
+      "modulus": 2,
+      "modular": 1197643851,
+      "causal_intersection": 1149863128,
+      "full_intersection": 1164186701,
+      "tail_intersection": 1166491471,
+      "examples_outside_full": [
+        [
+          4,
+          431
+        ],
+        [
+          35,
+          32
+        ],
+        [
+          45,
+          51
+        ],
+        [
+          71,
+          216
+        ]
+      ],
+      "examples_outside_tail": [
+        [
+          4,
+          431
+        ],
+        [
+          35,
+          32
+        ],
+        [
+          45,
+          51
+        ],
+        [
+          71,
+          216
+        ]
+      ],
+      "outside_causal": 47780723,
+      "causal_typed_union": 1407668589,
+      "outside_full": 33457150,
+      "full_typed_union": 1453024944,
+      "outside_tail": 31152380,
+      "tail_typed_union": 1463655129
+    },
+    {
+      "modulus": 3,
+      "modular": 1251420605,
+      "causal_intersection": 1221079659,
+      "full_intersection": 1230241747,
+      "tail_intersection": 1231713464,
+      "examples_outside_full": [
+        [
+          4,
+          919
+        ],
+        [
+          35,
+          478
+        ],
+        [
+          45,
+          439
+        ],
+        [
+          71,
+          247
+        ]
+      ],
+      "examples_outside_tail": [
+        [
+          4,
+          919
+        ],
+        [
+          35,
+          478
+        ],
+        [
+          45,
+          439
+        ],
+        [
+          71,
+          247
+        ]
+      ],
+      "outside_causal": 30340946,
+      "causal_typed_union": 1390228812,
+      "outside_full": 21178858,
+      "full_typed_union": 1440746652,
+      "outside_tail": 19707141,
+      "tail_typed_union": 1452209890
+    },
+    {
+      "modulus": 4,
+      "modular": 1144975062,
+      "causal_intersection": 1124043007,
+      "full_intersection": 1131260630,
+      "tail_intersection": 1132315953,
+      "examples_outside_full": [
+        [
+          4,
+          487
+        ],
+        [
+          35,
+          211
+        ],
+        [
+          45,
+          211
+        ],
+        [
+          71,
+          487
+        ]
+      ],
+      "examples_outside_tail": [
+        [
+          4,
+          487
+        ],
+        [
+          35,
+          211
+        ],
+        [
+          45,
+          211
+        ],
+        [
+          71,
+          487
+        ]
+      ],
+      "outside_causal": 20932055,
+      "causal_typed_union": 1380819921,
+      "outside_full": 13714432,
+      "full_typed_union": 1433282226,
+      "outside_tail": 12659109,
+      "tail_typed_union": 1445161858
+    },
+    {
+      "modulus": 5,
+      "modular": 1305195009,
+      "causal_intersection": 1290124438,
+      "full_intersection": 1294771296,
+      "tail_intersection": 1295432480,
+      "examples_outside_full": [
+        [
+          4,
+          910
+        ],
+        [
+          35,
+          338
+        ],
+        [
+          45,
+          338
+        ],
+        [
+          71,
+          478
+        ]
+      ],
+      "examples_outside_tail": [
+        [
+          4,
+          910
+        ],
+        [
+          35,
+          352
+        ],
+        [
+          45,
+          338
+        ],
+        [
+          71,
+          478
+        ]
+      ],
+      "outside_causal": 15070571,
+      "causal_typed_union": 1374958437,
+      "outside_full": 10423713,
+      "full_typed_union": 1429991507,
+      "outside_tail": 9762529,
+      "tail_typed_union": 1442265278
+    },
+    {
+      "modulus": 6,
+      "modular": 1071607793,
+      "causal_intersection": 1060527157,
+      "full_intersection": 1064426093,
+      "tail_intersection": 1064921912,
+      "examples_outside_full": [
+        [
+          4,
+          919
+        ],
+        [
+          35,
+          554
+        ],
+        [
+          45,
+          554
+        ],
+        [
+          71,
+          554
+        ]
+      ],
+      "examples_outside_tail": [
+        [
+          4,
+          919
+        ],
+        [
+          35,
+          554
+        ],
+        [
+          45,
+          554
+        ],
+        [
+          71,
+          554
+        ]
+      ],
+      "outside_causal": 11080636,
+      "causal_typed_union": 1370968502,
+      "outside_full": 7181700,
+      "full_typed_union": 1426749494,
+      "outside_tail": 6685881,
+      "tail_typed_union": 1439188630
+    },
+    {
+      "modulus": 7,
+      "modular": 1326941871,
+      "causal_intersection": 1317939221,
+      "full_intersection": 1320889812,
+      "tail_intersection": 1321357996,
+      "examples_outside_full": [
+        [
+          4,
+          2042
+        ],
+        [
+          35,
+          1204
+        ],
+        [
+          45,
+          1204
+        ],
+        [
+          71,
+          2042
+        ]
+      ],
+      "examples_outside_tail": [
+        [
+          4,
+          2042
+        ],
+        [
+          35,
+          1204
+        ],
+        [
+          45,
+          1204
+        ],
+        [
+          71,
+          2042
+        ]
+      ],
+      "outside_causal": 9002650,
+      "causal_typed_union": 1368890516,
+      "outside_full": 6052059,
+      "full_typed_union": 1425619853,
+      "outside_tail": 5583875,
+      "tail_typed_union": 1438086624
+    },
+    {
+      "modulus": 8,
+      "modular": 1119283044,
+      "causal_intersection": 1109199629,
+      "full_intersection": 1113366032,
+      "tail_intersection": 1113838542,
+      "examples_outside_full": [
+        [
+          4,
+          487
+        ],
+        [
+          35,
+          486
+        ],
+        [
+          45,
+          486
+        ],
+        [
+          71,
+          487
+        ]
+      ],
+      "examples_outside_tail": [
+        [
+          4,
+          487
+        ],
+        [
+          35,
+          486
+        ],
+        [
+          45,
+          486
+        ],
+        [
+          71,
+          487
+        ]
+      ],
+      "outside_causal": 10083415,
+      "causal_typed_union": 1369971281,
+      "outside_full": 5917012,
+      "full_typed_union": 1425484806,
+      "outside_tail": 5444502,
+      "tail_typed_union": 1437947251
+    },
+    {
+      "modulus": 9,
+      "modular": 1209339701,
+      "causal_intersection": 1201245541,
+      "full_intersection": 1204281475,
+      "tail_intersection": 1204618443,
+      "examples_outside_full": [
+        [
+          4,
+          2063
+        ],
+        [
+          35,
+          562
+        ],
+        [
+          45,
+          439
+        ],
+        [
+          71,
+          2063
+        ]
+      ],
+      "examples_outside_tail": [
+        [
+          4,
+          2063
+        ],
+        [
+          35,
+          2063
+        ],
+        [
+          45,
+          439
+        ],
+        [
+          71,
+          2063
+        ]
+      ],
+      "outside_causal": 8094160,
+      "causal_typed_union": 1367982026,
+      "outside_full": 5058226,
+      "full_typed_union": 1424626020,
+      "outside_tail": 4721258,
+      "tail_typed_union": 1437224007
+    },
+    {
+      "modulus": 12,
+      "modular": 1043316790,
+      "causal_intersection": 1038222582,
+      "full_intersection": 1040203714,
+      "tail_intersection": 1040393257,
+      "examples_outside_full": [
+        [
+          4,
+          919
+        ],
+        [
+          35,
+          554
+        ],
+        [
+          45,
+          554
+        ],
+        [
+          71,
+          554
+        ]
+      ],
+      "examples_outside_tail": [
+        [
+          4,
+          919
+        ],
+        [
+          35,
+          554
+        ],
+        [
+          45,
+          554
+        ],
+        [
+          71,
+          554
+        ]
+      ],
+      "outside_causal": 5094208,
+      "causal_typed_union": 1364982074,
+      "outside_full": 3113076,
+      "full_typed_union": 1422680870,
+      "outside_tail": 2923533,
+      "tail_typed_union": 1435426282
+    },
+    {
+      "modulus": 16,
+      "modular": 1106693335,
+      "causal_intersection": 1101308237,
+      "full_intersection": 1104069989,
+      "tail_intersection": 1104318820,
+      "examples_outside_full": [
+        [
+          4,
+          487
+        ],
+        [
+          35,
+          486
+        ],
+        [
+          45,
+          486
+        ],
+        [
+          71,
+          487
+        ]
+      ],
+      "examples_outside_tail": [
+        [
+          4,
+          487
+        ],
+        [
+          35,
+          486
+        ],
+        [
+          45,
+          486
+        ],
+        [
+          71,
+          487
+        ]
+      ],
+      "outside_causal": 5385098,
+      "causal_typed_union": 1365272964,
+      "outside_full": 2623346,
+      "full_typed_union": 1422191140,
+      "outside_tail": 2374515,
+      "tail_typed_union": 1434877264
+    },
+    {
+      "modulus": 25,
+      "modular": 1282115389,
+      "causal_intersection": 1279677065,
+      "full_intersection": 1280562076,
+      "tail_intersection": 1280641528,
+      "examples_outside_full": [
+        [
+          4,
+          3751
+        ],
+        [
+          35,
+          3751
+        ],
+        [
+          45,
+          3751
+        ],
+        [
+          71,
+          3751
+        ]
+      ],
+      "examples_outside_tail": [
+        [
+          4,
+          3751
+        ],
+        [
+          35,
+          3751
+        ],
+        [
+          45,
+          3751
+        ],
+        [
+          71,
+          3751
+        ]
+      ],
+      "outside_causal": 2438324,
+      "causal_typed_union": 1362326190,
+      "outside_full": 1553313,
+      "full_typed_union": 1421121107,
+      "outside_tail": 1473861,
+      "tail_typed_union": 1433976610
+    },
+    {
+      "modulus": 27,
+      "modular": 1195127082,
+      "causal_intersection": 1191985041,
+      "full_intersection": 1193523454,
+      "tail_intersection": 1193629765,
+      "examples_outside_full": [
+        [
+          4,
+          10866
+        ],
+        [
+          35,
+          8876
+        ],
+        [
+          45,
+          8876
+        ],
+        [
+          71,
+          13745
+        ]
+      ],
+      "examples_outside_tail": [
+        [
+          4,
+          10866
+        ],
+        [
+          35,
+          8876
+        ],
+        [
+          45,
+          8876
+        ],
+        [
+          71,
+          13745
+        ]
+      ],
+      "outside_causal": 3142041,
+      "causal_typed_union": 1363029907,
+      "outside_full": 1603628,
+      "full_typed_union": 1421171422,
+      "outside_tail": 1497317,
+      "tail_typed_union": 1434000066
+    },
+    {
+      "modulus": 30,
+      "modular": 1026953298,
+      "causal_intersection": 1025182598,
+      "full_intersection": 1025880704,
+      "tail_intersection": 1025941690,
+      "examples_outside_full": [
+        [
+          4,
+          3750
+        ],
+        [
+          35,
+          3750
+        ],
+        [
+          45,
+          1561
+        ],
+        [
+          71,
+          3750
+        ]
+      ],
+      "examples_outside_tail": [
+        [
+          4,
+          3750
+        ],
+        [
+          35,
+          3750
+        ],
+        [
+          45,
+          1561
+        ],
+        [
+          71,
+          3750
+        ]
+      ],
+      "outside_causal": 1770700,
+      "causal_typed_union": 1361658566,
+      "outside_full": 1072594,
+      "full_typed_union": 1420640388,
+      "outside_tail": 1011608,
+      "tail_typed_union": 1433514357
+    },
+    {
+      "modulus": 72,
+      "modular": 1011865684,
+      "causal_intersection": 1010901612,
+      "full_intersection": 1011427266,
+      "tail_intersection": 1011436452,
+      "examples_outside_full": [
+        [
+          4,
+          13751
+        ],
+        [
+          35,
+          13751
+        ],
+        [
+          45,
+          13751
+        ],
+        [
+          71,
+          13751
+        ]
+      ],
+      "examples_outside_tail": [
+        [
+          4,
+          13751
+        ],
+        [
+          35,
+          13751
+        ],
+        [
+          45,
+          13751
+        ],
+        [
+          71,
+          13751
+        ]
+      ],
+      "outside_causal": 964072,
+      "causal_typed_union": 1360851938,
+      "outside_full": 438418,
+      "full_typed_union": 1420006212,
+      "outside_tail": 429232,
+      "tail_typed_union": 1432931981
+    },
+    {
+      "modulus": 432,
+      "modular": 998368476,
+      "causal_intersection": 997922648,
+      "full_intersection": 998231414,
+      "tail_intersection": 998231414,
+      "examples_outside_full": [
+        [
+          4,
+          13913
+        ],
+        [
+          35,
+          13913
+        ],
+        [
+          45,
+          13913
+        ],
+        [
+          71,
+          13913
+        ]
+      ],
+      "examples_outside_tail": [
+        [
+          4,
+          13913
+        ],
+        [
+          35,
+          13913
+        ],
+        [
+          45,
+          13913
+        ],
+        [
+          71,
+          13913
+        ]
+      ],
+      "outside_causal": 445828,
+      "causal_typed_union": 1360333694,
+      "outside_full": 137062,
+      "full_typed_union": 1419704856,
+      "outside_tail": 137062,
+      "tail_typed_union": 1432639811
+    },
+    {
+      "modulus": 900,
+      "modular": 984131333,
+      "causal_intersection": 984104292,
+      "full_intersection": 984119173,
+      "tail_intersection": 984119173,
+      "examples_outside_full": [
+        [
+          4,
+          96472
+        ],
+        [
+          35,
+          361613
+        ],
+        [
+          45,
+          69476
+        ],
+        [
+          71,
+          361613
+        ]
+      ],
+      "examples_outside_tail": [
+        [
+          4,
+          96472
+        ],
+        [
+          35,
+          361613
+        ],
+        [
+          45,
+          69476
+        ],
+        [
+          71,
+          361613
+        ]
+      ],
+      "outside_causal": 27041,
+      "causal_typed_union": 1359914907,
+      "outside_full": 12160,
+      "full_typed_union": 1419579954,
+      "outside_tail": 12160,
+      "tail_typed_union": 1432514909
+    }
+  ],
+  "union_semantics": "endpoint predicates in alternative typed arithmetic scopes; no common exact operator asserted",
+  "elapsed_seconds": 13.312
+}

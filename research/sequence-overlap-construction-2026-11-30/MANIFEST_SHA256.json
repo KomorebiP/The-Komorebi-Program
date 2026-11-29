@@ -1,0 +1,370 @@
+{
+  "record_id": "SOV01:public-packet-manifest:v1",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "size_bytes": 14,
+      "sha256": "6c0d75f19ffee1c582c5c9b61b1a1993fff45dfc0e6b757b60fe093f7f149647"
+    },
+    {
+      "path": "data/certificates/A000035-A069476.json",
+      "size_bytes": 2667,
+      "sha256": "554cc70e9036ecb5e6e0636fce8f4ea77aa1c31b6c885765da5127e214045dc7"
+    },
+    {
+      "path": "data/certificates/A000045-A000032.json",
+      "size_bytes": 2699,
+      "sha256": "41e77fac525766c8e0c05417495ff810611568085aec4896de1472c798f2780d"
+    },
+    {
+      "path": "data/certificates/A000071-A000012.json",
+      "size_bytes": 3163,
+      "sha256": "36c6b9e590cc9fdd60dba3cb655dec07e8e2b6de3855ab9593bb8686823be4f5"
+    },
+    {
+      "path": "data/certificates/A000073-A000213.json",
+      "size_bytes": 3365,
+      "sha256": "ccbcdeba496f5835bc57087d8804d7c512678342b7e525e24201530354df1086"
+    },
+    {
+      "path": "data/certificates/A000078-A000288.json",
+      "size_bytes": 3985,
+      "sha256": "04db7f3c53b5c201f575ac48db4417281a1b0b736576ae4f5aa9bc87e89bd4cd"
+    },
+    {
+      "path": "data/certificates/A000096-A000012.json",
+      "size_bytes": 3656,
+      "sha256": "56436b9c6aa70ed8ff32fba8c210b71e7068e5f265a1173406a8af87d74d73ea"
+    },
+    {
+      "path": "data/certificates/A000100-A000032.json",
+      "size_bytes": 4482,
+      "sha256": "aef9ad4fc607e8f3ac6919f62eeb950dbff302f05c359ef6e9144c2fbf93aa6e"
+    },
+    {
+      "path": "data/certificates/A000129-A001333.json",
+      "size_bytes": 2717,
+      "sha256": "8c3193caf96bf3942919a08c70564d985ed29f13f5737b084991dc4027aacf5e"
+    },
+    {
+      "path": "data/certificates/A000212-A000012.json",
+      "size_bytes": 4804,
+      "sha256": "48d7a7133200dc2f42d23bfe31165c919d34fd4271d2ac6f694c89160c9a4d78"
+    },
+    {
+      "path": "data/certificates/A000225-A000012.json",
+      "size_bytes": 2624,
+      "sha256": "a772bbf17b1bd823868866426fee3d4e1c2d15516481c59096c2bb20e56acb67"
+    },
+    {
+      "path": "data/certificates/A000247-A000012.json",
+      "size_bytes": 3208,
+      "sha256": "cab013aa66002552619ea300dc08b6bc2b1c8d082f9a55c56e21785c0cbc3dd9"
+    },
+    {
+      "path": "data/certificates/A000253-A000079.json",
+      "size_bytes": 3758,
+      "sha256": "651ab2048a39ced04b9840366208e1384c72fabd4f982ee52bb67a4739c2f473"
+    },
+    {
+      "path": "data/contract-operator-pilot.json",
+      "size_bytes": 1699,
+      "sha256": "4f5bbd471ded98541d9327cb30c35ed18ea34207ce6ef5a234d3a1961d464c9c"
+    },
+    {
+      "path": "data/contract-overlap-check.json",
+      "size_bytes": 1466,
+      "sha256": "36c7630c479f015e8d11b083239eabed755a1afaaf5c605603bdd20a805f0eac"
+    },
+    {
+      "path": "data/contract-overlap-count.json",
+      "size_bytes": 1368,
+      "sha256": "5086a2fee27530292cf78ea43d736b30b56f11f5fcc15d0333803bf29cfcb48c"
+    },
+    {
+      "path": "data/formulas/README.md",
+      "size_bytes": 111,
+      "sha256": "872971d954736c8c4be9031327239ea30a0ffa482bc379d681f66e7b467f850c"
+    },
+    {
+      "path": "data/obstructions/bounded-unavailable.json",
+      "size_bytes": 1298,
+      "sha256": "cf9ec865c3a963a29ad0e01585eda1a492294abb3de4e62932763d1f010e947f"
+    },
+    {
+      "path": "data/operator-pairs.json",
+      "size_bytes": 914,
+      "sha256": "308244ffc1736afaa5926adf22e3fa7dc1e9f7d25ff879bc18f59e5fd3bb7920"
+    },
+    {
+      "path": "data/scope-overlaps.json",
+      "size_bytes": 15158,
+      "sha256": "5779f7e1c90b71af78a4b44f309c5fe67ff0145a360280e8d7f06a285dbdc821"
+    },
+    {
+      "path": "data/specialized/README.md",
+      "size_bytes": 101,
+      "sha256": "1fed4e1a24a907cab23018049cead970c4a1a61c4a0bde4bbf5a1269f8efa8ed"
+    },
+    {
+      "path": "data/transfers/pilot.json",
+      "size_bytes": 2784,
+      "sha256": "8fcfb3d108e800db2eddaf7727bc5119f91efcdac41e7e95d1332aaec007185e"
+    },
+    {
+      "path": "GAPS.md",
+      "size_bytes": 1724,
+      "sha256": "db9724964f900f06dd4b17ab216e87cecb3c50ac4772eeb1bba11a494fb6c572"
+    },
+    {
+      "path": "HANDOFF.md",
+      "size_bytes": 1297,
+      "sha256": "601a212991c4cfea57b3ca0cd0a7ad6849d6798a7ef9dbbd69a5c0cc5b5d2a9a"
+    },
+    {
+      "path": "INPUT_SHA256.json",
+      "size_bytes": 1124,
+      "sha256": "d03ac2ed1f09c543b51056ce0b46c0801c588977aaf0e1f18c0b747ac944ad74"
+    },
+    {
+      "path": "inputs/lane-index.json",
+      "size_bytes": 1228710,
+      "sha256": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7"
+    },
+    {
+      "path": "inputs/modular-membership-index.json",
+      "size_bytes": 2038115,
+      "sha256": "698f95338382fef1c9f5682f9d3b2ba5f8478f8c66b083aca95051f79ce503d5"
+    },
+    {
+      "path": "inputs/rational-models.jsonl.gz",
+      "size_bytes": 2616664,
+      "sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8"
+    },
+    {
+      "path": "inputs/uws01-proofs.md",
+      "size_bytes": 6325,
+      "sha256": "353786287e7faa0d17e53c665d89f3c733a467add0e425184ff8ec3405e22540"
+    },
+    {
+      "path": "inputs/uws01-status.json",
+      "size_bytes": 788,
+      "sha256": "e9d878467e37af5c54e66cf767adf2c006972ee501975b6b9cbe6027c108fbb1"
+    },
+    {
+      "path": "PROOFS.md",
+      "size_bytes": 5133,
+      "sha256": "61f7df1d4bed5efe16d3340c9235ce274725a0e0ea4a54a5a0e2eb8f84c6b1e9"
+    },
+    {
+      "path": "PUBLICATION_REDACTIONS.json",
+      "size_bytes": 3274,
+      "sha256": "dd67a3e1ba9341f52d325333842045e561f9a86ec04ede148b779b71d1d82afe"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 2531,
+      "sha256": "104520dcfb5f375856367413634444dc5d62a039661a944d46719bc1d7f29a4f"
+    },
+    {
+      "path": "results/operator-pilot-v1/manifest.json",
+      "size_bytes": 5776,
+      "sha256": "fd32fa68ad3e6e96750166d8790531b2366a1e3ff5385fc8402346d35a00f494"
+    },
+    {
+      "path": "results/operator-pilot-v1/stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/operator-pilot-v1/stdout.txt",
+      "size_bytes": 372,
+      "sha256": "53b1e239e056b1a867ddf4ba8ca9d27818ffacae7c4404994d4344c986a92660"
+    },
+    {
+      "path": "results/operator-pilot-v1/table.json",
+      "size_bytes": 68699,
+      "sha256": "dca26f6bf28d07e29ec1cac02f2d7cae2f40180ce474ecaef09fdee64636c393"
+    },
+    {
+      "path": "results/operator-pilot-v2/manifest.json",
+      "size_bytes": 5776,
+      "sha256": "755b346c8d73c17d043cd2bb46bfa17c4f02e434cf61269224681ed53ecea2bb"
+    },
+    {
+      "path": "results/operator-pilot-v2/stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/operator-pilot-v2/stdout.txt",
+      "size_bytes": 372,
+      "sha256": "53b1e239e056b1a867ddf4ba8ca9d27818ffacae7c4404994d4344c986a92660"
+    },
+    {
+      "path": "results/operator-pilot-v2/table.json",
+      "size_bytes": 68698,
+      "sha256": "7919ab70425f2c92c436b464eb04c6149e2978fa4b800409e0cb5e17f4067150"
+    },
+    {
+      "path": "results/operator-review-v2.json",
+      "size_bytes": 18379,
+      "sha256": "e50b640a6da2109d5885c9e0729260438c5ca937875eea110c39e11373e5cd38"
+    },
+    {
+      "path": "results/overlap-check-v2/manifest.json",
+      "size_bytes": 5252,
+      "sha256": "c38c83da5dacac52728ce6fb5b86c6dedd1ab47733ff4da9b5fe45958fb03350"
+    },
+    {
+      "path": "results/overlap-check-v2/stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/overlap-check-v2/stdout.txt",
+      "size_bytes": 296,
+      "sha256": "06508dd86fe539738fb2940eb7ae6ccbaacb8cf03bc2346cd928dc634465d170"
+    },
+    {
+      "path": "results/overlap-check-v2/table.json",
+      "size_bytes": 323,
+      "sha256": "1420859e5cd638c23cd60a3cd5858ed421d65f7e6c7841d33db26d71118f56bb"
+    },
+    {
+      "path": "results/overlap-check-v3/manifest.json",
+      "size_bytes": 5252,
+      "sha256": "5e1814813e9615d73e8d8c705c9b545475d6d0117410f9d28a6b4ae16868d0b5"
+    },
+    {
+      "path": "results/overlap-check-v3/stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/overlap-check-v3/stdout.txt",
+      "size_bytes": 296,
+      "sha256": "06508dd86fe539738fb2940eb7ae6ccbaacb8cf03bc2346cd928dc634465d170"
+    },
+    {
+      "path": "results/overlap-check-v3/table.json",
+      "size_bytes": 323,
+      "sha256": "1420859e5cd638c23cd60a3cd5858ed421d65f7e6c7841d33db26d71118f56bb"
+    },
+    {
+      "path": "results/overlap-count-v1/manifest.json",
+      "size_bytes": 4733,
+      "sha256": "541ce85b550c7a9b8e3fcd71700eb4babe8576e510601bda65dfbb209c7225d6"
+    },
+    {
+      "path": "results/overlap-count-v1/stderr.txt",
+      "size_bytes": 1164,
+      "sha256": "addaa8cedfa41fe2cceae4bdb0fd2a4ff61dff595a1c37937c92cecb4c86fdb7"
+    },
+    {
+      "path": "results/overlap-count-v1/stdout.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/overlap-count-v2/manifest.json",
+      "size_bytes": 4735,
+      "sha256": "fcf7f63ae5969ba797ad63d3b15c1d362e79040c35b4295438261698b4239afb"
+    },
+    {
+      "path": "results/overlap-count-v2/stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/overlap-count-v2/stdout.txt",
+      "size_bytes": 467,
+      "sha256": "719c31660ea97bd6d65a29d9b366956e22b619d38b2d00526e32610cd2b4dbce"
+    },
+    {
+      "path": "results/overlap-count-v2/table.json",
+      "size_bytes": 15158,
+      "sha256": "24ffbb7f0bda75c392d69884fd62b4bb10ed8c0bbd080acb36e2e33ac21e71a6"
+    },
+    {
+      "path": "results/overlap-count-v3/manifest.json",
+      "size_bytes": 4735,
+      "sha256": "698c461453086ae83694fc1a9c7373a2bd1135568bd723e27f5bc66d45163029"
+    },
+    {
+      "path": "results/overlap-count-v3/stderr.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/overlap-count-v3/stdout.txt",
+      "size_bytes": 467,
+      "sha256": "719c31660ea97bd6d65a29d9b366956e22b619d38b2d00526e32610cd2b4dbce"
+    },
+    {
+      "path": "results/overlap-count-v3/table.json",
+      "size_bytes": 15158,
+      "sha256": "5779f7e1c90b71af78a4b44f309c5fe67ff0145a360280e8d7f06a285dbdc821"
+    },
+    {
+      "path": "results/prototype-A000035-A069476.json",
+      "size_bytes": 3018,
+      "sha256": "04f3505edfdbd5f4285dc1e788009008b15977ff5c4cab67c8d88df8b86b8cc2"
+    },
+    {
+      "path": "src/check_operator.py",
+      "size_bytes": 5835,
+      "sha256": "d8c061c52f1725b351cd675e938d6f1b2e877e2c5b1c7a4d8f36fc2cfc27ed71"
+    },
+    {
+      "path": "src/check_overlap.py",
+      "size_bytes": 4880,
+      "sha256": "e92459b43b147701d0ec780d1413fe463ec7ed23c45552a20d205b51c2dfb4b8"
+    },
+    {
+      "path": "src/construct.py",
+      "size_bytes": 5794,
+      "sha256": "65016f01539f3d86d64113f0d6bf9f3f20ee68fca208f678c0ff18c1f433373a"
+    },
+    {
+      "path": "src/overlap.py",
+      "size_bytes": 4455,
+      "sha256": "d9ba159a56c6f95983793be68c6e50fd6b01a940d626cdf795f5cf946ea39af1"
+    },
+    {
+      "path": "src/replay_packet.py",
+      "size_bytes": 1763,
+      "sha256": "08fcde9399a5ae76f504df6ad05ef231be5bd0629e574ffa6da24e63e66233e7"
+    },
+    {
+      "path": "src/run_operator_pilot.py",
+      "size_bytes": 2428,
+      "sha256": "f88a7a44d1ccf3802407bed7c071596f24989a6d875c15bdd3c536c0085deaa0"
+    },
+    {
+      "path": "STATUS.json",
+      "size_bytes": 720,
+      "sha256": "c395b039ecad58726a7a914ecc357dce4e356b5ba0deeb040a81d72cfb539b9e"
+    },
+    {
+      "path": "tests/test_overlap_construction.py",
+      "size_bytes": 3844,
+      "sha256": "e1fa9184ac7c9eb3e8719d44fa2c3491860870b13ac1bb464dab57ea434c6259"
+    },
+    {
+      "path": "tools/sequence_overlap.py",
+      "size_bytes": 7003,
+      "sha256": "564cd74100c557e7db4fba0ea696fa069a855ddcdd374f3b89c7416123101c0f"
+    },
+    {
+      "path": "website/assets/sequence-overlap-ui.mjs",
+      "size_bytes": 1138,
+      "sha256": "1152d830c1b03a0fef440660693ebd13ff9e4a0517ab4b36b5e9b5ae18bcf0f5"
+    },
+    {
+      "path": "website/assets/sequence-overlap.css",
+      "size_bytes": 985,
+      "sha256": "9a168b1ac115ec4f15e0efb2da3ee725f16202590bf03603666d083830ae0e55"
+    }
+  ]
+}
