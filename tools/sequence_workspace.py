@@ -35,4 +35,4 @@ def render(site,*,header,overview,finder,advanced,census,inspector,transfers,gen
     if start>=0:header=header[:start]+header[stop+6:]
     header=header.replace('Explore sequences, formulas, transfers and congruences. Search interactive records, inspect the research census, and follow the proofs.','Find a sequence, inspect its formulas, and explore exact connections from one workspace.')
     css='assets/sequence-workspace.css';asset='<link rel="stylesheet" href="'+css+'?v='+hashlib.sha256((site.root/'website'/css).read_bytes()).hexdigest()[:12]+'">'
-    return asset+'<div data-sequence-workspace class="uws-root">'+header+'<details class="uws-overview"><summary>Research scope: 1.419 billion full-index pairs · 984 million modulo 900</summary>'+overview+'</details>'+nav+toolbar+selection+find+inspect+connections+lab+evidence+'</div>'
+    return asset+'<div id="sequence-research-desk" data-sequence-workspace class="uws-root">'+header+'<details class="uws-overview"><summary>Research scope: 1.419 billion full-index pairs · 984 million modulo 900</summary>'+overview+'</details>'+nav+toolbar+selection+find+inspect+connections+lab+evidence+'</div>'
