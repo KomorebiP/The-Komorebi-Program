@@ -14,6 +14,7 @@ research includes 1,419,567,794 full-index transfer endpoint pairs and 984,131,3
 causal pairs modulo 900, with overlapping scopes. Coverage is 89,624/401,918 labels.
 [Counting units, proofs and source receipts](research/sequence-federation-2026-11-28/README.md).
 [New quadratic coverage constructions and audit](research/sequence-quadratic-coverage-2026-11-29/README.md).
+[Independent source parser audit and preserved negative controls](research/sequence-parser-audit-2026-11-29/README.md).
 [Search across the collections](https://KomorebiP.github.io/The-Komorebi-Program/sequence-library.html#library-search)
 and inspect all 41,013 rational models with exact causal certificates.
 [Construction and independent checks](research/sequence-inspector-2026-11-28/README.md).
