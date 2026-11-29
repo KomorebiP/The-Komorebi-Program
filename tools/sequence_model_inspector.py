@@ -22,7 +22,7 @@ def assets(root):
     return hashlib.sha256(b''.join((root/'website/assets'/n).read_bytes() for n in ('sequence-hub-ui.mjs','sequence-rational-core.mjs'))).hexdigest()[:12]
 
 def finder():
-    return '''<div class="sequence-hub sh-discovery"><h2>Search every collection</h2><p>Find an identifier, formula or topic across the interactive records, generalized families, graph formulas, coverage admissions and all 41,013 rational model labels. Rational models are searchable by A-number, offset and valuation; archived sequence names are not included in that cohort index.</p><form id="sh-find-form" role="search" hidden><label for="sh-find-query">Identifier, formula or topic</label><input id="sh-find-query" type="search" maxlength="200" placeholder="Try A000045, Hankel or bipartite"><label for="sh-find-scope">Collection</label><select id="sh-find-scope"><option value="">All collections</option><option value="interactive">Interactive records</option><option value="generalized">Generalized families</option><option value="graph">Graph and array formulas</option><option value="coverage">Coverage admissions</option><option value="rational">Rational models</option></select><button>Find across collections</button><button type="button" id="sh-find-more" hidden>Show 50 more</button></form><p id="sh-find-status" role="status" aria-live="polite">Without JavaScript, browse the <a href="sequence-models/index.html">complete rational model directory</a>, <a href="sequence-library/index.html">interactive index</a>, <a href="graph-formulas.html">graph atlas</a>, <a href="generalized-families/index.html">family directory</a> or <a href="sequence-coverage.html#coverage-records">coverage records</a>.</p><div id="sh-find-results"></div><p>Results retain their collection and record namespace. A label appearing in several collections gives several records; this is not a count of unique formulas. Use the advanced interactive search below for exact stored-term matching and specialized filters.</p></div>'''
+    return '''<div class="sequence-hub sh-discovery"><h2>Search every collection</h2><p>Find an identifier, formula or topic across the interactive records, generalized families, graph formulas, coverage admissions and all 41,013 rational model labels. Rational models are searchable by A-number and archived sequence name, as well as offset and valuation. Display names come from the pinned Stage22 catalogue; model source identities remain CONDITIONAL.</p><form id="sh-find-form" role="search" hidden><label for="sh-find-query">Identifier, formula or topic</label><input id="sh-find-query" type="search" maxlength="200" placeholder="Try A000045, Hankel or bipartite"><label for="sh-find-scope">Collection</label><select id="sh-find-scope"><option value="">All collections</option><option value="interactive">Interactive records</option><option value="generalized">Generalized families</option><option value="graph">Graph and array formulas</option><option value="coverage">Coverage admissions</option><option value="rational">Rational models</option></select><button>Find across collections</button><button type="button" id="sh-find-more" hidden>Show 50 more</button></form><p id="sh-find-status" role="status" aria-live="polite">Without JavaScript, browse the <a href="sequence-models/index.html">complete rational model directory</a>, <a href="sequence-library/index.html">interactive index</a>, <a href="graph-formulas.html">graph atlas</a>, <a href="generalized-families/index.html">family directory</a> or <a href="sequence-coverage.html#coverage-records">coverage records</a>.</p><div id="sh-find-results"></div><p>Results retain their collection and record namespace. A label appearing in several collections gives several records; this is not a count of unique formulas. Use the advanced interactive search below for exact stored-term matching and specialized filters.</p></div>'''
 
 def build_models(site):
     rows=models(site.root);buckets=collections.defaultdict(list)
@@ -64,15 +64,18 @@ def build_discovery(site,entries,generalized):
     _,coverage_status,coverage_models,sources,_,_,_=load_coverage(site.root)
     for r in coverage_models:
         add('coverage',r['oeis_id'],sources[r['id']]['name'],'sequence-coverage.html#'+r['oeis_id'],r['family']+' '+r['source_clause']['body'])
-    # Rational names are deliberately not borrowed from a later OEIS snapshot.
+    # Display names come from the hash-pinned recovered Stage22 catalogue.
+    # This separate metadata join does not upgrade the P/Q source identities.
+    from sequence_workspace_data import load as workspace_data
+    _,workspace_pins,archived_names,_,_=workspace_data(site.root)
     from sequence_hub import load as hub_load
     folder,_=hub_load(site.root)
     for rid,offset,v in json.loads((folder/'data/cohort.json').read_bytes()):
-        aid='A%06d'%rid;add('rational',aid,aid+' rational model','sequence-library.html?model='+aid+'#sh-model-panel','offset '+str(offset)+' valuation '+('infinity zero' if v is None else str(v)))
+        aid='A%06d'%rid;add('rational',aid,aid+' · '+archived_names[rid],'sequence-library.html?model='+aid+'#sh-model-panel','offset '+str(offset)+' valuation '+('infinity zero' if v is None else str(v)))
     if len({(r['collection'],r['id']) for r in rows})!=len(rows):raise ValueError('Duplicate namespaced discovery record')
     counts=dict(collections.Counter(r['collection'] for r in rows))
     assert counts==dict(interactive=2333,generalized=46,graph=537,coverage=coverage_status['admission_records'],rational=41013)
-    site.write('sequence-models/discovery.json',dump(dict(schema=1,counts=counts,records=rows)))
+    site.write('sequence-models/discovery.json',dump(dict(schema=1,counts=counts,metadata_source=workspace_pins['metadata_source'],records=rows)))
     return counts
 
 def inspector():

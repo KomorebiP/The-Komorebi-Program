@@ -1,0 +1,141 @@
+{
+  "schema_version": 2,
+  "claim_id": "UWS-01-archived-name-metadata",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "-B",
+    "workspaces/continuation_09_sequence_workspace/src/build_name_index.py",
+    "--out",
+    "workspaces/continuation_09_sequence_workspace/results/name_index_pilot_v1"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.14"
+      }
+    ],
+    "hardware": "Windows-11-10.0.26300-SP0"
+  },
+  "mathematics": {
+    "assertion_tested": "All41013 rational labels have a nonempty archived Stage22 display name and matching archived offset; export source row hash bindings without claiming independent P/Q identity",
+    "coefficient_domain": "Exact IDs, Unicode text and integer offsets",
+    "conventions": "Separate archived display metadata; conditional source identity; no later OEIS names snapshot",
+    "inputs": [
+      "workspaces/continuation_09_sequence_workspace/src/build_name_index.py",
+      "publication/research/sequence-federation-2026-11-28/inputs/rational-models.jsonl.gz",
+      "workspaces/Komorebi_Stage22_Recovered/research/sequence-proof-stage22/data/oeis_formula_catalogue.sqlite"
+    ],
+    "bounds": {
+      "labels": 41013,
+      "wall_seconds": 90
+    },
+    "non_claims": [
+      "Not a P/Q source binding proof",
+      "Not a new coverage census"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-29T21:17:47.300167+00:00",
+    "runtime_seconds": 6.829,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 90.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "workspaces/continuation_09_sequence_workspace/src/build_name_index.py",
+    "publication/research/sequence-federation-2026-11-28/inputs/rational-models.jsonl.gz",
+    "workspaces/Komorebi_Stage22_Recovered/research/sequence-proof-stage22/data/oeis_formula_catalogue.sqlite"
+  ],
+  "input_artifacts": [
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/src/build_name_index.py",
+      "sha256": "2868ab28e8960016bb101f5870b04c69127dc90cd1d4b327426207626f63b6a1",
+      "sha256_after": "2868ab28e8960016bb101f5870b04c69127dc90cd1d4b327426207626f63b6a1"
+    },
+    {
+      "path": "publication/research/sequence-federation-2026-11-28/inputs/rational-models.jsonl.gz",
+      "sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+      "sha256_after": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8"
+    },
+    {
+      "path": "workspaces/Komorebi_Stage22_Recovered/research/sequence-proof-stage22/data/oeis_formula_catalogue.sqlite",
+      "sha256": "90a2d5253b0a4e7992675b3959fc1c7c7a4e8bec4f995facd94cb0487859a532",
+      "sha256_after": "90a2d5253b0a4e7992675b3959fc1c7c7a4e8bec4f995facd94cb0487859a532"
+    }
+  ],
+  "output_directory": "workspaces/continuation_09_sequence_workspace/results/name_index_pilot_v1",
+  "declared_results": [
+    "workspaces/continuation_09_sequence_workspace/results/name_index_pilot_v1/rational-names.json",
+    "workspaces/continuation_09_sequence_workspace/results/name_index_pilot_v1/name-bindings.jsonl.gz",
+    "workspaces/continuation_09_sequence_workspace/results/name_index_pilot_v1/name-audit.json"
+  ],
+  "outputs": [
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/name_index_pilot_v1/stdout.txt",
+      "sha256": "0641dfb0f4ed553f33472290164814f5310e65fec2bef7ac818516fcc9a98e9e",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/name_index_pilot_v1/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/name_index_pilot_v1/rational-names.json",
+      "sha256": "164a1c1f28f082358ce2b580ec0f609226b6ca00c92dc812c49cce16563ae30d",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/name_index_pilot_v1/name-bindings.jsonl.gz",
+      "sha256": "5a25a17b92d854b5806c12a5d491cfc6b5ab5ac84a27995557e12367e8f77219",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/name_index_pilot_v1/name-audit.json",
+      "sha256": "4ca5a5da31a9984ba42f03e14d0d2e9c8406aa24e17bc379e9f1f8c967c82312",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

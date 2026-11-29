@@ -1,0 +1,38 @@
+{
+  "checkpoint": "UWS-01",
+  "author": "Komorebi P.",
+  "source_identity": "CONDITIONAL",
+  "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+  "metadata_source": {
+    "authority": "Pinned recovered Stage22 catalogue",
+    "database_sha256": "90a2d5253b0a4e7992675b3959fc1c7c7a4e8bec4f995facd94cb0487859a532",
+    "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+    "source_identity": "CONDITIONAL",
+    "scope": "Display-name metadata joined by archived label and matching offset; not a new P/Q source-identity proof",
+    "license": "CC-BY-SA-4.0; OEIS Foundation Inc."
+  },
+  "records": 41013,
+  "coverage_union": 89624,
+  "admission_records": 978,
+  "new_oeis_labels": 0,
+  "files": [
+    {
+      "path": "data/lane-index.json",
+      "bytes": 1228710,
+      "sha256": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7",
+      "accepted_source_run": "workspaces/continuation_09_sequence_workspace/results/lane_index_pilot_v1/manifest.json"
+    },
+    {
+      "path": "data/modular-membership-index.json",
+      "bytes": 2038115,
+      "sha256": "698f95338382fef1c9f5682f9d3b2ba5f8478f8c66b083aca95051f79ce503d5",
+      "accepted_source_run": "workspaces/continuation_09_sequence_workspace/results/modular_index_pilot_v1/manifest.json"
+    },
+    {
+      "path": "data/rational-names.json",
+      "bytes": 3155200,
+      "sha256": "164a1c1f28f082358ce2b580ec0f609226b6ca00c92dc812c49cce16563ae30d",
+      "accepted_source_run": "workspaces/continuation_09_sequence_workspace/results/name_index_pilot_v1/manifest.json"
+    }
+  ]
+}

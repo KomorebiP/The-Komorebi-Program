@@ -6,7 +6,7 @@ async function fits(page){await math(page);assert.ok(await page.evaluate(()=>doc
  const browser=await chromium.launch({channel:'msedge',headless:true}),report={widths:[],errors:[]};
  for(const width of [1440,390,320]){
   const context=await browser.newContext({viewport:{width,height:1100},isMobile:width<500,hasTouch:width<500,permissions:['clipboard-read','clipboard-write']}),page=await context.newPage();page.on('pageerror',error=>report.errors.push(error.message));
-  await page.goto(new URL('sequence-library.html',base).href);await page.locator('[data-library-ready=true]').waitFor();await math(page);
+  await page.goto(new URL('sequence-library.html?q=',base).href);await page.locator('[data-library-ready=true]').waitFor();await math(page);
   assert.equal(await page.locator('.site-preferences').evaluate(element=>element.parentElement.tagName),'FOOTER');
   assert.equal(await page.locator('.site-header .math-display-control').count(),0);await page.locator('#sl-triangles').click();assert.match(await page.locator('#sl-count').textContent(),/56 matching/);await fits(page);
   await page.goto(new URL('sequence-families/KFOR-TRI-P-03.html#triangle',base).href);await page.locator('[data-library-ready=true]').waitFor();await math(page);
