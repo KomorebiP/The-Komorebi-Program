@@ -132,6 +132,7 @@ jobs:
           node tools/test_sequence_math_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/math-browser 2>&1 | tee .sequence-checks/reports/math-browser.log
           node tools/test_sequence_usability_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/usability-browser 2>&1 | tee .sequence-checks/reports/usability-browser.log
           node tools/test_sequence_workspace_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/workspace-browser 2>&1 | tee .sequence-checks/reports/workspace-browser.log
+          node tools/test_sequence_workspace_compat_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/workspace-compat-browser 2>&1 | tee .sequence-checks/reports/workspace-compat-browser.log
           node tools/test_sequence_inspector_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/inspector-browser 2>&1 | tee .sequence-checks/reports/inspector-browser.log
           node tools/test_sequence_quadratic_coverage_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/quadratic-coverage-browser 2>&1 | tee .sequence-checks/reports/quadratic-coverage-browser.log
           node tools/test_sequence_source_parser_audit_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/source-parser-audit-browser 2>&1 | tee .sequence-checks/reports/source-parser-audit-browser.log
