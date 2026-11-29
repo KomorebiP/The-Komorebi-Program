@@ -30,7 +30,7 @@ fs.mkdirSync(output,{recursive:true});
   assert.ok(layout.scroll<=layout.width+1,JSON.stringify(layout));
   await page.pdf({path:path.join(output,'PAPER.pdf'),format:'A4',preferCSSPageSize:true,printBackground:true,
    tagged:true,outline:true,displayHeaderFooter:true,headerTemplate:'<div></div>',
-   footerTemplate:'<div style="font:8px Georgia,serif;width:100%;margin:0 20mm;color:#555;display:flex;justify-content:space-between"><span>Weighted central-binomial Hankel determinants · Final edition 1.0</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
+   footerTemplate:'<div style="font:8px Georgia,serif;width:100%;margin:0 20mm;color:#555;display:flex;justify-content:space-between"><span>Weighted central-binomial Hankel determinants</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
    margin:{top:'22mm',bottom:'20mm',left:'20mm',right:'20mm'}});
   const offline=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:950}});
   const automaticRequests=[];

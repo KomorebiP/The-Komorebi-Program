@@ -266,6 +266,12 @@ def check_final_edition_downloads(root):
     assert '<script' not in text.lower() and text.count('<mjx-container') == 638
     for target in page.links:
         if target.startswith('#'):assert unquote(target[1:]) in page.ids, (FINAL_EDITION_HTML, target)
+    reading=json.loads((Path(__file__).resolve().parents[1]/'research/sequence-closed-forms/reading/ARTIFACTS.json').read_bytes())
+    assert json.loads((root/'assets/weighted-central-binomial-hankel.json').read_bytes())==reading
+    for suffix,name in [('pdf','PAPER.pdf'),('html','PAPER.html'),('md','PAPER.md')]:
+        assert hashlib.sha256((root/('assets/weighted-central-binomial-hankel.'+suffix)).read_bytes()).hexdigest()==reading['files'][name],name
+    current=(root/'assets/weighted-central-binomial-hankel.html').read_text(encoding='utf-8')
+    assert '<script' not in current.lower() and current.count('<mjx-container')==reading['math_expressions']
     return dict(edition=receipt['edition'], url=FINAL_EDITION_HTML,
                 authenticated_downloads=3, source_hashes_match=True, static_math_expressions=638)
 

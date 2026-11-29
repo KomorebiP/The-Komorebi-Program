@@ -1,0 +1,27 @@
+{
+  "title": "Weighted central-binomial Hankel determinants",
+  "paper_sha256": "9c7b27aea1b6f907882f72a55be57c68f08416ffd8be9f144c47532d87a4aa16",
+  "pages": 30,
+  "math_expressions": 701,
+  "math_errors": 0,
+  "offline_automatic_requests": 0,
+  "mathematical_token_changes": 0,
+  "files": {
+    "FRONT_MATTER.md": "f46dddbe04fc0ae0a1c2c42bdaa8d92d1d299cb4de1673b633079b3d26117c67",
+    "END_MATTER.md": "6dfc778e1d6734c9011f7ac521c5cef2da791a1ac068c9d13d290d26ffb51fca",
+    "PAPER.md": "9c7b27aea1b6f907882f72a55be57c68f08416ffd8be9f144c47532d87a4aa16",
+    "PAPER.html": "28e1a69f6cfd4d7f4a9dfb5acab3276de76e37503952b85c228c3f22e6db942a",
+    "PAPER.pdf": "49e7d9729cf61d88d12b770b6f3bb49d5b0687ce24c6b5ca69f1cff5b8d673be",
+    "ASSEMBLY.json": "8cb4a41fe0eecb1d3e524e1b19dfa731981ff0f8a0280e5a1ee9fa399302bcf7",
+    "render.json": "d4f4edf0cf37b3002bcbceb11affc846106c85fa23838bd57ffda514a2b0b6c8"
+  },
+  "source_inputs": {
+    "tools/sequence_hankel_reading.py": "d32ed5a28261e5abd4455aac8e5ff51ac6e657ea0e10099b005c1f0928a5f268",
+    "tools/sequence_final_edition.py": "f1866993430673ce0a4b5aa0a64efb372ccf1910be604f4c310369e6e7a1956f",
+    "tools/build_sequence_final_pdf.cjs": "e2ba716a801d915343ffeea73a69a5ec93f64a4b85539acdc81f095c799a97aa",
+    "website/assets/sequence-final-edition.css": "f4c8a81973f0fbe80eb0d313a0e9a79d2721785de5fea71dcbd307f7febb6028",
+    "research/sequence-closed-forms/final-edition/v1.0/PAPER.md": "b0738e46a47522194e05dd4114d3c110be7120605b27f5b41ba453a9fa42e79e",
+    "research/sequence-closed-forms/QUADRATIC_MINIMAL_ORDERS.md": "5163ba50a37b8502cee1af7d7f6533b22441904a360a69afd89145a989622328"
+  },
+  "review": "mathematical prose copyedited; inherited project self-review"
+}
