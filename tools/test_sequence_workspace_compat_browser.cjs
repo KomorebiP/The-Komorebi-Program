@@ -1,0 +1,9 @@
+/* Retained deep anchors reveal their owning workspace task. Komorebi P. */
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const base=process.argv[2]||'http://127.0.0.1:8852/',out=process.argv[3]||'workspace-compat-browser';
+(async()=>{fs.mkdirSync(out,{recursive:true});const b=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'msedge'}:{})});try{const p=await b.newPage(),checks=[],errors=[];p.on('pageerror',e=>errors.push(e.message));
+ for(const [anchor,panel]of [['sequence-research-desk','find'],['sequence-proof-path','evidence'],['sequence-research-hub','evidence'],['sl-theorem-disclosure','evidence'],['closed-theorems','evidence'],['closed-calculator-panel','tools']]){
+  await p.goto(new URL('sequence-library.html#'+anchor,base).href);await p.locator('[data-library-ready=true]').waitFor();assert.equal(await p.locator('#'+anchor).count(),1);assert.equal(await p.locator('[data-uws-panel='+panel+']').isVisible(),true);assert.equal(await p.locator('#'+anchor).isVisible(),true);if(anchor==='closed-calculator-panel')await p.locator('#cf-mode').waitFor({state:'visible'});checks.push({anchor,panel});
+ }
+ const c=await b.newContext({javaScriptEnabled:false}),s=await c.newPage();await s.goto(new URL('sequence-library.html#research-families',base).href);assert.equal(await s.locator('#research-families').count(),1);assert.equal(await s.locator('#research-families').isVisible(),true);await c.close();checks.push({staticFamilyAnchor:true});assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({status:'passed',checks,pageErrors:errors},null,2)+'\n');console.log(JSON.stringify({checks:checks.length,pageErrors:errors.length}));
+ }finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
