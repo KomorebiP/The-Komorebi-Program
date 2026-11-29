@@ -1,0 +1,191 @@
+{
+  "checkpoint": "KPA-01",
+  "author": "Komorebi P.",
+  "scope": "Portable projection of the completed local v2 manifest; full commands and failed/superseded pilots remain in the local workspace.",
+  "source_manifest": "results/validation_v2/manifest.json (local)",
+  "source_manifest_sha256": "47c7cdd63cc89af45f66e8b6300d77fd4cba88582871c889eac275023eadcfc6",
+  "command": [
+    "python",
+    "-B",
+    "src/audit.py",
+    "--out",
+    "results/replay_unique_name",
+    "--database",
+    "PINNED_EXTERNAL_DATABASE"
+  ],
+  "run": {
+    "started_at": "2026-11-29T20:08:30.484582+00:00",
+    "runtime_seconds": 5.516,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 90.0,
+    "max_output_bytes": 2097152,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "SymPy",
+        "version": "1.14.0"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/inputs/kce03/OEIS_LICENSE.txt",
+      "sha256": "4d1057fbcb1722ffd1bf001a66a16dadbec7f154153ba35b6bcf60277d24b9e9",
+      "sha256_after": "4d1057fbcb1722ffd1bf001a66a16dadbec7f154153ba35b6bcf60277d24b9e9"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/inputs/kce03/ORIGINAL_MANIFEST_SHA256.json",
+      "sha256": "4108d350ed06087a527cd583a9b4ceacaf58c49ef6171b0fcb864d8032d5338b",
+      "sha256_after": "4108d350ed06087a527cd583a9b4ceacaf58c49ef6171b0fcb864d8032d5338b"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/inputs/kce03/PROOFS.md",
+      "sha256": "de9c1ac01c8619c42a10df2826544fdf03bb0792416e38b0ca96aa12d7678aa3",
+      "sha256_after": "de9c1ac01c8619c42a10df2826544fdf03bb0792416e38b0ca96aa12d7678aa3"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/inputs/kce03/STATUS.json",
+      "sha256": "93df18b36095ffc14f6b1eda905c9558fdab1d68fbd2ce51c8084da62c053d2b",
+      "sha256_after": "93df18b36095ffc14f6b1eda905c9558fdab1d68fbd2ce51c8084da62c053d2b"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/inputs/kce03/independent.py",
+      "sha256": "d1e53ab1495763fe494af1629facdf2a269458b147b4d2290833357929a2ea27",
+      "sha256_after": "d1e53ab1495763fe494af1629facdf2a269458b147b4d2290833357929a2ea27"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/inputs/kce03/legacy_expressions.py",
+      "sha256": "a43a9519caef182ed39e08a0461119f284923945d4e5fca288761344d3f8b6ba",
+      "sha256_after": "a43a9519caef182ed39e08a0461119f284923945d4e5fca288761344d3f8b6ba"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/inputs/kce03/models.jsonl",
+      "sha256": "8f31949145ab8008cafa7c7b104051ea61aa5f6594520f120fe8341b92aa7dc2",
+      "sha256_after": "8f31949145ab8008cafa7c7b104051ea61aa5f6594520f120fe8341b92aa7dc2"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/inputs/kce03/quadratic.py",
+      "sha256": "7e3b4c2af5ad992e1208d1fa1c4694a44b6619a8f8c4db0d4b79ce8ff79dbf32",
+      "sha256_after": "7e3b4c2af5ad992e1208d1fa1c4694a44b6619a8f8c4db0d4b79ce8ff79dbf32"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/inputs/kce03/sources.jsonl",
+      "sha256": "68adcf54560ecfa97ce9ec769a52ecadaa5dd08fdceb5d4f8601dfcd7c58fbd0",
+      "sha256_after": "68adcf54560ecfa97ce9ec769a52ecadaa5dd08fdceb5d4f8601dfcd7c58fbd0"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/src/audit.py",
+      "sha256": "c1d5f414821891f79e89b4db376286e234382e5f35b869630dd007051be5ff8c",
+      "sha256_after": "c1d5f414821891f79e89b4db376286e234382e5f35b869630dd007051be5ff8c"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/src/source_context.py",
+      "sha256": "da1a139638b8219d2974e80ba0c73b5a4fa24c9c303c761a48a38481dfed8d18",
+      "sha256_after": "da1a139638b8219d2974e80ba0c73b5a4fa24c9c303c761a48a38481dfed8d18"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/src/source_parser.py",
+      "sha256": "841fcab65eceec1c0b2ab895f66437cd21c095b46b9516afd1e730aac8c8f16b",
+      "sha256_after": "841fcab65eceec1c0b2ab895f66437cd21c095b46b9516afd1e730aac8c8f16b"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/tests/test_source_parser.py",
+      "sha256": "06557bb682a7c9760baafb326809ff43d27ce031aa0de7c3be70f0b841c96b99",
+      "sha256_after": "06557bb682a7c9760baafb326809ff43d27ce031aa0de7c3be70f0b841c96b99"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/INPUT_SHA256.json",
+      "sha256": "2d4ddc364d8e6079e5d1a7ed97e2feb0d32aa4480231fcbc4605a6ea6cb1c6b2",
+      "sha256_after": "2d4ddc364d8e6079e5d1a7ed97e2feb0d32aa4480231fcbc4605a6ea6cb1c6b2"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/PROOFS.md",
+      "sha256": "17c903941833d496dee2ae02c7f0c0011ec9839929a1cea6088576e90b4553b4",
+      "sha256_after": "17c903941833d496dee2ae02c7f0c0011ec9839929a1cea6088576e90b4553b4"
+    },
+    {
+      "path": "workspaces/Komorebi_Stage22_Recovered/research/sequence-proof-stage22/data/oeis_formula_catalogue.sqlite",
+      "sha256": "90a2d5253b0a4e7992675b3959fc1c7c7a4e8bec4f995facd94cb0487859a532",
+      "sha256_after": "90a2d5253b0a4e7992675b3959fc1c7c7a4e8bec4f995facd94cb0487859a532"
+    },
+    {
+      "path": "exports/Komorebi_Quadratic_Source_Coverage_KCE03.zip",
+      "sha256": "ada1d84f0121e18b10557912c6b4689eacb40708316ae44ec70df9829b610d8f",
+      "sha256_after": "ada1d84f0121e18b10557912c6b4689eacb40708316ae44ec70df9829b610d8f"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "outputs": [
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/results/validation_v2/stdout.txt",
+      "sha256": "53d48b895862ecca418edc7e9f3b8b9c143d76fb8e26b74b44734f3b64a764bf",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/results/validation_v2/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/results/validation_v2/audit.json",
+      "sha256": "583231ca541bc8a26cdb2a0577896c7df53c7a4187a86e391b7911780fbed3d4",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/results/validation_v2/certificates.jsonl",
+      "sha256": "b7780282f3e6dd84d7bd361dba3bbf99092d6ba7f07c98c3db0ea9f02dfa61ec",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/results/validation_v2/obstructions.jsonl",
+      "sha256": "1e4109d596e3a40ecc66724310e3e1a22fecaeeaccaf66e2b8210bee855b42e9",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/results/validation_v2/differential.jsonl",
+      "sha256": "8408e4f21ce326c2caf285d1e73e7ebbe4a250a7a685af137004ff3ad3c4f014",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/results/validation_v2/historical_failure_controls.jsonl",
+      "sha256": "c5849f7666a040f919bb5b2891fa4e2a6835e4931dfd944d3e0f9c266bf41f4a",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_08_source_parser_audit/results/validation_v2/unit_tests.txt",
+      "sha256": "749dad16a86c1e2fc2ff71a1698082569c1e9f59730054b42b0cfde282f99f18",
+      "kind": "result"
+    }
+  ]
+}

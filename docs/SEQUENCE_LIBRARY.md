@@ -12,6 +12,16 @@ KCE-02 source URLs and `sequence-coverage/summary.json` retain their old content
 `sequence-federation/inventory.json` remains the historical SHUB-01 inventory.
 Current federation metadata is `sequence-federation/current-inventory.json`.
 
+KPA-01 independently reparses all 133 KCE-03 declarations using a separate
+scanner, recursive-descent grammar and structural constant substitution. The
+coverage build requires these trees to match the preserved model certificates.
+The audit checks 77 aliases, 17 index qualifiers, 1,428 synthetic grammar cases,
+7,001 source positions and 9,446 signed-square inequalities. It retains one
+legacy END sentinel defect class outside the accepted declarations, with three
+malformed controls rejected by the new parser. See
+`sequence-coverage/parser-audit.html` and
+`research/sequence-parser-audit-2026-11-29/`. No labels or pair counts are added.
+
 The shared finder searches five separate namespaces: 2,333 interactive records,
 46 generalized families, 537 graph/array formulas, 978 coverage admissions and
 41,013 rational model labels. It does not merge these counts into unique formulas.

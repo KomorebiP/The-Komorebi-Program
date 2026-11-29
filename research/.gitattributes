@@ -4,3 +4,4 @@ sequence-coverage-2026-11-28/** -text !eol -whitespace
 sequence-federation-2026-11-28/** -text !eol -whitespace
 sequence-inspector-2026-11-28/** -text !eol -whitespace
 sequence-quadratic-coverage-2026-11-29/** -text !eol -whitespace
+sequence-parser-audit-2026-11-29/** -text !eol -whitespace
