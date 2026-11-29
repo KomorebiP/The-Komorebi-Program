@@ -47,6 +47,7 @@ jobs:
             /research/graph-formula-atlas/
             /research/oeis-snapshot/
             /verification/sequence-library/hankel-compression/
+            /verification/sequence-library/quadratic-orders/
             /monographs/special-functions/supporting-sources/projector-generated-special-functions-i-release/Projector_Generated_Special_Functions_I.tex
             /monographs/special-functions/supporting-sources/projector-generated-special-functions-ii-release/Projector_Generated_Special_Functions_II.tex
             /monographs/special-functions/supporting-sources/projector-generated-special-functions-iii-release/Projector_Generated_Special_Functions_III.tex
