@@ -10,10 +10,9 @@ const fallback = fs.readFileSync(path.join(__dirname, '../website/assets/vendor/
 const base = 'https://komorebip.github.io/The-Komorebi-Program/';
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 
-function fixture({native = true, corrupt = false, missing = false, legacy = false} = {}) {
+function fixture({native = true, corrupt = false, missing = false, legacy = false, logical = 'notation/data/book.json'} = {}) {
   const original = Buffer.from(JSON.stringify({exact: '\\Phi  x', alpha: 'α', lines: 'first\n second', rows: ['context '.repeat(50)]}));
   const packed = zlib.gzipSync(original);
-  const logical = 'notation/data/book.json';
   const entry = {gzip: logical+'.gz', gzip_bytes: packed.length, gzip_sha256: hash(packed), bytes: original.length,
     sha256: corrupt ? '0'.repeat(64) : hash(original), export_url: 'https://github.com/example/releases/download/pinned/book.json'};
   const manifest = {schema: 1, revision: 'a'.repeat(40), files: missing ? {} : {[logical]: entry},
@@ -63,6 +62,19 @@ test('pinned fallback restores exact bytes without DecompressionStream', async (
   for (const response of results) assert.deepEqual(Buffer.from(await response.arrayBuffer()), f.original);
   assert.equal(f.scripts.length, 1);
   assert.equal(f.requests.filter(r => r.url.endsWith('/delivery.json')).length, 1);
+});
+
+test('both sequence connection indexes authenticate through native and fallback delivery', async () => {
+  for(const logical of ['sequence-workspace/lane-index.json','sequence-workspace/modular-membership-index.json']){
+    for(const native of [true,false]){
+      const f=fixture({logical,native});
+      const response=await f.read(base+logical+'?v=workspace');
+      assert.deepEqual(Buffer.from(await response.arrayBuffer()),f.original);
+      assert.ok(f.requests.some(r=>r.url.includes(logical+'.gz?v=workspace&delivery=')));
+      assert.equal(f.scripts.length,native?0:1);
+    }
+    await assert.rejects(fixture({logical,corrupt:true}).read(base+logical),/checksum mismatch/);
+  }
 });
 
 test('source files and non-index fetches retain native fetch behavior', async () => {
