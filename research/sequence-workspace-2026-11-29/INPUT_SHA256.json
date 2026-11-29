@@ -1,0 +1,47 @@
+{
+  "author": "Komorebi P.",
+  "files": [
+    {
+      "path": "inputs/rational-models.jsonl.gz",
+      "original_workspace_path": "publication/research/sequence-federation-2026-11-28/inputs/rational-models.jsonl.gz",
+      "size_bytes": 2616664,
+      "sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+      "available_in_packet": true
+    },
+    {
+      "path": "inputs/inventory.json",
+      "original_workspace_path": "workspaces/continuation_05_sequence_hub/data/inventory.json",
+      "size_bytes": 5552,
+      "sha256": "661eef2b936ca1698d1fadc9cf1ac1f23253613f26e88c46913b331f6ac0fc23",
+      "available_in_packet": true
+    },
+    {
+      "path": "inputs/round2-proofs.md",
+      "original_workspace_path": "publication/research/sequence-federation-2026-11-28/inputs/round2-proofs.md",
+      "size_bytes": 4376,
+      "sha256": "9e01e10cd10e13d46ee7fdf66f6dd3a5be95ddb35620603aa9d1a33b391dfac2",
+      "available_in_packet": true
+    },
+    {
+      "path": "inputs/congruence-v1-proofs.md",
+      "original_workspace_path": "source_notes/Komorebi_Congruential_Universal_Realization_v1/PROOFS.md",
+      "size_bytes": 12305,
+      "sha256": "0951684139d20df9cac5ed5733d624165320c8114ff2e70efe20a6354aabce3c",
+      "available_in_packet": true
+    },
+    {
+      "path": "inputs/congruence-v2-proofs.md",
+      "original_workspace_path": "source_notes/Komorebi_Congruential_Universal_Realization_v2/PROOFS.md",
+      "size_bytes": 9538,
+      "sha256": "e4de35da3330516f7fb383cf7d0f0103e025bc141749c7d5327724d7f2e1cda1",
+      "available_in_packet": true
+    },
+    {
+      "path": "separately-recovered/oeis_formula_catalogue.sqlite",
+      "size_bytes": 255770624,
+      "sha256": "90a2d5253b0a4e7992675b3959fc1c7c7a4e8bec4f995facd94cb0487859a532",
+      "available_in_packet": false,
+      "required_for": "Reproducing the original archived-name database join; not required for independent lane/modular verification"
+    }
+  ]
+}

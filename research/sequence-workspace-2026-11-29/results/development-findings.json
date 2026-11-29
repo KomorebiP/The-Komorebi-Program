@@ -1,0 +1,43 @@
+{
+  "record_id": "UWS-01:development-findings:v1",
+  "author": "Komorebi P.",
+  "findings": [
+    {
+      "observed": "New workspace controls initially shared the existing comparison tool's sw prefix",
+      "resolution": "New controls use a separate uws namespace; browser acceptance checks every DOM identifier for uniqueness"
+    },
+    {
+      "observed": "A namespace repair initially left dataset property access under the old prefix, hiding every pane",
+      "resolution": "Updated property access and verified exactly one active task"
+    },
+    {
+      "observed": "A browser test matched multiple archived names referring to A000045",
+      "resolution": "Selection uses the exact namespaced discovery record identifier"
+    },
+    {
+      "observed": "Save-link test attempted to click inside the newly collapsed options disclosure",
+      "resolution": "Test opens the same disclosure a user opens"
+    },
+    {
+      "observed": "Legacy transfer handoff attempted to focus the tool while its task pane was hidden",
+      "resolution": "The shared handoff activates the finite-transfer tool before passing its source"
+    },
+    {
+      "observed": "A-number search started matching names that merely referenced that A-number",
+      "resolution": "An exact A-number query now matches the indexed identifier exactly"
+    },
+    {
+      "observed": "A fast search could race asynchronous workspace initialization",
+      "resolution": "Initial shared-state setup preserves already typed query and collection; browser tests wait for the shared controller"
+    },
+    {
+      "observed": "The first additional endpoint reducedness audit reached its 90-second cap",
+      "resolution": "Preserved the inconclusive v1 run. A separately versioned binary and dense finite-field checker completed all41013 models within its 180-second bound"
+    },
+    {
+      "observed": "A preservation regression caught an attempted broad edit to the existing publication root attributes file",
+      "resolution": "Restored its exact pinned Git bytes; new byte-preservation attributes are scoped inside the new UWS-01 research directory"
+    }
+  ],
+  "scope": "These are preserved development findings, not mathematical counterexamples. Original bounded-run manifests and predecessor failures remain unchanged."
+}

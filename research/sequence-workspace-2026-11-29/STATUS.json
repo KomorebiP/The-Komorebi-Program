@@ -1,0 +1,22 @@
+{
+  "checkpoint": "UWS-01",
+  "author": "Komorebi P.",
+  "status": "accepted finite index audits; publication tracked separately",
+  "evidence": "EXACT algebraic contracts; COMPUTATIONAL finite index and browser tests; CONDITIONAL source identity",
+  "coverage_union": 89624,
+  "population": 401918,
+  "admission_records": 978,
+  "new_oeis_labels": 0,
+  "source_identity": "CONDITIONAL",
+  "model_labels": 41013,
+  "causal_pairs": 1359887866,
+  "full_union_pairs": 1419567794,
+  "tail_union_pairs": 1432502749,
+  "mod900_pairs": 984131333,
+  "mod900_outside_rational_causal": 27041,
+  "lane_component_namespace": "SWS09",
+  "moduli": 16,
+  "independent_lane_bindings": 12958,
+  "independent_lane_edges": 53926,
+  "independent_modular_incidence_decisions": 1148112
+}

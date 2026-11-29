@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "status": "completed",
+  "author": "Komorebi P.",
+  "source_identity": "CONDITIONAL",
+  "labels": 41013,
+  "moduli": 16,
+  "prime_powers": 10,
+  "materialized_label_pairs": 0,
+  "class_edges": 103037,
+  "seconds": 18.219000000011874,
+  "python": "3.12.14",
+  "inputs": {
+    "workspaces/continuation_05_sequence_hub/inputs/rational-models.jsonl.gz": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+    "workspaces/continuation_05_sequence_hub/data/inventory.json": "661eef2b936ca1698d1fadc9cf1ac1f23253613f26e88c46913b331f6ac0fc23",
+    "workspaces/congruential_v2/src/core.py": "128cb828262ab8dc178da0d159afcbe96993e8d27ca14780d166175c9a9ade05",
+    "workspaces/congruential_v2/src/census.py": "6bae4f986c2899a15f9a876d3f69133a938579557ed2d63a548745c38e12d532"
+  },
+  "outputs": {
+    "modular-membership-index.json": {
+      "bytes": 2038115,
+      "sha256": "698f95338382fef1c9f5682f9d3b2ba5f8478f8c66b083aca95051f79ce503d5"
+    },
+    "modular-membership-audit.json": {
+      "bytes": 102024,
+      "sha256": "0cead484a4d836d8f445033f1d7b3c51e7212c2f675ee862a32e0caa13541241"
+    },
+    "modular-index-verification.json": {
+      "bytes": 292,
+      "sha256": "8b24e7bc776d01e0cdf3fd7b99685dbcc1f22eb19ed24fcf7c24c905c6e4e371"
+    }
+  },
+  "counts": {
+    "2": {
+      "factors": [
+        2
+      ],
+      "eligible": 41012,
+      "pairs": 1197643851,
+      "overlap_with_rational_causal": 1149863128,
+      "outside_rational_causal": 47780723,
+      "excluded_ids": [
+        114969
+      ]
+    },
+    "3": {
+      "factors": [
+        3
+      ],
+      "eligible": 41013,
+      "pairs": 1251420605,
+      "overlap_with_rational_causal": 1221079659,
+      "outside_rational_causal": 30340946,
+      "excluded_ids": []
+    },
+    "4": {
+      "factors": [
+        4
+      ],
+      "eligible": 41012,
+      "pairs": 1144975062,
+      "overlap_with_rational_causal": 1124043007,
+      "outside_rational_causal": 20932055,
+      "excluded_ids": [
+        114969
+      ]
+    },
+    "5": {
+      "factors": [
+        5
+      ],
+      "eligible": 41013,
+      "pairs": 1305195009,
+      "overlap_with_rational_causal": 1290124438,
+      "outside_rational_causal": 15070571,
+      "excluded_ids": []
+    },
+    "6": {
+      "factors": [
+        2,
+        3
+      ],
+      "eligible": 41012,
+      "pairs": 1071607793,
+      "overlap_with_rational_causal": 1060527157,
+      "outside_rational_causal": 11080636,
+      "excluded_ids": [
+        114969
+      ]
+    },
+    "7": {
+      "factors": [
+        7
+      ],
+      "eligible": 41013,
+      "pairs": 1326941871,
+      "overlap_with_rational_causal": 1317939221,
+      "outside_rational_causal": 9002650,
+      "excluded_ids": []
+    },
+    "8": {
+      "factors": [
+        8
+      ],
+      "eligible": 41012,
+      "pairs": 1119283044,
+      "overlap_with_rational_causal": 1109199629,
+      "outside_rational_causal": 10083415,
+      "excluded_ids": [
+        114969
+      ]
+    },
+    "9": {
+      "factors": [
+        9
+      ],
+      "eligible": 41013,
+      "pairs": 1209339701,
+      "overlap_with_rational_causal": 1201245541,
+      "outside_rational_causal": 8094160,
+      "excluded_ids": []
+    },
+    "12": {
+      "factors": [
+        4,
+        3
+      ],
+      "eligible": 41012,
+      "pairs": 1043316790,
+      "overlap_with_rational_causal": 1038222582,
+      "outside_rational_causal": 5094208,
+      "excluded_ids": [
+        114969
+      ]
+    },
+    "16": {
+      "factors": [
+        16
+      ],
+      "eligible": 41012,
+      "pairs": 1106693335,
+      "overlap_with_rational_causal": 1101308237,
+      "outside_rational_causal": 5385098,
+      "excluded_ids": [
+        114969
+      ]
+    },
+    "25": {
+      "factors": [
+        25
+      ],
+      "eligible": 41013,
+      "pairs": 1282115389,
+      "overlap_with_rational_causal": 1279677065,
+      "outside_rational_causal": 2438324,
+      "excluded_ids": []
+    },
+    "27": {
+      "factors": [
+        27
+      ],
+      "eligible": 41013,
+      "pairs": 1195127082,
+      "overlap_with_rational_causal": 1191985041,
+      "outside_rational_causal": 3142041,
+      "excluded_ids": []
+    },
+    "30": {
+      "factors": [
+        2,
+        3,
+        5
+      ],
+      "eligible": 41012,
+      "pairs": 1026953298,
+      "overlap_with_rational_causal": 1025182598,
+      "outside_rational_causal": 1770700,
+      "excluded_ids": [
+        114969
+      ]
+    },
+    "72": {
+      "factors": [
+        8,
+        9
+      ],
+      "eligible": 41012,
+      "pairs": 1011865684,
+      "overlap_with_rational_causal": 1010901612,
+      "outside_rational_causal": 964072,
+      "excluded_ids": [
+        114969
+      ]
+    },
+    "432": {
+      "factors": [
+        16,
+        27
+      ],
+      "eligible": 41012,
+      "pairs": 998368476,
+      "overlap_with_rational_causal": 997922648,
+      "outside_rational_causal": 445828,
+      "excluded_ids": [
+        114969
+      ]
+    },
+    "900": {
+      "factors": [
+        4,
+        9,
+        25
+      ],
+      "eligible": 41012,
+      "pairs": 984131333,
+      "overlap_with_rational_causal": 984104292,
+      "outside_rational_causal": 27041,
+      "excluded_ids": [
+        114969
+      ]
+    }
+  },
+  "verification": {
+    "status": "PASS",
+    "eligible_label_prime_power_assignments": 410126,
+    "class_incidence_decisions": 1148112,
+    "class_edges": 103037,
+    "moduli_recounted": 16,
+    "method": "independent monic-division class certificates; every class edge and omission; target-oriented weighted bitset counts; no Hensel replay"
+  }
+}

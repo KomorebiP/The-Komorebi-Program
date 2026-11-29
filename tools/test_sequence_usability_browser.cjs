@@ -17,10 +17,11 @@ async function fit(page){
 }
 async function ready(page){
   await page.locator('[data-library-ready=true]').waitFor({timeout:90000});
+  if(await page.locator('[data-uws-panel=find]:visible').count())await page.locator('#uws-search-advanced').click();
 }
 async function visit(page,name,kind){
   await page.goto(href(name));await ready(page);
-  assert.equal(await page.locator('[data-library]').getAttribute('data-page'),kind);
+  assert.equal(await page.locator('[data-library]').getAttribute('data-page'),kind==='search'?'workspace':kind);
   assert.equal(await page.locator('[data-sequence-hub-nav] a').count(),5);
   assert.equal(await page.locator('[data-sequence-hub-nav] a[href$="#sequence-tools"]').count(),1);
   assert.equal(await page.locator('[data-sequence-hub-nav] a[href$="#transfer-census"]').count(),1);
@@ -37,7 +38,7 @@ async function visit(page,name,kind){
       await visit(page,'sequence-library.html','search');
       assert.equal(await page.locator('#sl-results>li').count(),24);
       assert.equal(await page.locator('#sl-results').getAttribute('data-layout'),'compact');
-      const unexpected=await page.locator('#tr-form,#sw-form,#sl-oeis-form,#connection-explorer').evaluateAll(nodes=>nodes.map(node=>({id:node.id,visible:!!node.getClientRects().length,parent:node.parentElement?.id||null})));assert.deepEqual(unexpected,[],'Search must not mount unrelated workbenches');
+      const unexpected=await page.locator('#tr-form,#sw-form,#sl-oeis-form,#connection-explorer').evaluateAll(nodes=>nodes.map(node=>({id:node.id,visible:!!node.getClientRects().length,parent:node.parentElement?.id||null})));assert.ok(unexpected.every(item=>!item.visible),'Other workspace tools must stay hidden during search');
       assert.equal(await page.locator('.sl-search-guide').evaluate(el=>el.open),false);
       await page.locator('.sl-search-guide>summary').click();
       assert.equal(await page.locator('.sl-search-examples a').count(),3);
@@ -236,10 +237,10 @@ async function visit(page,name,kind){
       await fit(page);
       await page.getByRole('button',{name:'Build a transfer',exact:true}).first().click();
       await page.locator('[data-transfer-ready=true]').waitFor({timeout:90000});
-      assert.ok(page.url().includes('sequence-transfers.html'));
+      assert.ok(page.url().includes('sequence-library.html'));assert.equal(await page.locator('[data-uws-tool-panel=finite]').isVisible(),true);
       assert.equal(await page.locator('#tr-source').inputValue(),'KSEQ-000025');
       assert.match(await page.locator('#tr-summary').textContent(),/coefficients verified exactly/);
-      assert.equal(await page.locator('#sl-search,#sw-form,#sl-oeis-form').count(),0);
+      assert.equal(await page.locator('#sl-search:visible,#sw-form:visible,#sl-oeis-form:visible').count(),0);
       assert.equal(await page.locator('#tr-matrices').evaluate(el=>el.open),false);
       assert.equal(await page.locator('#tr-result-nav a').count(),4);
       await page.locator('#tr-result-nav a[href="#tr-matrices"]').click();
@@ -680,7 +681,7 @@ async function visit(page,name,kind){
     assert.equal(await page.locator('#sl-count a[href="sequence-library/index.html"]').count(),1);
     await page.goto(href('sequence-library.html#transfers'));
     assert.equal(await page.locator('#transfers .sl-legacy-gateway').count(),0);
-    assert.equal(await page.locator('#transfers a[href^="sequence-transfers.html"]').count(),1);
+    assert.equal(await page.locator('#transfers').count(),1);assert.match(await page.locator('#transfers').textContent(),/finite|window/i);
     await page.goto(href('sequence-transfers.html'));
     assert.equal(await page.locator('.sr-transfer-example').count(),1);
     await page.locator('.sr-transfer-example>summary').click();
