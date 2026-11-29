@@ -1,0 +1,194 @@
+{
+  "files": [
+    {
+      "path": "computation_contract.json",
+      "size_bytes": 3640,
+      "sha256": "079e3dea3ec35b74f08423d2f7be0479561b06c439561f516a170143fe84c60f"
+    },
+    {
+      "path": "data/certificates.jsonl",
+      "size_bytes": 169693,
+      "sha256": "d7b917ec543db95d0c9bc7d9736f736621614b14202d9880fda65b433c9b4795"
+    },
+    {
+      "path": "data/models.jsonl",
+      "size_bytes": 250008,
+      "sha256": "8f31949145ab8008cafa7c7b104051ea61aa5f6594520f120fe8341b92aa7dc2"
+    },
+    {
+      "path": "data/new_ids.json",
+      "size_bytes": 1026,
+      "sha256": "b195d2d8702b38ae0bf0280c17f9a90ea7236fb944449b102509110af6ebf229"
+    },
+    {
+      "path": "data/obstructions.jsonl",
+      "size_bytes": 396231,
+      "sha256": "ea3d2f85bca568865a4f6c957dfce9fbc829d961aba4a08c6bbb98b10cdff420"
+    },
+    {
+      "path": "data/parents.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/prior_admission_ids.json",
+      "size_bytes": 6540,
+      "sha256": "55be315b4f52238e1fe8ad4592fc0434f080a35a81d868d785e07892201a71f1"
+    },
+    {
+      "path": "data/prior_union_ids.json",
+      "size_bytes": 682261,
+      "sha256": "00c7135c49086eaf784d51c4d91b303787082759bb340b4c34d1a18c9f11953c"
+    },
+    {
+      "path": "data/source_context_exclusions.jsonl",
+      "size_bytes": 220,
+      "sha256": "0f67fc8e53cbd61c5b15af2b1ad9e263aa897b175cdafa51b8c65a7265c9ff5d"
+    },
+    {
+      "path": "data/sources.jsonl",
+      "size_bytes": 99984,
+      "sha256": "68adcf54560ecfa97ce9ec769a52ecadaa5dd08fdceb5d4f8601dfcd7c58fbd0"
+    },
+    {
+      "path": "data/specialized_records.json",
+      "size_bytes": 295,
+      "sha256": "3843593f5b5513b306d935586fbf74436f9c4fd730b1bd5db1d15ce8be4851f3"
+    },
+    {
+      "path": "data/transfers.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/union_covered_ids.json",
+      "size_bytes": 683285,
+      "sha256": "b1d72a023ae85f7bccb8b5505ddd9cc0fffa0fdcf4607c8f04b0031219c2b5f4"
+    },
+    {
+      "path": "GAPS.md",
+      "size_bytes": 899,
+      "sha256": "26a24442f6ae87b1dbeff5f3778e6cf08bfce689be17ea77439c6be876464c26"
+    },
+    {
+      "path": "HANDOFF.md",
+      "size_bytes": 1402,
+      "sha256": "bdb204ab1eee58978786533f27c9c9114d86cadeb4d76b9669ca39a4c0f594ea"
+    },
+    {
+      "path": "INPUT_SHA256.json",
+      "size_bytes": 2443,
+      "sha256": "f3138c6823f1a460e2b49b10a695a16047ab220e0115855580b55cd05dfa3e94"
+    },
+    {
+      "path": "inputs/KCE01_PROOFS.md",
+      "size_bytes": 9841,
+      "sha256": "212aa4c1ed588c49908803cfe978ece1bab2ac4ef681b90b89627b02e2ff97b0"
+    },
+    {
+      "path": "inputs/KCE02_PROOFS.md",
+      "size_bytes": 6121,
+      "sha256": "e73a484bc5639e230776d316d1483c31ec657f788378efd0d2b62699b87cfb4e"
+    },
+    {
+      "path": "inputs/OEIS_LICENSE.txt",
+      "size_bytes": 20428,
+      "sha256": "4d1057fbcb1722ffd1bf001a66a16dadbec7f154153ba35b6bcf60277d24b9e9"
+    },
+    {
+      "path": "PROOFS.md",
+      "size_bytes": 4804,
+      "sha256": "de9c1ac01c8619c42a10df2826544fdf03bb0792416e38b0ca96aa12d7678aa3"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 2177,
+      "sha256": "74ca55c149aff4f16eeece9339a594e016b795eae5d4ca6cb3a1bad15ded245e"
+    },
+    {
+      "path": "results/bounded_run.json",
+      "size_bytes": 2215,
+      "sha256": "4048ce2c58d050cc7eedb9b3127d9f480a688f200ec5bab65e3e48e363df309b"
+    },
+    {
+      "path": "results/independent.json",
+      "size_bytes": 964,
+      "sha256": "edcdf1ebf309a5d163afea61af860ba2c858e88d9db24959627b4c464de82c62"
+    },
+    {
+      "path": "results/PROOF_REVIEW.md",
+      "size_bytes": 2580,
+      "sha256": "bdbabd5bc565101efb8daf5a37ac7956ef72b29b802d6ca235fee7d47cf729d6"
+    },
+    {
+      "path": "results/SETUP_HISTORY.md",
+      "size_bytes": 2454,
+      "sha256": "a5c133a0ca46ae0f635b3cd84797cdafe61f0e7962e147366d65b2c35007df15"
+    },
+    {
+      "path": "results/validation.json",
+      "size_bytes": 1848,
+      "sha256": "59673fda7ef9ad7d28487d1a063ef8d774e4ecf3dd910bfe56ec0a7e549ddf69"
+    },
+    {
+      "path": "src/check_quadratic.py",
+      "size_bytes": 4043,
+      "sha256": "629be2b498a0d279fe23694f59d3c798a1eaceff662c1cb8a2e5f917c116d617"
+    },
+    {
+      "path": "src/independent.py",
+      "size_bytes": 6958,
+      "sha256": "d1e53ab1495763fe494af1629facdf2a269458b147b4d2290833357929a2ea27"
+    },
+    {
+      "path": "src/legacy_expressions.py",
+      "size_bytes": 11794,
+      "sha256": "a43a9519caef182ed39e08a0461119f284923945d4e5fca288761344d3f8b6ba"
+    },
+    {
+      "path": "src/quadratic.py",
+      "size_bytes": 9565,
+      "sha256": "7e3b4c2af5ad992e1208d1fa1c4694a44b6619a8f8c4db0d4b79ce8ff79dbf32"
+    },
+    {
+      "path": "src/run_producer.py",
+      "size_bytes": 270,
+      "sha256": "149832569d55217584831e4128b6ac67f51fab9b6b0d5cc2672eb5836cef2d96"
+    },
+    {
+      "path": "src/scan_quadratic.py",
+      "size_bytes": 4244,
+      "sha256": "17ded31b07dea69f926b8b4c1213814eb82a081eb875e13307c35664760755cf"
+    },
+    {
+      "path": "src/source_context.py",
+      "size_bytes": 727,
+      "sha256": "7df8cecbaecd510c51e76c26ed04f763ba2b4d8b07018f8f1e1feff6c7728718"
+    },
+    {
+      "path": "src/triage.py",
+      "size_bytes": 2115,
+      "sha256": "85befd109f5234da9b4ec8a08c65c86e0f03f6c7ed97a8f9f2fa2732653a9784"
+    },
+    {
+      "path": "src/validate_quadratic.py",
+      "size_bytes": 3408,
+      "sha256": "be852cf549aed51c364b621c0f047ba653d0bfe116a7f4bfa03a270abe1d9282"
+    },
+    {
+      "path": "src/verify_package.py",
+      "size_bytes": 531,
+      "sha256": "1785c830d4971ba332c2a163289caecbf46a2486ea59012ae4c65e6f52c1545d"
+    },
+    {
+      "path": "STATUS.json",
+      "size_bytes": 2028,
+      "sha256": "93df18b36095ffc14f6b1eda905c9558fdab1d68fbd2ce51c8084da62c053d2b"
+    },
+    {
+      "path": "tests/test_quadratic.py",
+      "size_bytes": 3995,
+      "sha256": "513e0b473caa668edcd9ad616e6821824947af4851e563ae691a2a22eacc4085"
+    }
+  ]
+}

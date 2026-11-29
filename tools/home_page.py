@@ -104,7 +104,7 @@ def home_page():
     from sequence_atlas import catalogue
     from sequence_library import library_entries
     sequence_entries=library_entries(catalogue())
-    sequence_summary=f'1,419,567,794 full-index transfer pairs · 984,131,333 causal pairs modulo 900 · {len(sequence_entries):,} interactive records. Scopes overlap.'
+    sequence_summary=f'1,419,567,794 full-index transfer pairs · 984,131,333 causal pairs modulo 900 · {len(sequence_entries):,} interactive records · 89,624 accepted coverage labels. Scopes overlap.'
     features = [
         ('Sequence library', 'Search five sequence collections from one library. Inspect all 41,013 archived rational models, construct exact causal certificates, compare records and follow the source proofs.', 'sequence-library.html', 'Explore'),
         ('Operator guide', 'Explore seven worked chapters and a searchable catalog of 205 operator entries. Follow linear maps, packets, transfer, recovery, stability, and polynomial calculus through exact examples, with formulas, assumptions, and source links close at hand.', 'collection/OPERATOR_AUDIT.html', 'Understand'),
