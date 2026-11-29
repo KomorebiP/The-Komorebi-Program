@@ -672,6 +672,7 @@ def build(site,atlas):
     workspace_body=workspace(site,header=header,overview=overview(site.root,total,representations),finder=finder(),advanced=controls,census=census(site.root),inspector=inspector(),transfers=transfers,generalized=lambda keys: reference if keys==['reference'] else generalized_sections(only=keys),calculator=closed_calculator,sources=tools_and_sources(),about=about,research=research_hub+network_gateway)
     workspace_body=workspace_body.replace('<div data-sequence-workspace','<div id="sequence-research-desk" data-sequence-workspace',1)
     workspace_body=workspace_body.replace('<div data-uws-tool-panel="families">','<div id="research-families" data-uws-tool-panel="families">',1)
+    workspace_body=workspace_body.replace('<section id="transfers" class="sr-transfer-reading">','<section id="transfers" class="sr-transfer-reading"><p><a href="sequence-transfers.html#transfers">Open the focused transfer page and its static worked example</a></p>',1)
     controls=controls.replace('<section id="library-search">','<section id="library-search">'+finder(),1)
     hub_assets='<script type="module" src="assets/sequence-hub-ui.mjs?v='+assets(site.root)+'"></script>'
     site.page('sequence-library.html','Sequence Library · Formulas, transfers and congruences',
