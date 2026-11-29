@@ -60,12 +60,9 @@ def build_discovery(site,entries,generalized):
     for r in entries:add('interactive',r['id'],r['title'],r['url'],' '.join([r.get('kind',''),str(r.get('formula','')),str(r.get('formulas','')),str(r.get('tags',''))]))
     for r in generalized['families']:add('generalized',r['id'],r['name'] if 'name' in r else r['title'],'generalized-families/'+r['id']+'.html',dump(r))
     for r in graphs:add('graph',r['id'],r['title'],family_url(r['family'])+'#'+r['id'],r['family']+' '+' '.join(r['oeis'])+' '+r['body'])
-    folder=site.root/'research/sequence-coverage-2026-11-28';pins=json.loads((folder/'MANIFEST_SHA256.json').read_bytes())['files']
-    for name in ('data/models.jsonl','data/sources.jsonl'):
-        raw=(folder/name).read_bytes();pin=next(p for p in pins if p['path']==name)
-        if hashlib.sha256(raw).hexdigest()!=pin['sha256']:raise ValueError('Discovery coverage source changed')
-    sources={r['id']:r for r in map(json.loads,(folder/'data/sources.jsonl').read_text(encoding='utf-8').splitlines())}
-    for r in map(json.loads,(folder/'data/models.jsonl').read_text(encoding='utf-8').splitlines()):
+    from sequence_coverage_extension import load as load_coverage
+    _,coverage_status,coverage_models,sources,_,_,_=load_coverage(site.root)
+    for r in coverage_models:
         add('coverage',r['oeis_id'],sources[r['id']]['name'],'sequence-coverage.html#'+r['oeis_id'],r['family']+' '+r['source_clause']['body'])
     # Rational names are deliberately not borrowed from a later OEIS snapshot.
     from sequence_hub import load as hub_load
@@ -74,7 +71,7 @@ def build_discovery(site,entries,generalized):
         aid='A%06d'%rid;add('rational',aid,aid+' rational model','sequence-library.html?model='+aid+'#sh-model-panel','offset '+str(offset)+' valuation '+('infinity zero' if v is None else str(v)))
     if len({(r['collection'],r['id']) for r in rows})!=len(rows):raise ValueError('Duplicate namespaced discovery record')
     counts=dict(collections.Counter(r['collection'] for r in rows))
-    assert counts==dict(interactive=2333,generalized=46,graph=537,coverage=845,rational=41013)
+    assert counts==dict(interactive=2333,generalized=46,graph=537,coverage=coverage_status['admission_records'],rational=41013)
     site.write('sequence-models/discovery.json',dump(dict(schema=1,counts=counts,records=rows)))
     return counts
 

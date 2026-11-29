@@ -2,8 +2,18 @@
 
 ## Unified entry and census scopes
 
+KCE-03 raises the accepted union to 89,624/401,918 by 133 disjoint guarded
+quadratic-floor and ceiling models. All 845 earlier admission records are
+preserved, so the current catalogue has 978 records. The exact mathematical
+construction and independent finite audit are in
+`research/sequence-quadratic-coverage-2026-11-29/`. Source binding stays CONDITIONAL.
+`sequence-coverage/current-summary.json` is the current count API. Historical
+KCE-02 source URLs and `sequence-coverage/summary.json` retain their old contents;
+`sequence-federation/inventory.json` remains the historical SHUB-01 inventory.
+Current federation metadata is `sequence-federation/current-inventory.json`.
+
 The shared finder searches five separate namespaces: 2,333 interactive records,
-46 generalized families, 537 graph/array formulas, 845 coverage admissions and
+46 generalized families, 537 graph/array formulas, 978 coverage admissions and
 41,013 rational model labels. It does not merge these counts into unique formulas.
 Rational models are indexed by A-number, offset and valuation; topic/name search
 uses the other collections. The established advanced interactive search remains
