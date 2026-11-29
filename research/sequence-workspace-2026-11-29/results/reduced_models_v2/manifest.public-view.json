@@ -1,0 +1,135 @@
+{
+  "schema_version": 2,
+  "claim_id": "UWS-01-reduced-endpoint-guard",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "-B",
+    "workspaces/continuation_09_sequence_workspace/src/verify_reduced_models_v2.py",
+    "--models",
+    "publication/research/sequence-federation-2026-11-28/inputs/rational-models.jsonl.gz",
+    "--output",
+    "workspaces/continuation_09_sequence_workspace/results/reduced_models_v2/reduced-model-audit.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "SymPy",
+        "version": "1.14.0"
+      }
+    ],
+    "hardware": "Windows-11-10.0.26300-SP0"
+  },
+  "mathematics": {
+    "assertion_tested": "Binary gcd and separate dense finite-field Euclid certify all41013 archived endpoint P/Q presentations are reduced over Q[x], with trimmed arrays and denominator nonzero at zero; verify constant cases or degree-preserving modular gcd 1",
+    "coefficient_domain": "Exact integer polynomials and prime finite fields",
+    "conventions": "All labels included; no source-identity upgrade; raw model bytes pinned",
+    "inputs": [
+      "workspaces/continuation_09_sequence_workspace/src/verify_reduced_models_v2.py",
+      "workspaces/continuation_09_sequence_workspace/src/verify_lane_index.py",
+      "publication/research/sequence-federation-2026-11-28/inputs/rational-models.jsonl.gz"
+    ],
+    "bounds": {
+      "labels": 41013,
+      "wall_seconds": 180
+    },
+    "non_claims": [
+      "Not an OEIS source-binding proof",
+      "Not a new census"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-29T21:50:36.780567+00:00",
+    "runtime_seconds": 166.812,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 180.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "workspaces/continuation_09_sequence_workspace/src/verify_reduced_models_v2.py",
+    "workspaces/continuation_09_sequence_workspace/src/verify_lane_index.py",
+    "publication/research/sequence-federation-2026-11-28/inputs/rational-models.jsonl.gz"
+  ],
+  "input_artifacts": [
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/src/verify_reduced_models_v2.py",
+      "sha256": "90fe3ec397ec30da42c90438b0d515f9be262606598ad724e1f21ae3105fdcec",
+      "sha256_after": "90fe3ec397ec30da42c90438b0d515f9be262606598ad724e1f21ae3105fdcec"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/src/verify_lane_index.py",
+      "sha256": "958dc901a5634071022da802dd8274b0e54c83002a74aa3056229395808d427c",
+      "sha256_after": "958dc901a5634071022da802dd8274b0e54c83002a74aa3056229395808d427c"
+    },
+    {
+      "path": "publication/research/sequence-federation-2026-11-28/inputs/rational-models.jsonl.gz",
+      "sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+      "sha256_after": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8"
+    }
+  ],
+  "output_directory": "workspaces/continuation_09_sequence_workspace/results/reduced_models_v2",
+  "declared_results": [
+    "workspaces/continuation_09_sequence_workspace/results/reduced_models_v2/reduced-model-audit.json"
+  ],
+  "outputs": [
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/reduced_models_v2/stdout.txt",
+      "sha256": "52e20e93f2b039f57fd6f5b88e71678a06d699258a2ed0673dc4a16a0cec41ef",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/reduced_models_v2/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_09_sequence_workspace/results/reduced_models_v2/reduced-model-audit.json",
+      "sha256": "df69976bac85183023cd50da51ce1f94c7024047036de89c7c136c6f6a9e65eb",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

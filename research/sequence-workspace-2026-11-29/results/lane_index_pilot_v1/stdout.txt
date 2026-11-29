@@ -1,0 +1,31 @@
+source groups 0 exact candidates 1
+checked incidence groups 0 candidates 1
+checked incidence groups 0 candidates 1
+checked incidence groups 0 candidates 1
+mapped denominators 0 elapsed 0.891
+mapped denominators 2000 elapsed 1.031
+mapped denominators 4000 elapsed 1.266
+mapped denominators 6000 elapsed 1.563
+mapped denominators 8000 elapsed 1.953
+mapped denominators 10000 elapsed 2.547
+mapped denominators 12000 elapsed 3.75
+source groups 0 exact candidates 1
+source groups 2000 exact candidates 7922
+source groups 4000 exact candidates 27068
+source groups 6000 exact candidates 44493
+source groups 8000 exact candidates 62898
+source groups 10000 exact candidates 71121
+checked denominator certificates 0
+checked denominator certificates 2000
+checked denominator certificates 4000
+checked denominator certificates 6000
+checked denominator certificates 8000
+checked denominator certificates 10000
+checked denominator certificates 12000
+checked incidence groups 0 candidates 1
+checked incidence groups 2000 candidates 8755
+checked incidence groups 4000 candidates 29901
+checked incidence groups 6000 candidates 48063
+checked incidence groups 8000 candidates 68676
+checked incidence groups 10000 candidates 78014
+{"record_id":"SWS09:lane-export-run:v1","outcome":"implementation and finite assertion verified in the stated range","counts":{"labels":41013,"source_mapped_groups":10293,"target_radical_groups":9001,"causal_pairs":1359887866,"polynomial_full_pairs":271056776,"polynomial_tail_pairs":325295546,"polynomial_full_outside_causal":59679928,"polynomial_tail_outside_causal":72614883,"full_union_pairs":1419567794,"tail_union_pairs":1432502749,"radical_incidence_edges":53926},"files":{"lane-index.json":{"bytes":1228710,"sha256":"2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7","gzip_bytes":295555,"gzip_sha256":"6024bdd3c85ac196c1446e900a8b000d3e0fc27cc04adb3c3cc4d8fff8834800"},"lane-index-audit.json":{"bytes":14553667,"sha256":"093b8e3961bcbdeb342b23e767703c0799a32fabe9145125104648202aeb6db5","gzip_bytes":2409688,"gzip_sha256":"ac86c706b3f6ed3c956ef5650141d153bce89bee741c9dd6721232cda8e51160"}},"verification":{"record_id":"SWS09:independent-lane-check:v1","outcome":"implementation and finite assertion verified in the stated range","arithmetic":"standard-library exact integer arithmetic; separate balanced products, ascending division and modular Euclid","source_models":41013,"denominator_bindings":12958,"source_groups":10293,"radical_groups":9001,"exact_candidate_divisions":78811,"verified_incidence_edges":53926,"counts":{"labels":41013,"source_mapped_groups":10293,"target_radical_groups":9001,"causal_pairs":1359887866,"polynomial_full_pairs":271056776,"polynomial_tail_pairs":325295546,"polynomial_full_outside_causal":59679928,"polynomial_tail_outside_causal":72614883,"full_union_pairs":1419567794,"tail_union_pairs":1432502749,"radical_incidence_edges":53926},"elapsed_seconds":75.34400000001187,"source_identity":"CONDITIONAL"},"source_identity":"CONDITIONAL","input_hashes_unchanged":true}

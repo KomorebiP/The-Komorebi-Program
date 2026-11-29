@@ -32,6 +32,8 @@ class DeliveryTests(unittest.TestCase):
                  'downloads/komorebi-source-parser-audit-kpa01.zip': b'exact independent parser audit archive',
                  'assets/weighted-central-binomial-hankel.pdf': b'exact current paper PDF',
                  'assets/weighted-central-binomial-hankel.html': b'<!doctype html><html><head><title>Paper</title></head><body>Exact paper</body></html>',
+                 'sequence-workspace/lane-index.json': data, 'sequence-workspace/modular-membership-index.json': data,
+                 'downloads/komorebi-sequence-workspace-uws01.zip': b'exact workspace archive',
                  'downloads/book.zip': b'byte-identical archive'}
         bundle = dict(work='book', url='downloads/book.zip', archive_bytes=len(files['downloads/book.zip']),
                       archive_sha256=hashlib.sha256(files['downloads/book.zip']).hexdigest(), files=[{'path': 'book.pdf'}])
