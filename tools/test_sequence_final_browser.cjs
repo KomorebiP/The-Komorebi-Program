@@ -1,5 +1,6 @@
 const {chromium}=require('playwright');const fs=require('node:fs');const path=require('node:path');
 const assert=require('node:assert/strict');const crypto=require('node:crypto');
+const {pathToFileURL}=require('node:url');
 const base=process.argv[2],out=process.argv[3];if(!base||!out)throw Error('Usage: node test_sequence_final_browser.cjs BASE_URL OUTPUT');
 fs.mkdirSync(out,{recursive:true});
 const receipt=JSON.parse(fs.readFileSync(path.join(__dirname,'../research/sequence-closed-forms/reading/ARTIFACTS.json'),'utf8'));
@@ -57,8 +58,12 @@ try{
  for(const n of ['K','L','M','N','O'])assert.ok((await staticPage.locator('.sf-paper').textContent()).includes('Theorem '+n+'.'));
  assert.equal(await staticPage.locator('.sf-downloads a').count(),4);await fit(staticPage,false);report.noJavaScript=true;
  step('Offline HTML');
- const asset=await staticContext.newPage();const requests=[];await asset.route('**/*',route=>{const u=route.request().url();if(u===url('assets/weighted-central-binomial-hankel.html'))return route.continue();requests.push(u);return route.abort();});
- assert.ok((await asset.goto(url('assets/weighted-central-binomial-hankel.html'))).ok());await fit(asset,false);
+ const downloadURL=async name=>staticPage.locator('.sf-downloads a').evaluateAll((links,name)=>links.find(a=>decodeURIComponent(a.href).endsWith(name)).href,name);
+ const offlineResponse=await staticContext.request.get(await downloadURL('weighted-central-binomial-hankel.html'));assert.ok(offlineResponse.ok());
+ const offlinePath=path.resolve(out,'paper-offline.html');fs.writeFileSync(offlinePath,await offlineResponse.body());
+ const offlineURL=pathToFileURL(offlinePath).href;
+ const asset=await staticContext.newPage();const requests=[];await asset.route('**/*',route=>{const u=route.request().url();if(u===offlineURL)return route.continue();requests.push(u);return route.abort();});
+ await asset.goto(offlineURL);await fit(asset,false);
  assert.equal(await asset.locator('mjx-container').count(),receipt.math_expressions);assert.equal(await asset.locator('script').count(),0);assert.deepEqual(requests,[]);
  await asset.keyboard.press('Tab');
  assert.equal(await asset.locator('.sf-skip').evaluate(x=>x===document.activeElement),true);
@@ -68,7 +73,7 @@ try{
  report.offlineHTML=true;
  step('Frozen download hashes');
  for(const [name,key] of [['weighted-central-binomial-hankel.pdf','PAPER.pdf'],['weighted-central-binomial-hankel.html','PAPER.html'],['weighted-central-binomial-hankel.md','PAPER.md']]){
-  const response=await staticContext.request.get(url('assets/'+name));assert.ok(response.ok());
+  const response=await staticContext.request.get(name.endsWith('.md')?url('assets/'+name):await downloadURL(name));assert.ok(response.ok());
   assert.equal(crypto.createHash('sha256').update(await response.body()).digest('hex'),receipt.files[key]);
  }
  await staticContext.close();assert.deepEqual(report.errors,[]);report.status='passed';
