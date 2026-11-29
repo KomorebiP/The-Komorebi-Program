@@ -14,6 +14,7 @@ let browser,activePage;
 
 async function ready(page){
   await page.locator('[data-library-ready=true]').waitFor({timeout:90000});
+  if(await page.locator('[data-uws-panel=find]:visible').count())await page.locator('#uws-search-advanced').click();
 }
 async function settle(page){
   await page.evaluate(async()=>{

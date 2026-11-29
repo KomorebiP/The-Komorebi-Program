@@ -20,8 +20,8 @@ BASE_PATH = '/The-Komorebi-Program/'
 JSON_FILES = {'notation/index.json', 'notation/search.json', 'side-reader-index.json',
               'downloads/selection.json', 'search-index.json',
               'assets/sequence-library-data.json', 'assets/sequence-generalized-data.json',
-              'assets/sequence-formulas.json', 'sequence-models/discovery.json'}
-SOURCE_ZIPS = {'downloads/komorebi-source-parser-audit-kpa01.zip', 'downloads/komorebi-quadratic-source-coverage-kce03.zip', 'assets/sequence-formula-source.zip',
+              'assets/sequence-formulas.json', 'sequence-models/discovery.json','sequence-workspace/lane-index.json','sequence-workspace/modular-membership-index.json'}
+SOURCE_ZIPS = {'downloads/komorebi-sequence-workspace-uws01.zip', 'downloads/komorebi-source-parser-audit-kpa01.zip', 'downloads/komorebi-quadratic-source-coverage-kce03.zip', 'assets/sequence-formula-source.zip',
                'downloads/komorebi-sequence-library-federation-shub01.zip',
                'downloads/komorebi-restored-source-coverage-kce02.zip',
                'downloads/komorebi-sequence-inspector-sins01.zip'}

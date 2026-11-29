@@ -1497,3 +1497,32 @@ and rational parameter specializations, and the existing structured
 Hankel determinant tests. The separate finite OEIS comparison now covers
 all indexed records. Historical novelty and full formula/offset review
 remain unassessed by those finite comparisons.
+
+
+## UWS-01: one selected sequence across tasks
+
+The main library now has Find, Inspect, Connections, Tools & notebooks, and
+Proofs & sources views. One namespaced record stays selected across these views.
+All-collection discovery adds 41,013 archived Stage22 display names, with a
+separate source pin and CONDITIONAL model identity. Advanced exact-term filters
+remain available as a second search mode.
+
+Connections can browse every target for one source in the causal rational,
+four-lane full or tail union, or any of 16 modular scopes. Compact audited class
+indexes represent these large sets without materializing pair rows. Selected
+pairs have bounded exact certificate or obstruction checks. Four-lane certificates
+verify endpoint membership; they do not construct packet operators. Source
+eligibility and browser resource limits remain separate from nonmembership.
+
+Exact model windows can be exported as CSV. Integer windows can be sent to the
+comparison plot or transformed identification. Family generation, finite-window
+transfers, graph paths, recurrence dynamics, calculators and OEIS reference remain
+available in the tool selector. Notebook capture includes the shared selection
+and scope; lightweight selection links use URL fragments to avoid large queries.
+Original focused routes, static directories, offsets, P/Q arrays, IDs and archive
+bytes remain available. Without JavaScript, all five sections and census tables
+remain readable.
+
+Read [UWS-01 proofs and independent checks](../research/sequence-workspace-2026-11-29/PROOFS.md).
+This supersedes older descriptions that placed every tool on a separate page.
+It introduces no new coverage labels and no globally distinct formula total.
