@@ -266,14 +266,18 @@ def check_final_edition_downloads(root):
     assert '<script' not in text.lower() and text.count('<mjx-container') == 638
     for target in page.links:
         if target.startswith('#'):assert unquote(target[1:]) in page.ids, (FINAL_EDITION_HTML, target)
+    return dict(edition=receipt['edition'], url=FINAL_EDITION_HTML,
+                authenticated_downloads=3, source_hashes_match=True, static_math_expressions=638)
+
+
+def check_hankel_reading_downloads(root):
     reading=json.loads((Path(__file__).resolve().parents[1]/'research/sequence-closed-forms/reading/ARTIFACTS.json').read_bytes())
     assert json.loads((root/'assets/weighted-central-binomial-hankel.json').read_bytes())==reading
     for suffix,name in [('pdf','PAPER.pdf'),('html','PAPER.html'),('md','PAPER.md')]:
         assert hashlib.sha256((root/('assets/weighted-central-binomial-hankel.'+suffix)).read_bytes()).hexdigest()==reading['files'][name],name
     current=(root/'assets/weighted-central-binomial-hankel.html').read_text(encoding='utf-8')
     assert '<script' not in current.lower() and current.count('<mjx-container')==reading['math_expressions']
-    return dict(edition=receipt['edition'], url=FINAL_EDITION_HTML,
-                authenticated_downloads=3, source_hashes_match=True, static_math_expressions=638)
+    return dict(authenticated_downloads=3,static_math_expressions=reading['math_expressions'])
 
 
 def inspect_site(root, *, compact_html=False, delivery_artifacts=None):
@@ -281,6 +285,7 @@ def inspect_site(root, *, compact_html=False, delivery_artifacts=None):
     from jspace_lab import APP_URL as JSPACE_APP_URL, verify as verify_jspace_lab
     jspace_lab = verify_jspace_lab(root)
     final_edition = check_final_edition_downloads(root)
+    check_hankel_reading_downloads(root)
     # The pinned third-party viewer has its own interface and localization markup.
     # Verify its integrity separately, while checking every link into it below.
     # Only authenticated frozen assets keep their original standalone interface.
