@@ -1,0 +1,59 @@
+{
+  "files": [
+    {
+      "path": "workspaces/continuation_03_source_recovery/results/recovery_v2/source_rows.jsonl.gz",
+      "size_bytes": 71871433,
+      "sha256": "b907be844fe8060107d52a3693e6df986e441d5199fef35fc94d3e1d09062309"
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/data/union_covered_ids.json",
+      "size_bytes": 682261,
+      "sha256": "00c7135c49086eaf784d51c4d91b303787082759bb340b4c34d1a18c9f11953c"
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/src/source_context.py",
+      "size_bytes": 720,
+      "sha256": "4f68e4feb2f1621b2726849b04a738df18f1400d0c1937e193b47ceb12250932"
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/src/expressions.py",
+      "size_bytes": 11794,
+      "sha256": "a43a9519caef182ed39e08a0461119f284923945d4e5fca288761344d3f8b6ba"
+    },
+    {
+      "path": "workspaces/Komorebi_OEIS_Coverage_Expansion/data/coverage_ledger.jsonl",
+      "size_bytes": 101288121,
+      "sha256": "a004d7313b63e791162d56e6144ba712f36f8bafed172b48acd277d2884551dd"
+    },
+    {
+      "path": "workspaces/Komorebi_Stage22_Recovered/research/sequence-proof-stage22/data/oeis_formula_catalogue.sqlite",
+      "size_bytes": 255770624,
+      "sha256": "90a2d5253b0a4e7992675b3959fc1c7c7a4e8bec4f995facd94cb0487859a532"
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/data/models.jsonl",
+      "size_bytes": 829836,
+      "sha256": "79366feb308fe0a7f779d39271007a301de49c990a4c422b0310f568557000bb"
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/data/sources.jsonl",
+      "size_bytes": 930916,
+      "sha256": "e309efac8a7f5617613f889e824ab03548a68b740c7a03dabcfdada5a8eba649"
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/data/parents.jsonl",
+      "size_bytes": 32412,
+      "sha256": "de45e64e19298ffbd084fed231c7a7ac0e5b1a1b226bfa5fcb2ee18f7607d9da"
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/data/baseline_covered_ids.json",
+      "size_bytes": 675723,
+      "sha256": "66d03f577c0d711d959580572d4c046c13c8da1b9a0a2fccc45d8e94dd672edb"
+    },
+    {
+      "path": "workspaces/continuation_04_full_source_coverage/STATUS.json",
+      "size_bytes": 1351,
+      "sha256": "408e644534a5b3387dc734939d58fdbc27452933a9d3cde15da4d77ed4221d0c"
+    }
+  ]
+}
