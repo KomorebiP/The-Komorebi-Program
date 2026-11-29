@@ -1,0 +1,32 @@
+{
+  "sha256": "3f7051736f9b5ecb370671751620befc9125dd6947cec2a3942d0af682d3765d",
+  "members": 13,
+  "files": {
+    "tools/sequence_quadratic_orders.py": "818ef9509f9e22211ba2282b37f299b4d6641598b65d5901c918c19ab7124b36",
+    "tools/verify_sequence_quadratic_orders.py": "28827b8fb80452386baff3e99145881aaf7c56e548aa87542e10e5d5106a295d",
+    "research/sequence-closed-forms/QUADRATIC_MINIMAL_ORDERS.md": "5163ba50a37b8502cee1af7d7f6533b22441904a360a69afd89145a989622328",
+    "research/sequence-closed-forms/QUADRATIC_MINIMAL_ORDERS_REVIEW.md": "8d21a62f1734d150ec6da60876b204e007f400617e0aca1d0033bd698f49b689",
+    "research/sequence-closed-forms/QUADRATIC_MINIMAL_ORDERS_REPRODUCE.md": "4f385a11a1539aadee854342467ef7745fa34097b5eaa4d562dca20bbe903e16",
+    "research/sequence-closed-forms/final-edition/v1.0/proof-sources/SHARP_QUADRATIC.md": "110137716160e12d268fe1577c6647120bcfc54677710432744c6b6c80396839",
+    "research/sequence-closed-forms/final-edition/v1.0/proof-sources/EXCEPTIONAL_ORDERS.md": "f3eea97ad64d67769822f616bbdd95f7e86f63774909615dba6a5d3547bebfa8",
+    "verification/sequence-library/quadratic-orders/certificate.json": "a3e81d7d2625f0168ad281223a26de779920c75167e4a63f2e9fce0bbd06bff7",
+    "website/assets/sequence-quadratic-orders-core.mjs": "5b7142d8c134126eb17adbfabd09c6f2046e51a59dcc30554ea512b2d283c231",
+    "website/assets/sequence-quadratic-orders-worker.mjs": "35b7a93b6e9c60c37da1f1b7f42853bf5bede986751aca43acd6dc0a7def2cc2",
+    "website/assets/sequence-quadratic-orders.mjs": "863045095d42cbc0819a09b73f3189dd463a69c29320682b5da154376e6918a6",
+    "website/assets/sequence-quadratic-orders.css": "e8207223ae2707b1a6ef88b648e54a69f904996703d273152b79416fea45c191",
+    "README.txt": "326ae38396aee9e9488357f2c3fed5639a69f19dd29a19ea0cf673e056b5d1f9"
+  },
+  "parent_general_archive": {
+    "revision": "a574f9e7c5203a7b54a14b65a409da59e3118607",
+    "sha256": "c7c9b6c898377e1bba8330294537702bca1dc41b75d98b58f0ca0db5f266a751",
+    "members": 131,
+    "all_git_source_blobs_match": true,
+    "retained_path": "research/sequence-closed-forms/retained-sources/sequence-formula-source-a574f9e7.zip"
+  },
+  "fresh_standard_library_replay": "passed",
+  "frozen_edition_1_0": {
+    "PAPER.md": "b0738e46a47522194e05dd4114d3c110be7120605b27f5b41ba453a9fa42e79e",
+    "PAPER.html": "e4998da9a1c5110bafd7018110494a6548f592ea67acac459cbee386811809c8",
+    "PAPER.pdf": "1e924a0db85658e0493398f27555a56e1f4bac38b7dcf7a18c0e18525be2984b"
+  }
+}

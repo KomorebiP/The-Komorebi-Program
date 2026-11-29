@@ -9,6 +9,7 @@
 .sf-paper .sar-scroll{max-width:100%;overflow:auto;margin:1.2rem 0;border:1px solid #bcc8be;border-radius:.3rem}
 .sf-paper table{border-collapse:collapse;min-width:100%;font-size:.92em}
 .sf-paper th,.sf-paper td{padding:.6rem .7rem;border:1px solid #c9d2ca;text-align:left;vertical-align:top;line-height:1.5}
+@media screen{.sf-paper th{white-space:nowrap;overflow-wrap:normal}}
 .sf-paper thead{background:color-mix(in srgb,currentColor 10%,transparent)}.sf-paper tbody tr:nth-child(even){background:color-mix(in srgb,currentColor 4%,transparent)}
 .sf-paper code{font-size:.85em;overflow-wrap:anywhere}
 .sf-paper pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:color-mix(in srgb,currentColor 6%,transparent);font-size:.83em}
