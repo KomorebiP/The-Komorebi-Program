@@ -1,0 +1,53 @@
+{
+  "title": "Weighted central-binomial Hankel determinants",
+  "paper_sha256": "9c7b27aea1b6f907882f72a55be57c68f08416ffd8be9f144c47532d87a4aa16",
+  "mathematical_token_changes": 0,
+  "retained_proof_math_sha256": "67ecf05f3815d0aa7b861bb3a920521c1fc27700f6f5e34b71fc7e685ce6fb6b",
+  "quadratic_proof_math_sha256": "e658c1cb045cc4f608b50d5291c449389c35a9a3a5bb9e287881416a7c69d864",
+  "inputs": {
+    "research/sequence-closed-forms/reading/FRONT_MATTER.md": "f46dddbe04fc0ae0a1c2c42bdaa8d92d1d299cb4de1673b633079b3d26117c67",
+    "research/sequence-closed-forms/reading/END_MATTER.md": "6dfc778e1d6734c9011f7ac521c5cef2da791a1ac068c9d13d290d26ffb51fca",
+    "research/sequence-closed-forms/QUADRATIC_MINIMAL_ORDERS.md": "5163ba50a37b8502cee1af7d7f6533b22441904a360a69afd89145a989622328"
+  },
+  "editorial_scope": [
+    "continuous K-O reading order",
+    "updated abstract, result table and scope",
+    "resolved cross-references",
+    "removed publication-history prose"
+  ],
+  "prose_edits": [
+    {
+      "before": "The previously certified specialization",
+      "after": "The specialization"
+    },
+    {
+      "before": "Minimality at every specialization is not claimed.",
+      "after": "Theorem O determines the minimal order at each specialization."
+    },
+    {
+      "before": "published order-112 example",
+      "after": "order-112 specialization"
+    },
+    {
+      "before": "new formula and actual determinant values",
+      "after": "uniform formula and actual determinant values"
+    },
+    {
+      "before": "the exploratory symbolic\ncalculation",
+      "after": "the symbolic\ncalculation"
+    },
+    {
+      "before": "the previously published\n",
+      "after": "the cubic\n"
+    },
+    {
+      "before": "Universal coverage follows\nthe collision",
+      "after": "Universal coverage follows from\nthe collision"
+    },
+    {
+      "before": " Review remains project self-review; historical novelty,\nindependent review and Lean formalization are unassessed.",
+      "after": ""
+    }
+  ],
+  "review": "copyediting and project self-review; no new proof audit"
+}
