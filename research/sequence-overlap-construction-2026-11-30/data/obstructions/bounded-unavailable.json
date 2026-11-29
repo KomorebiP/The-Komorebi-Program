@@ -1,0 +1,56 @@
+[
+  {
+    "source": 4,
+    "target": 96472,
+    "expected_membership_predicate": false,
+    "result": {
+      "status": "unavailable",
+      "reason": "target outside the declared finite basis",
+      "failed_lane": 0,
+      "caps": {
+        "input_degree": 32,
+        "input_digits": 256,
+        "max_shift": 3,
+        "max_degree": 3,
+        "columns": 64,
+        "identity_degree": 512
+      }
+    }
+  },
+  {
+    "source": 45,
+    "target": 69476,
+    "expected_membership_predicate": false,
+    "result": {
+      "status": "unavailable",
+      "reason": "target outside the declared finite basis",
+      "failed_lane": 0,
+      "caps": {
+        "input_degree": 32,
+        "input_digits": 256,
+        "max_shift": 3,
+        "max_degree": 3,
+        "columns": 64,
+        "identity_degree": 512
+      }
+    }
+  },
+  {
+    "source": 35,
+    "target": 361613,
+    "expected_membership_predicate": false,
+    "result": {
+      "status": "unavailable",
+      "reason": "target outside the declared finite basis",
+      "failed_lane": 0,
+      "caps": {
+        "input_degree": 32,
+        "input_digits": 256,
+        "max_shift": 3,
+        "max_degree": 3,
+        "columns": 64,
+        "identity_degree": 512
+      }
+    }
+  }
+]

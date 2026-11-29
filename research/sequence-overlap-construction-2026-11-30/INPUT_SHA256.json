@@ -1,0 +1,33 @@
+{
+  "record_id": "SOV01:input-pins:v1",
+  "files": [
+    {
+      "path": "inputs/lane-index.json",
+      "size_bytes": 1228710,
+      "sha256": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7"
+    },
+    {
+      "path": "inputs/modular-membership-index.json",
+      "size_bytes": 2038115,
+      "sha256": "698f95338382fef1c9f5682f9d3b2ba5f8478f8c66b083aca95051f79ce503d5"
+    },
+    {
+      "path": "inputs/rational-models.jsonl.gz",
+      "size_bytes": 2616664,
+      "sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8"
+    },
+    {
+      "path": "inputs/uws01-proofs.md",
+      "size_bytes": 6325,
+      "sha256": "353786287e7faa0d17e53c665d89f3c733a467add0e425184ff8ec3405e22540"
+    },
+    {
+      "path": "inputs/uws01-status.json",
+      "size_bytes": 788,
+      "sha256": "e9d878467e37af5c54e66cf767adf2c006972ee501975b6b9cbe6027c108fbb1"
+    }
+  ],
+  "predecessor": "UWS-01",
+  "source_identity": "CONDITIONAL",
+  "network": "No network used for mathematical inputs. GitHub publication and live site verification use network separately."
+}

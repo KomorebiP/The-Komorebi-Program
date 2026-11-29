@@ -1,0 +1,53 @@
+{
+  "record_id": "SOV01:public-path-redactions:v1",
+  "files": [
+    {
+      "path": "results/operator-pilot-v1/manifest.json",
+      "local_original_sha256": "c82085f78ac89aabfa1e12b41fd54dfa2a29da9a76792ee48430fe3c7cedf5f1",
+      "public_sha256": "fd32fa68ad3e6e96750166d8790531b2366a1e3ff5385fc8402346d35a00f494",
+      "change": "Only machine-local path prefixes replaced by <project> or <user> in public receipts; original local receipt retained"
+    },
+    {
+      "path": "results/operator-pilot-v2/manifest.json",
+      "local_original_sha256": "c7aa352996841f9105619d75ccb0bb671d28d93513942897cf3f8a6d253ee0b9",
+      "public_sha256": "755b346c8d73c17d043cd2bb46bfa17c4f02e434cf61269224681ed53ecea2bb",
+      "change": "Only machine-local path prefixes replaced by <project> or <user> in public receipts; original local receipt retained"
+    },
+    {
+      "path": "results/overlap-check-v2/manifest.json",
+      "local_original_sha256": "587e780efe05936e89da4d7776b05c187e1483a27558f02f7e604ee87e3fabad",
+      "public_sha256": "c38c83da5dacac52728ce6fb5b86c6dedd1ab47733ff4da9b5fe45958fb03350",
+      "change": "Only machine-local path prefixes replaced by <project> or <user> in public receipts; original local receipt retained"
+    },
+    {
+      "path": "results/overlap-check-v3/manifest.json",
+      "local_original_sha256": "5b8224086d12d46345be2de55a8c9fb8153471dd701bd325e226e1aadd0bda18",
+      "public_sha256": "5e1814813e9615d73e8d8c705c9b545475d6d0117410f9d28a6b4ae16868d0b5",
+      "change": "Only machine-local path prefixes replaced by <project> or <user> in public receipts; original local receipt retained"
+    },
+    {
+      "path": "results/overlap-count-v1/manifest.json",
+      "local_original_sha256": "b3edc85d4cbe55fed5a19bfcfa74066821025614aa08b9793c31a454fe91d14d",
+      "public_sha256": "541ce85b550c7a9b8e3fcd71700eb4babe8576e510601bda65dfbb209c7225d6",
+      "change": "Only machine-local path prefixes replaced by <project> or <user> in public receipts; original local receipt retained"
+    },
+    {
+      "path": "results/overlap-count-v1/stderr.txt",
+      "local_original_sha256": "3728475943cb7db39eebc597f15a9d724412c31a4b586d0f734b781a8da4f723",
+      "public_sha256": "addaa8cedfa41fe2cceae4bdb0fd2a4ff61dff595a1c37937c92cecb4c86fdb7",
+      "change": "Only machine-local path prefixes replaced by <project> or <user> in public receipts; original local receipt retained"
+    },
+    {
+      "path": "results/overlap-count-v2/manifest.json",
+      "local_original_sha256": "583ad2b3935eb1939782079028bb4773eb17fd79b575194d893754364c7b09d0",
+      "public_sha256": "fcf7f63ae5969ba797ad63d3b15c1d362e79040c35b4295438261698b4239afb",
+      "change": "Only machine-local path prefixes replaced by <project> or <user> in public receipts; original local receipt retained"
+    },
+    {
+      "path": "results/overlap-count-v3/manifest.json",
+      "local_original_sha256": "7b4d08efb4537bd3d0cb0ffa1f2002773dc9fb636f94c41dfb44ccffb3c57b9a",
+      "public_sha256": "698c461453086ae83694fc1a9c7373a2bd1135568bd723e27f5bc66d45163029",
+      "change": "Only machine-local path prefixes replaced by <project> or <user> in public receipts; original local receipt retained"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+35 69476 constructed
+45 32 constructed
+71 12 constructed
+73 213 constructed
+78 288 constructed
+96 12 constructed
+100 32 constructed
+129 1333 constructed
+212 12 constructed
+225 12 constructed
+247 12 constructed
+253 79 constructed
+4 96472 unavailable
+45 69476 unavailable
+35 361613 unavailable
+{"constructed": 12, "unavailable": 3, "rejected_mutations": 24}
