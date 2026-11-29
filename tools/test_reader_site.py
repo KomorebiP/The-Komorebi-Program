@@ -125,6 +125,23 @@ def manuscript_table_fixtures(root,work):
 
 
 class FinalEditionDownloadTests(unittest.TestCase):
+    def test_current_paper_download_is_authenticated_outside_website_chrome(self):
+        from check_reader_site import check_hankel_reading_downloads,website_pages,PAPER_HTML_DOWNLOADS
+        source=Path(__file__).resolve().parents[1]/'research/sequence-closed-forms/reading'
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);self.populate(root)
+            for suffix,name in [('pdf','PAPER.pdf'),('html','PAPER.html'),('md','PAPER.md'),('json','ARTIFACTS.json')]:
+                (root/'assets'/('weighted-central-binomial-hankel.'+suffix)).write_bytes((source/name).read_bytes())
+            report=check_hankel_reading_downloads(root)
+            self.assertEqual(report['authenticated_downloads'],3)
+            self.assertEqual(report['static_math_expressions'],701)
+            article='sequence-hankel-final.html'
+            (root/article).write_text('<html lang="en"><head><title>Paper</title></head><body><main><h1>Paper</h1></main></body></html>',encoding='utf-8')
+            self.assertEqual(set(website_pages(root,PAPER_HTML_DOWNLOADS|{article})),{article})
+            pdf=root/'assets/weighted-central-binomial-hankel.pdf'
+            pdf.write_bytes(pdf.read_bytes()+b'changed')
+            with self.assertRaises(AssertionError):check_hankel_reading_downloads(root)
+
     def populate(self, root):
         source = Path(__file__).resolve().parents[1]/'research/sequence-closed-forms/final-edition/v1.0'
         folder = root/'assets'; folder.mkdir(exist_ok=True)
