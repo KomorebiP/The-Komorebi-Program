@@ -27,7 +27,7 @@ try{
   const page=await context.newPage();page.on('pageerror',e=>report.errors.push(e.message));
   assert.ok((await page.goto(url('sequence-hankel-final.html'))).ok());await fit(page);
   assert.equal(await page.locator('main h1').count(),1);
-  assert.ok(!/\b(?:edition|version(?:ed)?|checkpoint)\b/i.test(await page.locator('.sf-paper').innerText()));
+  assert.ok(!/\b(?:editions?|versions?|versioned|checkpoint)\b/i.test(await page.locator('.sf-paper').innerText()));
   assert.equal(await page.locator('.sf-paper mjx-container').count(),receipt.math_expressions);
   assert.equal(await page.locator('mjx-merror, merror, [data-mml-node="merror"]').count(),0);
   const anchors=await page.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(x=>x.id);return {duplicates:ids.length-new Set(ids).size,missing:[...document.querySelectorAll('a[href^="#"]')].map(x=>x.hash.slice(1)).filter(x=>!document.getElementById(x))};});
