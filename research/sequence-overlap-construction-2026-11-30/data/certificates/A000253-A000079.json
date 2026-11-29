@@ -1,0 +1,207 @@
+{
+  "schema": "SOV01-four-lane-operator-v1",
+  "record_id": "SOV01:operator:A000253:A000079:v1",
+  "author": "Komorebi P.",
+  "scope": "full aligned local index n>=0; fixed endpoints over Q",
+  "source_identity": "CONDITIONAL",
+  "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+  "source": {
+    "id": "SINS:A000253",
+    "archive_id": 253,
+    "offset": 0,
+    "p": [
+      "0",
+      "1"
+    ],
+    "q": [
+      "1",
+      "-4",
+      "5",
+      "-3",
+      "2"
+    ]
+  },
+  "target": {
+    "id": "SINS:A000079",
+    "archive_id": 79,
+    "offset": 0,
+    "p": [
+      "1"
+    ],
+    "q": [
+      "1",
+      "-2"
+    ]
+  },
+  "basis": {
+    "max_shift": 3,
+    "max_degree": 3,
+    "nonzero_distinct_columns": 64
+  },
+  "source_lanes": {
+    "denominator": [
+      "1",
+      "-26",
+      "165",
+      "-81",
+      "16"
+    ],
+    "numerators": [
+      [
+        "0",
+        "27",
+        "-29",
+        "12"
+      ],
+      [
+        "1",
+        "37",
+        "-41",
+        "8"
+      ],
+      [
+        "4",
+        "38",
+        "-17"
+      ],
+      [
+        "11",
+        "26",
+        "-2"
+      ]
+    ]
+  },
+  "target_lanes": {
+    "denominator": [
+      "1",
+      "-16"
+    ],
+    "numerators": [
+      [
+        "1"
+      ],
+      [
+        "2"
+      ],
+      [
+        "4"
+      ],
+      [
+        "8"
+      ]
+    ]
+  },
+  "operators": [
+    [
+      {
+        "source_lane": 0,
+        "shift": 0,
+        "degree": 0,
+        "coefficient": "-1/6460"
+      },
+      {
+        "source_lane": 0,
+        "shift": 1,
+        "degree": 0,
+        "coefficient": "1/1292"
+      },
+      {
+        "source_lane": 0,
+        "shift": 2,
+        "degree": 0,
+        "coefficient": "-1/646"
+      },
+      {
+        "source_lane": 0,
+        "shift": 3,
+        "degree": 0,
+        "coefficient": "1/6460"
+      }
+    ],
+    [
+      {
+        "source_lane": 0,
+        "shift": 0,
+        "degree": 0,
+        "coefficient": "-1/3230"
+      },
+      {
+        "source_lane": 0,
+        "shift": 1,
+        "degree": 0,
+        "coefficient": "1/646"
+      },
+      {
+        "source_lane": 0,
+        "shift": 2,
+        "degree": 0,
+        "coefficient": "-1/323"
+      },
+      {
+        "source_lane": 0,
+        "shift": 3,
+        "degree": 0,
+        "coefficient": "1/3230"
+      }
+    ],
+    [
+      {
+        "source_lane": 0,
+        "shift": 0,
+        "degree": 0,
+        "coefficient": "-1/1615"
+      },
+      {
+        "source_lane": 0,
+        "shift": 1,
+        "degree": 0,
+        "coefficient": "1/323"
+      },
+      {
+        "source_lane": 0,
+        "shift": 2,
+        "degree": 0,
+        "coefficient": "-2/323"
+      },
+      {
+        "source_lane": 0,
+        "shift": 3,
+        "degree": 0,
+        "coefficient": "1/1615"
+      }
+    ],
+    [
+      {
+        "source_lane": 0,
+        "shift": 0,
+        "degree": 0,
+        "coefficient": "-2/1615"
+      },
+      {
+        "source_lane": 0,
+        "shift": 1,
+        "degree": 0,
+        "coefficient": "2/323"
+      },
+      {
+        "source_lane": 0,
+        "shift": 2,
+        "degree": 0,
+        "coefficient": "-4/323"
+      },
+      {
+        "source_lane": 0,
+        "shift": 3,
+        "degree": 0,
+        "coefficient": "2/1615"
+      }
+    ]
+  ],
+  "description_bytes": {
+    "source": 91,
+    "target": 73,
+    "operator": 1002,
+    "certificate_without_cost_field": 1792,
+    "encoding": "UTF-8 compact JSON, sorted keys; source/operator/certificate reported separately; no optimality claim"
+  }
+}

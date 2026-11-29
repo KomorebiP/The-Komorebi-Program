@@ -1,0 +1,39 @@
+{
+  "claim_id": "SOV01:count",
+  "mathematics": {
+    "assertion_tested": "Exact C, F and T intersections with each of the sixteen modular endpoint predicates on all ordered nonself archived model-label pairs",
+    "coefficient_domain": "Q for C/F/T; Z/m for modular predicates; integer bitset incidence counts",
+    "conventions": "Aligned local index zero; full causal branch in both unions; same labels remain distinct; excluded modular endpoints absent",
+    "inputs": [
+      "41013 pinned archived rational model labels",
+      "UWS-01 completely checked lane and modular indexes"
+    ],
+    "bounds": {
+      "labels": 41013,
+      "moduli": 16,
+      "exclude_self": true
+    },
+    "non_claims": [
+      "No sum across moduli",
+      "Typed endpoint union is not exact integer equality",
+      "No new formula or OEIS coverage count",
+      "Source identity CONDITIONAL"
+    ]
+  },
+  "execution_artifacts": [
+    "workspaces/continuation_10_overlap_construction/src/overlap.py",
+    "publication/research/sequence-workspace-2026-11-29/data/lane-index.json",
+    "publication/research/sequence-workspace-2026-11-29/data/modular-membership-index.json"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

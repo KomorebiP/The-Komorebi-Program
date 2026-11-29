@@ -1,0 +1,47 @@
+{
+  "claim_id": "SOV01:bounded-construction-pilot",
+  "mathematics": {
+    "assertion_tested": "For each successful certificate, independently prove four full-index fixed-model identities and two exact lane decompositions. Preserve all unavailable cases.",
+    "coefficient_domain": "Q, exact polynomial and rational function arithmetic",
+    "conventions": "Lane a_j(n)=a(4n+j), shift S a_j(n)=a_j(n+1), coefficient n^d multiplies after shift, aligned local n>=0; archived offsets unchanged",
+    "inputs": [
+      "Pinned archived rational P/Q and 15 declared ordered endpoint cases"
+    ],
+    "bounds": {
+      "input_degree": 32,
+      "forward_shift": 3,
+      "polynomial_degree": 3,
+      "columns": 64,
+      "identity_degree": 512,
+      "pilot_cases": 15
+    },
+    "non_claims": [
+      "No complete packet synthesis outside the bounded basis",
+      "No new OEIS coverage",
+      "No universal solution-space transfer",
+      "No minimal encoding or compression claim"
+    ]
+  },
+  "execution_artifacts": [
+    "workspaces/continuation_10_overlap_construction/src/construct.py",
+    "workspaces/continuation_10_overlap_construction/src/check_operator.py",
+    "workspaces/continuation_10_overlap_construction/src/run_operator_pilot.py",
+    "workspaces/continuation_10_overlap_construction/data/operator-pairs.json",
+    "publication/research/sequence-federation-2026-11-28/inputs/rational-models.jsonl.gz"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "SymPy",
+      "version": "1.14.0"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

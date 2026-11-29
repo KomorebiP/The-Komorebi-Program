@@ -1,0 +1,602 @@
+{
+  "schema": "SOV01-operator-review-v2",
+  "record_id": "SOV01:operator-review:v2",
+  "author": "Komorebi P.",
+  "review_type": "bounded local computational and mathematical self-review; no external review and no formal verification",
+  "created_utc": "2026-11-29T23:37:53.896977+00:00",
+  "status": "PASS_WITH_STATED_SCOPE",
+  "inputs_sha256": {
+    "workspaces/continuation_10_overlap_construction/src/construct.py": "65016f01539f3d86d64113f0d6bf9f3f20ee68fca208f678c0ff18c1f433373a",
+    "workspaces/continuation_10_overlap_construction/src/check_operator.py": "d8c061c52f1725b351cd675e938d6f1b2e877e2c5b1c7a4d8f36fc2cfc27ed71",
+    "workspaces/continuation_10_overlap_construction/src/overlap.py": "d9ba159a56c6f95983793be68c6e50fd6b01a940d626cdf795f5cf946ea39af1",
+    "workspaces/continuation_10_overlap_construction/tests/test_overlap_construction.py": "e1fa9184ac7c9eb3e8719d44fa2c3491860870b13ac1bb464dab57ea434c6259"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "sympy": "1.14.0"
+  },
+  "claim": "An accepted certificate proves all-index fixed-endpoint identity over Q for the printed four-lane polynomial forward-shift operator; source-model semantics remain CONDITIONAL.",
+  "operator_scope": "Local lane m>=0; independent target lanes; terms c*m^d*a[4*(m+k)+j], 0<=j<4, 0<=k<=3, 0<=d<=3.",
+  "mathematical_audit": {
+    "lane_extraction": "PASS: q(x)*sum_r x^r*U_r(x^4)=p(x)*D(x^4), with nonzero denominator constants, gives exact lane identities including improper and zero inputs.",
+    "forward_shift": "PASS: (F(z)-F(0))/z preserves the full-index boundary and represents a[m+1].",
+    "theta": "PASS: z*d/dz weights coefficient m by m; theta^d after shift gives m^d*a[m+k].",
+    "normalization": "PASS: exact Fraction Euclidean polynomial gcd and denominator-constant rescaling preserve rational functions. The gcd is nonzero since the denominator is nonzero; zero numerator reduces to 0/1.",
+    "operator_identity": "PASS: exact rational-function comparison implies coefficient equality at every local index, not just the finite oracle range."
+  },
+  "unit_tests": {
+    "command": "python -B -m unittest discover -s workspaces/continuation_10_overlap_construction/tests -p test_overlap_construction.py -v",
+    "returncode": 0,
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "stdout": "",
+    "stderr": "test_caps_and_rejected_mutations (test_overlap_construction.OperatorTests.test_caps_and_rejected_mutations) ... ok\ntest_failure_has_only_bounded_meaning (test_overlap_construction.OperatorTests.test_failure_has_only_bounded_meaning) ... ok\ntest_nonreduced_input_and_offsets (test_overlap_construction.OperatorTests.test_nonreduced_input_and_offsets) ... ok\ntest_polynomial_weight (test_overlap_construction.OperatorTests.test_polynomial_weight) ... ok\ntest_shifts_and_repeated_poles (test_overlap_construction.OperatorTests.test_shifts_and_repeated_poles) ... ok\ntest_zero_and_improper_transients (test_overlap_construction.OperatorTests.test_zero_and_improper_transients) ... ok\ntest_all_miniature_pairs_direct_oracle (test_overlap_construction.OverlapTests.test_all_miniature_pairs_direct_oracle) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 3.034s\n\nOK\n"
+  },
+  "direct_recurrence_oracle": {
+    "status": "PASS",
+    "case_count": 9,
+    "coefficient_equalities": 576,
+    "source_stream_indices": [
+      0,
+      79
+    ],
+    "target_stream_indices": [
+      0,
+      63
+    ],
+    "lane_index_m": [
+      0,
+      15
+    ],
+    "target_lanes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "operator_formula": "sum c*m^d*A[4*(m+k)+j] = B[4*m+r]",
+    "index_zero_included": true,
+    "source_recurrence": "a[n]=(P[n]-sum(Q[j]*a[n-j], j=1..min(n,deg Q)))/Q[0]",
+    "details": [
+      {
+        "record_id": "SOV01:review-v2:case001",
+        "source": {
+          "id": 1,
+          "offset": -7,
+          "p": [
+            0
+          ],
+          "q": [
+            1
+          ]
+        },
+        "target": {
+          "id": 2,
+          "offset": -14,
+          "p": [
+            0
+          ],
+          "q": [
+            1
+          ]
+        },
+        "coefficient_equalities": 64,
+        "independent_operator_identities": 4,
+        "archive_bound": false
+      },
+      {
+        "record_id": "SOV01:review-v2:case002",
+        "source": {
+          "id": 1,
+          "offset": -7,
+          "p": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "q": [
+            1
+          ]
+        },
+        "target": {
+          "id": 2,
+          "offset": -14,
+          "p": [
+            1
+          ],
+          "q": [
+            1
+          ]
+        },
+        "coefficient_equalities": 64,
+        "independent_operator_identities": 4,
+        "archive_bound": false
+      },
+      {
+        "record_id": "SOV01:review-v2:case003",
+        "source": {
+          "id": 1,
+          "offset": -7,
+          "p": [
+            0,
+            1
+          ],
+          "q": [
+            1
+          ]
+        },
+        "target": {
+          "id": 2,
+          "offset": -14,
+          "p": [
+            1
+          ],
+          "q": [
+            1
+          ]
+        },
+        "coefficient_equalities": 64,
+        "independent_operator_identities": 4,
+        "archive_bound": false
+      },
+      {
+        "record_id": "SOV01:review-v2:case004",
+        "source": {
+          "id": 1,
+          "offset": -7,
+          "p": [
+            0,
+            1
+          ],
+          "q": [
+            1,
+            -1,
+            -1
+          ]
+        },
+        "target": {
+          "id": 2,
+          "offset": -14,
+          "p": [
+            1
+          ],
+          "q": [
+            1,
+            -1,
+            -1
+          ]
+        },
+        "coefficient_equalities": 64,
+        "independent_operator_identities": 4,
+        "archive_bound": false
+      },
+      {
+        "record_id": "SOV01:review-v2:case005",
+        "source": {
+          "id": 1,
+          "offset": -7,
+          "p": [
+            1
+          ],
+          "q": [
+            1,
+            -1
+          ]
+        },
+        "target": {
+          "id": 2,
+          "offset": -14,
+          "p": [
+            1
+          ],
+          "q": [
+            1,
+            -2,
+            1
+          ]
+        },
+        "coefficient_equalities": 64,
+        "independent_operator_identities": 4,
+        "archive_bound": false
+      },
+      {
+        "record_id": "SOV01:review-v2:case006",
+        "source": {
+          "id": 1,
+          "offset": -7,
+          "p": [
+            1,
+            1
+          ],
+          "q": [
+            1,
+            0,
+            -1
+          ]
+        },
+        "target": {
+          "id": 2,
+          "offset": -14,
+          "p": [
+            1
+          ],
+          "q": [
+            1,
+            -1
+          ]
+        },
+        "coefficient_equalities": 64,
+        "independent_operator_identities": 4,
+        "archive_bound": false
+      },
+      {
+        "record_id": "SOV01:review-v2:case007",
+        "source": {
+          "id": 1,
+          "offset": -7,
+          "p": [
+            0,
+            1
+          ],
+          "q": [
+            1,
+            0,
+            -1
+          ]
+        },
+        "target": {
+          "id": 2,
+          "offset": -14,
+          "p": [
+            1800,
+            -1080
+          ],
+          "q": [
+            1,
+            -2,
+            1
+          ]
+        },
+        "coefficient_equalities": 64,
+        "independent_operator_identities": 4,
+        "archive_bound": false
+      },
+      {
+        "record_id": "SOV01:review-v2:case008",
+        "source": {
+          "id": 1,
+          "offset": -7,
+          "p": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "q": [
+            1,
+            -1
+          ]
+        },
+        "target": {
+          "id": 2,
+          "offset": -14,
+          "p": [
+            1
+          ],
+          "q": [
+            1,
+            -1
+          ]
+        },
+        "coefficient_equalities": 64,
+        "independent_operator_identities": 4,
+        "archive_bound": false
+      },
+      {
+        "record_id": "SOV01:review-v2:case009",
+        "source": {
+          "id": 1,
+          "offset": -7,
+          "p": [
+            0
+          ],
+          "q": [
+            1,
+            2,
+            3
+          ]
+        },
+        "target": {
+          "id": 2,
+          "offset": -14,
+          "p": [
+            0
+          ],
+          "q": [
+            7,
+            3
+          ]
+        },
+        "coefficient_equalities": 64,
+        "independent_operator_identities": 4,
+        "archive_bound": false
+      }
+    ]
+  },
+  "oracle_source": "from fractions import Fraction as F\nfrom construct import construct\nfrom check_operator import verify\nm=lambda i,p,q:dict(id=i,offset=-7*i,p=p,q=q)\ncases=[([0],[1],[0],[1]),([0,0,0,0,0,1],[1],[1],[1]),([0,1],[1],[1],[1]),([0,1],[1,-1,-1],[1],[1,-1,-1]),([1],[1,-1],[1],[1,-2,1]),([1,1],[1,0,-1],[1],[1,-1]),([0,1],[1,0,-1],[1800,-1080],[1,-2,1]),([0,0,0,1],[1,-1],[1],[1,-1]),([0],[1,2,3],[0],[7,3])]\ndef coefficients(p,q,n):\n    p=list(map(F,p));q=list(map(F,q));a=[]\n    for k in range(n):a.append(((p[k] if k<len(p) else 0)-sum(q[j]*a[k-j] for j in range(1,min(k,len(q)-1)+1)))/q[0])\n    return a\nchecks=0;details=[]\nfor i,(ap,aq,bp,bq) in enumerate(cases,1):\n    a,b=m(1,ap,aq),m(2,bp,bq);obj=construct(a,b)\n    assert obj['status']=='constructed',obj\n    cert=obj['certificate'];checked=verify(cert,{1:a,2:b});assert checked['status']=='PASS'\n    aa=coefficients(ap,aq,80);bb=coefficients(bp,bq,64)\n    for r,terms in enumerate(cert['operators']):\n        for n in range(16):\n            actual=sum(F(t['coefficient'])*n**t['degree']*aa[4*(n+t['shift'])+t['source_lane']] for t in terms)\n            assert actual==bb[4*n+r],(i,r,n,actual,bb[4*n+r])\n            checks+=1\n    details.append(dict(record_id='SOV01:review-v2:case%03d'%i,source=a,target=b,coefficient_equalities=64,independent_operator_identities=checked['exact_operator_identities'],archive_bound=False))\nORACLE_RESULT=dict(status='PASS',case_count=len(cases),coefficient_equalities=checks,source_stream_indices=[0,79],target_stream_indices=[0,63],lane_index_m=[0,15],target_lanes=[0,1,2,3],operator_formula='sum c*m^d*A[4*(m+k)+j] = B[4*m+r]',index_zero_included=True,source_recurrence='a[n]=(P[n]-sum(Q[j]*a[n-j], j=1..min(n,deg Q)))/Q[0]',details=details)\n",
+  "cap_regressions": {
+    "count": 19,
+    "status": "PASS",
+    "tests": [
+      {
+        "test": "empty numerator",
+        "status": "PASS",
+        "expected": "ValueError",
+        "observed": "nonempty integer coefficient arrays required"
+      },
+      {
+        "test": "scientific raw coefficient",
+        "status": "PASS",
+        "expected": "ValueError",
+        "observed": "nonempty integer coefficient arrays required"
+      },
+      {
+        "test": "rational raw token",
+        "status": "PASS",
+        "expected": "ValueError",
+        "observed": "nonempty integer coefficient arrays required"
+      },
+      {
+        "test": "boolean raw coefficient",
+        "status": "PASS",
+        "expected": "ValueError",
+        "observed": "nonempty integer coefficient arrays required"
+      },
+      {
+        "test": "nonregular input",
+        "status": "PASS",
+        "expected": "ValueError",
+        "observed": "Nonregular input"
+      },
+      {
+        "test": "cancelled scientific coefficient bypass",
+        "status": "PASS",
+        "expected": "ValueError",
+        "observed": "coefficient syntax/cap"
+      },
+      {
+        "test": "zero denominator fraction token",
+        "status": "PASS",
+        "expected": "ValueError",
+        "observed": "coefficient syntax/cap"
+      },
+      {
+        "test": "oversized coefficient wire",
+        "status": "PASS",
+        "expected": "ValueError",
+        "observed": "coefficient syntax/cap"
+      },
+      {
+        "test": "additive intermediate bit cap",
+        "status": "PASS",
+        "expected": "ValueError",
+        "observed": "checker coefficient resource cap"
+      },
+      {
+        "test": "scalar result bit cap",
+        "status": "PASS",
+        "expected": "ValueError",
+        "observed": "checker coefficient resource cap"
+      },
+      {
+        "test": "term count cap",
+        "status": "PASS",
+        "expected": "ValueError",
+        "observed": "term cap"
+      },
+      {
+        "test": "shift range cap",
+        "status": "PASS",
+        "expected": "ValueError",
+        "observed": "operator grammar/cap"
+      },
+      {
+        "test": "weight degree range cap",
+        "status": "PASS",
+        "expected": "ValueError",
+        "observed": "operator grammar/cap"
+      },
+      {
+        "test": "source lane range cap",
+        "status": "PASS",
+        "expected": "ValueError",
+        "observed": "operator grammar/cap"
+      },
+      {
+        "test": "input degree cap",
+        "status": "PASS",
+        "observed": "unavailable"
+      },
+      {
+        "test": "input digit cap",
+        "status": "PASS",
+        "observed": "unavailable"
+      },
+      {
+        "test": "degree boundary accepted",
+        "status": "PASS",
+        "observed": "constructed and checked"
+      },
+      {
+        "test": "digit boundary accepted",
+        "status": "PASS",
+        "observed": "constructed and checked"
+      },
+      {
+        "test": "32768-bit boundary accepted",
+        "status": "PASS",
+        "observed": "accepted at exactly 32768 bits"
+      }
+    ]
+  },
+  "normalization_regressions": {
+    "status": "PASS",
+    "cross_product_cases": [
+      {
+        "input_p": [
+          "0"
+        ],
+        "input_q": [
+          "2",
+          "-2"
+        ],
+        "output_p": [
+          "0"
+        ],
+        "output_q": [
+          "1"
+        ],
+        "status": "PASS"
+      },
+      {
+        "input_p": [
+          "1",
+          "1"
+        ],
+        "input_q": [
+          "1",
+          "0",
+          "-1"
+        ],
+        "output_p": [
+          "1"
+        ],
+        "output_q": [
+          "1",
+          "-1"
+        ],
+        "status": "PASS"
+      },
+      {
+        "input_p": [
+          "0",
+          "2",
+          "-2"
+        ],
+        "input_q": [
+          "2",
+          "-2"
+        ],
+        "output_p": [
+          "0",
+          "1"
+        ],
+        "output_q": [
+          "1"
+        ],
+        "status": "PASS"
+      },
+      {
+        "input_p": [
+          "1",
+          "0",
+          "0",
+          "2"
+        ],
+        "input_q": [
+          "1",
+          "-1"
+        ],
+        "output_p": [
+          "1",
+          "0",
+          "0",
+          "2"
+        ],
+        "output_q": [
+          "1",
+          "-1"
+        ],
+        "status": "PASS"
+      },
+      {
+        "input_p": [
+          "1/3",
+          "2/3"
+        ],
+        "input_q": [
+          "-2/5",
+          "4/5"
+        ],
+        "output_p": [
+          "-5/6",
+          "-5/3"
+        ],
+        "output_q": [
+          "1",
+          "-2"
+        ],
+        "status": "PASS"
+      }
+    ],
+    "theta_cases": [
+      {
+        "weight_degree": 0,
+        "coefficients_checked": 16,
+        "normalized_denominator_degree": 1,
+        "status": "PASS"
+      },
+      {
+        "weight_degree": 1,
+        "coefficients_checked": 16,
+        "normalized_denominator_degree": 2,
+        "status": "PASS"
+      },
+      {
+        "weight_degree": 2,
+        "coefficients_checked": 16,
+        "normalized_denominator_degree": 3,
+        "status": "PASS"
+      },
+      {
+        "weight_degree": 3,
+        "coefficients_checked": 16,
+        "normalized_denominator_degree": 4,
+        "status": "PASS"
+      }
+    ],
+    "theta_coefficient_checks": 64
+  },
+  "caps_audit": {
+    "original_defects": "All three v1 reported defects are rejected in current code: empty input, scientific raw coefficient, and scientific/cancelling operator coefficient.",
+    "compiler": {
+      "input_degree": 32,
+      "input_digits": 256,
+      "max_shift": 3,
+      "max_degree": 3,
+      "max_columns": 64,
+      "identity_degree": 512,
+      "raw_domain": "Nonempty lists of Python int or canonical integer strings; booleans, rational tokens and scientific notation rejected."
+    },
+    "checker": {
+      "coefficient_wire_characters": 4096,
+      "coefficient_bits": 32768,
+      "parsed_polynomial_coefficients": 513,
+      "operator_terms_per_target_lane": 64,
+      "polynomial_multiply_guard": "len(a)+len(b)<=8194",
+      "guarded_results": "trim checks Fraction numerator/denominator bit lengths, including addition and scalar-result paths."
+    },
+    "runtime_limit": "No wall-clock or coefficient-operation counter is claimed by this review. Euclidean arithmetic can still reach a resource error; this cannot establish mathematical exclusion."
+  },
+  "limitations": [
+    "The 576 direct recurrence equalities cover nine explicit synthetic cases and m=0..15; they are not an exhaustive archive census.",
+    "Synthetic case bindings are checked against their displayed models, not against historical OEIS labels or the archived cohort.",
+    "All-index soundness follows from the audited exact rational identities; finite samples are supplementary checks.",
+    "Source interpretations remain CONDITIONAL. No universal solution-space transfer, integer-operator realization, optimality, external review, or formal kernel verification is established.",
+    "Description-byte metadata and completeness or cost optimality of the bounded construction basis are outside this focused review."
+  ]
+}

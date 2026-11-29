@@ -260,6 +260,8 @@ def build(site,atlas):
     generalized=generalized_catalogue(entries)
     from sequence_workspace_data import build as workspace_data
     workspace_data(site)
+    from sequence_overlap import build as overlap_build,section as overlap_section
+    overlap_table,overlap_archive=overlap_build(site)
     from sequence_model_inspector import build_discovery
     build_discovery(site,entries,generalized)
     site.write('assets/sequence-generalized-data.json',json.dumps(generalized,ensure_ascii=False,separators=(',',':'))+'\n')
@@ -267,6 +269,7 @@ def build(site,atlas):
     scripts.append('sequence-linear-hankel.mjs')
     workspace_modules=['sequence-workspace-core.mjs','sequence-rational-core.mjs','sequence-modular-transfer-core.mjs','sequence-four-lane-core.mjs','sequence-connection-worker.mjs','sequence-workspace-ui.mjs']
     scripts+=workspace_modules
+    scripts+=['sequence-overlap-ui.mjs']
     workspace_version=hashlib.sha256(b''.join((site.root/'website/assets'/name).read_bytes() for name in workspace_modules)+(site.root/'research/sequence-workspace-2026-11-29/DATA_SHA256.json').read_bytes()).hexdigest()[:12]
     for name in scripts:
         content=(site.root/'website/assets'/name).read_text(encoding='utf-8')
@@ -673,6 +676,8 @@ def build(site,atlas):
     from sequence_workspace import render as workspace
     workspace_body=workspace(site,header=header,overview=overview(site.root,total,representations),finder=finder(),advanced=controls,census=census(site.root),inspector=inspector(),transfers=transfers,generalized=lambda keys: reference if keys==['reference'] else generalized_sections(only=keys),calculator=closed_calculator,sources=tools_and_sources(),about=about,research=research_hub+network_gateway)
     workspace_body=workspace_body.replace('<div data-sequence-workspace','<div id="sequence-research-desk" data-sequence-workspace',1)
+    overlap_css='assets/sequence-overlap.css?v='+hashlib.sha256((site.root/'website/assets/sequence-overlap.css').read_bytes()).hexdigest()[:12]
+    workspace_body='<link rel="stylesheet" href="'+overlap_css+'">'+workspace_body.replace('<details class="uws-census-details">',overlap_section(site,overlap_table,overlap_archive)+'<details class="uws-census-details">',1)
     workspace_body=workspace_body.replace('<div data-uws-tool-panel="families">','<div id="research-families" data-uws-tool-panel="families">',1)
     workspace_body=workspace_body.replace('<section id="transfers" class="sr-transfer-reading">','<section id="transfers" class="sr-transfer-reading"><p><a href="sequence-transfers.html#transfers">Open the focused transfer page and its static worked example</a></p>',1)
     controls=controls.replace('<section id="library-search">','<section id="library-search">'+finder(),1)
