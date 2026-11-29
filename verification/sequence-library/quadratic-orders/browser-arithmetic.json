@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "rational_or_integer_cases": 101,
+  "invalid_inputs_rejected": 3,
+  "matched": "orders, full recurrence vectors, every reduced/unreduced GF coefficient, cancellation factors, rational scaling, first eight defining terms",
+  "scope": "Finite cross-language implementation check, not a universal proof."
+}

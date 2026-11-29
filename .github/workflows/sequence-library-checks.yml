@@ -32,7 +32,7 @@ concurrency:
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -47,6 +47,7 @@ jobs:
             /research/graph-formula-atlas/
             /research/oeis-snapshot/
             /verification/sequence-library/hankel-compression/
+            /verification/sequence-library/quadratic-orders/
             /monographs/special-functions/supporting-sources/projector-generated-special-functions-i-release/Projector_Generated_Special_Functions_I.tex
             /monographs/special-functions/supporting-sources/projector-generated-special-functions-ii-release/Projector_Generated_Special_Functions_II.tex
             /monographs/special-functions/supporting-sources/projector-generated-special-functions-iii-release/Projector_Generated_Special_Functions_III.tex
@@ -74,6 +75,9 @@ jobs:
           python -B tools/verify_sequence_interior_hankel.py --coefficients verification/sequence-library/hankel-compression/interior-coefficients.json --certificate verification/sequence-library/hankel-compression/interior-certificate.json --output .sequence-checks/reports/interior-orders.json
           python -B -m unittest discover -s tools -p 'test_sequence_hankel_orders.py' -v 2>&1 | tee .sequence-checks/reports/interior-order-engine.log
           python -B -m unittest discover -s tools -p 'test_sequence_final_edition.py' -v 2>&1 | tee .sequence-checks/reports/final-edition.log
+          python -B tools/verify_sequence_quadratic_orders.py --output .sequence-checks/reports/quadratic-orders.json
+          python -B tools/verify_sequence_quadratic_orders_bridge.py --output .sequence-checks/reports/quadratic-orders-bridge.json
+          python -B -m unittest discover -s tools -p 'test_sequence_quadratic_orders.py' -v
           node --test tools/test_sequence_hankel_orders.mjs 2>&1 | tee .sequence-checks/reports/interior-order-core.log
           python -B -m unittest discover -s tools -p 'test_sequence_families.py' -v 2>&1 | tee .sequence-checks/reports/family-tests.log
           python -B -m unittest discover -s tools -p 'test_sequence_library.py' -v
@@ -130,6 +134,7 @@ jobs:
           node tools/test_sequence_closed_forms_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/closed-forms-browser 2>&1 | tee .sequence-checks/reports/closed-forms-browser.log
           node tools/test_sequence_hankel_compression_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/hankel-compression-browser 2>&1 | tee .sequence-checks/reports/hankel-compression-browser.log
           node tools/test_sequence_final_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/final-edition-browser 2>&1 | tee .sequence-checks/reports/final-edition-browser.log
+          node tools/test_sequence_quadratic_orders_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/quadratic-orders-browser 2>&1 | tee .sequence-checks/reports/quadratic-orders-browser.log
       - name: Preserve browser evidence
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
