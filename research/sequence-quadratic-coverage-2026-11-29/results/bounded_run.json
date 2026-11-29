@@ -1,0 +1,60 @@
+{
+  "status": "completed",
+  "run": {
+    "started_at": "2026-11-29T18:20:24.894024+00:00",
+    "runtime_seconds": 14.25,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 180.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "mathematics": {
+    "assertion_tested": "Full-source guarded quadratic-floor discovery, every retained archived position independently evaluated, source/offset/AST/guard/term rejected mutations, 241395 signed-floor cases and 144 large near-square cases, exact Stage22 row/formula binding and disjoint 133-label extension of the 89491 union.",
+    "coefficient_domain": "Exact integers, rationals and principal real square roots",
+    "conventions": "All-index construction under explicit guards; conditional source identity; full archived offset without inferred initial patches; inherited record bindings preserved",
+    "inputs": [
+      "Pinned full source projection, database, prior union/model sets and source quarantines",
+      "Quantified construction in PROOFS.md"
+    ],
+    "bounds": {
+      "population": 401918,
+      "new_labels": 133,
+      "source_positions": 7001,
+      "grid_cases": 241395,
+      "large_cases": 144,
+      "max_interval_bits": 4096,
+      "evaluator_bit_cap": 200000
+    },
+    "non_claims": [
+      "Not an all-index OEIS identity proof",
+      "No independent parser or proof referee",
+      "No claim rejected grammars are impossible",
+      "No Lean or historical novelty claim",
+      "No new rational/modular pair census"
+    ]
+  },
+  "software": [
+    {
+      "name": "runner-python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "SymPy",
+      "version": "1.14.0"
+    }
+  ],
+  "original_local_manifest_sha256": "44c44c12d94a5bf674bc5681c2a2f741e2244972b60994cbdc098b2728eb2d90",
+  "note": "Public projection omits local machine paths; original bounded run and failed/superseded runs retained locally."
+}
