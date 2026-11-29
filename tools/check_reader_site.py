@@ -249,6 +249,16 @@ def check_image_sources(documents):
 
 
 FINAL_EDITION_HTML = 'assets/weighted-central-binomial-hankel-v1.0.html'
+READING_PAPER_HTML = 'assets/weighted-central-binomial-hankel.html'
+PAPER_HTML_DOWNLOADS = {FINAL_EDITION_HTML, READING_PAPER_HTML}
+
+
+def website_pages(root, files):
+    """Keep authenticated standalone downloads separate from website chrome."""
+    from jspace_lab import APP_URL as JSPACE_APP_URL
+    return {p:Page((root/p).read_text(encoding='utf-8')) for p in files
+            if p.endswith('.html') and not p.startswith('assets/pdfjs/')
+            and p not in PAPER_HTML_DOWNLOADS|{JSPACE_APP_URL}}
 
 
 def check_final_edition_downloads(root):
@@ -275,8 +285,13 @@ def check_hankel_reading_downloads(root):
     assert json.loads((root/'assets/weighted-central-binomial-hankel.json').read_bytes())==reading
     for suffix,name in [('pdf','PAPER.pdf'),('html','PAPER.html'),('md','PAPER.md')]:
         assert hashlib.sha256((root/('assets/weighted-central-binomial-hankel.'+suffix)).read_bytes()).hexdigest()==reading['files'][name],name
-    current=(root/'assets/weighted-central-binomial-hankel.html').read_text(encoding='utf-8')
+    current=(root/READING_PAPER_HTML).read_text(encoding='utf-8')
     assert '<script' not in current.lower() and current.count('<mjx-container')==reading['math_expressions']
+    page=Page(current)
+    assert page.language=='en' and page.title and (page.h1,page.main)==(1,1) and page.skip
+    assert len(page.ids)==len(set(page.ids)) and page.images_without_alt==0
+    for target in page.links:
+        if target.startswith('#'):assert unquote(target[1:]) in page.ids,(READING_PAPER_HTML,target)
     return dict(authenticated_downloads=3,static_math_expressions=reading['math_expressions'])
 
 
@@ -290,7 +305,7 @@ def inspect_site(root, *, compact_html=False, delivery_artifacts=None):
     # Verify its integrity separately, while checking every link into it below.
     # Only authenticated frozen assets keep their original standalone interface.
     # Their reader-site entries still receive all accessibility and link checks.
-    pages={p:Page((root/p).read_text(encoding='utf-8')) for p in files if p.endswith('.html') and not p.startswith('assets/pdfjs/') and p not in {JSPACE_APP_URL, FINAL_EDITION_HTML}}
+    pages=website_pages(root, files)
     from site_metadata import verify as verify_metadata
     discovery=verify_metadata(root,pages)
     links=0;fragments=0
