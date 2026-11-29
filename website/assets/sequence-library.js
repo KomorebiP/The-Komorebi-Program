@@ -577,9 +577,14 @@ if(!legacyRoute)try{
     let workspace;
     if(root.querySelector('[data-sequence-workspace]')){
       const {mountSequenceWorkspace}=await import('./sequence-workspace-ui.mjs');workspace=await mountSequenceWorkspace({root,entries,workbench,transfers,search});
-      const workspacePanels={'library-search':'find','sequence-research-desk':'find','sh-model-panel':'inspect','uws-selected':'inspect','transfer-census':'connections','sequence-tools':'tools','sequence-sources':'evidence','sequence-proof-path':'evidence'};
-      const linkedPanel=workspacePanels[location.hash.slice(1)];
-      if(linkedPanel)workspace.show(linkedPanel);
+      function revealWorkspaceTarget(){
+        let id;try{id=decodeURIComponent(location.hash.slice(1).split('?')[0]);}catch{return;}
+        const target=document.getElementById(id);if(!target)return;
+        const pane=target.closest('[data-uws-panel]'),tool=target.closest('[data-uws-tool-panel]');
+        if(tool)workspace.tool(tool.dataset.uwsToolPanel,false);else if(pane)workspace.show(pane.dataset.uwsPanel);
+        let detail=target.closest('details');while(detail){detail.open=true;detail=detail.parentElement?.closest('details');}
+      }
+      addEventListener('hashchange',revealWorkspaceTarget);revealWorkspaceTarget();
       if(transfers?.source){const original=transfers.source;transfers.source=(entry)=>{workspace.tool('finite');return original(entry);};}
       for(const key of ['addLocal','addReference','addFamily','addCustom'])if(workbench?.[key]){const original=workbench[key];workbench[key]=(...args)=>{const result=original(...args);workspace.tool('comparison');return result;};}
     }
@@ -610,7 +615,7 @@ if(!legacyRoute)try{
     if(new URL(location.href).searchParams.has('cf-version')){
       disclosure.open=true;
     }
-    await loadCalculator();
+    if(disclosure.open)await loadCalculator();
   }
   root.dataset.libraryReady='true';
 }catch(error){const note=make('p',error.message+' Static definitions and the complete index remain available.');note.setAttribute('role','status');root.prepend(note);}
