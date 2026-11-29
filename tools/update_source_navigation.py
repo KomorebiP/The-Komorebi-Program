@@ -238,7 +238,8 @@ causal pairs modulo 900, with overlapping scopes. Coverage is 89,624/401,918 lab
 [New quadratic coverage constructions and audit](research/sequence-quadratic-coverage-2026-11-29/README.md).
 [Independent source parser audit and preserved negative controls](research/sequence-parser-audit-2026-11-29/README.md).
 [Search across the collections](https://KomorebiP.github.io/The-Komorebi-Program/sequence-library.html#library-search)
-and inspect all 41,013 rational models with exact causal certificates.
+and select any of the 41,013 archived rational models by name or identifier. Browse targets under rational, four-lane full/tail, and 16 modular scopes; inspect exact values, construct checked certificates, compare plots, and save the shared selection in notebooks.
+[Unified workspace, compact indexes and audit](research/sequence-workspace-2026-11-29/README.md).
 [Construction and independent checks](research/sequence-inspector-2026-11-28/README.md).
 
 ## Future Developments

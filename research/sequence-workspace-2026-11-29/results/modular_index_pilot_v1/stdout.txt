@@ -1,0 +1,11 @@
+{"modulus": 2, "classes": 19, "class_edges": 190, "seconds": 0.203}
+{"modulus": 3, "classes": 19, "class_edges": 190, "seconds": 0.203}
+{"modulus": 4, "classes": 154, "class_edges": 4083, "seconds": 0.547}
+{"modulus": 5, "classes": 19, "class_edges": 190, "seconds": 0.188}
+{"modulus": 7, "classes": 19, "class_edges": 190, "seconds": 0.187}
+{"modulus": 8, "classes": 427, "class_edges": 18161, "seconds": 1.235}
+{"modulus": 9, "classes": 181, "class_edges": 5694, "seconds": 0.578}
+{"modulus": 16, "classes": 790, "class_edges": 43424, "seconds": 2.609}
+{"modulus": 25, "classes": 181, "class_edges": 6721, "seconds": 0.516}
+{"modulus": 27, "classes": 501, "class_edges": 24194, "seconds": 1.39}
+{"status": "completed", "seconds": 18.219000000011874, "outputs": {"modular-membership-index.json": {"bytes": 2038115, "sha256": "698f95338382fef1c9f5682f9d3b2ba5f8478f8c66b083aca95051f79ce503d5"}, "modular-membership-audit.json": {"bytes": 102024, "sha256": "0cead484a4d836d8f445033f1d7b3c51e7212c2f675ee862a32e0caa13541241"}, "modular-index-verification.json": {"bytes": 292, "sha256": "8b24e7bc776d01e0cdf3fd7b99685dbcc1f22eb19ed24fcf7c24c905c6e4e371"}}, "verification": {"status": "PASS", "eligible_label_prime_power_assignments": 410126, "class_incidence_decisions": 1148112, "class_edges": 103037, "moduli_recounted": 16, "method": "independent monic-division class certificates; every class edge and omission; target-oriented weighted bitset counts; no Hensel replay"}}

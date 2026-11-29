@@ -1,0 +1,10 @@
+{"checked": 1, "elapsed": 0.0}
+{"checked": 5001, "elapsed": 0.35899999999674037}
+{"checked": 10001, "elapsed": 2.4679999999934807}
+{"checked": 15001, "elapsed": 3.0}
+{"checked": 20001, "elapsed": 3.2030000000086147}
+{"checked": 25001, "elapsed": 164.28099999998813}
+{"checked": 30001, "elapsed": 164.51500000001397}
+{"checked": 35001, "elapsed": 164.82800000000861}
+{"checked": 40001, "elapsed": 165.53099999998813}
+{"record_id": "UWS-01:reduced-model-audit:v2", "status": "PASS", "models": 41013, "counts": {"constant": 4311, "binary_coprime": 6543, "prime_coprime": 30159}, "degree_preserving_coprime_primes": {"65521": 30159}, "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8", "software": "SymPy 1.14.0 finite-field Euclid, independent binary gcd for characteristic two", "scope": "Coprimality over Q[x] of every pinned endpoint presentation by constants or degree-preserving finite-field gcd 1; source identity CONDITIONAL"}

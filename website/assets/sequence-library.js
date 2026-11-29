@@ -278,7 +278,7 @@ function definitionPreview(formula,label,expanded,recordedVariants=[],entry=null
 }
 
 function legacyDestination(){
-  const onSearch=root?.dataset.page==='search',onResearch=root?.dataset.page==='research';
+  const onSearch=root?.dataset.page==='search'||(root?.dataset.page==='workspace'&&!!root.querySelector('[data-sequence-workspace]')),onResearch=root?.dataset.page==='research';
   if(!onSearch&&!onResearch)return null;
   let hash='';try{hash=decodeURIComponent(location.hash.slice(1));}catch{}
   const routes={
@@ -379,6 +379,7 @@ function render(){
       proof.href='sequence-closed-forms.html#closed-theorems';
       secondary.append(proof);
     }
+    if(root.querySelector('[data-sequence-workspace]')){const select=make('button','Use in workspace');select.type='button';select.addEventListener('click',()=>root.dispatchEvent(new CustomEvent('sequence:select',{detail:{collection:'interactive',id:entry.id,record_id:'SINS-01:interactive:'+entry.id,record_sha256:entry.record_sha256}})));secondary.append(select);}
     more.append(moreSummary,secondary);li.append(more);
     if(!entry.triangle&&entry.id!=='KOM084'){const transfer=make('button','Build a transfer');transfer.type='button';transfer.addEventListener('click',()=>{if(transfers)transfers.source(entry);else{const url=new URL('sequence-transfers.html',location.href);url.searchParams.set('tr-source',entry.id);url.hash='transfers';location.href=url.href;}});secondary.append(transfer);}
     const comparisons=make('details'),summary=make('summary',entry.oeis_checked===false?'OEIS bulk comparison pending':`OEIS comparisons (${entry.match_count.toLocaleString()} ${entry.match_count===1?'match':'matches'})`);comparisons.className='sl-matches';comparisons.append(summary);
@@ -573,8 +574,14 @@ if(!legacyRoute)try{
     let search;
     if($('search'))search=setupSearch(entries,generalized.families,generalized.sources);
     if($('oeis-form'))setupReference(client);
+    let workspace;
+    if(root.querySelector('[data-sequence-workspace]')){
+      const {mountSequenceWorkspace}=await import('./sequence-workspace-ui.mjs');workspace=await mountSequenceWorkspace({root,entries,workbench,transfers,search});
+      if(transfers?.source){const original=transfers.source;transfers.source=(entry)=>{workspace.tool('finite');return original(entry);};}
+      for(const key of ['addLocal','addReference','addFamily','addCustom'])if(workbench?.[key]){const original=workbench[key];workbench[key]=(...args)=>{const result=original(...args);workspace.tool('comparison');return result;};}
+    }
     if(root.querySelector('#family-explorer-controls')||['research','workspace','connections','identify','modular'].includes(root.dataset.page)){
-      const {mountStudio}=await import('./sequence-research-studio.mjs');mountStudio({root,entries,data:generalized,referenceClient:client,workbench:workbench||handoff,transfers,search});
+      const {mountStudio}=await import('./sequence-research-studio.mjs');const tools=mountStudio({root,entries,data:generalized,referenceClient:client,workbench:workbench||handoff,transfers,search,workspace});workspace?.connect(tools);
     }
   }
   // The central Search desk and focused Closed Forms page share one

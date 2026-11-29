@@ -5,7 +5,10 @@ const {inspectPair,polynomial,LIMITS}=await import('./sequence-rational-core.mjs
 const $=s=>document.querySelector(s),label=n=>'A'+String(n).padStart(6,'0');
 const normalize=v=>/^[Aa]?[0-9]{1,6}$/.test(v.trim())?Number(v.trim().replace(/^a/i,'')):NaN;
 const json=async path=>{const r=await (globalThis.KomorebiReaderData?.fetch??fetch)(path+'?v='+version);if(!r.ok)throw Error('Data unavailable');return r.json();};
-let cohort;const shards=new Map();
+const root=$('[data-library]');let cohort,discoveryPromise;const shards=new Map();
+const discovery=()=>discoveryPromise??=json('sequence-models/discovery.json').catch(e=>{discoveryPromise=undefined;throw e;});
+const inspect=id=>{const f=$('#sh-model-form');$('#sh-model-id').value=id;f?.requestSubmit();};
+if(root){root.sequenceHub={json,index,model,discovery,inspect};root.dispatchEvent(new CustomEvent('sequence:hub-ready'));}
 async function index(){cohort??=json('sequence-federation/cohort.json').then(rows=>new Map(rows.map(r=>[r[0],r]))).catch(e=>{cohort=undefined;throw e;});return cohort;}
 async function model(id){
   const n=normalize(id);if(!Number.isFinite(n)||!(await index()).has(n))return null;
@@ -19,7 +22,7 @@ function exportLink(text,path,parent){const a=link(text,path,parent);if(globalTh
 const params=new URL(location.href).searchParams;
 const form=$('#sh-pair-form');if(form){
   form.hidden=false;const s=$('#sh-source'),t=$('#sh-target'),out=$('#sh-pair-result'),detail=node('div',undefined,out.parentNode);detail.id='sh-pair-certificate';let request=0,download;
-  form.addEventListener('submit',async ev=>{ev.preventDefault();const ticket=++request;detail.replaceChildren();if(download)URL.revokeObjectURL(download);out.textContent='Loading the exact cohort index…';
+  form.addEventListener('submit',async ev=>{ev.preventDefault();if(root?.sequenceWorkspace?.handlesPair)return;const ticket=++request;detail.replaceChildren();if(download)URL.revokeObjectURL(download);out.textContent='Loading the exact cohort index…';
     try{
       const data=await index(),a=normalize(s.value),b=normalize(t.value),x=data.get(a),y=data.get(b);if(ticket!==request)return;
       if(!x||!y){out.textContent='At least one label is outside this 41,013-model rational cohort. The wider coverage census is a different population.';return;}
@@ -43,7 +46,8 @@ const mf=$('#sh-model-form');if(mf){
       status.textContent=r.id+' · archived offset '+r.offset+' · numerator valuation '+(r.valuation===null?'infinity (zero)':r.valuation)+' · source identity CONDITIONAL.';
       node('pre','P(x) = '+polynomial(r.p)+'\nQ(x) = '+polynomial(r.q),out);node('p','F(x)=P(x)/Q(x). Polynomial powers start at local k=0. The source sequence index is '+r.offset+'+k. Integer coefficient strings are preserved exactly; long displays are abbreviated.',out);
       const bucket=String(Math.floor(Number(r.id.slice(1))/10000)).padStart(2,'0');link('Read the static model record','sequence-models/'+bucket+'.html#'+r.id,out);node('span',' · ',out);exportLink('Full P/Q coefficient JSON','sequence-models/data/'+bucket+'.json',out);node('span',' · ',out);link('Link to this model','?model='+r.id+'#sh-model-panel',out);
-      for(const [text,field] of [['Use as source','#sh-source'],['Use as target','#sh-target']]){const button=node('button',text,out);button.type='button';button.addEventListener('click',()=>{$(field).value=r.id;$(field).focus();});}
+      for(const [text,field] of [['Use as source','#sh-source'],['Use as target','#sh-target']]){const button=node('button',text,out);button.type='button';button.addEventListener('click',()=>{if(root?.sequenceWorkspace){root.dispatchEvent(new CustomEvent('sequence:use-model',{detail:{role:field==='#sh-source'?'source':'target',id:r.id}}));}else{$(field).value=r.id;$(field).focus();}});}
+      root?.dispatchEvent(new CustomEvent('sequence:model-selected',{detail:{id:r.id}}));
     }catch{if(ticket===request)status.textContent='The model could not be loaded. Retry or use the static directory.';}
   });
   if(params.has('model')){$('#sh-model-id').value=params.get('model');if(mf.checkValidity())mf.requestSubmit();}
@@ -51,14 +55,14 @@ const mf=$('#sh-model-form');if(mf){
 const finder=$('#sh-find-form');if(finder){
   finder.hidden=false;let records,pending=0,hits=[],shown=0;const out=$('#sh-find-results'),status=$('#sh-find-status'),more=$('#sh-find-more');
   const names={interactive:'Interactive record',generalized:'Generalized family',graph:'Graph / array formula',coverage:'Coverage admission',rational:'Rational model'};
-  function show(){const until=Math.min(shown+50,hits.length);for(const r of hits.slice(shown,until)){const p=node('p',undefined,out);node('strong',names[r.collection]+' · '+r.id+' ',p);link(r.title,r.url,p);}shown=until;more.hidden=shown>=hits.length;more.textContent='Show 50 more ('+shown+' of '+hits.length+')';}
+  function show(){const until=Math.min(shown+50,hits.length);for(const r of hits.slice(shown,until)){const p=node('p',undefined,out);p.dataset.recordId=r.record_id;node('strong',names[r.collection]+' · '+r.id+' ',p);link(r.title,r.url,p);if(root?.querySelector('[data-sequence-workspace]')){const actions=node('span',undefined,p);actions.className='uws-result-actions';const b=node('button','Use in workspace',actions);b.type='button';b.addEventListener('click',()=>root.dispatchEvent(new CustomEvent('sequence:select',{detail:r})));}}shown=until;more.hidden=shown>=hits.length;more.textContent='Show 50 more ('+shown+' of '+hits.length+')';}
   finder.addEventListener('submit',async ev=>{ev.preventDefault();const ticket=++pending;status.textContent='Loading collection indexes…';out.replaceChildren();more.hidden=true;
-    try{records??=json('sequence-models/discovery.json').catch(e=>{records=undefined;throw e;});const data=await records;if(ticket!==pending)return;
+    try{records??=discovery();const data=await records;if(ticket!==pending)return;
       const query=$('#sh-find-query').value.trim().toLowerCase(),scope=$('#sh-find-scope').value,words=query.split(/\s+/).filter(Boolean);
-      hits=data.records.filter(r=>(!scope||r.collection===scope)&&words.every(w=>(r.id+' '+r.title+' '+r.text).toLowerCase().includes(w)));
+      hits=data.records.filter(r=>(!scope||r.collection===scope)&&(/^a\d{6}$/.test(query)?r.id.toLowerCase()===query:words.every(w=>(r.id+' '+r.title+' '+r.text).toLowerCase().includes(w))));
       hits.sort((a,b)=>(b.id.toLowerCase()===query)-(a.id.toLowerCase()===query)||a.collection.localeCompare(b.collection)||a.id.localeCompare(b.id));shown=0;
       const counts={};for(const r of hits)counts[r.collection]=(counts[r.collection]||0)+1;
-      status.textContent=(hits.length?'Matching records: '+Object.entries(counts).map(([k,n])=>names[k]+' '+n.toLocaleString()).join('; '):'No matching records in these indexed collections.')+'. Rational models have no name/topic index; use their A-number. Results are shown 50 at a time.';show();
+      status.textContent=(hits.length?'Matching records: '+Object.entries(counts).map(([k,n])=>names[k]+' '+n.toLocaleString()).join('; '):'No matching records in these indexed collections.')+'. Archived rational names are indexed separately; P/Q source identities remain CONDITIONAL. Results are shown 50 at a time.';show();
     }catch{if(ticket===pending)status.textContent='The combined index could not be loaded. Retry or use the collection directories below.';}
   });more.addEventListener('click',show);
   if(params.has('find')){$('#sh-find-query').value=params.get('find');finder.requestSubmit();}
