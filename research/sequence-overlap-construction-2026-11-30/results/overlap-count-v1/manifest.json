@@ -1,0 +1,131 @@
+{
+  "schema_version": 2,
+  "claim_id": "SOV01:count",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "<user>\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-B",
+    "<project>\\workspaces\\continuation_10_overlap_construction\\src\\overlap.py",
+    "--inputs",
+    "<project>\\publication\\research\\sequence-workspace-2026-11-29\\data",
+    "--output",
+    "<project>\\workspaces\\continuation_10_overlap_construction\\results\\overlap-count-v1\\table.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.14"
+      }
+    ],
+    "hardware": "Windows-11-10.0.26300-SP0"
+  },
+  "mathematics": {
+    "assertion_tested": "Exact C, F and T intersections with each of the sixteen modular endpoint predicates on all ordered nonself archived model-label pairs",
+    "coefficient_domain": "Q for C/F/T; Z/m for modular predicates; integer bitset incidence counts",
+    "conventions": "Aligned local index zero; full causal branch in both unions; same labels remain distinct; excluded modular endpoints absent",
+    "inputs": [
+      "41013 pinned archived rational model labels",
+      "UWS-01 completely checked lane and modular indexes"
+    ],
+    "bounds": {
+      "labels": 41013,
+      "moduli": 16,
+      "exclude_self": true
+    },
+    "non_claims": [
+      "No sum across moduli",
+      "Typed endpoint union is not exact integer equality",
+      "No new formula or OEIS coverage count",
+      "Source identity CONDITIONAL"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-29T23:28:00.931776+00:00",
+    "runtime_seconds": 0.234,
+    "exit_status": 1,
+    "status": "failed",
+    "timeout_seconds": 180.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [
+      "workspaces/continuation_10_overlap_construction/results/overlap-count-v1/table.json"
+    ],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "workspaces/continuation_10_overlap_construction/src/overlap.py",
+    "publication/research/sequence-workspace-2026-11-29/data/lane-index.json",
+    "publication/research/sequence-workspace-2026-11-29/data/modular-membership-index.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "workspaces/continuation_10_overlap_construction/src/overlap.py",
+      "sha256": "1af7152bc508a30350134270fc5df96964105ec8fa30c999ef6cffdd8f4065c6",
+      "sha256_after": "1af7152bc508a30350134270fc5df96964105ec8fa30c999ef6cffdd8f4065c6"
+    },
+    {
+      "path": "publication/research/sequence-workspace-2026-11-29/data/lane-index.json",
+      "sha256": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7",
+      "sha256_after": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7"
+    },
+    {
+      "path": "publication/research/sequence-workspace-2026-11-29/data/modular-membership-index.json",
+      "sha256": "698f95338382fef1c9f5682f9d3b2ba5f8478f8c66b083aca95051f79ce503d5",
+      "sha256_after": "698f95338382fef1c9f5682f9d3b2ba5f8478f8c66b083aca95051f79ce503d5"
+    }
+  ],
+  "output_directory": "workspaces/continuation_10_overlap_construction/results/overlap-count-v1",
+  "declared_results": [
+    "workspaces/continuation_10_overlap_construction/results/overlap-count-v1/table.json"
+  ],
+  "outputs": [
+    {
+      "path": "workspaces/continuation_10_overlap_construction/results/overlap-count-v1/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_10_overlap_construction/results/overlap-count-v1/stderr.txt",
+      "sha256": "3728475943cb7db39eebc597f15a9d724412c31a4b586d0f734b781a8da4f723",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": false
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": false
+    }
+  ],
+  "result": "Run failed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "Declared results were not produced: workspaces/continuation_10_overlap_construction/results/overlap-count-v1/table.json"
+  ]
+}

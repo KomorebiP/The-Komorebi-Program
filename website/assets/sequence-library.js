@@ -577,6 +577,7 @@ if(!legacyRoute)try{
     let workspace;
     if(root.querySelector('[data-sequence-workspace]')){
       const {mountSequenceWorkspace}=await import('./sequence-workspace-ui.mjs');workspace=await mountSequenceWorkspace({root,entries,workbench,transfers,search});
+      const {mountOverlapJourneys}=await import('./sequence-overlap-ui.mjs');mountOverlapJourneys(root);
       function revealWorkspaceTarget(){
         let id;try{id=decodeURIComponent(location.hash.slice(1).split('?')[0]);}catch{return;}
         const target=document.getElementById(id);if(!target)return;

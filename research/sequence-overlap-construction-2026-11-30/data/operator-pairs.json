@@ -1,0 +1,70 @@
+{
+  "record_id": "SOV01:operator-pilot-selection:v1",
+  "positive_candidates": [
+    [
+      35,
+      69476
+    ],
+    [
+      45,
+      32
+    ],
+    [
+      71,
+      12
+    ],
+    [
+      73,
+      213
+    ],
+    [
+      78,
+      288
+    ],
+    [
+      96,
+      12
+    ],
+    [
+      100,
+      32
+    ],
+    [
+      129,
+      1333
+    ],
+    [
+      212,
+      12
+    ],
+    [
+      225,
+      12
+    ],
+    [
+      247,
+      12
+    ],
+    [
+      253,
+      79
+    ]
+  ],
+  "bounded_negative_controls": [
+    [
+      4,
+      96472
+    ],
+    [
+      45,
+      69476
+    ],
+    [
+      35,
+      361613
+    ]
+  ],
+  "selection": "12 deterministic low-degree full-packet-positive, causal-negative candidates, plus 3 modular-positive/rational-union-negative controls; not representative coverage",
+  "max_shift": 3,
+  "max_degree": 3
+}
