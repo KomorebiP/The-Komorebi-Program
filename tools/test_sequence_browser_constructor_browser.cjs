@@ -64,6 +64,14 @@ async function certificate(page,name){
   downloads.push({file:name,bytes:raw.length,sha256:crypto.createHash('sha256').update(raw).digest('hex'),mode:value.mode,source:value.source.archive_id,target:value.target.archive_id});
   return {value,filename};
 }
+async function selectionLink(page){
+  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('clipboard denied for acceptance');}}}));
+  const options=page.locator('.uws-workspace-options');if(!await options.evaluate(el=>el.open))await options.locator(':scope>summary').click();
+  await page.click('#uws-share');await page.locator('#uws-link-wrap').waitFor({state:'visible'});
+  const href=await page.inputValue('#uws-link'),url=new URL(href);
+  assert.equal(url.search,'');assert.match(url.hash,/^#workspace\?/);
+  return {href,state:JSON.parse(new URLSearchParams(url.hash.split('?').slice(1).join('?')).get('workspace'))};
+}
 async function checkFit(page,width){
   await page.setViewportSize({width,height:1000});await settled(page);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'horizontal page overflow at '+width);
@@ -137,6 +145,41 @@ async function fakeWorkerPage(browser,body){
     assert.equal(await page.locator('#sbc01-export').isVisible(),true);
     checks.push('valid certificate import checks raw bindings then restores its pair and constructor family');
 
+    // These two regressions deliberately keep the same constructor family.
+    // Neither SBC action may rely on a scope change to synchronize UWS state.
+    const fixtureURL=new URL('sequence-constructor/certificates/A000035-A000290-full.json',base).href;
+    const fixtureResponse=await context.request.get(fixtureURL);assert.equal(fixtureResponse.ok(),true,'second checked full certificate unavailable');
+    const fixtureRaw=await fixtureResponse.body(),otherFull=JSON.parse(fixtureRaw.toString('utf8'));
+    assert.equal(otherFull.schema,'SBC01-operator-v1');assert.equal(otherFull.mode,'full');assert.equal(otherFull.source.archive_id,35);assert.equal(otherFull.target.archive_id,290);
+    const fixturePath=path.join(out,'checked-full-A000035-A000290.json');fs.writeFileSync(fixturePath,fixtureRaw);
+    downloads.push({file:path.basename(fixturePath),bytes:fixtureRaw.length,sha256:crypto.createHash('sha256').update(fixtureRaw).digest('hex'),mode:otherFull.mode,source:35,target:290,via:'static checked fixture',url:fixtureURL});
+    const integrationFailures=[];report.integrationCases=[];
+    async function recordIntegration(name,a,b,requireClassification){
+      if(requireClassification)await page.waitForFunction(prefix=>document.querySelector('#sh-pair-result').textContent.startsWith(prefix),label(a)+' → '+label(b)+':',{timeout:5000}).catch(()=>{});
+      const snapshot=await page.evaluate(()=>document.querySelector('[data-library]').sequenceWorkspace.snapshot());
+      const linked=await selectionLink(page),classification=await page.locator('#sh-pair-result').textContent();
+      const failures=[];
+      for(const [channel,value]of [['snapshot',snapshot],['shared fragment',linked.state]]){
+        if(value.source?.id!==label(a)||value.target?.id!==label(b)||value.grammar!=='full')failures.push(channel+' retained '+JSON.stringify({source:value.source?.id,target:value.target?.id,grammar:value.grammar}));
+      }
+      if(requireClassification&&!classification.startsWith(label(a)+' → '+label(b)+':'))failures.push('classification retained '+classification);
+      report.integrationCases.push({name,status:failures.length?'FAIL':'PASS',dom:{source:await page.inputValue('#sh-source'),target:await page.inputValue('#sh-target'),family:await page.inputValue('#sbc01-mode')},snapshot:{source:snapshot.source?.id,target:snapshot.target?.id,grammar:snapshot.grammar},shared:{source:linked.state.source?.id,target:linked.state.target?.id,grammar:linked.state.grammar},classification,failures});
+      if(failures.length)integrationFailures.push({name,failures});else checks.push(name);
+    }
+    await page.fill('#sh-source','A000079');await page.fill('#sh-target','A000045');
+    assert.equal(await page.inputValue('#sbc01-mode'),'full');assert.equal(await page.inputValue('#uws-grammar'),'full');
+    // No Check connection submission or family-selection event occurs here.
+    await construct(page,'unavailable');
+    await recordIntegration('same-family SBC attempt synchronizes raw pair edits into workspace snapshot and share',79,45,false);
+
+    // Establish a different, coherent UWS pair first, then import without a
+    // family change. Accepted import must refresh both state and classification.
+    await pair(page,79,45,'full');
+    await page.locator('#sbc01-import').setInputFiles(fixturePath);await terminal(page,'verified');
+    assert.equal(await page.inputValue('#sh-source'),'A000035');assert.equal(await page.inputValue('#sh-target'),'A000290');
+    await recordIntegration('same-family full import synchronizes workspace snapshot share and classification',35,290,true);
+    assert.deepEqual(integrationFailures,[],'SBC selected-pair integration must not depend on a scope change');
+
     await pair(page,35,338,'tail');await construct(page);
     assert.match(await page.locator('#sbc01-result').textContent(),/finite DATA term vanishes/);
     assert.match(await page.locator('#sbc01-result').textContent(),/exact local cutoff/);
@@ -154,12 +197,7 @@ async function fakeWorkerPage(browser,body){
 
     // Restore a populated tail result to test formula and certificate layout.
     await page.locator('#sbc01-import').setInputFiles(tail.filename);await terminal(page,'verified');
-    await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('clipboard denied for acceptance');}}}));
-    const options=page.locator('.uws-workspace-options');if(!await options.evaluate(el=>el.open))await options.locator(':scope>summary').click();
-    await page.click('#uws-share');await page.locator('#uws-link-wrap').waitFor({state:'visible'});
-    const shared=await page.inputValue('#uws-link'),url=new URL(shared);
-    assert.equal(url.search,'');assert.match(url.hash,/^#workspace\?/);
-    const saved=JSON.parse(new URLSearchParams(url.hash.split('?').slice(1).join('?')).get('workspace'));
+    const {href:shared,state:saved}=await selectionLink(page);
     assert.equal(saved.source.id,'A000035');assert.equal(saved.target.id,'A000338');assert.equal(saved.grammar,'tail');
     const restored=await context.newPage();listen(restored);let autoWorkers=0;
     restored.on('request',request=>{if(/\/sequence-constructor-worker\.mjs(?:\?|$)/.test(request.url()))autoWorkers++;});
