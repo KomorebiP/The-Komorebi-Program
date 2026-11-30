@@ -2,7 +2,7 @@
 import {storedFormulas} from './sequence-formula-blocks.mjs';
 const aid=value=>typeof value==='string'&&/^A\d{6}$/.test(value);
 export function associatedLabels(record){
-  const declared=Array.isArray(record.oeis)?record.oeis:[record.oeis];
+  const declared=Array.isArray(record.oeis)?[...record.oeis]:[record.oeis];
   if(['rational','coverage','archive'].includes(record.collection)&&aid(record.id))declared.push(record.id);
   return [...new Set(declared.filter(aid))];
 }

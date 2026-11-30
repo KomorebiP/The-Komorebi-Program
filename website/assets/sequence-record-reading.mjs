@@ -1,0 +1,32 @@
+/* Presentation of fixed models and declared relationships. Komorebi P. */
+import {associatedLabels} from './sequence-formula-library.mjs';
+const integer=/^-?(?:0|[1-9][0-9]*)$/;
+export function modelReading(model){
+  const valid=p=>Array.isArray(p)&&p.length>0&&p.length<=25000&&p.every(c=>typeof c==='string'&&integer.test(c)&&c.replace('-','').length<=1024);
+  if(!model||!valid(model.p)||!valid(model.q)||BigInt(model.q[0])===0n||!Number.isSafeInteger(model.offset))throw Error('Invalid archived rational model.');
+  const degree=p=>{let d=p.length-1;while(d>0&&BigInt(p[d])===0n)d--;return d;};
+  const d=degree(model.q),start=Math.max(d,degree(model.p)+1),terms=[];
+  for(let j=1;j<=d;j++)if(BigInt(model.q[j]))terms.push({lag:j,coefficient:String(-BigInt(model.q[j]))});
+  function poly(p,symbol,tex=false){
+    const nonzero=p.flatMap((c,j)=>BigInt(c)?[{c:BigInt(c),j}]:[]);
+    if(nonzero.length>64||nonzero.some(t=>String(t.c).length>128))return {text:symbol+'(x)',explicit:false};
+    const text=nonzero.map(({c,j},i)=>{const negative=c<0n,a=negative?-c:c,coefficient=j>0&&a===1n?'':String(a),power=j===0?'':j===1?'x':tex?'x^{'+j+'}':'x^'+j;return (i?(negative?' - ':' + '):(negative?'-':''))+coefficient+(coefficient&&power?(tex?'\\,':'*'):'')+power;}).join('')||'0';
+    return {text,explicit:true};
+  }
+  const p=poly(model.p,'P'),q=poly(model.q,'Q'),pt=poly(model.p,'P',true),qt=poly(model.q,'Q',true);
+  const rhs=terms.length<=12?terms.map(({lag,coefficient},i)=>{const c=BigInt(coefficient),a=c<0n?-c:c;return (i?(c<0n?' - ':' + '):(c<0n?'-':''))+(a===1n?'':String(a)+'*')+'b(k-'+lag+')';}).join('')||'0':'-sum(j=1..'+d+') q_j*b(k-j)';
+  const left=model.q[0]==='1'?'b(k)':model.q[0]+'*b(k)';
+  const rhsTeX=terms.length<=12?terms.map(({lag,coefficient},i)=>{const c=BigInt(coefficient),a=c<0n?-c:c;return (i?(c<0n?' - ':' + '):(c<0n?'-':''))+(a===1n?'':String(a)+'\\,')+'b(k-'+lag+')';}).join('')||'0':'-\\sum_{j=1}^{'+d+'}q_j b(k-j)';
+  return {id:model.id,offset:model.offset,denominator_degree:d,homogeneous_start:start,recurrence_terms:terms,
+    source_identity:'CONDITIONAL',explicit_polynomials:p.explicit&&q.explicit,
+    formulas:[
+      {id:'SRO-01:ogf',title:'Ordinary generating function',expression:'B(x) = ('+p.text+')/('+q.text+')',latex:'B(x)=\\frac{'+pt.text+'}{'+qt.text+'}',note:'B(x) = sum(k>=0) b(k)*x^k, with b(k) = a('+model.offset+'+k). This is the archived fixed model over Q, regular at x=0.'},
+      {id:'SRO-01:coefficients',title:'Coefficient formula',expression:'b(k) = [x^k] ('+p.text+')/('+q.text+'), k >= 0',latex:'b(k)=[x^k]\\frac{'+pt.text+'}{'+qt.text+'},\\qquad k\\geq0',note:'The coefficient index k starts at zero; the archived sequence index is '+model.offset+'+k.'},
+      {id:'SRO-01:recurrence',title:'Recurrence from the generating function',expression:left+' = '+rhs+', k >= '+start,latex:(model.q[0]==='1'?'':model.q[0]+'\\,')+'b(k)='+rhsTeX+',\\qquad k\\geq'+start,note:'Here Q(x) = sum(j=0..'+d+') q_j*x^j. At every earlier local index k>=0, q_0*b(k) = p_k - sum(j=1..min('+d+',k)) q_j*b(k-j), with p_k=0 beyond P. Initial values come from this same model.'}
+    ]};
+}
+export function recordRelations(record,library,network){
+  const own=library.find(r=>r.record_id===record.record_id),labels=associatedLabels({...record,oeis:own?.oeis??record.oeis}),wanted=new Set(labels);
+  const edges=(network?.edges||[]).filter(e=>wanted.has(e.target)||(e.inputs||[]).some(id=>wanted.has(id)));
+  return {labels,records:library.filter(r=>r.record_id===record.record_id||r.oeis.some(id=>wanted.has(id))),edges};
+}

@@ -82,7 +82,7 @@ async function visit(page,name,kind){
       await ready(page);
       assert.equal(await page.locator('#sl-results>li').count(),1);
       const recorded=await page.evaluate(async()=>{
-        const response=await fetch(new URL('assets/sequence-library-data.json',location.href));
+        const response=await (globalThis.KomorebiReaderData?.fetch??fetch)(new URL('assets/sequence-library-data.json',location.href));
         if(!response.ok)throw Error('Could not read exact formula fixture');
         const data=await response.json();
         return data.entries.find(item=>item.id==='KFOR-P-03-02');
@@ -217,7 +217,7 @@ async function visit(page,name,kind){
         await ratioPanel.locator('summary').click();
         await ratioPanel.locator('tbody tr').first().waitFor({state:'attached',timeout:30000});
         const rationalResponse=await page.evaluate(async()=>{
-          const result=await fetch(new URL('assets/sequence-library-data.json',location.href));
+          const result=await (globalThis.KomorebiReaderData?.fetch??fetch)(new URL('assets/sequence-library-data.json',location.href));
           const data=await result.json();
           return data.entries.find(x=>x.id==='KFOR-C-03-01-02-num');
         });
@@ -678,7 +678,7 @@ async function visit(page,name,kind){
     assert.equal(await page.locator('#transfers').count(),1);assert.match(await page.locator('#transfers').textContent(),/finite|window/i);
     for(const route of ['sequence-transfers.html','sequence-research.html','sequence-connections.html','sequence-identify.html','sequence-modular.html','sequence-compare.html','sequence-oeis.html']){
       await page.goto(href(route));assert.equal(await page.locator('#sequence-route-target').count(),1);
-      await page.locator('#sequence-route-target').click();assert.equal(await page.locator('[data-sequence-workspace]').count(),1);
+      await page.locator('#sequence-route-target').click();await page.locator('[data-sequence-workspace]').waitFor({state:'attached',timeout:90000});assert.equal(await page.locator('[data-sequence-workspace]').count(),1);
       assert.equal(await page.locator('#transfers .sr-transfer-example').count(),1);
       assert.equal(await page.locator('#research-families .sl-research-group ul a').count(),9);
     }
