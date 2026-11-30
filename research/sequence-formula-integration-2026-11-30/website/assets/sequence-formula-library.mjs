@@ -1,0 +1,26 @@
+/* Maintained records and explicit associations, never inferred identities. Komorebi P. */
+import {storedFormulas} from './sequence-formula-blocks.mjs';
+const aid=value=>typeof value==='string'&&/^A\d{6}$/.test(value);
+export function associatedLabels(record){
+  const declared=Array.isArray(record.oeis)?record.oeis:[record.oeis];
+  if(['rational','coverage','archive'].includes(record.collection)&&aid(record.id))declared.push(record.id);
+  return [...new Set(declared.filter(aid))];
+}
+export function formulaLibrary(entries,records){
+  const interactive=new Map(entries.map(e=>[e.id,e]));
+  return records.flatMap(r=>{
+    const entry=r.collection==='interactive'?interactive.get(r.id):r.reading;
+    if(!entry)return [];
+    const formulas=storedFormulas(entry);if(!formulas.length)return [];
+    return [{...r,formulas,oeis:associatedLabels({...r,oeis:r.oeis??entry.oeis}),status:entry.status||'See the maintained record for assumptions and evidence.'}];
+  });
+}
+export function relatedFormulas(library,labels,exclude){
+  const wanted=new Set(labels);return library.filter(r=>r.record_id!==exclude&&r.oeis.some(id=>wanted.has(id)));
+}
+export function searchFormulas(library,query){
+  if(typeof query!=='string'||query.length>200)throw Error('Use up to 200 characters.');
+  const value=query.trim(),label=/^[Aa]?\d{1,6}$/.test(value)?'A'+String(Number(value.replace(/^a/i,''))).padStart(6,'0'):null;
+  const words=value.toLowerCase().split(/\s+/).filter(Boolean);
+  return library.filter(r=>label?r.oeis.includes(label):words.every(w=>[r.id,r.title,...r.formulas.flatMap(f=>[f.title,f.expression,f.note,f.kind])].join(' ').toLowerCase().includes(w)));
+}

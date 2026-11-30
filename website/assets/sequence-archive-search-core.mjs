@@ -1,11 +1,14 @@
 /* Bounded literal-source search; lexical tags are not semantic classifications. Komorebi P. */
 import {normalizeArchiveId} from './sequence-archive-text-core.mjs';
+import {formulaBlocks} from './sequence-formula-blocks.mjs';
 export const NOTATION_NAMES=['ordinary_gf','exponential_gf','dirichlet_gf','coefficient_extraction','recurrence','summation','product','factorial','binomial_multinomial','hypergeometric_pochhammer','modular_arithmetic','floor_ceiling','divisor_arithmetic','polynomial','radical_algebraic','exp_log','trigonometric','special_function','matrix_determinant','continued_fraction','transform_convolution','piecewise','asymptotic','differential','cross_reference','explicit_index_formula'];
 export function archiveFilters(value={}){
-  const field=value.field??'all',notation=value.notation??'',bucket=value.bucket??'';
+  const field=value.field??'all',notation=value.notation??'',bucket=value.bucket??'',unit=value.unit??'lines';
   if(!['all','name','formula'].includes(field)||!(notation===''||Number.isInteger(notation)&&notation>=0&&notation<NOTATION_NAMES.length)||!(bucket===''||Number.isInteger(bucket)&&bucket>=0&&bucket<=40))throw Error('Choose a supported archive field, lexical tag and A-number range.');
-  return {field,notation,bucket};
+  if(!['lines','blocks'].includes(unit))throw Error('Choose connected blocks or physical source lines.');
+  return {field,notation,bucket,...(unit==='blocks'?{unit}: {})};
 }
+export const archiveUnits=(record,plan)=>plan.filters.unit==='blocks'?formulaBlocks(record.formulas):record.formulas;
 export function archivePlan(manifest,query,filters={}){
   if(typeof query!=='string'||query.length>200)throw Error('Use up to 200 characters of literal text.');
   filters=archiveFilters(filters);query=query.trim();

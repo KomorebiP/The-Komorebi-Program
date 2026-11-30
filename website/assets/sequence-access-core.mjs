@@ -19,10 +19,11 @@ export function workspaceState(value={}){
   if(union)result.grammar=value.grammar;if(extended)result.panel=value.panel;result.toolsEnabled=value.toolsEnabled??(result.panel==='tools');
   if(selected?.collection==='archive'&&result.panel==='inspect')result.panel='formulas';
   if(result.panel==='find'&&mode==='archive')result.panel='formulas';
-  result.selected=selected;result.searchMode=mode;result.records=records.map(descriptor);result.archive=archiveFilters(value.archive);
+  result.selected=selected;result.searchMode=mode;result.records=records.map(descriptor);result.archive=archiveFilters(value.archive??{unit:'blocks'});
   result.sequenceQuery=value.sequenceQuery??(mode==='archive'?'':result.query);result.archiveQuery=value.archiveQuery??(mode==='archive'?result.query:'');result.sequenceSearchMode=value.sequenceSearchMode??(mode==='advanced'?'advanced':'all');
   if(typeof result.sequenceQuery!=='string'||result.sequenceQuery.length>20000||typeof result.archiveQuery!=='string'||result.archiveQuery.length>200||!['all','advanced'].includes(result.sequenceSearchMode))throw Error('Invalid saved Sequence or Formulas search.');
   result.targetFilter=value.targetFilter??'';if(typeof result.targetFilter!=='string'||result.targetFilter.length>200)throw Error('Use up to 200 characters for the saved target filter.');
+  result.formulaQuery=value.formulaQuery??'';if(typeof result.formulaQuery!=='string'||result.formulaQuery.length>200)throw Error('Use up to 200 characters for the saved library formula query.');
   if(result.records.some(r=>!r)||new Set(result.records.map(r=>r.record_id)).size!==result.records.length)throw Error('Working-set records must have distinct typed identifiers.');
   return result;
 }

@@ -1,0 +1,217 @@
+{
+  "record_id": "SRD-02:source-partition-replay",
+  "status": "PASS",
+  "evidence": "COMPUTATIONAL",
+  "lines": 547653,
+  "labels": 193545,
+  "blocks": 443375,
+  "expression_segments": 414006,
+  "shards": [
+    {
+      "bucket": 0,
+      "blocks": 25887,
+      "boundaries_sha256": "b6be10e1e8d44423be91ee6bac6dd3b5b7b86ddf01468243ee785eaa588df72c"
+    },
+    {
+      "bucket": 1,
+      "blocks": 9329,
+      "boundaries_sha256": "8f13fbef06865d746fe76eae0a6ed77ed9ffd3bd07f2bf2cc6dc5a5e07b532ef"
+    },
+    {
+      "bucket": 2,
+      "blocks": 10935,
+      "boundaries_sha256": "c62b4190be65080a2a52d686cbebb884a45967f53c0df67f3021f13ef3640284"
+    },
+    {
+      "bucket": 3,
+      "blocks": 8619,
+      "boundaries_sha256": "8c2eca3c5b8d2ea54a5e6919e076e8f28727bea23160a09216f1c1a5092c8e6c"
+    },
+    {
+      "bucket": 4,
+      "blocks": 8720,
+      "boundaries_sha256": "6c246e221a89463de171f39fc1d8e29ae29a098cb99f206ab611af7b0b52cb00"
+    },
+    {
+      "bucket": 5,
+      "blocks": 13494,
+      "boundaries_sha256": "78e001621bd9fe7543ab6a4f19c93267c473f60bd5276ea9723f2df56aa1e397"
+    },
+    {
+      "bucket": 6,
+      "blocks": 9842,
+      "boundaries_sha256": "d57b2ac840e417ffd2bd4952beae374f4b62f98968b607a5c0ad967df567b60f"
+    },
+    {
+      "bucket": 7,
+      "blocks": 9640,
+      "boundaries_sha256": "f7a503b4c76d670778170e8b354371f1c7a971b64912d3d8817c01c3520f7ab5"
+    },
+    {
+      "bucket": 8,
+      "blocks": 11311,
+      "boundaries_sha256": "c42878df0db1ca2519d55a296631d5fd071f71a5ef914589200caeb737fce5d6"
+    },
+    {
+      "bucket": 9,
+      "blocks": 11608,
+      "boundaries_sha256": "301e5e246b0e44afc557c8cbb2256d79a1cc93d5d67f1b69cad271295486ac6c"
+    },
+    {
+      "bucket": 10,
+      "blocks": 10632,
+      "boundaries_sha256": "80530dfc34df176d4d0d7abec30a3f46cc9c9cf322fcc201d05ef789cb69e753"
+    },
+    {
+      "bucket": 11,
+      "blocks": 10265,
+      "boundaries_sha256": "29521c5fa871e24866d04530b949ddd9a5612b7de6ad3793df46cb7ff078c358"
+    },
+    {
+      "bucket": 12,
+      "blocks": 10685,
+      "boundaries_sha256": "e69d0d9d253a1f559c30a35a6fdd316bcf8962dce1dbb6a0c73b8215da51b277"
+    },
+    {
+      "bucket": 13,
+      "blocks": 11753,
+      "boundaries_sha256": "61ec079f01c5f41e86ddfaf4c4ea735403cbd6c49ff4651bcad4f697aa3d1cd7"
+    },
+    {
+      "bucket": 14,
+      "blocks": 7916,
+      "boundaries_sha256": "2d154220425d7967eddd7e1a396187f43a72aab54f54c312600eec8671af055e"
+    },
+    {
+      "bucket": 15,
+      "blocks": 9604,
+      "boundaries_sha256": "2fa069f4c294d2e1239a9bcb4384ef6a8af5dfe7cfbe9ee59b79ac8da6ee12b3"
+    },
+    {
+      "bucket": 16,
+      "blocks": 11813,
+      "boundaries_sha256": "8f2a56caf479faacf6d78a6506ff70e925f65bc386915c5336443273da4038bc"
+    },
+    {
+      "bucket": 17,
+      "blocks": 9867,
+      "boundaries_sha256": "4bd1491a34c8d3d51347fc762beb39b573853b31261e44a5d6636d9b44b28e8b"
+    },
+    {
+      "bucket": 18,
+      "blocks": 10498,
+      "boundaries_sha256": "3872d94724311182e9e7764a61adcb4054882c74d0a9965d3a4ef867d827daae"
+    },
+    {
+      "bucket": 19,
+      "blocks": 8520,
+      "boundaries_sha256": "22bbfcac0884c73fc6446533307087384f247b85700f703267fcad10f787afa4"
+    },
+    {
+      "bucket": 20,
+      "blocks": 8702,
+      "boundaries_sha256": "654a48a603e6a718bca4d7f85f2a60064bff8659d30966c3205f94b8f405b1bb"
+    },
+    {
+      "bucket": 21,
+      "blocks": 10435,
+      "boundaries_sha256": "d9576655259d7b5170b882f2700541859178adf5316024679bd125d10b6673bb"
+    },
+    {
+      "bucket": 22,
+      "blocks": 10296,
+      "boundaries_sha256": "1e8cea2d3117d0441d621c7a3ddebfa4c798bbcd030f4f70d8ddf36e2f08d72b"
+    },
+    {
+      "bucket": 23,
+      "blocks": 9905,
+      "boundaries_sha256": "0e671af6ab99fc3e1b2b8e8c3c8eaa7dce375d1b5734e63c889a52eacda55306"
+    },
+    {
+      "bucket": 24,
+      "blocks": 10861,
+      "boundaries_sha256": "a92fac3bc74d9b54fb905cd86bb6c98d08f4ae539824fbb2ff7af654b59d97e2"
+    },
+    {
+      "bucket": 25,
+      "blocks": 13807,
+      "boundaries_sha256": "829b67c16b24d83ece12f6265ebcd67049c9af22acd441460082b5ad24f1e69d"
+    },
+    {
+      "bucket": 26,
+      "blocks": 11732,
+      "boundaries_sha256": "93de37cdab4f9ffe2be358c28aa2052ea7fc69ec41d93b8b782ab3c18f5de0c4"
+    },
+    {
+      "bucket": 27,
+      "blocks": 10496,
+      "boundaries_sha256": "6b4544b004e5aa3d49dadc2ae4d5a8395320bb4374aaf921b8c0ae2737e134ac"
+    },
+    {
+      "bucket": 28,
+      "blocks": 8688,
+      "boundaries_sha256": "f24b3d514143cccd2b5fa1ccfd9cbc3d3e49335e96337eadb455ca40882e3fd4"
+    },
+    {
+      "bucket": 29,
+      "blocks": 11128,
+      "boundaries_sha256": "34311eeccce665918e46c4f9b5cdfc11f3d98d0e7ae656d38d979fd9b88c295e"
+    },
+    {
+      "bucket": 30,
+      "blocks": 11092,
+      "boundaries_sha256": "fa1d212e91be037a14be55a3d27daf72831a06cad7ea384d0ab80adf47b8418f"
+    },
+    {
+      "bucket": 31,
+      "blocks": 4670,
+      "boundaries_sha256": "6be6827ea68b4233fb4843adb2572beebe102acc2cedb020303ac66052936e0d"
+    },
+    {
+      "bucket": 32,
+      "blocks": 11788,
+      "boundaries_sha256": "9e1a60af3fa3c0ee411f3de145b16fe9659f4bb05cf23a47af1695b45e75d711"
+    },
+    {
+      "bucket": 33,
+      "blocks": 9978,
+      "boundaries_sha256": "c8a3968d8ce6165f59c2ca2ee432dff0e691ec2b0b5ff7256918ffeb3d2e6f26"
+    },
+    {
+      "bucket": 34,
+      "blocks": 10924,
+      "boundaries_sha256": "6ed13d10541094ed628c0b78d0cf9ba09ec032db2d4203c0ffcff80acb15eaa1"
+    },
+    {
+      "bucket": 35,
+      "blocks": 12345,
+      "boundaries_sha256": "2a7edf771b77bee7fd1dd16ae284f56252d4368415fee195faa4def7c374e5b6"
+    },
+    {
+      "bucket": 36,
+      "blocks": 13607,
+      "boundaries_sha256": "543ccced4f6b8fefb93a167596e66defb9cfe1520e1bc386b0740ae495e1c69b"
+    },
+    {
+      "bucket": 37,
+      "blocks": 12987,
+      "boundaries_sha256": "5448d3b91de2e3da7f3048cc89ed7fd7324bfd84982a39ae7ba3766c6309ecbf"
+    },
+    {
+      "bucket": 38,
+      "blocks": 13159,
+      "boundaries_sha256": "656000a4ae386d028bbb41b6c1064f6d35038e86f44b46056c627388d063bd49"
+    },
+    {
+      "bucket": 39,
+      "blocks": 13102,
+      "boundaries_sha256": "f6a3bae55f1387288be5a9e22de0bcd1983d2e2247db4fa2601887cac108d3fc"
+    },
+    {
+      "bucket": 40,
+      "blocks": 2735,
+      "boundaries_sha256": "c5c55970f2939b6ef8d345d48f35e14e027abbd83e2111356244742f5590185e"
+    }
+  ],
+  "scope": "Two local implementations agree on retained source partitions; every source line and every segmented line is conserved. No semantic parser completeness or formula truth follows."
+}

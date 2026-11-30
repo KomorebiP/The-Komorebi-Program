@@ -13,6 +13,7 @@ import math
 import re
 import sqlite3
 from pathlib import Path
+from sequence_formula_blocks import formula_blocks, source_formula_lines
 
 ID = re.compile(r"^A\d{6}$")
 FIELD = re.compile(r"^%([A-Za-z])\s+(A\d{6})\s*(.*)$")
@@ -55,6 +56,17 @@ def connect(path):
     );
     CREATE INDEX IF NOT EXISTS formula_sequence_idx ON formulas(oeis_id, origin);
     CREATE INDEX IF NOT EXISTS formula_review_idx ON formulas(verification, kind);
+    CREATE TABLE IF NOT EXISTS source_formula_blocks (
+      block_id TEXT PRIMARY KEY, oeis_id TEXT NOT NULL REFERENCES sequences(oeis_id),
+      source_sha256 TEXT NOT NULL, first_line INTEGER NOT NULL, last_line INTEGER NOT NULL,
+      expression TEXT NOT NULL, lines_json TEXT NOT NULL, structure_json TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS source_block_sequence ON source_formula_blocks(oeis_id);
+    CREATE TABLE IF NOT EXISTS formula_source_blocks (
+      formula_id TEXT NOT NULL REFERENCES formulas(formula_id) ON DELETE CASCADE,
+      block_id TEXT NOT NULL REFERENCES source_formula_blocks(block_id) ON DELETE CASCADE,
+      PRIMARY KEY(formula_id,block_id)
+    );
     CREATE TABLE IF NOT EXISTS komorebi_records (
       local_id TEXT PRIMARY KEY, name TEXT NOT NULL, offset INTEGER NOT NULL,
       terms_json TEXT NOT NULL, source_url TEXT NOT NULL, record_sha256 TEXT NOT NULL
@@ -118,6 +130,7 @@ def store_seq(db, entry, raw, *, preserve_verified=True):
     source_sha = hashlib.sha256(raw.encode("utf-8")).hexdigest()
     previous = db.execute("SELECT source_sha256 FROM sequences WHERE oeis_id=?", (sid,)).fetchone()
     if previous and previous[0] == source_sha:
+        store_source_blocks(db, sid, raw, source_sha)
         return "unchanged"
     url = f"https://oeis.org/{sid}"
     db.execute("""INSERT INTO sequences VALUES (?,?,?,?,?,?,?,?,?)
@@ -127,6 +140,7 @@ def store_seq(db, entry, raw, *, preserve_verified=True):
        source_url=excluded.source_url,license=excluded.license""",
        (sid, entry["name"], entry["offset"], entry["offset_second"],
         json.dumps(entry["terms"]), entry["keywords"], source_sha, url, LICENSE))
+    store_source_blocks(db, sid, raw, source_sha)
     # A changed OEIS source invalidates every stored finite verification receipt.
     # Re-normalized candidates must be recomputed against the new source data.
     db.execute("DELETE FROM formulas WHERE oeis_id=? AND origin IN ('oeis_formula', 'oeis_program', 'oeis_normalized')", (sid,))
@@ -154,6 +168,20 @@ def store_seq(db, entry, raw, *, preserve_verified=True):
     for (fid,) in db.execute("SELECT formula_id FROM formulas WHERE oeis_id=? AND evaluator_json IS NOT NULL", (sid,)).fetchall():
         verify_formula(db, fid)
     return "updated" if previous else "inserted"
+
+
+def store_source_blocks(db, sid, raw, source_sha):
+    """Add source structure separately; historical formula rows/IDs are unchanged."""
+    blocks=formula_blocks(source_formula_lines(raw,sid))
+    expected=[]
+    for block in blocks:
+        block_id='SRD-02:source-block:'+fingerprint(sid,source_sha,block['lines'])
+        expected.append((block_id,sid,source_sha,block['first'],block['last'],block['body'],
+            json.dumps(block['lines'],ensure_ascii=False),json.dumps(dict(reason=block['reason'],closed=block['closed']))))
+    old=db.execute('SELECT block_id,oeis_id,source_sha256,first_line,last_line,expression,lines_json,structure_json FROM source_formula_blocks WHERE oeis_id=? ORDER BY first_line',(sid,)).fetchall()
+    if old==expected:return
+    db.execute('DELETE FROM source_formula_blocks WHERE oeis_id=?',(sid,))
+    db.executemany('INSERT INTO source_formula_blocks VALUES (?,?,?,?,?,?,?,?)',expected)
 
 
 def ingest_oeis(db, root, limit=None, batch_size=1000):

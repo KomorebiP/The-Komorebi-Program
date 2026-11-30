@@ -1,0 +1,4 @@
+{
+  "record_id": "SRD-02:source-fixtures",
+  "scope": "Synthetic parser fixtures reside literally in tests/test_sequence_formula_ingestion.py; they are not OEIS admissions."
+}
