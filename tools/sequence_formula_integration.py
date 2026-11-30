@@ -13,7 +13,9 @@ def build(site):
         if len(raw)!=row['size_bytes'] or hashlib.sha256(raw).hexdigest()!=row['sha256']:raise ValueError('SRD-02 source changed: '+row['path'])
     target=site.output/ARCHIVE;target.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(target,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
-        for path in sorted(p for p in folder.rglob('*') if p.is_file()):
+        # The sealed Windows packet used case-insensitive path ordering. Make
+        # that order explicit so Linux reproduces the same ZIP bytes.
+        for path in sorted((p for p in folder.rglob('*') if p.is_file()),key=lambda p:p.relative_to(folder).as_posix().casefold()):
             info=zipfile.ZipInfo(path.relative_to(folder).as_posix(),date_time=(2026,11,30,0,0,0));info.create_system=3;info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16;z.writestr(info,path.read_bytes())
     raw=target.read_bytes();meta=dict(record_id='SRD-02:archive',url=ARCHIVE,sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw),members=len(rows)+1,evidence='COMPUTATIONAL source-partition and parser checks; preserved CONDITIONAL model identities',new_oeis_labels=0)
     meta['runtime_refinement']='Saved formula-query results are rerun and stale responses invalidated; the sealed initial packet remains unchanged.'
