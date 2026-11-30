@@ -98,6 +98,7 @@ jobs:
           node --test tools/test_sequence_formula_blocks.mjs tools/test_sequence_formula_integration.mjs
           python -B tools/audit_sequence_formula_blocks.py --output .sequence-checks/reports/formula-blocks-census.json
           python -B -m unittest discover -s tools -p test_sequence_formula_ingestion.py -v
+          python -B -m unittest discover -s tools -p test_sequence_formula_integration.py -v
           node --test tools/test_sequence_access_core.mjs tools/test_sequence_access_comparison.mjs tools/test_sequence_archive_search.mjs tools/test_sequence_union_query.mjs
           node --test tools/test_sequence_hankel_orders.mjs 2>&1 | tee .sequence-checks/reports/interior-order-core.log
           python -B -m unittest discover -s tools -p 'test_sequence_families.py' -v 2>&1 | tee .sequence-checks/reports/family-tests.log
