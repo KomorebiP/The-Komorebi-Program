@@ -304,6 +304,9 @@ async function valueRows(page){
       assert.equal(await sparseRecord.count(),1);
       const action=sparseRecord.locator('a[aria-label^="Recalculate exact integer values"]');
       assert.equal(await action.count(),1);
+      assert.equal(await action.isVisible(),false,'Calculator actions obey the workspace tools toggle');
+      await desk.check('#uws-tools-toggle');
+      assert.equal(await action.isVisible(),true);
       const before=await action.getAttribute('href');
       assert.match(before,/cf-mode=sparse/);
       assert.match(before,/q=id%3AKFOR-CF-S-2-5-1-1-1/);
