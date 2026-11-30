@@ -126,7 +126,8 @@ def normalize_oeis(db, limit=None, min_terms=12, max_terms=24, batch_size=500):
     rows = db.execute('SELECT oeis_id,name,offset FROM sequences ORDER BY oeis_id')
     counts = {'sequences_scanned': 0, 'formula_lines_scanned': 0,
               'parsed_candidates': 0, 'finite_checked': 0,
-              'insufficient_terms': 0, 'rejected': 0, 'negative_offset_skipped': 0}
+              'insufficient_terms': 0, 'rejected': 0, 'negative_offset_skipped': 0,
+              'source_blocks_scanned':0,'contextual_blocks_retained':0}
     for sid, name, offset in rows:
         if limit is not None and counts['sequences_scanned'] >= limit:
             break
@@ -136,18 +137,32 @@ def normalize_oeis(db, limit=None, min_terms=12, max_terms=24, batch_size=500):
             continue
         # Changed formulas are regenerated with content-addressed IDs.
         db.execute("DELETE FROM formulas WHERE oeis_id=? AND origin='oeis_normalized'", (sid,))
-        raws = [('N', -1, name)] + db.execute("""SELECT field,ordinal,expression
-            FROM formulas WHERE oeis_id=? AND origin='oeis_formula'
-            ORDER BY ordinal""", (sid,)).fetchall()
-        seen = set()
-        for field, ordinal, line in raws:
+        blocks=db.execute('SELECT block_id,first_line,expression,lines_json,structure_json FROM source_formula_blocks WHERE oeis_id=? ORDER BY first_line',(sid,)).fetchall()
+        raws=[('N',-1,name,None)]
+        if blocks:
+            for block_id,first,expression,lines_json,structure_json in blocks:
+                counts['source_blocks_scanned']+=1
+                # Multi-line contexts need a quantified-domain compiler. Keep
+                # them searchable; only direct continued assignments enter the
+                # existing elementary finite-window evaluator.
+                lines=json.loads(lines_json)
+                if len(lines)>1 and (json.loads(structure_json)['reason']=='explicit OEIS block' or not ASSIGNMENT.match(expression.strip())):
+                    counts['contextual_blocks_retained']+=1
+                    continue
+                raws.append(('F',first,' '.join(expression.split()),block_id))
+        else:
+            raws += [(field,ordinal,expression,None) for field,ordinal,expression in db.execute("""SELECT field,ordinal,expression
+                FROM formulas WHERE oeis_id=? AND origin='oeis_formula' ORDER BY ordinal""",(sid,))]
+        seen = {}
+        for field, ordinal, line, block_id in raws:
             counts['formula_lines_scanned'] += 1
             for expr, spec in extract_simple_terms(line):
                 signature = json.dumps(spec, sort_keys=True, separators=(',', ':'))
                 if signature in seen:
+                    if block_id:db.execute('INSERT OR IGNORE INTO formula_source_blocks VALUES (?,?)',(seen[signature],block_id))
                     continue
-                seen.add(signature)
                 fid = fingerprint(sid, 'oeis_normalized', spec)
+                seen[signature]=fid
                 db.execute("""INSERT INTO formulas
                   (formula_id,oeis_id,origin,field,ordinal,kind,expression,
                    evaluator_json,source_url,license,proof_status,verification)
@@ -156,6 +171,7 @@ def normalize_oeis(db, limit=None, min_terms=12, max_terms=24, batch_size=500):
                    f'a(n)={expr}',json.dumps(spec,sort_keys=True),
                    f'https://oeis.org/{sid}', 'CC-BY-SA-4.0',
                    'unassessed', 'unreviewed'))
+                if block_id:db.execute('INSERT OR IGNORE INTO formula_source_blocks VALUES (?,?)',(fid,block_id))
                 result = verify_formula(db,fid,max_terms=max_terms)
                 # Require a larger minimum than the core verifier's 8 terms.
                 state = result['verification']

@@ -74,6 +74,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /tools/oeis_formula_database.py
+            /tools/sequence_formula_blocks.py
+            /tools/test_sequence_formula_ingestion.py
             /tools/test_oeis_transfer_v8.py
             /tools/test_oeis_v08_atlas.py
             /tools/render_oeis_v08_atlas.py

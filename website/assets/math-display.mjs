@@ -65,7 +65,7 @@ export function formulaLatex(source,onFailure){
     const input=(punctuation?source.trim().slice(0,-1):source).replaceAll('−','-').replaceAll('≥','>=').replaceAll('≤','<=').replaceAll('∞','infty').replaceAll('π','pi').replaceAll('Θ','Theta');
     const tokens=[];let at=0;
     // `!=` is inequality; factorial followed by equality is written `! =`.
-    while(at<input.length){if(/\s/.test(input[at])){at++;continue;}const m=/^(?:\d+(?:F|phi)\d+|\d+(?:\.\d+)?|[A-Za-z]+|\.\.\.|>=|<=|!=|[+\-*/^_!%=(),;:[\]{}<>|#'])/.exec(input.slice(at));if(!m||tokens.length>4000)return null;tokens.push(m[0]);at+=m[0].length;}
+    while(at<input.length){if(/\s/.test(input[at])){at++;continue;}const m=/^(?:A\d{6}(?!\d)|\d+(?:F|phi)\d+|\d+(?:\.\d+)?|[A-Za-z]+|\.\.\.|>=|<=|!=|[+\-*/^_!%=(),;:[\]{}<>|#'])/.exec(input.slice(at));if(!m||tokens.length>4000)return null;tokens.push(m[0]);at+=m[0].length;}
     let pos=0,depth=0;const peek=()=>tokens[pos],take=()=>tokens[pos++],node=(type,extra)=>({type,...extra});
     const relation=()=>{let left=add();while(['=','>=','<=','!=','>','<',':','|'].includes(peek())){const op=take();left=node('binary',{left,op,right:add()});}return left;};
     const add=()=>{let left=product();while(['+','-'].includes(peek())){const op=take();left=node('binary',{left,op,right:product()});}return left;};
@@ -103,14 +103,14 @@ export function formulaLatex(source,onFailure){
       if(['(','[','{'].includes(t)){const groups=group(t);return node('group',{open:t,items:groups.length>1?[node('list',{items:groups.map(items=>node('list',{items})),separator:'; '})]:groups[0]});}
       if(/^\d+(?:\.\d+)?$/.test(t))return node('number',{value:t});
       if(t==='...')return node('symbol',{value:'cdots'});
-      if(!/^[A-Za-z]+$|^\d+(?:F|phi)\d+$/.test(t))throw Error('Literal notation');
+      if(!/^[A-Za-z]+$|^A\d{6}$|^\d+(?:F|phi)\d+$/.test(t))throw Error('Literal notation');
       if(t==='sum'||t==='product'||t==='prod'){
         let lower,upper;while(['_','^'].includes(peek())){if(take()==='_')lower=bound();else upper=bound();}
         return node('big',{name:t==='sum'?'sum':'prod',lower,upper,body:product()});
       }
       if(peek()==='('){take();return node('call',{name:t,groups:group('(')});}
       if(['Nq','Nn','Nk','Nm','Mn','mj','xz','nz'].includes(t))return node('list',{items:[...t].map(value=>node('symbol',{value})),separator:'\\,'});
-      if(t.length>1&&!Object.hasOwn(greek,t)&&!functions.has(t)&&t!=='cdots')throw Error('Literal word');
+      if(t.length>1&&!Object.hasOwn(greek,t)&&!functions.has(t)&&t!=='cdots'&&!/^A\d{6}$/.test(t))throw Error('Literal word');
       return node('symbol',{value:t});
     }
     function statement(){if(words.has(peek()))return node('list',{items:[node('text',{value:take()}),relation()],separator:' '});let result=relation();while(words.has(peek())){const word=take();result=node('list',{items:[result,node('text',{value:word}),relation()],separator:'\\quad '});}return result;}

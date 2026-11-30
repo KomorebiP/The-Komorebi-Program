@@ -1,0 +1,17 @@
+{
+  "record_id": "SRD-02:status",
+  "author": "Komorebi P.",
+  "status": "Local parser/library integration accepted; final packaged and publication receipts separate",
+  "evidence": "COMPUTATIONAL",
+  "source_identity": "CONDITIONAL",
+  "new_oeis_labels": 0,
+  "covered_labels": 89624,
+  "population": 401918,
+  "source_lines": 547653,
+  "source_labels": 193545,
+  "reading_blocks": 443375,
+  "syntactic_expression_segments": 414006,
+  "normalization_tests": 5,
+  "integration_unit_tests": 5,
+  "mathematical_theorem_added": false
+}
