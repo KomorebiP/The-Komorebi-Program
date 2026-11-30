@@ -56,3 +56,7 @@ test('pinned raw model binding preserves large integer coefficient tokens and re
  fs.writeFileSync(file,JSON.stringify(inspectUnionPair(rounded,zero,'modular-any').certificate));r=spawnSync(process.execPath,[checker,file],{encoding:'utf8'});assert.equal(r.status,0,r.stderr);r=spawnSync(process.execPath,[checker,file,'--models',models],{encoding:'utf8'});assert.notEqual(r.status,0);
  }finally{assert.ok(path.resolve(dir).startsWith(path.resolve(tmpdir())+path.sep+'suq-check-'));fs.rmSync(dir,{recursive:true});}
 });
+
+test('separate sequence and archive queries survive links, while legacy archive URLs remain readable',()=>{
+ const state=workspaceState({panel:'formulas',searchMode:'archive',query:'A000001',sequenceQuery:'Fibonacci',archiveQuery:'A000001',sequenceSearchMode:'advanced'});assert.deepEqual(readWorkspaceLink(workspaceLink('https://example.test/library',state)),state);assert.equal(readWorkspaceLink('https://example.test/library?archive=A45').archiveQuery,'A45');assert.equal(workspaceState({panel:'find',searchMode:'archive',query:'A45'}).panel,'formulas');assert.throws(()=>workspaceState({archiveQuery:'x'.repeat(201)}));assert.throws(()=>workspaceState({sequenceSearchMode:'unknown'}));
+});
