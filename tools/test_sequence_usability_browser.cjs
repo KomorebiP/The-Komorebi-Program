@@ -657,19 +657,19 @@ async function visit(page,name,kind){
       await fit(page);
       await page.goto(href('sequence-library.html#transfers'));
       await page.locator('[data-transfer-ready=true]').waitFor({timeout:90000});
-      assert.ok(page.url().includes('sequence-transfers.html'),'Old transfer hash must redirect');
+      assert.ok(page.url().includes('sequence-library.html'),'Transfer deep links stay in the unified workspace');assert.equal(await page.locator('[data-uws-tool-panel=finite]').isVisible(),true);
       await page.goto(href('sequence-library.html#research-families'));await ready(page);
-      assert.ok(page.url().includes('sequence-research.html'),'Old research hash must redirect');
+      assert.ok(page.url().includes('sequence-library.html'),'Research deep links stay in the unified workspace');assert.equal(await page.locator('[data-uws-tool-panel=families]').isVisible(),true);
       await page.goto(href('sequence-library.html#research-graph'));await ready(page);
-      assert.ok(page.url().includes('sequence-connections.html'),'Old Search graph hash must redirect');
+      assert.ok(page.url().includes('sequence-library.html'),'Graph deep links stay in the unified workspace');assert.equal(await page.locator('[data-uws-tool-panel=graph]').isVisible(),true);
       await page.goto(href('sequence-library.html?modular='));await ready(page);
-      assert.equal(new URL(page.url()).pathname.endsWith('/sequence-modular.html'),true,'Parameterized modular link must reach the dedicated tool');
-      assert.equal(new URL(page.url()).hash,'#modular-dynamics');
+      assert.equal(new URL(page.url()).pathname.endsWith('/sequence-library.html'),true,'Parameterized modular link stays in the unified workspace');assert.equal(await page.locator('[data-uws-tool-panel=modular]').isVisible(),true);
+      assert.ok(new URL(page.url()).hash==='#modular-dynamics'||new URL(page.url()).searchParams.has('modular'));
       await page.goto(href('sequence-research.html?identify='));await ready(page);
       assert.equal(new URL(page.url()).pathname.endsWith('/sequence-identify.html'),true,'Parameterized identification link must reach the dedicated tool');
       assert.equal(new URL(page.url()).hash,'#identify');
       await page.goto(href('sequence-library.html#oeis'));await ready(page);
-      assert.ok(page.url().includes('sequence-oeis.html'),'Old OEIS hash must redirect');
+      assert.ok(page.url().includes('sequence-library.html'),'OEIS deep links stay in the unified workspace');assert.equal(await page.locator('[data-uws-tool-panel=reference]').isVisible(),true);
       report.widths.push({width,eightPages:true,crossPageTransfer:true,standaloneComparison:true,researchDirectory:true,focusedResearchTools:true,legacyHashes:true,math:true,noOverflow:true});
       await context.close();
     }

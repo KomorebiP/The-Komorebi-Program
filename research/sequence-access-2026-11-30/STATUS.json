@@ -1,0 +1,18 @@
+{
+  "record_id": "SUI-01:status",
+  "status": "source projection checked; local UI validated; publication recorded separately",
+  "author": "Komorebi P.",
+  "literal_formula_lines": 547653,
+  "formula_bearing_labels": 193545,
+  "sequence_population": 401918,
+  "new_oeis_labels": 0,
+  "coverage_union": 89624,
+  "source_identity": "CONDITIONAL",
+  "reader_schema": "sequence-archived-formulas-v2",
+  "reader_gzip_bytes": 20537493,
+  "source_projection_evidence": "COMPUTATIONAL complete finite source comparison",
+  "new_mathematical_theorems": 0,
+  "working_set_limit": 12,
+  "comparison_series_limit": 4,
+  "full_text_timeout_seconds": 180
+}
