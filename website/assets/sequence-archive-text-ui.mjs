@@ -19,9 +19,9 @@ export function mountArchiveText(root,onSelect){
     };
     worker.onerror=()=>cancel('The archive search worker could not run. Retry, or download the complete source packet.');
   }
-  async function search(query){
+  function search(query){
     cancel('Loading the authenticated source manifest…');const id=++ticket;$('results').replaceChildren();
-    try{const options=filters();archivePlan(await manifest(),query,options);if(id!==ticket)return;
+    try{const options=filters();archivePlan({shards:[]},query,options);if(id!==ticket)return;
       worker=new Worker(new URL('./sequence-archive-text-worker.mjs',import.meta.url),{type:'module'});bindWorker();$('cancel').disabled=false;
       timer=setTimeout(()=>cancel('Archive search reached its three-minute limit. Partial matches are incomplete; retry or download the packet.'),180000);
       worker.postMessage({id,kind:'search',query,filters:options,url:new URL(host.dataset.manifest,location.href).href,sha:host.dataset.sha});
