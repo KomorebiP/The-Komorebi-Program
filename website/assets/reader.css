@@ -52,12 +52,18 @@
 .glossary-controls .glossary-term-picker{flex:1 1 15rem}
 .glossary-reading-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem}
 .glossary-reading-controls p{margin:0}
+.glossary-paths{border-bottom:1px solid var(--line);margin:0 0 1.25rem;padding:0 0 .6rem}
+.glossary-paths>summary{cursor:pointer;font-weight:650;min-height:44px;padding:.4rem 0}
+.glossary-paths .glossary-section-grid{margin:.6rem 0}
+#glossary-path-links{gap:.25rem 1rem;font-size:.95rem}
+#glossary-path-links a{display:inline-block;min-height:44px;padding:.5rem 0}
+.glossary-paths[hidden],#glossary-path-links[hidden]{display:none}
 @media(max-width:720px){
   .glossary-ready .glossary-controls{position:static}
   .glossary-controls .glossary-term-picker{flex-basis:100%}
   .glossary-ready .glossary-panel h2,.glossary-ready .glossary-term h3{scroll-margin-top:1rem}
 }
-@media print{.glossary-resume{display:none}}
+@media print{.glossary-resume,.glossary-paths{display:none}}
 
 /* Optional lookup over the static operator catalog. */
 .operator-catalog-lookup{margin:1.5rem 0;padding:1rem 1.25rem;border:1px solid var(--line);border-radius:.3rem;background:var(--surface)}
