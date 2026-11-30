@@ -1,0 +1,105 @@
+{
+  "schema": "SUT01-tail-independent-review-v1",
+  "record_id": "SUT01:tail-independent-review:v1",
+  "author": "Komorebi P.",
+  "created_utc": "2026-11-30T00:35:51.473774+00:00",
+  "status": "PASS_WITH_STATED_SCOPE",
+  "review_type": "bounded second local mathematical/code self-review; independent checker arithmetic, no external peer review or formal kernel verification",
+  "source_identity": "CONDITIONAL",
+  "inputs_sha256": {
+    "PROOFS_TAIL.md": "1ae477178af43a634aa2fd350419a2544266f3476afcc57898e6b351c563341c",
+    "src/construct_tail.py": "de9e74b3fdc6b9ca5d354a519785bac5ed4c8867882977a1ff72b74bbdec6464",
+    "src/check_tail.py": "11247b76b02d9f8457e39a01baf69117ea806f63d872943b6bb62bac5428fc38",
+    "src/full_construct.py": "65016f01539f3d86d64113f0d6bf9f3f20ee68fca208f678c0ff18c1f433373a",
+    "src/full_checker.py": "d8c061c52f1725b351cd675e938d6f1b2e877e2c5b1c7a4d8f36fc2cfc27ed71",
+    "src/run_tail_pilot.py": "7f755249ce734fa5db7e858a4918ffac09e79ce301349761affa456437f7231a",
+    "tests/test_tail.py": "3202cb703224ef56b46b370c35fc1548a722476cf77738fbc403558a062ccaae",
+    "data/tail-pairs.json": "373a7b6cdf33d2293d0f40d247ce570253f2bd314a17d4925900ecb1d6ff87bc",
+    "inputs/rational-models.jsonl.gz": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+    "inputs/lane-index.json": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7",
+    "results/tail-pilot-v1/table.json": "2ac2eb1863568733dde22aff855fe9653f47b795f18cbadfee5baef22ac831d4",
+    "results/tail-pilot-v1/manifest.json": "5f6522ab73dea2a9a9e88051bec0ec805125abb65c81fe13142584df1d2dc79d"
+  },
+  "frozen_predecessor_kernel_hashes": {
+    "src/full_construct.py": "65016f01539f3d86d64113f0d6bf9f3f20ee68fca208f678c0ff18c1f433373a",
+    "src/full_checker.py": "d8c061c52f1725b351cd675e938d6f1b2e877e2c5b1c7a4d8f36fc2cfc27ed71"
+  },
+  "verdicts": {
+    "SUT01-T03": "proved as written: endpoint lane cross-products, forward-shift boundary subtraction and output-index theta weighting establish the exact rational residual identity at every local index",
+    "SUT01-T04": "proved as written: canonical residual degree plus one is the minimal lane cutoff for the printed residual; the maximum support index after interleaving gives the minimal original-local cutoff for this same certificate",
+    "SUT01-T05": "proved as written: raw degree at most32 gives polynomial lane parts of degree at most8; proper lanes stay proper under forward shifts and theta; therefore any polynomial residual has degree at most8, attained by zero source and target x^32"
+  },
+  "obligations": {
+    "presentation_and_offsets": "PASS: regular integer P/Q inputs may be improper or nonreduced; offsets stay metadata, and the full source lanes remain in the exact identity",
+    "operator_order": "PASS: theta^d after S^k weights output lane m, including m^0=1 at m=0; it does not weight m+k",
+    "proper_polynomial_decomposition": "PASS: proper rational lanes and their shift/theta images remain proper; polynomial parts do not increase in degree under these operators",
+    "residual_data": "PASS: E is explicit finite DATA, not source-derived operator information; zero source to a finite target merely carries the finite target as charged DATA",
+    "cutoff_soundness_and_sharpness": "PASS for this printed operator: nonzero last residual coefficient proves the threshold cannot be lowered; no minimization over different operators is implied",
+    "zero_residual": "PASS: all cutoffs are zero; algebraically the source-only identity then holds at every index. The accepted selected archive pilot has nonzero residuals throughout.",
+    "raw_boundary_oracle": "PASS: checker recomputes displayed corrections from raw endpoint recurrences, separately from extracted packets and GF shift/theta arithmetic",
+    "byte_partition": "PASS: source, target, operator, residuals+boundary and remaining payload are disjoint serialized occurrences; the complete payload includes the fixed-point cost field and is not added again to its parts",
+    "archive_bound_scope": "PASS: all ten selected certificates have pinned archive bindings; standalone unbound checking reports archived_bindings=false",
+    "limits_and_nonclaims": "PASS: degree32 inputs, shifts/weights0..3, residual degree8 and degree512 identity cap define a bounded construction; unavailable is not unrestricted nonmembership"
+  },
+  "pilot_evidence": {
+    "status": "PASS",
+    "manifest_status": "completed",
+    "manifest_validation": "valid evidence record with current input hashes; computation-audit validate_manifest.py --root project",
+    "wall_runtime_seconds": 18.094,
+    "producer_seconds": 16.28100000001723,
+    "wall_cap_seconds": 180.0,
+    "log_cap_bytes": 1048576,
+    "positive_label_pairs": 10,
+    "positive_certificates_checked": 10,
+    "exact_residual_lane_identities": 40,
+    "raw_boundary_values_checked": 52,
+    "nonfinite_improper_targets_with_proper_sources": 6,
+    "finite_targets": 4,
+    "bounded_unavailable_controls": 2
+  },
+  "additional_focused_checks": {
+    "files_written_by_experiment": 0,
+    "phase3_degree8": {
+      "source": "x^32",
+      "target": "0",
+      "operator": "output lane3 = source lane0, k=d=0; other output lanes zero",
+      "residual": "E_3=-z^8; other residuals zero",
+      "observed": "checker PASS",
+      "lane_cutoff": 9,
+      "safe_local_cutoff": 36,
+      "minimal_local_cutoff": 36,
+      "raw_boundary_checks": 36
+    },
+    "rejected_mutation": {
+      "change": "minimal_local_cutoff36 to35; all cost fields recomputed",
+      "observed": "ValueError: forged cutoff"
+    },
+    "zero_residual_case": {
+      "observed_lane_cutoff": 0,
+      "observed_minimal_local_cutoff": 0
+    },
+    "observed_cost_partition": {
+      "source": 196,
+      "target": 68,
+      "operator": 69,
+      "boundary": 491,
+      "other_payload": 1438,
+      "full_payload": 2262
+    }
+  },
+  "unit_suite_provenance": {
+    "tests": 9,
+    "status": "parent-observed PASS before this second review; not rerun here"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "sympy": "1.14.0"
+  },
+  "remaining_limits": [
+    "This is a selected10-pair pilot plus focused synthetic edge checks, not an archive-wide construction census or success-rate estimate.",
+    "All-index soundness comes from exact rational identities; the finite recurrence checks are supplementary and boundary-specific.",
+    "Source identities remain CONDITIONAL despite exact archive hashes and offset bindings.",
+    "No source-only full-index construction is inferred from a nonzero DATA correction.",
+    "No universal solution-space transfer, integer-coefficient realization, minimal global cost, compression benefit, historical novelty or Lean verification is established."
+  ]
+}

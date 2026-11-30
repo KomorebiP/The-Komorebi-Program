@@ -1,0 +1,144 @@
+{
+  "schema": "SUT01-tail-operator-v1",
+  "record_id": "SUT01:tail:A000004:A021036:k3:d3:e8:v1",
+  "author": "Komorebi P.",
+  "scope": "eventual aligned local index m>=0; fixed endpoints over Q; finite correction is DATA",
+  "source_identity": "CONDITIONAL",
+  "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+  "index_scope": "Aligned local index; original offsets are metadata, not absolute-index shifts.",
+  "source": {
+    "id": "SINS:A000004",
+    "archive_id": 4,
+    "offset": 0,
+    "p": [
+      "0"
+    ],
+    "q": [
+      "1"
+    ]
+  },
+  "target": {
+    "id": "SINS:A021036",
+    "archive_id": 21036,
+    "offset": 0,
+    "p": [
+      "0",
+      "3",
+      "1",
+      "2",
+      "5"
+    ],
+    "q": [
+      "1"
+    ]
+  },
+  "basis": {
+    "max_shift": 3,
+    "max_degree": 3,
+    "residual_degree": 8,
+    "nonzero_distinct_operator_columns": 0
+  },
+  "source_lanes": {
+    "denominator": [
+      "1"
+    ],
+    "numerators": [
+      [
+        "0"
+      ],
+      [
+        "0"
+      ],
+      [
+        "0"
+      ],
+      [
+        "0"
+      ]
+    ]
+  },
+  "target_lanes": {
+    "denominator": [
+      "1"
+    ],
+    "numerators": [
+      [
+        "0",
+        "5"
+      ],
+      [
+        "3"
+      ],
+      [
+        "1"
+      ],
+      [
+        "2"
+      ]
+    ]
+  },
+  "operators": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "residuals": [
+    [
+      "0",
+      "5"
+    ],
+    [
+      "3"
+    ],
+    [
+      "1"
+    ],
+    [
+      "2"
+    ]
+  ],
+  "boundary": {
+    "classification": "DATA; finite correction, not source-derived",
+    "lane_thresholds": [
+      2,
+      1,
+      1,
+      1
+    ],
+    "lane_cutoff": 2,
+    "safe_local_cutoff": 8,
+    "minimal_local_cutoff": 5,
+    "values": [
+      [
+        "0",
+        "5"
+      ],
+      [
+        "3",
+        "0"
+      ],
+      [
+        "1",
+        "0"
+      ],
+      [
+        "2",
+        "0"
+      ]
+    ],
+    "minimality": "Cutoffs are minimal for these printed residuals; no optimality over other operators is asserted."
+  },
+  "identity": "B_r - sum c*theta^d*S^k*A_j = E_r in Q(z); E_r is the printed polynomial residual.",
+  "interpretation": "The source-only operator is exact for lane m>=N. At earlier indices the printed DATA correction is required; it is not a source-only full-index construction.",
+  "description_bytes": {
+    "source": 67,
+    "target": 87,
+    "operator": 13,
+    "boundary": 347,
+    "other_payload": 1409,
+    "full_payload": 1923,
+    "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+    "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+  }
+}

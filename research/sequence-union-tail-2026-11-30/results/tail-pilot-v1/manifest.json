@@ -1,0 +1,179 @@
+{
+  "schema_version": 2,
+  "claim_id": "SUT01:bounded-tail-pilot",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "<user>\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-B",
+    "<project>\\workspaces\\continuation_11_union_tail\\src\\run_tail_pilot.py",
+    "--models",
+    "<project>\\workspaces\\continuation_11_union_tail\\inputs\\rational-models.jsonl.gz",
+    "--lane-index",
+    "<project>\\workspaces\\continuation_11_union_tail\\inputs\\lane-index.json",
+    "--pairs",
+    "<project>\\workspaces\\continuation_11_union_tail\\data\\tail-pairs.json",
+    "--output",
+    "<project>\\workspaces\\continuation_11_union_tail\\results\\tail-pilot-v1\\table.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "SymPy",
+        "version": "1.14.0"
+      }
+    ],
+    "hardware": "Windows-11-10.0.26300-SP0"
+  },
+  "mathematics": {
+    "assertion_tested": "Every selected positive full-union-negative/tail-positive pair yields four exact rational residual identities and checked raw boundary values; retain both declared unavailable controls",
+    "coefficient_domain": "Q, exact rational formal power series at zero",
+    "conventions": "Full source lanes retained; weights m^d after forward shift k; finite polynomial residual E is charged DATA; lane N and safe local cutoff4N; offsets retained",
+    "inputs": [
+      "Pinned41013-model archive",
+      "Pinned complete lane index",
+      "Ten positive label pairs and two bounded controls declared before synthesis"
+    ],
+    "bounds": {
+      "input_degree": 32,
+      "input_digits": 256,
+      "shift": 3,
+      "weight_degree": 3,
+      "residual_degree": 8,
+      "operator_columns": 64,
+      "residual_columns": 9,
+      "identity_degree": 512,
+      "positive_pairs": 10,
+      "negative_controls": 2
+    },
+    "non_claims": [
+      "No source-only full identity when residual is nonzero",
+      "No universal solution-space transfer",
+      "No unrestricted operator completeness, compression optimum or new label coverage",
+      "Source identities CONDITIONAL"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-30T00:32:32.148264+00:00",
+    "runtime_seconds": 18.094,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 180.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "workspaces/continuation_11_union_tail/src/full_construct.py",
+    "workspaces/continuation_11_union_tail/src/full_checker.py",
+    "workspaces/continuation_11_union_tail/src/construct_tail.py",
+    "workspaces/continuation_11_union_tail/src/check_tail.py",
+    "workspaces/continuation_11_union_tail/src/run_tail_pilot.py",
+    "workspaces/continuation_11_union_tail/inputs/rational-models.jsonl.gz",
+    "workspaces/continuation_11_union_tail/inputs/lane-index.json",
+    "workspaces/continuation_11_union_tail/data/tail-pairs.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "workspaces/continuation_11_union_tail/src/full_construct.py",
+      "sha256": "65016f01539f3d86d64113f0d6bf9f3f20ee68fca208f678c0ff18c1f433373a",
+      "sha256_after": "65016f01539f3d86d64113f0d6bf9f3f20ee68fca208f678c0ff18c1f433373a"
+    },
+    {
+      "path": "workspaces/continuation_11_union_tail/src/full_checker.py",
+      "sha256": "d8c061c52f1725b351cd675e938d6f1b2e877e2c5b1c7a4d8f36fc2cfc27ed71",
+      "sha256_after": "d8c061c52f1725b351cd675e938d6f1b2e877e2c5b1c7a4d8f36fc2cfc27ed71"
+    },
+    {
+      "path": "workspaces/continuation_11_union_tail/src/construct_tail.py",
+      "sha256": "de9e74b3fdc6b9ca5d354a519785bac5ed4c8867882977a1ff72b74bbdec6464",
+      "sha256_after": "de9e74b3fdc6b9ca5d354a519785bac5ed4c8867882977a1ff72b74bbdec6464"
+    },
+    {
+      "path": "workspaces/continuation_11_union_tail/src/check_tail.py",
+      "sha256": "11247b76b02d9f8457e39a01baf69117ea806f63d872943b6bb62bac5428fc38",
+      "sha256_after": "11247b76b02d9f8457e39a01baf69117ea806f63d872943b6bb62bac5428fc38"
+    },
+    {
+      "path": "workspaces/continuation_11_union_tail/src/run_tail_pilot.py",
+      "sha256": "7f755249ce734fa5db7e858a4918ffac09e79ce301349761affa456437f7231a",
+      "sha256_after": "7f755249ce734fa5db7e858a4918ffac09e79ce301349761affa456437f7231a"
+    },
+    {
+      "path": "workspaces/continuation_11_union_tail/inputs/rational-models.jsonl.gz",
+      "sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+      "sha256_after": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8"
+    },
+    {
+      "path": "workspaces/continuation_11_union_tail/inputs/lane-index.json",
+      "sha256": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7",
+      "sha256_after": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7"
+    },
+    {
+      "path": "workspaces/continuation_11_union_tail/data/tail-pairs.json",
+      "sha256": "373a7b6cdf33d2293d0f40d247ce570253f2bd314a17d4925900ecb1d6ff87bc",
+      "sha256_after": "373a7b6cdf33d2293d0f40d247ce570253f2bd314a17d4925900ecb1d6ff87bc"
+    }
+  ],
+  "output_directory": "workspaces/continuation_11_union_tail/results/tail-pilot-v1",
+  "declared_results": [
+    "workspaces/continuation_11_union_tail/results/tail-pilot-v1/table.json"
+  ],
+  "outputs": [
+    {
+      "path": "workspaces/continuation_11_union_tail/results/tail-pilot-v1/stdout.txt",
+      "sha256": "2a077e7fbd5df2dcc24e72d54bdf421a8f1327be351083958883f2004e1ef94c",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_11_union_tail/results/tail-pilot-v1/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_11_union_tail/results/tail-pilot-v1/table.json",
+      "sha256": "2ac2eb1863568733dde22aff855fe9653f47b795f18cbadfee5baef22ac831d4",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

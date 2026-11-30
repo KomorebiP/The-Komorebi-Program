@@ -1,0 +1,21 @@
+{
+  "checkpoint": "SOV-01",
+  "author": "Komorebi P.",
+  "status": "independently checked finite overlap census and bounded full-index operator pilot; publication separate",
+  "evidence": "EXACT soundness; COMPUTATIONAL finite counts and witness checks; CONDITIONAL source identities",
+  "covered_labels": 89624,
+  "population": 401918,
+  "new_oeis_labels": 0,
+  "model_labels": 41013,
+  "moduli": 16,
+  "full_union_pairs": 1419567794,
+  "tail_union_pairs": 1432502749,
+  "mod900_outside_full": 12160,
+  "mod900_outside_tail": 12160,
+  "operator_pilot_cases": 15,
+  "constructed": 12,
+  "unavailable": 3,
+  "operator_identities": 48,
+  "rejected_mutations": 24,
+  "source_identity": "CONDITIONAL"
+}

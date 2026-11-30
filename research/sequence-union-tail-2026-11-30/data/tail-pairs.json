@@ -1,0 +1,27 @@
+{
+  "schema": "SUT01-tail-pilot-contract-v1",
+  "record_id": "SUT01:tail-pilot-selection:v1",
+  "author": "Komorebi P.",
+  "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+  "lane_index_sha256": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7",
+  "basis": {"max_shift": 3, "max_degree": 3, "residual_degree": 8},
+  "selection": "Ten named archived ordered nonself label pairs, chosen before synthesis from frozen full/tail predicates: six nonfinite improper targets with proper sources, four finite targets including zero sources and an unequal-offset pair. No representative or exhaustive coverage claim.",
+  "positive_candidates": [
+    {"record_id":"SUT01:tail-pair:001","source":4,"target":7,"target_kind":"finite","expected":{"causal_full":false,"polynomial_full":false,"polynomial_tail":true,"union_full":false,"union_tail":true}},
+    {"record_id":"SUT01:tail-pair:002","source":4,"target":20821,"target_kind":"finite","expected":{"causal_full":false,"polynomial_full":false,"polynomial_tail":true,"union_full":false,"union_tail":true}},
+    {"record_id":"SUT01:tail-pair:003","source":4,"target":21036,"target_kind":"finite","expected":{"causal_full":false,"polynomial_full":false,"polynomial_tail":true,"union_full":false,"union_tail":true}},
+    {"record_id":"SUT01:tail-pair:004","source":63524,"target":89012,"target_kind":"finite","expected":{"causal_full":false,"polynomial_full":false,"polynomial_tail":true,"union_full":false,"union_tail":true}},
+    {"record_id":"SUT01:tail-pair:005","source":35,"target":338,"target_kind":"nonfinite improper target; proper source","expected":{"causal_full":false,"polynomial_full":false,"polynomial_tail":true,"union_full":false,"union_tail":true}},
+    {"record_id":"SUT01:tail-pair:006","source":35,"target":655,"target_kind":"nonfinite improper target; proper source","expected":{"causal_full":false,"polynomial_full":false,"polynomial_tail":true,"union_full":false,"union_tail":true}},
+    {"record_id":"SUT01:tail-pair:007","source":45,"target":6355,"target_kind":"nonfinite improper target; proper source","expected":{"causal_full":false,"polynomial_full":false,"polynomial_tail":true,"union_full":false,"union_tail":true}},
+    {"record_id":"SUT01:tail-pair:008","source":45,"target":54886,"target_kind":"nonfinite improper target; proper source","expected":{"causal_full":false,"polynomial_full":false,"polynomial_tail":true,"union_full":false,"union_tail":true}},
+    {"record_id":"SUT01:tail-pair:009","source":73,"target":135491,"target_kind":"nonfinite improper target; proper source","expected":{"causal_full":false,"polynomial_full":false,"polynomial_tail":true,"union_full":false,"union_tail":true}},
+    {"record_id":"SUT01:tail-pair:010","source":78,"target":135492,"target_kind":"nonfinite improper target; proper source","expected":{"causal_full":false,"polynomial_full":false,"polynomial_tail":true,"union_full":false,"union_tail":true}}
+  ],
+  "bounded_negative_controls": [
+    {"record_id":"SUT01:tail-control:001","source":4,"target":12,"expected":{"causal_full":false,"polynomial_full":false,"polynomial_tail":false,"union_full":false,"union_tail":false}},
+    {"record_id":"SUT01:tail-control:002","source":45,"target":69476,"expected":{"causal_full":false,"polynomial_full":false,"polynomial_tail":false,"union_full":false,"union_tail":false}}
+  ],
+  "execution": "Only the parent-orchestrated bounded manifest pilot may execute this archive selection. Design unit tests use synthetic models.",
+  "outcomes": "constructed requires an independent exact checker PASS and mandatory pinned archive bindings in the pilot; unavailable means only failure of the declared finite search or resource cap, never unrestricted nonmembership."
+}

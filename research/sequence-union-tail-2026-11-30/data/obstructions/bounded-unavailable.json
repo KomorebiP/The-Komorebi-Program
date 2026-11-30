@@ -1,0 +1,62 @@
+{
+  "record_id": "SUT01:bounded-unavailable:v1",
+  "interpretation": "Finite search controls; no general impossibility assertion",
+  "attempts": [
+    {
+      "selection_record_id": "SUT01:tail-control:001",
+      "source": 4,
+      "target": 12,
+      "selection_kind": "bounded_negative_controls",
+      "expected": {
+        "causal_full": false,
+        "polynomial_full": false,
+        "polynomial_tail": false,
+        "union_full": false,
+        "union_tail": false
+      },
+      "construction": {
+        "status": "unavailable",
+        "reason": "target outside declared finite operator-plus-residual basis",
+        "failed_lane": 0,
+        "caps": {
+          "input_degree": 32,
+          "input_digits": 256,
+          "max_shift": 3,
+          "max_degree": 3,
+          "operator_columns": 64,
+          "residual_degree": 8,
+          "residual_columns": 9,
+          "identity_degree": 512
+        }
+      }
+    },
+    {
+      "selection_record_id": "SUT01:tail-control:002",
+      "source": 45,
+      "target": 69476,
+      "selection_kind": "bounded_negative_controls",
+      "expected": {
+        "causal_full": false,
+        "polynomial_full": false,
+        "polynomial_tail": false,
+        "union_full": false,
+        "union_tail": false
+      },
+      "construction": {
+        "status": "unavailable",
+        "reason": "target outside declared finite operator-plus-residual basis",
+        "failed_lane": 0,
+        "caps": {
+          "input_degree": 32,
+          "input_digits": 256,
+          "max_shift": 3,
+          "max_degree": 3,
+          "operator_columns": 64,
+          "residual_degree": 8,
+          "residual_columns": 9,
+          "identity_degree": 512
+        }
+      }
+    }
+  ]
+}
