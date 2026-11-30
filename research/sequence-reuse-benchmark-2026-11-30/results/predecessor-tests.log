@@ -1,0 +1,18 @@
+test_affine_basis (test_ir.TestIR.test_affine_basis) ... ok
+test_fibonacci_lucas_universal (test_ir.TestIR.test_fibonacci_lucas_universal) ... ok
+test_linear_sum (test_ir.TestIR.test_linear_sum) ... ok
+test_normal_boundary (test_ir.TestIR.test_normal_boundary) ... ok
+test_normal_random_words (test_ir.TestIR.test_normal_random_words) ... ok
+test_phase_prefix_independent (test_ir.TestIR.test_phase_prefix_independent) ... ok
+test_polyphase_filter_carry (test_ir.TestIR.test_polyphase_filter_carry) ... ok
+test_ring_and_grid (test_ir.TestIR.test_ring_and_grid) ... ok
+test_envelope (test_kernel2.TestKernel.test_envelope) ... ok
+test_mixed_ray_product (test_kernel2.TestKernel.test_mixed_ray_product) ... ok
+test_noncyclotomic (test_kernel2.TestKernel.test_noncyclotomic) ... ok
+test_rate (test_kernel2.TestKernel.test_rate) ... ok
+test_shift_boundary (test_kernel2.TestKernel.test_shift_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 5.853s
+
+OK

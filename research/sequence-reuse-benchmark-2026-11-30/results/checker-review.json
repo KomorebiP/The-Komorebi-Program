@@ -1,0 +1,269 @@
+{
+  "schema": "SRB01-checker-review-v1",
+  "record_id": "SRB01:checker-review:v1",
+  "author": "Komorebi P.",
+  "created_utc": "2026-11-30T03:30:06.498452+00:00",
+  "status": "PASS_WITH_STATED_SCOPE",
+  "primary_verdict": "computationally verified only in the stated range",
+  "review_provenance": "Local mathematical/code self-review with independent polynomial, decoding, cost and greedy regeneration implementations; not external review or formal-kernel verification.",
+  "source_identity": "CONDITIONAL",
+  "new_oeis_labels": 0,
+  "inputs_sha256": {
+    "INTERFACE.md": "a8d69ca1618cce769015de7492b6bb4174bd06b56ea8901ea56b7cf914557ac3",
+    "PROOFS.md": "1e1e008f67cf5cb91dfa21cf1200d99e7a12524d91158de723a4a4817072519c",
+    "PROOFS_CODEC.md": "8ada9420df09d5b989b49726b664f569e35405d824130ea7a862d27aad939d78",
+    "src/check_reuse.py": "0a4920ca818d43abb40a4f84b52597a7b1ef09d426011ce39556acb8c0c19699",
+    "src/audit_benchmark.py": "b2c3c4770dd1e99197599c998e8a4841b9ff3bf3a27244158db418cee25aceb8",
+    "tests/test_check_reuse.py": "591fad29b0d582a0e873ef080034fab1f920999b9f1290664a9d6ac6528d9f4f",
+    "tests/test_audit_benchmark.py": "d29fa0e6e6e1019d4a7bdc03cce383a92101d247064e88687ec22dda6079889e",
+    "src/reuse_codec.py": "89ca2cfaba31640aeb459e1e46a49a03b14df115d1832a42e7579cacf82829e0",
+    "src/literal_codec.py": "63d2bd32acc5066016e50dc9e3d74b9b5f592dc1e45da37536fe18de0456899c",
+    "src/run_benchmark.py": "914d80ef34a74176d60ce13e7cea9bee1048363786f83464c828bb52e1a9cd0f",
+    "src/select_tasks.py": "18d8057f9470b423b02e74705f8f76251db448e7734cbc4fafff42d836ef20ae",
+    "data/tasks.json": "8607e75e65ff373e915890e67e39341365e05efc0d1e8b1ed4030991b00973ac",
+    "data/models.json": "4f4073649f1b981b8fcbf9385309848819a7115d38b1e16cf194de3c001e2735",
+    "data/bank.json": "39bf238ef577d19d328598ca5ed0dcb0b32fd0e0bc984b4c4bce030f69f3218e",
+    "data/literal-proof.md": "1ee7d802ceedfc9d50abced55934c9d08d7359e25fb5d6442e7345e60709736e",
+    "results/selection.json": "46e19748f9d3dbc333b01602341c8182524dba65266e7224bd9bda060da33405",
+    "results/benchmark-v1/manifest.json": "b50adcb368ec2bb1303f8e870465ad5a06ab793e163eefb7836b00bb61f95924",
+    "results/benchmark-v1/benchmark.json": "7e046a2e8351d85da3fb3aa965eaf76c439898841a28d528983e7b2e8581124f",
+    "results/benchmark-v1/checks.jsonl": "11500aa79689e9f1fe873bced0e2614f4a313aec3d5bb45449cc4a20616e8133",
+    "results/forced-audit-v1/manifest.json": "1fbcfc497df2a92a2c03c1783bf8b597ecf84a0efe862ad8040d9eb28fb088c2",
+    "results/forced-audit-v1/table.json": "ae940e36d04c9da423f55f4e7f99129bde04dbac6d893224ba4bad36f0775ee6",
+    "results/forced-audit-v1/forced-advance-bundle.json": "a86a1e598ae456d20b5793a7bd679cc24cf929373ea7912a62cf9d592372de7a",
+    "results/predecessor-operator-replay.json": "337b2b1d4734fa14dd4c570d0214ebcc2dd4dd6ab7760dc6d93f943d125751ec",
+    "results/predecessor-sbc-replay.json": "e31766039e8fa0a6d01d2d1cb1917e88693f463f2942219a6e14c44cee21b63a"
+  },
+  "claim": "The frozen eight signed-advance words fail on all128 training and512 held-out tasks, succeed on the8 declared positive controls, and produce no complete-cost saving under the fixed codec/greedy policy. Separate forced controls validate advance-path decoding without replacing measured choices.",
+  "mathematical_obligations": {
+    "one_sided_shift": "PASS: exact initial coefficients are subtracted before division by x^k; iterative independent shifts agree with producer cleared-prefix rational cross-products, including zero/finite/nonunit-constant inputs.",
+    "canonical_reduction_and_restoration": "PASS: independent Fraction Euclidean gcd plus Q_c(0)=1 normalization; the same charged polynomial H multiplies P_c and Q_c, followed only by integer checks and stored zero padding.",
+    "literal_archive_binding": "PASS: all629 supplied source/target models are compared literally with pinned archive presentations; all main and forced output models match complete raw arrays/offsets. SHA256 is an integrity/commitment convention, not a mathematical injectivity assumption or external-sequence proof.",
+    "information_premises": "PASS: only explicit common/local sources enter decoding; expected archive is audit truth only. No target-to-target chain or free full-corpus source access occurs.",
+    "costs": "PASS: disjoint sources/bank/targets/tasks/envelope bytes plus actual raw support bytes and the exact common dictionary; all unused words charged; no escaped source-file string cost or double-counted enclosing total.",
+    "blind_selection_scope": "PASS_WITH_STATED_SCOPE: frozen hash split and minimum-label/raw eligibility policy were declared before bank outcomes; canonical endpoint groups do not cross partitions; calibration alone reads historical G successes. Held out is relative to this new evaluation, not historically unseen data.",
+    "greedy_policy": "PASS: independent contract-order regeneration reproduces all32 saved literal/bank bundles including full new-source dictionary key/delimiter increments. No policy changed after observing the null result.",
+    "null_interpretation": "PASS: exact finite eight-word exclusions on640 blind fixed-model tasks; not an unrestricted impossibility theorem, general success-rate estimate, new bank/census count or coverage result.",
+    "forced_controls": "PASS: one separate forced advance bundle for each calibration task, first matching word in fixed bank dictionary order, explicit source, all8 words and all3 support descriptions retained; no replacement of original greedy cost results.",
+    "portable_receipts": "PASS: renamed-root/historical-prefix tests and exact raw-to-public receipt mapping tests; code/proof support cannot use receipt-redaction exceptions."
+  },
+  "main_benchmark": {
+    "status": "PASS",
+    "manifest_status": "completed",
+    "manifest_validation": "valid evidence record with current hashes; computation-audit validate_manifest.py --root project",
+    "child_seconds": 7.641,
+    "outer_seconds": 7.828,
+    "wall_cap_seconds": 180,
+    "log_cap_bytes": 1048576,
+    "task_groups": {
+      "calibration": {
+        "matched": 8,
+        "no_match": 0,
+        "tasks": 8,
+        "unavailable": 0
+      },
+      "heldout": {
+        "matched": 0,
+        "no_match": 512,
+        "tasks": 512,
+        "unavailable": 0
+      },
+      "training": {
+        "matched": 0,
+        "no_match": 128,
+        "tasks": 128,
+        "unavailable": 0
+      }
+    },
+    "word_decisions_per_implementation": 5184,
+    "resource_refusals": 0,
+    "profile_bundles": 32,
+    "paired_cost_comparisons": 16,
+    "all_greedy_advance_entries": 0,
+    "final512": [
+      {
+        "context": "standalone",
+        "unique_targets": 445,
+        "literal_complete_bytes": 134535,
+        "bank_complete_bytes": 157059,
+        "bank_excess_bytes": 22524,
+        "common_input_bytes_charged_equally": 0,
+        "source_reference_targets": 0
+      },
+      {
+        "context": "source-preloaded",
+        "unique_targets": 445,
+        "literal_complete_bytes": 143334,
+        "bank_complete_bytes": 165858,
+        "bank_excess_bytes": 22524,
+        "common_input_bytes_charged_equally": 27634,
+        "source_reference_targets": 214
+      }
+    ],
+    "excess_decomposition": {
+      "support_bytes": 21931,
+      "unused_bank_dictionary_bytes": 483,
+      "other_envelope_bytes": 110,
+      "total_excess_bytes": 22524
+    },
+    "all_six_prefixes_retained": true
+  },
+  "additional_bounded_audit": {
+    "status": "PASS",
+    "manifest_status": "completed",
+    "manifest_validation": "valid evidence record with current hashes; computation-audit validate_manifest.py --root project",
+    "child_seconds": 17.093,
+    "outer_seconds": 17.313,
+    "wall_cap_seconds": 180,
+    "log_cap_bytes": 1048576,
+    "additional_independent_word_decisions": 5184,
+    "main_raw_bundle_roundtrips": 32,
+    "main_cost_partitions_checked": 32,
+    "independent_greedy_or_literal_regenerations": 32,
+    "forced_advance_bundles": 8,
+    "forced_bundle_sha256": "a86a1e598ae456d20b5793a7bd679cc24cf929373ea7912a62cf9d592372de7a",
+    "forced_raw_models_and_costs": [
+      {
+        "source": "A035328",
+        "target": "A069072",
+        "operator": "SRB01:G:p2:k1",
+        "source_model_sha256": "98d2ea0a25a5c6f708905e4d0a75479cb8ddb93d4bdf20091a055757e85358f4",
+        "target_model_sha256": "57819876ee1eb83a5c047cdb00aa9b831f023446a65c2701732532fab31bb081",
+        "raw_roundtrip": "PASS",
+        "support_authenticated": true
+      },
+      {
+        "source": "A022966",
+        "target": "A022964",
+        "operator": "SRB01:G:p1:k2",
+        "source_model_sha256": "ab8594fc59a560f29dbafd9c6e5ec549d12f67948dfecc0185941ce7e22825de",
+        "target_model_sha256": "b1cf79b76772da1d67851814c3a050f7d9075c443b33fd36e3d76f85ec2b6fd3",
+        "raw_roundtrip": "PASS",
+        "support_authenticated": true
+      },
+      {
+        "source": "A030451",
+        "target": "A052938",
+        "operator": "SRB01:G:p1:k2",
+        "source_model_sha256": "83aa78378a97f775913d5bb88d2a2c4de2ae6364ebe0cedd18d61f2ed4544c05",
+        "target_model_sha256": "e3d2eb23bb43b832b9d26b03306f140248d0283186acfbbcf24a5555ede9f786",
+        "raw_roundtrip": "PASS",
+        "support_authenticated": true
+      },
+      {
+        "source": "A023445",
+        "target": "A022958",
+        "operator": "SRB01:G:m1:k1",
+        "source_model_sha256": "3dcbeaacbdabcd5d7b65bc3e54be8ff85b87f7be4eb69da0d5e3a08c6db17673",
+        "target_model_sha256": "75db15eb29b385bc145071cb283dfdd9fa014836e2875f4f6db091b1e7cd8a37",
+        "raw_roundtrip": "PASS",
+        "support_authenticated": true
+      },
+      {
+        "source": "A176040",
+        "target": "A010684",
+        "operator": "SRB01:G:p1:k1",
+        "source_model_sha256": "d3d942483cd8fc08e48bda3f3d3a80a353e55f97229967d77959eaab32d04625",
+        "target_model_sha256": "00ca42f7b0c9f079172282f2ff028f3fdba34e8e4e36ac75268c6a8fd5d84595",
+        "raw_roundtrip": "PASS",
+        "support_authenticated": true
+      },
+      {
+        "source": "A116471",
+        "target": "A093907",
+        "operator": "SRB01:G:p1:k1",
+        "source_model_sha256": "a2f223040d3fc8d54d516c404e180ec63354ba41ae55dcda7e3931a3537a1f4e",
+        "target_model_sha256": "7b7c092aa1905d58fc938f2496b8bb043c017d882fbf8365466e796f8092021b",
+        "raw_roundtrip": "PASS",
+        "support_authenticated": true
+      },
+      {
+        "source": "A106803",
+        "target": "A006356",
+        "operator": "SRB01:G:p1:k2",
+        "source_model_sha256": "bf6a71cfa3cf58e8cdadbd74b6f153a9ab3e326e478a765b38357eb068d9e70f",
+        "target_model_sha256": "e3d361b947e2e667a24d99465ef5c43fe505b8be220466a5c1d09f5a3eed0650",
+        "raw_roundtrip": "PASS",
+        "support_authenticated": true
+      },
+      {
+        "source": "A022964",
+        "target": "A023448",
+        "operator": "SRB01:G:m1:k2",
+        "source_model_sha256": "b1cf79b76772da1d67851814c3a050f7d9075c443b33fd36e3d76f85ec2b6fd3",
+        "target_model_sha256": "03839d36d622c6bfa7181a7b15371d29093c8cbfadfcefa60b50feba9d3cf535",
+        "raw_roundtrip": "PASS",
+        "support_authenticated": true
+      }
+    ],
+    "original_benchmark_unchanged": true
+  },
+  "unit_evidence": {
+    "independent_decoder_groups": 6,
+    "audit_helper_groups": 5,
+    "failures": 0,
+    "scope": "Synthetic controls only outside the separately declared actual audit; no actual calibration synthesis ran before the bounded audit contract.",
+    "mutations": [
+      "bank ID/gain/shift",
+      "source availability and alias renaming",
+      "target digest/offset/raw audit binding",
+      "H integrality/canonical syntax and stored lengths",
+      "forbidden full/tail metadata",
+      "actual support length/hash/path changes",
+      "renamed extraction root",
+      "missing/wrong raw-to-public receipt mapping and changed public bytes"
+    ]
+  },
+  "preserved_predecessor_platform_failure": {
+    "status": "PASS_WITH_PRESERVED_PLATFORM_FAILURE",
+    "original_zip_sha256": "741306b4b1b9603d878557dd127f12279dbf72972250664c0d618afbfcb36967",
+    "original_archive_unchanged": true,
+    "first_failure_log_reference": "recovery/SRB01_PREDECESSOR_manifest.log",
+    "failure": "Original manifest program compares Windows backslash names to its POSIX manifest; independent byte check below verifies all same files before tests rewrite disposable receipts",
+    "portable_byte_check_sealed_files": 82,
+    "subsequent_checks": [
+      {
+        "check": "portable independent manifest",
+        "status": "PASS",
+        "sealed_files": 82,
+        "adaptation": "Only filesystem path separators normalized to POSIX for member-set comparison; every original byte/hash preserved"
+      },
+      {
+        "check": "kernel",
+        "command": [
+          "python",
+          "-B",
+          "src/verify_kernel.py"
+        ],
+        "exit_code": 0,
+        "seconds": 32.813
+      },
+      {
+        "check": "tests",
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "exit_code": 0,
+        "seconds": 6.531
+      }
+    ],
+    "interpretation": "The initial Windows separator mismatch remains a preserved failed invocation; a portable path comparison verified the same original bytes before disposable Python kernel/unit replays. No predecessor source or archive was silently repaired, and this is not Lean verification."
+  },
+  "environment": {
+    "python": "3.12.14"
+  },
+  "residual_limits": [
+    "The null result applies to these predeclared fixed-model tasks, eight words, greedy encoder and complete cost format, not to the full56 bank or all possible encodings.",
+    "The8 success-selected calibration controls are separated from held-out evidence and do not change its0/512 outcome.",
+    "Forced advance bundles exercise a real codec path but are not the encoder choices, benchmark totals or evidence of held-out savings.",
+    "Reproducibility distribution/ZIP bytes are separate from logical codec bytes. Adding audit artifacts does not silently enlarge the frozen logical support lists.",
+    "No new OEIS identity or coverage, literal formula total, universal recurrence-space map, unrestricted compression bound, historical novelty, external review or Lean certification is established."
+  ]
+}

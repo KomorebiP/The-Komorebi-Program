@@ -1,0 +1,3935 @@
+{
+  "author": "Komorebi P.",
+  "calibration": [
+    {
+      "id": "SRB01:task:calibration:0001",
+      "source": "A035328",
+      "stratum": "calibration",
+      "target": "A069072"
+    },
+    {
+      "id": "SRB01:task:calibration:0002",
+      "source": "A022966",
+      "stratum": "calibration",
+      "target": "A022964"
+    },
+    {
+      "id": "SRB01:task:calibration:0003",
+      "source": "A030451",
+      "stratum": "calibration",
+      "target": "A052938"
+    },
+    {
+      "id": "SRB01:task:calibration:0004",
+      "source": "A023445",
+      "stratum": "calibration",
+      "target": "A022958"
+    },
+    {
+      "id": "SRB01:task:calibration:0005",
+      "source": "A176040",
+      "stratum": "calibration",
+      "target": "A010684"
+    },
+    {
+      "id": "SRB01:task:calibration:0006",
+      "source": "A116471",
+      "stratum": "calibration",
+      "target": "A093907"
+    },
+    {
+      "id": "SRB01:task:calibration:0007",
+      "source": "A106803",
+      "stratum": "calibration",
+      "target": "A006356"
+    },
+    {
+      "id": "SRB01:task:calibration:0008",
+      "source": "A022964",
+      "stratum": "calibration",
+      "target": "A023448"
+    }
+  ],
+  "dataset_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+  "heldout": [
+    {
+      "id": "SRB01:task:heldout:0001",
+      "source": "A124089",
+      "stratum": "same-denominator",
+      "target": "A050404"
+    },
+    {
+      "id": "SRB01:task:heldout:0002",
+      "source": "A124089",
+      "stratum": "cross-denominator",
+      "target": "A022403"
+    },
+    {
+      "id": "SRB01:task:heldout:0003",
+      "source": "A022403",
+      "stratum": "same-denominator",
+      "target": "A157729"
+    },
+    {
+      "id": "SRB01:task:heldout:0004",
+      "source": "A022403",
+      "stratum": "cross-denominator",
+      "target": "A293673"
+    },
+    {
+      "id": "SRB01:task:heldout:0005",
+      "source": "A244865",
+      "stratum": "same-denominator",
+      "target": "A172124"
+    },
+    {
+      "id": "SRB01:task:heldout:0006",
+      "source": "A244865",
+      "stratum": "cross-denominator",
+      "target": "A214831"
+    },
+    {
+      "id": "SRB01:task:heldout:0007",
+      "source": "A214831",
+      "stratum": "same-denominator",
+      "target": "A214829"
+    },
+    {
+      "id": "SRB01:task:heldout:0008",
+      "source": "A214831",
+      "stratum": "cross-denominator",
+      "target": "A307089"
+    },
+    {
+      "id": "SRB01:task:heldout:0009",
+      "source": "A307089",
+      "stratum": "same-denominator",
+      "target": "A307040"
+    },
+    {
+      "id": "SRB01:task:heldout:0010",
+      "source": "A307089",
+      "stratum": "cross-denominator",
+      "target": "A090989"
+    },
+    {
+      "id": "SRB01:task:heldout:0011",
+      "source": "A090989",
+      "stratum": "same-denominator",
+      "target": "A077957"
+    },
+    {
+      "id": "SRB01:task:heldout:0012",
+      "source": "A090989",
+      "stratum": "cross-denominator",
+      "target": "A353965"
+    },
+    {
+      "id": "SRB01:task:heldout:0013",
+      "source": "A008414",
+      "stratum": "same-denominator",
+      "target": "A262925"
+    },
+    {
+      "id": "SRB01:task:heldout:0014",
+      "source": "A008414",
+      "stratum": "cross-denominator",
+      "target": "A090992"
+    },
+    {
+      "id": "SRB01:task:heldout:0015",
+      "source": "A090992",
+      "stratum": "same-denominator",
+      "target": "A288317"
+    },
+    {
+      "id": "SRB01:task:heldout:0016",
+      "source": "A090992",
+      "stratum": "cross-denominator",
+      "target": "A273419"
+    },
+    {
+      "id": "SRB01:task:heldout:0017",
+      "source": "A273419",
+      "stratum": "same-denominator",
+      "target": "A211619"
+    },
+    {
+      "id": "SRB01:task:heldout:0018",
+      "source": "A273419",
+      "stratum": "cross-denominator",
+      "target": "A365824"
+    },
+    {
+      "id": "SRB01:task:heldout:0019",
+      "source": "A365824",
+      "stratum": "same-denominator",
+      "target": "A015440"
+    },
+    {
+      "id": "SRB01:task:heldout:0020",
+      "source": "A365824",
+      "stratum": "cross-denominator",
+      "target": "A292494"
+    },
+    {
+      "id": "SRB01:task:heldout:0021",
+      "source": "A322056",
+      "stratum": "same-denominator",
+      "target": "A222259"
+    },
+    {
+      "id": "SRB01:task:heldout:0022",
+      "source": "A322056",
+      "stratum": "cross-denominator",
+      "target": "A041400"
+    },
+    {
+      "id": "SRB01:task:heldout:0023",
+      "source": "A168298",
+      "stratum": "same-denominator",
+      "target": "A196514"
+    },
+    {
+      "id": "SRB01:task:heldout:0024",
+      "source": "A168298",
+      "stratum": "cross-denominator",
+      "target": "A199681"
+    },
+    {
+      "id": "SRB01:task:heldout:0025",
+      "source": "A199681",
+      "stratum": "same-denominator",
+      "target": "A002452"
+    },
+    {
+      "id": "SRB01:task:heldout:0026",
+      "source": "A199681",
+      "stratum": "cross-denominator",
+      "target": "A157240"
+    },
+    {
+      "id": "SRB01:task:heldout:0027",
+      "source": "A262925",
+      "stratum": "same-denominator",
+      "target": "A017285"
+    },
+    {
+      "id": "SRB01:task:heldout:0028",
+      "source": "A262925",
+      "stratum": "cross-denominator",
+      "target": "A398653"
+    },
+    {
+      "id": "SRB01:task:heldout:0029",
+      "source": "A398653",
+      "stratum": "same-denominator",
+      "target": "A390344"
+    },
+    {
+      "id": "SRB01:task:heldout:0030",
+      "source": "A398653",
+      "stratum": "cross-denominator",
+      "target": "A190964"
+    },
+    {
+      "id": "SRB01:task:heldout:0031",
+      "source": "A389316",
+      "stratum": "same-denominator",
+      "target": "A256320"
+    },
+    {
+      "id": "SRB01:task:heldout:0032",
+      "source": "A389316",
+      "stratum": "cross-denominator",
+      "target": "A126502"
+    },
+    {
+      "id": "SRB01:task:heldout:0033",
+      "source": "A266071",
+      "stratum": "same-denominator",
+      "target": "A283648"
+    },
+    {
+      "id": "SRB01:task:heldout:0034",
+      "source": "A266071",
+      "stratum": "cross-denominator",
+      "target": "A274583"
+    },
+    {
+      "id": "SRB01:task:heldout:0035",
+      "source": "A274583",
+      "stratum": "same-denominator",
+      "target": "A238738"
+    },
+    {
+      "id": "SRB01:task:heldout:0036",
+      "source": "A274583",
+      "stratum": "cross-denominator",
+      "target": "A187069"
+    },
+    {
+      "id": "SRB01:task:heldout:0037",
+      "source": "A187069",
+      "stratum": "same-denominator",
+      "target": "A038196"
+    },
+    {
+      "id": "SRB01:task:heldout:0038",
+      "source": "A187069",
+      "stratum": "cross-denominator",
+      "target": "A040899"
+    },
+    {
+      "id": "SRB01:task:heldout:0039",
+      "source": "A040899",
+      "stratum": "same-denominator",
+      "target": "A040003"
+    },
+    {
+      "id": "SRB01:task:heldout:0040",
+      "source": "A040899",
+      "stratum": "cross-denominator",
+      "target": "A042118"
+    },
+    {
+      "id": "SRB01:task:heldout:0041",
+      "source": "A016051",
+      "stratum": "same-denominator",
+      "target": "A063237"
+    },
+    {
+      "id": "SRB01:task:heldout:0042",
+      "source": "A016051",
+      "stratum": "cross-denominator",
+      "target": "A254285"
+    },
+    {
+      "id": "SRB01:task:heldout:0043",
+      "source": "A254285",
+      "stratum": "same-denominator",
+      "target": "A257723"
+    },
+    {
+      "id": "SRB01:task:heldout:0044",
+      "source": "A254285",
+      "stratum": "cross-denominator",
+      "target": "A164588"
+    },
+    {
+      "id": "SRB01:task:heldout:0045",
+      "source": "A164588",
+      "stratum": "same-denominator",
+      "target": "A164595"
+    },
+    {
+      "id": "SRB01:task:heldout:0046",
+      "source": "A164588",
+      "stratum": "cross-denominator",
+      "target": "A140796"
+    },
+    {
+      "id": "SRB01:task:heldout:0047",
+      "source": "A163434",
+      "stratum": "same-denominator",
+      "target": "A229439"
+    },
+    {
+      "id": "SRB01:task:heldout:0048",
+      "source": "A163434",
+      "stratum": "cross-denominator",
+      "target": "A001580"
+    },
+    {
+      "id": "SRB01:task:heldout:0049",
+      "source": "A001580",
+      "stratum": "same-denominator",
+      "target": "A366542"
+    },
+    {
+      "id": "SRB01:task:heldout:0050",
+      "source": "A001580",
+      "stratum": "cross-denominator",
+      "target": "A077845"
+    },
+    {
+      "id": "SRB01:task:heldout:0051",
+      "source": "A008798",
+      "stratum": "same-denominator",
+      "target": "A008720"
+    },
+    {
+      "id": "SRB01:task:heldout:0052",
+      "source": "A008798",
+      "stratum": "cross-denominator",
+      "target": "A087504"
+    },
+    {
+      "id": "SRB01:task:heldout:0053",
+      "source": "A087504",
+      "stratum": "same-denominator",
+      "target": "A063339"
+    },
+    {
+      "id": "SRB01:task:heldout:0054",
+      "source": "A087504",
+      "stratum": "cross-denominator",
+      "target": "A040003"
+    },
+    {
+      "id": "SRB01:task:heldout:0055",
+      "source": "A040003",
+      "stratum": "same-denominator",
+      "target": "A040241"
+    },
+    {
+      "id": "SRB01:task:heldout:0056",
+      "source": "A040003",
+      "stratum": "cross-denominator",
+      "target": "A147997"
+    },
+    {
+      "id": "SRB01:task:heldout:0057",
+      "source": "A147997",
+      "stratum": "same-denominator",
+      "target": "A355325"
+    },
+    {
+      "id": "SRB01:task:heldout:0058",
+      "source": "A147997",
+      "stratum": "cross-denominator",
+      "target": "A153644"
+    },
+    {
+      "id": "SRB01:task:heldout:0059",
+      "source": "A153644",
+      "stratum": "same-denominator",
+      "target": "A157914"
+    },
+    {
+      "id": "SRB01:task:heldout:0060",
+      "source": "A153644",
+      "stratum": "cross-denominator",
+      "target": "A014896"
+    },
+    {
+      "id": "SRB01:task:heldout:0061",
+      "source": "A172124",
+      "stratum": "same-denominator",
+      "target": "A204648"
+    },
+    {
+      "id": "SRB01:task:heldout:0062",
+      "source": "A172124",
+      "stratum": "cross-denominator",
+      "target": "A024129"
+    },
+    {
+      "id": "SRB01:task:heldout:0063",
+      "source": "A037690",
+      "stratum": "same-denominator",
+      "target": "A037704"
+    },
+    {
+      "id": "SRB01:task:heldout:0064",
+      "source": "A037690",
+      "stratum": "cross-denominator",
+      "target": "A154250"
+    },
+    {
+      "id": "SRB01:task:heldout:0065",
+      "source": "A154250",
+      "stratum": "same-denominator",
+      "target": "A152266"
+    },
+    {
+      "id": "SRB01:task:heldout:0066",
+      "source": "A154250",
+      "stratum": "cross-denominator",
+      "target": "A347861"
+    },
+    {
+      "id": "SRB01:task:heldout:0067",
+      "source": "A347861",
+      "stratum": "same-denominator",
+      "target": "A333599"
+    },
+    {
+      "id": "SRB01:task:heldout:0068",
+      "source": "A347861",
+      "stratum": "cross-denominator",
+      "target": "A099524"
+    },
+    {
+      "id": "SRB01:task:heldout:0069",
+      "source": "A229525",
+      "stratum": "same-denominator",
+      "target": "A110344"
+    },
+    {
+      "id": "SRB01:task:heldout:0070",
+      "source": "A229525",
+      "stratum": "cross-denominator",
+      "target": "A256320"
+    },
+    {
+      "id": "SRB01:task:heldout:0071",
+      "source": "A256320",
+      "stratum": "same-denominator",
+      "target": "A400701"
+    },
+    {
+      "id": "SRB01:task:heldout:0072",
+      "source": "A256320",
+      "stratum": "cross-denominator",
+      "target": "A209888"
+    },
+    {
+      "id": "SRB01:task:heldout:0073",
+      "source": "A047505",
+      "stratum": "same-denominator",
+      "target": "A047602"
+    },
+    {
+      "id": "SRB01:task:heldout:0074",
+      "source": "A047505",
+      "stratum": "cross-denominator",
+      "target": "A241873"
+    },
+    {
+      "id": "SRB01:task:heldout:0075",
+      "source": "A097550",
+      "stratum": "same-denominator",
+      "target": "A159331"
+    },
+    {
+      "id": "SRB01:task:heldout:0076",
+      "source": "A097550",
+      "stratum": "cross-denominator",
+      "target": "A014917"
+    },
+    {
+      "id": "SRB01:task:heldout:0077",
+      "source": "A014917",
+      "stratum": "same-denominator",
+      "target": "A277975"
+    },
+    {
+      "id": "SRB01:task:heldout:0078",
+      "source": "A014917",
+      "stratum": "cross-denominator",
+      "target": "A332491"
+    },
+    {
+      "id": "SRB01:task:heldout:0079",
+      "source": "A332491",
+      "stratum": "same-denominator",
+      "target": "A285184"
+    },
+    {
+      "id": "SRB01:task:heldout:0080",
+      "source": "A332491",
+      "stratum": "cross-denominator",
+      "target": "A028115"
+    },
+    {
+      "id": "SRB01:task:heldout:0081",
+      "source": "A193053",
+      "stratum": "same-denominator",
+      "target": "A093005"
+    },
+    {
+      "id": "SRB01:task:heldout:0082",
+      "source": "A193053",
+      "stratum": "cross-denominator",
+      "target": "A142966"
+    },
+    {
+      "id": "SRB01:task:heldout:0083",
+      "source": "A142966",
+      "stratum": "same-denominator",
+      "target": "A058844"
+    },
+    {
+      "id": "SRB01:task:heldout:0084",
+      "source": "A142966",
+      "stratum": "cross-denominator",
+      "target": "A282453"
+    },
+    {
+      "id": "SRB01:task:heldout:0085",
+      "source": "A282453",
+      "stratum": "same-denominator",
+      "target": "A285475"
+    },
+    {
+      "id": "SRB01:task:heldout:0086",
+      "source": "A282453",
+      "stratum": "cross-denominator",
+      "target": "A049873"
+    },
+    {
+      "id": "SRB01:task:heldout:0087",
+      "source": "A049873",
+      "stratum": "same-denominator",
+      "target": "A049867"
+    },
+    {
+      "id": "SRB01:task:heldout:0088",
+      "source": "A049873",
+      "stratum": "cross-denominator",
+      "target": "A153509"
+    },
+    {
+      "id": "SRB01:task:heldout:0089",
+      "source": "A153509",
+      "stratum": "same-denominator",
+      "target": "A133873"
+    },
+    {
+      "id": "SRB01:task:heldout:0090",
+      "source": "A153509",
+      "stratum": "cross-denominator",
+      "target": "A027266"
+    },
+    {
+      "id": "SRB01:task:heldout:0091",
+      "source": "A027266",
+      "stratum": "same-denominator",
+      "target": "A027271"
+    },
+    {
+      "id": "SRB01:task:heldout:0092",
+      "source": "A027266",
+      "stratum": "cross-denominator",
+      "target": "A037497"
+    },
+    {
+      "id": "SRB01:task:heldout:0093",
+      "source": "A037497",
+      "stratum": "same-denominator",
+      "target": "A037553"
+    },
+    {
+      "id": "SRB01:task:heldout:0094",
+      "source": "A037497",
+      "stratum": "cross-denominator",
+      "target": "A017285"
+    },
+    {
+      "id": "SRB01:task:heldout:0095",
+      "source": "A017285",
+      "stratum": "same-denominator",
+      "target": "A061803"
+    },
+    {
+      "id": "SRB01:task:heldout:0096",
+      "source": "A017285",
+      "stratum": "cross-denominator",
+      "target": "A245578"
+    },
+    {
+      "id": "SRB01:task:heldout:0097",
+      "source": "A245578",
+      "stratum": "same-denominator",
+      "target": "A255840"
+    },
+    {
+      "id": "SRB01:task:heldout:0098",
+      "source": "A245578",
+      "stratum": "cross-denominator",
+      "target": "A093005"
+    },
+    {
+      "id": "SRB01:task:heldout:0099",
+      "source": "A093005",
+      "stratum": "same-denominator",
+      "target": "A316724"
+    },
+    {
+      "id": "SRB01:task:heldout:0100",
+      "source": "A093005",
+      "stratum": "cross-denominator",
+      "target": "A229439"
+    },
+    {
+      "id": "SRB01:task:heldout:0101",
+      "source": "A229439",
+      "stratum": "same-denominator",
+      "target": "A017272"
+    },
+    {
+      "id": "SRB01:task:heldout:0102",
+      "source": "A229439",
+      "stratum": "cross-denominator",
+      "target": "A077901"
+    },
+    {
+      "id": "SRB01:task:heldout:0103",
+      "source": "A157914",
+      "stratum": "same-denominator",
+      "target": "A158220"
+    },
+    {
+      "id": "SRB01:task:heldout:0104",
+      "source": "A157914",
+      "stratum": "cross-denominator",
+      "target": "A008767"
+    },
+    {
+      "id": "SRB01:task:heldout:0105",
+      "source": "A008767",
+      "stratum": "same-denominator",
+      "target": "A138988"
+    },
+    {
+      "id": "SRB01:task:heldout:0106",
+      "source": "A008767",
+      "stratum": "cross-denominator",
+      "target": "A017272"
+    },
+    {
+      "id": "SRB01:task:heldout:0107",
+      "source": "A017272",
+      "stratum": "same-denominator",
+      "target": "A061995"
+    },
+    {
+      "id": "SRB01:task:heldout:0108",
+      "source": "A017272",
+      "stratum": "cross-denominator",
+      "target": "A020594"
+    },
+    {
+      "id": "SRB01:task:heldout:0109",
+      "source": "A016872",
+      "stratum": "same-denominator",
+      "target": "A017616"
+    },
+    {
+      "id": "SRB01:task:heldout:0110",
+      "source": "A016872",
+      "stratum": "cross-denominator",
+      "target": "A163066"
+    },
+    {
+      "id": "SRB01:task:heldout:0111",
+      "source": "A138988",
+      "stratum": "same-denominator",
+      "target": "A008767"
+    },
+    {
+      "id": "SRB01:task:heldout:0112",
+      "source": "A138988",
+      "stratum": "cross-denominator",
+      "target": "A081200"
+    },
+    {
+      "id": "SRB01:task:heldout:0113",
+      "source": "A081200",
+      "stratum": "same-denominator",
+      "target": "A081033"
+    },
+    {
+      "id": "SRB01:task:heldout:0114",
+      "source": "A081200",
+      "stratum": "cross-denominator",
+      "target": "A183123"
+    },
+    {
+      "id": "SRB01:task:heldout:0115",
+      "source": "A041285",
+      "stratum": "same-denominator",
+      "target": "A042191"
+    },
+    {
+      "id": "SRB01:task:heldout:0116",
+      "source": "A041285",
+      "stratum": "cross-denominator",
+      "target": "A241084"
+    },
+    {
+      "id": "SRB01:task:heldout:0117",
+      "source": "A040241",
+      "stratum": "same-denominator",
+      "target": "A040433"
+    },
+    {
+      "id": "SRB01:task:heldout:0118",
+      "source": "A040241",
+      "stratum": "cross-denominator",
+      "target": "A126408"
+    },
+    {
+      "id": "SRB01:task:heldout:0119",
+      "source": "A099035",
+      "stratum": "same-denominator",
+      "target": "A115618"
+    },
+    {
+      "id": "SRB01:task:heldout:0120",
+      "source": "A099035",
+      "stratum": "cross-denominator",
+      "target": "A382406"
+    },
+    {
+      "id": "SRB01:task:heldout:0121",
+      "source": "A152134",
+      "stratum": "same-denominator",
+      "target": "A083559"
+    },
+    {
+      "id": "SRB01:task:heldout:0122",
+      "source": "A152134",
+      "stratum": "cross-denominator",
+      "target": "A040443"
+    },
+    {
+      "id": "SRB01:task:heldout:0123",
+      "source": "A040443",
+      "stratum": "same-denominator",
+      "target": "A328010"
+    },
+    {
+      "id": "SRB01:task:heldout:0124",
+      "source": "A040443",
+      "stratum": "cross-denominator",
+      "target": "A050404"
+    },
+    {
+      "id": "SRB01:task:heldout:0125",
+      "source": "A050404",
+      "stratum": "same-denominator",
+      "target": "A223632"
+    },
+    {
+      "id": "SRB01:task:heldout:0126",
+      "source": "A050404",
+      "stratum": "cross-denominator",
+      "target": "A017415"
+    },
+    {
+      "id": "SRB01:task:heldout:0127",
+      "source": "A017415",
+      "stratum": "same-denominator",
+      "target": "A121670"
+    },
+    {
+      "id": "SRB01:task:heldout:0128",
+      "source": "A017415",
+      "stratum": "cross-denominator",
+      "target": "A028228"
+    },
+    {
+      "id": "SRB01:task:heldout:0129",
+      "source": "A021485",
+      "stratum": "same-denominator",
+      "target": "A131719"
+    },
+    {
+      "id": "SRB01:task:heldout:0130",
+      "source": "A021485",
+      "stratum": "cross-denominator",
+      "target": "A099919"
+    },
+    {
+      "id": "SRB01:task:heldout:0131",
+      "source": "A099919",
+      "stratum": "same-denominator",
+      "target": "A049651"
+    },
+    {
+      "id": "SRB01:task:heldout:0132",
+      "source": "A099919",
+      "stratum": "cross-denominator",
+      "target": "A187180"
+    },
+    {
+      "id": "SRB01:task:heldout:0133",
+      "source": "A187180",
+      "stratum": "same-denominator",
+      "target": "A056527"
+    },
+    {
+      "id": "SRB01:task:heldout:0134",
+      "source": "A187180",
+      "stratum": "cross-denominator",
+      "target": "A266613"
+    },
+    {
+      "id": "SRB01:task:heldout:0135",
+      "source": "A266613",
+      "stratum": "same-denominator",
+      "target": "A097072"
+    },
+    {
+      "id": "SRB01:task:heldout:0136",
+      "source": "A266613",
+      "stratum": "cross-denominator",
+      "target": "A158220"
+    },
+    {
+      "id": "SRB01:task:heldout:0137",
+      "source": "A158220",
+      "stratum": "same-denominator",
+      "target": "A110678"
+    },
+    {
+      "id": "SRB01:task:heldout:0138",
+      "source": "A158220",
+      "stratum": "cross-denominator",
+      "target": "A147958"
+    },
+    {
+      "id": "SRB01:task:heldout:0139",
+      "source": "A155660",
+      "stratum": "same-denominator",
+      "target": "A074524"
+    },
+    {
+      "id": "SRB01:task:heldout:0140",
+      "source": "A155660",
+      "stratum": "cross-denominator",
+      "target": "A156760"
+    },
+    {
+      "id": "SRB01:task:heldout:0141",
+      "source": "A156760",
+      "stratum": "same-denominator",
+      "target": "A198693"
+    },
+    {
+      "id": "SRB01:task:heldout:0142",
+      "source": "A156760",
+      "stratum": "cross-denominator",
+      "target": "A022189"
+    },
+    {
+      "id": "SRB01:task:heldout:0143",
+      "source": "A022189",
+      "stratum": "same-denominator",
+      "target": "A020516"
+    },
+    {
+      "id": "SRB01:task:heldout:0144",
+      "source": "A022189",
+      "stratum": "cross-denominator",
+      "target": "A350869"
+    },
+    {
+      "id": "SRB01:task:heldout:0145",
+      "source": "A350869",
+      "stratum": "same-denominator",
+      "target": "A038544"
+    },
+    {
+      "id": "SRB01:task:heldout:0146",
+      "source": "A350869",
+      "stratum": "cross-denominator",
+      "target": "A168098"
+    },
+    {
+      "id": "SRB01:task:heldout:0147",
+      "source": "A168098",
+      "stratum": "same-denominator",
+      "target": "A040006"
+    },
+    {
+      "id": "SRB01:task:heldout:0148",
+      "source": "A168098",
+      "stratum": "cross-denominator",
+      "target": "A287498"
+    },
+    {
+      "id": "SRB01:task:heldout:0149",
+      "source": "A121670",
+      "stratum": "same-denominator",
+      "target": "A180571"
+    },
+    {
+      "id": "SRB01:task:heldout:0150",
+      "source": "A121670",
+      "stratum": "cross-denominator",
+      "target": "A022358"
+    },
+    {
+      "id": "SRB01:task:heldout:0151",
+      "source": "A022358",
+      "stratum": "same-denominator",
+      "target": "A022091"
+    },
+    {
+      "id": "SRB01:task:heldout:0152",
+      "source": "A022358",
+      "stratum": "cross-denominator",
+      "target": "A038714"
+    },
+    {
+      "id": "SRB01:task:heldout:0153",
+      "source": "A038714",
+      "stratum": "same-denominator",
+      "target": "A340448"
+    },
+    {
+      "id": "SRB01:task:heldout:0154",
+      "source": "A038714",
+      "stratum": "cross-denominator",
+      "target": "A052947"
+    },
+    {
+      "id": "SRB01:task:heldout:0155",
+      "source": "A052947",
+      "stratum": "same-denominator",
+      "target": "A159288"
+    },
+    {
+      "id": "SRB01:task:heldout:0156",
+      "source": "A052947",
+      "stratum": "cross-denominator",
+      "target": "A017469"
+    },
+    {
+      "id": "SRB01:task:heldout:0157",
+      "source": "A017469",
+      "stratum": "same-denominator",
+      "target": "A075665"
+    },
+    {
+      "id": "SRB01:task:heldout:0158",
+      "source": "A017469",
+      "stratum": "cross-denominator",
+      "target": "A037755"
+    },
+    {
+      "id": "SRB01:task:heldout:0159",
+      "source": "A037755",
+      "stratum": "same-denominator",
+      "target": "A037790"
+    },
+    {
+      "id": "SRB01:task:heldout:0160",
+      "source": "A037755",
+      "stratum": "cross-denominator",
+      "target": "A068617"
+    },
+    {
+      "id": "SRB01:task:heldout:0161",
+      "source": "A068617",
+      "stratum": "same-denominator",
+      "target": "A098608"
+    },
+    {
+      "id": "SRB01:task:heldout:0162",
+      "source": "A068617",
+      "stratum": "cross-denominator",
+      "target": "A254708"
+    },
+    {
+      "id": "SRB01:task:heldout:0163",
+      "source": "A172254",
+      "stratum": "same-denominator",
+      "target": "A040770"
+    },
+    {
+      "id": "SRB01:task:heldout:0164",
+      "source": "A172254",
+      "stratum": "cross-denominator",
+      "target": "A180857"
+    },
+    {
+      "id": "SRB01:task:heldout:0165",
+      "source": "A180857",
+      "stratum": "same-denominator",
+      "target": "A168380"
+    },
+    {
+      "id": "SRB01:task:heldout:0166",
+      "source": "A180857",
+      "stratum": "cross-denominator",
+      "target": "A028019"
+    },
+    {
+      "id": "SRB01:task:heldout:0167",
+      "source": "A122007",
+      "stratum": "same-denominator",
+      "target": "A122006"
+    },
+    {
+      "id": "SRB01:task:heldout:0168",
+      "source": "A122007",
+      "stratum": "cross-denominator",
+      "target": "A246480"
+    },
+    {
+      "id": "SRB01:task:heldout:0169",
+      "source": "A246480",
+      "stratum": "same-denominator",
+      "target": "A394293"
+    },
+    {
+      "id": "SRB01:task:heldout:0170",
+      "source": "A246480",
+      "stratum": "cross-denominator",
+      "target": "A061995"
+    },
+    {
+      "id": "SRB01:task:heldout:0171",
+      "source": "A061995",
+      "stratum": "same-denominator",
+      "target": "A118485"
+    },
+    {
+      "id": "SRB01:task:heldout:0172",
+      "source": "A061995",
+      "stratum": "cross-denominator",
+      "target": "A367636"
+    },
+    {
+      "id": "SRB01:task:heldout:0173",
+      "source": "A087281",
+      "stratum": "same-denominator",
+      "target": "A134504"
+    },
+    {
+      "id": "SRB01:task:heldout:0174",
+      "source": "A087281",
+      "stratum": "cross-denominator",
+      "target": "A142155"
+    },
+    {
+      "id": "SRB01:task:heldout:0175",
+      "source": "A313025",
+      "stratum": "same-denominator",
+      "target": "A313782"
+    },
+    {
+      "id": "SRB01:task:heldout:0176",
+      "source": "A313025",
+      "stratum": "cross-denominator",
+      "target": "A163199"
+    },
+    {
+      "id": "SRB01:task:heldout:0177",
+      "source": "A154140",
+      "stratum": "same-denominator",
+      "target": "A154142"
+    },
+    {
+      "id": "SRB01:task:heldout:0178",
+      "source": "A154140",
+      "stratum": "cross-denominator",
+      "target": "A249884"
+    },
+    {
+      "id": "SRB01:task:heldout:0179",
+      "source": "A249884",
+      "stratum": "same-denominator",
+      "target": "A201348"
+    },
+    {
+      "id": "SRB01:task:heldout:0180",
+      "source": "A249884",
+      "stratum": "cross-denominator",
+      "target": "A037493"
+    },
+    {
+      "id": "SRB01:task:heldout:0181",
+      "source": "A037493",
+      "stratum": "same-denominator",
+      "target": "A037580"
+    },
+    {
+      "id": "SRB01:task:heldout:0182",
+      "source": "A037493",
+      "stratum": "cross-denominator",
+      "target": "A189996"
+    },
+    {
+      "id": "SRB01:task:heldout:0183",
+      "source": "A189996",
+      "stratum": "same-denominator",
+      "target": "A040951"
+    },
+    {
+      "id": "SRB01:task:heldout:0184",
+      "source": "A189996",
+      "stratum": "cross-denominator",
+      "target": "A239791"
+    },
+    {
+      "id": "SRB01:task:heldout:0185",
+      "source": "A198768",
+      "stratum": "same-denominator",
+      "target": "A081655"
+    },
+    {
+      "id": "SRB01:task:heldout:0186",
+      "source": "A198768",
+      "stratum": "cross-denominator",
+      "target": "A040433"
+    },
+    {
+      "id": "SRB01:task:heldout:0187",
+      "source": "A040433",
+      "stratum": "same-denominator",
+      "target": "A040440"
+    },
+    {
+      "id": "SRB01:task:heldout:0188",
+      "source": "A040433",
+      "stratum": "cross-denominator",
+      "target": "A002452"
+    },
+    {
+      "id": "SRB01:task:heldout:0189",
+      "source": "A002452",
+      "stratum": "same-denominator",
+      "target": "A039306"
+    },
+    {
+      "id": "SRB01:task:heldout:0190",
+      "source": "A002452",
+      "stratum": "cross-denominator",
+      "target": "A056527"
+    },
+    {
+      "id": "SRB01:task:heldout:0191",
+      "source": "A056527",
+      "stratum": "same-denominator",
+      "target": "A047260"
+    },
+    {
+      "id": "SRB01:task:heldout:0192",
+      "source": "A056527",
+      "stratum": "cross-denominator",
+      "target": "A118485"
+    },
+    {
+      "id": "SRB01:task:heldout:0193",
+      "source": "A118485",
+      "stratum": "same-denominator",
+      "target": "A060633"
+    },
+    {
+      "id": "SRB01:task:heldout:0194",
+      "source": "A118485",
+      "stratum": "cross-denominator",
+      "target": "A342709"
+    },
+    {
+      "id": "SRB01:task:heldout:0195",
+      "source": "A060633",
+      "stratum": "same-denominator",
+      "target": "A304162"
+    },
+    {
+      "id": "SRB01:task:heldout:0196",
+      "source": "A060633",
+      "stratum": "cross-denominator",
+      "target": "A342709"
+    },
+    {
+      "id": "SRB01:task:heldout:0197",
+      "source": "A342709",
+      "stratum": "same-denominator",
+      "target": "A049659"
+    },
+    {
+      "id": "SRB01:task:heldout:0198",
+      "source": "A342709",
+      "stratum": "cross-denominator",
+      "target": "A021516"
+    },
+    {
+      "id": "SRB01:task:heldout:0199",
+      "source": "A021516",
+      "stratum": "same-denominator",
+      "target": "A167876"
+    },
+    {
+      "id": "SRB01:task:heldout:0200",
+      "source": "A021516",
+      "stratum": "cross-denominator",
+      "target": "A158370"
+    },
+    {
+      "id": "SRB01:task:heldout:0201",
+      "source": "A158370",
+      "stratum": "same-denominator",
+      "target": "A016897"
+    },
+    {
+      "id": "SRB01:task:heldout:0202",
+      "source": "A158370",
+      "stratum": "cross-denominator",
+      "target": "A288156"
+    },
+    {
+      "id": "SRB01:task:heldout:0203",
+      "source": "A288156",
+      "stratum": "same-denominator",
+      "target": "A227144"
+    },
+    {
+      "id": "SRB01:task:heldout:0204",
+      "source": "A288156",
+      "stratum": "cross-denominator",
+      "target": "A078064"
+    },
+    {
+      "id": "SRB01:task:heldout:0205",
+      "source": "A063237",
+      "stratum": "same-denominator",
+      "target": "A244151"
+    },
+    {
+      "id": "SRB01:task:heldout:0206",
+      "source": "A063237",
+      "stratum": "cross-denominator",
+      "target": "A131725"
+    },
+    {
+      "id": "SRB01:task:heldout:0207",
+      "source": "A007572",
+      "stratum": "same-denominator",
+      "target": "A115164"
+    },
+    {
+      "id": "SRB01:task:heldout:0208",
+      "source": "A007572",
+      "stratum": "cross-denominator",
+      "target": "A110678"
+    },
+    {
+      "id": "SRB01:task:heldout:0209",
+      "source": "A110678",
+      "stratum": "same-denominator",
+      "target": "A106230"
+    },
+    {
+      "id": "SRB01:task:heldout:0210",
+      "source": "A110678",
+      "stratum": "cross-denominator",
+      "target": "A244151"
+    },
+    {
+      "id": "SRB01:task:heldout:0211",
+      "source": "A244151",
+      "stratum": "same-denominator",
+      "target": "A051063"
+    },
+    {
+      "id": "SRB01:task:heldout:0212",
+      "source": "A244151",
+      "stratum": "cross-denominator",
+      "target": "A016268"
+    },
+    {
+      "id": "SRB01:task:heldout:0213",
+      "source": "A084056",
+      "stratum": "same-denominator",
+      "target": "A097140"
+    },
+    {
+      "id": "SRB01:task:heldout:0214",
+      "source": "A084056",
+      "stratum": "cross-denominator",
+      "target": "A061803"
+    },
+    {
+      "id": "SRB01:task:heldout:0215",
+      "source": "A061803",
+      "stratum": "same-denominator",
+      "target": "A053700"
+    },
+    {
+      "id": "SRB01:task:heldout:0216",
+      "source": "A061803",
+      "stratum": "cross-denominator",
+      "target": "A316724"
+    },
+    {
+      "id": "SRB01:task:heldout:0217",
+      "source": "A316724",
+      "stratum": "same-denominator",
+      "target": "A303303"
+    },
+    {
+      "id": "SRB01:task:heldout:0218",
+      "source": "A316724",
+      "stratum": "cross-denominator",
+      "target": "A075665"
+    },
+    {
+      "id": "SRB01:task:heldout:0219",
+      "source": "A075665",
+      "stratum": "same-denominator",
+      "target": "A168125"
+    },
+    {
+      "id": "SRB01:task:heldout:0220",
+      "source": "A075665",
+      "stratum": "cross-denominator",
+      "target": "A064584"
+    },
+    {
+      "id": "SRB01:task:heldout:0221",
+      "source": "A051063",
+      "stratum": "same-denominator",
+      "target": "A168199"
+    },
+    {
+      "id": "SRB01:task:heldout:0222",
+      "source": "A051063",
+      "stratum": "cross-denominator",
+      "target": "A070417"
+    },
+    {
+      "id": "SRB01:task:heldout:0223",
+      "source": "A136270",
+      "stratum": "same-denominator",
+      "target": "A137246"
+    },
+    {
+      "id": "SRB01:task:heldout:0224",
+      "source": "A136270",
+      "stratum": "cross-denominator",
+      "target": "A168631"
+    },
+    {
+      "id": "SRB01:task:heldout:0225",
+      "source": "A168631",
+      "stratum": "same-denominator",
+      "target": "A085441"
+    },
+    {
+      "id": "SRB01:task:heldout:0226",
+      "source": "A168631",
+      "stratum": "cross-denominator",
+      "target": "A199798"
+    },
+    {
+      "id": "SRB01:task:heldout:0227",
+      "source": "A154142",
+      "stratum": "same-denominator",
+      "target": "A154151"
+    },
+    {
+      "id": "SRB01:task:heldout:0228",
+      "source": "A154142",
+      "stratum": "cross-denominator",
+      "target": "A122038"
+    },
+    {
+      "id": "SRB01:task:heldout:0229",
+      "source": "A122038",
+      "stratum": "same-denominator",
+      "target": "A227524"
+    },
+    {
+      "id": "SRB01:task:heldout:0230",
+      "source": "A122038",
+      "stratum": "cross-denominator",
+      "target": "A171766"
+    },
+    {
+      "id": "SRB01:task:heldout:0231",
+      "source": "A171766",
+      "stratum": "same-denominator",
+      "target": "A202606"
+    },
+    {
+      "id": "SRB01:task:heldout:0232",
+      "source": "A171766",
+      "stratum": "cross-denominator",
+      "target": "A168125"
+    },
+    {
+      "id": "SRB01:task:heldout:0233",
+      "source": "A168125",
+      "stratum": "same-denominator",
+      "target": "A097300"
+    },
+    {
+      "id": "SRB01:task:heldout:0234",
+      "source": "A168125",
+      "stratum": "cross-denominator",
+      "target": "A078044"
+    },
+    {
+      "id": "SRB01:task:heldout:0235",
+      "source": "A078044",
+      "stratum": "same-denominator",
+      "target": "A077974"
+    },
+    {
+      "id": "SRB01:task:heldout:0236",
+      "source": "A078044",
+      "stratum": "cross-denominator",
+      "target": "A266175"
+    },
+    {
+      "id": "SRB01:task:heldout:0237",
+      "source": "A266175",
+      "stratum": "same-denominator",
+      "target": "A266283"
+    },
+    {
+      "id": "SRB01:task:heldout:0238",
+      "source": "A266175",
+      "stratum": "cross-denominator",
+      "target": "A106230"
+    },
+    {
+      "id": "SRB01:task:heldout:0239",
+      "source": "A106230",
+      "stratum": "same-denominator",
+      "target": "A051870"
+    },
+    {
+      "id": "SRB01:task:heldout:0240",
+      "source": "A106230",
+      "stratum": "cross-denominator",
+      "target": "A039306"
+    },
+    {
+      "id": "SRB01:task:heldout:0241",
+      "source": "A039306",
+      "stratum": "same-denominator",
+      "target": "A198960"
+    },
+    {
+      "id": "SRB01:task:heldout:0242",
+      "source": "A039306",
+      "stratum": "cross-denominator",
+      "target": "A063292"
+    },
+    {
+      "id": "SRB01:task:heldout:0243",
+      "source": "A063292",
+      "stratum": "same-denominator",
+      "target": "A063302"
+    },
+    {
+      "id": "SRB01:task:heldout:0244",
+      "source": "A063292",
+      "stratum": "cross-denominator",
+      "target": "A076452"
+    },
+    {
+      "id": "SRB01:task:heldout:0245",
+      "source": "A076452",
+      "stratum": "same-denominator",
+      "target": "A210621"
+    },
+    {
+      "id": "SRB01:task:heldout:0246",
+      "source": "A076452",
+      "stratum": "cross-denominator",
+      "target": "A304162"
+    },
+    {
+      "id": "SRB01:task:heldout:0247",
+      "source": "A304162",
+      "stratum": "same-denominator",
+      "target": "A212135"
+    },
+    {
+      "id": "SRB01:task:heldout:0248",
+      "source": "A304162",
+      "stratum": "cross-denominator",
+      "target": "A248619"
+    },
+    {
+      "id": "SRB01:task:heldout:0249",
+      "source": "A248619",
+      "stratum": "same-denominator",
+      "target": "A017432"
+    },
+    {
+      "id": "SRB01:task:heldout:0250",
+      "source": "A248619",
+      "stratum": "cross-denominator",
+      "target": "A180571"
+    },
+    {
+      "id": "SRB01:task:heldout:0251",
+      "source": "A180571",
+      "stratum": "same-denominator",
+      "target": "A160551"
+    },
+    {
+      "id": "SRB01:task:heldout:0252",
+      "source": "A180571",
+      "stratum": "cross-denominator",
+      "target": "A048903"
+    },
+    {
+      "id": "SRB01:task:heldout:0253",
+      "source": "A160551",
+      "stratum": "same-denominator",
+      "target": "A162254"
+    },
+    {
+      "id": "SRB01:task:heldout:0254",
+      "source": "A160551",
+      "stratum": "cross-denominator",
+      "target": "A048903"
+    },
+    {
+      "id": "SRB01:task:heldout:0255",
+      "source": "A048903",
+      "stratum": "same-denominator",
+      "target": "A259164"
+    },
+    {
+      "id": "SRB01:task:heldout:0256",
+      "source": "A048903",
+      "stratum": "cross-denominator",
+      "target": "A198636"
+    },
+    {
+      "id": "SRB01:task:heldout:0257",
+      "source": "A198636",
+      "stratum": "same-denominator",
+      "target": "A060557"
+    },
+    {
+      "id": "SRB01:task:heldout:0258",
+      "source": "A198636",
+      "stratum": "cross-denominator",
+      "target": "A090666"
+    },
+    {
+      "id": "SRB01:task:heldout:0259",
+      "source": "A090666",
+      "stratum": "same-denominator",
+      "target": "A296367"
+    },
+    {
+      "id": "SRB01:task:heldout:0260",
+      "source": "A090666",
+      "stratum": "cross-denominator",
+      "target": "A016897"
+    },
+    {
+      "id": "SRB01:task:heldout:0261",
+      "source": "A016897",
+      "stratum": "same-denominator",
+      "target": "A139616"
+    },
+    {
+      "id": "SRB01:task:heldout:0262",
+      "source": "A016897",
+      "stratum": "cross-denominator",
+      "target": "A201348"
+    },
+    {
+      "id": "SRB01:task:heldout:0263",
+      "source": "A201348",
+      "stratum": "same-denominator",
+      "target": "A221577"
+    },
+    {
+      "id": "SRB01:task:heldout:0264",
+      "source": "A201348",
+      "stratum": "cross-denominator",
+      "target": "A325695"
+    },
+    {
+      "id": "SRB01:task:heldout:0265",
+      "source": "A325695",
+      "stratum": "same-denominator",
+      "target": "A325260"
+    },
+    {
+      "id": "SRB01:task:heldout:0266",
+      "source": "A325695",
+      "stratum": "cross-denominator",
+      "target": "A202606"
+    },
+    {
+      "id": "SRB01:task:heldout:0267",
+      "source": "A202606",
+      "stratum": "same-denominator",
+      "target": "A267705"
+    },
+    {
+      "id": "SRB01:task:heldout:0268",
+      "source": "A202606",
+      "stratum": "cross-denominator",
+      "target": "A165897"
+    },
+    {
+      "id": "SRB01:task:heldout:0269",
+      "source": "A165897",
+      "stratum": "same-denominator",
+      "target": "A085689"
+    },
+    {
+      "id": "SRB01:task:heldout:0270",
+      "source": "A165897",
+      "stratum": "cross-denominator",
+      "target": "A002041"
+    },
+    {
+      "id": "SRB01:task:heldout:0271",
+      "source": "A162254",
+      "stratum": "same-denominator",
+      "target": "A079908"
+    },
+    {
+      "id": "SRB01:task:heldout:0272",
+      "source": "A162254",
+      "stratum": "cross-denominator",
+      "target": "A126549"
+    },
+    {
+      "id": "SRB01:task:heldout:0273",
+      "source": "A079908",
+      "stratum": "same-denominator",
+      "target": "A005904"
+    },
+    {
+      "id": "SRB01:task:heldout:0274",
+      "source": "A079908",
+      "stratum": "cross-denominator",
+      "target": "A133993"
+    },
+    {
+      "id": "SRB01:task:heldout:0275",
+      "source": "A133993",
+      "stratum": "same-denominator",
+      "target": "A177143"
+    },
+    {
+      "id": "SRB01:task:heldout:0276",
+      "source": "A133993",
+      "stratum": "cross-denominator",
+      "target": "A019613"
+    },
+    {
+      "id": "SRB01:task:heldout:0277",
+      "source": "A161727",
+      "stratum": "same-denominator",
+      "target": "A163470"
+    },
+    {
+      "id": "SRB01:task:heldout:0278",
+      "source": "A161727",
+      "stratum": "cross-denominator",
+      "target": "A011938"
+    },
+    {
+      "id": "SRB01:task:heldout:0279",
+      "source": "A037652",
+      "stratum": "same-denominator",
+      "target": "A037535"
+    },
+    {
+      "id": "SRB01:task:heldout:0280",
+      "source": "A037652",
+      "stratum": "cross-denominator",
+      "target": "A400564"
+    },
+    {
+      "id": "SRB01:task:heldout:0281",
+      "source": "A400564",
+      "stratum": "same-denominator",
+      "target": "A348543"
+    },
+    {
+      "id": "SRB01:task:heldout:0282",
+      "source": "A400564",
+      "stratum": "cross-denominator",
+      "target": "A063302"
+    },
+    {
+      "id": "SRB01:task:heldout:0283",
+      "source": "A063302",
+      "stratum": "same-denominator",
+      "target": "A063355"
+    },
+    {
+      "id": "SRB01:task:heldout:0284",
+      "source": "A063302",
+      "stratum": "cross-denominator",
+      "target": "A400701"
+    },
+    {
+      "id": "SRB01:task:heldout:0285",
+      "source": "A400701",
+      "stratum": "same-denominator",
+      "target": "A365418"
+    },
+    {
+      "id": "SRB01:task:heldout:0286",
+      "source": "A400701",
+      "stratum": "cross-denominator",
+      "target": "A051870"
+    },
+    {
+      "id": "SRB01:task:heldout:0287",
+      "source": "A051870",
+      "stratum": "same-denominator",
+      "target": "A132758"
+    },
+    {
+      "id": "SRB01:task:heldout:0288",
+      "source": "A051870",
+      "stratum": "cross-denominator",
+      "target": "A065026"
+    },
+    {
+      "id": "SRB01:task:heldout:0289",
+      "source": "A215500",
+      "stratum": "same-denominator",
+      "target": "A049601"
+    },
+    {
+      "id": "SRB01:task:heldout:0290",
+      "source": "A215500",
+      "stratum": "cross-denominator",
+      "target": "A209531"
+    },
+    {
+      "id": "SRB01:task:heldout:0291",
+      "source": "A061038",
+      "stratum": "same-denominator",
+      "target": "A214630"
+    },
+    {
+      "id": "SRB01:task:heldout:0292",
+      "source": "A061038",
+      "stratum": "cross-denominator",
+      "target": "A013758"
+    },
+    {
+      "id": "SRB01:task:heldout:0293",
+      "source": "A013758",
+      "stratum": "same-denominator",
+      "target": "A013789"
+    },
+    {
+      "id": "SRB01:task:heldout:0294",
+      "source": "A013758",
+      "stratum": "cross-denominator",
+      "target": "A176303"
+    },
+    {
+      "id": "SRB01:task:heldout:0295",
+      "source": "A176303",
+      "stratum": "same-denominator",
+      "target": "A168415"
+    },
+    {
+      "id": "SRB01:task:heldout:0296",
+      "source": "A176303",
+      "stratum": "cross-denominator",
+      "target": "A005904"
+    },
+    {
+      "id": "SRB01:task:heldout:0297",
+      "source": "A005904",
+      "stratum": "same-denominator",
+      "target": "A100187"
+    },
+    {
+      "id": "SRB01:task:heldout:0298",
+      "source": "A005904",
+      "stratum": "cross-denominator",
+      "target": "A017616"
+    },
+    {
+      "id": "SRB01:task:heldout:0299",
+      "source": "A017616",
+      "stratum": "same-denominator",
+      "target": "A008506"
+    },
+    {
+      "id": "SRB01:task:heldout:0300",
+      "source": "A017616",
+      "stratum": "cross-denominator",
+      "target": "A223632"
+    },
+    {
+      "id": "SRB01:task:heldout:0301",
+      "source": "A223632",
+      "stratum": "same-denominator",
+      "target": "A289224"
+    },
+    {
+      "id": "SRB01:task:heldout:0302",
+      "source": "A223632",
+      "stratum": "cross-denominator",
+      "target": "A221577"
+    },
+    {
+      "id": "SRB01:task:heldout:0303",
+      "source": "A221577",
+      "stratum": "same-denominator",
+      "target": "A101090"
+    },
+    {
+      "id": "SRB01:task:heldout:0304",
+      "source": "A221577",
+      "stratum": "cross-denominator",
+      "target": "A059029"
+    },
+    {
+      "id": "SRB01:task:heldout:0305",
+      "source": "A059029",
+      "stratum": "same-denominator",
+      "target": "A043547"
+    },
+    {
+      "id": "SRB01:task:heldout:0306",
+      "source": "A059029",
+      "stratum": "cross-denominator",
+      "target": "A157729"
+    },
+    {
+      "id": "SRB01:task:heldout:0307",
+      "source": "A157729",
+      "stratum": "same-denominator",
+      "target": "A022320"
+    },
+    {
+      "id": "SRB01:task:heldout:0308",
+      "source": "A157729",
+      "stratum": "cross-denominator",
+      "target": "A192090"
+    },
+    {
+      "id": "SRB01:task:heldout:0309",
+      "source": "A040770",
+      "stratum": "same-denominator",
+      "target": "A040595"
+    },
+    {
+      "id": "SRB01:task:heldout:0310",
+      "source": "A040770",
+      "stratum": "cross-denominator",
+      "target": "A132758"
+    },
+    {
+      "id": "SRB01:task:heldout:0311",
+      "source": "A132758",
+      "stratum": "same-denominator",
+      "target": "A139482"
+    },
+    {
+      "id": "SRB01:task:heldout:0312",
+      "source": "A132758",
+      "stratum": "cross-denominator",
+      "target": "A047602"
+    },
+    {
+      "id": "SRB01:task:heldout:0313",
+      "source": "A047602",
+      "stratum": "same-denominator",
+      "target": "A097992"
+    },
+    {
+      "id": "SRB01:task:heldout:0314",
+      "source": "A047602",
+      "stratum": "cross-denominator",
+      "target": "A240115"
+    },
+    {
+      "id": "SRB01:task:heldout:0315",
+      "source": "A214829",
+      "stratum": "same-denominator",
+      "target": "A303005"
+    },
+    {
+      "id": "SRB01:task:heldout:0316",
+      "source": "A214829",
+      "stratum": "cross-denominator",
+      "target": "A248155"
+    },
+    {
+      "id": "SRB01:task:heldout:0317",
+      "source": "A110391",
+      "stratum": "same-denominator",
+      "target": "A236428"
+    },
+    {
+      "id": "SRB01:task:heldout:0318",
+      "source": "A110391",
+      "stratum": "cross-denominator",
+      "target": "A074509"
+    },
+    {
+      "id": "SRB01:task:heldout:0319",
+      "source": "A074509",
+      "stratum": "same-denominator",
+      "target": "A261120"
+    },
+    {
+      "id": "SRB01:task:heldout:0320",
+      "source": "A074509",
+      "stratum": "cross-denominator",
+      "target": "A320770"
+    },
+    {
+      "id": "SRB01:task:heldout:0321",
+      "source": "A320770",
+      "stratum": "same-denominator",
+      "target": "A138377"
+    },
+    {
+      "id": "SRB01:task:heldout:0322",
+      "source": "A320770",
+      "stratum": "cross-denominator",
+      "target": "A355492"
+    },
+    {
+      "id": "SRB01:task:heldout:0323",
+      "source": "A355492",
+      "stratum": "same-denominator",
+      "target": "A155155"
+    },
+    {
+      "id": "SRB01:task:heldout:0324",
+      "source": "A355492",
+      "stratum": "cross-denominator",
+      "target": "A131028"
+    },
+    {
+      "id": "SRB01:task:heldout:0325",
+      "source": "A131028",
+      "stratum": "same-denominator",
+      "target": "A164965"
+    },
+    {
+      "id": "SRB01:task:heldout:0326",
+      "source": "A131028",
+      "stratum": "cross-denominator",
+      "target": "A214663"
+    },
+    {
+      "id": "SRB01:task:heldout:0327",
+      "source": "A214663",
+      "stratum": "same-denominator",
+      "target": "A243094"
+    },
+    {
+      "id": "SRB01:task:heldout:0328",
+      "source": "A214663",
+      "stratum": "cross-denominator",
+      "target": "A075915"
+    },
+    {
+      "id": "SRB01:task:heldout:0329",
+      "source": "A212135",
+      "stratum": "same-denominator",
+      "target": "A211562"
+    },
+    {
+      "id": "SRB01:task:heldout:0330",
+      "source": "A212135",
+      "stratum": "cross-denominator",
+      "target": "A265431"
+    },
+    {
+      "id": "SRB01:task:heldout:0331",
+      "source": "A265431",
+      "stratum": "same-denominator",
+      "target": "A001971"
+    },
+    {
+      "id": "SRB01:task:heldout:0332",
+      "source": "A265431",
+      "stratum": "cross-denominator",
+      "target": "A110344"
+    },
+    {
+      "id": "SRB01:task:heldout:0333",
+      "source": "A110344",
+      "stratum": "same-denominator",
+      "target": "A181900"
+    },
+    {
+      "id": "SRB01:task:heldout:0334",
+      "source": "A110344",
+      "stratum": "cross-denominator",
+      "target": "A289224"
+    },
+    {
+      "id": "SRB01:task:heldout:0335",
+      "source": "A289224",
+      "stratum": "same-denominator",
+      "target": "A053526"
+    },
+    {
+      "id": "SRB01:task:heldout:0336",
+      "source": "A289224",
+      "stratum": "cross-denominator",
+      "target": "A127868"
+    },
+    {
+      "id": "SRB01:task:heldout:0337",
+      "source": "A127868",
+      "stratum": "same-denominator",
+      "target": "A127869"
+    },
+    {
+      "id": "SRB01:task:heldout:0338",
+      "source": "A127868",
+      "stratum": "cross-denominator",
+      "target": "A134504"
+    },
+    {
+      "id": "SRB01:task:heldout:0339",
+      "source": "A134504",
+      "stratum": "same-denominator",
+      "target": "A134502"
+    },
+    {
+      "id": "SRB01:task:heldout:0340",
+      "source": "A134504",
+      "stratum": "cross-denominator",
+      "target": "A198856"
+    },
+    {
+      "id": "SRB01:task:heldout:0341",
+      "source": "A198856",
+      "stratum": "same-denominator",
+      "target": "A233328"
+    },
+    {
+      "id": "SRB01:task:heldout:0342",
+      "source": "A198856",
+      "stratum": "cross-denominator",
+      "target": "A138034"
+    },
+    {
+      "id": "SRB01:task:heldout:0343",
+      "source": "A138034",
+      "stratum": "same-denominator",
+      "target": "A184334"
+    },
+    {
+      "id": "SRB01:task:heldout:0344",
+      "source": "A138034",
+      "stratum": "cross-denominator",
+      "target": "A223443"
+    },
+    {
+      "id": "SRB01:task:heldout:0345",
+      "source": "A223443",
+      "stratum": "same-denominator",
+      "target": "A211012"
+    },
+    {
+      "id": "SRB01:task:heldout:0346",
+      "source": "A223443",
+      "stratum": "cross-denominator",
+      "target": "A013857"
+    },
+    {
+      "id": "SRB01:task:heldout:0347",
+      "source": "A013857",
+      "stratum": "same-denominator",
+      "target": "A013854"
+    },
+    {
+      "id": "SRB01:task:heldout:0348",
+      "source": "A013857",
+      "stratum": "cross-denominator",
+      "target": "A006130"
+    },
+    {
+      "id": "SRB01:task:heldout:0349",
+      "source": "A006130",
+      "stratum": "same-denominator",
+      "target": "A274977"
+    },
+    {
+      "id": "SRB01:task:heldout:0350",
+      "source": "A006130",
+      "stratum": "cross-denominator",
+      "target": "A260846"
+    },
+    {
+      "id": "SRB01:task:heldout:0351",
+      "source": "A097300",
+      "stratum": "same-denominator",
+      "target": "A168187"
+    },
+    {
+      "id": "SRB01:task:heldout:0352",
+      "source": "A097300",
+      "stratum": "cross-denominator",
+      "target": "A024116"
+    },
+    {
+      "id": "SRB01:task:heldout:0353",
+      "source": "A211562",
+      "stratum": "same-denominator",
+      "target": "A157411"
+    },
+    {
+      "id": "SRB01:task:heldout:0354",
+      "source": "A211562",
+      "stratum": "cross-denominator",
+      "target": "A227144"
+    },
+    {
+      "id": "SRB01:task:heldout:0355",
+      "source": "A227144",
+      "stratum": "same-denominator",
+      "target": "A130483"
+    },
+    {
+      "id": "SRB01:task:heldout:0356",
+      "source": "A227144",
+      "stratum": "cross-denominator",
+      "target": "A127365"
+    },
+    {
+      "id": "SRB01:task:heldout:0357",
+      "source": "A127365",
+      "stratum": "same-denominator",
+      "target": "A158496"
+    },
+    {
+      "id": "SRB01:task:heldout:0358",
+      "source": "A127365",
+      "stratum": "cross-denominator",
+      "target": "A168380"
+    },
+    {
+      "id": "SRB01:task:heldout:0359",
+      "source": "A168380",
+      "stratum": "same-denominator",
+      "target": "A061349"
+    },
+    {
+      "id": "SRB01:task:heldout:0360",
+      "source": "A168380",
+      "stratum": "cross-denominator",
+      "target": "A360035"
+    },
+    {
+      "id": "SRB01:task:heldout:0361",
+      "source": "A360035",
+      "stratum": "same-denominator",
+      "target": "A083672"
+    },
+    {
+      "id": "SRB01:task:heldout:0362",
+      "source": "A360035",
+      "stratum": "cross-denominator",
+      "target": "A001906"
+    },
+    {
+      "id": "SRB01:task:heldout:0363",
+      "source": "A001906",
+      "stratum": "same-denominator",
+      "target": "A167375"
+    },
+    {
+      "id": "SRB01:task:heldout:0364",
+      "source": "A001906",
+      "stratum": "cross-denominator",
+      "target": "A254869"
+    },
+    {
+      "id": "SRB01:task:heldout:0365",
+      "source": "A254869",
+      "stratum": "same-denominator",
+      "target": "A293309"
+    },
+    {
+      "id": "SRB01:task:heldout:0366",
+      "source": "A254869",
+      "stratum": "cross-denominator",
+      "target": "A139745"
+    },
+    {
+      "id": "SRB01:task:heldout:0367",
+      "source": "A139745",
+      "stratum": "same-denominator",
+      "target": "A016183"
+    },
+    {
+      "id": "SRB01:task:heldout:0368",
+      "source": "A139745",
+      "stratum": "cross-denominator",
+      "target": "A155155"
+    },
+    {
+      "id": "SRB01:task:heldout:0369",
+      "source": "A155155",
+      "stratum": "same-denominator",
+      "target": "A198643"
+    },
+    {
+      "id": "SRB01:task:heldout:0370",
+      "source": "A155155",
+      "stratum": "cross-denominator",
+      "target": "A043547"
+    },
+    {
+      "id": "SRB01:task:heldout:0371",
+      "source": "A043547",
+      "stratum": "same-denominator",
+      "target": "A298040"
+    },
+    {
+      "id": "SRB01:task:heldout:0372",
+      "source": "A043547",
+      "stratum": "cross-denominator",
+      "target": "A155616"
+    },
+    {
+      "id": "SRB01:task:heldout:0373",
+      "source": "A008506",
+      "stratum": "same-denominator",
+      "target": "A337406"
+    },
+    {
+      "id": "SRB01:task:heldout:0374",
+      "source": "A008506",
+      "stratum": "cross-denominator",
+      "target": "A293309"
+    },
+    {
+      "id": "SRB01:task:heldout:0375",
+      "source": "A293309",
+      "stratum": "same-denominator",
+      "target": "A215550"
+    },
+    {
+      "id": "SRB01:task:heldout:0376",
+      "source": "A293309",
+      "stratum": "cross-denominator",
+      "target": "A128698"
+    },
+    {
+      "id": "SRB01:task:heldout:0377",
+      "source": "A301692",
+      "stratum": "same-denominator",
+      "target": "A310508"
+    },
+    {
+      "id": "SRB01:task:heldout:0378",
+      "source": "A301692",
+      "stratum": "cross-denominator",
+      "target": "A053700"
+    },
+    {
+      "id": "SRB01:task:heldout:0379",
+      "source": "A053700",
+      "stratum": "same-denominator",
+      "target": "A220036"
+    },
+    {
+      "id": "SRB01:task:heldout:0380",
+      "source": "A053700",
+      "stratum": "cross-denominator",
+      "target": "A053526"
+    },
+    {
+      "id": "SRB01:task:heldout:0381",
+      "source": "A053526",
+      "stratum": "same-denominator",
+      "target": "A259317"
+    },
+    {
+      "id": "SRB01:task:heldout:0382",
+      "source": "A053526",
+      "stratum": "cross-denominator",
+      "target": "A015443"
+    },
+    {
+      "id": "SRB01:task:heldout:0383",
+      "source": "A015443",
+      "stratum": "same-denominator",
+      "target": "A100303"
+    },
+    {
+      "id": "SRB01:task:heldout:0384",
+      "source": "A015443",
+      "stratum": "cross-denominator",
+      "target": "A042014"
+    },
+    {
+      "id": "SRB01:task:heldout:0385",
+      "source": "A100187",
+      "stratum": "same-denominator",
+      "target": "A208378"
+    },
+    {
+      "id": "SRB01:task:heldout:0386",
+      "source": "A100187",
+      "stratum": "cross-denominator",
+      "target": "A212902"
+    },
+    {
+      "id": "SRB01:task:heldout:0387",
+      "source": "A212902",
+      "stratum": "same-denominator",
+      "target": "A055383"
+    },
+    {
+      "id": "SRB01:task:heldout:0388",
+      "source": "A212902",
+      "stratum": "cross-denominator",
+      "target": "A357288"
+    },
+    {
+      "id": "SRB01:task:heldout:0389",
+      "source": "A215550",
+      "stratum": "same-denominator",
+      "target": "A016822"
+    },
+    {
+      "id": "SRB01:task:heldout:0390",
+      "source": "A215550",
+      "stratum": "cross-denominator",
+      "target": "A206452"
+    },
+    {
+      "id": "SRB01:task:heldout:0391",
+      "source": "A139482",
+      "stratum": "same-denominator",
+      "target": "A161617"
+    },
+    {
+      "id": "SRB01:task:heldout:0392",
+      "source": "A139482",
+      "stratum": "cross-denominator",
+      "target": "A082178"
+    },
+    {
+      "id": "SRB01:task:heldout:0393",
+      "source": "A386201",
+      "stratum": "same-denominator",
+      "target": "A382409"
+    },
+    {
+      "id": "SRB01:task:heldout:0394",
+      "source": "A386201",
+      "stratum": "cross-denominator",
+      "target": "A337406"
+    },
+    {
+      "id": "SRB01:task:heldout:0395",
+      "source": "A337406",
+      "stratum": "same-denominator",
+      "target": "A353021"
+    },
+    {
+      "id": "SRB01:task:heldout:0396",
+      "source": "A337406",
+      "stratum": "cross-denominator",
+      "target": "A115273"
+    },
+    {
+      "id": "SRB01:task:heldout:0397",
+      "source": "A115273",
+      "stratum": "same-denominator",
+      "target": "A332057"
+    },
+    {
+      "id": "SRB01:task:heldout:0398",
+      "source": "A115273",
+      "stratum": "cross-denominator",
+      "target": "A016822"
+    },
+    {
+      "id": "SRB01:task:heldout:0399",
+      "source": "A016822",
+      "stratum": "same-denominator",
+      "target": "A008379"
+    },
+    {
+      "id": "SRB01:task:heldout:0400",
+      "source": "A016822",
+      "stratum": "cross-denominator",
+      "target": "A139616"
+    },
+    {
+      "id": "SRB01:task:heldout:0401",
+      "source": "A139616",
+      "stratum": "same-denominator",
+      "target": "A350521"
+    },
+    {
+      "id": "SRB01:task:heldout:0402",
+      "source": "A139616",
+      "stratum": "cross-denominator",
+      "target": "A054883"
+    },
+    {
+      "id": "SRB01:task:heldout:0403",
+      "source": "A198643",
+      "stratum": "same-denominator",
+      "target": "A115098"
+    },
+    {
+      "id": "SRB01:task:heldout:0404",
+      "source": "A198643",
+      "stratum": "cross-denominator",
+      "target": "A257198"
+    },
+    {
+      "id": "SRB01:task:heldout:0405",
+      "source": "A257198",
+      "stratum": "same-denominator",
+      "target": "A147672"
+    },
+    {
+      "id": "SRB01:task:heldout:0406",
+      "source": "A257198",
+      "stratum": "cross-denominator",
+      "target": "A036684"
+    },
+    {
+      "id": "SRB01:task:heldout:0407",
+      "source": "A036684",
+      "stratum": "same-denominator",
+      "target": "A291226"
+    },
+    {
+      "id": "SRB01:task:heldout:0408",
+      "source": "A036684",
+      "stratum": "cross-denominator",
+      "target": "A208378"
+    },
+    {
+      "id": "SRB01:task:heldout:0409",
+      "source": "A208378",
+      "stratum": "same-denominator",
+      "target": "A071568"
+    },
+    {
+      "id": "SRB01:task:heldout:0410",
+      "source": "A208378",
+      "stratum": "cross-denominator",
+      "target": "A028164"
+    },
+    {
+      "id": "SRB01:task:heldout:0411",
+      "source": "A168187",
+      "stratum": "same-denominator",
+      "target": "A016857"
+    },
+    {
+      "id": "SRB01:task:heldout:0412",
+      "source": "A168187",
+      "stratum": "cross-denominator",
+      "target": "A128789"
+    },
+    {
+      "id": "SRB01:task:heldout:0413",
+      "source": "A128789",
+      "stratum": "same-denominator",
+      "target": "A241574"
+    },
+    {
+      "id": "SRB01:task:heldout:0414",
+      "source": "A128789",
+      "stratum": "cross-denominator",
+      "target": "A144843"
+    },
+    {
+      "id": "SRB01:task:heldout:0415",
+      "source": "A016857",
+      "stratum": "same-denominator",
+      "target": "A052461"
+    },
+    {
+      "id": "SRB01:task:heldout:0416",
+      "source": "A016857",
+      "stratum": "cross-denominator",
+      "target": "A078037"
+    },
+    {
+      "id": "SRB01:task:heldout:0417",
+      "source": "A078037",
+      "stratum": "same-denominator",
+      "target": "A077968"
+    },
+    {
+      "id": "SRB01:task:heldout:0418",
+      "source": "A078037",
+      "stratum": "cross-denominator",
+      "target": "A221908"
+    },
+    {
+      "id": "SRB01:task:heldout:0419",
+      "source": "A220036",
+      "stratum": "same-denominator",
+      "target": "A264450"
+    },
+    {
+      "id": "SRB01:task:heldout:0420",
+      "source": "A220036",
+      "stratum": "cross-denominator",
+      "target": "A025968"
+    },
+    {
+      "id": "SRB01:task:heldout:0421",
+      "source": "A161617",
+      "stratum": "same-denominator",
+      "target": "A187852"
+    },
+    {
+      "id": "SRB01:task:heldout:0422",
+      "source": "A161617",
+      "stratum": "cross-denominator",
+      "target": "A041822"
+    },
+    {
+      "id": "SRB01:task:heldout:0423",
+      "source": "A238738",
+      "stratum": "same-denominator",
+      "target": "A112986"
+    },
+    {
+      "id": "SRB01:task:heldout:0424",
+      "source": "A238738",
+      "stratum": "cross-denominator",
+      "target": "A247584"
+    },
+    {
+      "id": "SRB01:task:heldout:0425",
+      "source": "A215573",
+      "stratum": "same-denominator",
+      "target": "A261831"
+    },
+    {
+      "id": "SRB01:task:heldout:0426",
+      "source": "A215573",
+      "stratum": "cross-denominator",
+      "target": "A145318"
+    },
+    {
+      "id": "SRB01:task:heldout:0427",
+      "source": "A145318",
+      "stratum": "same-denominator",
+      "target": "A145322"
+    },
+    {
+      "id": "SRB01:task:heldout:0428",
+      "source": "A145318",
+      "stratum": "cross-denominator",
+      "target": "A153382"
+    },
+    {
+      "id": "SRB01:task:heldout:0429",
+      "source": "A153382",
+      "stratum": "same-denominator",
+      "target": "A166012"
+    },
+    {
+      "id": "SRB01:task:heldout:0430",
+      "source": "A153382",
+      "stratum": "cross-denominator",
+      "target": "A401953"
+    },
+    {
+      "id": "SRB01:task:heldout:0431",
+      "source": "A157411",
+      "stratum": "same-denominator",
+      "target": "A100255"
+    },
+    {
+      "id": "SRB01:task:heldout:0432",
+      "source": "A157411",
+      "stratum": "cross-denominator",
+      "target": "A335857"
+    },
+    {
+      "id": "SRB01:task:heldout:0433",
+      "source": "A335857",
+      "stratum": "same-denominator",
+      "target": "A278604"
+    },
+    {
+      "id": "SRB01:task:heldout:0434",
+      "source": "A335857",
+      "stratum": "cross-denominator",
+      "target": "A100255"
+    },
+    {
+      "id": "SRB01:task:heldout:0435",
+      "source": "A100255",
+      "stratum": "same-denominator",
+      "target": "A212347"
+    },
+    {
+      "id": "SRB01:task:heldout:0436",
+      "source": "A100255",
+      "stratum": "cross-denominator",
+      "target": "A130483"
+    },
+    {
+      "id": "SRB01:task:heldout:0437",
+      "source": "A130483",
+      "stratum": "same-denominator",
+      "target": "A321499"
+    },
+    {
+      "id": "SRB01:task:heldout:0438",
+      "source": "A130483",
+      "stratum": "cross-denominator",
+      "target": "A041494"
+    },
+    {
+      "id": "SRB01:task:heldout:0439",
+      "source": "A041494",
+      "stratum": "same-denominator",
+      "target": "A041115"
+    },
+    {
+      "id": "SRB01:task:heldout:0440",
+      "source": "A041494",
+      "stratum": "cross-denominator",
+      "target": "A190983"
+    },
+    {
+      "id": "SRB01:task:heldout:0441",
+      "source": "A190983",
+      "stratum": "same-denominator",
+      "target": "A223291"
+    },
+    {
+      "id": "SRB01:task:heldout:0442",
+      "source": "A190983",
+      "stratum": "cross-denominator",
+      "target": "A049666"
+    },
+    {
+      "id": "SRB01:task:heldout:0443",
+      "source": "A322116",
+      "stratum": "same-denominator",
+      "target": "A153773"
+    },
+    {
+      "id": "SRB01:task:heldout:0444",
+      "source": "A322116",
+      "stratum": "cross-denominator",
+      "target": "A047255"
+    },
+    {
+      "id": "SRB01:task:heldout:0445",
+      "source": "A047255",
+      "stratum": "same-denominator",
+      "target": "A372048"
+    },
+    {
+      "id": "SRB01:task:heldout:0446",
+      "source": "A047255",
+      "stratum": "cross-denominator",
+      "target": "A255840"
+    },
+    {
+      "id": "SRB01:task:heldout:0447",
+      "source": "A255840",
+      "stratum": "same-denominator",
+      "target": "A084265"
+    },
+    {
+      "id": "SRB01:task:heldout:0448",
+      "source": "A255840",
+      "stratum": "cross-denominator",
+      "target": "A377115"
+    },
+    {
+      "id": "SRB01:task:heldout:0449",
+      "source": "A377115",
+      "stratum": "same-denominator",
+      "target": "A377114"
+    },
+    {
+      "id": "SRB01:task:heldout:0450",
+      "source": "A377115",
+      "stratum": "cross-denominator",
+      "target": "A350521"
+    },
+    {
+      "id": "SRB01:task:heldout:0451",
+      "source": "A350521",
+      "stratum": "same-denominator",
+      "target": "A157627"
+    },
+    {
+      "id": "SRB01:task:heldout:0452",
+      "source": "A350521",
+      "stratum": "cross-denominator",
+      "target": "A298040"
+    },
+    {
+      "id": "SRB01:task:heldout:0453",
+      "source": "A298040",
+      "stratum": "same-denominator",
+      "target": "A166138"
+    },
+    {
+      "id": "SRB01:task:heldout:0454",
+      "source": "A298040",
+      "stratum": "cross-denominator",
+      "target": "A295910"
+    },
+    {
+      "id": "SRB01:task:heldout:0455",
+      "source": "A212347",
+      "stratum": "same-denominator",
+      "target": "A268685"
+    },
+    {
+      "id": "SRB01:task:heldout:0456",
+      "source": "A212347",
+      "stratum": "cross-denominator",
+      "target": "A243142"
+    },
+    {
+      "id": "SRB01:task:heldout:0457",
+      "source": "A243142",
+      "stratum": "same-denominator",
+      "target": "A018210"
+    },
+    {
+      "id": "SRB01:task:heldout:0458",
+      "source": "A243142",
+      "stratum": "cross-denominator",
+      "target": "A008379"
+    },
+    {
+      "id": "SRB01:task:heldout:0459",
+      "source": "A008379",
+      "stratum": "same-denominator",
+      "target": "A017530"
+    },
+    {
+      "id": "SRB01:task:heldout:0460",
+      "source": "A008379",
+      "stratum": "cross-denominator",
+      "target": "A094034"
+    },
+    {
+      "id": "SRB01:task:heldout:0461",
+      "source": "A052461",
+      "stratum": "same-denominator",
+      "target": "A068244"
+    },
+    {
+      "id": "SRB01:task:heldout:0462",
+      "source": "A052461",
+      "stratum": "cross-denominator",
+      "target": "A168199"
+    },
+    {
+      "id": "SRB01:task:heldout:0463",
+      "source": "A168199",
+      "stratum": "same-denominator",
+      "target": "A163980"
+    },
+    {
+      "id": "SRB01:task:heldout:0464",
+      "source": "A168199",
+      "stratum": "cross-denominator",
+      "target": "A041050"
+    },
+    {
+      "id": "SRB01:task:heldout:0465",
+      "source": "A259317",
+      "stratum": "same-denominator",
+      "target": "A143009"
+    },
+    {
+      "id": "SRB01:task:heldout:0466",
+      "source": "A259317",
+      "stratum": "cross-denominator",
+      "target": "A061495"
+    },
+    {
+      "id": "SRB01:task:heldout:0467",
+      "source": "A061495",
+      "stratum": "same-denominator",
+      "target": "A361273"
+    },
+    {
+      "id": "SRB01:task:heldout:0468",
+      "source": "A061495",
+      "stratum": "cross-denominator",
+      "target": "A000749"
+    },
+    {
+      "id": "SRB01:task:heldout:0469",
+      "source": "A000749",
+      "stratum": "same-denominator",
+      "target": "A100215"
+    },
+    {
+      "id": "SRB01:task:heldout:0470",
+      "source": "A000749",
+      "stratum": "cross-denominator",
+      "target": "A167924"
+    },
+    {
+      "id": "SRB01:task:heldout:0471",
+      "source": "A087405",
+      "stratum": "same-denominator",
+      "target": "A087404"
+    },
+    {
+      "id": "SRB01:task:heldout:0472",
+      "source": "A087405",
+      "stratum": "cross-denominator",
+      "target": "A187361"
+    },
+    {
+      "id": "SRB01:task:heldout:0473",
+      "source": "A187361",
+      "stratum": "same-denominator",
+      "target": "A041085"
+    },
+    {
+      "id": "SRB01:task:heldout:0474",
+      "source": "A187361",
+      "stratum": "cross-denominator",
+      "target": "A397266"
+    },
+    {
+      "id": "SRB01:task:heldout:0475",
+      "source": "A082141",
+      "stratum": "same-denominator",
+      "target": "A089663"
+    },
+    {
+      "id": "SRB01:task:heldout:0476",
+      "source": "A082141",
+      "stratum": "cross-denominator",
+      "target": "A222259"
+    },
+    {
+      "id": "SRB01:task:heldout:0477",
+      "source": "A222259",
+      "stratum": "same-denominator",
+      "target": "A109045"
+    },
+    {
+      "id": "SRB01:task:heldout:0478",
+      "source": "A222259",
+      "stratum": "cross-denominator",
+      "target": "A066407"
+    },
+    {
+      "id": "SRB01:task:heldout:0479",
+      "source": "A325260",
+      "stratum": "same-denominator",
+      "target": "A325691"
+    },
+    {
+      "id": "SRB01:task:heldout:0480",
+      "source": "A325260",
+      "stratum": "cross-denominator",
+      "target": "A399311"
+    },
+    {
+      "id": "SRB01:task:heldout:0481",
+      "source": "A303303",
+      "stratum": "same-denominator",
+      "target": "A220082"
+    },
+    {
+      "id": "SRB01:task:heldout:0482",
+      "source": "A303303",
+      "stratum": "cross-denominator",
+      "target": "A267705"
+    },
+    {
+      "id": "SRB01:task:heldout:0483",
+      "source": "A267705",
+      "stratum": "same-denominator",
+      "target": "A332140"
+    },
+    {
+      "id": "SRB01:task:heldout:0484",
+      "source": "A267705",
+      "stratum": "cross-denominator",
+      "target": "A163980"
+    },
+    {
+      "id": "SRB01:task:heldout:0485",
+      "source": "A163980",
+      "stratum": "same-denominator",
+      "target": "A177044"
+    },
+    {
+      "id": "SRB01:task:heldout:0486",
+      "source": "A163980",
+      "stratum": "cross-denominator",
+      "target": "A042480"
+    },
+    {
+      "id": "SRB01:task:heldout:0487",
+      "source": "A166138",
+      "stratum": "same-denominator",
+      "target": "A175630"
+    },
+    {
+      "id": "SRB01:task:heldout:0488",
+      "source": "A166138",
+      "stratum": "cross-denominator",
+      "target": "A264450"
+    },
+    {
+      "id": "SRB01:task:heldout:0489",
+      "source": "A264450",
+      "stratum": "same-denominator",
+      "target": "A362193"
+    },
+    {
+      "id": "SRB01:task:heldout:0490",
+      "source": "A264450",
+      "stratum": "cross-denominator",
+      "target": "A199411"
+    },
+    {
+      "id": "SRB01:task:heldout:0491",
+      "source": "A199411",
+      "stratum": "same-denominator",
+      "target": "A105281"
+    },
+    {
+      "id": "SRB01:task:heldout:0492",
+      "source": "A199411",
+      "stratum": "cross-denominator",
+      "target": "A175633"
+    },
+    {
+      "id": "SRB01:task:heldout:0493",
+      "source": "A187852",
+      "stratum": "same-denominator",
+      "target": "A158657"
+    },
+    {
+      "id": "SRB01:task:heldout:0494",
+      "source": "A187852",
+      "stratum": "cross-denominator",
+      "target": "A033538"
+    },
+    {
+      "id": "SRB01:task:heldout:0495",
+      "source": "A268685",
+      "stratum": "same-denominator",
+      "target": "A188555"
+    },
+    {
+      "id": "SRB01:task:heldout:0496",
+      "source": "A268685",
+      "stratum": "cross-denominator",
+      "target": "A323951"
+    },
+    {
+      "id": "SRB01:task:heldout:0497",
+      "source": "A323951",
+      "stratum": "same-denominator",
+      "target": "A069241"
+    },
+    {
+      "id": "SRB01:task:heldout:0498",
+      "source": "A323951",
+      "stratum": "cross-denominator",
+      "target": "A164506"
+    },
+    {
+      "id": "SRB01:task:heldout:0499",
+      "source": "A017530",
+      "stratum": "same-denominator",
+      "target": "A001287"
+    },
+    {
+      "id": "SRB01:task:heldout:0500",
+      "source": "A017530",
+      "stratum": "cross-denominator",
+      "target": "A236428"
+    },
+    {
+      "id": "SRB01:task:heldout:0501",
+      "source": "A236428",
+      "stratum": "same-denominator",
+      "target": "A266700"
+    },
+    {
+      "id": "SRB01:task:heldout:0502",
+      "source": "A236428",
+      "stratum": "cross-denominator",
+      "target": "A125424"
+    },
+    {
+      "id": "SRB01:task:heldout:0503",
+      "source": "A068244",
+      "stratum": "same-denominator",
+      "target": "A017577"
+    },
+    {
+      "id": "SRB01:task:heldout:0504",
+      "source": "A068244",
+      "stratum": "cross-denominator",
+      "target": "A265054"
+    },
+    {
+      "id": "SRB01:task:heldout:0505",
+      "source": "A381421",
+      "stratum": "same-denominator",
+      "target": "A391829"
+    },
+    {
+      "id": "SRB01:task:heldout:0506",
+      "source": "A381421",
+      "stratum": "cross-denominator",
+      "target": "A336625"
+    },
+    {
+      "id": "SRB01:task:heldout:0507",
+      "source": "A336625",
+      "stratum": "same-denominator",
+      "target": "A133218"
+    },
+    {
+      "id": "SRB01:task:heldout:0508",
+      "source": "A336625",
+      "stratum": "cross-denominator",
+      "target": "A321499"
+    },
+    {
+      "id": "SRB01:task:heldout:0509",
+      "source": "A321499",
+      "stratum": "same-denominator",
+      "target": "A057354"
+    },
+    {
+      "id": "SRB01:task:heldout:0510",
+      "source": "A321499",
+      "stratum": "cross-denominator",
+      "target": "A047585"
+    },
+    {
+      "id": "SRB01:task:heldout:0511",
+      "source": "A047585",
+      "stratum": "same-denominator",
+      "target": "A315471"
+    },
+    {
+      "id": "SRB01:task:heldout:0512",
+      "source": "A047585",
+      "stratum": "cross-denominator",
+      "target": "A188555"
+    }
+  ],
+  "schema": "SRB01-tasks-v1",
+  "selection": {
+    "archive_canonical_groups": 40989,
+    "archive_rows": 41013,
+    "blind_selection_completed_before_bank_parse": true,
+    "blind_selection_sha256": "9954cf4cd6544686877a60c063b26fa5dc1a1d9567d556ad8ef6bc1edeea5527",
+    "calibration_candidates": 404,
+    "calibration_ledger_sha256": "bcf7919fe10fb04cd5e117ee6060e1fd8cfd5a3b333eafeb4c7c3f219f741937",
+    "calibration_prefix": "SRB01:calibration:v1|",
+    "calibration_scope": "Eight smallest calibration hashes of eligible distinct-canonical historical G edges in buckets2/3 only; known positives, not held-out evidence",
+    "dataset_sha256_definition": "SHA256 of the raw compressed rational model archive",
+    "eligibility": "Raw P,Q arrays: degree<=16, coefficient decimal digits<=64, nonempty integer arrays, Q(0)!=0 over Q",
+    "eligible_groups_by_bucket": {
+      "0": 8831,
+      "1": 8817,
+      "2": 8782,
+      "3": 8766
+    },
+    "hash_integer_byte_order": "big endian",
+    "hash_tie_break": "canonical ID; then ordered canonical pair for calibration",
+    "historical_scope": "New codec holdout, not historically unseen data; no operator outcomes or costs are used for blind selection",
+    "model_archive_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+    "order_prefix": "SRB01:order:v1|",
+    "representative": "minimum numeric archive label before eligibility",
+    "source_identity": "CONDITIONAL",
+    "source_quotas": {
+      "heldout": 256,
+      "training": 64
+    },
+    "source_rule": "First quota sources in bucket hash order whose literal Q group has another eligible canonical object",
+    "split_prefix": "SRB01:split:v1|",
+    "target_rules": [
+      "next member of literal Q group in circular hash order",
+      "first different-Q member after source in complete bucket circular hash order"
+    ],
+    "tasks_per_source": 2
+  },
+  "training": [
+    {
+      "id": "SRB01:task:training:0001",
+      "source": "A046198",
+      "stratum": "same-denominator",
+      "target": "A159683"
+    },
+    {
+      "id": "SRB01:task:training:0002",
+      "source": "A046198",
+      "stratum": "cross-denominator",
+      "target": "A040460"
+    },
+    {
+      "id": "SRB01:task:training:0003",
+      "source": "A040460",
+      "stratum": "same-denominator",
+      "target": "A040204"
+    },
+    {
+      "id": "SRB01:task:training:0004",
+      "source": "A040460",
+      "stratum": "cross-denominator",
+      "target": "A082138"
+    },
+    {
+      "id": "SRB01:task:training:0005",
+      "source": "A082138",
+      "stratum": "same-denominator",
+      "target": "A055585"
+    },
+    {
+      "id": "SRB01:task:training:0006",
+      "source": "A082138",
+      "stratum": "cross-denominator",
+      "target": "A055979"
+    },
+    {
+      "id": "SRB01:task:training:0007",
+      "source": "A055979",
+      "stratum": "same-denominator",
+      "target": "A041026"
+    },
+    {
+      "id": "SRB01:task:training:0008",
+      "source": "A055979",
+      "stratum": "cross-denominator",
+      "target": "A219259"
+    },
+    {
+      "id": "SRB01:task:training:0009",
+      "source": "A219259",
+      "stratum": "same-denominator",
+      "target": "A193868"
+    },
+    {
+      "id": "SRB01:task:training:0010",
+      "source": "A219259",
+      "stratum": "cross-denominator",
+      "target": "A207108"
+    },
+    {
+      "id": "SRB01:task:training:0011",
+      "source": "A207108",
+      "stratum": "same-denominator",
+      "target": "A037250"
+    },
+    {
+      "id": "SRB01:task:training:0012",
+      "source": "A207108",
+      "stratum": "cross-denominator",
+      "target": "A267458"
+    },
+    {
+      "id": "SRB01:task:training:0013",
+      "source": "A267458",
+      "stratum": "same-denominator",
+      "target": "A164135"
+    },
+    {
+      "id": "SRB01:task:training:0014",
+      "source": "A267458",
+      "stratum": "cross-denominator",
+      "target": "A017283"
+    },
+    {
+      "id": "SRB01:task:training:0015",
+      "source": "A017283",
+      "stratum": "same-denominator",
+      "target": "A017127"
+    },
+    {
+      "id": "SRB01:task:training:0016",
+      "source": "A017283",
+      "stratum": "cross-denominator",
+      "target": "A014477"
+    },
+    {
+      "id": "SRB01:task:training:0017",
+      "source": "A017127",
+      "stratum": "same-denominator",
+      "target": "A180118"
+    },
+    {
+      "id": "SRB01:task:training:0018",
+      "source": "A017127",
+      "stratum": "cross-denominator",
+      "target": "A014477"
+    },
+    {
+      "id": "SRB01:task:training:0019",
+      "source": "A014477",
+      "stratum": "same-denominator",
+      "target": "A128183"
+    },
+    {
+      "id": "SRB01:task:training:0020",
+      "source": "A014477",
+      "stratum": "cross-denominator",
+      "target": "A273745"
+    },
+    {
+      "id": "SRB01:task:training:0021",
+      "source": "A273745",
+      "stratum": "same-denominator",
+      "target": "A179805"
+    },
+    {
+      "id": "SRB01:task:training:0022",
+      "source": "A273745",
+      "stratum": "cross-denominator",
+      "target": "A193868"
+    },
+    {
+      "id": "SRB01:task:training:0023",
+      "source": "A193868",
+      "stratum": "same-denominator",
+      "target": "A074377"
+    },
+    {
+      "id": "SRB01:task:training:0024",
+      "source": "A193868",
+      "stratum": "cross-denominator",
+      "target": "A180118"
+    },
+    {
+      "id": "SRB01:task:training:0025",
+      "source": "A180118",
+      "stratum": "same-denominator",
+      "target": "A322675"
+    },
+    {
+      "id": "SRB01:task:training:0026",
+      "source": "A180118",
+      "stratum": "cross-denominator",
+      "target": "A123358"
+    },
+    {
+      "id": "SRB01:task:training:0027",
+      "source": "A109499",
+      "stratum": "same-denominator",
+      "target": "A122117"
+    },
+    {
+      "id": "SRB01:task:training:0028",
+      "source": "A109499",
+      "stratum": "cross-denominator",
+      "target": "A094361"
+    },
+    {
+      "id": "SRB01:task:training:0029",
+      "source": "A094361",
+      "stratum": "same-denominator",
+      "target": "A133600"
+    },
+    {
+      "id": "SRB01:task:training:0030",
+      "source": "A094361",
+      "stratum": "cross-denominator",
+      "target": "A103625"
+    },
+    {
+      "id": "SRB01:task:training:0031",
+      "source": "A267614",
+      "stratum": "same-denominator",
+      "target": "A002450"
+    },
+    {
+      "id": "SRB01:task:training:0032",
+      "source": "A267614",
+      "stratum": "cross-denominator",
+      "target": "A248216"
+    },
+    {
+      "id": "SRB01:task:training:0033",
+      "source": "A248216",
+      "stratum": "same-denominator",
+      "target": "A074601"
+    },
+    {
+      "id": "SRB01:task:training:0034",
+      "source": "A248216",
+      "stratum": "cross-denominator",
+      "target": "A192874"
+    },
+    {
+      "id": "SRB01:task:training:0035",
+      "source": "A192874",
+      "stratum": "same-denominator",
+      "target": "A192876"
+    },
+    {
+      "id": "SRB01:task:training:0036",
+      "source": "A192874",
+      "stratum": "cross-denominator",
+      "target": "A224671"
+    },
+    {
+      "id": "SRB01:task:training:0037",
+      "source": "A224671",
+      "stratum": "same-denominator",
+      "target": "A192976"
+    },
+    {
+      "id": "SRB01:task:training:0038",
+      "source": "A224671",
+      "stratum": "cross-denominator",
+      "target": "A289405"
+    },
+    {
+      "id": "SRB01:task:training:0039",
+      "source": "A289405",
+      "stratum": "same-denominator",
+      "target": "A164370"
+    },
+    {
+      "id": "SRB01:task:training:0040",
+      "source": "A289405",
+      "stratum": "cross-denominator",
+      "target": "A037537"
+    },
+    {
+      "id": "SRB01:task:training:0041",
+      "source": "A037537",
+      "stratum": "same-denominator",
+      "target": "A378502"
+    },
+    {
+      "id": "SRB01:task:training:0042",
+      "source": "A037537",
+      "stratum": "cross-denominator",
+      "target": "A017242"
+    },
+    {
+      "id": "SRB01:task:training:0043",
+      "source": "A017242",
+      "stratum": "same-denominator",
+      "target": "A008863"
+    },
+    {
+      "id": "SRB01:task:training:0044",
+      "source": "A017242",
+      "stratum": "cross-denominator",
+      "target": "A042192"
+    },
+    {
+      "id": "SRB01:task:training:0045",
+      "source": "A253167",
+      "stratum": "same-denominator",
+      "target": "A046187"
+    },
+    {
+      "id": "SRB01:task:training:0046",
+      "source": "A253167",
+      "stratum": "cross-denominator",
+      "target": "A038122"
+    },
+    {
+      "id": "SRB01:task:training:0047",
+      "source": "A038122",
+      "stratum": "same-denominator",
+      "target": "A173686"
+    },
+    {
+      "id": "SRB01:task:training:0048",
+      "source": "A038122",
+      "stratum": "cross-denominator",
+      "target": "A037250"
+    },
+    {
+      "id": "SRB01:task:training:0049",
+      "source": "A037250",
+      "stratum": "same-denominator",
+      "target": "A002299"
+    },
+    {
+      "id": "SRB01:task:training:0050",
+      "source": "A037250",
+      "stratum": "cross-denominator",
+      "target": "A014926"
+    },
+    {
+      "id": "SRB01:task:training:0051",
+      "source": "A136429",
+      "stratum": "same-denominator",
+      "target": "A350787"
+    },
+    {
+      "id": "SRB01:task:training:0052",
+      "source": "A136429",
+      "stratum": "cross-denominator",
+      "target": "A021034"
+    },
+    {
+      "id": "SRB01:task:training:0053",
+      "source": "A014292",
+      "stratum": "same-denominator",
+      "target": "A058184"
+    },
+    {
+      "id": "SRB01:task:training:0054",
+      "source": "A014292",
+      "stratum": "cross-denominator",
+      "target": "A069507"
+    },
+    {
+      "id": "SRB01:task:training:0055",
+      "source": "A069507",
+      "stratum": "same-denominator",
+      "target": "A086580"
+    },
+    {
+      "id": "SRB01:task:training:0056",
+      "source": "A069507",
+      "stratum": "cross-denominator",
+      "target": "A041847"
+    },
+    {
+      "id": "SRB01:task:training:0057",
+      "source": "A041847",
+      "stratum": "same-denominator",
+      "target": "A041846"
+    },
+    {
+      "id": "SRB01:task:training:0058",
+      "source": "A041847",
+      "stratum": "cross-denominator",
+      "target": "A129625"
+    },
+    {
+      "id": "SRB01:task:training:0059",
+      "source": "A129625",
+      "stratum": "same-denominator",
+      "target": "A118676"
+    },
+    {
+      "id": "SRB01:task:training:0060",
+      "source": "A129625",
+      "stratum": "cross-denominator",
+      "target": "A077983"
+    },
+    {
+      "id": "SRB01:task:training:0061",
+      "source": "A077983",
+      "stratum": "same-denominator",
+      "target": "A078054"
+    },
+    {
+      "id": "SRB01:task:training:0062",
+      "source": "A077983",
+      "stratum": "cross-denominator",
+      "target": "A226867"
+    },
+    {
+      "id": "SRB01:task:training:0063",
+      "source": "A226867",
+      "stratum": "same-denominator",
+      "target": "A227555"
+    },
+    {
+      "id": "SRB01:task:training:0064",
+      "source": "A226867",
+      "stratum": "cross-denominator",
+      "target": "A222657"
+    },
+    {
+      "id": "SRB01:task:training:0065",
+      "source": "A222657",
+      "stratum": "same-denominator",
+      "target": "A063099"
+    },
+    {
+      "id": "SRB01:task:training:0066",
+      "source": "A222657",
+      "stratum": "cross-denominator",
+      "target": "A127981"
+    },
+    {
+      "id": "SRB01:task:training:0067",
+      "source": "A127981",
+      "stratum": "same-denominator",
+      "target": "A127980"
+    },
+    {
+      "id": "SRB01:task:training:0068",
+      "source": "A127981",
+      "stratum": "cross-denominator",
+      "target": "A027004"
+    },
+    {
+      "id": "SRB01:task:training:0069",
+      "source": "A027004",
+      "stratum": "same-denominator",
+      "target": "A246638"
+    },
+    {
+      "id": "SRB01:task:training:0070",
+      "source": "A027004",
+      "stratum": "cross-denominator",
+      "target": "A212831"
+    },
+    {
+      "id": "SRB01:task:training:0071",
+      "source": "A212831",
+      "stratum": "same-denominator",
+      "target": "A063345"
+    },
+    {
+      "id": "SRB01:task:training:0072",
+      "source": "A212831",
+      "stratum": "cross-denominator",
+      "target": "A393441"
+    },
+    {
+      "id": "SRB01:task:training:0073",
+      "source": "A393441",
+      "stratum": "same-denominator",
+      "target": "A085540"
+    },
+    {
+      "id": "SRB01:task:training:0074",
+      "source": "A393441",
+      "stratum": "cross-denominator",
+      "target": "A058184"
+    },
+    {
+      "id": "SRB01:task:training:0075",
+      "source": "A058184",
+      "stratum": "same-denominator",
+      "target": "A014292"
+    },
+    {
+      "id": "SRB01:task:training:0076",
+      "source": "A058184",
+      "stratum": "cross-denominator",
+      "target": "A116156"
+    },
+    {
+      "id": "SRB01:task:training:0077",
+      "source": "A116156",
+      "stratum": "same-denominator",
+      "target": "A128784"
+    },
+    {
+      "id": "SRB01:task:training:0078",
+      "source": "A116156",
+      "stratum": "cross-denominator",
+      "target": "A351874"
+    },
+    {
+      "id": "SRB01:task:training:0079",
+      "source": "A351874",
+      "stratum": "same-denominator",
+      "target": "A289433"
+    },
+    {
+      "id": "SRB01:task:training:0080",
+      "source": "A351874",
+      "stratum": "cross-denominator",
+      "target": "A024088"
+    },
+    {
+      "id": "SRB01:task:training:0081",
+      "source": "A024088",
+      "stratum": "same-denominator",
+      "target": "A046636"
+    },
+    {
+      "id": "SRB01:task:training:0082",
+      "source": "A024088",
+      "stratum": "cross-denominator",
+      "target": "A126370"
+    },
+    {
+      "id": "SRB01:task:training:0083",
+      "source": "A030517",
+      "stratum": "same-denominator",
+      "target": "A054885"
+    },
+    {
+      "id": "SRB01:task:training:0084",
+      "source": "A030517",
+      "stratum": "cross-denominator",
+      "target": "A134884"
+    },
+    {
+      "id": "SRB01:task:training:0085",
+      "source": "A032775",
+      "stratum": "same-denominator",
+      "target": "A210887"
+    },
+    {
+      "id": "SRB01:task:training:0086",
+      "source": "A032775",
+      "stratum": "cross-denominator",
+      "target": "A369839"
+    },
+    {
+      "id": "SRB01:task:training:0087",
+      "source": "A021160",
+      "stratum": "same-denominator",
+      "target": "A070388"
+    },
+    {
+      "id": "SRB01:task:training:0088",
+      "source": "A021160",
+      "stratum": "cross-denominator",
+      "target": "A190996"
+    },
+    {
+      "id": "SRB01:task:training:0089",
+      "source": "A190996",
+      "stratum": "same-denominator",
+      "target": "A022368"
+    },
+    {
+      "id": "SRB01:task:training:0090",
+      "source": "A190996",
+      "stratum": "cross-denominator",
+      "target": "A157653"
+    },
+    {
+      "id": "SRB01:task:training:0091",
+      "source": "A157653",
+      "stratum": "same-denominator",
+      "target": "A174337"
+    },
+    {
+      "id": "SRB01:task:training:0092",
+      "source": "A157653",
+      "stratum": "cross-denominator",
+      "target": "A021994"
+    },
+    {
+      "id": "SRB01:task:training:0093",
+      "source": "A174337",
+      "stratum": "same-denominator",
+      "target": "A158446"
+    },
+    {
+      "id": "SRB01:task:training:0094",
+      "source": "A174337",
+      "stratum": "cross-denominator",
+      "target": "A017232"
+    },
+    {
+      "id": "SRB01:task:training:0095",
+      "source": "A017232",
+      "stratum": "same-denominator",
+      "target": "A352980"
+    },
+    {
+      "id": "SRB01:task:training:0096",
+      "source": "A017232",
+      "stratum": "cross-denominator",
+      "target": "A164409"
+    },
+    {
+      "id": "SRB01:task:training:0097",
+      "source": "A164409",
+      "stratum": "same-denominator",
+      "target": "A049853"
+    },
+    {
+      "id": "SRB01:task:training:0098",
+      "source": "A164409",
+      "stratum": "cross-denominator",
+      "target": "A354354"
+    },
+    {
+      "id": "SRB01:task:training:0099",
+      "source": "A354354",
+      "stratum": "same-denominator",
+      "target": "A040193"
+    },
+    {
+      "id": "SRB01:task:training:0100",
+      "source": "A354354",
+      "stratum": "cross-denominator",
+      "target": "A352980"
+    },
+    {
+      "id": "SRB01:task:training:0101",
+      "source": "A352980",
+      "stratum": "same-denominator",
+      "target": "A036090"
+    },
+    {
+      "id": "SRB01:task:training:0102",
+      "source": "A352980",
+      "stratum": "cross-denominator",
+      "target": "A059222"
+    },
+    {
+      "id": "SRB01:task:training:0103",
+      "source": "A059222",
+      "stratum": "same-denominator",
+      "target": "A277929"
+    },
+    {
+      "id": "SRB01:task:training:0104",
+      "source": "A059222",
+      "stratum": "cross-denominator",
+      "target": "A179805"
+    },
+    {
+      "id": "SRB01:task:training:0105",
+      "source": "A179805",
+      "stratum": "same-denominator",
+      "target": "A177769"
+    },
+    {
+      "id": "SRB01:task:training:0106",
+      "source": "A179805",
+      "stratum": "cross-denominator",
+      "target": "A020514"
+    },
+    {
+      "id": "SRB01:task:training:0107",
+      "source": "A020514",
+      "stratum": "same-denominator",
+      "target": "A020518"
+    },
+    {
+      "id": "SRB01:task:training:0108",
+      "source": "A020514",
+      "stratum": "cross-denominator",
+      "target": "A037774"
+    },
+    {
+      "id": "SRB01:task:training:0109",
+      "source": "A037774",
+      "stratum": "same-denominator",
+      "target": "A037718"
+    },
+    {
+      "id": "SRB01:task:training:0110",
+      "source": "A037774",
+      "stratum": "cross-denominator",
+      "target": "A274755"
+    },
+    {
+      "id": "SRB01:task:training:0111",
+      "source": "A274755",
+      "stratum": "same-denominator",
+      "target": "A267622"
+    },
+    {
+      "id": "SRB01:task:training:0112",
+      "source": "A274755",
+      "stratum": "cross-denominator",
+      "target": "A008863"
+    },
+    {
+      "id": "SRB01:task:training:0113",
+      "source": "A008863",
+      "stratum": "same-denominator",
+      "target": "A196292"
+    },
+    {
+      "id": "SRB01:task:training:0114",
+      "source": "A008863",
+      "stratum": "cross-denominator",
+      "target": "A246638"
+    },
+    {
+      "id": "SRB01:task:training:0115",
+      "source": "A246638",
+      "stratum": "same-denominator",
+      "target": "A092387"
+    },
+    {
+      "id": "SRB01:task:training:0116",
+      "source": "A246638",
+      "stratum": "cross-denominator",
+      "target": "A074377"
+    },
+    {
+      "id": "SRB01:task:training:0117",
+      "source": "A074377",
+      "stratum": "same-denominator",
+      "target": "A266450"
+    },
+    {
+      "id": "SRB01:task:training:0118",
+      "source": "A074377",
+      "stratum": "cross-denominator",
+      "target": "A322675"
+    },
+    {
+      "id": "SRB01:task:training:0119",
+      "source": "A322675",
+      "stratum": "same-denominator",
+      "target": "A004188"
+    },
+    {
+      "id": "SRB01:task:training:0120",
+      "source": "A322675",
+      "stratum": "cross-denominator",
+      "target": "A271566"
+    },
+    {
+      "id": "SRB01:task:training:0121",
+      "source": "A271566",
+      "stratum": "same-denominator",
+      "target": "A103627"
+    },
+    {
+      "id": "SRB01:task:training:0122",
+      "source": "A271566",
+      "stratum": "cross-denominator",
+      "target": "A030452"
+    },
+    {
+      "id": "SRB01:task:training:0123",
+      "source": "A287837",
+      "stratum": "same-denominator",
+      "target": "A015588"
+    },
+    {
+      "id": "SRB01:task:training:0124",
+      "source": "A287837",
+      "stratum": "cross-denominator",
+      "target": "A145124"
+    },
+    {
+      "id": "SRB01:task:training:0125",
+      "source": "A158446",
+      "stratum": "same-denominator",
+      "target": "A017102"
+    },
+    {
+      "id": "SRB01:task:training:0126",
+      "source": "A158446",
+      "stratum": "cross-denominator",
+      "target": "A354012"
+    },
+    {
+      "id": "SRB01:task:training:0127",
+      "source": "A276601",
+      "stratum": "same-denominator",
+      "target": "A089499"
+    },
+    {
+      "id": "SRB01:task:training:0128",
+      "source": "A276601",
+      "stratum": "cross-denominator",
+      "target": "A288429"
+    }
+  ]
+}

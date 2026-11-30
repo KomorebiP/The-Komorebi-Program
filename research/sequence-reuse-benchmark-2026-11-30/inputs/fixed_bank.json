@@ -1,0 +1,153 @@
+{
+  "full": {
+    "canonical_all": 67488,
+    "canonical_distinct": 26499,
+    "label_nonself": 26722
+  },
+  "old": {
+    "canonical_all": 67039,
+    "canonical_distinct": 26346,
+    "label_nonself": 26569
+  },
+  "delta": {
+    "canonical_all": 449,
+    "canonical_distinct": 153,
+    "label_nonself": 153
+  },
+  "masks": {
+    "FR": {
+      "canonical_all": 41729,
+      "canonical_distinct": 976,
+      "label_nonself": 1026
+    },
+    "P": {
+      "canonical_all": 8756,
+      "canonical_distinct": 8756,
+      "label_nonself": 8796
+    },
+    "M": {
+      "canonical_all": 5244,
+      "canonical_distinct": 5244,
+      "label_nonself": 5302
+    },
+    "FPR": {
+      "canonical_all": 147,
+      "canonical_distinct": 21,
+      "label_nonself": 21
+    },
+    "F": {
+      "canonical_all": 4939,
+      "canonical_distinct": 4939,
+      "label_nonself": 4968
+    },
+    "R": {
+      "canonical_all": 4580,
+      "canonical_distinct": 4580,
+      "label_nonself": 4610
+    },
+    "G": {
+      "canonical_all": 1442,
+      "canonical_distinct": 1442,
+      "label_nonself": 1455
+    },
+    "GP": {
+      "canonical_all": 60,
+      "canonical_distinct": 60,
+      "label_nonself": 60
+    },
+    "MP": {
+      "canonical_all": 304,
+      "canonical_distinct": 304,
+      "label_nonself": 304
+    },
+    "FGPR": {
+      "canonical_all": 48,
+      "canonical_distinct": 16,
+      "label_nonself": 16
+    },
+    "GMP": {
+      "canonical_all": 3,
+      "canonical_distinct": 3,
+      "label_nonself": 3
+    },
+    "MR": {
+      "canonical_all": 51,
+      "canonical_distinct": 51,
+      "label_nonself": 51
+    },
+    "FGR": {
+      "canonical_all": 97,
+      "canonical_distinct": 20,
+      "label_nonself": 23
+    },
+    "FP": {
+      "canonical_all": 22,
+      "canonical_distinct": 22,
+      "label_nonself": 22
+    },
+    "GPR": {
+      "canonical_all": 19,
+      "canonical_distinct": 19,
+      "label_nonself": 19
+    },
+    "FG": {
+      "canonical_all": 7,
+      "canonical_distinct": 7,
+      "label_nonself": 7
+    },
+    "PR": {
+      "canonical_all": 3,
+      "canonical_distinct": 3,
+      "label_nonself": 3
+    },
+    "FM": {
+      "canonical_all": 14,
+      "canonical_distinct": 14,
+      "label_nonself": 14
+    },
+    "GR": {
+      "canonical_all": 19,
+      "canonical_distinct": 19,
+      "label_nonself": 19
+    },
+    "FGMPR": {
+      "canonical_all": 1,
+      "canonical_distinct": 0,
+      "label_nonself": 0
+    },
+    "FGP": {
+      "canonical_all": 2,
+      "canonical_distinct": 2,
+      "label_nonself": 2
+    },
+    "FMP": {
+      "canonical_all": 1,
+      "canonical_distinct": 1,
+      "label_nonself": 1
+    }
+  },
+  "exact_crossproducts": 111362,
+  "rejected": 0,
+  "class_witness_counts": {
+    "F": 47030,
+    "R": 46713,
+    "G": 1852,
+    "P": 9827,
+    "M": 5940
+  },
+  "old_subgraph_exact_match": true,
+  "old_model_bindings": 40693,
+  "points": [
+    [
+      1000000007,
+      71239,
+      74995086
+    ],
+    [
+      1000000007,
+      72456,
+      249871901
+    ]
+  ],
+  "elapsed": 17.690972613000667
+}

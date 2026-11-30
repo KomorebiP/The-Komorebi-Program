@@ -1,0 +1,99 @@
+{
+  "claim_id": "SRB01:independent-greedy-and-forced-calibration-audit",
+  "mathematics": {
+    "assertion_tested": "Authenticate original completed benchmark and all629rawmodels; independently recompute5184worddecisions, regenerate32literal/greedybundles, verify32costpartitions/16comparisons; forceoneadvancebundleforeachof8knowncalibrationtasks and independentlydecodeexactrawtargets; preserveeveryoriginalbenchmarkbyte",
+    "coefficient_domain": "Q exact Fraction/integer polynomials",
+    "conventions": "Forcedknownpositivebundles arepathcontrols, notheldoutcompressionevidence; fullindexlocalshifts, originaloffsetsandrawarraysretained; sourceidentityCONDITIONAL",
+    "inputs": [
+      "Frozen mainbenchmark v1 and source hashes",
+      "Predeclared tasks and8fixedwords",
+      "Separateindependentarithmetic/encoder costpolicy"
+    ],
+    "bounds": {
+      "tasks": 648,
+      "word_tests": 5184,
+      "main_bundles": 32,
+      "cost_comparisons": 16,
+      "forced_positive_controls": 8,
+      "input_degree": 16,
+      "input_digits": 64,
+      "polynomial_degree": 64,
+      "coefficient_bits": 8192
+    },
+    "non_claims": [
+      "No positivecodec compressionclaimfromforcedcontrols",
+      "No archive-wide bankcensus,newcoverage,novelty,externalrevieworLeanverification",
+      "No changes tooriginalpolicy,supportcosts,taskselectionorresults"
+    ]
+  },
+  "execution_artifacts": [
+    "workspaces/continuation_13_operator_reuse/INTERFACE.md",
+    "workspaces/continuation_13_operator_reuse/src/audit_benchmark.py",
+    "workspaces/continuation_13_operator_reuse/src/reuse_codec.py",
+    "workspaces/continuation_13_operator_reuse/src/literal_codec.py",
+    "workspaces/continuation_13_operator_reuse/src/check_reuse.py",
+    "workspaces/continuation_13_operator_reuse/PROOFS_CODEC.md",
+    "workspaces/continuation_13_operator_reuse/data/literal-proof.md",
+    "workspaces/continuation_13_operator_reuse/data/tasks.json",
+    "workspaces/continuation_13_operator_reuse/data/models.json",
+    "workspaces/continuation_13_operator_reuse/data/bank.json",
+    "workspaces/continuation_13_operator_reuse/inputs/rational-models.jsonl.gz",
+    "workspaces/continuation_13_operator_reuse/results/selection.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/benchmark.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/calibration-source-preloaded-n0008-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/calibration-source-preloaded-n0008-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/calibration-standalone-n0008-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/calibration-standalone-n0008-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0001-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0001-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0008-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0008-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0032-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0032-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0128-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0128-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0256-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0256-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0512-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0512-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0001-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0001-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0008-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0008-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0032-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0032-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0128-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0128-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0256-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0256-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0512-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0512-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/training-source-preloaded-n0128-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/training-source-preloaded-n0128-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/training-standalone-n0128-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/training-standalone-n0128-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/checks.jsonl",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/calibration-source-preloaded-n0008.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0001.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0008.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0032.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0128.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0256.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0512.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/training-source-preloaded-n0128.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/manifest.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/stderr.txt",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/stdout.txt"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}
