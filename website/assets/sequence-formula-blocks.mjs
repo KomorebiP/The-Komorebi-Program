@@ -39,15 +39,15 @@ export function blockParts(block){
 // it in the always-available literal source. Never split a paragraph at periods.
 export function previewSource(block){
   if(block.reason==='explicit OEIS block'||block.lines.some(f=>/^\s*\||-{5}/.test(f.body)))return null;
-  const source=block.body.replace(/\s+-\s+_[^\n]+?_,\s+[A-Z][a-z]{2}\s+\d{1,2}\s+\d{4}[^\n]*$/,'').trim();
+  const source=block.body.replace(/\s+-\s+_[^\n]+?_,\s+[A-Z][a-z]{2}\s+\d{1,2}\s+\d{4}[.;]?\s*$/,'').trim();
   return source.length<=12000?source:null;
 }
 
+const GF_LABEL=/^(?:(?:O\.?\s*|E\.?\s*)?g\.?\s*f\.?)\s*:\s*/i;
+export const previewLabel=source=>source.match(GF_LABEL)?.[0].trim()||'';
 export function previewInput(source){
-  // Explicit GF labels define a display variable. No algebra is rewritten.
-  return source.replace(/^(?:O\.?\s*g\.?\s*f\.?|G\.?\s*f\.?)\s*:\s*/i,'F(x) = ')
-    .replace(/^E\.?\s*g\.?\s*f\.?\s*:\s*/i,'E(x) = ')
-    .replace(/\bbinomial\s*\(/gi,'binom(');
+  // Retain the label separately. Never invent a generating-function variable.
+  return source.replace(GF_LABEL,'').replace(/\bbinomial\s*\(/gi,'binom(');
 }
 
 export function storedFormulas(entry){
