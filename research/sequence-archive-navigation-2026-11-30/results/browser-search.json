@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "checks": [
+    "A-number download estimate narrows to one authenticated range",
+    "single-range pages reuse the completed search without additional shard requests",
+    "a result beyond the first 50 opens and focuses its exact physical line",
+    "source paging stays bounded and keeping another line updates the existing typed record",
+    "workspace JSON preserves source line, working set and all three filters",
+    "notebook export and asynchronous import retain filters and the exact source line",
+    "fragment links restore and focus the physical line with saved search filters",
+    "a missing saved physical line fails rather than selecting a different source line",
+    "name-only text search excludes formula-body-only matches",
+    "formula-only search previews the actual matching literal text",
+    "contradictory A-number and range filters perform zero data downloads",
+    "empty text with the ordinary-GF lexical filter exhausts exactly 77,706 archived lines",
+    "whole-corpus paging reads at most its displayed range instead of rescanning 41 ranges",
+    "archive filters and literal previews fit 1280px",
+    "archive filters and literal previews fit 390px",
+    "archive filters and literal previews fit 320px",
+    "cancellation terminates search and invalidates result paging"
+  ],
+  "pageErrors": []
+}
