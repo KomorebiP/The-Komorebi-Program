@@ -15,6 +15,11 @@ ROUTES = {
     'sequence-oeis.html': ('oeis', 'OEIS reference'),
     'sequence-network.html': ('sequence-network', 'Formula connections'),
 }
+ALIASES = {
+    'sequence-workspace.html': ['library-search','comparison','transfers','generalized','family-explorer','research-families','research-graph','identify','modular-dynamics','oeis'],
+    'sequence-research.html': ['generalized','family-explorer','research-graph','identify','modular-dynamics','research-notebooks'],
+    'sequence-transfers.html': ['tr-matrices','tr-convolution-witness','tr-compose'],
+}
 
 
 def workspace_link(href):
@@ -38,7 +43,8 @@ def build_routes(site, wrap):
     version = hashlib.sha256((site.output/asset).read_bytes()).hexdigest()[:12]
     for route, (anchor, title) in ROUTES.items():
         target = 'sequence-library.html#' + anchor
-        body = ('<section data-sequence-route="'+route+'"><h1>'+title+'</h1>'
+        aliases=''.join('<span id="'+name+'"></span>' for name in ALIASES.get(route,[]) if name!=anchor)
+        body = ('<section id="'+anchor+'" data-sequence-route="'+route+'">'+aliases+'<h1>'+title+'</h1>'
                 '<p>This tool is part of the Sequence Library workspace.</p>'
                 '<p><a id="sequence-route-target" href="'+target+'">Open '+title.lower()+'</a></p>'
                 '<noscript><p>The workspace includes readable definitions, source links and downloads without JavaScript.</p></noscript>'

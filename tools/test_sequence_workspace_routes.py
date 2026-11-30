@@ -20,7 +20,7 @@ class RouteTests(unittest.TestCase):
    site=Site();site.output=pathlib.Path(directory);site.pages={};build_routes(site,None)
    self.assertEqual(set(site.pages),set(ROUTES))
    for route,(anchor,_) in ROUTES.items():
-    body=site.pages[route];self.assertIn('href="sequence-library.html#'+anchor+'"',body)
+    body=site.pages[route];self.assertIn('href="sequence-library.html#'+anchor+'"',body);self.assertIn('id="'+anchor+'"',body)
     self.assertNotIn('data-library',body);self.assertNotIn('<form',body);self.assertIn('<noscript>',body)
 
 if __name__=='__main__':unittest.main()
