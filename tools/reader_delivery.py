@@ -21,7 +21,7 @@ JSON_FILES = {'notation/index.json', 'notation/search.json', 'side-reader-index.
               'downloads/selection.json', 'search-index.json',
               'assets/sequence-library-data.json', 'assets/sequence-generalized-data.json',
               'assets/sequence-formulas.json', 'sequence-models/discovery.json','sequence-workspace/lane-index.json','sequence-workspace/modular-membership-index.json'}
-SOURCE_ZIPS = {'downloads/komorebi-sequence-union-tail-sut01.zip', 'downloads/komorebi-sequence-overlap-construction-sov01.zip', 'downloads/komorebi-sequence-workspace-uws01.zip', 'downloads/komorebi-source-parser-audit-kpa01.zip', 'downloads/komorebi-quadratic-source-coverage-kce03.zip', 'assets/sequence-formula-source.zip',
+SOURCE_ZIPS = {'downloads/komorebi-sequence-browser-constructor-sbc01.zip', 'downloads/komorebi-sequence-union-tail-sut01.zip', 'downloads/komorebi-sequence-overlap-construction-sov01.zip', 'downloads/komorebi-sequence-workspace-uws01.zip', 'downloads/komorebi-source-parser-audit-kpa01.zip', 'downloads/komorebi-quadratic-source-coverage-kce03.zip', 'assets/sequence-formula-source.zip',
                'downloads/komorebi-sequence-library-federation-shub01.zip',
                'downloads/komorebi-restored-source-coverage-kce02.zip',
                'downloads/komorebi-sequence-inspector-sins01.zip'}

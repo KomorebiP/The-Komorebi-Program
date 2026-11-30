@@ -1,0 +1,55 @@
+{
+  "status": "FAIL",
+  "base_url": "http://127.0.0.1:8859/",
+  "command": [
+    "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
+    "<project>\\publication\\tools\\test_sequence_browser_constructor_browser.cjs",
+    "http://127.0.0.1:8859/",
+    "../previews/sbc01-browser-v1"
+  ],
+  "checks": [
+    "keyboard constructs actual full 35\u21924766 and exports a checked four-lane certificate",
+    "actual causal 79\u219245 constructs and exports the rational multiplier",
+    "forged archived offset is rejected before changing the selected pair or family",
+    "valid certificate import checks raw bindings then restores its pair and constructor family",
+    "actual tail 35\u2192338 retains nonzero DATA, cutoffs and disjoint complete costs",
+    "full 4\u21927 is unavailable without retaining an earlier certificate",
+    "fragment link restores pair and family without automatically constructing",
+    "responsive constructed-tail view 1280",
+    "responsive constructed-tail view 390",
+    "responsive constructed-tail view 320",
+    "keyboard reaches the final accounting column in the native horizontal scroll region"
+  ],
+  "pageErrors": [],
+  "downloads": [
+    {
+      "file": "full-A000035-A004766.json",
+      "bytes": 3631,
+      "sha256": "9b59cc429f9510abbaecfdc1152158f879233b491590882d11a1f0c59a9e41ac",
+      "mode": "full",
+      "source": 35,
+      "target": 4766
+    },
+    {
+      "file": "causal-A000079-A000045.json",
+      "bytes": 1505,
+      "sha256": "55dcb25655301576cdafc3b3410a75c7f28e6033aedffaa2f1c804ce69e6d701",
+      "mode": "causal",
+      "source": 79,
+      "target": 45
+    },
+    {
+      "file": "tail-A000035-A000338.json",
+      "bytes": 4356,
+      "sha256": "6ab6279ef968eca76125c0d41fdca8db5d589562e5f02a13d6f8f0e88f82a64d",
+      "mode": "tail",
+      "source": 35,
+      "target": 338
+    }
+  ],
+  "failure": {
+    "message": "Expected values to be strictly equal:\n\n0 !== 1\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at <project>\\publication\\tools\\test_sequence_browser_constructor_browser.cjs:196:12",
+    "url": "http://127.0.0.1:8859/sequence-library.html#sbc01-constructor"
+  }
+}
