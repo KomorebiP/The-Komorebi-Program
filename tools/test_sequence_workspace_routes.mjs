@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {canonicalWorkspaceURL,WORKSPACE_ROUTES} from '../website/assets/sequence-route-compat.mjs';
 import {workspaceState,workspaceLink,readWorkspaceLink} from '../website/assets/sequence-access-core.mjs';
+import {mountReadingOptions} from '../website/assets/sequence-reading-options.mjs';
 test('all nine retained interactive routes enter the canonical workspace task',()=>{
   for(const [route,anchor]of Object.entries(WORKSPACE_ROUTES)){
     const url=new URL(canonicalWorkspaceURL('https://example.test/project/'+route));
@@ -27,4 +28,18 @@ test('query-only saved tool links open their actual panel',()=>{
   for(const [key,tool]of [['wb','comparison'],['tr-source','finite'],['graph','graph'],['identify','identify'],['modular','modular'],['notebook','notebook']]){
     const state=readWorkspaceLink('https://example.test/sequence-library.html?'+key+'=saved');assert.equal(state.panel,'tools');assert.equal(state.tool,tool);
   }
+});
+test('site math controls and workspace reading preferences stay synchronized without event loops',()=>{
+  const previous={window:globalThis.window,addEventListener:globalThis.addEventListener,localStorage:globalThis.localStorage},events=new EventTarget(),fields=new Map();
+  const field=id=>{if(!fields.has(id))fields.set(id,Object.assign(new EventTarget(),{hidden:false,value:'',textContent:''}));return fields.get(id);};
+  const host={dataset:{},querySelector:field},saved=new Map();let changes=0;
+  globalThis.addEventListener=events.addEventListener.bind(events);globalThis.localStorage={getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)};
+  globalThis.window={KomorebiMath:{mode:'typeset',setMode(mode){changes++;this.mode=mode;events.dispatchEvent(new CustomEvent('math-display-change',{detail:{mode}}));}}};
+  try{
+    const options=mountReadingOptions(host);assert.equal(window.KomorebiMath.mode,'typeset');assert.equal(host.dataset.formulaDisplay,'typeset');
+    field('#uws-formula-display').value='both';field('#uws-formula-display').dispatchEvent(new Event('change'));assert.equal(window.KomorebiMath.mode,'typeset');assert.equal(options.snapshot().display,'both');
+    window.KomorebiMath.setMode('plain');assert.equal(field('#uws-formula-display').value,'source');assert.equal(host.dataset.formulaDisplay,'source');
+    window.KomorebiMath.setMode('typeset');assert.equal(field('#uws-formula-display').value,'typeset');assert.equal(options.snapshot().display,'typeset');
+    options.restore({display:'both',size:'large',wrap:'scroll'});assert.equal(window.KomorebiMath.mode,'typeset');assert.equal(options.snapshot().display,'both');assert.equal(changes,2);
+  }finally{for(const [key,value]of Object.entries(previous)){if(value===undefined)delete globalThis[key];else globalThis[key]=value;}}
 });
