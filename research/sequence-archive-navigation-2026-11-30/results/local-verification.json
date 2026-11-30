@@ -1,0 +1,13 @@
+{
+  "record_id": "SAN-01:local-verification",
+  "evidence": "COMPUTATIONAL",
+  "baseline_runtime_checks": 19,
+  "current_runtime_checks": 23,
+  "new_browser_checks": 17,
+  "retained_browser_checks": 25,
+  "delivery_checks": 12,
+  "query_cases": 38,
+  "source_lines_examined": 547653,
+  "new_coverage": 0,
+  "publication_status": "Pending at sealing time; see current revision/deployment receipts separately."
+}

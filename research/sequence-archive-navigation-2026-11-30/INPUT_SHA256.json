@@ -1,0 +1,25 @@
+{
+  "record_id": "SAN-01:inputs",
+  "base_revision": "853dcfd8dba5dc4aa5713d791cb97301df95bc47",
+  "source_database_sha256": "90a2d5253b0a4e7992675b3959fc1c7c7a4e8bec4f995facd94cb0487859a532",
+  "files": [
+    {
+      "path": "publication/research/sequence-access-2026-11-30/MANIFEST_SHA256.json",
+      "role": "SUI-01 frozen edition manifest",
+      "bytes": 22872,
+      "sha256": "088e6900473c1de7026b8350a1203591ba745e9a77780506536ddc45c12a2916"
+    },
+    {
+      "path": "publication/research/sequence-access-2026-11-30/data/archive/manifest.json",
+      "role": "literal reader source manifest",
+      "bytes": 19473,
+      "sha256": "1ca94332704e5797ac20a66fd5dffc928b9643b0b6586bd09cc64239372609eb"
+    },
+    {
+      "path": "exports/Komorebi_Sequence_Access_Integration_SUI01_published.zip",
+      "role": "accepted published predecessor ZIP",
+      "bytes": 33887469,
+      "sha256": "11c078b7295970bcb01a58e886637bbfbd3abe5b45b0dd129a6a51335e257a61"
+    }
+  ]
+}
