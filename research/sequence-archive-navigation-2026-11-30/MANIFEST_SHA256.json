@@ -1,0 +1,185 @@
+{
+  "record_id": "SAN-01:manifest",
+  "files": [
+    {
+      "path": "GAPS.md",
+      "size_bytes": 1586,
+      "sha256": "38b6dfbe5d5a108085b6b1ee26f8602d2bcb4eb9d65b04403e595a3ad35a05ed"
+    },
+    {
+      "path": "HANDOFF.md",
+      "size_bytes": 979,
+      "sha256": "a24289f77c8431c1809e841f6ff182c218e0b1f6449fd8b9868705a2c95a5c13"
+    },
+    {
+      "path": "INPUT_SHA256.json",
+      "size_bytes": 976,
+      "sha256": "3208aaba8c9a3bb5d84fe07f51d4c69207299403853615cce581ae65864fafaa"
+    },
+    {
+      "path": "PROOFS.md",
+      "size_bytes": 2246,
+      "sha256": "d65f7ebc5dd3f95bb42a162e33e91a3f6321526bd62588a5faa0f7a772f0867c"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 1825,
+      "sha256": "1fd64c5c3f309b8368f0b689e26f1223b111273962de14e804eba62f4e45c2b7"
+    },
+    {
+      "path": "STATUS.json",
+      "size_bytes": 456,
+      "sha256": "700540809bd0d43d2cade229f3b1495f20d5131bb552673ec3001cf377591a41"
+    },
+    {
+      "path": "data/certificates/records.json",
+      "size_bytes": 137,
+      "sha256": "0f82bfff893d8b157ad35dcca97ee11d43a40403748cf9562dd802b0664a658f"
+    },
+    {
+      "path": "data/formulas/records.json",
+      "size_bytes": 133,
+      "sha256": "c70d013bb604c713473fa1ea774f7b3a2d230e70734eca7f14d619c61b279029"
+    },
+    {
+      "path": "data/obstructions/records.json",
+      "size_bytes": 137,
+      "sha256": "ff3ed811e1c1dbb5de55e43bcf7360f7ec017509cc2b17b85639be6a421eaebc"
+    },
+    {
+      "path": "data/specialized/records.json",
+      "size_bytes": 136,
+      "sha256": "35b3db311e9c02254be36406c608a6593243abd52c08e1451fb2541fe5a6afc1"
+    },
+    {
+      "path": "data/transfers/records.json",
+      "size_bytes": 134,
+      "sha256": "db9fb7d9ddb793f87b33660a4649b6754f472dccdc126e94f5ccd324b7a5dce0"
+    },
+    {
+      "path": "results/browser-retained.json",
+      "size_bytes": 1946,
+      "sha256": "e153205a342d5dda7876db81b4ef71747646f70bc860695a56d474f83003baed"
+    },
+    {
+      "path": "results/browser-search.json",
+      "size_bytes": 1355,
+      "sha256": "8e0c239447774e86af50965d3139f53db6719636b98e97282b8dfd1036b46069"
+    },
+    {
+      "path": "results/local-verification.json",
+      "size_bytes": 411,
+      "sha256": "0c384546e0a527d3c2d30706bd9b8e5f07f6f3170d646c8b2d7cb01dbd302b0b"
+    },
+    {
+      "path": "results/reader-query-keys.json",
+      "size_bytes": 9764,
+      "sha256": "f0bc1619ac7a89ff8f909e54d1fed1c758753b8338b0a92900d33a72cb8f5385"
+    },
+    {
+      "path": "results/rejected-query-mutation.json",
+      "size_bytes": 191,
+      "sha256": "f806af5a701761de3d8a1e896c1bbd4677c85fd3594d9a68fd8f25c7ffd19d62"
+    },
+    {
+      "path": "results/sqlite-query-comparison.json",
+      "size_bytes": 7489,
+      "sha256": "8e384154c5ecc1105b49dfc51d3ede787cc19ff45ce8704746a8ff4bf7595cd4"
+    },
+    {
+      "path": "src/check_queries.py",
+      "size_bytes": 2763,
+      "sha256": "a3bed5faf7034b541f20dcfa37443464d99e9bfcee95d19b0d5727d8309f0ce6"
+    },
+    {
+      "path": "src/sequence_access.py",
+      "size_bytes": 8694,
+      "sha256": "7911ae2a23dc8611c35715e588150719faf2b447e569d3d7e1bed1878d9c867f"
+    },
+    {
+      "path": "src/sequence_archive_navigation.py",
+      "size_bytes": 1938,
+      "sha256": "e7ac2b5bb4101631fd299f105d012b984e96b5a5ce31890f11c2e14f0e89cab1"
+    },
+    {
+      "path": "src/sequence_archive_text.py",
+      "size_bytes": 7979,
+      "sha256": "6b8857f50def8f47ddeba493662b44495944aa480aa5eadaa393f0d8bc4c33ac"
+    },
+    {
+      "path": "src/verify_queries.mjs",
+      "size_bytes": 2712,
+      "sha256": "41ff19c2fea6f786dcc229cc103165ea63a215ae60a6f81212430eb8a80991da"
+    },
+    {
+      "path": "tests/test_search.mjs",
+      "size_bytes": 2419,
+      "sha256": "c574c9fb085d1f10c9cd2ef0c52697d069364289f88882f03a87b8e119b04017"
+    },
+    {
+      "path": "tests/test_search_browser.cjs",
+      "size_bytes": 9706,
+      "sha256": "e7e2279a0cba7d0840441b6b50bcfa20bfabb676840d94efb18d377b10e34fcb"
+    },
+    {
+      "path": "website/assets/math-display.mjs",
+      "size_bytes": 21552,
+      "sha256": "bc065f48e86cd97b4347617411e6c027dc94ec4746d767354e524859748368cb"
+    },
+    {
+      "path": "website/assets/sequence-access-core.mjs",
+      "size_bytes": 2719,
+      "sha256": "c1455ead59e42595456abdcfe6ff218fe0eddc38e24fa64a55066d351ffaff0b"
+    },
+    {
+      "path": "website/assets/sequence-access-ui.mjs",
+      "size_bytes": 38941,
+      "sha256": "faa744e2e48e9c28a45d6d734a39ad87a629d8bf361517939b3da12eaec42ec6"
+    },
+    {
+      "path": "website/assets/sequence-access.css",
+      "size_bytes": 2381,
+      "sha256": "e0f9bce87037a45004887a11ce82c060594150569607986d731f8ff416bded48"
+    },
+    {
+      "path": "website/assets/sequence-archive-inspector.mjs",
+      "size_bytes": 2477,
+      "sha256": "93c83be3f4aad7f5cdc51661c11737191d3de47c113e895ad706a4fa2a8b62b1"
+    },
+    {
+      "path": "website/assets/sequence-archive-search-core.mjs",
+      "size_bytes": 2601,
+      "sha256": "a5d18bc53394f71b7d9df91a0454c36ae9237d6c93f97acc0bccf26a69c105ec"
+    },
+    {
+      "path": "website/assets/sequence-archive-text-core.mjs",
+      "size_bytes": 5458,
+      "sha256": "56ee456ba26273c1df7ea31780fd83f89c781a05b045b9d571b90437a67e6c88"
+    },
+    {
+      "path": "website/assets/sequence-archive-text-ui.mjs",
+      "size_bytes": 5795,
+      "sha256": "4b7a4210d34a9022ae06a1eb1700fe9c33a11557d77afccadcc42cee3b054ffe"
+    },
+    {
+      "path": "website/assets/sequence-archive-text-worker.mjs",
+      "size_bytes": 3009,
+      "sha256": "ad37ebcb8d0ff18e7fd9da3699def0e2f181612277ccb942a2377b7ca625ebc0"
+    },
+    {
+      "path": "website/assets/sequence-math.mjs",
+      "size_bytes": 13419,
+      "sha256": "fd51397bfdc07961e6b02909e55f174b9f49f85a2f9f5250a4f23f21c54e7ceb"
+    },
+    {
+      "path": "website/assets/sequence-rational-core.mjs",
+      "size_bytes": 3570,
+      "sha256": "a52302c2ecc033165004c7dc0c3daedec766983a5f66a801441e47b59219593a"
+    },
+    {
+      "path": "website/assets/sequence-workspace-core.mjs",
+      "size_bytes": 7030,
+      "sha256": "3c8fa3e3de56df9ad55300aa9b283b5a0b1d71d437371f6c776739785a458c6d"
+    }
+  ]
+}

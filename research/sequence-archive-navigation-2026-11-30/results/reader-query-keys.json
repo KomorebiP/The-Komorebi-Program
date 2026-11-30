@@ -1,0 +1,382 @@
+{
+  "record_id": "SAN-01:reader-query-enumeration",
+  "source_database_sha256": "90a2d5253b0a4e7992675b3959fc1c7c7a4e8bec4f995facd94cb0487859a532",
+  "cases": [
+    {
+      "id": "SAN-01:tag:0",
+      "query": "",
+      "filters": {
+        "notation": 0
+      },
+      "lines": 77706,
+      "labels": 66324,
+      "ordered_keys_sha256": "810c353e1570be1bd56140340fcdf898e10d5bd5ee27a130f6a1d88ffdc57704"
+    },
+    {
+      "id": "SAN-01:tag:1",
+      "query": "",
+      "filters": {
+        "notation": 1
+      },
+      "lines": 21627,
+      "labels": 19088,
+      "ordered_keys_sha256": "77d59c49d9ebc135f917db1baaf0df2830497714d332167697447847b4715e99"
+    },
+    {
+      "id": "SAN-01:tag:2",
+      "query": "",
+      "filters": {
+        "notation": 2
+      },
+      "lines": 92,
+      "labels": 84,
+      "ordered_keys_sha256": "824a0d57d480e05f8e21248ec22d8c8e6c652446e26cb22b760013110a1ec52e"
+    },
+    {
+      "id": "SAN-01:tag:3",
+      "query": "",
+      "filters": {
+        "notation": 3
+      },
+      "lines": 4986,
+      "labels": 4143,
+      "ordered_keys_sha256": "33379dd32fee5e81f9af8e0552f6f10af4ee312edb62620e7dd87e8dc0e7c985"
+    },
+    {
+      "id": "SAN-01:tag:4",
+      "query": "",
+      "filters": {
+        "notation": 4
+      },
+      "lines": 69339,
+      "labels": 55102,
+      "ordered_keys_sha256": "2fe18113ab687cd74cdf33b14d7455bac5c12bf2c68a5a4bbda90dfc6faf0f5c"
+    },
+    {
+      "id": "SAN-01:tag:5",
+      "query": "",
+      "filters": {
+        "notation": 5
+      },
+      "lines": 87514,
+      "labels": 55660,
+      "ordered_keys_sha256": "0581aa63c03961ed584bf7ea42b2b3340e6a0bcc6a22562fd3662b05799900d2"
+    },
+    {
+      "id": "SAN-01:tag:6",
+      "query": "",
+      "filters": {
+        "notation": 6
+      },
+      "lines": 16536,
+      "labels": 13373,
+      "ordered_keys_sha256": "16aaefce6e502aaa48b4d5064e44a9dbfc5661a74e3aa19b9558f929815d2115"
+    },
+    {
+      "id": "SAN-01:tag:7",
+      "query": "",
+      "filters": {
+        "notation": 7
+      },
+      "lines": 25539,
+      "labels": 17973,
+      "ordered_keys_sha256": "f93db48ded16772a35cb23404f4968954b12cdd4382b68f5d4a0535c89af8d52"
+    },
+    {
+      "id": "SAN-01:tag:8",
+      "query": "",
+      "filters": {
+        "notation": 8
+      },
+      "lines": 23758,
+      "labels": 18179,
+      "ordered_keys_sha256": "12832a643f6683e6b516b698a9929632026b60f4225174c4f17c5531f6276745"
+    },
+    {
+      "id": "SAN-01:tag:9",
+      "query": "",
+      "filters": {
+        "notation": 9
+      },
+      "lines": 3619,
+      "labels": 2960,
+      "ordered_keys_sha256": "8c3af7f05185cc8229ba5ad886ff928eaebbdc52a58f11a7410063cada262677"
+    },
+    {
+      "id": "SAN-01:tag:10",
+      "query": "",
+      "filters": {
+        "notation": 10
+      },
+      "lines": 13010,
+      "labels": 9735,
+      "ordered_keys_sha256": "d1bd6d82c3b38d4b1883b7edf5d2c75926ff8d40f48fd67442d8dcf64aa112d2"
+    },
+    {
+      "id": "SAN-01:tag:11",
+      "query": "",
+      "filters": {
+        "notation": 11
+      },
+      "lines": 21892,
+      "labels": 17941,
+      "ordered_keys_sha256": "51c57848a9cda86b7199bada2bdc085823c120b26a565755a6810b1c2d0f904a"
+    },
+    {
+      "id": "SAN-01:tag:12",
+      "query": "",
+      "filters": {
+        "notation": 12
+      },
+      "lines": 9631,
+      "labels": 7585,
+      "ordered_keys_sha256": "58ecf1ceeaef2a192cd999e4baf4166eb90726bce832fade30bd54ad1a1e5185"
+    },
+    {
+      "id": "SAN-01:tag:13",
+      "query": "",
+      "filters": {
+        "notation": 13
+      },
+      "lines": 3737,
+      "labels": 3086,
+      "ordered_keys_sha256": "d5ff6dd8a3292c16cd7c6efca3e067f85ed52b8c03e2fafc9e9dbf3489097074"
+    },
+    {
+      "id": "SAN-01:tag:14",
+      "query": "",
+      "filters": {
+        "notation": 14
+      },
+      "lines": 37419,
+      "labels": 27230,
+      "ordered_keys_sha256": "e35a359dd065611c0714bad2dc642967299738e8996f585a245f0168e1e4a375"
+    },
+    {
+      "id": "SAN-01:tag:15",
+      "query": "",
+      "filters": {
+        "notation": 15
+      },
+      "lines": 42494,
+      "labels": 32661,
+      "ordered_keys_sha256": "3f9edc24fb1aae1ac0b26f5c1765c006e5e2439b2a2bdbc84ce6c821b893ee53"
+    },
+    {
+      "id": "SAN-01:tag:16",
+      "query": "",
+      "filters": {
+        "notation": 16
+      },
+      "lines": 12148,
+      "labels": 9004,
+      "ordered_keys_sha256": "01d220c48836270ee764e265e526fdd44051ba0246ac57cd37b728c42db23013"
+    },
+    {
+      "id": "SAN-01:tag:17",
+      "query": "",
+      "filters": {
+        "notation": 17
+      },
+      "lines": 18847,
+      "labels": 14031,
+      "ordered_keys_sha256": "4d6580012f4a851111716beb68db3a4a26f43550aff87cb150b6e08eb0fa4112"
+    },
+    {
+      "id": "SAN-01:tag:18",
+      "query": "",
+      "filters": {
+        "notation": 18
+      },
+      "lines": 2451,
+      "labels": 2171,
+      "ordered_keys_sha256": "ba3032885a00ba2eb9d6b7e6e9d88775f70ce9136dbad7240175ae8cf48ab80a"
+    },
+    {
+      "id": "SAN-01:tag:19",
+      "query": "",
+      "filters": {
+        "notation": 19
+      },
+      "lines": 3270,
+      "labels": 2167,
+      "ordered_keys_sha256": "a7f82d17982467ab29403568e821598bf875d3eb315eb7e97751767140643103"
+    },
+    {
+      "id": "SAN-01:tag:20",
+      "query": "",
+      "filters": {
+        "notation": 20
+      },
+      "lines": 5396,
+      "labels": 4480,
+      "ordered_keys_sha256": "5634d7bee73f68766b94507fca37794cc8d89127149d1ec6ef101ae84e96b3ef"
+    },
+    {
+      "id": "SAN-01:tag:21",
+      "query": "",
+      "filters": {
+        "notation": 21
+      },
+      "lines": 17012,
+      "labels": 13036,
+      "ordered_keys_sha256": "ebfe9280819700c6ec92ae8bea8fa1da973ef32751524cb9a0259533b98ece95"
+    },
+    {
+      "id": "SAN-01:tag:22",
+      "query": "",
+      "filters": {
+        "notation": 22
+      },
+      "lines": 27061,
+      "labels": 25677,
+      "ordered_keys_sha256": "d401d5e7a9924df3588799c9433bb3c69cf0f7b24c537ddd2a3ed32406abfed5"
+    },
+    {
+      "id": "SAN-01:tag:23",
+      "query": "",
+      "filters": {
+        "notation": 23
+      },
+      "lines": 4076,
+      "labels": 2161,
+      "ordered_keys_sha256": "94e4b0ba67d7ff6fd0a105fa931ccc0247174b603c3855a52c01cbe610ed3479"
+    },
+    {
+      "id": "SAN-01:tag:24",
+      "query": "",
+      "filters": {
+        "notation": 24
+      },
+      "lines": 160758,
+      "labels": 100041,
+      "ordered_keys_sha256": "4942a7eaeb52f75f26cde3166128eaf8d25b5d0cdd250ba0a99b83000314d73b"
+    },
+    {
+      "id": "SAN-01:tag:25",
+      "query": "",
+      "filters": {
+        "notation": 25
+      },
+      "lines": 213793,
+      "labels": 123245,
+      "ordered_keys_sha256": "aeec9f753098522f6f2e0479b27e14c8b151b02128442ce6202b7c5069ddcd92"
+    },
+    {
+      "id": "SAN-01:name",
+      "query": "Fibonacci",
+      "filters": {
+        "field": "name"
+      },
+      "lines": 9428,
+      "labels": 2847,
+      "ordered_keys_sha256": "1a7dff1a62b7a21f5b5db60fd43f8d750e34ff94a5ace81e7456632a055f9bae"
+    },
+    {
+      "id": "SAN-01:formula",
+      "query": "Fibonacci",
+      "filters": {
+        "field": "formula"
+      },
+      "lines": 2792,
+      "labels": 2160,
+      "ordered_keys_sha256": "834dcb08f824e8b50ad78f01e10d78eb28281a87c3c847ff1df3167248a8402a"
+    },
+    {
+      "id": "SAN-01:combined",
+      "query": "generating function",
+      "filters": {},
+      "lines": 1209,
+      "labels": 840,
+      "ordered_keys_sha256": "2f6a52b53dd052ea61225610dfe2fd52e5fcb684bfc1d2ab8f41570ed854744d"
+    },
+    {
+      "id": "SAN-01:literal",
+      "query": "G.f.: x / (1 - x - x^2).",
+      "filters": {
+        "field": "formula"
+      },
+      "lines": 2643,
+      "labels": 2636,
+      "ordered_keys_sha256": "2edee24d2b3a833b2ef1dc16d7cbac077f86e6100ea1aa9922923b49a23f1fc6"
+    },
+    {
+      "id": "SAN-01:range-tag",
+      "query": "",
+      "filters": {
+        "notation": 8,
+        "bucket": 0
+      },
+      "lines": 2088,
+      "labels": 1148,
+      "ordered_keys_sha256": "bc895a8f9eb7a0386df12c2a72766d93a19b9822564c27d85107c91b4a6aa87a"
+    },
+    {
+      "id": "SAN-01:range-name",
+      "query": "prime",
+      "filters": {
+        "field": "name",
+        "bucket": 20
+      },
+      "lines": 251,
+      "labels": 146,
+      "ordered_keys_sha256": "0d5cd1825fb170da827392799b79d4f126ce3b8b77c257974e610d2163a9e911"
+    },
+    {
+      "id": "SAN-01:id",
+      "query": "A45",
+      "filters": {},
+      "lines": 155,
+      "labels": 1,
+      "ordered_keys_sha256": "ea55920922a2f0368507af205ec3040b6e26d51b334d12479617db8444239d7d"
+    },
+    {
+      "id": "SAN-01:id-tag",
+      "query": "A45",
+      "filters": {
+        "notation": 0
+      },
+      "lines": 9,
+      "labels": 1,
+      "ordered_keys_sha256": "95128731669d95c771b22edad02a086f6a7763bc7545b704e72122487f75e794"
+    },
+    {
+      "id": "SAN-01:conflict",
+      "query": "A45",
+      "filters": {
+        "bucket": 1
+      },
+      "lines": 0,
+      "labels": 0,
+      "ordered_keys_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "SAN-01:outside",
+      "query": "A999999",
+      "filters": {},
+      "lines": 0,
+      "labels": 0,
+      "ordered_keys_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "SAN-01:empty-range",
+      "query": "",
+      "filters": {
+        "bucket": 40
+      },
+      "lines": 2922,
+      "labels": 1186,
+      "ordered_keys_sha256": "59ab91d1ba49545bdfb9e36ba176efd693b5d504e33fb8e0676f6e9cca2643f8"
+    },
+    {
+      "id": "SAN-01:literal-regex-chars",
+      "query": "[x^n]",
+      "filters": {
+        "field": "formula"
+      },
+      "lines": 2795,
+      "labels": 2323,
+      "ordered_keys_sha256": "a678e678e4a7aff252f69c352bc1e36ae67dfe3d73727e3abfb5ac3dcf58d8ce"
+    }
+  ]
+}

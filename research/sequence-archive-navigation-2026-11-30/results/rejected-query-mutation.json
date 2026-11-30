@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "mutation": "SAN-01:tag:0 claimed line count increased by one",
+  "outcome": "Independent SQLite comparison rejected the changed result; no success receipt created"
+}

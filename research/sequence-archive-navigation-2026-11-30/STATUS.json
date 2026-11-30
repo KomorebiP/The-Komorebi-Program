@@ -1,0 +1,16 @@
+{
+  "record_id": "SAN-01:status",
+  "author": "Komorebi P.",
+  "evidence": "COMPUTATIONAL finite source-query and interface checks",
+  "source_identity": "CONDITIONAL",
+  "covered_labels": 89624,
+  "population": 401918,
+  "new_oeis_labels": 0,
+  "archived_lines": 547653,
+  "formula_bearing_labels": 193545,
+  "query_cases": 38,
+  "maximum_match_index_bytes": 4381224,
+  "worker_cache_shards": 2,
+  "page_size": 50,
+  "automatic_full_text_replay": false
+}
