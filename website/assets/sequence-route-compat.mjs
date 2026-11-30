@@ -13,9 +13,10 @@ export function canonicalWorkspaceURL(href){
   if(name==='sequence-network.html'&&url.searchParams.has('q')){
     url.searchParams.set('network',url.searchParams.get('q'));url.searchParams.delete('q');
   }
-  if(!url.hash||url.hash==='#library-search'&&name==='sequence-workspace.html'){
+  if(!url.hash){
     const queryTasks=[['wb','comparison'],['tr-source','transfers'],['graph','research-graph'],['identify','identify'],['modular','modular-dynamics'],['notebook','research-notebooks']];
-    url.hash=queryTasks.find(([key])=>url.searchParams.has(key))?.[1]||anchor;
+    const search=name==='sequence-workspace.html'&&['q','scope','collection','family','kind','saved','representation','status'].some(key=>url.searchParams.has(key));
+    url.hash=queryTasks.find(([key])=>url.searchParams.has(key))?.[1]||(search?'library-search':anchor);
   }
   return url.href;
 }
