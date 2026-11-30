@@ -29,6 +29,13 @@ test('query-only saved tool links open their actual panel',()=>{
     const state=readWorkspaceLink('https://example.test/sequence-library.html?'+key+'=saved');assert.equal(state.panel,'tools');assert.equal(state.tool,tool);
   }
 });
+test('legacy Combined workspace search links open Search instead of the notebook',()=>{
+  for(const fragment of ['','#library-search']){
+    const original='https://example.test/sequence-workspace.html?q=Fibonacci&scope=families'+fragment,url=canonicalWorkspaceURL(original),state=readWorkspaceLink(url);
+    assert.equal(new URL(url).hash,'#library-search');assert.equal(new URL(url).search,new URL(original).search);assert.equal(state.panel,'find');assert.equal(state.searchMode,'advanced');assert.equal(state.query,'Fibonacci');
+  }
+  assert.equal(new URL(canonicalWorkspaceURL('https://example.test/sequence-workspace.html#library-search')).hash,'#library-search');
+});
 test('site math controls and workspace reading preferences stay synchronized without event loops',()=>{
   const previous={window:globalThis.window,addEventListener:globalThis.addEventListener,localStorage:globalThis.localStorage},events=new EventTarget(),fields=new Map();
   const field=id=>{if(!fields.has(id))fields.set(id,Object.assign(new EventTarget(),{hidden:false,value:'',textContent:''}));return fields.get(id);};
