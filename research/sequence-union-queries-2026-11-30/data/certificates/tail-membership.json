@@ -1,0 +1,204 @@
+{
+  "schema": "SUQ-01-union-witness-v1",
+  "record_id": "SUQ-01:witness:A000004:A000007:typed-tail",
+  "scope": "typed-tail",
+  "source": {
+    "id": "A000004",
+    "offset": 0,
+    "p": [
+      "0"
+    ],
+    "q": [
+      "1"
+    ],
+    "valuation": null
+  },
+  "target": {
+    "id": "A000007",
+    "offset": 0,
+    "p": [
+      "1"
+    ],
+    "q": [
+      "1"
+    ],
+    "valuation": 0
+  },
+  "expected_models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+  "model_binding": "supplied raw P/Q models; expected catalogue hash is a citation, not authenticated membership",
+  "source_identity": "CONDITIONAL",
+  "allowed": true,
+  "witness": {
+    "kind": "rational",
+    "certificate": {
+      "schema": "UWS-01-four-lane-union-v1",
+      "id": "UWS-01:four-lane-union-membership",
+      "type": "membership",
+      "domain": "Q; rational formal power series at 0; aligned local indices m>=0",
+      "grammar": "all four source lanes; independent target lanes; finite sums of nonnegative forward shifts with Q[m] coefficients",
+      "mode": "tail",
+      "union": "causal rational full OR four-lane polynomial forward-shift packet in selected scope",
+      "source": {
+        "id": "A000004",
+        "offset": 0,
+        "p": [
+          "0"
+        ],
+        "q": [
+          "1"
+        ],
+        "valuation": null
+      },
+      "target": {
+        "id": "A000007",
+        "offset": 0,
+        "p": [
+          "1"
+        ],
+        "q": [
+          "1"
+        ],
+        "valuation": 0
+      },
+      "canonical": {
+        "source": {
+          "p": [
+            "0"
+          ],
+          "q": [
+            "1"
+          ],
+          "valuation": null,
+          "transient": 0
+        },
+        "target": {
+          "p": [
+            "1"
+          ],
+          "q": [
+            "1"
+          ],
+          "valuation": 0,
+          "transient": 1
+        }
+      },
+      "packets": {
+        "source": {
+          "steps": [
+            {
+              "input": [
+                "1"
+              ],
+              "even": [
+                "1"
+              ],
+              "odd": [
+                "0"
+              ],
+              "gcd": [
+                "1"
+              ],
+              "content": "1",
+              "output": [
+                "1"
+              ]
+            },
+            {
+              "input": [
+                "1"
+              ],
+              "even": [
+                "1"
+              ],
+              "odd": [
+                "0"
+              ],
+              "gcd": [
+                "1"
+              ],
+              "content": "1",
+              "output": [
+                "1"
+              ]
+            }
+          ],
+          "denominator": [
+            "1"
+          ],
+          "transient": 0
+        },
+        "target": {
+          "steps": [
+            {
+              "input": [
+                "1"
+              ],
+              "even": [
+                "1"
+              ],
+              "odd": [
+                "0"
+              ],
+              "gcd": [
+                "1"
+              ],
+              "content": "1",
+              "output": [
+                "1"
+              ]
+            },
+            {
+              "input": [
+                "1"
+              ],
+              "even": [
+                "1"
+              ],
+              "odd": [
+                "0"
+              ],
+              "gcd": [
+                "1"
+              ],
+              "content": "1",
+              "output": [
+                "1"
+              ]
+            }
+          ],
+          "denominator": [
+            "1"
+          ],
+          "transient": 1
+        }
+      },
+      "radical": {
+        "gcd": [
+          "1"
+        ],
+        "polynomial": [
+          "1"
+        ]
+      },
+      "division": {
+        "scale": "1",
+        "quotient": [
+          "1"
+        ],
+        "remainder": [
+          "0"
+        ]
+      },
+      "predicates": {
+        "causalFull": false,
+        "spectral": true,
+        "transient": false,
+        "polynomial": true,
+        "union": true
+      },
+      "source_identity": "CONDITIONAL",
+      "index_scope": "fixed aligned-local models; archived offsets are preserved metadata, not absolute-index shifts",
+      "evidence": "EXACT algebraic endpoint decision, conditional on source-model binding; no explicit operator construction"
+    }
+  }
+}

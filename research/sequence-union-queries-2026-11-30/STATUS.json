@@ -1,0 +1,21 @@
+{
+  "record_id": "SUQ-01:status",
+  "author": "Komorebi P.",
+  "status": "Locally accepted query/certificate delta; CI, deployment and live verification recorded separately.",
+  "evidence": "EXACT inherited predicates and relative component soundness; COMPUTATIONAL declared finite checks; CONDITIONAL source identities",
+  "model_labels": 41013,
+  "covered_labels": 89624,
+  "population": 401918,
+  "new_oeis_labels": 0,
+  "modular_union": 1438179518,
+  "typed_full_union": 1475409038,
+  "typed_tail_union": 1484507673,
+  "target_source_rows_checked": 64,
+  "target_population": 41013,
+  "target_sets_checked": 192,
+  "pair_cases_checked": 4096,
+  "new_browser_checks": 18,
+  "retained_browser_checks": 56,
+  "runtime_unit_checks": 53,
+  "delivery_unit_checks": 12
+}

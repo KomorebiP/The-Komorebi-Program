@@ -1,0 +1,280 @@
+{
+  "record_id": "SUQ-01:manifest",
+  "files": [
+    {
+      "path": "GAPS.md",
+      "size_bytes": 2885,
+      "sha256": "0bc4f380f8cb3d86bdd1813e70672d9cb4445df4f3ba2a004ee84eec5625d26d"
+    },
+    {
+      "path": "HANDOFF.md",
+      "size_bytes": 1103,
+      "sha256": "938afc4e07d5ab0b29694927542c23175f808477f1ff86fd5e21c54a8ee5273e"
+    },
+    {
+      "path": "INPUT_SHA256.json",
+      "size_bytes": 2600,
+      "sha256": "eed5702869aa04eef13698021696a801d0a6fa3085f27b7bfb39b58bf711d19b"
+    },
+    {
+      "path": "PROOFS.md",
+      "size_bytes": 5672,
+      "sha256": "020059c6ed433da53c36996f5f654e63c55d3e8655c8f4d4b9c2b09d2be12bb9"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 2877,
+      "sha256": "c27c8f7fc5b7e3df1cc5b1a264813d269b0a4ef1b48354ba5f0b9adfc6f088c1"
+    },
+    {
+      "path": "STATUS.json",
+      "size_bytes": 768,
+      "sha256": "2bad0fe0e916436c78ff192dff6cc6affbd0c955ba7c203dfa8be357173d5935"
+    },
+    {
+      "path": "contracts/independent-oracle-portable-v2.json",
+      "size_bytes": 1797,
+      "sha256": "71d8c526ce83ae057dc17e4350add93abf434b415befccc61a9be7343ddff52a"
+    },
+    {
+      "path": "contracts/independent-oracle.json",
+      "size_bytes": 1785,
+      "sha256": "a554ec45b6e9f6e156431a2890b1c4bf6de7db0449bdcd3d326cf0a04605de96"
+    },
+    {
+      "path": "contracts/predecessor.json",
+      "size_bytes": 6642,
+      "sha256": "2c4f91ec4db95efea1a5631157387f80af4bccd00d65fd5bc4d7625786ba84ff"
+    },
+    {
+      "path": "contracts/reader-queries.json",
+      "size_bytes": 1612,
+      "sha256": "b572c3aa374da8397ed051ac983353938cdc482a622d16570a24e303e5095d7e"
+    },
+    {
+      "path": "contracts/rejected-mutation-portable-v2.json",
+      "size_bytes": 1719,
+      "sha256": "4bdc483766913404c39929cb4f9329931ac2d931ea219d661bf30784ed89f561"
+    },
+    {
+      "path": "contracts/rejected-mutation.json",
+      "size_bytes": 1707,
+      "sha256": "ef51ea4277b6a6d67cea32c71b8eccab793969de1407501fec40058ab60e68f6"
+    },
+    {
+      "path": "data/certificates/modular-only-membership.json",
+      "size_bytes": 1888,
+      "sha256": "92d4d845a342e2ea5572d44d5e325743d18bb21aeafa863b3fc509f1228c7cbd"
+    },
+    {
+      "path": "data/certificates/tail-membership.json",
+      "size_bytes": 4415,
+      "sha256": "a99bd790875c437cad7321d73fc4e3281cc166bc70df3323b106982a34fdf16b"
+    },
+    {
+      "path": "data/formulas/records.json",
+      "size_bytes": 169,
+      "sha256": "e654c4c7720e9adce753aa64209c9c8705231a52c203ea21781e9c4341aa23e7"
+    },
+    {
+      "path": "data/obstructions/records.json",
+      "size_bytes": 173,
+      "sha256": "47d7f1816bd52bbf23b42d8d33eedb1b8cdcd88f42aa15c84c98ede7a6e0bb7a"
+    },
+    {
+      "path": "data/query-selection.json",
+      "size_bytes": 177617,
+      "sha256": "ff274ac0800305d64a0c04ad612fb6f5f054440f3ef14650a80cfda55b47cdd2"
+    },
+    {
+      "path": "data/specialized/records.json",
+      "size_bytes": 172,
+      "sha256": "d9ede09715bdd4f7904c60dc51095d00cf55f6dcde92e4e5368e29c969424cdd"
+    },
+    {
+      "path": "data/transfers/records.json",
+      "size_bytes": 170,
+      "sha256": "b25660f331eeb68de409e86a812ee2b3c2811b711982679c72b6af69eef4c557"
+    },
+    {
+      "path": "results/browser-access.json",
+      "size_bytes": 1946,
+      "sha256": "e153205a342d5dda7876db81b4ef71747646f70bc860695a56d474f83003baed"
+    },
+    {
+      "path": "results/browser-archive.json",
+      "size_bytes": 1425,
+      "sha256": "1f73ddba7885a0e1b9fc239d79601ccafa1f0a91332aafe997d1a0eddb1d7def"
+    },
+    {
+      "path": "results/browser-unions.json",
+      "size_bytes": 1486,
+      "sha256": "a46ecf271adcdadd015875d42305805a0d541e60ae7e1e33632e138d208e2117"
+    },
+    {
+      "path": "results/browser-workspace.json",
+      "size_bytes": 682,
+      "sha256": "292c2e20e3603e88416ed72bad2601942a5c4b784bb12a5c772d67f00a81d06a"
+    },
+    {
+      "path": "results/computation-provenance.json",
+      "size_bytes": 36117,
+      "sha256": "14320715bcdf898ecb6ddc93a32a6567f1f9f74dc370bc25317a2cdca69c2a66"
+    },
+    {
+      "path": "results/independent-query-comparison.json",
+      "size_bytes": 514,
+      "sha256": "6d07574a81bcc03504305155e66bf627b05ac726fe27da6eb426e9e9f3d69179"
+    },
+    {
+      "path": "results/mutation-rejected.json",
+      "size_bytes": 281,
+      "sha256": "be76fa939499790e6f37bda21b8a02c2feaa64bab1edc83d510b10bebe9a90ab"
+    },
+    {
+      "path": "results/predecessor-replay.json",
+      "size_bytes": 435,
+      "sha256": "dcca118b98f2b83fff6dfc837dc8d1c74d9a2fb7f5619dbcae4cb659ffd6734a"
+    },
+    {
+      "path": "results/reader-query-results.json",
+      "size_bytes": 596522,
+      "sha256": "c1863855965e02d704ee74920b572a331f7fa2d786f1b24d154c96d138729f8a"
+    },
+    {
+      "path": "src/check_certificate.mjs",
+      "size_bytes": 2167,
+      "sha256": "17894b69ecdd69cead75ed26b76d48f01122bd73183731eeb6bd40a5121aa333"
+    },
+    {
+      "path": "src/check_queries.py",
+      "size_bytes": 3515,
+      "sha256": "042b355d06959c72bd0d8a0d3c4c56a8fe9639aa8d8365e6509f5a84f263ef1b"
+    },
+    {
+      "path": "src/sequence_library.py",
+      "size_bytes": 139019,
+      "sha256": "9e2a4cb2158d494370c7e9cdc70eaac09e294373546b2aab37a6d7c4558542e7"
+    },
+    {
+      "path": "src/sequence_union_queries.py",
+      "size_bytes": 2520,
+      "sha256": "2bb77ec635848a9c99725d5f5482498b6a6955fc32b6ea942f1edd98911d2c31"
+    },
+    {
+      "path": "src/sequence_workspace.py",
+      "size_bytes": 14816,
+      "sha256": "6a6c879fdbd9f53f5a1882118b0cc99e41981c5684992159498ce7708c511bc6"
+    },
+    {
+      "path": "src/verify_queries.mjs",
+      "size_bytes": 2040,
+      "sha256": "0e4e53019f22fd2b490718f484db489318fb4d1b0bee0c8fb00858249924e28d"
+    },
+    {
+      "path": "tests/check_sequence_union_certificate.mjs",
+      "size_bytes": 2167,
+      "sha256": "17894b69ecdd69cead75ed26b76d48f01122bd73183731eeb6bd40a5121aa333"
+    },
+    {
+      "path": "tests/test_query.mjs",
+      "size_bytes": 7462,
+      "sha256": "32855d0633939c0e7999fc7ba2ce49a6010d30d7d79ed6784b2a054437400317"
+    },
+    {
+      "path": "tests/test_query_browser.cjs",
+      "size_bytes": 10819,
+      "sha256": "eee8adb307422bec18bba6b48e0be4ecd72e128653b60635ef59490a7a5f3721"
+    },
+    {
+      "path": "verification/sequence-library/union-query-bigint-fixture.json",
+      "size_bytes": 1337,
+      "sha256": "e972d699c018bed4e760519197f459e1c44e383512ff1e293dd928cb7f9910e8"
+    },
+    {
+      "path": "website/assets/math-display.mjs",
+      "size_bytes": 21552,
+      "sha256": "bc065f48e86cd97b4347617411e6c027dc94ec4746d767354e524859748368cb"
+    },
+    {
+      "path": "website/assets/sequence-access-core.mjs",
+      "size_bytes": 4007,
+      "sha256": "5169d71aeb3e93cbd631bf01615753bc280e964874ef8911efe8d3447642876e"
+    },
+    {
+      "path": "website/assets/sequence-access-ui.mjs",
+      "size_bytes": 48847,
+      "sha256": "41ffb56cf0d31768034cc0d056ddb263ceb60d0c535237952a074093abd44a33"
+    },
+    {
+      "path": "website/assets/sequence-archive-inspector.mjs",
+      "size_bytes": 5128,
+      "sha256": "1e5c25e71b54e87116e6866dd244a4a7af386ca65a92983e60231a08ec2886f1"
+    },
+    {
+      "path": "website/assets/sequence-archive-search-core.mjs",
+      "size_bytes": 2601,
+      "sha256": "a5d18bc53394f71b7d9df91a0454c36ae9237d6c93f97acc0bccf26a69c105ec"
+    },
+    {
+      "path": "website/assets/sequence-archive-text-core.mjs",
+      "size_bytes": 5458,
+      "sha256": "56ee456ba26273c1df7ea31780fd83f89c781a05b045b9d571b90437a67e6c88"
+    },
+    {
+      "path": "website/assets/sequence-archive-text-ui.mjs",
+      "size_bytes": 5813,
+      "sha256": "2945fd699be942248e0111a28f27974530cf8a4f5c969644e096a472706b150d"
+    },
+    {
+      "path": "website/assets/sequence-formula-blocks.mjs",
+      "size_bytes": 1948,
+      "sha256": "7cb06b37daac664c84f2dbaa6fec5c5e7a14f8deca1810c495170134d84d75ec"
+    },
+    {
+      "path": "website/assets/sequence-four-lane-core.mjs",
+      "size_bytes": 12282,
+      "sha256": "a971c058f70c592f23af233d32fb3f7ea20cd50d31daa8596e7f5ecdd982fef5"
+    },
+    {
+      "path": "website/assets/sequence-math.mjs",
+      "size_bytes": 13419,
+      "sha256": "fd51397bfdc07961e6b02909e55f174b9f49f85a2f9f5250a4f23f21c54e7ceb"
+    },
+    {
+      "path": "website/assets/sequence-modular-transfer-core.mjs",
+      "size_bytes": 10789,
+      "sha256": "1a9a766459b9c68880861fae96c1bedeaff0b115460a0b8c48422ee8db4bea7c"
+    },
+    {
+      "path": "website/assets/sequence-rational-core.mjs",
+      "size_bytes": 3570,
+      "sha256": "a52302c2ecc033165004c7dc0c3daedec766983a5f66a801441e47b59219593a"
+    },
+    {
+      "path": "website/assets/sequence-reading-options.mjs",
+      "size_bytes": 1211,
+      "sha256": "e0b70d38eedc2acb5c9b6018902573759b43ce454d5f34fad547c31642d90f3a"
+    },
+    {
+      "path": "website/assets/sequence-union-certificate.mjs",
+      "size_bytes": 4540,
+      "sha256": "8ad71d4b62a700fce49b3b4f8b56ba1ab01ef28fa082b8994ba1dd86bb31d1fc"
+    },
+    {
+      "path": "website/assets/sequence-union-query-core.mjs",
+      "size_bytes": 5508,
+      "sha256": "7cf2fa03030c235f5e239ccaffe69227679aa169b7bee7db0a5661a9a042d430"
+    },
+    {
+      "path": "website/assets/sequence-union-query-worker.mjs",
+      "size_bytes": 257,
+      "sha256": "e0ba450010a53fa486f0a5473dd3b30458281ca6a7bc2372ddf43cb05a00f4db"
+    },
+    {
+      "path": "website/assets/sequence-workspace-core.mjs",
+      "size_bytes": 7030,
+      "sha256": "3c8fa3e3de56df9ad55300aa9b283b5a0b1d71d437371f6c776739785a458c6d"
+    }
+  ]
+}

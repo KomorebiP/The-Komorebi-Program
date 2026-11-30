@@ -48,6 +48,7 @@ jobs:
             /research/oeis-snapshot/
             /verification/sequence-library/hankel-compression/
             /verification/sequence-library/quadratic-orders/
+            /verification/sequence-library/union-query-bigint-fixture.json
             /monographs/special-functions/supporting-sources/projector-generated-special-functions-i-release/Projector_Generated_Special_Functions_I.tex
             /monographs/special-functions/supporting-sources/projector-generated-special-functions-ii-release/Projector_Generated_Special_Functions_II.tex
             /monographs/special-functions/supporting-sources/projector-generated-special-functions-iii-release/Projector_Generated_Special_Functions_III.tex
@@ -94,7 +95,8 @@ jobs:
           python -B tools/verify_sequence_quadratic_orders_bridge.py --output .sequence-checks/reports/quadratic-orders-bridge.json
           python -B -m unittest discover -s tools -p 'test_sequence_quadratic_orders.py' -v
           node --test tools/test_sequence_workspace_core.mjs tools/test_sequence_modular_transfer_core.mjs tools/test_sequence_four_lane_core.mjs
-          node --test tools/test_sequence_access_core.mjs tools/test_sequence_access_comparison.mjs tools/test_sequence_archive_search.mjs
+          node --test tools/test_sequence_formula_blocks.mjs
+          node --test tools/test_sequence_access_core.mjs tools/test_sequence_access_comparison.mjs tools/test_sequence_archive_search.mjs tools/test_sequence_union_query.mjs
           node --test tools/test_sequence_hankel_orders.mjs 2>&1 | tee .sequence-checks/reports/interior-order-core.log
           python -B -m unittest discover -s tools -p 'test_sequence_families.py' -v 2>&1 | tee .sequence-checks/reports/family-tests.log
           python -B -m unittest discover -s tools -p 'test_sequence_library.py' -v
@@ -147,6 +149,8 @@ jobs:
           node tools/test_sequence_usability_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/usability-browser 2>&1 | tee .sequence-checks/reports/usability-browser.log
           node tools/test_sequence_workspace_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/workspace-browser 2>&1 | tee .sequence-checks/reports/workspace-browser.log
           node tools/test_sequence_access_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/access-browser 2>&1 | tee .sequence-checks/reports/access-browser.log
+          node tools/test_sequence_reading_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/sequence-reading 2>&1 | tee .sequence-checks/reports/sequence-reading.log
+          node tools/test_sequence_union_query_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/union-query-browser 2>&1 | tee .sequence-checks/reports/union-query-browser.log
           node tools/test_sequence_archive_search_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/archive-search-browser 2>&1 | tee .sequence-checks/reports/archive-search-browser.log
           node tools/test_sequence_workspace_compat_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/workspace-compat-browser 2>&1 | tee .sequence-checks/reports/workspace-compat-browser.log
           node tools/test_sequence_overlap_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/overlap-browser 2>&1 | tee .sequence-checks/reports/overlap-browser.log

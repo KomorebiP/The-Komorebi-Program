@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "checks": [
+    "one task and unique controls",
+    "archived-name search selects exact model",
+    "selected model plots in same workspace",
+    "mod900 certificate outside rational causal branch",
+    "compact target browser",
+    "zero and finite support distinguish full from tail",
+    "fragment share restores selection and scope with clipboard denied",
+    "notebook includes context and rejects mismatched source hash before restoration",
+    "notebook JSON restores shared selection and connection endpoints",
+    "responsive 1280",
+    "responsive 390",
+    "responsive 320",
+    "static census and keyboard navigation"
+  ],
+  "pageErrors": []
+}

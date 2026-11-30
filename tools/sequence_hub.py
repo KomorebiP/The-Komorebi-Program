@@ -3,7 +3,7 @@ import hashlib,html,json,posixpath,re,shutil,zipfile
 from pathlib import Path
 EDITION='research/sequence-federation-2026-11-28'
 ARCHIVE='downloads/komorebi-sequence-library-federation-shub01.zip'
-SECTIONS=[('Find','library-search'),('Inspect','sh-model-panel'),('Connections','transfer-census'),('Tools & notebooks','sequence-tools'),('Proofs & sources','sequence-sources')]
+SECTIONS=[('Sequence','library-search'),('Formulas','sequence-formulas'),('Connections','transfer-census'),('Congruences','sequence-congruences'),('Tools','sequence-tools'),('Sources','sequence-sources')]
 e=lambda x:html.escape(str(x),quote=True)
 def render_source(text):
     """Preserve the source's headings, paragraphs and code without a dependency."""

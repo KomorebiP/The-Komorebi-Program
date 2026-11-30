@@ -1,0 +1,7 @@
+{
+  "record_id": "SUQ-01:rejected-mutated-modulus-mask",
+  "status": "PASS",
+  "expected_rejection": true,
+  "runner_status": "failed",
+  "reason": "One altered per-pair modular-admission mask rejected by independent incoming-incidence oracle; no success output created."
+}

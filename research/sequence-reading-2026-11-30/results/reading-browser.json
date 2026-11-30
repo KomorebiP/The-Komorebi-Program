@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "checks": [
+    "six clear views; tools are disabled on first visit",
+    "every stored formula expression and its source metadata are rendered consistently",
+    "generalized formulas retain their domain and primary source in the same reading view",
+    "sequence values and formulas live in separate views with one retained selection",
+    "math and original text, larger type and scrolling preferences persist",
+    "a real OEIS Start/End block keeps conditions, tables, authors and all 32 lines together",
+    "literal text and physical line provenance remain independently accessible",
+    "connections and congruences have distinct views and preserve the same endpoints without duplicate forms",
+    "tools can be enabled on demand and switched off without losing the selection",
+    "keyboard section navigation reveals the view and moves focus to its heading",
+    "unique control IDs and intact UTF-8 typography",
+    "all five primary views fit 1280px",
+    "all five primary views fit 390px",
+    "all five primary views fit 320px",
+    "no-JavaScript sections, source downloads and definitions remain readable"
+  ],
+  "pageErrors": []
+}

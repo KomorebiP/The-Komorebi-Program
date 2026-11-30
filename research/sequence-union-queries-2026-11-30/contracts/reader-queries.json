@@ -1,0 +1,40 @@
+{
+  "claim_id": "SUQ-01:reader-query-enumeration",
+  "mathematics": {
+    "assertion_tested": "Enumerate complete nonself target lists for 64 declared source labels and 3 union scopes, and all 16 modulus eligibility/admission flags plus rational/full/tail flags for 4096 declared pairs.",
+    "coefficient_domain": "Exact finite label-set predicates from pinned rational and modular class indexes",
+    "conventions": "Aligned local model indices, ordered label endpoints, no model deduplication; existential modular union reduces to primes 2/3/5/7; full and tail alternatives retain the causal-full branch.",
+    "inputs": [
+      "Frozen UWS indexes",
+      "Explicit deterministic query selection"
+    ],
+    "bounds": {
+      "sources": 64,
+      "targets_per_source": 41013,
+      "scopes": 3,
+      "pair_cases": 4096,
+      "wall_seconds": 180
+    },
+    "non_claims": [
+      "Not an all-pair software proof, source identity, new coverage admission or semantic transfer theorem."
+    ]
+  },
+  "execution_artifacts": [
+    "publication/tools/verify_sequence_union_queries.mjs",
+    "publication/website/assets/sequence-union-query-core.mjs",
+    "publication/research/sequence-workspace-2026-11-29/data/lane-index.json",
+    "publication/research/sequence-workspace-2026-11-29/data/modular-membership-index.json",
+    "workspaces/continuation_16_typed_union_queries/data/query-selection.json"
+  ],
+  "software": [
+    {
+      "name": "Node.js",
+      "version": "v24.22.3"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}
