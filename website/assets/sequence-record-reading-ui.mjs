@@ -1,0 +1,42 @@
+import {recordRelations} from './sequence-record-reading.mjs';
+import {mathLine} from './sequence-math.mjs';
+import {enhanceMath} from './math-display.mjs';
+import {formatNetworkMath} from './sequence-network-format.mjs';
+const node=(tag,text,parent)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;parent?.append(el);return el;};
+const kinds={riordan:'Generating-function transform',gauge:'Termwise relation',hyperedge:'Formula identity',quadratic:'Quadratic-channel relation'};
+const grades={conditional_exact_ogf_identity:'Formal identity conditional on the recorded generating functions.',all_index_formula_identity:'Algebraic identity of extracted formula expressions.',all_index_formula_identity_on_tail:'Algebraic identity on the stated nonsingular tail.',exact_quadratic_algebra:'Exact algebra for the stated quadratic-channel definitions.'};
+export function mountRecordReading(root,{library,network,select,openRelations}){
+ const $=id=>root.querySelector('#'+id);let request=0;
+ function windowText(window){$('uws-reading-terms').textContent=window?'Exact values from index '+window.offset+': '+window.terms.slice(0,12).join(', ')+(window.terms.length>12?' …':''):'Exact values are available in the record or its source when no stored window is supplied.';}
+ return {clear(){request++;$('uws-sequence-reader').hidden=true;$('uws-reader-relations-list').replaceChildren();$('uws-reader-summary').textContent='';root.dataset.recordReaderReady='false';},window:windowText,async render(record,window,isCurrent=()=>true){
+  const ticket=++request;$('uws-sequence-reader').hidden=false;windowText(window);const out=$('uws-reader-relations-list');out.replaceChildren();node('p','Loading recorded relationships…',out);
+  const rows=await library();if(ticket!==request||!isCurrent())return;
+  let data,error;try{data=await network();}catch(e){error=e;}
+  if(ticket!==request||!isCurrent())return;
+  const profile=recordRelations(record,rows,data),available=root.querySelectorAll('#uws-selected-formulas :is([data-stored-formula],[data-derived-formula],[data-related-expression])').length,names=new Map((data?.records||[]).map(r=>[r.id,r.name]));
+  $('uws-reader-summary').textContent=available+' displayed representations · '+(error?'relationship index unavailable':profile.edges.length+' recorded relationships')+'.';
+  out.replaceChildren();let shown=0;
+  function next(){
+   for(const edge of profile.edges.slice(shown,shown+6)){
+    const article=node('article');out.insertBefore(article,more);article.className='uws-relation';article.dataset.recordedRelation=edge.key;
+    node('h4',kinds[edge.kind]||edge.kind,article);const route=node('p',undefined,article);
+    for(const [i,id] of [...edge.inputs,edge.target].entries()){
+     if(i)node('span',i===edge.inputs.length?' → ':', ',route);
+     const a=node('a',id,route);a.title=names.get(id)||id;a.href='sequence-library.html?model='+encodeURIComponent(id);a.onclick=event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();if(isCurrent())select(id);};
+    }
+    const others=[...new Set([...edge.inputs,edge.target])].filter(id=>!profile.labels.includes(id));if(others.length)node('p',others.map(id=>names.get(id)||id).join(' · '),article);
+    const formatted=formatNetworkMath(edge),expression=formatted.specialized||formatted;article.append(mathLine(expression.plain,expression.tex,'uws-relation-expression'));
+    node('p',grades[edge.evidence]||edge.evidence,article);
+    const assumptions=node('details',undefined,article);node('summary','Domain, parameters and source',assumptions);node('p','Domain: '+edge.domain+'.',assumptions);node('p',edge.expression,assumptions);if(formatted.definition)assumptions.append(mathLine(formatted.definition.plain,formatted.definition.tex));if(formatted.help)node('p',formatted.help,assumptions);for(const [key,value] of formatted.parameters||[])node('p',key+' = '+value,assumptions);if(Object.keys(edge.index_maps||{}).length)node('p','Exact index maps: '+JSON.stringify(edge.index_maps),assumptions);node('p','Source receipt: '+edge.source_receipt+'; proof reference: '+edge.proof_ref,assumptions);
+    const b=node('button','Read relationship details',article);b.type='button';b.onclick=()=>{if(isCurrent())openRelations(profile.labels[0]||edge.target);};
+   }
+   shown=Math.min(shown+6,profile.edges.length);more.hidden=shown>=profile.edges.length;more.textContent='Show 6 more relationships ('+shown+' of '+profile.edges.length+')';enhanceMath(out);
+  }
+  const more=node('button','',out);more.type='button';more.onclick=next;
+  if(error){node('p','The relationship index could not load. Retry to read the recorded connections.',out);const retry=node('button','Retry relationships',out);retry.type='button';retry.onclick=()=>this.render(record,window,isCurrent);}
+  else if(!profile.edges.length)node('p','No direct relationship is recorded for this selection in the curated network. Its formulas and source records above remain available; the model-connection explorer covers additional constructions.',out);
+  next();out.append(more);
+  if(profile.labels.length){const b=node('button','Explore further connections for '+profile.labels[0],out);b.type='button';b.onclick=()=>{if(isCurrent())openRelations(profile.labels[0]);};}
+  root.dataset.recordReaderReady='true';
+ }};
+}
