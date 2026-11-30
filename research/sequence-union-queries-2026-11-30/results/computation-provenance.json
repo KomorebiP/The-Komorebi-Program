@@ -1,0 +1,709 @@
+{
+  "record_id": "SUQ-01:public-provenance-summary",
+  "runs": [
+    {
+      "record_id": "SUQ-01:predecessor-replay",
+      "local_manifest": "workspaces/continuation_16_typed_union_queries/results/predecessor-run/manifest.json",
+      "manifest_sha256": "bb8e8d12457bd653f189adf81c70d55e40e7638bcd3c62fef3b86ad44ca6ee52",
+      "run": {
+        "started_at": "2026-11-30T14:44:10.503196+00:00",
+        "runtime_seconds": 27.766,
+        "exit_status": 0,
+        "status": "completed",
+        "timeout_seconds": 180.0,
+        "max_output_bytes": 1048576,
+        "resource_limits": {
+          "memory_bytes": null,
+          "cpu_seconds": null,
+          "max_cores": null,
+          "max_threads": null
+        },
+        "missing_results": [],
+        "invalid_results": []
+      },
+      "software": [
+        {
+          "name": "runner-python",
+          "version": "3.12.14"
+        },
+        {
+          "name": "Python",
+          "version": "3.12.14"
+        }
+      ],
+      "repository_observation": {
+        "commit": "unavailable",
+        "dirty": true
+      },
+      "input_artifacts": [
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/.gitattributes",
+          "sha256": "06ba2d5db36c4f5334da5d4234d3a5034b1d926b17d2c517cd134ce4d9ce5235",
+          "sha256_after": "06ba2d5db36c4f5334da5d4234d3a5034b1d926b17d2c517cd134ce4d9ce5235"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/GAPS.md",
+          "sha256": "d06767ebc73fb2a4ae7c63c73146c3a5a7a59d143ebaf3ed86810ba62e7dd101",
+          "sha256_after": "d06767ebc73fb2a4ae7c63c73146c3a5a7a59d143ebaf3ed86810ba62e7dd101"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/HANDOFF.md",
+          "sha256": "dbfa38b86d85af3ac65b4c2052e95d1490801dfdbed5f916324a2a14463f5cb4",
+          "sha256_after": "dbfa38b86d85af3ac65b4c2052e95d1490801dfdbed5f916324a2a14463f5cb4"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/INPUT_SHA256.json",
+          "sha256": "4b42223fb02efd62f50a59bbb54612c424c370e876c15d1b8549947caa3bd7af",
+          "sha256_after": "4b42223fb02efd62f50a59bbb54612c424c370e876c15d1b8549947caa3bd7af"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/MANIFEST_SHA256.json",
+          "sha256": "fb08bcf5065f392677f88873689b48da4c5c63e4e5a7fcec18ba4a64eabfde17",
+          "sha256_after": "fb08bcf5065f392677f88873689b48da4c5c63e4e5a7fcec18ba4a64eabfde17"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/PROOFS.md",
+          "sha256": "642a6ba8c52d6103d90cc521e3a35b1c4ceaecce37af941752bd12d1e9628cfe",
+          "sha256_after": "642a6ba8c52d6103d90cc521e3a35b1c4ceaecce37af941752bd12d1e9628cfe"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/PROOFS_TAIL.md",
+          "sha256": "1ae477178af43a634aa2fd350419a2544266f3476afcc57898e6b351c563341c",
+          "sha256_after": "1ae477178af43a634aa2fd350419a2544266f3476afcc57898e6b351c563341c"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/PUBLICATION_REDACTIONS.json",
+          "sha256": "b2e696a91b7396c50ae6c5dd807a8506b70681666d8b91ddb63268043e912eb8",
+          "sha256_after": "b2e696a91b7396c50ae6c5dd807a8506b70681666d8b91ddb63268043e912eb8"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/README.md",
+          "sha256": "747e3c6954522809fee949fe7e43ead99571398df92cee4026660f41f95d419e",
+          "sha256_after": "747e3c6954522809fee949fe7e43ead99571398df92cee4026660f41f95d419e"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/STATUS.json",
+          "sha256": "2b8e81e6dde99b40a1c5087afa3e074d823d69411282be7a44866f81c9eae641",
+          "sha256_after": "2b8e81e6dde99b40a1c5087afa3e074d823d69411282be7a44866f81c9eae641"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/data/contract-tail-pilot.json",
+          "sha256": "c84fba0ce8ae2940bfad55ac3d7a876894d805a6e5ed3eec3b0a515f909f2d2a",
+          "sha256_after": "c84fba0ce8ae2940bfad55ac3d7a876894d805a6e5ed3eec3b0a515f909f2d2a"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/data/contract-union-check.json",
+          "sha256": "048458ab375dbc1a7af13d4ea1e3e73b116f1051ed5b7fe3738271426e2ec7ff",
+          "sha256_after": "048458ab375dbc1a7af13d4ea1e3e73b116f1051ed5b7fe3738271426e2ec7ff"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/data/contract-union-count.json",
+          "sha256": "8116e706060d7b3e85584337ee7b582684154dc565ddedb5409e88f675702f0b",
+          "sha256_after": "8116e706060d7b3e85584337ee7b582684154dc565ddedb5409e88f675702f0b"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/data/global-counts.json",
+          "sha256": "09b6e1138101a7316ca569aa211dada4d579f98765d910ee16182aafad6822e6",
+          "sha256_after": "09b6e1138101a7316ca569aa211dada4d579f98765d910ee16182aafad6822e6"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/data/tail-pairs.json",
+          "sha256": "373a7b6cdf33d2293d0f40d247ce570253f2bd314a17d4925900ecb1d6ff87bc",
+          "sha256_after": "373a7b6cdf33d2293d0f40d247ce570253f2bd314a17d4925900ecb1d6ff87bc"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/inputs/lane-index.json",
+          "sha256": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7",
+          "sha256_after": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/inputs/modular-membership-index.json",
+          "sha256": "698f95338382fef1c9f5682f9d3b2ba5f8478f8c66b083aca95051f79ce503d5",
+          "sha256_after": "698f95338382fef1c9f5682f9d3b2ba5f8478f8c66b083aca95051f79ce503d5"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/inputs/rational-models.jsonl.gz",
+          "sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+          "sha256_after": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/inputs/sov01-proofs.md",
+          "sha256": "61f7df1d4bed5efe16d3340c9235ce274725a0e0ea4a54a5a0e2eb8f84c6b1e9",
+          "sha256_after": "61f7df1d4bed5efe16d3340c9235ce274725a0e0ea4a54a5a0e2eb8f84c6b1e9"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/inputs/sov01-scope-overlaps.json",
+          "sha256": "5779f7e1c90b71af78a4b44f309c5fe67ff0145a360280e8d7f06a285dbdc821",
+          "sha256_after": "5779f7e1c90b71af78a4b44f309c5fe67ff0145a360280e8d7f06a285dbdc821"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/inputs/sov01-status.json",
+          "sha256": "c395b039ecad58726a7a914ecc357dce4e356b5ba0deeb040a81d72cfb539b9e",
+          "sha256_after": "c395b039ecad58726a7a914ecc357dce4e356b5ba0deeb040a81d72cfb539b9e"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/results/tail-independent-review.json",
+          "sha256": "5cf695320cbdc7a143ad3487f3ca6f7218def495982daf7f48297733cbe5b1a2",
+          "sha256_after": "5cf695320cbdc7a143ad3487f3ca6f7218def495982daf7f48297733cbe5b1a2"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/results/tail-review.json",
+          "sha256": "8aa1f643f6b78646200f5b29b5260f69e6a4b5f69df13af73baf6d3a7b215d62",
+          "sha256_after": "8aa1f643f6b78646200f5b29b5260f69e6a4b5f69df13af73baf6d3a7b215d62"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/results/union-review.json",
+          "sha256": "4145aa9f92545e00eb8cb0e952c0f4cd51cf782d88d4aa6fb4c7c9cb79bbd622",
+          "sha256_after": "4145aa9f92545e00eb8cb0e952c0f4cd51cf782d88d4aa6fb4c7c9cb79bbd622"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/src/check_tail.py",
+          "sha256": "11247b76b02d9f8457e39a01baf69117ea806f63d872943b6bb62bac5428fc38",
+          "sha256_after": "11247b76b02d9f8457e39a01baf69117ea806f63d872943b6bb62bac5428fc38"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/src/check_union.py",
+          "sha256": "4bbb40a2936b0d126f2fc4d29c7d5049625078852e2c71c71609ac672680b46e",
+          "sha256_after": "4bbb40a2936b0d126f2fc4d29c7d5049625078852e2c71c71609ac672680b46e"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/src/construct_tail.py",
+          "sha256": "de9e74b3fdc6b9ca5d354a519785bac5ed4c8867882977a1ff72b74bbdec6464",
+          "sha256_after": "de9e74b3fdc6b9ca5d354a519785bac5ed4c8867882977a1ff72b74bbdec6464"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/src/full_checker.py",
+          "sha256": "d8c061c52f1725b351cd675e938d6f1b2e877e2c5b1c7a4d8f36fc2cfc27ed71",
+          "sha256_after": "d8c061c52f1725b351cd675e938d6f1b2e877e2c5b1c7a4d8f36fc2cfc27ed71"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/src/full_construct.py",
+          "sha256": "65016f01539f3d86d64113f0d6bf9f3f20ee68fca208f678c0ff18c1f433373a",
+          "sha256_after": "65016f01539f3d86d64113f0d6bf9f3f20ee68fca208f678c0ff18c1f433373a"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/src/replay_packet.py",
+          "sha256": "1b644d9285e649b81216112edcc635e7e90c35f37aca8b81cc229acb7f595f1c",
+          "sha256_after": "1b644d9285e649b81216112edcc635e7e90c35f37aca8b81cc229acb7f595f1c"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/src/run_tail_pilot.py",
+          "sha256": "7f755249ce734fa5db7e858a4918ffac09e79ce301349761affa456437f7231a",
+          "sha256_after": "7f755249ce734fa5db7e858a4918ffac09e79ce301349761affa456437f7231a"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/src/union.py",
+          "sha256": "a1f5098d8b0c48bf2468ca10ab558198fc4e8b59da1a09bdd28b4653e32b2153",
+          "sha256_after": "a1f5098d8b0c48bf2468ca10ab558198fc4e8b59da1a09bdd28b4653e32b2153"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/tests/test_tail.py",
+          "sha256": "3202cb703224ef56b46b370c35fc1548a722476cf77738fbc403558a062ccaae",
+          "sha256_after": "3202cb703224ef56b46b370c35fc1548a722476cf77738fbc403558a062ccaae"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/tests/test_union_checker.py",
+          "sha256": "ad1fb0ca75e12e4237a1622f4d69070e42cc1be7fcf8178b5ce20f2b262f554e",
+          "sha256_after": "ad1fb0ca75e12e4237a1622f4d69070e42cc1be7fcf8178b5ce20f2b262f554e"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/tests/test_union_producer.py",
+          "sha256": "94c48a488e9e05ebd0f4deae05e413fd92d681b8f02e12be81af104475c9101d",
+          "sha256_after": "94c48a488e9e05ebd0f4deae05e413fd92d681b8f02e12be81af104475c9101d"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/tools/sequence_union_tail.py",
+          "sha256": "ea089dbd30397163f729a3c5f56557b9779055f300a9c05d7c7e0cbdfe134e21",
+          "sha256_after": "ea089dbd30397163f729a3c5f56557b9779055f300a9c05d7c7e0cbdfe134e21"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/data/certificates/A000004-A000007.json",
+          "sha256": "d77ec753be7dfb18721f97aa34bd3bbc1ac583ffe435c920917e0fb92058ee51",
+          "sha256_after": "d77ec753be7dfb18721f97aa34bd3bbc1ac583ffe435c920917e0fb92058ee51"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/data/certificates/A000004-A020821.json",
+          "sha256": "6b578dc6d2cb5107d1182e92396e51f6b82d3b91bf7ba0e836c9bc5a5dd60e24",
+          "sha256_after": "6b578dc6d2cb5107d1182e92396e51f6b82d3b91bf7ba0e836c9bc5a5dd60e24"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/data/certificates/A000004-A021036.json",
+          "sha256": "51d6015f3449dab9439959f1f53331aa9451e568f7e5b2fdd1602e2bd397de18",
+          "sha256_after": "51d6015f3449dab9439959f1f53331aa9451e568f7e5b2fdd1602e2bd397de18"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/data/certificates/A000035-A000338.json",
+          "sha256": "98a5d648d68f82f557f52c2241f7cd2064319caf16b554df430fba1112605f53",
+          "sha256_after": "98a5d648d68f82f557f52c2241f7cd2064319caf16b554df430fba1112605f53"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/data/certificates/A000035-A000655.json",
+          "sha256": "929955554cf8f5579d7daad6385457ccd9846b4371a6026a8a46071e877baa2b",
+          "sha256_after": "929955554cf8f5579d7daad6385457ccd9846b4371a6026a8a46071e877baa2b"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/data/certificates/A000045-A006355.json",
+          "sha256": "0f35956f96cbb5f5b18ca6085d47a1a14fdc63942ea89df63d437cd307ac2382",
+          "sha256_after": "0f35956f96cbb5f5b18ca6085d47a1a14fdc63942ea89df63d437cd307ac2382"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/data/certificates/A000045-A054886.json",
+          "sha256": "5095fcb04453ad57420251b9c2a26b9e868a4e71277488fa87a77e411f8af3c7",
+          "sha256_after": "5095fcb04453ad57420251b9c2a26b9e868a4e71277488fa87a77e411f8af3c7"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/data/certificates/A000073-A135491.json",
+          "sha256": "bfaedf4451e81ec7c2b41b307984a155cc1c054dc22d7c4c02ede4d5b19d10b4",
+          "sha256_after": "bfaedf4451e81ec7c2b41b307984a155cc1c054dc22d7c4c02ede4d5b19d10b4"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/data/certificates/A000078-A135492.json",
+          "sha256": "0801e56cb75603122f414392b0fbf6e313e41b60bdbe8f1fc53f61feb01094bb",
+          "sha256_after": "0801e56cb75603122f414392b0fbf6e313e41b60bdbe8f1fc53f61feb01094bb"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/data/certificates/A063524-A089012.json",
+          "sha256": "7d5bb597b451ae22434418649e8c060be12e1888848bbf061ff81c113ac88c72",
+          "sha256_after": "7d5bb597b451ae22434418649e8c060be12e1888848bbf061ff81c113ac88c72"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/data/formulas/README.md",
+          "sha256": "3f4cecf5af7b3726605bc189620a019dac4da7c4cae6a0112943558ce277273d",
+          "sha256_after": "3f4cecf5af7b3726605bc189620a019dac4da7c4cae6a0112943558ce277273d"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/data/obstructions/bounded-unavailable.json",
+          "sha256": "9804de58ac666ee22983fa45a32bea0ea0a950a6bc24f02851ee4fe105081c58",
+          "sha256_after": "9804de58ac666ee22983fa45a32bea0ea0a950a6bc24f02851ee4fe105081c58"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/data/specialized/README.md",
+          "sha256": "5588b134a0da344f77473bd17bc213ac6d0d3a2c3e05f271b59d2fb721b9ec1c",
+          "sha256_after": "5588b134a0da344f77473bd17bc213ac6d0d3a2c3e05f271b59d2fb721b9ec1c"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/data/transfers/tail-records.json",
+          "sha256": "bb0d7a3807422a501c24d836a35cad82be02e4325feacd03fca9cc2592e09791",
+          "sha256_after": "bb0d7a3807422a501c24d836a35cad82be02e4325feacd03fca9cc2592e09791"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/results/tail-pilot-v1/manifest.json",
+          "sha256": "10127013911621fd9c41780334fa0d6612664518281e1041ce16441f382876e6",
+          "sha256_after": "10127013911621fd9c41780334fa0d6612664518281e1041ce16441f382876e6"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/results/tail-pilot-v1/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/results/tail-pilot-v1/stdout.txt",
+          "sha256": "2a077e7fbd5df2dcc24e72d54bdf421a8f1327be351083958883f2004e1ef94c",
+          "sha256_after": "2a077e7fbd5df2dcc24e72d54bdf421a8f1327be351083958883f2004e1ef94c"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/results/tail-pilot-v1/table.json",
+          "sha256": "2ac2eb1863568733dde22aff855fe9653f47b795f18cbadfee5baef22ac831d4",
+          "sha256_after": "2ac2eb1863568733dde22aff855fe9653f47b795f18cbadfee5baef22ac831d4"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/results/union-check-v1/manifest.json",
+          "sha256": "28a4c85535ecdc6e400e45ea6c69a9afc4acfdb9e9fb144643051eb1393b2e4d",
+          "sha256_after": "28a4c85535ecdc6e400e45ea6c69a9afc4acfdb9e9fb144643051eb1393b2e4d"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/results/union-check-v1/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/results/union-check-v1/stdout.txt",
+          "sha256": "0aa76bd6e6ffd43cc3eca6c47fd39fd19db3a204f6dc3de37559eeb85e8608d7",
+          "sha256_after": "0aa76bd6e6ffd43cc3eca6c47fd39fd19db3a204f6dc3de37559eeb85e8608d7"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/results/union-check-v1/table.json",
+          "sha256": "67720e97c7bf0dc79ffd94e38c4501ab48382eb702acd74746ac94625df6b84e",
+          "sha256_after": "67720e97c7bf0dc79ffd94e38c4501ab48382eb702acd74746ac94625df6b84e"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/results/union-count-v1/manifest.json",
+          "sha256": "7dca3fccf3ab87d9c8877cce09947c4af825c2668ab58d3619050a207f2cd3ae",
+          "sha256_after": "7dca3fccf3ab87d9c8877cce09947c4af825c2668ab58d3619050a207f2cd3ae"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/results/union-count-v1/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/results/union-count-v1/stdout.txt",
+          "sha256": "5f90ce9c77a3d945856e2ba7f0b9cbff901de675a6d6697e39472079bbda3322",
+          "sha256_after": "5f90ce9c77a3d945856e2ba7f0b9cbff901de675a6d6697e39472079bbda3322"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/results/union-count-v1/table.json",
+          "sha256": "09b6e1138101a7316ca569aa211dada4d579f98765d910ee16182aafad6822e6",
+          "sha256_after": "09b6e1138101a7316ca569aa211dada4d579f98765d910ee16182aafad6822e6"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/website/assets/sequence-union-tail-ui.mjs",
+          "sha256": "361d13bb0dffae3c63faadb662efdd583b048d97942b242667b0fcf63788671d",
+          "sha256_after": "361d13bb0dffae3c63faadb662efdd583b048d97942b242667b0fcf63788671d"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "workspaces/continuation_16_typed_union_queries/results/predecessor-run/stdout.txt",
+          "sha256": "85734e85a06f2717d1682007ed8907c1bd77a61c16ee1c2840e75298a319aba5",
+          "kind": "log"
+        },
+        {
+          "path": "workspaces/continuation_16_typed_union_queries/results/predecessor-run/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "log"
+        },
+        {
+          "path": "workspaces/continuation_16_typed_union_queries/results/predecessor-run/replay.json",
+          "sha256": "dcca118b98f2b83fff6dfc837dc8d1c74d9a2fb7f5619dbcae4cb659ffd6734a",
+          "kind": "result"
+        }
+      ],
+      "mathematics": {
+        "assertion_tested": "Reproduce the SUT-01 independent complete-cohort modular/typed union counts and selected tail certificate replay using the published packet command.",
+        "coefficient_domain": "Exact integer set bitsets; Q[x] identities; declared Z/mZ scopes",
+        "conventions": "41,013 archived aligned-local model labels; ordered nonself counts; ineligible modular endpoint presentations absent; tail alternative retains causal full branch.",
+        "inputs": [
+          "Frozen SUT-01 packet and its pinned predecessor indexes/models"
+        ],
+        "bounds": {
+          "labels": 41013,
+          "moduli": 16,
+          "tail_certificates": 10,
+          "wall_seconds": 180
+        },
+        "non_claims": [
+          "No new OEIS source identity, coverage, operator grammar or universal theorem."
+        ]
+      },
+      "public_format": "Explicit summary, not a replacement v2 manifest. Raw command/interpreter and hardware records remain local."
+    },
+    {
+      "record_id": "SUQ-01:reader-query-enumeration",
+      "local_manifest": "recovery/SUQ01_QUERY_RUN/manifest.json",
+      "manifest_sha256": "23882fe33c0ecf5aebc77975bb754d57d333ff2d746c5b2945613c375796c0c6",
+      "run": {
+        "started_at": "2026-11-30T14:56:58.788226+00:00",
+        "runtime_seconds": 1.172,
+        "exit_status": 0,
+        "status": "completed",
+        "timeout_seconds": 180.0,
+        "max_output_bytes": 1048576,
+        "resource_limits": {
+          "memory_bytes": null,
+          "cpu_seconds": null,
+          "max_cores": null,
+          "max_threads": null
+        },
+        "missing_results": [],
+        "invalid_results": []
+      },
+      "software": [
+        {
+          "name": "runner-python",
+          "version": "3.12.14"
+        },
+        {
+          "name": "Node.js",
+          "version": "v24.22.3"
+        }
+      ],
+      "repository_observation": {
+        "commit": "unavailable",
+        "dirty": true
+      },
+      "input_artifacts": [
+        {
+          "path": "publication/tools/verify_sequence_union_queries.mjs",
+          "sha256": "0e4e53019f22fd2b490718f484db489318fb4d1b0bee0c8fb00858249924e28d",
+          "sha256_after": "0e4e53019f22fd2b490718f484db489318fb4d1b0bee0c8fb00858249924e28d"
+        },
+        {
+          "path": "publication/website/assets/sequence-union-query-core.mjs",
+          "sha256": "7cf2fa03030c235f5e239ccaffe69227679aa169b7bee7db0a5661a9a042d430",
+          "sha256_after": "7cf2fa03030c235f5e239ccaffe69227679aa169b7bee7db0a5661a9a042d430"
+        },
+        {
+          "path": "publication/research/sequence-workspace-2026-11-29/data/lane-index.json",
+          "sha256": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7",
+          "sha256_after": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7"
+        },
+        {
+          "path": "publication/research/sequence-workspace-2026-11-29/data/modular-membership-index.json",
+          "sha256": "698f95338382fef1c9f5682f9d3b2ba5f8478f8c66b083aca95051f79ce503d5",
+          "sha256_after": "698f95338382fef1c9f5682f9d3b2ba5f8478f8c66b083aca95051f79ce503d5"
+        },
+        {
+          "path": "workspaces/continuation_16_typed_union_queries/data/query-selection.json",
+          "sha256": "ff274ac0800305d64a0c04ad612fb6f5f054440f3ef14650a80cfda55b47cdd2",
+          "sha256_after": "ff274ac0800305d64a0c04ad612fb6f5f054440f3ef14650a80cfda55b47cdd2"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "recovery/SUQ01_QUERY_RUN/stdout.txt",
+          "sha256": "0033c852d45385d392e4f2e7fc403744a2deda11fbacb1d45eec1c72a1b9a337",
+          "kind": "log"
+        },
+        {
+          "path": "recovery/SUQ01_QUERY_RUN/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "log"
+        },
+        {
+          "path": "recovery/SUQ01_QUERY_RUN/reader.json",
+          "sha256": "c1863855965e02d704ee74920b572a331f7fa2d786f1b24d154c96d138729f8a",
+          "kind": "result"
+        }
+      ],
+      "mathematics": {
+        "assertion_tested": "Enumerate complete nonself target lists for 64 declared source labels and 3 union scopes, and all 16 modulus eligibility/admission flags plus rational/full/tail flags for 4096 declared pairs.",
+        "coefficient_domain": "Exact finite label-set predicates from pinned rational and modular class indexes",
+        "conventions": "Aligned local model indices, ordered label endpoints, no model deduplication; existential modular union reduces to primes 2/3/5/7; full and tail alternatives retain the causal-full branch.",
+        "inputs": [
+          "Frozen UWS indexes",
+          "Explicit deterministic query selection"
+        ],
+        "bounds": {
+          "sources": 64,
+          "targets_per_source": 41013,
+          "scopes": 3,
+          "pair_cases": 4096,
+          "wall_seconds": 180
+        },
+        "non_claims": [
+          "Not an all-pair software proof, source identity, new coverage admission or semantic transfer theorem."
+        ]
+      },
+      "public_format": "Explicit summary, not a replacement v2 manifest. Raw command/interpreter and hardware records remain local."
+    },
+    {
+      "record_id": "SUQ-01:independent-query-oracle:portable-v2",
+      "local_manifest": "recovery/SUQ01_INDEPENDENT_RUN_V2/manifest.json",
+      "manifest_sha256": "502cc037a844e68927b593b7685eb6db06d419db828bfd61227e4951e6f19648",
+      "run": {
+        "started_at": "2026-11-30T15:09:21.663106+00:00",
+        "runtime_seconds": 15.813,
+        "exit_status": 0,
+        "status": "completed",
+        "timeout_seconds": 180.0,
+        "max_output_bytes": 1048576,
+        "resource_limits": {
+          "memory_bytes": null,
+          "cpu_seconds": null,
+          "max_cores": null,
+          "max_threads": null
+        },
+        "missing_results": [],
+        "invalid_results": []
+      },
+      "software": [
+        {
+          "name": "runner-python",
+          "version": "3.12.14"
+        },
+        {
+          "name": "Python",
+          "version": "3.12.14"
+        }
+      ],
+      "repository_observation": {
+        "commit": "unavailable",
+        "dirty": true
+      },
+      "input_artifacts": [
+        {
+          "path": "workspaces/continuation_16_typed_union_queries/src/check_queries.py",
+          "sha256": "042b355d06959c72bd0d8a0d3c4c56a8fe9639aa8d8365e6509f5a84f263ef1b",
+          "sha256_after": "042b355d06959c72bd0d8a0d3c4c56a8fe9639aa8d8365e6509f5a84f263ef1b"
+        },
+        {
+          "path": "workspaces/continuation_16_typed_union_queries/data/query-selection.json",
+          "sha256": "ff274ac0800305d64a0c04ad612fb6f5f054440f3ef14650a80cfda55b47cdd2",
+          "sha256_after": "ff274ac0800305d64a0c04ad612fb6f5f054440f3ef14650a80cfda55b47cdd2"
+        },
+        {
+          "path": "recovery/SUQ01_QUERY_RUN/reader.json",
+          "sha256": "c1863855965e02d704ee74920b572a331f7fa2d786f1b24d154c96d138729f8a",
+          "sha256_after": "c1863855965e02d704ee74920b572a331f7fa2d786f1b24d154c96d138729f8a"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/src/check_union.py",
+          "sha256": "4bbb40a2936b0d126f2fc4d29c7d5049625078852e2c71c71609ac672680b46e",
+          "sha256_after": "4bbb40a2936b0d126f2fc4d29c7d5049625078852e2c71c71609ac672680b46e"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/inputs/lane-index.json",
+          "sha256": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7",
+          "sha256_after": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/inputs/modular-membership-index.json",
+          "sha256": "698f95338382fef1c9f5682f9d3b2ba5f8478f8c66b083aca95051f79ce503d5",
+          "sha256_after": "698f95338382fef1c9f5682f9d3b2ba5f8478f8c66b083aca95051f79ce503d5"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/inputs/sov01-scope-overlaps.json",
+          "sha256": "5779f7e1c90b71af78a4b44f309c5fe67ff0145a360280e8d7f06a285dbdc821",
+          "sha256_after": "5779f7e1c90b71af78a4b44f309c5fe67ff0145a360280e8d7f06a285dbdc821"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "recovery/SUQ01_INDEPENDENT_RUN_V2/stdout.txt",
+          "sha256": "f4c1147d93790d68045c5d26bca2b93d44372bc52548bcdd72051e90bd4283ee",
+          "kind": "log"
+        },
+        {
+          "path": "recovery/SUQ01_INDEPENDENT_RUN_V2/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "log"
+        },
+        {
+          "path": "recovery/SUQ01_INDEPENDENT_RUN_V2/comparison.json",
+          "sha256": "6d07574a81bcc03504305155e66bf627b05ac726fe27da6eb426e9e9f3d69179",
+          "kind": "result"
+        }
+      ],
+      "mathematics": {
+        "assertion_tested": "Compare 192 complete ordered target-list hashes/counts and 4096 full pair classifications against independently transposed incoming source-incidence relations.",
+        "coefficient_domain": "Exact integer bitsets and finite labelled endpoint predicates",
+        "conventions": "Same pinned 41,013 model-label cohort. Full and tail alternatives, existential modular scope, presentation eligibility, and omitted self targets are explicit.",
+        "inputs": [
+          "Frozen independent SUT checker and its three hash-bound inputs",
+          "Explicit query selection",
+          "Observed browser-predicate enumeration"
+        ],
+        "bounds": {
+          "sources": 64,
+          "target_population": 41013,
+          "target_sets": 192,
+          "pair_cases": 4096,
+          "wall_seconds": 180
+        },
+        "non_claims": [
+          "Not all source rows or all endpoint pairs of the new software; no new coverage or source identity."
+        ]
+      },
+      "public_format": "Explicit summary, not a replacement v2 manifest. Raw command/interpreter and hardware records remain local."
+    },
+    {
+      "record_id": "SUQ-01:rejected-query-mutation:portable-v2",
+      "local_manifest": "recovery/SUQ01_MUTATION_RUN_V2/manifest.json",
+      "manifest_sha256": "e7be873e1b332668e3c0634d7e3c1e2248e4de7e1d6ae16d047d041b9ac7cbed",
+      "run": {
+        "started_at": "2026-11-30T15:09:37.892495+00:00",
+        "runtime_seconds": 15.422,
+        "exit_status": 1,
+        "status": "failed",
+        "timeout_seconds": 180.0,
+        "max_output_bytes": 1048576,
+        "resource_limits": {
+          "memory_bytes": null,
+          "cpu_seconds": null,
+          "max_cores": null,
+          "max_threads": null
+        },
+        "missing_results": [
+          "recovery/SUQ01_MUTATION_RUN_V2/false-success.json"
+        ],
+        "invalid_results": []
+      },
+      "software": [
+        {
+          "name": "runner-python",
+          "version": "3.12.14"
+        },
+        {
+          "name": "Python",
+          "version": "3.12.14"
+        }
+      ],
+      "repository_observation": {
+        "commit": "unavailable",
+        "dirty": true
+      },
+      "input_artifacts": [
+        {
+          "path": "workspaces/continuation_16_typed_union_queries/src/check_queries.py",
+          "sha256": "042b355d06959c72bd0d8a0d3c4c56a8fe9639aa8d8365e6509f5a84f263ef1b",
+          "sha256_after": "042b355d06959c72bd0d8a0d3c4c56a8fe9639aa8d8365e6509f5a84f263ef1b"
+        },
+        {
+          "path": "workspaces/continuation_16_typed_union_queries/data/query-selection.json",
+          "sha256": "ff274ac0800305d64a0c04ad612fb6f5f054440f3ef14650a80cfda55b47cdd2",
+          "sha256_after": "ff274ac0800305d64a0c04ad612fb6f5f054440f3ef14650a80cfda55b47cdd2"
+        },
+        {
+          "path": "recovery/SUQ01_MUTATED_READER.json",
+          "sha256": "376154476d4bec590ab54c1190491ff24839f95e9b38440ef2f03a433b22f5ac",
+          "sha256_after": "376154476d4bec590ab54c1190491ff24839f95e9b38440ef2f03a433b22f5ac"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/src/check_union.py",
+          "sha256": "4bbb40a2936b0d126f2fc4d29c7d5049625078852e2c71c71609ac672680b46e",
+          "sha256_after": "4bbb40a2936b0d126f2fc4d29c7d5049625078852e2c71c71609ac672680b46e"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/inputs/lane-index.json",
+          "sha256": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7",
+          "sha256_after": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/inputs/modular-membership-index.json",
+          "sha256": "698f95338382fef1c9f5682f9d3b2ba5f8478f8c66b083aca95051f79ce503d5",
+          "sha256_after": "698f95338382fef1c9f5682f9d3b2ba5f8478f8c66b083aca95051f79ce503d5"
+        },
+        {
+          "path": "publication/research/sequence-union-tail-2026-11-30/inputs/sov01-scope-overlaps.json",
+          "sha256": "5779f7e1c90b71af78a4b44f309c5fe67ff0145a360280e8d7f06a285dbdc821",
+          "sha256_after": "5779f7e1c90b71af78a4b44f309c5fe67ff0145a360280e8d7f06a285dbdc821"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "recovery/SUQ01_MUTATION_RUN_V2/stdout.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kind": "log"
+        },
+        {
+          "path": "recovery/SUQ01_MUTATION_RUN_V2/stderr.txt",
+          "sha256": "b359b7a0ed80cff29e67c5eff9b4741488a044167cf79d58ca38b9a25e98b991",
+          "kind": "log"
+        }
+      ],
+      "mathematics": {
+        "assertion_tested": "The independent oracle must reject an altered first-pair modular membership bitmask.",
+        "coefficient_domain": "Exact integer bitsets and finite labelled endpoint predicates",
+        "conventions": "Same pinned 41,013 model-label cohort. Full and tail alternatives, existential modular scope, presentation eligibility, and omitted self targets are explicit.",
+        "inputs": [
+          "Frozen independent SUT checker and its three hash-bound inputs",
+          "Explicit query selection",
+          "Observed browser-predicate enumeration"
+        ],
+        "bounds": {
+          "sources": 64,
+          "target_population": 41013,
+          "target_sets": 192,
+          "pair_cases": 4096,
+          "wall_seconds": 180
+        },
+        "non_claims": [
+          "Not all source rows or all endpoint pairs of the new software; no new coverage or source identity."
+        ]
+      },
+      "public_format": "Explicit summary, not a replacement v2 manifest. Raw command/interpreter and hardware records remain local."
+    }
+  ],
+  "explanation": "Raw v2 manifests are preserved locally and validated. Interpreter paths and host metadata are omitted from this public summary; no mathematical values, bounds, hashes or outcomes are changed. Root federation is not a Git checkout, so runner Git commit is unavailable; source bytes are independently hash-pinned."
+}

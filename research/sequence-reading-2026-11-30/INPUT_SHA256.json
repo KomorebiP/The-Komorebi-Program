@@ -1,0 +1,86 @@
+{
+  "record_id": "SRD-01:inputs",
+  "base_revision": "64e84dc2bc3412ed4dde08d1d242adb0c9f89551",
+  "files": [
+    {
+      "path": "research/sequence-access-2026-11-30/data/archive/manifest.json",
+      "bytes": 19473,
+      "sha256": "1ca94332704e5797ac20a66fd5dffc928b9643b0b6586bd09cc64239372609eb"
+    },
+    {
+      "path": "research/sequence-union-queries-2026-11-30/MANIFEST_SHA256.json",
+      "bytes": 9541,
+      "sha256": "a4bb3c0a708db0b1f74d1066a363e4d35b1463ae90cc3aea45f146d3edd24c58"
+    },
+    {
+      "path": "website/assets/sequence-formula-blocks.mjs",
+      "bytes": 2717,
+      "sha256": "36fc9211e2caf53f9ea118ed6f03c6706dbd60c349450911a3f50a046acbd44c"
+    },
+    {
+      "path": "website/assets/sequence-reading-options.mjs",
+      "bytes": 1270,
+      "sha256": "bf3a9aeaa14e9277a77c783c9805278d038cd1b58420a099f3c11febc84a92d7"
+    },
+    {
+      "path": "website/assets/sequence-archive-inspector.mjs",
+      "bytes": 5128,
+      "sha256": "1e5c25e71b54e87116e6866dd244a4a7af386ca65a92983e60231a08ec2886f1"
+    },
+    {
+      "path": "website/assets/sequence-archive-text-ui.mjs",
+      "bytes": 5813,
+      "sha256": "2945fd699be942248e0111a28f27974530cf8a4f5c969644e096a472706b150d"
+    },
+    {
+      "path": "website/assets/sequence-access-core.mjs",
+      "bytes": 4007,
+      "sha256": "5169d71aeb3e93cbd631bf01615753bc280e964874ef8911efe8d3447642876e"
+    },
+    {
+      "path": "website/assets/sequence-access-ui.mjs",
+      "bytes": 49228,
+      "sha256": "51e423e72eba63847f046e1f9b8142a3e8e78a3494148adc9c9a1ae6fe821d31"
+    },
+    {
+      "path": "website/assets/sequence-workspace.css",
+      "bytes": 10389,
+      "sha256": "d2c85f7e56cb4b0d08c89a16aa39be787507ab704e75c8a71201caf178a455d2"
+    },
+    {
+      "path": "tools/sequence_workspace.py",
+      "bytes": 14775,
+      "sha256": "3b08061b5a9d3cdec68701183334af283121932ca5fc02cc487ec5ae4ce9a592"
+    },
+    {
+      "path": "tools/sequence_library.py",
+      "bytes": 139019,
+      "sha256": "9e2a4cb2158d494370c7e9cdc70eaac09e294373546b2aab37a6d7c4558542e7"
+    },
+    {
+      "path": "tools/sequence_model_inspector.py",
+      "bytes": 12027,
+      "sha256": "b04f6426c13c39154b83aeb04dd637a22f5c047fcef05a7e3c3c724934e91cce"
+    },
+    {
+      "path": "tools/sequence_hub.py",
+      "bytes": 14997,
+      "sha256": "ec1004bc613a9ec6420c2f2c404d4c2ce609791b12f5a42ab3334a3732c3365c"
+    },
+    {
+      "path": "tools/sequence_reading.py",
+      "bytes": 2465,
+      "sha256": "be3357fa271c59c502be0d834dbdafa4e914f2d60634d3dc15c8314d52f0ff80"
+    },
+    {
+      "path": "tools/test_sequence_formula_blocks.mjs",
+      "bytes": 2946,
+      "sha256": "18d4c2be53388ce81e641364fc0071e18e401018cbbac957c61488f52af4617a"
+    },
+    {
+      "path": "tools/test_sequence_reading_browser.cjs",
+      "bytes": 8710,
+      "sha256": "1b0cffc3c2333f6587c7770586e77b966c59aa78ce91779552878af5d14a628a"
+    }
+  ]
+}

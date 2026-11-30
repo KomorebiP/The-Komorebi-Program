@@ -1,0 +1,9 @@
+{
+  "record_id": "SRD-01:local-validation",
+  "parser_tests": 5,
+  "prior_runtime_tests": 53,
+  "delivery_tests": 12,
+  "reading_browser_checks": 15,
+  "retained_browser_checks": 74,
+  "publication": "Pending separate current revision, CI, deployment and live receipts."
+}

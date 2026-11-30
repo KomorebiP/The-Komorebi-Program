@@ -1,0 +1,175 @@
+{
+  "record_id": "SRD-01:manifest",
+  "files": [
+    {
+      "path": "GAPS.md",
+      "size_bytes": 1411,
+      "sha256": "c5a11a6daa0c106835e14c0dc672d8c2a5c9f6795eb45e0b9454940199f27be6"
+    },
+    {
+      "path": "HANDOFF.md",
+      "size_bytes": 969,
+      "sha256": "a166e648a70d73b6956b3b3f59e73f2962407cb5f97fa5d48b0569f5e080764e"
+    },
+    {
+      "path": "INPUT_SHA256.json",
+      "size_bytes": 2902,
+      "sha256": "93f8022995cca8cbf6873d2cd9e9ea8a138733d7ea15cf9eb08590c15f731339"
+    },
+    {
+      "path": "PROOFS.md",
+      "size_bytes": 2098,
+      "sha256": "32a48ee60802806329c6c600b5d8838ccebf0223c4c62ed88b7cccc164bf3919"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 2175,
+      "sha256": "0175ca77b71c36ca589e6c484a7d52f8a70f577a0df1f57ad56c7661d48ed3ce"
+    },
+    {
+      "path": "STATUS.json",
+      "size_bytes": 615,
+      "sha256": "df6f65cbadccb3c142f414110d6999fb69d048c19afd91efce06472a6b458126"
+    },
+    {
+      "path": "data/certificates/records.json",
+      "size_bytes": 155,
+      "sha256": "77e000be39671639c908e98c57e1e6e44e765f0116dd05d416abf9820720aa89"
+    },
+    {
+      "path": "data/formulas/records.json",
+      "size_bytes": 151,
+      "sha256": "0555cbb32137c942e05833c9a42c82b296c80150d2e854855c7108fca6885781"
+    },
+    {
+      "path": "data/obstructions/records.json",
+      "size_bytes": 155,
+      "sha256": "9c53d80043f5426258e0059c698e163b5b4b9202da77c30619bb342b99402309"
+    },
+    {
+      "path": "data/specialized/records.json",
+      "size_bytes": 154,
+      "sha256": "498dedf4c215d9a582c99705ba4e7d27308795bed2c81ad1d27b0859e5090c76"
+    },
+    {
+      "path": "data/transfers/records.json",
+      "size_bytes": 152,
+      "sha256": "2af01fa32b8224e7a0e909965993bf28d57b82bb552aaeeb0f974d53443b516c"
+    },
+    {
+      "path": "results/access-browser.json",
+      "size_bytes": 1946,
+      "sha256": "e153205a342d5dda7876db81b4ef71747646f70bc860695a56d474f83003baed"
+    },
+    {
+      "path": "results/archive-browser.json",
+      "size_bytes": 1425,
+      "sha256": "1f73ddba7885a0e1b9fc239d79601ccafa1f0a91332aafe997d1a0eddb1d7def"
+    },
+    {
+      "path": "results/complete-source-roundtrip.json",
+      "size_bytes": 243,
+      "sha256": "1d77d0a68235b3fd22ed6d57bf9f5a864442a003f977c377d25441bc80bbaea6"
+    },
+    {
+      "path": "results/reading-browser.json",
+      "size_bytes": 1173,
+      "sha256": "277d768003c7d3a86c08af43d48fecb9d9bce30a887bc7b27e50c5bed02eac21"
+    },
+    {
+      "path": "results/union-browser.json",
+      "size_bytes": 1486,
+      "sha256": "a46ecf271adcdadd015875d42305805a0d541e60ae7e1e33632e138d208e2117"
+    },
+    {
+      "path": "results/validation.json",
+      "size_bytes": 273,
+      "sha256": "e74d7b600770c764196ea6bcf658d993c726661c90c2825e16e6e528a73159f6"
+    },
+    {
+      "path": "results/workspace-browser.json",
+      "size_bytes": 682,
+      "sha256": "292c2e20e3603e88416ed72bad2601942a5c4b784bb12a5c772d67f00a81d06a"
+    },
+    {
+      "path": "src/sequence-formula-blocks.mjs",
+      "size_bytes": 2717,
+      "sha256": "36fc9211e2caf53f9ea118ed6f03c6706dbd60c349450911a3f50a046acbd44c"
+    },
+    {
+      "path": "tests/test_sequence_formula_blocks.mjs",
+      "size_bytes": 2946,
+      "sha256": "18d4c2be53388ce81e641364fc0071e18e401018cbbac957c61488f52af4617a"
+    },
+    {
+      "path": "tools/sequence_hub.py",
+      "size_bytes": 14997,
+      "sha256": "ec1004bc613a9ec6420c2f2c404d4c2ce609791b12f5a42ab3334a3732c3365c"
+    },
+    {
+      "path": "tools/sequence_library.py",
+      "size_bytes": 139019,
+      "sha256": "9e2a4cb2158d494370c7e9cdc70eaac09e294373546b2aab37a6d7c4558542e7"
+    },
+    {
+      "path": "tools/sequence_model_inspector.py",
+      "size_bytes": 12027,
+      "sha256": "b04f6426c13c39154b83aeb04dd637a22f5c047fcef05a7e3c3c724934e91cce"
+    },
+    {
+      "path": "tools/sequence_reading.py",
+      "size_bytes": 2465,
+      "sha256": "be3357fa271c59c502be0d834dbdafa4e914f2d60634d3dc15c8314d52f0ff80"
+    },
+    {
+      "path": "tools/sequence_workspace.py",
+      "size_bytes": 14775,
+      "sha256": "3b08061b5a9d3cdec68701183334af283121932ca5fc02cc487ec5ae4ce9a592"
+    },
+    {
+      "path": "tools/test_sequence_formula_blocks.mjs",
+      "size_bytes": 2946,
+      "sha256": "18d4c2be53388ce81e641364fc0071e18e401018cbbac957c61488f52af4617a"
+    },
+    {
+      "path": "tools/test_sequence_reading_browser.cjs",
+      "size_bytes": 8710,
+      "sha256": "1b0cffc3c2333f6587c7770586e77b966c59aa78ce91779552878af5d14a628a"
+    },
+    {
+      "path": "website/assets/sequence-access-core.mjs",
+      "size_bytes": 4007,
+      "sha256": "5169d71aeb3e93cbd631bf01615753bc280e964874ef8911efe8d3447642876e"
+    },
+    {
+      "path": "website/assets/sequence-access-ui.mjs",
+      "size_bytes": 49228,
+      "sha256": "51e423e72eba63847f046e1f9b8142a3e8e78a3494148adc9c9a1ae6fe821d31"
+    },
+    {
+      "path": "website/assets/sequence-archive-inspector.mjs",
+      "size_bytes": 5128,
+      "sha256": "1e5c25e71b54e87116e6866dd244a4a7af386ca65a92983e60231a08ec2886f1"
+    },
+    {
+      "path": "website/assets/sequence-archive-text-ui.mjs",
+      "size_bytes": 5813,
+      "sha256": "2945fd699be942248e0111a28f27974530cf8a4f5c969644e096a472706b150d"
+    },
+    {
+      "path": "website/assets/sequence-formula-blocks.mjs",
+      "size_bytes": 2717,
+      "sha256": "36fc9211e2caf53f9ea118ed6f03c6706dbd60c349450911a3f50a046acbd44c"
+    },
+    {
+      "path": "website/assets/sequence-reading-options.mjs",
+      "size_bytes": 1270,
+      "sha256": "bf3a9aeaa14e9277a77c783c9805278d038cd1b58420a099f3c11febc84a92d7"
+    },
+    {
+      "path": "website/assets/sequence-workspace.css",
+      "size_bytes": 10389,
+      "sha256": "d2c85f7e56cb4b0d08c89a16aa39be787507ab704e75c8a71201caf178a455d2"
+    }
+  ]
+}

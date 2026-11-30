@@ -1,0 +1,43 @@
+{
+  "claim_id": "SUQ-01:rejected-query-mutation",
+  "mathematics": {
+    "assertion_tested": "The independent oracle must reject an altered first-pair modular membership bitmask.",
+    "coefficient_domain": "Exact integer bitsets and finite labelled endpoint predicates",
+    "conventions": "Same pinned 41,013 model-label cohort. Full and tail alternatives, existential modular scope, presentation eligibility, and omitted self targets are explicit.",
+    "inputs": [
+      "Frozen independent SUT checker and its three hash-bound inputs",
+      "Explicit query selection",
+      "Observed browser-predicate enumeration"
+    ],
+    "bounds": {
+      "sources": 64,
+      "target_population": 41013,
+      "target_sets": 192,
+      "pair_cases": 4096,
+      "wall_seconds": 180
+    },
+    "non_claims": [
+      "Not all source rows or all endpoint pairs of the new software; no new coverage or source identity."
+    ]
+  },
+  "execution_artifacts": [
+    "workspaces/continuation_16_typed_union_queries/src/check_queries.py",
+    "workspaces/continuation_16_typed_union_queries/data/query-selection.json",
+    "recovery/SUQ01_MUTATED_READER.json",
+    "publication/research/sequence-union-tail-2026-11-30/src/check_union.py",
+    "publication/research/sequence-union-tail-2026-11-30/inputs/lane-index.json",
+    "publication/research/sequence-union-tail-2026-11-30/inputs/modular-membership-index.json",
+    "publication/research/sequence-union-tail-2026-11-30/inputs/sov01-scope-overlaps.json"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}
