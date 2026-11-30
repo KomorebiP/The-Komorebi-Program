@@ -1,0 +1,264 @@
+{
+  "schema": "SBC01-obstructions-v1",
+  "record_id": "SBC01:bounded-unavailable:v1",
+  "author": "Komorebi P.",
+  "source_identity": "CONDITIONAL",
+  "non_claim": "Every unavailable result is bounded by the stated input, basis or engineering caps; no general nonmembership or impossibility is established.",
+  "requests": [
+    {
+      "record_id": "SBC01:pilot:018",
+      "source": 45,
+      "target": 79,
+      "options": {
+        "mode": "causal",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "unavailable",
+      "kind": "algebra",
+      "result": {
+        "status": "unavailable",
+        "reason": "causal quotient is not regular at zero",
+        "resources": {
+          "operations": 24,
+          "rational_operations": 0,
+          "elapsed_ms": 0.11979999999999791,
+          "peak_coefficient_bits": 2,
+          "peak_polynomial_degree": 2,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        }
+      },
+      "expected_matched": true
+    },
+    {
+      "record_id": "SBC01:pilot:019",
+      "source": 4,
+      "target": 7,
+      "options": {
+        "mode": "full",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "unavailable",
+      "kind": "algebra",
+      "result": {
+        "status": "unavailable",
+        "reason": "target outside declared finite operator/residual basis",
+        "resources": {
+          "operations": 552,
+          "rational_operations": 165,
+          "elapsed_ms": 0.17149999999998045,
+          "peak_coefficient_bits": 1,
+          "peak_polynomial_degree": 0,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        }
+      },
+      "expected_matched": true
+    },
+    {
+      "record_id": "SBC01:pilot:020",
+      "source": 45,
+      "target": 69476,
+      "options": {
+        "mode": "full",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "unavailable",
+      "kind": "algebra",
+      "result": {
+        "status": "unavailable",
+        "reason": "target outside declared finite operator/residual basis",
+        "resources": {
+          "operations": 102078,
+          "rational_operations": 16559,
+          "elapsed_ms": 7.994700000000023,
+          "peak_coefficient_bits": 42,
+          "peak_polynomial_degree": 10,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        }
+      },
+      "expected_matched": true
+    },
+    {
+      "record_id": "SBC01:pilot:021",
+      "source": 4,
+      "target": 12,
+      "options": {
+        "mode": "tail",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "unavailable",
+      "kind": "algebra",
+      "result": {
+        "status": "unavailable",
+        "reason": "target outside declared finite operator/residual basis",
+        "resources": {
+          "operations": 992,
+          "rational_operations": 302,
+          "elapsed_ms": 0.2167999999999779,
+          "peak_coefficient_bits": 1,
+          "peak_polynomial_degree": 5,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        }
+      },
+      "expected_matched": true
+    },
+    {
+      "record_id": "SBC01:pilot:022",
+      "source": 45,
+      "target": 69476,
+      "options": {
+        "mode": "tail",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "unavailable",
+      "kind": "algebra",
+      "result": {
+        "status": "unavailable",
+        "reason": "target outside declared finite operator/residual basis",
+        "resources": {
+          "operations": 116662,
+          "rational_operations": 17979,
+          "elapsed_ms": 9.531299999999987,
+          "peak_coefficient_bits": 50,
+          "peak_polynomial_degree": 14,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        }
+      },
+      "expected_matched": true
+    },
+    {
+      "record_id": "SBC01:pilot:023",
+      "source": 35,
+      "target": 4766,
+      "options": {
+        "mode": "full",
+        "max_shift": 3,
+        "max_degree": 3,
+        "limits": {
+          "operations": 1
+        }
+      },
+      "expected_status": "unavailable",
+      "kind": "forced operation cap",
+      "result": {
+        "status": "unavailable",
+        "reason": "coefficient operation resource limit",
+        "resources": {
+          "operations": 2,
+          "rational_operations": 0,
+          "elapsed_ms": 0.04060000000004038,
+          "peak_coefficient_bits": 0,
+          "peak_polynomial_degree": 0,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 1,
+            "deadline_ms": 8000
+          }
+        }
+      },
+      "expected_matched": true
+    },
+    {
+      "record_id": "SBC01:pilot:024",
+      "source": 8,
+      "target": 12,
+      "options": {
+        "mode": "causal",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "unavailable",
+      "kind": "archived input degree cap",
+      "result": {
+        "status": "unavailable",
+        "reason": "input polynomial degree resource limit",
+        "resources": {
+          "operations": 4,
+          "rational_operations": 0,
+          "elapsed_ms": 0.01859999999999218,
+          "peak_coefficient_bits": 1,
+          "peak_polynomial_degree": 0,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        }
+      },
+      "expected_matched": true
+    }
+  ]
+}

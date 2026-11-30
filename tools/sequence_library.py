@@ -264,6 +264,8 @@ def build(site,atlas):
     overlap_table,overlap_archive=overlap_build(site)
     from sequence_union_tail import build as union_tail_build,section as union_tail_section
     union_tail_counts,union_tail_archive=union_tail_build(site)
+    from sequence_browser_constructor import build as constructor_build,panel as constructor_panel,MODULES as constructor_modules
+    constructor_build(site)
     from sequence_model_inspector import build_discovery
     build_discovery(site,entries,generalized)
     site.write('assets/sequence-generalized-data.json',json.dumps(generalized,ensure_ascii=False,separators=(',',':'))+'\n')
@@ -273,13 +275,15 @@ def build(site,atlas):
     scripts+=workspace_modules
     scripts+=['sequence-overlap-ui.mjs']
     scripts+=['sequence-union-tail-ui.mjs']
+    scripts+=constructor_modules
     workspace_version=hashlib.sha256(b''.join((site.root/'website/assets'/name).read_bytes() for name in workspace_modules)+(site.root/'research/sequence-workspace-2026-11-29/DATA_SHA256.json').read_bytes()).hexdigest()[:12]
+    constructor_version=hashlib.sha256(b''.join((site.root/'website/assets'/name).read_bytes() for name in constructor_modules)).hexdigest()[:12]
     for name in scripts:
         content=(site.root/'website/assets'/name).read_text(encoding='utf-8')
         content=content.replace('__OEIS_TERMS_SHA256__',snapshot['stripped_sha256']).replace('__OEIS_NAMES_SHA256__',snapshot['names_sha256'])
         for dep in scripts+['sequence-atlas-search.mjs','sequence-archive-core.mjs','sequence-archive-plot.mjs','sequence-atlas-core.mjs','sequence-atlas-saved.mjs','sequence-plot-options.mjs','sequence-library-data.json','sequence-generalized-data.json','sequence-oeis-meta.json']:
             path=site.output/'assets'/dep
-            if path.exists():content=content.replace("'./"+dep+"'","'./"+dep+'?v='+(workspace_version if dep in workspace_modules else hashlib.sha256(path.read_bytes()).hexdigest()[:12])+"'")
+            if path.exists():content=content.replace("'./"+dep+"'","'./"+dep+'?v='+(workspace_version if dep in workspace_modules else constructor_version if dep in constructor_modules else hashlib.sha256(path.read_bytes()).hexdigest()[:12])+"'")
         site.write('assets/'+name,content)
     site.write('assets/sequence-library.css',(site.root/'website/assets/sequence-library.css').read_text(encoding='utf-8'))
     site.write('assets/sequence-research.css',(site.root/'website/assets/sequence-research.css').read_text(encoding='utf-8'))
@@ -679,6 +683,7 @@ def build(site,atlas):
     from sequence_workspace import render as workspace
     workspace_body=workspace(site,header=header,overview=overview(site.root,total,representations),finder=finder(),advanced=controls,census=census(site.root),inspector=inspector(),transfers=transfers,generalized=lambda keys: reference if keys==['reference'] else generalized_sections(only=keys),calculator=closed_calculator,sources=tools_and_sources(),about=about,research=research_hub+network_gateway)
     workspace_body=workspace_body.replace('<div data-sequence-workspace','<div id="sequence-research-desk" data-sequence-workspace',1)
+    workspace_body=workspace_body.replace('<section class="uws-browse">',constructor_panel(site)+'<section class="uws-browse">',1)
     overlap_css='assets/sequence-overlap.css?v='+hashlib.sha256((site.root/'website/assets/sequence-overlap.css').read_bytes()).hexdigest()[:12]
     arithmetic=union_tail_section(site,union_tail_counts,union_tail_archive)+'<details class="uws-census-details sut-legacy"><summary>Per-modulus accounting and earlier full-index constructions</summary>'+overlap_section(site,overlap_table,overlap_archive)+'</details>'
     workspace_body='<link rel="stylesheet" href="'+overlap_css+'">'+workspace_body.replace('<details class="uws-census-details">',arithmetic+'<details class="uws-census-details">',1)

@@ -1,0 +1,25 @@
+{
+  "checkpoint": "SBC-01",
+  "author": "Komorebi P.",
+  "status": "local exact pilot passed; publication verification recorded separately",
+  "source_identity": "CONDITIONAL",
+  "requests": 24,
+  "constructed": 17,
+  "unavailable": 7,
+  "modes": {
+    "causal": 2,
+    "full": 4,
+    "tail": 11
+  },
+  "exact_identity_assertion_events": 62,
+  "raw_boundary_assertion_events": 52,
+  "offset_mutations_rejected": 17,
+  "operator_mutations_rejected": 2,
+  "new_oeis_labels": 0,
+  "network_use": "Only authorized GitHub publication, required CI/Pages and direct live verification; local mathematics and replay require no internet.",
+  "browser_acceptance": {
+    "status": "PASS",
+    "checks": 17,
+    "prior_failure": "v1 no-JS link assertion ran before opening native disclosure; test order corrected; no product code changed"
+  }
+}

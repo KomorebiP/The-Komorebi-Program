@@ -1,0 +1,4209 @@
+{
+  "schema": "SBC01-browser-pilot-v1",
+  "record_id": "SBC01:browser-pilot:v1",
+  "author": "Komorebi P.",
+  "status": "PASS",
+  "requests": 24,
+  "constructed": 17,
+  "unavailable": 7,
+  "offset_mutations_rejected": 17,
+  "word_mutations_rejected": 2,
+  "python_certificates_checked": 17,
+  "python_checks": [
+    {
+      "valid": true,
+      "mode": "causal",
+      "exactIdentities": 1,
+      "rawBoundaryChecks": 0,
+      "bindingsChecked": true,
+      "archived_bindings": true
+    },
+    {
+      "valid": true,
+      "mode": "causal",
+      "exactIdentities": 1,
+      "rawBoundaryChecks": 0,
+      "bindingsChecked": true,
+      "archived_bindings": true
+    },
+    {
+      "valid": true,
+      "mode": "full",
+      "exactIdentities": 4,
+      "rawBoundaryChecks": 0,
+      "bindingsChecked": true,
+      "archived_bindings": true
+    },
+    {
+      "valid": true,
+      "mode": "full",
+      "exactIdentities": 4,
+      "rawBoundaryChecks": 0,
+      "bindingsChecked": true,
+      "archived_bindings": true
+    },
+    {
+      "valid": true,
+      "mode": "full",
+      "exactIdentities": 4,
+      "rawBoundaryChecks": 0,
+      "bindingsChecked": true,
+      "archived_bindings": true
+    },
+    {
+      "valid": true,
+      "mode": "full",
+      "exactIdentities": 4,
+      "rawBoundaryChecks": 0,
+      "bindingsChecked": true,
+      "archived_bindings": true
+    },
+    {
+      "valid": true,
+      "mode": "tail",
+      "exactIdentities": 4,
+      "rawBoundaryChecks": 4,
+      "bindingsChecked": true,
+      "archived_bindings": true
+    },
+    {
+      "valid": true,
+      "mode": "tail",
+      "exactIdentities": 4,
+      "rawBoundaryChecks": 4,
+      "bindingsChecked": true,
+      "archived_bindings": true
+    },
+    {
+      "valid": true,
+      "mode": "tail",
+      "exactIdentities": 4,
+      "rawBoundaryChecks": 8,
+      "bindingsChecked": true,
+      "archived_bindings": true
+    },
+    {
+      "valid": true,
+      "mode": "tail",
+      "exactIdentities": 4,
+      "rawBoundaryChecks": 12,
+      "bindingsChecked": true,
+      "archived_bindings": true
+    },
+    {
+      "valid": true,
+      "mode": "tail",
+      "exactIdentities": 4,
+      "rawBoundaryChecks": 4,
+      "bindingsChecked": true,
+      "archived_bindings": true
+    },
+    {
+      "valid": true,
+      "mode": "tail",
+      "exactIdentities": 4,
+      "rawBoundaryChecks": 4,
+      "bindingsChecked": true,
+      "archived_bindings": true
+    },
+    {
+      "valid": true,
+      "mode": "tail",
+      "exactIdentities": 4,
+      "rawBoundaryChecks": 4,
+      "bindingsChecked": true,
+      "archived_bindings": true
+    },
+    {
+      "valid": true,
+      "mode": "tail",
+      "exactIdentities": 4,
+      "rawBoundaryChecks": 4,
+      "bindingsChecked": true,
+      "archived_bindings": true
+    },
+    {
+      "valid": true,
+      "mode": "tail",
+      "exactIdentities": 4,
+      "rawBoundaryChecks": 4,
+      "bindingsChecked": true,
+      "archived_bindings": true
+    },
+    {
+      "valid": true,
+      "mode": "tail",
+      "exactIdentities": 4,
+      "rawBoundaryChecks": 4,
+      "bindingsChecked": true,
+      "archived_bindings": true
+    },
+    {
+      "valid": true,
+      "mode": "tail",
+      "exactIdentities": 4,
+      "rawBoundaryChecks": 0,
+      "bindingsChecked": true,
+      "archived_bindings": true
+    }
+  ],
+  "reference_outcomes": [
+    {
+      "record_id": "SBC01:pilot:001",
+      "mode": "causal",
+      "status": "constructed"
+    },
+    {
+      "record_id": "SBC01:pilot:002",
+      "mode": "causal",
+      "status": "constructed"
+    },
+    {
+      "record_id": "SBC01:pilot:003",
+      "mode": "full",
+      "status": "constructed"
+    },
+    {
+      "record_id": "SBC01:pilot:004",
+      "mode": "full",
+      "status": "constructed"
+    },
+    {
+      "record_id": "SBC01:pilot:005",
+      "mode": "full",
+      "status": "constructed"
+    },
+    {
+      "record_id": "SBC01:pilot:006",
+      "mode": "full",
+      "status": "constructed"
+    },
+    {
+      "record_id": "SBC01:pilot:007",
+      "mode": "tail",
+      "status": "constructed"
+    },
+    {
+      "record_id": "SBC01:pilot:008",
+      "mode": "tail",
+      "status": "constructed"
+    },
+    {
+      "record_id": "SBC01:pilot:009",
+      "mode": "tail",
+      "status": "constructed"
+    },
+    {
+      "record_id": "SBC01:pilot:010",
+      "mode": "tail",
+      "status": "constructed"
+    },
+    {
+      "record_id": "SBC01:pilot:011",
+      "mode": "tail",
+      "status": "constructed"
+    },
+    {
+      "record_id": "SBC01:pilot:012",
+      "mode": "tail",
+      "status": "constructed"
+    },
+    {
+      "record_id": "SBC01:pilot:013",
+      "mode": "tail",
+      "status": "constructed"
+    },
+    {
+      "record_id": "SBC01:pilot:014",
+      "mode": "tail",
+      "status": "constructed"
+    },
+    {
+      "record_id": "SBC01:pilot:015",
+      "mode": "tail",
+      "status": "constructed"
+    },
+    {
+      "record_id": "SBC01:pilot:016",
+      "mode": "tail",
+      "status": "constructed"
+    },
+    {
+      "record_id": "SBC01:pilot:017",
+      "mode": "tail",
+      "status": "constructed"
+    }
+  ],
+  "node_result": {
+    "schema": "SBC01-js-pilot-v1",
+    "record_id": "SBC01:js-pilot:v1",
+    "status": "PASS",
+    "node": "v24.22.3",
+    "requests": 24,
+    "constructed": 17,
+    "unavailable": 7,
+    "offset_mutations_rejected": 17,
+    "word_mutations_rejected": 2,
+    "rows": [
+      {
+        "record_id": "SBC01:pilot:001",
+        "source": 79,
+        "target": 45,
+        "options": {
+          "mode": "causal",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "constructed",
+        "kind": "algebra",
+        "result": {
+          "status": "constructed",
+          "certificate": {
+            "schema": "SBC01-operator-v1",
+            "record_id": "SBC01:operator:A000079:A000045:causal:k0:d0:e0:v1",
+            "author": "Komorebi P.",
+            "mode": "causal",
+            "scope": "full aligned local index n>=0; fixed endpoints over Q",
+            "source_identity": "CONDITIONAL",
+            "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+            "index_scope": "Aligned local index; original offsets are metadata, not absolute-index shifts.",
+            "source": {
+              "id": "SINS:A000079",
+              "archive_id": 79,
+              "offset": 0,
+              "p": [
+                "1"
+              ],
+              "q": [
+                "1",
+                "-2"
+              ]
+            },
+            "target": {
+              "id": "SINS:A000045",
+              "archive_id": 45,
+              "offset": 0,
+              "p": [
+                "0",
+                "1"
+              ],
+              "q": [
+                "1",
+                "-1",
+                "-1"
+              ]
+            },
+            "interpretation": "The regular rational multiplier is exact for every local index n>=0; no finite correction is used.",
+            "basis": null,
+            "causal": {
+              "numerator": [
+                "0",
+                "1",
+                "-2"
+              ],
+              "denominator": [
+                "1",
+                "-1",
+                "-1"
+              ]
+            },
+            "description_bytes": {
+              "source": 73,
+              "target": 82,
+              "operator": 58,
+              "boundary": 0,
+              "other_payload": 974,
+              "full_payload": 1187,
+              "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+              "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+            }
+          },
+          "resources": {
+            "operations": 120,
+            "rational_operations": 14,
+            "elapsed_ms": 1.1200000000000045,
+            "peak_coefficient_bits": 2,
+            "peak_polynomial_degree": 2,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          },
+          "verification": {
+            "valid": true,
+            "mode": "causal",
+            "exactIdentities": 1,
+            "rawBoundaryChecks": 0,
+            "bindingsChecked": true
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:002",
+        "source": 4,
+        "target": 4,
+        "options": {
+          "mode": "causal",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "constructed",
+        "kind": "algebra",
+        "result": {
+          "status": "constructed",
+          "certificate": {
+            "schema": "SBC01-operator-v1",
+            "record_id": "SBC01:operator:A000004:A000004:causal:k0:d0:e0:v1",
+            "author": "Komorebi P.",
+            "mode": "causal",
+            "scope": "full aligned local index n>=0; fixed endpoints over Q",
+            "source_identity": "CONDITIONAL",
+            "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+            "index_scope": "Aligned local index; original offsets are metadata, not absolute-index shifts.",
+            "source": {
+              "id": "SINS:A000004",
+              "archive_id": 4,
+              "offset": 0,
+              "p": [
+                "0"
+              ],
+              "q": [
+                "1"
+              ]
+            },
+            "target": {
+              "id": "SINS:A000004",
+              "archive_id": 4,
+              "offset": 0,
+              "p": [
+                "0"
+              ],
+              "q": [
+                "1"
+              ]
+            },
+            "interpretation": "The regular rational multiplier is exact for every local index n>=0; no finite correction is used.",
+            "basis": null,
+            "causal": {
+              "numerator": [
+                "0"
+              ],
+              "denominator": [
+                "1"
+              ]
+            },
+            "description_bytes": {
+              "source": 67,
+              "target": 67,
+              "operator": 39,
+              "boundary": 0,
+              "other_payload": 974,
+              "full_payload": 1147,
+              "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+              "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+            }
+          },
+          "resources": {
+            "operations": 70,
+            "rational_operations": 0,
+            "elapsed_ms": 0.6884999999999977,
+            "peak_coefficient_bits": 1,
+            "peak_polynomial_degree": 0,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          },
+          "verification": {
+            "valid": true,
+            "mode": "causal",
+            "exactIdentities": 1,
+            "rawBoundaryChecks": 0,
+            "bindingsChecked": true
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:003",
+        "source": 35,
+        "target": 4766,
+        "options": {
+          "mode": "full",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "constructed",
+        "kind": "algebra",
+        "result": {
+          "status": "constructed",
+          "certificate": {
+            "schema": "SBC01-operator-v1",
+            "record_id": "SBC01:operator:A000035:A004766:full:k3:d3:e0:v1",
+            "author": "Komorebi P.",
+            "mode": "full",
+            "scope": "full aligned local index n>=0; fixed endpoints over Q",
+            "source_identity": "CONDITIONAL",
+            "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+            "index_scope": "Aligned local index; original offsets are metadata, not absolute-index shifts.",
+            "source": {
+              "id": "SINS:A000035",
+              "archive_id": 35,
+              "offset": 0,
+              "p": [
+                "0",
+                "1"
+              ],
+              "q": [
+                "1",
+                "0",
+                "-1"
+              ]
+            },
+            "target": {
+              "id": "SINS:A004766",
+              "archive_id": 4766,
+              "offset": 1,
+              "p": [
+                "5",
+                "-1"
+              ],
+              "q": [
+                "1",
+                "-2",
+                "1"
+              ]
+            },
+            "interpretation": "The source-only operator is exact for every local index n>=0; all residuals and cutoffs are zero.",
+            "basis": {
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 0,
+              "nonzero_distinct_operator_columns": 4
+            },
+            "source_lanes": {
+              "denominator": [
+                "1",
+                "-2",
+                "1"
+              ],
+              "numerators": [
+                [
+                  "0"
+                ],
+                [
+                  "1",
+                  "-1"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "1",
+                  "-1"
+                ]
+              ]
+            },
+            "target_lanes": {
+              "denominator": [
+                "1",
+                "-2",
+                "1"
+              ],
+              "numerators": [
+                [
+                  "5",
+                  "11"
+                ],
+                [
+                  "9",
+                  "7"
+                ],
+                [
+                  "13",
+                  "3"
+                ],
+                [
+                  "17",
+                  "-1"
+                ]
+              ]
+            },
+            "operators": [
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "5"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 1,
+                  "coefficient": "16"
+                }
+              ],
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "9"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 1,
+                  "coefficient": "16"
+                }
+              ],
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "13"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 1,
+                  "coefficient": "16"
+                }
+              ],
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "17"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 1,
+                  "coefficient": "16"
+                }
+              ]
+            ],
+            "residuals": [
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ]
+            ],
+            "boundary": {
+              "classification": "DATA; finite correction, not source-derived",
+              "lane_thresholds": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "lane_cutoff": 0,
+              "safe_local_cutoff": 0,
+              "minimal_local_cutoff": 0,
+              "values": [
+                [],
+                [],
+                [],
+                []
+              ],
+              "minimality": "Cutoffs are minimal for these printed residuals; no optimality over other operators is asserted."
+            },
+            "identity": "B_r - sum c*theta^d*S^k*A_j = E_r in Q(z); E_r is the printed polynomial residual.",
+            "description_bytes": {
+              "source": 81,
+              "target": 84,
+              "operator": 471,
+              "boundary": 315,
+              "other_payload": 1381,
+              "full_payload": 2332,
+              "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+              "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+            }
+          },
+          "resources": {
+            "operations": 15448,
+            "rational_operations": 4672,
+            "elapsed_ms": 6.575099999999999,
+            "peak_coefficient_bits": 12,
+            "peak_polynomial_degree": 10,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          },
+          "verification": {
+            "valid": true,
+            "mode": "full",
+            "exactIdentities": 4,
+            "rawBoundaryChecks": 0,
+            "bindingsChecked": true
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:004",
+        "source": 35,
+        "target": 290,
+        "options": {
+          "mode": "full",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "constructed",
+        "kind": "algebra",
+        "result": {
+          "status": "constructed",
+          "certificate": {
+            "schema": "SBC01-operator-v1",
+            "record_id": "SBC01:operator:A000035:A000290:full:k3:d3:e0:v1",
+            "author": "Komorebi P.",
+            "mode": "full",
+            "scope": "full aligned local index n>=0; fixed endpoints over Q",
+            "source_identity": "CONDITIONAL",
+            "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+            "index_scope": "Aligned local index; original offsets are metadata, not absolute-index shifts.",
+            "source": {
+              "id": "SINS:A000035",
+              "archive_id": 35,
+              "offset": 0,
+              "p": [
+                "0",
+                "1"
+              ],
+              "q": [
+                "1",
+                "0",
+                "-1"
+              ]
+            },
+            "target": {
+              "id": "SINS:A000290",
+              "archive_id": 290,
+              "offset": 0,
+              "p": [
+                "0",
+                "1",
+                "1"
+              ],
+              "q": [
+                "1",
+                "-3",
+                "3",
+                "-1"
+              ]
+            },
+            "interpretation": "The source-only operator is exact for every local index n>=0; all residuals and cutoffs are zero.",
+            "basis": {
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 0,
+              "nonzero_distinct_operator_columns": 4
+            },
+            "source_lanes": {
+              "denominator": [
+                "1",
+                "-2",
+                "1"
+              ],
+              "numerators": [
+                [
+                  "0"
+                ],
+                [
+                  "1",
+                  "-1"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "1",
+                  "-1"
+                ]
+              ]
+            },
+            "target_lanes": {
+              "denominator": [
+                "1",
+                "-3",
+                "3",
+                "-1"
+              ],
+              "numerators": [
+                [
+                  "0",
+                  "16",
+                  "16"
+                ],
+                [
+                  "1",
+                  "22",
+                  "9"
+                ],
+                [
+                  "4",
+                  "24",
+                  "4"
+                ],
+                [
+                  "9",
+                  "22",
+                  "1"
+                ]
+              ]
+            },
+            "operators": [
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 2,
+                  "coefficient": "16"
+                }
+              ],
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "1"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 1,
+                  "coefficient": "8"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 2,
+                  "coefficient": "16"
+                }
+              ],
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "4"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 1,
+                  "coefficient": "16"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 2,
+                  "coefficient": "16"
+                }
+              ],
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "9"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 1,
+                  "coefficient": "24"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 2,
+                  "coefficient": "16"
+                }
+              ]
+            ],
+            "residuals": [
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ]
+            ],
+            "boundary": {
+              "classification": "DATA; finite correction, not source-derived",
+              "lane_thresholds": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "lane_cutoff": 0,
+              "safe_local_cutoff": 0,
+              "minimal_local_cutoff": 0,
+              "values": [
+                [],
+                [],
+                [],
+                []
+              ],
+              "minimality": "Cutoffs are minimal for these printed residuals; no optimality over other operators is asserted."
+            },
+            "identity": "B_r - sum c*theta^d*S^k*A_j = E_r in Q(z); E_r is the printed polynomial residual.",
+            "description_bytes": {
+              "source": 81,
+              "target": 91,
+              "operator": 585,
+              "boundary": 315,
+              "other_payload": 1403,
+              "full_payload": 2475,
+              "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+              "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+            }
+          },
+          "resources": {
+            "operations": 18385,
+            "rational_operations": 5433,
+            "elapsed_ms": 3.8766999999999996,
+            "peak_coefficient_bits": 13,
+            "peak_polynomial_degree": 14,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          },
+          "verification": {
+            "valid": true,
+            "mode": "full",
+            "exactIdentities": 4,
+            "rawBoundaryChecks": 0,
+            "bindingsChecked": true
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:005",
+        "source": 45,
+        "target": 32,
+        "options": {
+          "mode": "full",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "constructed",
+        "kind": "algebra",
+        "result": {
+          "status": "constructed",
+          "certificate": {
+            "schema": "SBC01-operator-v1",
+            "record_id": "SBC01:operator:A000045:A000032:full:k3:d3:e0:v1",
+            "author": "Komorebi P.",
+            "mode": "full",
+            "scope": "full aligned local index n>=0; fixed endpoints over Q",
+            "source_identity": "CONDITIONAL",
+            "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+            "index_scope": "Aligned local index; original offsets are metadata, not absolute-index shifts.",
+            "source": {
+              "id": "SINS:A000045",
+              "archive_id": 45,
+              "offset": 0,
+              "p": [
+                "0",
+                "1"
+              ],
+              "q": [
+                "1",
+                "-1",
+                "-1"
+              ]
+            },
+            "target": {
+              "id": "SINS:A000032",
+              "archive_id": 32,
+              "offset": 0,
+              "p": [
+                "2",
+                "-1"
+              ],
+              "q": [
+                "1",
+                "-1",
+                "-1"
+              ]
+            },
+            "interpretation": "The source-only operator is exact for every local index n>=0; all residuals and cutoffs are zero.",
+            "basis": {
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 0,
+              "nonzero_distinct_operator_columns": 64
+            },
+            "source_lanes": {
+              "denominator": [
+                "1",
+                "-7",
+                "1"
+              ],
+              "numerators": [
+                [
+                  "0",
+                  "3"
+                ],
+                [
+                  "1",
+                  "-2"
+                ],
+                [
+                  "1",
+                  "1"
+                ],
+                [
+                  "2",
+                  "-1"
+                ]
+              ]
+            },
+            "target_lanes": {
+              "denominator": [
+                "1",
+                "-7",
+                "1"
+              ],
+              "numerators": [
+                [
+                  "2",
+                  "-7"
+                ],
+                [
+                  "1",
+                  "4"
+                ],
+                [
+                  "3",
+                  "-3"
+                ],
+                [
+                  "4",
+                  "1"
+                ]
+              ]
+            },
+            "operators": [
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "-7/3"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "2/3"
+                }
+              ],
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "4/3"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "1/3"
+                }
+              ],
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "-1"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "1"
+                }
+              ],
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "1/3"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "4/3"
+                }
+              ]
+            ],
+            "residuals": [
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ]
+            ],
+            "boundary": {
+              "classification": "DATA; finite correction, not source-derived",
+              "lane_thresholds": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "lane_cutoff": 0,
+              "safe_local_cutoff": 0,
+              "minimal_local_cutoff": 0,
+              "values": [
+                [],
+                [],
+                [],
+                []
+              ],
+              "minimality": "Cutoffs are minimal for these printed residuals; no optimality over other operators is asserted."
+            },
+            "identity": "B_r - sum c*theta^d*S^k*A_j = E_r in Q(z); E_r is the printed polynomial residual.",
+            "description_bytes": {
+              "source": 82,
+              "target": 83,
+              "operator": 479,
+              "boundary": 315,
+              "other_payload": 1388,
+              "full_payload": 2347,
+              "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+              "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+            }
+          },
+          "resources": {
+            "operations": 97400,
+            "rational_operations": 16559,
+            "elapsed_ms": 10.1344,
+            "peak_coefficient_bits": 38,
+            "peak_polynomial_degree": 10,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          },
+          "verification": {
+            "valid": true,
+            "mode": "full",
+            "exactIdentities": 4,
+            "rawBoundaryChecks": 0,
+            "bindingsChecked": true
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:006",
+        "source": 129,
+        "target": 1333,
+        "options": {
+          "mode": "full",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "constructed",
+        "kind": "algebra",
+        "result": {
+          "status": "constructed",
+          "certificate": {
+            "schema": "SBC01-operator-v1",
+            "record_id": "SBC01:operator:A000129:A001333:full:k3:d3:e0:v1",
+            "author": "Komorebi P.",
+            "mode": "full",
+            "scope": "full aligned local index n>=0; fixed endpoints over Q",
+            "source_identity": "CONDITIONAL",
+            "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+            "index_scope": "Aligned local index; original offsets are metadata, not absolute-index shifts.",
+            "source": {
+              "id": "SINS:A000129",
+              "archive_id": 129,
+              "offset": 0,
+              "p": [
+                "0",
+                "1"
+              ],
+              "q": [
+                "1",
+                "-2",
+                "-1"
+              ]
+            },
+            "target": {
+              "id": "SINS:A001333",
+              "archive_id": 1333,
+              "offset": 0,
+              "p": [
+                "1",
+                "-1"
+              ],
+              "q": [
+                "1",
+                "-2",
+                "-1"
+              ]
+            },
+            "interpretation": "The source-only operator is exact for every local index n>=0; all residuals and cutoffs are zero.",
+            "basis": {
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 0,
+              "nonzero_distinct_operator_columns": 64
+            },
+            "source_lanes": {
+              "denominator": [
+                "1",
+                "-34",
+                "1"
+              ],
+              "numerators": [
+                [
+                  "0",
+                  "12"
+                ],
+                [
+                  "1",
+                  "-5"
+                ],
+                [
+                  "2",
+                  "2"
+                ],
+                [
+                  "5",
+                  "-1"
+                ]
+              ]
+            },
+            "target_lanes": {
+              "denominator": [
+                "1",
+                "-34",
+                "1"
+              ],
+              "numerators": [
+                [
+                  "1",
+                  "-17"
+                ],
+                [
+                  "1",
+                  "7"
+                ],
+                [
+                  "3",
+                  "-3"
+                ],
+                [
+                  "7",
+                  "1"
+                ]
+              ]
+            },
+            "operators": [
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "-17/12"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "1/12"
+                }
+              ],
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "7/12"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "1/12"
+                }
+              ],
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "-1/4"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "1/4"
+                }
+              ],
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "1/12"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "7/12"
+                }
+              ]
+            ],
+            "residuals": [
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ]
+            ],
+            "boundary": {
+              "classification": "DATA; finite correction, not source-derived",
+              "lane_thresholds": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "lane_cutoff": 0,
+              "safe_local_cutoff": 0,
+              "minimal_local_cutoff": 0,
+              "values": [
+                [],
+                [],
+                [],
+                []
+              ],
+              "minimality": "Cutoffs are minimal for these printed residuals; no optimality over other operators is asserted."
+            },
+            "identity": "B_r - sum c*theta^d*S^k*A_j = E_r in Q(z); E_r is the printed polynomial residual.",
+            "description_bytes": {
+              "source": 83,
+              "target": 85,
+              "operator": 490,
+              "boundary": 315,
+              "other_payload": 1392,
+              "full_payload": 2365,
+              "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+              "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+            }
+          },
+          "resources": {
+            "operations": 121341,
+            "rational_operations": 16559,
+            "elapsed_ms": 12.605699999999999,
+            "peak_coefficient_bits": 74,
+            "peak_polynomial_degree": 10,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          },
+          "verification": {
+            "valid": true,
+            "mode": "full",
+            "exactIdentities": 4,
+            "rawBoundaryChecks": 0,
+            "bindingsChecked": true
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:007",
+        "source": 4,
+        "target": 7,
+        "options": {
+          "mode": "tail",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "constructed",
+        "kind": "algebra",
+        "result": {
+          "status": "constructed",
+          "certificate": {
+            "schema": "SBC01-operator-v1",
+            "record_id": "SBC01:operator:A000004:A000007:tail:k3:d3:e4:v1",
+            "author": "Komorebi P.",
+            "mode": "tail",
+            "scope": "eventual aligned local index n>=0; fixed endpoints over Q; finite correction is DATA",
+            "source_identity": "CONDITIONAL",
+            "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+            "index_scope": "Aligned local index; original offsets are metadata, not absolute-index shifts.",
+            "source": {
+              "id": "SINS:A000004",
+              "archive_id": 4,
+              "offset": 0,
+              "p": [
+                "0"
+              ],
+              "q": [
+                "1"
+              ]
+            },
+            "target": {
+              "id": "SINS:A000007",
+              "archive_id": 7,
+              "offset": 0,
+              "p": [
+                "1"
+              ],
+              "q": [
+                "1"
+              ]
+            },
+            "interpretation": "The source-only operator is exact for lane m>=N. At earlier indices the printed DATA correction is required; it is not a source-only full-index construction.",
+            "basis": {
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "nonzero_distinct_operator_columns": 0
+            },
+            "source_lanes": {
+              "denominator": [
+                "1"
+              ],
+              "numerators": [
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ]
+              ]
+            },
+            "target_lanes": {
+              "denominator": [
+                "1"
+              ],
+              "numerators": [
+                [
+                  "1"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ]
+              ]
+            },
+            "operators": [
+              [],
+              [],
+              [],
+              []
+            ],
+            "residuals": [
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ]
+            ],
+            "boundary": {
+              "classification": "DATA; finite correction, not source-derived",
+              "lane_thresholds": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "lane_cutoff": 1,
+              "safe_local_cutoff": 4,
+              "minimal_local_cutoff": 1,
+              "values": [
+                [
+                  "1"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ]
+              ],
+              "minimality": "Cutoffs are minimal for these printed residuals; no optimality over other operators is asserted."
+            },
+            "identity": "B_r - sum c*theta^d*S^k*A_j = E_r in Q(z); E_r is the printed polynomial residual.",
+            "description_bytes": {
+              "source": 67,
+              "target": 67,
+              "operator": 13,
+              "boundary": 327,
+              "other_payload": 1423,
+              "full_payload": 1897,
+              "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+              "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+            }
+          },
+          "resources": {
+            "operations": 687,
+            "rational_operations": 195,
+            "elapsed_ms": 0.906800000000004,
+            "peak_coefficient_bits": 1,
+            "peak_polynomial_degree": 4,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          },
+          "verification": {
+            "valid": true,
+            "mode": "tail",
+            "exactIdentities": 4,
+            "rawBoundaryChecks": 4,
+            "bindingsChecked": true
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:008",
+        "source": 4,
+        "target": 20821,
+        "options": {
+          "mode": "tail",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "constructed",
+        "kind": "algebra",
+        "result": {
+          "status": "constructed",
+          "certificate": {
+            "schema": "SBC01-operator-v1",
+            "record_id": "SBC01:operator:A000004:A020821:tail:k3:d3:e4:v1",
+            "author": "Komorebi P.",
+            "mode": "tail",
+            "scope": "eventual aligned local index n>=0; fixed endpoints over Q; finite correction is DATA",
+            "source_identity": "CONDITIONAL",
+            "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+            "index_scope": "Aligned local index; original offsets are metadata, not absolute-index shifts.",
+            "source": {
+              "id": "SINS:A000004",
+              "archive_id": 4,
+              "offset": 0,
+              "p": [
+                "0"
+              ],
+              "q": [
+                "1"
+              ]
+            },
+            "target": {
+              "id": "SINS:A020821",
+              "archive_id": 20821,
+              "offset": 0,
+              "p": [
+                "1",
+                "2",
+                "5"
+              ],
+              "q": [
+                "1"
+              ]
+            },
+            "interpretation": "The source-only operator is exact for lane m>=N. At earlier indices the printed DATA correction is required; it is not a source-only full-index construction.",
+            "basis": {
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "nonzero_distinct_operator_columns": 0
+            },
+            "source_lanes": {
+              "denominator": [
+                "1"
+              ],
+              "numerators": [
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ]
+              ]
+            },
+            "target_lanes": {
+              "denominator": [
+                "1"
+              ],
+              "numerators": [
+                [
+                  "1"
+                ],
+                [
+                  "2"
+                ],
+                [
+                  "5"
+                ],
+                [
+                  "0"
+                ]
+              ]
+            },
+            "operators": [
+              [],
+              [],
+              [],
+              []
+            ],
+            "residuals": [
+              [
+                "1"
+              ],
+              [
+                "2"
+              ],
+              [
+                "5"
+              ],
+              [
+                "0"
+              ]
+            ],
+            "boundary": {
+              "classification": "DATA; finite correction, not source-derived",
+              "lane_thresholds": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "lane_cutoff": 1,
+              "safe_local_cutoff": 4,
+              "minimal_local_cutoff": 3,
+              "values": [
+                [
+                  "1"
+                ],
+                [
+                  "2"
+                ],
+                [
+                  "5"
+                ],
+                [
+                  "0"
+                ]
+              ],
+              "minimality": "Cutoffs are minimal for these printed residuals; no optimality over other operators is asserted."
+            },
+            "identity": "B_r - sum c*theta^d*S^k*A_j = E_r in Q(z); E_r is the printed polynomial residual.",
+            "description_bytes": {
+              "source": 67,
+              "target": 79,
+              "operator": 13,
+              "boundary": 327,
+              "other_payload": 1423,
+              "full_payload": 1909,
+              "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+              "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+            }
+          },
+          "resources": {
+            "operations": 751,
+            "rational_operations": 209,
+            "elapsed_ms": 0.32680000000000575,
+            "peak_coefficient_bits": 3,
+            "peak_polynomial_degree": 4,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          },
+          "verification": {
+            "valid": true,
+            "mode": "tail",
+            "exactIdentities": 4,
+            "rawBoundaryChecks": 4,
+            "bindingsChecked": true
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:009",
+        "source": 4,
+        "target": 21036,
+        "options": {
+          "mode": "tail",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "constructed",
+        "kind": "algebra",
+        "result": {
+          "status": "constructed",
+          "certificate": {
+            "schema": "SBC01-operator-v1",
+            "record_id": "SBC01:operator:A000004:A021036:tail:k3:d3:e4:v1",
+            "author": "Komorebi P.",
+            "mode": "tail",
+            "scope": "eventual aligned local index n>=0; fixed endpoints over Q; finite correction is DATA",
+            "source_identity": "CONDITIONAL",
+            "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+            "index_scope": "Aligned local index; original offsets are metadata, not absolute-index shifts.",
+            "source": {
+              "id": "SINS:A000004",
+              "archive_id": 4,
+              "offset": 0,
+              "p": [
+                "0"
+              ],
+              "q": [
+                "1"
+              ]
+            },
+            "target": {
+              "id": "SINS:A021036",
+              "archive_id": 21036,
+              "offset": 0,
+              "p": [
+                "0",
+                "3",
+                "1",
+                "2",
+                "5"
+              ],
+              "q": [
+                "1"
+              ]
+            },
+            "interpretation": "The source-only operator is exact for lane m>=N. At earlier indices the printed DATA correction is required; it is not a source-only full-index construction.",
+            "basis": {
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "nonzero_distinct_operator_columns": 0
+            },
+            "source_lanes": {
+              "denominator": [
+                "1"
+              ],
+              "numerators": [
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ]
+              ]
+            },
+            "target_lanes": {
+              "denominator": [
+                "1"
+              ],
+              "numerators": [
+                [
+                  "0",
+                  "5"
+                ],
+                [
+                  "3"
+                ],
+                [
+                  "1"
+                ],
+                [
+                  "2"
+                ]
+              ]
+            },
+            "operators": [
+              [],
+              [],
+              [],
+              []
+            ],
+            "residuals": [
+              [
+                "0",
+                "5"
+              ],
+              [
+                "3"
+              ],
+              [
+                "1"
+              ],
+              [
+                "2"
+              ]
+            ],
+            "boundary": {
+              "classification": "DATA; finite correction, not source-derived",
+              "lane_thresholds": [
+                2,
+                1,
+                1,
+                1
+              ],
+              "lane_cutoff": 2,
+              "safe_local_cutoff": 8,
+              "minimal_local_cutoff": 5,
+              "values": [
+                [
+                  "0",
+                  "5"
+                ],
+                [
+                  "3",
+                  "0"
+                ],
+                [
+                  "1",
+                  "0"
+                ],
+                [
+                  "2",
+                  "0"
+                ]
+              ],
+              "minimality": "Cutoffs are minimal for these printed residuals; no optimality over other operators is asserted."
+            },
+            "identity": "B_r - sum c*theta^d*S^k*A_j = E_r in Q(z); E_r is the printed polynomial residual.",
+            "description_bytes": {
+              "source": 67,
+              "target": 87,
+              "operator": 13,
+              "boundary": 347,
+              "other_payload": 1427,
+              "full_payload": 1941,
+              "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+              "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+            }
+          },
+          "resources": {
+            "operations": 792,
+            "rational_operations": 220,
+            "elapsed_ms": 0.3300000000000125,
+            "peak_coefficient_bits": 3,
+            "peak_polynomial_degree": 4,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          },
+          "verification": {
+            "valid": true,
+            "mode": "tail",
+            "exactIdentities": 4,
+            "rawBoundaryChecks": 8,
+            "bindingsChecked": true
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:010",
+        "source": 63524,
+        "target": 89012,
+        "options": {
+          "mode": "tail",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "constructed",
+        "kind": "algebra",
+        "result": {
+          "status": "constructed",
+          "certificate": {
+            "schema": "SBC01-operator-v1",
+            "record_id": "SBC01:operator:A063524:A089012:tail:k3:d3:e4:v1",
+            "author": "Komorebi P.",
+            "mode": "tail",
+            "scope": "eventual aligned local index n>=0; fixed endpoints over Q; finite correction is DATA",
+            "source_identity": "CONDITIONAL",
+            "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+            "index_scope": "Aligned local index; original offsets are metadata, not absolute-index shifts.",
+            "source": {
+              "id": "SINS:A063524",
+              "archive_id": 63524,
+              "offset": 0,
+              "p": [
+                "0",
+                "1"
+              ],
+              "q": [
+                "1"
+              ]
+            },
+            "target": {
+              "id": "SINS:A089012",
+              "archive_id": 89012,
+              "offset": 1,
+              "p": [
+                "1",
+                "0",
+                "0",
+                "1",
+                "1",
+                "0",
+                "1",
+                "1",
+                "0",
+                "0",
+                "1"
+              ],
+              "q": [
+                "1"
+              ]
+            },
+            "interpretation": "The source-only operator is exact for lane m>=N. At earlier indices the printed DATA correction is required; it is not a source-only full-index construction.",
+            "basis": {
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "nonzero_distinct_operator_columns": 1
+            },
+            "source_lanes": {
+              "denominator": [
+                "1"
+              ],
+              "numerators": [
+                [
+                  "0"
+                ],
+                [
+                  "1"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ]
+              ]
+            },
+            "target_lanes": {
+              "denominator": [
+                "1"
+              ],
+              "numerators": [
+                [
+                  "1",
+                  "1"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0",
+                  "1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "1"
+                ]
+              ]
+            },
+            "operators": [
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "1"
+                }
+              ],
+              [],
+              [],
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "1"
+                }
+              ]
+            ],
+            "residuals": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "1"
+              ]
+            ],
+            "boundary": {
+              "classification": "DATA; finite correction, not source-derived",
+              "lane_thresholds": [
+                2,
+                0,
+                3,
+                2
+              ],
+              "lane_cutoff": 3,
+              "safe_local_cutoff": 12,
+              "minimal_local_cutoff": 11,
+              "values": [
+                [
+                  "0",
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1",
+                  "1"
+                ],
+                [
+                  "0",
+                  "1",
+                  "0"
+                ]
+              ],
+              "minimality": "Cutoffs are minimal for these printed residuals; no optimality over other operators is asserted."
+            },
+            "identity": "B_r - sum c*theta^d*S^k*A_j = E_r in Q(z); E_r is the printed polynomial residual.",
+            "description_bytes": {
+              "source": 75,
+              "target": 111,
+              "operator": 125,
+              "boundary": 377,
+              "other_payload": 1441,
+              "full_payload": 2129,
+              "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+              "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+            }
+          },
+          "resources": {
+            "operations": 939,
+            "rational_operations": 254,
+            "elapsed_ms": 0.38219999999999743,
+            "peak_coefficient_bits": 1,
+            "peak_polynomial_degree": 10,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          },
+          "verification": {
+            "valid": true,
+            "mode": "tail",
+            "exactIdentities": 4,
+            "rawBoundaryChecks": 12,
+            "bindingsChecked": true
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:011",
+        "source": 35,
+        "target": 338,
+        "options": {
+          "mode": "tail",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "constructed",
+        "kind": "algebra",
+        "result": {
+          "status": "constructed",
+          "certificate": {
+            "schema": "SBC01-operator-v1",
+            "record_id": "SBC01:operator:A000035:A000338:tail:k3:d3:e4:v1",
+            "author": "Komorebi P.",
+            "mode": "tail",
+            "scope": "eventual aligned local index n>=0; fixed endpoints over Q; finite correction is DATA",
+            "source_identity": "CONDITIONAL",
+            "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+            "index_scope": "Aligned local index; original offsets are metadata, not absolute-index shifts.",
+            "source": {
+              "id": "SINS:A000035",
+              "archive_id": 35,
+              "offset": 0,
+              "p": [
+                "0",
+                "1"
+              ],
+              "q": [
+                "1",
+                "0",
+                "-1"
+              ]
+            },
+            "target": {
+              "id": "SINS:A000338",
+              "archive_id": 338,
+              "offset": 3,
+              "p": [
+                "5",
+                "3",
+                "3",
+                "-2"
+              ],
+              "q": [
+                "1",
+                "-3",
+                "3",
+                "-1"
+              ]
+            },
+            "interpretation": "The source-only operator is exact for lane m>=N. At earlier indices the printed DATA correction is required; it is not a source-only full-index construction.",
+            "basis": {
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "nonzero_distinct_operator_columns": 4
+            },
+            "source_lanes": {
+              "denominator": [
+                "1",
+                "-2",
+                "1"
+              ],
+              "numerators": [
+                [
+                  "0"
+                ],
+                [
+                  "1",
+                  "-1"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "1",
+                  "-1"
+                ]
+              ]
+            },
+            "target_lanes": {
+              "denominator": [
+                "1",
+                "-3",
+                "3",
+                "-1"
+              ],
+              "numerators": [
+                [
+                  "5",
+                  "102",
+                  "39",
+                  "-2"
+                ],
+                [
+                  "18",
+                  "114",
+                  "12"
+                ],
+                [
+                  "42",
+                  "102"
+                ],
+                [
+                  "75",
+                  "72",
+                  "-3"
+                ]
+              ]
+            },
+            "operators": [
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "3"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 1,
+                  "coefficient": "42"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 2,
+                  "coefficient": "72"
+                }
+              ],
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "18"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 1,
+                  "coefficient": "78"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 2,
+                  "coefficient": "72"
+                }
+              ],
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "42"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 1,
+                  "coefficient": "114"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 2,
+                  "coefficient": "72"
+                }
+              ],
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "75"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 1,
+                  "coefficient": "150"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 2,
+                  "coefficient": "72"
+                }
+              ]
+            ],
+            "residuals": [
+              [
+                "2"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ]
+            ],
+            "boundary": {
+              "classification": "DATA; finite correction, not source-derived",
+              "lane_thresholds": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "lane_cutoff": 1,
+              "safe_local_cutoff": 4,
+              "minimal_local_cutoff": 1,
+              "values": [
+                [
+                  "2"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ]
+              ],
+              "minimality": "Cutoffs are minimal for these printed residuals; no optimality over other operators is asserted."
+            },
+            "identity": "B_r - sum c*theta^d*S^k*A_j = E_r in Q(z); E_r is the printed polynomial residual.",
+            "description_bytes": {
+              "source": 81,
+              "target": 96,
+              "operator": 706,
+              "boundary": 327,
+              "other_payload": 1503,
+              "full_payload": 2713,
+              "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+              "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+            }
+          },
+          "resources": {
+            "operations": 22208,
+            "rational_operations": 6648,
+            "elapsed_ms": 3.0383000000000067,
+            "peak_coefficient_bits": 15,
+            "peak_polynomial_degree": 15,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          },
+          "verification": {
+            "valid": true,
+            "mode": "tail",
+            "exactIdentities": 4,
+            "rawBoundaryChecks": 4,
+            "bindingsChecked": true
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:012",
+        "source": 35,
+        "target": 655,
+        "options": {
+          "mode": "tail",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "constructed",
+        "kind": "algebra",
+        "result": {
+          "status": "constructed",
+          "certificate": {
+            "schema": "SBC01-operator-v1",
+            "record_id": "SBC01:operator:A000035:A000655:tail:k3:d3:e4:v1",
+            "author": "Komorebi P.",
+            "mode": "tail",
+            "scope": "eventual aligned local index n>=0; fixed endpoints over Q; finite correction is DATA",
+            "source_identity": "CONDITIONAL",
+            "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+            "index_scope": "Aligned local index; original offsets are metadata, not absolute-index shifts.",
+            "source": {
+              "id": "SINS:A000035",
+              "archive_id": 35,
+              "offset": 0,
+              "p": [
+                "0",
+                "1"
+              ],
+              "q": [
+                "1",
+                "0",
+                "-1"
+              ]
+            },
+            "target": {
+              "id": "SINS:A000655",
+              "archive_id": 655,
+              "offset": 1,
+              "p": [
+                "1",
+                "2",
+                "2",
+                "-1"
+              ],
+              "q": [
+                "1",
+                "-1"
+              ]
+            },
+            "interpretation": "The source-only operator is exact for lane m>=N. At earlier indices the printed DATA correction is required; it is not a source-only full-index construction.",
+            "basis": {
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "nonzero_distinct_operator_columns": 4
+            },
+            "source_lanes": {
+              "denominator": [
+                "1",
+                "-2",
+                "1"
+              ],
+              "numerators": [
+                [
+                  "0"
+                ],
+                [
+                  "1",
+                  "-1"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "1",
+                  "-1"
+                ]
+              ]
+            },
+            "target_lanes": {
+              "denominator": [
+                "1",
+                "-1"
+              ],
+              "numerators": [
+                [
+                  "1",
+                  "3"
+                ],
+                [
+                  "3",
+                  "1"
+                ],
+                [
+                  "5",
+                  "-1"
+                ],
+                [
+                  "4"
+                ]
+              ]
+            },
+            "operators": [
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "4"
+                }
+              ],
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "4"
+                }
+              ],
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "4"
+                }
+              ],
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "4"
+                }
+              ]
+            ],
+            "residuals": [
+              [
+                "-3"
+              ],
+              [
+                "-1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ]
+            ],
+            "boundary": {
+              "classification": "DATA; finite correction, not source-derived",
+              "lane_thresholds": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "lane_cutoff": 1,
+              "safe_local_cutoff": 4,
+              "minimal_local_cutoff": 3,
+              "values": [
+                [
+                  "-3"
+                ],
+                [
+                  "-1"
+                ],
+                [
+                  "1"
+                ],
+                [
+                  "0"
+                ]
+              ],
+              "minimality": "Cutoffs are minimal for these printed residuals; no optimality over other operators is asserted."
+            },
+            "identity": "B_r - sum c*theta^d*S^k*A_j = E_r in Q(z); E_r is the printed polynomial residual.",
+            "description_bytes": {
+              "source": 81,
+              "target": 87,
+              "operator": 237,
+              "boundary": 331,
+              "other_payload": 1461,
+              "full_payload": 2197,
+              "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+              "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+            }
+          },
+          "resources": {
+            "operations": 16448,
+            "rational_operations": 5021,
+            "elapsed_ms": 1.9852999999999952,
+            "peak_coefficient_bits": 9,
+            "peak_polynomial_degree": 13,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          },
+          "verification": {
+            "valid": true,
+            "mode": "tail",
+            "exactIdentities": 4,
+            "rawBoundaryChecks": 4,
+            "bindingsChecked": true
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:013",
+        "source": 45,
+        "target": 6355,
+        "options": {
+          "mode": "tail",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "constructed",
+        "kind": "algebra",
+        "result": {
+          "status": "constructed",
+          "certificate": {
+            "schema": "SBC01-operator-v1",
+            "record_id": "SBC01:operator:A000045:A006355:tail:k3:d3:e4:v1",
+            "author": "Komorebi P.",
+            "mode": "tail",
+            "scope": "eventual aligned local index n>=0; fixed endpoints over Q; finite correction is DATA",
+            "source_identity": "CONDITIONAL",
+            "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+            "index_scope": "Aligned local index; original offsets are metadata, not absolute-index shifts.",
+            "source": {
+              "id": "SINS:A000045",
+              "archive_id": 45,
+              "offset": 0,
+              "p": [
+                "0",
+                "1"
+              ],
+              "q": [
+                "1",
+                "-1",
+                "-1"
+              ]
+            },
+            "target": {
+              "id": "SINS:A006355",
+              "archive_id": 6355,
+              "offset": 0,
+              "p": [
+                "1",
+                "-1",
+                "1"
+              ],
+              "q": [
+                "1",
+                "-1",
+                "-1"
+              ]
+            },
+            "interpretation": "The source-only operator is exact for lane m>=N. At earlier indices the printed DATA correction is required; it is not a source-only full-index construction.",
+            "basis": {
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "nonzero_distinct_operator_columns": 64
+            },
+            "source_lanes": {
+              "denominator": [
+                "1",
+                "-7",
+                "1"
+              ],
+              "numerators": [
+                [
+                  "0",
+                  "3"
+                ],
+                [
+                  "1",
+                  "-2"
+                ],
+                [
+                  "1",
+                  "1"
+                ],
+                [
+                  "2",
+                  "-1"
+                ]
+              ]
+            },
+            "target_lanes": {
+              "denominator": [
+                "1",
+                "-7",
+                "1"
+              ],
+              "numerators": [
+                [
+                  "1",
+                  "-3",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "6"
+                ],
+                [
+                  "2",
+                  "-4"
+                ],
+                [
+                  "2",
+                  "2"
+                ]
+              ]
+            },
+            "operators": [
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "-10/3"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "2/3"
+                }
+              ],
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "2"
+                }
+              ],
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "-4/3"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "2/3"
+                }
+              ],
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "2/3"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "2/3"
+                }
+              ]
+            ],
+            "residuals": [
+              [
+                "-1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ]
+            ],
+            "boundary": {
+              "classification": "DATA; finite correction, not source-derived",
+              "lane_thresholds": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "lane_cutoff": 1,
+              "safe_local_cutoff": 4,
+              "minimal_local_cutoff": 1,
+              "values": [
+                [
+                  "-1"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ]
+              ],
+              "minimality": "Cutoffs are minimal for these printed residuals; no optimality over other operators is asserted."
+            },
+            "identity": "B_r - sum c*theta^d*S^k*A_j = E_r in Q(z); E_r is the printed polynomial residual.",
+            "description_bytes": {
+              "source": 82,
+              "target": 89,
+              "operator": 423,
+              "boundary": 329,
+              "other_payload": 1484,
+              "full_payload": 2407,
+              "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+              "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+            }
+          },
+          "resources": {
+            "operations": 109201,
+            "rational_operations": 18015,
+            "elapsed_ms": 14.153200000000012,
+            "peak_coefficient_bits": 38,
+            "peak_polynomial_degree": 14,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          },
+          "verification": {
+            "valid": true,
+            "mode": "tail",
+            "exactIdentities": 4,
+            "rawBoundaryChecks": 4,
+            "bindingsChecked": true
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:014",
+        "source": 45,
+        "target": 54886,
+        "options": {
+          "mode": "tail",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "constructed",
+        "kind": "algebra",
+        "result": {
+          "status": "constructed",
+          "certificate": {
+            "schema": "SBC01-operator-v1",
+            "record_id": "SBC01:operator:A000045:A054886:tail:k3:d3:e4:v1",
+            "author": "Komorebi P.",
+            "mode": "tail",
+            "scope": "eventual aligned local index n>=0; fixed endpoints over Q; finite correction is DATA",
+            "source_identity": "CONDITIONAL",
+            "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+            "index_scope": "Aligned local index; original offsets are metadata, not absolute-index shifts.",
+            "source": {
+              "id": "SINS:A000045",
+              "archive_id": 45,
+              "offset": 0,
+              "p": [
+                "0",
+                "1"
+              ],
+              "q": [
+                "1",
+                "-1",
+                "-1"
+              ]
+            },
+            "target": {
+              "id": "SINS:A054886",
+              "archive_id": 54886,
+              "offset": 0,
+              "p": [
+                "1",
+                "2",
+                "2",
+                "1"
+              ],
+              "q": [
+                "1",
+                "-1",
+                "-1"
+              ]
+            },
+            "interpretation": "The source-only operator is exact for lane m>=N. At earlier indices the printed DATA correction is required; it is not a source-only full-index construction.",
+            "basis": {
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "nonzero_distinct_operator_columns": 64
+            },
+            "source_lanes": {
+              "denominator": [
+                "1",
+                "-7",
+                "1"
+              ],
+              "numerators": [
+                [
+                  "0",
+                  "3"
+                ],
+                [
+                  "1",
+                  "-2"
+                ],
+                [
+                  "1",
+                  "1"
+                ],
+                [
+                  "2",
+                  "-1"
+                ]
+              ]
+            },
+            "target_lanes": {
+              "denominator": [
+                "1",
+                "-7",
+                "1"
+              ],
+              "numerators": [
+                [
+                  "1",
+                  "9",
+                  "-1"
+                ],
+                [
+                  "3",
+                  "5",
+                  "-1"
+                ],
+                [
+                  "6"
+                ],
+                [
+                  "10",
+                  "-2"
+                ]
+              ]
+            },
+            "operators": [
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "2/3"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "2/3"
+                }
+              ],
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "-2/3"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "4/3"
+                }
+              ],
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "2"
+                }
+              ],
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "-2/3"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "10/3"
+                }
+              ]
+            ],
+            "residuals": [
+              [
+                "-1"
+              ],
+              [
+                "-1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ]
+            ],
+            "boundary": {
+              "classification": "DATA; finite correction, not source-derived",
+              "lane_thresholds": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "lane_cutoff": 1,
+              "safe_local_cutoff": 4,
+              "minimal_local_cutoff": 2,
+              "values": [
+                [
+                  "-1"
+                ],
+                [
+                  "-1"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ]
+              ],
+              "minimality": "Cutoffs are minimal for these printed residuals; no optimality over other operators is asserted."
+            },
+            "identity": "B_r - sum c*theta^d*S^k*A_j = E_r in Q(z); E_r is the printed polynomial residual.",
+            "description_bytes": {
+              "source": 82,
+              "target": 93,
+              "operator": 423,
+              "boundary": 331,
+              "other_payload": 1485,
+              "full_payload": 2414,
+              "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+              "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+            }
+          },
+          "resources": {
+            "operations": 111279,
+            "rational_operations": 18040,
+            "elapsed_ms": 10.094699999999989,
+            "peak_coefficient_bits": 38,
+            "peak_polynomial_degree": 14,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          },
+          "verification": {
+            "valid": true,
+            "mode": "tail",
+            "exactIdentities": 4,
+            "rawBoundaryChecks": 4,
+            "bindingsChecked": true
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:015",
+        "source": 73,
+        "target": 135491,
+        "options": {
+          "mode": "tail",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "constructed",
+        "kind": "algebra",
+        "result": {
+          "status": "constructed",
+          "certificate": {
+            "schema": "SBC01-operator-v1",
+            "record_id": "SBC01:operator:A000073:A135491:tail:k3:d3:e4:v1",
+            "author": "Komorebi P.",
+            "mode": "tail",
+            "scope": "eventual aligned local index n>=0; fixed endpoints over Q; finite correction is DATA",
+            "source_identity": "CONDITIONAL",
+            "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+            "index_scope": "Aligned local index; original offsets are metadata, not absolute-index shifts.",
+            "source": {
+              "id": "SINS:A000073",
+              "archive_id": 73,
+              "offset": 0,
+              "p": [
+                "0",
+                "0",
+                "1"
+              ],
+              "q": [
+                "1",
+                "-1",
+                "-1",
+                "-1"
+              ]
+            },
+            "target": {
+              "id": "SINS:A135491",
+              "archive_id": 135491,
+              "offset": 0,
+              "p": [
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "q": [
+                "1",
+                "-1",
+                "-1",
+                "-1"
+              ]
+            },
+            "interpretation": "The source-only operator is exact for lane m>=N. At earlier indices the printed DATA correction is required; it is not a source-only full-index construction.",
+            "basis": {
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "nonzero_distinct_operator_columns": 64
+            },
+            "source_lanes": {
+              "denominator": [
+                "1",
+                "-11",
+                "-5",
+                "-1"
+              ],
+              "numerators": [
+                [
+                  "0",
+                  "2",
+                  "2"
+                ],
+                [
+                  "0",
+                  "4"
+                ],
+                [
+                  "1",
+                  "-4",
+                  "-1"
+                ],
+                [
+                  "1",
+                  "2",
+                  "1"
+                ]
+              ]
+            },
+            "target_lanes": {
+              "denominator": [
+                "1",
+                "-11",
+                "-5",
+                "-1"
+              ],
+              "numerators": [
+                [
+                  "1",
+                  "3",
+                  "3",
+                  "1"
+                ],
+                [
+                  "2",
+                  "4",
+                  "2"
+                ],
+                [
+                  "4",
+                  "4"
+                ],
+                [
+                  "8"
+                ]
+              ]
+            },
+            "operators": [
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "-3/2"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "-5"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 2,
+                  "degree": 0,
+                  "coefficient": "1/2"
+                }
+              ],
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "1"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "1"
+                }
+              ],
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "2"
+                }
+              ],
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "-1/2"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "-2"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 2,
+                  "degree": 0,
+                  "coefficient": "1/2"
+                }
+              ]
+            ],
+            "residuals": [
+              [
+                "-1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ]
+            ],
+            "boundary": {
+              "classification": "DATA; finite correction, not source-derived",
+              "lane_thresholds": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "lane_cutoff": 1,
+              "safe_local_cutoff": 4,
+              "minimal_local_cutoff": 1,
+              "values": [
+                [
+                  "-1"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ]
+              ],
+              "minimality": "Cutoffs are minimal for these printed residuals; no optimality over other operators is asserted."
+            },
+            "identity": "B_r - sum c*theta^d*S^k*A_j = E_r in Q(z); E_r is the printed polynomial residual.",
+            "description_bytes": {
+              "source": 91,
+              "target": 99,
+              "operator": 534,
+              "boundary": 329,
+              "other_payload": 1511,
+              "full_payload": 2564,
+              "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+              "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+            }
+          },
+          "resources": {
+            "operations": 558157,
+            "rational_operations": 38493,
+            "elapsed_ms": 41.43180000000001,
+            "peak_coefficient_bits": 103,
+            "peak_polynomial_degree": 19,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          },
+          "verification": {
+            "valid": true,
+            "mode": "tail",
+            "exactIdentities": 4,
+            "rawBoundaryChecks": 4,
+            "bindingsChecked": true
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:016",
+        "source": 78,
+        "target": 135492,
+        "options": {
+          "mode": "tail",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "constructed",
+        "kind": "algebra",
+        "result": {
+          "status": "constructed",
+          "certificate": {
+            "schema": "SBC01-operator-v1",
+            "record_id": "SBC01:operator:A000078:A135492:tail:k3:d3:e4:v1",
+            "author": "Komorebi P.",
+            "mode": "tail",
+            "scope": "eventual aligned local index n>=0; fixed endpoints over Q; finite correction is DATA",
+            "source_identity": "CONDITIONAL",
+            "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+            "index_scope": "Aligned local index; original offsets are metadata, not absolute-index shifts.",
+            "source": {
+              "id": "SINS:A000078",
+              "archive_id": 78,
+              "offset": 0,
+              "p": [
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              "q": [
+                "1",
+                "-1",
+                "-1",
+                "-1",
+                "-1"
+              ]
+            },
+            "target": {
+              "id": "SINS:A135492",
+              "archive_id": 135492,
+              "offset": 0,
+              "p": [
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "q": [
+                "1",
+                "-1",
+                "-1",
+                "-1",
+                "-1"
+              ]
+            },
+            "interpretation": "The source-only operator is exact for lane m>=N. At earlier indices the printed DATA correction is required; it is not a source-only full-index construction.",
+            "basis": {
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "nonzero_distinct_operator_columns": 64
+            },
+            "source_lanes": {
+              "denominator": [
+                "1",
+                "-15",
+                "17",
+                "-7",
+                "1"
+              ],
+              "numerators": [
+                [
+                  "0",
+                  "1"
+                ],
+                [
+                  "0",
+                  "2",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "4",
+                  "-4",
+                  "1"
+                ],
+                [
+                  "1",
+                  "-7",
+                  "5",
+                  "-1"
+                ]
+              ]
+            },
+            "target_lanes": {
+              "denominator": [
+                "1",
+                "-15",
+                "17",
+                "-7",
+                "1"
+              ],
+              "numerators": [
+                [
+                  "1",
+                  "1",
+                  "-7",
+                  "5",
+                  "-1"
+                ],
+                [
+                  "2"
+                ],
+                [
+                  "4",
+                  "-2"
+                ],
+                [
+                  "8",
+                  "-8",
+                  "2"
+                ]
+              ]
+            },
+            "operators": [
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "-8"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "40"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 2,
+                  "degree": 0,
+                  "coefficient": "-58"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 3,
+                  "degree": 0,
+                  "coefficient": "4"
+                }
+              ],
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "2"
+                }
+              ],
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "-2"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "4"
+                }
+              ],
+              [
+                {
+                  "source_lane": 0,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "6"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 1,
+                  "degree": 0,
+                  "coefficient": "-26"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 2,
+                  "degree": 0,
+                  "coefficient": "30"
+                },
+                {
+                  "source_lane": 0,
+                  "shift": 3,
+                  "degree": 0,
+                  "coefficient": "-2"
+                }
+              ]
+            ],
+            "residuals": [
+              [
+                "-1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ]
+            ],
+            "boundary": {
+              "classification": "DATA; finite correction, not source-derived",
+              "lane_thresholds": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "lane_cutoff": 1,
+              "safe_local_cutoff": 4,
+              "minimal_local_cutoff": 1,
+              "values": [
+                [
+                  "-1"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "0"
+                ]
+              ],
+              "minimality": "Cutoffs are minimal for these printed residuals; no optimality over other operators is asserted."
+            },
+            "identity": "B_r - sum c*theta^d*S^k*A_j = E_r in Q(z); E_r is the printed polynomial residual.",
+            "description_bytes": {
+              "source": 100,
+              "target": 108,
+              "operator": 645,
+              "boundary": 329,
+              "other_payload": 1539,
+              "full_payload": 2721,
+              "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+              "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+            }
+          },
+          "resources": {
+            "operations": 1777505,
+            "rational_operations": 63174,
+            "elapsed_ms": 204.891,
+            "peak_coefficient_bits": 189,
+            "peak_polynomial_degree": 24,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          },
+          "verification": {
+            "valid": true,
+            "mode": "tail",
+            "exactIdentities": 4,
+            "rawBoundaryChecks": 4,
+            "bindingsChecked": true
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:017",
+        "source": 35,
+        "target": 4766,
+        "options": {
+          "mode": "tail",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "constructed",
+        "kind": "algebra",
+        "result": {
+          "status": "constructed",
+          "certificate": {
+            "schema": "SBC01-operator-v1",
+            "record_id": "SBC01:operator:A000035:A004766:tail:k3:d3:e4:v1",
+            "author": "Komorebi P.",
+            "mode": "tail",
+            "scope": "eventual aligned local index n>=0; fixed endpoints over Q; finite correction is DATA",
+            "source_identity": "CONDITIONAL",
+            "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+            "index_scope": "Aligned local index; original offsets are metadata, not absolute-index shifts.",
+            "source": {
+              "id": "SINS:A000035",
+              "archive_id": 35,
+              "offset": 0,
+              "p": [
+                "0",
+                "1"
+              ],
+              "q": [
+                "1",
+                "0",
+                "-1"
+              ]
+            },
+            "target": {
+              "id": "SINS:A004766",
+              "archive_id": 4766,
+              "offset": 1,
+              "p": [
+                "5",
+                "-1"
+              ],
+              "q": [
+                "1",
+                "-2",
+                "1"
+              ]
+            },
+            "interpretation": "The source-only operator is exact for lane m>=N. At earlier indices the printed DATA correction is required; it is not a source-only full-index construction.",
+            "basis": {
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "nonzero_distinct_operator_columns": 4
+            },
+            "source_lanes": {
+              "denominator": [
+                "1",
+                "-2",
+                "1"
+              ],
+              "numerators": [
+                [
+                  "0"
+                ],
+                [
+                  "1",
+                  "-1"
+                ],
+                [
+                  "0"
+                ],
+                [
+                  "1",
+                  "-1"
+                ]
+              ]
+            },
+            "target_lanes": {
+              "denominator": [
+                "1",
+                "-2",
+                "1"
+              ],
+              "numerators": [
+                [
+                  "5",
+                  "11"
+                ],
+                [
+                  "9",
+                  "7"
+                ],
+                [
+                  "13",
+                  "3"
+                ],
+                [
+                  "17",
+                  "-1"
+                ]
+              ]
+            },
+            "operators": [
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "5"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 1,
+                  "coefficient": "16"
+                }
+              ],
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "9"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 1,
+                  "coefficient": "16"
+                }
+              ],
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "13"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 1,
+                  "coefficient": "16"
+                }
+              ],
+              [
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 0,
+                  "coefficient": "17"
+                },
+                {
+                  "source_lane": 1,
+                  "shift": 0,
+                  "degree": 1,
+                  "coefficient": "16"
+                }
+              ]
+            ],
+            "residuals": [
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ]
+            ],
+            "boundary": {
+              "classification": "DATA; finite correction, not source-derived",
+              "lane_thresholds": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "lane_cutoff": 0,
+              "safe_local_cutoff": 0,
+              "minimal_local_cutoff": 0,
+              "values": [
+                [],
+                [],
+                [],
+                []
+              ],
+              "minimality": "Cutoffs are minimal for these printed residuals; no optimality over other operators is asserted."
+            },
+            "identity": "B_r - sum c*theta^d*S^k*A_j = E_r in Q(z); E_r is the printed polynomial residual.",
+            "description_bytes": {
+              "source": 81,
+              "target": 84,
+              "operator": 471,
+              "boundary": 315,
+              "other_payload": 1472,
+              "full_payload": 2423,
+              "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+              "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+            }
+          },
+          "resources": {
+            "operations": 18550,
+            "rational_operations": 5752,
+            "elapsed_ms": 1.856800000000021,
+            "peak_coefficient_bits": 12,
+            "peak_polynomial_degree": 14,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          },
+          "verification": {
+            "valid": true,
+            "mode": "tail",
+            "exactIdentities": 4,
+            "rawBoundaryChecks": 0,
+            "bindingsChecked": true
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:018",
+        "source": 45,
+        "target": 79,
+        "options": {
+          "mode": "causal",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "unavailable",
+        "kind": "algebra",
+        "result": {
+          "status": "unavailable",
+          "reason": "causal quotient is not regular at zero",
+          "resources": {
+            "operations": 24,
+            "rational_operations": 0,
+            "elapsed_ms": 0.11979999999999791,
+            "peak_coefficient_bits": 2,
+            "peak_polynomial_degree": 2,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:019",
+        "source": 4,
+        "target": 7,
+        "options": {
+          "mode": "full",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "unavailable",
+        "kind": "algebra",
+        "result": {
+          "status": "unavailable",
+          "reason": "target outside declared finite operator/residual basis",
+          "resources": {
+            "operations": 552,
+            "rational_operations": 165,
+            "elapsed_ms": 0.17149999999998045,
+            "peak_coefficient_bits": 1,
+            "peak_polynomial_degree": 0,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:020",
+        "source": 45,
+        "target": 69476,
+        "options": {
+          "mode": "full",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "unavailable",
+        "kind": "algebra",
+        "result": {
+          "status": "unavailable",
+          "reason": "target outside declared finite operator/residual basis",
+          "resources": {
+            "operations": 102078,
+            "rational_operations": 16559,
+            "elapsed_ms": 7.994700000000023,
+            "peak_coefficient_bits": 42,
+            "peak_polynomial_degree": 10,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:021",
+        "source": 4,
+        "target": 12,
+        "options": {
+          "mode": "tail",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "unavailable",
+        "kind": "algebra",
+        "result": {
+          "status": "unavailable",
+          "reason": "target outside declared finite operator/residual basis",
+          "resources": {
+            "operations": 992,
+            "rational_operations": 302,
+            "elapsed_ms": 0.2167999999999779,
+            "peak_coefficient_bits": 1,
+            "peak_polynomial_degree": 5,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:022",
+        "source": 45,
+        "target": 69476,
+        "options": {
+          "mode": "tail",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "unavailable",
+        "kind": "algebra",
+        "result": {
+          "status": "unavailable",
+          "reason": "target outside declared finite operator/residual basis",
+          "resources": {
+            "operations": 116662,
+            "rational_operations": 17979,
+            "elapsed_ms": 9.531299999999987,
+            "peak_coefficient_bits": 50,
+            "peak_polynomial_degree": 14,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:023",
+        "source": 35,
+        "target": 4766,
+        "options": {
+          "mode": "full",
+          "max_shift": 3,
+          "max_degree": 3,
+          "limits": {
+            "operations": 1
+          }
+        },
+        "expected_status": "unavailable",
+        "kind": "forced operation cap",
+        "result": {
+          "status": "unavailable",
+          "reason": "coefficient operation resource limit",
+          "resources": {
+            "operations": 2,
+            "rational_operations": 0,
+            "elapsed_ms": 0.04060000000004038,
+            "peak_coefficient_bits": 0,
+            "peak_polynomial_degree": 0,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 1,
+              "deadline_ms": 8000
+            }
+          }
+        },
+        "expected_matched": true
+      },
+      {
+        "record_id": "SBC01:pilot:024",
+        "source": 8,
+        "target": 12,
+        "options": {
+          "mode": "causal",
+          "max_shift": 3,
+          "max_degree": 3
+        },
+        "expected_status": "unavailable",
+        "kind": "archived input degree cap",
+        "result": {
+          "status": "unavailable",
+          "reason": "input polynomial degree resource limit",
+          "resources": {
+            "operations": 4,
+            "rational_operations": 0,
+            "elapsed_ms": 0.01859999999999218,
+            "peak_coefficient_bits": 1,
+            "peak_polynomial_degree": 0,
+            "limits": {
+              "input_degree": 16,
+              "input_digits": 64,
+              "coefficient_bits": 4096,
+              "polynomial_degree": 128,
+              "max_shift": 3,
+              "max_degree": 3,
+              "residual_degree": 4,
+              "operator_columns": 64,
+              "operations": 3000000,
+              "deadline_ms": 8000
+            }
+          }
+        },
+        "expected_matched": true
+      }
+    ]
+  },
+  "elapsed_seconds": 20.438,
+  "source_identity": "CONDITIONAL",
+  "new_oeis_labels": 0,
+  "non_claims": "Selected requests include one zero self-pair; these are not a census of distinct endpoint pairs or operators. All unavailable outcomes retain their bounded meaning."
+}

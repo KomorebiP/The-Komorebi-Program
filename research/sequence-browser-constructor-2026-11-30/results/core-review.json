@@ -1,0 +1,1068 @@
+{
+  "schema": "SBC01-core-review-v1",
+  "record_id": "SBC01:core-review:v1",
+  "author": "Komorebi P.",
+  "status": "PASS_WITH_STATED_SCOPE",
+  "created_utc": "2026-11-30T01:29:40.547377+00:00",
+  "review_type": "Local author self-review and synthetic design tests; no external review or formal kernel verification.",
+  "inputs_sha256": {
+    "workspaces/continuation_12_browser_constructor/INTERFACE.md": "fbdf51623d6a5ba140ca15edb0bef0360a21d58862adc79c69bd44c35851c7e8",
+    "workspaces/continuation_12_browser_constructor/website/assets/sequence-constructor-core.mjs": "301a3e39d3db13dd84d7edadda6c196a8ebac2f43ef09a1ccf42f812cacad4ae",
+    "workspaces/continuation_12_browser_constructor/tests/test_constructor_core.mjs": "eb44d382eabf97ebdd40663e0237bed6772046b68b666144c6234ba2c0b9dd2c",
+    "workspaces/continuation_12_browser_constructor/PROOFS_CORE.md": "06bf3a0c476c225f7791c8c40aed9384eec73c2738fdc760711a0adc3997fb59",
+    "workspaces/continuation_12_browser_constructor/inputs/sut01-proofs_tail.md": "1ae477178af43a634aa2fd350419a2544266f3476afcc57898e6b351c563341c"
+  },
+  "input_hashes_unchanged": true,
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "unit_tests": {
+    "command": "node --test workspaces/continuation_12_browser_constructor/tests/test_constructor_core.mjs",
+    "exit_status": 0,
+    "tests": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "wall_seconds": 0.375,
+    "stdout": "\u2714 causal quotient preserves raw bindings, offsets and exact nonunit constants (10.3508ms)\n\u2714 zero endpoints distinguish causal/full from tail finite DATA (9.5638ms)\n\u2714 tail operator on a nonfinite target retains a nonzero transient correction (5.6571ms)\n\u2714 full forward shifts retain and remove source transients at the proper boundary (1.8473ms)\n\u2714 repeated roots and polynomial weights are solved over exact rationals (2.7285ms)\n\u2714 nonminimal collided packet denominators and nonreduced raw presentations remain exact (14.1506ms)\n\u2714 residual degree four is attained by input x^16 and is not a free full correction (0.7964ms)\n\u2714 bounded failures, malformed inputs and caps never become nonmembership results (1.7372ms)\n\u2139 tests 8\n\u2139 suites 0\n\u2139 pass 8\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 152.826\n",
+    "stderr": ""
+  },
+  "finite_assertions": {
+    "constructed_design_certificates": 15,
+    "all_constructed_cost_partitions_checked": true,
+    "raw_recurrence_oracle": {
+      "total_equalities": 576,
+      "causal_convolution_equalities": 64,
+      "causal_index_range": [
+        0,
+        63
+      ],
+      "packet_equalities": 512,
+      "packet_fixture_count": 8,
+      "target_lanes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "packet_lane_index_range": [
+        0,
+        15
+      ],
+      "source_indices_generated": [
+        0,
+        79
+      ],
+      "method": "Independent test-only BigInt Fraction recurrence from raw P/Q; packet oracle evaluates printed c*m^d*a[4*(m+k)+j] and polynomial residual directly."
+    },
+    "cap_and_bad_input_cases": {
+      "general_unavailable_cases": 26,
+      "operations_zero": true,
+      "deadline_zero": true,
+      "lower_structural_caps": true,
+      "higher_or_unknown_caps_rejected": true,
+      "prototype_property_not_a_cap": true,
+      "no_false_nonmembership_status": true
+    },
+    "sharp_residual_case": {
+      "source": "0",
+      "target": "x^16",
+      "residual_lane_zero": "z^4",
+      "lane_cutoff": 5,
+      "safe_local_cutoff": 20,
+      "minimal_local_cutoff": 17
+    }
+  },
+  "mathematical_review": {
+    "SBC01_C01": "Causal N=R*Q/x^v, D=S*P/x^v with D(0)!=0 is an exact fixed-model identity; zero target uses H=0. Output multiplier is not a compression claim.",
+    "SBC01_C02": "The twice-normalized even norm construction gives a nonminimal D with Q dividing D(x^4); exact U=P*D(x^4)/Q splitting proves full lanes. These denominators must never be used as membership signatures.",
+    "SBC01_C03": "Numerator theta recurrence and exact simultaneous four-RHS RREF compare complete polynomial coefficients. Full has no DATA columns; tail has explicit residual columns.",
+    "SBC01_C04": "Printed residuals determine sufficient/minimal lane threshold N and minimal original local cutoff L, with safe cutoff4N; degree4 is sharp in inputdegree16 scope.",
+    "SBC01_C05": "Recursively sorted compact UTF-8 JSON costs form disjoint components and exact complete payload via a bounded fixed point."
+  },
+  "caps": {
+    "input_degree": 16,
+    "input_digits": 64,
+    "coefficient_bits": 4096,
+    "polynomial_degree": 128,
+    "max_shift": 3,
+    "max_degree": 3,
+    "residual_degree": 4,
+    "operator_columns": 64,
+    "operations": 3000000,
+    "deadline_ms": 8000,
+    "lower_caller_limits_only": true,
+    "resource_semantics": "Every malformed/basis/cap/deadline failure is unavailable, not general nonmembership. Normalized rational coefficients are bounded; temporary integer products may have roughly twice that bit length."
+  },
+  "integration": {
+    "independent_checker_required": true,
+    "checker_status": "Independent JS and Python standard-library checkers accepted every one of the 17 constructed certificates in the bounded archive pilot; both were freshly rechecked during this receipt review.",
+    "archive_pilot_executed_by_this_review": false,
+    "source_frozen_sha256": "301a3e39d3db13dd84d7edadda6c196a8ebac2f43ef09a1ccf42f812cacad4ae",
+    "root_worker_responsibility": "Publish a constructed certificate only after independent verification against both loaded raw models."
+  },
+  "proofreading": {
+    "scope": "Complete new PROOFS_CORE.md plus fixed certificate interpretation text",
+    "routine_edits": "none",
+    "mathematical_token_changes": "none during final self-review",
+    "unresolved_issues": []
+  },
+  "limitations": [
+    "Synthetic finite equality checks are supplementary; all-index soundness relies on exact identity proofs and independent acceptance.",
+    "Source model semantics remain CONDITIONAL; raw presentation matching is not archive authentication.",
+    "Nonminimal packet denominators are synthesis denominators only, never membership signatures.",
+    "No exhaustive archive construction census, unrestricted completeness, global cost minimum, new source coverage, literal formula total, universal transfer, Lean verification, or historical novelty is established."
+  ],
+  "review_completed_utc": "2026-11-30T01:39:54.366092+00:00",
+  "archive_pilot": {
+    "status": "PASS",
+    "scope": "Exactly the 24 predeclared archived requests, including one zero self-pair and repeated endpoints/modes/budget settings; not a nonself census, unique operator count, or success-rate estimate.",
+    "manifest_path": "workspaces/continuation_12_browser_constructor/results/browser-pilot-v1/manifest.json",
+    "manifest_sha256": "6f5eaaac6feaf34258f46be687fc7b7932e31669647beb8fdf5d8c41b5937c25",
+    "manifest_schema_version": 2,
+    "manifest_run_status": "completed",
+    "manifest_runtime_seconds": 20.875,
+    "timeout_seconds": 180.0,
+    "table_path": "workspaces/continuation_12_browser_constructor/results/browser-pilot-v1/table.json",
+    "table_sha256": "7960c12013f4e757f210372d65626cf29fa18f75ccb74f420b20144a66e149f5",
+    "javascript_result_path": "workspaces/continuation_12_browser_constructor/results/browser-pilot-v1/javascript.json",
+    "javascript_result_sha256": "06353b1a50c0a3d2d25e175b57c9a484e1f06eaba7d810909ce6c20fc22869da",
+    "requests": 24,
+    "constructed_certificate_records": 17,
+    "unavailable_requests": 7,
+    "constructed_by_mode": {
+      "causal": 2,
+      "full": 4,
+      "tail": 11
+    },
+    "exact_identities_per_checker": 62,
+    "raw_boundary_values_per_checker": 52,
+    "accounting_note": "The same62 identities and52 boundary values were checked in two languages; those counts are not added to imply124 distinct identities or104 distinct boundary values.",
+    "packet_sympy_reference_agreements": 15,
+    "causal_independent_cross_product_checks": 2,
+    "offset_mutations_rejected": 17,
+    "word_mutations_rejected": 2,
+    "mutation_note": "Mutation costs were retallied before rejection checks.",
+    "unavailable_control_requests": 5,
+    "forced_engineering_cap_requests": 2,
+    "max_observed_constructor_resources": {
+      "operations": 1777505,
+      "rational_operations": 63174,
+      "elapsed_ms": 204.891,
+      "peak_coefficient_bits": 189,
+      "peak_polynomial_degree": 24
+    },
+    "resource_note": "Measured on this declared selection and host; not a universal runtime or construction-success guarantee.",
+    "input_hashes_before_after_and_current_match": true,
+    "result_and_log_hashes_match": true,
+    "fresh_saved_certificate_recheck": {
+      "executed_by_this_review": true,
+      "resynthesis": false,
+      "javascript_certificates": 17,
+      "python_certificates": 17,
+      "status": "PASS",
+      "python_recheck_seconds": 0.046000000002095476,
+      "python_method": "check_browser_certificate.verify_certificate with hash-pinned full archive and pinned Fraction reference checker; no producer or SymPy import",
+      "javascript_method": "verifyBrowserOperator against both exact archived-subset raw bindings"
+    },
+    "records": [
+      {
+        "request_record_id": "SBC01:pilot:001",
+        "certificate_record_id": "SBC01:operator:A000079:A000045:causal:k0:d0:e0:v1",
+        "source": 79,
+        "target": 45,
+        "mode": "causal",
+        "certificate_compact_sha256": "3fec2861d5667ce08a71a5421d952250f9d93c23fa29c2cf01f24057e8ebb30e",
+        "exactIdentities": 1,
+        "rawBoundaryChecks": 0,
+        "lane_cutoff": null,
+        "resources": {
+          "operations": 120,
+          "rational_operations": 14,
+          "elapsed_ms": 1.1200000000000045,
+          "peak_coefficient_bits": 2,
+          "peak_polynomial_degree": 2,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        },
+        "description_bytes": {
+          "source": 73,
+          "target": 82,
+          "operator": 58,
+          "boundary": 0,
+          "other_payload": 974,
+          "full_payload": 1187,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "request_record_id": "SBC01:pilot:002",
+        "certificate_record_id": "SBC01:operator:A000004:A000004:causal:k0:d0:e0:v1",
+        "source": 4,
+        "target": 4,
+        "mode": "causal",
+        "certificate_compact_sha256": "8c33d858dfe06181fc12f17275c678133455566d9ad1ac12142cf7804a023798",
+        "exactIdentities": 1,
+        "rawBoundaryChecks": 0,
+        "lane_cutoff": null,
+        "resources": {
+          "operations": 70,
+          "rational_operations": 0,
+          "elapsed_ms": 0.6884999999999977,
+          "peak_coefficient_bits": 1,
+          "peak_polynomial_degree": 0,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        },
+        "description_bytes": {
+          "source": 67,
+          "target": 67,
+          "operator": 39,
+          "boundary": 0,
+          "other_payload": 974,
+          "full_payload": 1147,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "request_record_id": "SBC01:pilot:003",
+        "certificate_record_id": "SBC01:operator:A000035:A004766:full:k3:d3:e0:v1",
+        "source": 35,
+        "target": 4766,
+        "mode": "full",
+        "certificate_compact_sha256": "e4185e236c28390cd7b764b1092ce9d93a73d610fba27b8065071786bed0e1b8",
+        "exactIdentities": 4,
+        "rawBoundaryChecks": 0,
+        "lane_cutoff": 0,
+        "resources": {
+          "operations": 15448,
+          "rational_operations": 4672,
+          "elapsed_ms": 6.575099999999999,
+          "peak_coefficient_bits": 12,
+          "peak_polynomial_degree": 10,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        },
+        "description_bytes": {
+          "source": 81,
+          "target": 84,
+          "operator": 471,
+          "boundary": 315,
+          "other_payload": 1381,
+          "full_payload": 2332,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "request_record_id": "SBC01:pilot:004",
+        "certificate_record_id": "SBC01:operator:A000035:A000290:full:k3:d3:e0:v1",
+        "source": 35,
+        "target": 290,
+        "mode": "full",
+        "certificate_compact_sha256": "9565bd304abc4109b33107b169ac8f9ec3b98a1ef78d5dd33f9792fcd1bb57ae",
+        "exactIdentities": 4,
+        "rawBoundaryChecks": 0,
+        "lane_cutoff": 0,
+        "resources": {
+          "operations": 18385,
+          "rational_operations": 5433,
+          "elapsed_ms": 3.8766999999999996,
+          "peak_coefficient_bits": 13,
+          "peak_polynomial_degree": 14,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        },
+        "description_bytes": {
+          "source": 81,
+          "target": 91,
+          "operator": 585,
+          "boundary": 315,
+          "other_payload": 1403,
+          "full_payload": 2475,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "request_record_id": "SBC01:pilot:005",
+        "certificate_record_id": "SBC01:operator:A000045:A000032:full:k3:d3:e0:v1",
+        "source": 45,
+        "target": 32,
+        "mode": "full",
+        "certificate_compact_sha256": "65235ac642506688362ddf0736338c10c815b322ddea5d41685e611ccfe89410",
+        "exactIdentities": 4,
+        "rawBoundaryChecks": 0,
+        "lane_cutoff": 0,
+        "resources": {
+          "operations": 97400,
+          "rational_operations": 16559,
+          "elapsed_ms": 10.1344,
+          "peak_coefficient_bits": 38,
+          "peak_polynomial_degree": 10,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        },
+        "description_bytes": {
+          "source": 82,
+          "target": 83,
+          "operator": 479,
+          "boundary": 315,
+          "other_payload": 1388,
+          "full_payload": 2347,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "request_record_id": "SBC01:pilot:006",
+        "certificate_record_id": "SBC01:operator:A000129:A001333:full:k3:d3:e0:v1",
+        "source": 129,
+        "target": 1333,
+        "mode": "full",
+        "certificate_compact_sha256": "68b3dc1308c51c1fd1492da784f14f94ee3e1c5eeb502eff6af400fc41226d46",
+        "exactIdentities": 4,
+        "rawBoundaryChecks": 0,
+        "lane_cutoff": 0,
+        "resources": {
+          "operations": 121341,
+          "rational_operations": 16559,
+          "elapsed_ms": 12.605699999999999,
+          "peak_coefficient_bits": 74,
+          "peak_polynomial_degree": 10,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        },
+        "description_bytes": {
+          "source": 83,
+          "target": 85,
+          "operator": 490,
+          "boundary": 315,
+          "other_payload": 1392,
+          "full_payload": 2365,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "request_record_id": "SBC01:pilot:007",
+        "certificate_record_id": "SBC01:operator:A000004:A000007:tail:k3:d3:e4:v1",
+        "source": 4,
+        "target": 7,
+        "mode": "tail",
+        "certificate_compact_sha256": "bfed4d48fa84465f433097feba65c99fa2aef8ad07d053152451fc445197e21c",
+        "exactIdentities": 4,
+        "rawBoundaryChecks": 4,
+        "lane_cutoff": 1,
+        "resources": {
+          "operations": 687,
+          "rational_operations": 195,
+          "elapsed_ms": 0.906800000000004,
+          "peak_coefficient_bits": 1,
+          "peak_polynomial_degree": 4,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        },
+        "description_bytes": {
+          "source": 67,
+          "target": 67,
+          "operator": 13,
+          "boundary": 327,
+          "other_payload": 1423,
+          "full_payload": 1897,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "request_record_id": "SBC01:pilot:008",
+        "certificate_record_id": "SBC01:operator:A000004:A020821:tail:k3:d3:e4:v1",
+        "source": 4,
+        "target": 20821,
+        "mode": "tail",
+        "certificate_compact_sha256": "2ab7e515556b6c873f1cb8c249e92b3749448a20ebb9e41aa27452e736b54b02",
+        "exactIdentities": 4,
+        "rawBoundaryChecks": 4,
+        "lane_cutoff": 1,
+        "resources": {
+          "operations": 751,
+          "rational_operations": 209,
+          "elapsed_ms": 0.32680000000000575,
+          "peak_coefficient_bits": 3,
+          "peak_polynomial_degree": 4,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        },
+        "description_bytes": {
+          "source": 67,
+          "target": 79,
+          "operator": 13,
+          "boundary": 327,
+          "other_payload": 1423,
+          "full_payload": 1909,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "request_record_id": "SBC01:pilot:009",
+        "certificate_record_id": "SBC01:operator:A000004:A021036:tail:k3:d3:e4:v1",
+        "source": 4,
+        "target": 21036,
+        "mode": "tail",
+        "certificate_compact_sha256": "dbed35bd68965bcafaadac6faad74ef7102ff1d553d8eff310f18c93d082a8a8",
+        "exactIdentities": 4,
+        "rawBoundaryChecks": 8,
+        "lane_cutoff": 2,
+        "resources": {
+          "operations": 792,
+          "rational_operations": 220,
+          "elapsed_ms": 0.3300000000000125,
+          "peak_coefficient_bits": 3,
+          "peak_polynomial_degree": 4,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        },
+        "description_bytes": {
+          "source": 67,
+          "target": 87,
+          "operator": 13,
+          "boundary": 347,
+          "other_payload": 1427,
+          "full_payload": 1941,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "request_record_id": "SBC01:pilot:010",
+        "certificate_record_id": "SBC01:operator:A063524:A089012:tail:k3:d3:e4:v1",
+        "source": 63524,
+        "target": 89012,
+        "mode": "tail",
+        "certificate_compact_sha256": "325ee5cdd25e5b50071ed85f4aaa8bc23728a7647789602cd131887de9f1a756",
+        "exactIdentities": 4,
+        "rawBoundaryChecks": 12,
+        "lane_cutoff": 3,
+        "resources": {
+          "operations": 939,
+          "rational_operations": 254,
+          "elapsed_ms": 0.38219999999999743,
+          "peak_coefficient_bits": 1,
+          "peak_polynomial_degree": 10,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        },
+        "description_bytes": {
+          "source": 75,
+          "target": 111,
+          "operator": 125,
+          "boundary": 377,
+          "other_payload": 1441,
+          "full_payload": 2129,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "request_record_id": "SBC01:pilot:011",
+        "certificate_record_id": "SBC01:operator:A000035:A000338:tail:k3:d3:e4:v1",
+        "source": 35,
+        "target": 338,
+        "mode": "tail",
+        "certificate_compact_sha256": "5283bf3076edadee93dc9ae81d787cc12c86693e095ce89c3bb23bc70c41f7e8",
+        "exactIdentities": 4,
+        "rawBoundaryChecks": 4,
+        "lane_cutoff": 1,
+        "resources": {
+          "operations": 22208,
+          "rational_operations": 6648,
+          "elapsed_ms": 3.0383000000000067,
+          "peak_coefficient_bits": 15,
+          "peak_polynomial_degree": 15,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        },
+        "description_bytes": {
+          "source": 81,
+          "target": 96,
+          "operator": 706,
+          "boundary": 327,
+          "other_payload": 1503,
+          "full_payload": 2713,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "request_record_id": "SBC01:pilot:012",
+        "certificate_record_id": "SBC01:operator:A000035:A000655:tail:k3:d3:e4:v1",
+        "source": 35,
+        "target": 655,
+        "mode": "tail",
+        "certificate_compact_sha256": "1c4ec9acab922fc99e22b6b25c2a35184f65ec40157d1ba98f765134dd234f17",
+        "exactIdentities": 4,
+        "rawBoundaryChecks": 4,
+        "lane_cutoff": 1,
+        "resources": {
+          "operations": 16448,
+          "rational_operations": 5021,
+          "elapsed_ms": 1.9852999999999952,
+          "peak_coefficient_bits": 9,
+          "peak_polynomial_degree": 13,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        },
+        "description_bytes": {
+          "source": 81,
+          "target": 87,
+          "operator": 237,
+          "boundary": 331,
+          "other_payload": 1461,
+          "full_payload": 2197,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "request_record_id": "SBC01:pilot:013",
+        "certificate_record_id": "SBC01:operator:A000045:A006355:tail:k3:d3:e4:v1",
+        "source": 45,
+        "target": 6355,
+        "mode": "tail",
+        "certificate_compact_sha256": "d7eeda1766b04bbc7f0599d6b40246b9b628ddfb80ead2175ca9dc5d0bb53075",
+        "exactIdentities": 4,
+        "rawBoundaryChecks": 4,
+        "lane_cutoff": 1,
+        "resources": {
+          "operations": 109201,
+          "rational_operations": 18015,
+          "elapsed_ms": 14.153200000000012,
+          "peak_coefficient_bits": 38,
+          "peak_polynomial_degree": 14,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        },
+        "description_bytes": {
+          "source": 82,
+          "target": 89,
+          "operator": 423,
+          "boundary": 329,
+          "other_payload": 1484,
+          "full_payload": 2407,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "request_record_id": "SBC01:pilot:014",
+        "certificate_record_id": "SBC01:operator:A000045:A054886:tail:k3:d3:e4:v1",
+        "source": 45,
+        "target": 54886,
+        "mode": "tail",
+        "certificate_compact_sha256": "60e7cc7a6aab581d422a5e3e92220f2ebf81c4d18e602612298b928548dd5e0f",
+        "exactIdentities": 4,
+        "rawBoundaryChecks": 4,
+        "lane_cutoff": 1,
+        "resources": {
+          "operations": 111279,
+          "rational_operations": 18040,
+          "elapsed_ms": 10.094699999999989,
+          "peak_coefficient_bits": 38,
+          "peak_polynomial_degree": 14,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        },
+        "description_bytes": {
+          "source": 82,
+          "target": 93,
+          "operator": 423,
+          "boundary": 331,
+          "other_payload": 1485,
+          "full_payload": 2414,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "request_record_id": "SBC01:pilot:015",
+        "certificate_record_id": "SBC01:operator:A000073:A135491:tail:k3:d3:e4:v1",
+        "source": 73,
+        "target": 135491,
+        "mode": "tail",
+        "certificate_compact_sha256": "7a39117453d08617ca52199ae2eae70c16f34324506c914ff3288d3a282bf093",
+        "exactIdentities": 4,
+        "rawBoundaryChecks": 4,
+        "lane_cutoff": 1,
+        "resources": {
+          "operations": 558157,
+          "rational_operations": 38493,
+          "elapsed_ms": 41.43180000000001,
+          "peak_coefficient_bits": 103,
+          "peak_polynomial_degree": 19,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        },
+        "description_bytes": {
+          "source": 91,
+          "target": 99,
+          "operator": 534,
+          "boundary": 329,
+          "other_payload": 1511,
+          "full_payload": 2564,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "request_record_id": "SBC01:pilot:016",
+        "certificate_record_id": "SBC01:operator:A000078:A135492:tail:k3:d3:e4:v1",
+        "source": 78,
+        "target": 135492,
+        "mode": "tail",
+        "certificate_compact_sha256": "3157c146971a80c1d843decebc481459c9ece38d66a9b85c696b97de9d232482",
+        "exactIdentities": 4,
+        "rawBoundaryChecks": 4,
+        "lane_cutoff": 1,
+        "resources": {
+          "operations": 1777505,
+          "rational_operations": 63174,
+          "elapsed_ms": 204.891,
+          "peak_coefficient_bits": 189,
+          "peak_polynomial_degree": 24,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        },
+        "description_bytes": {
+          "source": 100,
+          "target": 108,
+          "operator": 645,
+          "boundary": 329,
+          "other_payload": 1539,
+          "full_payload": 2721,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "request_record_id": "SBC01:pilot:017",
+        "certificate_record_id": "SBC01:operator:A000035:A004766:tail:k3:d3:e4:v1",
+        "source": 35,
+        "target": 4766,
+        "mode": "tail",
+        "certificate_compact_sha256": "b9d9e2407c1c1d271c009f9e3ee0fe93c25b13cc829fc5fc6ec4c3aad50f7ce0",
+        "exactIdentities": 4,
+        "rawBoundaryChecks": 0,
+        "lane_cutoff": 0,
+        "resources": {
+          "operations": 18550,
+          "rational_operations": 5752,
+          "elapsed_ms": 1.856800000000021,
+          "peak_coefficient_bits": 12,
+          "peak_polynomial_degree": 14,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        },
+        "description_bytes": {
+          "source": 81,
+          "target": 84,
+          "operator": 471,
+          "boundary": 315,
+          "other_payload": 1472,
+          "full_payload": 2423,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      }
+    ],
+    "unavailable_details": [
+      {
+        "record_id": "SBC01:pilot:018",
+        "source": 45,
+        "target": 79,
+        "mode": "causal",
+        "kind": "algebra",
+        "reason": "causal quotient is not regular at zero",
+        "resources": {
+          "operations": 24,
+          "rational_operations": 0,
+          "elapsed_ms": 0.11979999999999791,
+          "peak_coefficient_bits": 2,
+          "peak_polynomial_degree": 2,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        }
+      },
+      {
+        "record_id": "SBC01:pilot:019",
+        "source": 4,
+        "target": 7,
+        "mode": "full",
+        "kind": "algebra",
+        "reason": "target outside declared finite operator/residual basis",
+        "resources": {
+          "operations": 552,
+          "rational_operations": 165,
+          "elapsed_ms": 0.17149999999998045,
+          "peak_coefficient_bits": 1,
+          "peak_polynomial_degree": 0,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        }
+      },
+      {
+        "record_id": "SBC01:pilot:020",
+        "source": 45,
+        "target": 69476,
+        "mode": "full",
+        "kind": "algebra",
+        "reason": "target outside declared finite operator/residual basis",
+        "resources": {
+          "operations": 102078,
+          "rational_operations": 16559,
+          "elapsed_ms": 7.994700000000023,
+          "peak_coefficient_bits": 42,
+          "peak_polynomial_degree": 10,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        }
+      },
+      {
+        "record_id": "SBC01:pilot:021",
+        "source": 4,
+        "target": 12,
+        "mode": "tail",
+        "kind": "algebra",
+        "reason": "target outside declared finite operator/residual basis",
+        "resources": {
+          "operations": 992,
+          "rational_operations": 302,
+          "elapsed_ms": 0.2167999999999779,
+          "peak_coefficient_bits": 1,
+          "peak_polynomial_degree": 5,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        }
+      },
+      {
+        "record_id": "SBC01:pilot:022",
+        "source": 45,
+        "target": 69476,
+        "mode": "tail",
+        "kind": "algebra",
+        "reason": "target outside declared finite operator/residual basis",
+        "resources": {
+          "operations": 116662,
+          "rational_operations": 17979,
+          "elapsed_ms": 9.531299999999987,
+          "peak_coefficient_bits": 50,
+          "peak_polynomial_degree": 14,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        }
+      },
+      {
+        "record_id": "SBC01:pilot:023",
+        "source": 35,
+        "target": 4766,
+        "mode": "full",
+        "kind": "forced operation cap",
+        "reason": "coefficient operation resource limit",
+        "resources": {
+          "operations": 2,
+          "rational_operations": 0,
+          "elapsed_ms": 0.04060000000004038,
+          "peak_coefficient_bits": 0,
+          "peak_polynomial_degree": 0,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 1,
+            "deadline_ms": 8000
+          }
+        }
+      },
+      {
+        "record_id": "SBC01:pilot:024",
+        "source": 8,
+        "target": 12,
+        "mode": "causal",
+        "kind": "archived input degree cap",
+        "reason": "input polynomial degree resource limit",
+        "resources": {
+          "operations": 4,
+          "rational_operations": 0,
+          "elapsed_ms": 0.01859999999999218,
+          "peak_coefficient_bits": 1,
+          "peak_polynomial_degree": 0,
+          "limits": {
+            "input_degree": 16,
+            "input_digits": 64,
+            "coefficient_bits": 4096,
+            "polynomial_degree": 128,
+            "max_shift": 3,
+            "max_degree": 3,
+            "residual_degree": 4,
+            "operator_columns": 64,
+            "operations": 3000000,
+            "deadline_ms": 8000
+          }
+        }
+      }
+    ],
+    "reviewed_execution_inputs_sha256": {
+      "workspaces/continuation_12_browser_constructor/src/run_browser_pilot.py": "b75df6975ff3696b3fdef022cce08e3339726daf35eaf01440f0f32714a528c0",
+      "workspaces/continuation_12_browser_constructor/src/browser_pilot.mjs": "9f2ef76e8c792ce4b51f17b1bef171da0bd3c77dbd1b484b0dbc49c269d9ba20",
+      "workspaces/continuation_12_browser_constructor/src/check_browser_certificate.py": "cafe7d004b24fb6917ab629227e2d3a4f81778019d018875563d833a6bf4b119",
+      "workspaces/continuation_12_browser_constructor/website/assets/sequence-constructor-core.mjs": "301a3e39d3db13dd84d7edadda6c196a8ebac2f43ef09a1ccf42f812cacad4ae",
+      "workspaces/continuation_12_browser_constructor/website/assets/sequence-constructor-checker.mjs": "875e0f8544af8398743879a9275f5982da696597c5444e08ddaf303787e5d1d4",
+      "workspaces/continuation_12_browser_constructor/website/assets/sequence-constructor-worker.mjs": "d081baee69b44e33f3e0237cf0fa5926809cc5676f1841bb728b04d0d52496a7",
+      "workspaces/continuation_12_browser_constructor/inputs/reference/check_tail.py": "11247b76b02d9f8457e39a01baf69117ea806f63d872943b6bb62bac5428fc38",
+      "workspaces/continuation_12_browser_constructor/inputs/reference/construct_tail.py": "de9e74b3fdc6b9ca5d354a519785bac5ed4c8867882977a1ff72b74bbdec6464",
+      "workspaces/continuation_12_browser_constructor/inputs/reference/full_checker.py": "d8c061c52f1725b351cd675e938d6f1b2e877e2c5b1c7a4d8f36fc2cfc27ed71",
+      "workspaces/continuation_12_browser_constructor/inputs/reference/full_construct.py": "65016f01539f3d86d64113f0d6bf9f3f20ee68fca208f678c0ff18c1f433373a",
+      "workspaces/continuation_12_browser_constructor/inputs/rational-models.jsonl.gz": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+      "workspaces/continuation_12_browser_constructor/data/pilot-models.json": "5a6432f8581819e4162f09f51a497948f14e1aec995bfb26e275114526b96fc3",
+      "workspaces/continuation_12_browser_constructor/data/pilot-pairs.json": "bbd00c486af893a9947a7610bc1bb2082cea4e3c97f9fe85ec94812f36310dc3"
+    },
+    "reviewed_result_artifacts": {
+      "workspaces/continuation_12_browser_constructor/results/browser-pilot-v1/manifest.json": "6f5eaaac6feaf34258f46be687fc7b7932e31669647beb8fdf5d8c41b5937c25",
+      "workspaces/continuation_12_browser_constructor/results/browser-pilot-v1/table.json": "7960c12013f4e757f210372d65626cf29fa18f75ccb74f420b20144a66e149f5",
+      "workspaces/continuation_12_browser_constructor/results/browser-pilot-v1/javascript.json": "06353b1a50c0a3d2d25e175b57c9a484e1f06eaba7d810909ce6c20fc22869da",
+      "workspaces/continuation_12_browser_constructor/results/browser-pilot-v1/stdout.txt": "267e5f2be6860ab4ba6ba8569d81f089cabab13841bed717a8e2a2924d7087b1",
+      "workspaces/continuation_12_browser_constructor/results/browser-pilot-v1/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "verdict": "Implementation and finite assertions verified on the stated synthetic and archived selected requests. All-index full/causal identities and eventual tail identities rely on exact certificate checks under the documented fixed-model assumptions. Local review only; no external or formal verification.",
+  "issues_found": [],
+  "change_scope": "No source, checker, worker, selected-pair data or frozen predecessor changed during receipt review. Only this review record was finalized."
+}

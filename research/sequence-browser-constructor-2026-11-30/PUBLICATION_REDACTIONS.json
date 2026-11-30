@@ -1,0 +1,23 @@
+{
+  "record_id": "SBC01:public-path-redactions:v1",
+  "files": [
+    {
+      "path": "results/browser-acceptance-v1-failed.json",
+      "local_original_sha256": "f1d272b4167d38b0892f92f83216517c61b04534da902baf03a112ca36e0ffbd",
+      "public_sha256": "a089926b4c159bf0f4847c5f0c8890c31e3c23b923941857c032679b68b6ce0d",
+      "change": "Only machine-local path prefixes replaced by <project> or <user> in public receipts; original local receipt retained"
+    },
+    {
+      "path": "results/browser-acceptance-v2.json",
+      "local_original_sha256": "59b0276f8e0be186f82058ef509da46566b0362f1cada0cd901a789f331866bb",
+      "public_sha256": "2cb03398d583c77dd88d23eb285c1ba3146d0fbc1c504c2ed50cbc78e2cb912b",
+      "change": "Only machine-local path prefixes replaced by <project> or <user> in public receipts; original local receipt retained"
+    },
+    {
+      "path": "results/browser-pilot-v1/manifest.json",
+      "local_original_sha256": "6f5eaaac6feaf34258f46be687fc7b7932e31669647beb8fdf5d8c41b5937c25",
+      "public_sha256": "c809693186feafa39d1506998fea009b039942ccd2b72790ac5f8e56a28fde9c",
+      "change": "Only machine-local path prefixes replaced by <project> or <user> in public receipts; original local receipt retained"
+    }
+  ]
+}
