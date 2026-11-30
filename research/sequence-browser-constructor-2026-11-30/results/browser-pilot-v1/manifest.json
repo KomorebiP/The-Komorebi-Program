@@ -1,0 +1,215 @@
+{
+  "schema_version": 2,
+  "claim_id": "SBC01:cross-language-browser-pilot",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "<user>\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-B",
+    "<project>\\workspaces\\continuation_12_browser_constructor\\src\\run_browser_pilot.py",
+    "--node",
+    "node",
+    "--output",
+    "<project>\\workspaces\\continuation_12_browser_constructor\\results\\browser-pilot-v1\\table.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "Node",
+        "version": "v24.22.3"
+      },
+      {
+        "name": "SymPy reference only",
+        "version": "1.14.0"
+      }
+    ],
+    "hardware": "Windows-11-10.0.26300-SP0"
+  },
+  "mathematics": {
+    "assertion_tested": "Execute24 predeclared archive requests in JS worker, including17 expected constructs,5 bounded algebra controls and2caps; independently validate every accepted certificate in JS and Python against pinned raw models; compare successful packet requests with frozen SymPy reference; reject bound-offset and word mutations",
+    "coefficient_domain": "Q exact normalized BigInt and Fraction polynomials; no numeric fitting",
+    "conventions": "Three separate causal/full/tail modes; aligned local indices; full residual0; tail finite DATA and cutoff; selected requests include one zero self-pair, not a nonself census",
+    "inputs": [
+      "Pinned archived41013-model source",
+      "Python-exact integer-string subset prepared before JS parsing",
+      "24predeclared requests"
+    ],
+    "bounds": {
+      "input_degree": 16,
+      "input_digits": 64,
+      "shift": 3,
+      "weight_degree": 3,
+      "residual_degree": 4,
+      "coefficient_bits": 4096,
+      "polynomial_degree": 128,
+      "operations_per_construct": 3000000,
+      "deadline_ms_per_construct": 8000,
+      "requests": 24
+    },
+    "non_claims": [
+      "No construction census or success-rate estimate",
+      "No new label coverage",
+      "No global optimality, source-only full equality from nonzero residual or universal transfer",
+      "Source identities CONDITIONAL"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-30T01:35:07.083883+00:00",
+    "runtime_seconds": 20.875,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 180.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "workspaces/continuation_12_browser_constructor/src/run_browser_pilot.py",
+    "workspaces/continuation_12_browser_constructor/src/browser_pilot.mjs",
+    "workspaces/continuation_12_browser_constructor/src/check_browser_certificate.py",
+    "workspaces/continuation_12_browser_constructor/website/assets/sequence-constructor-core.mjs",
+    "workspaces/continuation_12_browser_constructor/website/assets/sequence-constructor-checker.mjs",
+    "workspaces/continuation_12_browser_constructor/website/assets/sequence-constructor-worker.mjs",
+    "workspaces/continuation_12_browser_constructor/inputs/reference/check_tail.py",
+    "workspaces/continuation_12_browser_constructor/inputs/reference/construct_tail.py",
+    "workspaces/continuation_12_browser_constructor/inputs/reference/full_checker.py",
+    "workspaces/continuation_12_browser_constructor/inputs/reference/full_construct.py",
+    "workspaces/continuation_12_browser_constructor/inputs/rational-models.jsonl.gz",
+    "workspaces/continuation_12_browser_constructor/data/pilot-models.json",
+    "workspaces/continuation_12_browser_constructor/data/pilot-pairs.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "workspaces/continuation_12_browser_constructor/src/run_browser_pilot.py",
+      "sha256": "b75df6975ff3696b3fdef022cce08e3339726daf35eaf01440f0f32714a528c0",
+      "sha256_after": "b75df6975ff3696b3fdef022cce08e3339726daf35eaf01440f0f32714a528c0"
+    },
+    {
+      "path": "workspaces/continuation_12_browser_constructor/src/browser_pilot.mjs",
+      "sha256": "9f2ef76e8c792ce4b51f17b1bef171da0bd3c77dbd1b484b0dbc49c269d9ba20",
+      "sha256_after": "9f2ef76e8c792ce4b51f17b1bef171da0bd3c77dbd1b484b0dbc49c269d9ba20"
+    },
+    {
+      "path": "workspaces/continuation_12_browser_constructor/src/check_browser_certificate.py",
+      "sha256": "cafe7d004b24fb6917ab629227e2d3a4f81778019d018875563d833a6bf4b119",
+      "sha256_after": "cafe7d004b24fb6917ab629227e2d3a4f81778019d018875563d833a6bf4b119"
+    },
+    {
+      "path": "workspaces/continuation_12_browser_constructor/website/assets/sequence-constructor-core.mjs",
+      "sha256": "301a3e39d3db13dd84d7edadda6c196a8ebac2f43ef09a1ccf42f812cacad4ae",
+      "sha256_after": "301a3e39d3db13dd84d7edadda6c196a8ebac2f43ef09a1ccf42f812cacad4ae"
+    },
+    {
+      "path": "workspaces/continuation_12_browser_constructor/website/assets/sequence-constructor-checker.mjs",
+      "sha256": "875e0f8544af8398743879a9275f5982da696597c5444e08ddaf303787e5d1d4",
+      "sha256_after": "875e0f8544af8398743879a9275f5982da696597c5444e08ddaf303787e5d1d4"
+    },
+    {
+      "path": "workspaces/continuation_12_browser_constructor/website/assets/sequence-constructor-worker.mjs",
+      "sha256": "d081baee69b44e33f3e0237cf0fa5926809cc5676f1841bb728b04d0d52496a7",
+      "sha256_after": "d081baee69b44e33f3e0237cf0fa5926809cc5676f1841bb728b04d0d52496a7"
+    },
+    {
+      "path": "workspaces/continuation_12_browser_constructor/inputs/reference/check_tail.py",
+      "sha256": "11247b76b02d9f8457e39a01baf69117ea806f63d872943b6bb62bac5428fc38",
+      "sha256_after": "11247b76b02d9f8457e39a01baf69117ea806f63d872943b6bb62bac5428fc38"
+    },
+    {
+      "path": "workspaces/continuation_12_browser_constructor/inputs/reference/construct_tail.py",
+      "sha256": "de9e74b3fdc6b9ca5d354a519785bac5ed4c8867882977a1ff72b74bbdec6464",
+      "sha256_after": "de9e74b3fdc6b9ca5d354a519785bac5ed4c8867882977a1ff72b74bbdec6464"
+    },
+    {
+      "path": "workspaces/continuation_12_browser_constructor/inputs/reference/full_checker.py",
+      "sha256": "d8c061c52f1725b351cd675e938d6f1b2e877e2c5b1c7a4d8f36fc2cfc27ed71",
+      "sha256_after": "d8c061c52f1725b351cd675e938d6f1b2e877e2c5b1c7a4d8f36fc2cfc27ed71"
+    },
+    {
+      "path": "workspaces/continuation_12_browser_constructor/inputs/reference/full_construct.py",
+      "sha256": "65016f01539f3d86d64113f0d6bf9f3f20ee68fca208f678c0ff18c1f433373a",
+      "sha256_after": "65016f01539f3d86d64113f0d6bf9f3f20ee68fca208f678c0ff18c1f433373a"
+    },
+    {
+      "path": "workspaces/continuation_12_browser_constructor/inputs/rational-models.jsonl.gz",
+      "sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+      "sha256_after": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8"
+    },
+    {
+      "path": "workspaces/continuation_12_browser_constructor/data/pilot-models.json",
+      "sha256": "5a6432f8581819e4162f09f51a497948f14e1aec995bfb26e275114526b96fc3",
+      "sha256_after": "5a6432f8581819e4162f09f51a497948f14e1aec995bfb26e275114526b96fc3"
+    },
+    {
+      "path": "workspaces/continuation_12_browser_constructor/data/pilot-pairs.json",
+      "sha256": "bbd00c486af893a9947a7610bc1bb2082cea4e3c97f9fe85ec94812f36310dc3",
+      "sha256_after": "bbd00c486af893a9947a7610bc1bb2082cea4e3c97f9fe85ec94812f36310dc3"
+    }
+  ],
+  "output_directory": "workspaces/continuation_12_browser_constructor/results/browser-pilot-v1",
+  "declared_results": [
+    "workspaces/continuation_12_browser_constructor/results/browser-pilot-v1/table.json",
+    "workspaces/continuation_12_browser_constructor/results/browser-pilot-v1/javascript.json"
+  ],
+  "outputs": [
+    {
+      "path": "workspaces/continuation_12_browser_constructor/results/browser-pilot-v1/stdout.txt",
+      "sha256": "267e5f2be6860ab4ba6ba8569d81f089cabab13841bed717a8e2a2924d7087b1",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_12_browser_constructor/results/browser-pilot-v1/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_12_browser_constructor/results/browser-pilot-v1/table.json",
+      "sha256": "7960c12013f4e757f210372d65626cf29fa18f75ccb74f420b20144a66e149f5",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_12_browser_constructor/results/browser-pilot-v1/javascript.json",
+      "sha256": "06353b1a50c0a3d2d25e175b57c9a484e1f06eaba7d810909ce6c20fc22869da",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

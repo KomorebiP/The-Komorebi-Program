@@ -1,0 +1,115 @@
+{
+  "schema": "SBC01-checker-review-v1",
+  "record_id": "SBC01:checker-review:v1",
+  "author": "Komorebi P.",
+  "created_utc": "2026-11-30T01:37:16.719829+00:00",
+  "status": "PASS_WITH_STATED_SCOPE",
+  "review_type": "local mathematical/code self-review and independent-implementation finite checks; no external peer review or formal kernel verification",
+  "source_identity": "CONDITIONAL",
+  "inputs_sha256": {
+    "INTERFACE.md": "fbdf51623d6a5ba140ca15edb0bef0360a21d58862adc79c69bd44c35851c7e8",
+    "PROOFS_CHECKER.md": "f22818e8a1457a7aaf23d9ecb346bb79511f0250a88e51f7ccdf056afff47cce",
+    "website/assets/sequence-constructor-checker.mjs": "875e0f8544af8398743879a9275f5982da696597c5444e08ddaf303787e5d1d4",
+    "tests/test_constructor_checker.mjs": "ab3e32a037a4f099f0f5ec74b72a24b8a07299fd9286b93a8df1527f90735531",
+    "src/check_browser_certificate.py": "cafe7d004b24fb6917ab629227e2d3a4f81778019d018875563d833a6bf4b119",
+    "website/assets/sequence-constructor-core.mjs": "301a3e39d3db13dd84d7edadda6c196a8ebac2f43ef09a1ccf42f812cacad4ae",
+    "inputs/reference/check_tail.py": "11247b76b02d9f8457e39a01baf69117ea806f63d872943b6bb62bac5428fc38",
+    "inputs/reference/full_checker.py": "d8c061c52f1725b351cd675e938d6f1b2e877e2c5b1c7a4d8f36fc2cfc27ed71",
+    "inputs/rational-models.jsonl.gz": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+    "data/pilot-pairs.json": "bbd00c486af893a9947a7610bc1bb2082cea4e3c97f9fe85ec94812f36310dc3",
+    "data/pilot-models.json": "5a6432f8581819e4162f09f51a497948f14e1aec995bfb26e275114526b96fc3",
+    "results/browser-pilot-v1/table.json": "7960c12013f4e757f210372d65626cf29fa18f75ccb74f420b20144a66e149f5",
+    "results/browser-pilot-v1/javascript.json": "06353b1a50c0a3d2d25e175b57c9a484e1f06eaba7d810909ce6c20fc22869da",
+    "results/browser-pilot-v1/manifest.json": "6f5eaaac6feaf34258f46be687fc7b7932e31669647beb8fdf5d8c41b5937c25"
+  },
+  "primary_verdict": "Certificate implications proved as written in PROOFS_CHECKER.md; implementation and finite assertions verified in the stated bounded synthetic and selected archive ranges.",
+  "mathematical_obligations": {
+    "causal": "PASS: independent exact N*P_source*Q_target=D*P_target*Q_source and D(0) nonzero give a regular rational multiplier at every local index, including zero endpoints",
+    "raw_packets": "PASS: two raw endpoint extraction cross-products prove the full lane series with all finite transients retained",
+    "operator_order": "PASS: subtract f(0) before forward-shift division; theta after shift weights output lane n, including n^0=1 at zero",
+    "packet_identity": "PASS: normalized BigInt rational polynomial operations independently prove all four residual identities; no producer arithmetic import, floating evaluation or finite-prefix identity test",
+    "full_tail_separation": "PASS: strict full mode requires zero residual basis, canonical zero residuals and zero cutoffs before any Python old-tail adaptation; nonzero E is charged finite DATA only",
+    "cutoffs": "PASS: recomputed degree-plus-one lane thresholds and exact interleaved last-support cutoff are minimal for these printed residuals, not optimal over other operators",
+    "raw_boundary": "PASS: every stored boundary value is checked by raw P/Q recurrence independently of lane extraction and rational shift/theta",
+    "bindings": "PASS: browser optional bindings preserve literal raw arrays/offsets; Python pinned loader authenticates archive bytes and all17 pilot certificates have archived_bindings=true; OEIS semantics remain CONDITIONAL",
+    "costs": "PASS: canonical UTF8 sorted-key JSON source+target+operator+boundary+other_payload exactly partitions full_payload including cost metadata; causal boundary charge0; totals are not added to their own parts",
+    "metadata_and_frames": "PASS: strict mode-specific root shapes, namespace/ID/basis checks, rational syntax, safe integer metadata, no booleans, raw degree/digit caps and bounded frames",
+    "resource_meaning": "PASS: JS engineering failures return valid=false,unavailable=true; malformed or false identity checks return valid=false without a mathematical nonmembership assertion"
+  },
+  "python_adapter": {
+    "dependency_scope": "standard library only; focused process observed sympy absent from sys.modules",
+    "reference_hashes": {
+      "check_tail.py": "11247b76b02d9f8457e39a01baf69117ea806f63d872943b6bb62bac5428fc38",
+      "full_checker.py": "d8c061c52f1725b351cd675e938d6f1b2e877e2c5b1c7a4d8f36fc2cfc27ed71"
+    },
+    "adaptation": "Strict SBC metadata/mode/input/wire/cost checks first; source/target, packets, words, E and boundary math preserved; only old schema/record/scope/interpretation and adapter cost metadata changed. No frozen file modified.",
+    "resource_scope": "SBC input/wire/frame bounds plus inherited bounded Fraction intermediates; does not claim the browser operation/deadline guarantee. Full cross-language pilot separately bounded by manifest."
+  },
+  "synthetic_evidence": {
+    "node_checker_test_groups": 6,
+    "node_failures": 0,
+    "node_test_command": "node --test tests/test_constructor_checker.mjs",
+    "controls": [
+      "BigInt causal cross-product beyond Number precision",
+      "literal offsets and trailing-zero bindings",
+      "theta and full-index forward-shift boundary",
+      "nonzero residual DATA and raw recurrence",
+      "mode/scope/source-identity/full-DATA/word/cutoff forgeries after cost retally",
+      "bad cost accounting",
+      "rational exponent/zero-denominator/unreduced syntax",
+      "boolean metadata",
+      "degree/digit/polynomial/bit/frame caps and typed unavailable response"
+    ],
+    "cross_language_modes": [
+      "causal",
+      "full",
+      "tail"
+    ],
+    "python_synthetic_mutations_rejected": 15,
+    "phase3_residual_edge": {
+      "source": "x^16",
+      "target": "0",
+      "operator": "phase3 output = source lane0; k=d=0",
+      "residual": "E3=-z^4, others0",
+      "lane_cutoff": 5,
+      "minimal_local_cutoff": 20,
+      "JS_raw_boundary_checks": 20,
+      "Python_raw_boundary_checks": 20,
+      "observed": "PASS in both languages"
+    },
+    "consistent_mode_forgery": "A tail certificate with retained nonzero DATA but fully updated FULL mode/scope/interpretation/ID/basis and recomputed costs was rejected in both languages."
+  },
+  "archive_pilot": {
+    "status": "PASS",
+    "requests": 24,
+    "constructed": 17,
+    "unavailable": 7,
+    "python_archive_bound_certificates": 17,
+    "modes": {
+      "causal": 2,
+      "full": 4,
+      "tail": 11
+    },
+    "exact_identity_assertion_events": 62,
+    "raw_boundary_assertion_events": 52,
+    "offset_mutations_rejected": 17,
+    "operator_mutations_rejected": 2,
+    "manifest_status": "completed",
+    "manifest_validation": "valid evidence record with current hashes; computation-audit validate_manifest.py --root project",
+    "wall_seconds": 20.875,
+    "wall_cap_seconds": 180.0,
+    "log_cap_bytes": 1048576,
+    "counting_unit": "Selected construction requests include modes and one zero self-pair; not a nonself endpoint census, unique operator count or archive success-rate estimate."
+  },
+  "environment": {
+    "python": "3.12.14",
+    "Node": "v24.22.3"
+  },
+  "residual_limits": [
+    "Source identities remain CONDITIONAL even when archive bytes and raw bindings match.",
+    "Browser bindingsChecked authenticates supplied raw presentation matching only; the fixed hash string inside an arbitrary certificate is not archive authentication.",
+    "Declared nonzero_distinct_operator_columns is bounded and must cover printed distinct words; unused discovery-basis deduplication or minimality is not re-enumerated by the checker.",
+    "Resource rejection can occur for a mathematically valid certificate and cannot establish operator nonmembership.",
+    "No universal solution-space transfer, integer-valued realization, coverage increase, literal formula count, compression optimum, historical novelty, external review or Lean verification is established."
+  ]
+}

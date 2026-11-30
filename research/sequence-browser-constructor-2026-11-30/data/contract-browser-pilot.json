@@ -1,0 +1,65 @@
+{
+  "claim_id": "SBC01:cross-language-browser-pilot",
+  "mathematics": {
+    "assertion_tested": "Execute24 predeclared archive requests in JS worker, including17 expected constructs,5 bounded algebra controls and2caps; independently validate every accepted certificate in JS and Python against pinned raw models; compare successful packet requests with frozen SymPy reference; reject bound-offset and word mutations",
+    "coefficient_domain": "Q exact normalized BigInt and Fraction polynomials; no numeric fitting",
+    "conventions": "Three separate causal/full/tail modes; aligned local indices; full residual0; tail finite DATA and cutoff; selected requests include one zero self-pair, not a nonself census",
+    "inputs": [
+      "Pinned archived41013-model source",
+      "Python-exact integer-string subset prepared before JS parsing",
+      "24predeclared requests"
+    ],
+    "bounds": {
+      "input_degree": 16,
+      "input_digits": 64,
+      "shift": 3,
+      "weight_degree": 3,
+      "residual_degree": 4,
+      "coefficient_bits": 4096,
+      "polynomial_degree": 128,
+      "operations_per_construct": 3000000,
+      "deadline_ms_per_construct": 8000,
+      "requests": 24
+    },
+    "non_claims": [
+      "No construction census or success-rate estimate",
+      "No new label coverage",
+      "No global optimality, source-only full equality from nonzero residual or universal transfer",
+      "Source identities CONDITIONAL"
+    ]
+  },
+  "execution_artifacts": [
+    "workspaces/continuation_12_browser_constructor/src/run_browser_pilot.py",
+    "workspaces/continuation_12_browser_constructor/src/browser_pilot.mjs",
+    "workspaces/continuation_12_browser_constructor/src/check_browser_certificate.py",
+    "workspaces/continuation_12_browser_constructor/website/assets/sequence-constructor-core.mjs",
+    "workspaces/continuation_12_browser_constructor/website/assets/sequence-constructor-checker.mjs",
+    "workspaces/continuation_12_browser_constructor/website/assets/sequence-constructor-worker.mjs",
+    "workspaces/continuation_12_browser_constructor/inputs/reference/check_tail.py",
+    "workspaces/continuation_12_browser_constructor/inputs/reference/construct_tail.py",
+    "workspaces/continuation_12_browser_constructor/inputs/reference/full_checker.py",
+    "workspaces/continuation_12_browser_constructor/inputs/reference/full_construct.py",
+    "workspaces/continuation_12_browser_constructor/inputs/rational-models.jsonl.gz",
+    "workspaces/continuation_12_browser_constructor/data/pilot-models.json",
+    "workspaces/continuation_12_browser_constructor/data/pilot-pairs.json"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "Node",
+      "version": "v24.22.3"
+    },
+    {
+      "name": "SymPy reference only",
+      "version": "1.14.0"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

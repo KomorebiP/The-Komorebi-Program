@@ -579,6 +579,7 @@ if(!legacyRoute)try{
       const {mountSequenceWorkspace}=await import('./sequence-workspace-ui.mjs');workspace=await mountSequenceWorkspace({root,entries,workbench,transfers,search});
       const {mountOverlapJourneys}=await import('./sequence-overlap-ui.mjs');mountOverlapJourneys(root);
       const {mountUnionTail}=await import('./sequence-union-tail-ui.mjs');mountUnionTail(root);
+      const {mountBrowserConstructor}=await import('./sequence-constructor-ui.mjs');mountBrowserConstructor(root);
       function revealWorkspaceTarget(){
         let id;try{id=decodeURIComponent(location.hash.slice(1).split('?')[0]);}catch{return;}
         const target=document.getElementById(id);if(!target)return;

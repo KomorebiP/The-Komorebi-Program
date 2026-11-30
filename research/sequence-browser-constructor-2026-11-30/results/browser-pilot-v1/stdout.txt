@@ -1,0 +1,2 @@
+{"status":"PASS","requests":24,"constructed":17,"unavailable":7,"offsetMutations":17,"wordMutations":2}
+{"status": "PASS", "requests": 24, "constructed": 17, "unavailable": 7, "python_certificates_checked": 17, "elapsed_seconds": 20.438}

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "author": "Komorebi P.",
+  "modular_union": 1438179518,
+  "typed_unions": {
+    "causal": 1438885091,
+    "full": 1475409038,
+    "tail": 1484507673
+  },
+  "independent_union_status": "PASS",
+  "moduli": 16,
+  "model_labels": 41013,
+  "tail_certificates": 10,
+  "exact_residual_identities": 40,
+  "raw_boundary_values_checked": 52,
+  "source_identity": "CONDITIONAL",
+  "new_oeis_labels": 0
+}
