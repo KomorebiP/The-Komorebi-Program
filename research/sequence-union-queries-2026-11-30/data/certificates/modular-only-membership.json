@@ -1,0 +1,89 @@
+{
+  "schema": "SUQ-01-union-witness-v1",
+  "record_id": "SUQ-01:witness:A000004:A000431:typed-full",
+  "scope": "typed-full",
+  "source": {
+    "id": "A000004",
+    "offset": 0,
+    "p": [
+      "0"
+    ],
+    "q": [
+      "1"
+    ],
+    "valuation": null
+  },
+  "target": {
+    "id": "A000431",
+    "offset": 0,
+    "p": [
+      "0",
+      "0",
+      "0",
+      "2"
+    ],
+    "q": [
+      "1",
+      "-8",
+      "20",
+      "-16"
+    ],
+    "valuation": 3
+  },
+  "expected_models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+  "model_binding": "supplied raw P/Q models; expected catalogue hash is a citation, not authenticated membership",
+  "source_identity": "CONDITIONAL",
+  "allowed": true,
+  "witness": {
+    "kind": "modular",
+    "modulus": 2,
+    "certificate": {
+      "id": "UWS-01:modular-causal-certificate:eb571f95565970d5",
+      "schema": 1,
+      "kind": "modular-causal-certificate",
+      "domain": "(Z/mZ)[[x]]; rational functions regular at 0",
+      "modulus": 2,
+      "source": {
+        "id": "A000004",
+        "offset": 0,
+        "p": [
+          "0"
+        ],
+        "q": [
+          "1"
+        ]
+      },
+      "target": {
+        "id": "A000431",
+        "offset": 0,
+        "p": [
+          "0",
+          "0",
+          "0",
+          "2"
+        ],
+        "q": [
+          "1",
+          "-8",
+          "20",
+          "-16"
+        ]
+      },
+      "source_identity": "CONDITIONAL",
+      "index_scope": "fixed aligned-local models; archived offsets are metadata, not an absolute-index shift",
+      "numerator": [
+        "0"
+      ],
+      "denominator": [
+        "1"
+      ],
+      "unit_denominator_guard": {
+        "source": "1",
+        "target": "1",
+        "multiplier": "1"
+      },
+      "identity": "N*P_source*Q_target = D*P_target*Q_source (mod m)",
+      "theorem": "CU1-T05; CU2-T02"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "record_id": "SUQ-01:independent-transposed-query-comparison",
+  "status": "PASS",
+  "source_count": 64,
+  "target_population": 41013,
+  "target_sets": 192,
+  "pair_cases": 4096,
+  "scope": "Complete target enumeration for the declared selected sources and three scopes; all sixteen modulus eligibility/membership flags for the declared pair cases. Not an all-pair software proof.",
+  "source_models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+  "seconds": 14.907
+}

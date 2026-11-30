@@ -1,0 +1,96 @@
+{
+  "claim_id": "SUQ-01:predecessor-replay",
+  "mathematics": {
+    "assertion_tested": "Reproduce the SUT-01 independent complete-cohort modular/typed union counts and selected tail certificate replay using the published packet command.",
+    "coefficient_domain": "Exact integer set bitsets; Q[x] identities; declared Z/mZ scopes",
+    "conventions": "41,013 archived aligned-local model labels; ordered nonself counts; ineligible modular endpoint presentations absent; tail alternative retains causal full branch.",
+    "inputs": [
+      "Frozen SUT-01 packet and its pinned predecessor indexes/models"
+    ],
+    "bounds": {
+      "labels": 41013,
+      "moduli": 16,
+      "tail_certificates": 10,
+      "wall_seconds": 180
+    },
+    "non_claims": [
+      "No new OEIS source identity, coverage, operator grammar or universal theorem."
+    ]
+  },
+  "execution_artifacts": [
+    "publication/research/sequence-union-tail-2026-11-30/.gitattributes",
+    "publication/research/sequence-union-tail-2026-11-30/GAPS.md",
+    "publication/research/sequence-union-tail-2026-11-30/HANDOFF.md",
+    "publication/research/sequence-union-tail-2026-11-30/INPUT_SHA256.json",
+    "publication/research/sequence-union-tail-2026-11-30/MANIFEST_SHA256.json",
+    "publication/research/sequence-union-tail-2026-11-30/PROOFS.md",
+    "publication/research/sequence-union-tail-2026-11-30/PROOFS_TAIL.md",
+    "publication/research/sequence-union-tail-2026-11-30/PUBLICATION_REDACTIONS.json",
+    "publication/research/sequence-union-tail-2026-11-30/README.md",
+    "publication/research/sequence-union-tail-2026-11-30/STATUS.json",
+    "publication/research/sequence-union-tail-2026-11-30/data/contract-tail-pilot.json",
+    "publication/research/sequence-union-tail-2026-11-30/data/contract-union-check.json",
+    "publication/research/sequence-union-tail-2026-11-30/data/contract-union-count.json",
+    "publication/research/sequence-union-tail-2026-11-30/data/global-counts.json",
+    "publication/research/sequence-union-tail-2026-11-30/data/tail-pairs.json",
+    "publication/research/sequence-union-tail-2026-11-30/inputs/lane-index.json",
+    "publication/research/sequence-union-tail-2026-11-30/inputs/modular-membership-index.json",
+    "publication/research/sequence-union-tail-2026-11-30/inputs/rational-models.jsonl.gz",
+    "publication/research/sequence-union-tail-2026-11-30/inputs/sov01-proofs.md",
+    "publication/research/sequence-union-tail-2026-11-30/inputs/sov01-scope-overlaps.json",
+    "publication/research/sequence-union-tail-2026-11-30/inputs/sov01-status.json",
+    "publication/research/sequence-union-tail-2026-11-30/results/tail-independent-review.json",
+    "publication/research/sequence-union-tail-2026-11-30/results/tail-review.json",
+    "publication/research/sequence-union-tail-2026-11-30/results/union-review.json",
+    "publication/research/sequence-union-tail-2026-11-30/src/check_tail.py",
+    "publication/research/sequence-union-tail-2026-11-30/src/check_union.py",
+    "publication/research/sequence-union-tail-2026-11-30/src/construct_tail.py",
+    "publication/research/sequence-union-tail-2026-11-30/src/full_checker.py",
+    "publication/research/sequence-union-tail-2026-11-30/src/full_construct.py",
+    "publication/research/sequence-union-tail-2026-11-30/src/replay_packet.py",
+    "publication/research/sequence-union-tail-2026-11-30/src/run_tail_pilot.py",
+    "publication/research/sequence-union-tail-2026-11-30/src/union.py",
+    "publication/research/sequence-union-tail-2026-11-30/tests/test_tail.py",
+    "publication/research/sequence-union-tail-2026-11-30/tests/test_union_checker.py",
+    "publication/research/sequence-union-tail-2026-11-30/tests/test_union_producer.py",
+    "publication/research/sequence-union-tail-2026-11-30/tools/sequence_union_tail.py",
+    "publication/research/sequence-union-tail-2026-11-30/data/certificates/A000004-A000007.json",
+    "publication/research/sequence-union-tail-2026-11-30/data/certificates/A000004-A020821.json",
+    "publication/research/sequence-union-tail-2026-11-30/data/certificates/A000004-A021036.json",
+    "publication/research/sequence-union-tail-2026-11-30/data/certificates/A000035-A000338.json",
+    "publication/research/sequence-union-tail-2026-11-30/data/certificates/A000035-A000655.json",
+    "publication/research/sequence-union-tail-2026-11-30/data/certificates/A000045-A006355.json",
+    "publication/research/sequence-union-tail-2026-11-30/data/certificates/A000045-A054886.json",
+    "publication/research/sequence-union-tail-2026-11-30/data/certificates/A000073-A135491.json",
+    "publication/research/sequence-union-tail-2026-11-30/data/certificates/A000078-A135492.json",
+    "publication/research/sequence-union-tail-2026-11-30/data/certificates/A063524-A089012.json",
+    "publication/research/sequence-union-tail-2026-11-30/data/formulas/README.md",
+    "publication/research/sequence-union-tail-2026-11-30/data/obstructions/bounded-unavailable.json",
+    "publication/research/sequence-union-tail-2026-11-30/data/specialized/README.md",
+    "publication/research/sequence-union-tail-2026-11-30/data/transfers/tail-records.json",
+    "publication/research/sequence-union-tail-2026-11-30/results/tail-pilot-v1/manifest.json",
+    "publication/research/sequence-union-tail-2026-11-30/results/tail-pilot-v1/stderr.txt",
+    "publication/research/sequence-union-tail-2026-11-30/results/tail-pilot-v1/stdout.txt",
+    "publication/research/sequence-union-tail-2026-11-30/results/tail-pilot-v1/table.json",
+    "publication/research/sequence-union-tail-2026-11-30/results/union-check-v1/manifest.json",
+    "publication/research/sequence-union-tail-2026-11-30/results/union-check-v1/stderr.txt",
+    "publication/research/sequence-union-tail-2026-11-30/results/union-check-v1/stdout.txt",
+    "publication/research/sequence-union-tail-2026-11-30/results/union-check-v1/table.json",
+    "publication/research/sequence-union-tail-2026-11-30/results/union-count-v1/manifest.json",
+    "publication/research/sequence-union-tail-2026-11-30/results/union-count-v1/stderr.txt",
+    "publication/research/sequence-union-tail-2026-11-30/results/union-count-v1/stdout.txt",
+    "publication/research/sequence-union-tail-2026-11-30/results/union-count-v1/table.json",
+    "publication/research/sequence-union-tail-2026-11-30/website/assets/sequence-union-tail-ui.mjs"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}
