@@ -1,0 +1,49 @@
+{
+  "record_id": "SRB01:input-pins:v1",
+  "author": "Komorebi P.",
+  "files": [
+    {
+      "path": "inputs/rational-models.jsonl.gz",
+      "source": "workspaces/Round_II/bridge/rational_models.jsonl.gz",
+      "bytes": 2616664,
+      "sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8"
+    },
+    {
+      "path": "inputs/fixed-bank-pairs.jsonl.gz",
+      "source": "workspaces/Round_II/bridge/fixed_bank_pairs.jsonl.gz",
+      "bytes": 2909659,
+      "sha256": "bcf7919fe10fb04cd5e117ee6060e1fd8cfd5a3b333eafeb4c7c3f219f741937"
+    },
+    {
+      "path": "inputs/fixed_bank.py",
+      "source": "workspaces/Round_II/src/fixed_bank.py",
+      "bytes": 5679,
+      "sha256": "4d1868e6540fa36f0234b4a32436f272e7829c8bdbcbdb12b2c21697b4272870"
+    },
+    {
+      "path": "inputs/fixed_bank.json",
+      "source": "workspaces/Round_II/bridge/fixed_bank.json",
+      "bytes": 3040,
+      "sha256": "36cc835c1da60f7235fc035c67e89fd5ace76fae93c4c0b0666392722ea5ff86"
+    },
+    {
+      "path": "inputs/round2-proofs.md",
+      "source": "workspaces/Round_II/PROOFS.md",
+      "bytes": 4376,
+      "sha256": "9e01e10cd10e13d46ee7fdf66f6dd3a5be95ddb35620603aa9d1a33b391dfac2"
+    },
+    {
+      "path": "inputs/sbc01-proofs.md",
+      "source": "workspaces/continuation_12_browser_constructor/PROOFS.md",
+      "bytes": 3166,
+      "sha256": "02a103fc880976a13c84a1c7b52d06c86388c1f1b72f079034d7dd2b17e57b1a"
+    },
+    {
+      "path": "inputs/OEIS_LICENSE.txt",
+      "source": "workspaces/Komorebi_Round2_Operator_Calculus/inputs/OEIS_LICENSE.txt",
+      "bytes": 20428,
+      "sha256": "4d1057fbcb1722ffd1bf001a66a16dadbec7f154153ba35b6bcf60277d24b9e9"
+    }
+  ],
+  "predecessor_packet_sha256": "c890a0af39d7f95b688d0484d7047f7f8d31eedd2927e1fc4b08895e983d2f48"
+}

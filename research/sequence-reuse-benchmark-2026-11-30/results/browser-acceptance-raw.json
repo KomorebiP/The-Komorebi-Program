@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "base_url": "http://127.0.0.1:8859/",
+  "command": [
+    "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
+    "<project>\\publication\\tools\\test_sequence_reuse_benchmark_browser.cjs",
+    "http://127.0.0.1:8859/",
+    "../previews/srb01-browser-v1"
+  ],
+  "checks": [
+    "deep link reveals Connections and opens the native benchmark disclosure after full bootstrap readiness",
+    "both six-prefix tables show exact complete logical totals and the measured negative savings",
+    "null-result language is scoped to eight words and fixed models, with no bank application controls",
+    "native results download matches its declared SHA-256, byte count and exact report schema",
+    "all 24 displayed encoding rows match JSON and satisfy disjoint bundle and complete cost sums",
+    "12 outcome rows distinguish unique targets, advances, fallbacks, source references and charged DATA",
+    "training, eight known-positive controls and stronger lookup baseline remain separate from held-out benefit",
+    "report disclosure toggles leave the selected pair, constructor family and workspace snapshot unchanged",
+    "responsive benchmark and expanded cost tables 1280",
+    "responsive benchmark and expanded cost tables 390",
+    "responsive benchmark and expanded cost tables 320",
+    "keyboard focuses the table and reaches its rightmost cost column at 320px",
+    "opening the report, checking costs and reading disclosures starts no constructor worker",
+    "no-JavaScript native disclosure, result download and keyboard proof navigation remain available"
+  ],
+  "pageErrors": [],
+  "downloads": [
+    {
+      "file": "benchmark.json",
+      "bytes": 18603,
+      "sha256": "7e046a2e8351d85da3fb3aa965eaf76c439898841a28d528983e7b2e8581124f",
+      "url": "http://127.0.0.1:8859/sequence-reuse/benchmark.json"
+    },
+    {
+      "file": "benchmark-nojs.json",
+      "bytes": 18603,
+      "sha256": "7e046a2e8351d85da3fb3aa965eaf76c439898841a28d528983e7b2e8581124f",
+      "url": "http://127.0.0.1:8859/sequence-reuse/benchmark.json"
+    }
+  ],
+  "constructorWorkerRequests": [],
+  "widths": [
+    1280,
+    390,
+    320
+  ],
+  "benchmark_sha256": "7e046a2e8351d85da3fb3aa965eaf76c439898841a28d528983e7b2e8581124f",
+  "disjoint_rows_checked": 24,
+  "outcome_rows_checked": 12
+}
