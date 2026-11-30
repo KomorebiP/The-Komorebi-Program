@@ -203,8 +203,7 @@ function explainEdge(edge, names) {
   li.append(controls);
   return li;
 }
-async function mount() {
-  const root=document.querySelector('[data-sequence-network]');
+export async function mountSequenceNetwork(root=document.querySelector('[data-sequence-network]'),initial={}) {
   if(!root) return;
   const input=root.querySelector('#sn-query'), filter=root.querySelector('#sn-filter'),
         status=root.querySelector('#sn-status'), results=root.querySelector('#sn-results'),
@@ -272,6 +271,9 @@ async function mount() {
     sourceType.addEventListener('change',filterSource);
     sourceMore.addEventListener('click',()=>{sourceShown=Math.min(sourceRows.length,sourceShown+25);renderSource(true);});
     sourceButton.addEventListener('click',async()=>{
+      if(root.closest('[data-sequence-workspace]')){
+        root.dispatchEvent(new CustomEvent('sequence:archive-select',{bubbles:true,detail:{id:activeId}}));return;
+      }
       const requested=activeId, version=sourceVersion;
       if(!requested)return;
       const focusWasOnButton=document.activeElement===sourceButton;
@@ -379,20 +381,28 @@ async function mount() {
       current=selected;
       showNext();
     };
-    const fromUrl=new URLSearchParams(location.search).get('q') || '';
+    const params=new URLSearchParams(location.search);
+    const fromUrl=initial.query??params.get('network')??params.get('q')??'';
     input.value=fromUrl.slice(0,200);
+    filter.value=initial.kind||'all';
+    if(root.closest('[data-sequence-workspace]'))sourceButton.textContent='Read connected source formulas';
     root.querySelector('#sn-form').addEventListener('submit',event=>{
       event.preventDefault();
-      const q=input.value.trim().slice(0,200),url=new URL(location.href);
-      if(q)url.searchParams.set('q',q);else url.searchParams.delete('q');
-      history.replaceState(null,'',url);
+      if(!root.closest('[data-sequence-workspace]')){
+        const q=input.value.trim().slice(0,200),url=new URL(location.href);
+        if(q)url.searchParams.set('q',q);else url.searchParams.delete('q');
+        history.replaceState(null,'',url);
+      }
       rerender();
     });
     filter.addEventListener('change',rerender);
     rerender();
+    const controller={search(query,kind='all'){input.value=query.slice(0,200);filter.value=kind;rerender();},snapshot(){return {query:input.value,kind:filter.value};}};
+    root.sequenceNetwork=controller;root.dataset.networkReady='true';return controller;
   } catch(error) {
     status.textContent='This archived index could not load. The main Sequence Library and OEIS reference search remain available.';
     console.warn('Sequence network index unavailable:',error);
+    throw error;
   }
 }
-if(typeof document!=='undefined') void mount();
+if(typeof document!=='undefined'&&!document.querySelector('[data-sequence-workspace]'))void mountSequenceNetwork().catch(()=>{});
