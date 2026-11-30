@@ -1,0 +1,46 @@
+{
+  "claim_id": "SUT01:independent-union-check",
+  "mathematics": {
+    "assertion_tested": "Independently transpose all16 modular relations, verify every prime projection and four-prime OR reduction, recount M_* and all C/F/T intersections, reproduce all predecessor per-modulus intersections and validate stated examples",
+    "coefficient_domain": "Exact finite incidence; Q and Z/m endpoint predicates",
+    "conventions": "Ordered nonself label pairs; distinct coincident labels retained; raw denominator unit guards and aligned local indices; C full inside T",
+    "inputs": [
+      "Pinned UWS-01 lane and modular incidence indexes"
+    ],
+    "bounds": {
+      "labels": 41013,
+      "moduli": 16,
+      "basis_primes": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "universe": 1682025156
+    },
+    "non_claims": [
+      "No sum of modular counts",
+      "No unique formula total",
+      "No simultaneous-modulus or exact-integer operator assertion",
+      "No new coverage labels; source identities CONDITIONAL"
+    ]
+  },
+  "execution_artifacts": [
+    "workspaces/continuation_11_union_tail/src/check_union.py",
+    "workspaces/continuation_11_union_tail/inputs/lane-index.json",
+    "workspaces/continuation_11_union_tail/inputs/modular-membership-index.json",
+    "workspaces/continuation_11_union_tail/inputs/sov01-scope-overlaps.json",
+    "workspaces/continuation_11_union_tail/results/union-count-v1/table.json"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

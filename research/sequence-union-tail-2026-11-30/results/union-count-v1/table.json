@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "record_id": "SUT01:all-modular-union:v1",
+  "author": "Komorebi P.",
+  "source_identity": "CONDITIONAL",
+  "cohort": 41013,
+  "unit": "ordered nonself model-label endpoint pairs",
+  "universe": 1682025156,
+  "moduli": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    12,
+    16,
+    25,
+    27,
+    30,
+    72,
+    432,
+    900
+  ],
+  "basis_primes": [
+    2,
+    3,
+    5,
+    7
+  ],
+  "rational": {
+    "causal": 1359887866,
+    "full": 1419567794,
+    "tail": 1432502749
+  },
+  "modular_union": 1438179518,
+  "intersections": {
+    "causal": 1359182293,
+    "full": 1382338274,
+    "tail": 1386174594
+  },
+  "outside": {
+    "causal": 78997225,
+    "full": 55841244,
+    "tail": 52004924
+  },
+  "typed_unions": {
+    "causal": 1438885091,
+    "full": 1475409038,
+    "tail": 1484507673
+  },
+  "per_modulus": [
+    {
+      "modulus": 2,
+      "pairs": 1197643851,
+      "outside_union": 0,
+      "projection_failures": {
+        "2": 0
+      }
+    },
+    {
+      "modulus": 3,
+      "pairs": 1251420605,
+      "outside_union": 0,
+      "projection_failures": {
+        "3": 0
+      }
+    },
+    {
+      "modulus": 4,
+      "pairs": 1144975062,
+      "outside_union": 0,
+      "projection_failures": {
+        "2": 0
+      }
+    },
+    {
+      "modulus": 5,
+      "pairs": 1305195009,
+      "outside_union": 0,
+      "projection_failures": {
+        "5": 0
+      }
+    },
+    {
+      "modulus": 6,
+      "pairs": 1071607793,
+      "outside_union": 0,
+      "projection_failures": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "modulus": 7,
+      "pairs": 1326941871,
+      "outside_union": 0,
+      "projection_failures": {
+        "7": 0
+      }
+    },
+    {
+      "modulus": 8,
+      "pairs": 1119283044,
+      "outside_union": 0,
+      "projection_failures": {
+        "2": 0
+      }
+    },
+    {
+      "modulus": 9,
+      "pairs": 1209339701,
+      "outside_union": 0,
+      "projection_failures": {
+        "3": 0
+      }
+    },
+    {
+      "modulus": 12,
+      "pairs": 1043316790,
+      "outside_union": 0,
+      "projection_failures": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "modulus": 16,
+      "pairs": 1106693335,
+      "outside_union": 0,
+      "projection_failures": {
+        "2": 0
+      }
+    },
+    {
+      "modulus": 25,
+      "pairs": 1282115389,
+      "outside_union": 0,
+      "projection_failures": {
+        "5": 0
+      }
+    },
+    {
+      "modulus": 27,
+      "pairs": 1195127082,
+      "outside_union": 0,
+      "projection_failures": {
+        "3": 0
+      }
+    },
+    {
+      "modulus": 30,
+      "pairs": 1026953298,
+      "outside_union": 0,
+      "projection_failures": {
+        "2": 0,
+        "3": 0,
+        "5": 0
+      }
+    },
+    {
+      "modulus": 72,
+      "pairs": 1011865684,
+      "outside_union": 0,
+      "projection_failures": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "modulus": 432,
+      "pairs": 998368476,
+      "outside_union": 0,
+      "projection_failures": {
+        "2": 0,
+        "3": 0
+      }
+    },
+    {
+      "modulus": 900,
+      "pairs": 984131333,
+      "outside_union": 0,
+      "projection_failures": {
+        "2": 0,
+        "3": 0,
+        "5": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "record_id": "SUT01:union-example:A000004:A000431:2",
+      "source": 4,
+      "target": 431,
+      "witness_modulus": 2,
+      "outside": "full and tail rational unions"
+    },
+    {
+      "record_id": "SUT01:union-example:A000035:A000032:2",
+      "source": 35,
+      "target": 32,
+      "witness_modulus": 2,
+      "outside": "full and tail rational unions"
+    },
+    {
+      "record_id": "SUT01:union-example:A000045:A000051:2",
+      "source": 45,
+      "target": 51,
+      "witness_modulus": 2,
+      "outside": "full and tail rational unions"
+    },
+    {
+      "record_id": "SUT01:union-example:A000071:A000216:2",
+      "source": 71,
+      "target": 216,
+      "witness_modulus": 2,
+      "outside": "full and tail rational unions"
+    },
+    {
+      "record_id": "SUT01:union-example:A000073:A000096:2",
+      "source": 73,
+      "target": 96,
+      "witness_modulus": 2,
+      "outside": "full and tail rational unions"
+    },
+    {
+      "record_id": "SUT01:union-example:A000078:A000216:2",
+      "source": 78,
+      "target": 216,
+      "witness_modulus": 2,
+      "outside": "full and tail rational unions"
+    },
+    {
+      "record_id": "SUT01:union-example:A000096:A000216:2",
+      "source": 96,
+      "target": 216,
+      "witness_modulus": 2,
+      "outside": "full and tail rational unions"
+    },
+    {
+      "record_id": "SUT01:union-example:A000100:A000216:2",
+      "source": 100,
+      "target": 216,
+      "witness_modulus": 2,
+      "outside": "full and tail rational unions"
+    }
+  ],
+  "union_semantics": "At least one of the sixteen declared modular scopes; equivalently at least one of 2,3,5,7. No simultaneous modulus or exact integer operator is asserted. Rational unions retain full causal membership in both full and tail alternatives.",
+  "elapsed_seconds": 10.625
+}

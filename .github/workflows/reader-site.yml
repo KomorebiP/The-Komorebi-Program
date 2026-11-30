@@ -83,6 +83,7 @@ jobs:
           python -B -m unittest discover -s tools -p 'test_sequence_model_inspector.py' -v
           python -B -m unittest discover -s tools -p 'test_sequence_workspace.py' -v
           python -B -m unittest discover -s tools -p 'test_sequence_overlap.py' -v
+          python -B -m unittest discover -s tools -p 'test_sequence_union_tail.py' -v
           python -B -m unittest discover -s tools -p 'test_sequence_closed_forms.py' -v
           python -B -m unittest discover -s tools -p 'test_sequence_closed_forms_extended.py' -v
           python -B -m unittest discover -s tools -p 'test_sequence_closed_forms_central.py' -v
