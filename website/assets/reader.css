@@ -47,6 +47,18 @@
 @media(max-height:600px){.glossary-ready .glossary-controls{position:static}.glossary-ready .glossary-panel h2,.glossary-ready .glossary-term h3{scroll-margin-top:1rem}}
 @media print{.glossary-controls,.glossary-search,.glossary-step-controls,.glossary-reading-controls,.glossary-section-grid{display:none!important}#glossary-panels[hidden],.glossary-panel[hidden],.glossary-term[hidden]{display:block!important}.glossary-ready[data-view=slides] .glossary-term{padding:0;border:0;background:transparent}.glossary-term{break-inside:auto}}
 
+.glossary-section-count{font-size:.8rem;font-weight:650;color:var(--muted)}
+.glossary-resume a{display:inline-block;min-height:44px;padding:.4rem 0;font-weight:650}
+.glossary-controls .glossary-term-picker{flex:1 1 15rem}
+.glossary-reading-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem}
+.glossary-reading-controls p{margin:0}
+@media(max-width:720px){
+  .glossary-ready .glossary-controls{position:static}
+  .glossary-controls .glossary-term-picker{flex-basis:100%}
+  .glossary-ready .glossary-panel h2,.glossary-ready .glossary-term h3{scroll-margin-top:1rem}
+}
+@media print{.glossary-resume{display:none}}
+
 /* Optional lookup over the static operator catalog. */
 .operator-catalog-lookup{margin:1.5rem 0;padding:1rem 1.25rem;border:1px solid var(--line);border-radius:.3rem;background:var(--surface)}
 .operator-catalog-lookup h2{margin-top:0}

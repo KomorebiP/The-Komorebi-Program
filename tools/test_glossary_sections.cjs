@@ -5,8 +5,9 @@ const vm = require('node:vm');
 const {test} = require('node:test');
 const source = fs.readFileSync(path.join(__dirname, '../website/assets/glossary.js'), 'utf8');
 
-function page(address = '', saved = 'long', storageAvailable = true) {
+function page(address = '', saved = 'long', storageAvailable = true, lastTerm = '') {
   const ids = {}, events = {}, storage = new Map([['glossary-view', saved]]);
+  if (lastTerm) storage.set('glossary-last-term', lastTerm);
   const document = {activeElement: null,
     querySelector: selector => ids[selector.slice(1)] || null,
     getElementById: id => ids[id] || null,
@@ -21,7 +22,7 @@ function page(address = '', saved = 'long', storageAvailable = true) {
       addEventListener: (key, callback) => { listeners[key] = callback; },
       emit: (key, event = {}) => listeners[key]?.(event),
       replaceChildren: (...children) => { item.children = children; },
-      focus: () => { document.activeElement = item; }, scrollIntoView: () => {},
+      focus: () => { document.activeElement = item; }, scrollIntoView: () => { item.scrolled = true; },
       getBoundingClientRect: () => item.rect,
       closest(selector) {
         if (selector === '[data-glossary-panel]') return item.dataset.glossaryPanel ? item : item.parentElement?.closest(selector);
@@ -54,7 +55,8 @@ function page(address = '', saved = 'long', storageAvailable = true) {
     return nav;
   });
   for (const id of ['glossary-controls', 'glossary-overview', 'glossary-panels', 'glossary-reading-controls',
-    'glossary-section', 'glossary-term', 'glossary-position', 'glossary-search', 'glossary-view-long',
+    'glossary-section', 'glossary-term', 'glossary-term-picker', 'glossary-resume', 'glossary-resume-link',
+    'glossary-position', 'glossary-search', 'glossary-view-long',
     'glossary-view-slides', 'glossary-sections']) node(id);
   ids['glossary-panels'].querySelectorAll = () => groups;
   const browser = node('glossary-browser', {classList: {add() {}}});
@@ -63,11 +65,15 @@ function page(address = '', saved = 'long', storageAvailable = true) {
   node('alphabetical-index', {parentElement: guide});
   const location = new URL('https://example.test/collection/GLOSSARY.html' + address);
   const history = {pushState(a, b, url) { location.href = String(url); }, replaceState(a, b, url) { location.href = String(url); }};
+  let afterScroll;
   vm.runInNewContext(source, {document, location, history, URL,
+    clearTimeout() { afterScroll = null; },
+    setTimeout(callback) { afterScroll = callback; },
     window: {innerHeight: 800, addEventListener(name, callback) { events[name] = callback; }},
     localStorage: {getItem(key) { if (!storageAvailable) throw Error('blocked'); return storage.get(key); },
       setItem(key, value) { if (!storageAvailable) throw Error('blocked'); storage.set(key, value); }}});
   return {ids, groups, document, location, storage,
+    scroll() { events.scroll(); afterScroll?.(); },
     select(section) { ids['glossary-section'].value = section; ids['glossary-section'].emit('change'); },
     jump(term) { ids['glossary-term'].value = term; ids['glossary-term'].emit('change'); },
     mode(mode) { ids['glossary-view-' + mode].emit('click'); },
@@ -86,9 +92,11 @@ test('the landing page presents section choices and Long shows only its chosen s
   assert.equal(p.ids['glossary-overview'].hidden, false);
   assert.equal(p.ids['glossary-panels'].hidden, true);
   assert.equal(p.ids['glossary-controls'].hidden, false);
+  assert.equal(p.ids['glossary-term-picker'].hidden, true);
   assert.deepEqual(p.visible(), []);
   p.select('linear');
   assert.deepEqual(p.visible(), ['scalar', 'kernel']);
+  assert.deepEqual(p.ids['glossary-term'].children.map(option => option.textContent), ['kernel', 'scalar']);
   assert.equal(p.document.activeElement.id, 'heading-linear');
   assert.equal(p.ids['previous-0'].disabled, true);
   p.step(1);
@@ -124,7 +132,7 @@ test('slides retain one term, cross section boundaries, and return to the same e
 test('direct links, cross-subject search links, routes and history reveal their targets', () => {
   const p = page('?q=lost&view=slides&section=linear#projector');
   assert.deepEqual(p.visible(), ['projector'], 'A canonical term link wins over a stale section parameter');
-  assert.equal(p.ids['glossary-search'].open, true);
+  assert.equal(p.ids['glossary-search'].open, false, 'A direct term opens with its explanations in view');
   p.link('#kernel');
   assert.deepEqual(p.visible(), ['kernel'], 'Capture reveals before the shared reader focuses its destination');
   assert.equal(p.ids['glossary-search'].open, false);
@@ -140,6 +148,39 @@ test('direct links, cross-subject search links, routes and history reveal their 
   assert.equal(p.ids['glossary-overview'].hidden, false);
   p.restore('?view=slides#%E0%A4%A');
   assert.equal(p.ids['glossary-overview'].hidden, false, 'Malformed anchors leave a usable section browser');
+});
+
+test('the overview can resume the last term reached in Long or Slides', () => {
+  const p = page('', 'long', true, 'projector');
+  assert.equal(p.ids['glossary-resume'].hidden, false);
+  assert.equal(p.ids['glossary-resume-link'].href, '#projector');
+  p.link('#projector');
+  p.groups[1].terms[0].rect = {top: -200, bottom: 85};
+  p.groups[1].terms[1].rect = {top: 85, bottom: 400};
+  p.ids['glossary-controls'].rect = {top: 0, bottom: 70};
+  p.scroll();
+  assert.equal(p.ids['glossary-term'].value, 'projector', 'A partially covered earlier entry is not selected');
+  p.mode('slides');
+  assert.deepEqual(p.visible(), ['projector']);
+  p.step(-1);
+  p.link('#glossary-sections');
+  assert.equal(p.ids['glossary-resume-link'].href, '#seed');
+  assert.equal(page('', 'long', true, 'removed-term').ids['glossary-resume'].hidden, true);
+});
+
+test('view changes keep the selected passage visible without taking focus from the view button', () => {
+  const p = page('?view=slides#kernel');
+  const heading = p.ids['heading-kernel'];
+  p.document.activeElement = p.ids['glossary-view-long'];
+  p.mode('long');
+  assert.equal(heading.scrolled, true, 'Expanding earlier entries must not displace the current passage');
+  assert.equal(p.document.activeElement, p.ids['glossary-view-long']);
+  heading.scrolled = false;
+  p.document.activeElement = p.ids['glossary-view-slides'];
+  p.mode('slides');
+  assert.equal(heading.scrolled, true);
+  assert.equal(p.location.hash, '#kernel');
+  assert.equal(p.document.activeElement, p.ids['glossary-view-slides']);
 });
 
 test('mode preference is optional, visible term is preserved, and arrow keys leave controls alone', () => {

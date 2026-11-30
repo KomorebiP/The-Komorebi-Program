@@ -93,8 +93,8 @@ def glossary_reader_page(content, config):
     preface = content[heading.end():starts[0]]
     guide = preface + content[end:]
     body = (content[:heading.end()] +
-        '<p class="glossary-intro">Choose a section, then read it continuously in <strong>Long</strong> view '
-        'or explore one complete term at a time in <strong>Slides</strong>.</p>' +
+        '<p class="glossary-intro">Browse by subject or find a term. Read the whole section in <strong>Long</strong> '
+        'or step through terms in <strong>Slides</strong>.</p>' +
         '<details id="glossary-search" class="glossary-search"><summary>Find a term</summary>' +
         glossary_lookup(config) + '</details>' +
         '<div id="glossary-browser" class="glossary-browser">'
@@ -103,21 +103,22 @@ def glossary_reader_page(content, config):
         '<select id="glossary-section"><option value="">All sections</option>')
     for section in sections:
         body += '<option value="'+e(section['id'], quote=True)+'">'+e(section['title'])+'</option>'
-    body += ('</select></div><fieldset class="glossary-view"><legend>Reading view</legend>'
+    body += ('</select></div><div class="glossary-term-picker" id="glossary-term-picker" hidden>'
+        '<label for="glossary-term">Jump to a term</label><select id="glossary-term"></select></div>'
+        '<fieldset class="glossary-view"><legend>Reading view</legend>'
         '<button type="button" id="glossary-view-long" aria-pressed="true">Long</button>'
         '<button type="button" id="glossary-view-slides" aria-pressed="false">Slides</button>'
         '</fieldset></div>'
         '<div id="glossary-overview"><h2 id="glossary-sections-title">Choose a section</h2>'
+        '<p class="glossary-resume" id="glossary-resume" hidden><a id="glossary-resume-link"></a></p>'
         '<nav id="glossary-sections" class="glossary-section-grid" aria-labelledby="glossary-sections-title" tabindex="-1">')
-    for number, section in enumerate(sections, 1):
+    for section in sections:
         count = sum(term['section'] == section['id'] for term in config['glossary'])
         body += ('<a class="glossary-section-card" href="#'+e(section['id'], quote=True)+'">'
-            '<span class="glossary-section-number">'+str(number).zfill(2)+' · '+str(count)+' terms</span>'
+            '<span class="glossary-section-count">'+str(count)+' terms</span>'
             '<strong>'+e(section['title'])+'</strong><span>'+e(section['description'])+'</span></a>')
     body += ('</nav></div><div id="glossary-reading-controls" class="glossary-reading-controls" hidden>'
         '<a href="#glossary-sections">All sections</a>'
-        '<div class="glossary-term-picker"><label for="glossary-term">Jump to a term</label>'
-        '<select id="glossary-term"></select></div>'
         '<p id="glossary-position" role="status" aria-atomic="true"></p></div>')
     def navigation():
         return ('<nav class="glossary-step-controls" aria-label="Glossary reading navigation" hidden>'
