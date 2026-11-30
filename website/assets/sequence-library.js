@@ -580,6 +580,14 @@ if(!legacyRoute)try{
       const {mountOverlapJourneys}=await import('./sequence-overlap-ui.mjs');mountOverlapJourneys(root);
       const {mountUnionTail}=await import('./sequence-union-tail-ui.mjs');mountUnionTail(root);
       const {mountBrowserConstructor}=await import('./sequence-constructor-ui.mjs');mountBrowserConstructor(root);
+      const constructorElement=id=>root.querySelector('#'+id);
+      function saveConstructorPair(){
+        const saved=workspace.snapshot();
+        if(saved.source?.id!==constructorElement('sh-source').value||saved.target?.id!==constructorElement('sh-target').value||saved.grammar!==constructorElement('uws-grammar').value)constructorElement('sh-pair-form').requestSubmit();
+      }
+      constructorElement('sbc01-form')?.addEventListener('submit',saveConstructorPair);
+      const constructorCard=constructorElement('sbc01-constructor');
+      if(constructorCard)new MutationObserver(()=>{if(constructorCard.dataset.status==='verified')saveConstructorPair();}).observe(constructorCard,{attributes:true,attributeFilter:['data-status']});
       function revealWorkspaceTarget(){
         let id;try{id=decodeURIComponent(location.hash.slice(1).split('?')[0]);}catch{return;}
         const target=document.getElementById(id);if(!target)return;
