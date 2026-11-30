@@ -15,6 +15,6 @@ def build(site):
     with zipfile.ZipFile(target,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
         for path in sorted((p for p in folder.rglob('*') if p.is_file()),key=lambda p:p.relative_to(folder).as_posix()):
             info=zipfile.ZipInfo(path.relative_to(folder).as_posix(),date_time=(2026,11,30,0,0,0));info.create_system=3;info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16;z.writestr(info,path.read_bytes())
-    packed=target.read_bytes();meta={'record_id':'SAN-01:archive','url':ARCHIVE,'bytes':len(packed),'sha256':hashlib.sha256(packed).hexdigest(),'members':len(rows)+1,'evidence':'COMPUTATIONAL finite source-query and interface checks; zero new coverage'}
+    packed=target.read_bytes();meta={'record_id':'SAN-01:archive','url':ARCHIVE,'bytes':len(packed),'sha256':hashlib.sha256(packed).hexdigest(),'members':len(rows)+1,'evidence':'COMPUTATIONAL finite source-query and interface checks; zero new coverage','runtime_correction':'SAN-01A: maintained search starts its cancellable worker before loading the source manifest. The frozen ZIP preserves the preceding local source snapshot; its preflight wait is outside the worker time limit.'}
     site.write('sequence-archive-text/navigation-audit.json',json.dumps(meta));site.write('sequence-archive-text/navigation-source-manifest.json',manifest.decode())
     return '<p><a download href="'+ARCHIVE+'">SAN-01 search, physical-line navigation and query audit (ZIP)</a> · <a href="sequence-archive-text/navigation-audit.json">Packet SHA-256 and scope</a></p>'
