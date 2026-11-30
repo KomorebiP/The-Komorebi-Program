@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {formulaBlocks,blockParts,previewInput} from '../website/assets/sequence-formula-blocks.mjs';
+import {formulaBlocks,blockParts,previewInput,previewLabel,previewSource} from '../website/assets/sequence-formula-blocks.mjs';
 import {formulaLibrary,associatedLabels,relatedFormulas,searchFormulas} from '../website/assets/sequence-formula-library.mjs';
 import {archivePlan,archiveMatch,archiveUnits} from '../website/assets/sequence-archive-search-core.mjs';
 import {workspaceState,workspaceLink,readWorkspaceLink} from '../website/assets/sequence-access-core.mjs';
@@ -27,6 +27,7 @@ test('new searches save blocks and formula query; explicit old line-mode states 
  assert.deepEqual(workspaceState({archive:{field:'formula'}}).archive,{field:'formula',notation:'',bucket:''});assert.throws(()=>workspaceState({archive:{unit:'semantic'}}));assert.throws(()=>workspaceState({formulaQuery:'x'.repeat(201)}));
 });
 test('explicit GF labels and standard binomial notation transcribe without altering source',()=>{
- assert.equal(previewInput('G.f.: x/(1-x-x^2).'),'F(x) = x/(1-x-x^2).');assert.equal(previewInput('E.g.f.: exp(x).'),'E(x) = exp(x).');assert.match(formulaLatex(previewInput('a(n)=binomial(n,2).')),/\\binom/);assert.equal(formulaLatex(previewInput('Unresolved prose about a(n).')),null);
+ assert.equal(previewInput('G.f.: x/(1-x-x^2).'),'x/(1-x-x^2).');assert.equal(previewInput('E.g.f.: exp(x).'),'exp(x).');assert.match(formulaLatex(previewInput('a(n)=binomial(n,2).')),/\\binom/);assert.equal(formulaLatex(previewInput('Unresolved prose about a(n).')),null);
  assert.match(formulaLatex('a(n)=A000688(n)+A060689(n).'),/\\operatorname\{A000688\}/);
+ assert.equal(previewInput('G.f.: t/(1-t).'),'t/(1-t).');assert.equal(previewLabel('E.g.f.: exp(t).'),'E.g.f.:');const conditional='a(n)=n^2. - _Example_, Jan 01 2000 for n >= 5';assert.equal(previewSource(formulaBlocks([row(1,conditional)])[0]),conditional);assert.equal(formulaLatex(previewInput(conditional)),null);assert.equal(previewSource(formulaBlocks([row(1,'a(n)=n^2. - _Example_, Jan 01 2000.')])[0]),'a(n)=n^2.');
 });
