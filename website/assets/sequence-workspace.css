@@ -14,5 +14,15 @@
 .uws-root :is(#uws-selected-formulas,#library-formulas) [data-math-plain]{white-space:pre-wrap;overflow-wrap:anywhere}.uws-root[data-formula-wrap=scroll] :is(#uws-selected-formulas,#library-formulas) [data-math-plain]{white-space:pre;overflow:auto;max-width:100%}.uws-root :is(#uws-selected-formulas,#library-formulas) article[data-stored-formula]{padding-block:.6rem;border-bottom:1px solid var(--uws-line)}
 @media(max-width:600px){.uws-reading-options label{display:block;white-space:normal}.uws-reading-options select{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin-top:.25rem}.uws-reading-options label[for=uws-tools-toggle]{display:flex;justify-content:flex-start}}
 
+/* Reading preferences apply to advanced results and connected tools as well. */
+.uws-root[data-formula-size=large] :is(#sl-results,#sequence-network){font-size:1.2rem}
+.uws-root[data-formula-display=source] :is(#sl-results,#sequence-network) [data-math-tex]{display:none!important}
+.uws-root[data-formula-display=source] :is(#sl-results,#sequence-network) [data-math-plain],.uws-root[data-formula-display=both] :is(#sl-results,#sequence-network) [data-math-plain]{display:block!important}
+.uws-root :is(#sl-results,#sequence-network) [data-math-plain]{white-space:pre-wrap;overflow-wrap:anywhere}
+.uws-root[data-formula-wrap=scroll] :is(#sl-results,#sequence-network) [data-math-plain]{white-space:pre;overflow:auto;max-width:100%}
+.uws-root[data-tools-enabled=false] [data-sequence-tool-action]{display:none}
+.uws-root #uws-formula-network{margin-block:1rem;border-top:1px solid var(--uws-line);padding-block:.75rem;min-width:0}
+.uws-root #uws-formula-network>summary{min-height:44px;cursor:pointer;font-weight:600}
+.uws-root #sequence-network{min-width:0;max-width:100%}
 /* Library-first formula reading and explicit source leads. */
 .uws-root #lf-form{display:flex;align-items:end;gap:.7rem;flex-wrap:wrap}.uws-root #lf-form label{flex:1 1 20rem;min-width:0}.uws-root #lf-query{display:block;box-sizing:border-box;width:100%;min-height:44px;font:inherit}.sfl-record{border:1px solid var(--uws-line);border-radius:6px;padding:.8rem;margin:.8rem 0;min-width:0}.sfl-record h4{margin-top:0}.sfl-related{border-top:1px solid var(--uws-line);margin-block:1rem;padding-top:1rem}.sfl-related details{margin-block:.8rem}.sfl-record summary{min-height:44px;cursor:pointer}.uws-root[data-formula-display=source] .af-expression-preview{display:none}.af-expression-preview{border-left:3px solid var(--uws-line);padding-left:.7rem}.uws-root #collections dd{margin-left:1rem;margin-bottom:1rem}.uws-root #collections h2,.uws-root #collections>p{display:block}

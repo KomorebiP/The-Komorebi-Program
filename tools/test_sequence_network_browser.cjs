@@ -10,7 +10,7 @@ async function main(){
   const base=(process.argv[2]||'http://127.0.0.1:8846/').replace(/\/?$/,'/');
   const output=process.argv[3]||'.sequence-checks/reports/network-browser';
   fs.mkdirSync(output,{recursive:true});
-  const browser=await chromium.launch({headless:true});
+  const browser=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'msedge'}:{})});
   const failures=[];
   try{
     const page=await browser.newPage({viewport:{width:1150,height:800}});
@@ -51,29 +51,12 @@ async function main(){
     assert.equal(await page.locator('#sn-source-formulas').isVisible(),true);
     await page.locator('#sn-source-load').focus();
     await page.keyboard.press('Enter');
-    await page.waitForFunction(()=>document.querySelectorAll('#sn-source-results li').length>0,null,{timeout:45000});
-    assert.equal(await page.locator('#sn-source-results li').first().evaluate(el=>document.activeElement===el),true,
-      'keyboard focus follows the initial source-formula load');
-    assert.match(await page.locator('#sn-source-status').innerText(),/unreviewed OEIS records/);
-    assert.match(await page.locator('#sn-source-results').textContent(),/binomial/);
-    assert.ok(await page.locator('#sn-source-results [data-math-latex]').count()>0);
-    assert.ok(await page.locator('#sn-source-results .sn-copy').count()>0);
-    assert.equal(await page.locator('#sn-source-results li').count(),25);
-    await page.locator('#sn-source-results li').first().evaluate(el=>{el.dataset.keepOnPagination='yes';});
-    await page.locator('#sn-source-more').focus();
-    await page.keyboard.press('Enter');
-    assert.equal(await page.locator('#sn-source-results li').count(),50,
-      'archival formula text continues in batches of 25');
-    assert.equal(await page.locator('#sn-source-results li').first().getAttribute('data-keep-on-pagination'),'yes',
-      'existing archival lines are not removed and recreated');
-    assert.equal(await page.locator('#sn-source-results li').nth(25).evaluate(el=>document.activeElement===el),true,
-      'keyboard focus follows the first newly disclosed archive line');
-    const classes=await page.locator('#sn-source-type option').evaluateAll(options=>options.map(o=>o.value));
-    assert.ok(classes.length>1);
-    await page.selectOption('#sn-source-type',classes[1]);
-    assert.ok((await page.locator('#sn-source-results .sn-source-kind').allTextContents()).every(kind=>kind===classes[1]));
-    await page.selectOption('#sn-source-type','all');
-    assert.equal(await page.locator('#sn-source-results li').count(),25);
+    await page.locator('#af-reading-blocks .af-formula-block').first().waitFor();
+    assert.equal(await page.locator('[data-uws-panel=formulas]').isVisible(),true);
+    assert.match(await page.locator('#af-reading-blocks').textContent(),/binomial/);
+    assert.equal(await page.locator('#sn-source-results li').count(),0,
+      'Network source access must use the connected-block reader');
+    await page.locator('[data-uws-tab=connections]').click();
     await page.selectOption('#sn-filter','gauge');
     await page.waitForFunction(()=>Boolean(document.querySelector('.sn-result .sn-definition')));
     const gauge=page.locator('.sn-result').first();
@@ -102,7 +85,7 @@ async function main(){
     const participantId=await participant.innerText();
     await participant.click();
     await page.waitForFunction(id=>document.querySelector('.sn-profile h3')?.textContent.includes(id),participantId,{timeout:45000});
-    assert.match(new URL(page.url()).searchParams.get('q'),/^A\d{6}$/);
+    assert.match(await page.inputValue('#sn-query'),/^A\d{6}$/);
     assert.ok(await page.locator('.sn-profile').isVisible());
     await page.goto(base+'sequence-network.html?q=text%3AA000108',{waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>/17 archived connections found/.test(document.querySelector('#sn-status')?.textContent||''),null,{timeout:45000});
@@ -122,9 +105,11 @@ async function main(){
     assert.match(await page.locator('#sn-handoffs').innerText(),/finite OEIS matches/);
     assert.ok(await page.locator('#sn-handoffs a[href*="q=A000931"]').count());
     await page.goto(base+'sequence-library.html',{waitUntil:'domcontentloaded'});
-    assert.ok(await page.locator('#sl-network-gateway a[href*="sequence-network.html"]').count());
+    await page.locator('[data-workspace-ready=true]').waitFor();
+    assert.ok(await page.locator('#sl-network-gateway a[href="#sequence-network"]').count());
     await page.goto(base+'sequence-transfers.html',{waitUntil:'domcontentloaded'});
-    assert.ok(await page.locator('#sl-network-gateway a[href*="sequence-network.html"]').count());
+    await page.locator('[data-workspace-ready=true]').waitFor();
+    assert.ok(await page.locator('#sl-network-gateway a[href="#sequence-network"]').count());
     assert.deepEqual(failures,[],'Uncaught browser errors');
     fs.writeFileSync(path.join(output,'report.json'),JSON.stringify({status:'passed',catalan_relations:first,
       local_handoff:'KFOR-CF-PAD-1 to A000931, finite label preserved',page_errors:failures},null,2));
