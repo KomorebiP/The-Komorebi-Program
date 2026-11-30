@@ -43,7 +43,7 @@ def render_access():
          _link('SHA-256', 'sequence-archive-text/navigation-audit.json')),
         ('Typed rational-or-modular endpoint unions',
          '1,475,409,038 full-index or 1,484,507,673 eventual-tail ordered nonself label pairs. Each combines its rational scope with membership at at least one declared modulus. Full and tail are alternatives.',
-         _link('Union definitions', 'sequence-union-tail/proofs.html') + ' · ' +
+         _link('Query unions', '#suq01-unions') + ' · ' + _link('Union definitions', 'sequence-union-tail/proofs.html') + ' · ' +
          _link('Exact union data', 'sequence-union-tail/global-counts.json', True)),
         ('Modular endpoint scopes',
          '1,438,179,518 ordered nonself label pairs at at least one of 16 declared moduli; 984,131,333 at modulus 900. This does not assert simultaneous validity or exact integer equality.',

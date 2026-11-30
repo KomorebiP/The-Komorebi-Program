@@ -1,0 +1,14 @@
+# Limits and remaining obligations
+
+Author: Komorebi P.
+
+- These are fixed aligned-local rational model endpoint predicates. They are not general semantic operators on recurrence solution spaces, absolute-index shifts, unique mathematical formula counts or a source-identity theorem.
+- The any-modulus union is existential across declared scopes. It does not assert simultaneous validity, stable integral lifting or exact integer equality. Original denominator exclusions and source assumptions remain intact.
+- Raw compound construction inherits bounded primitive checks (four-lane degree 128 and modular degree 256, coefficient/operation caps). Unsupported or resource-limited components are unavailable, never exclusion proofs. A complete audited index lookup may remain available without a bounded raw certificate.
+- Index receipts and compound arithmetic certificates are distinct. Optional catalogue binding proves equality to a fixed archived P/Q record, not equality to the underlying OEIS sequence. Independent model-window replay is still subsequent work; saved comparison-window origin remains citation-only.
+- The new software oracle covers exactly 64 complete target rows per scope and 4,096 declared pair cases. The predecessor census covers all endpoint partitions, but that does not turn the new selected tests into an all-pair software proof.
+- Target lists and exports are recalculated on request. Saved scope, endpoints and target filter do not silently replay expensive browsing. Filtering names uses the separately pinned archived metadata, not a semantic formula parser.
+- No new OEIS admission, mathematical novelty, compression gain, globally minimal operator, semantic completeness or Lean kernel compilation is claimed. Connectivity alone may encode the target and does not prove useful compression.
+- Original packet bytes, source attributions, source IDs, offsets, the two historical revision conflicts and predecessor failures remain preserved. A baseline Windows Python-alias failure was retried with the pinned interpreter. The independent checker was rerun after adding an explicit portable SUT packet argument; the earlier code and run records remain local.
+- Bounded-run manifests include real software versions, input hashes before/after, results and wall/output caps. The federation root is not a Git checkout, so its Git observation is unavailable; implementation inputs are hash-pinned instead. No OS memory/CPU hard cap was requested on Windows. Raw host/interpreter records remain local and are hash-linked from an explicitly identified public summary.
+- Public source preparation/local acceptance, CI success, Pages deployment and direct live/revision verification are separate stages. Current publication receipts are outside this frozen packet. Preserve every historical source snapshot rather than overwriting it with later runtime changes.

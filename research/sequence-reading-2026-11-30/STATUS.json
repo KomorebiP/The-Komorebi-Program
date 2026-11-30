@@ -1,0 +1,17 @@
+{
+  "record_id": "SRD-01:status",
+  "author": "Komorebi P.",
+  "status": "Local reading/source-preservation checks accepted; delivery receipts tracked separately",
+  "source_identity": "CONDITIONAL",
+  "new_oeis_labels": 0,
+  "covered_labels": 89624,
+  "population": 401918,
+  "source_lines": 547653,
+  "source_labels": 193545,
+  "reading_blocks": 444979,
+  "explicit_authored_blocks": 29137,
+  "parser_tests": 5,
+  "reading_browser_checks": 15,
+  "retained_browser_checks": 74,
+  "limitations": "Reading blocks are structural and lexical, not semantic equivalence or proof. No general OEIS parser completeness."
+}

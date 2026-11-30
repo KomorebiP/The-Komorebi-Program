@@ -1,6 +1,7 @@
 /* Current workspace contract; preserved UWS-01 contracts remain available. Komorebi P. */
 import {workspaceState as legacyState,descriptor as legacyDescriptor,readWorkspaceLink as legacyRead} from './sequence-workspace-core.mjs';
 import {archiveFilters} from './sequence-archive-search-core.mjs';
+import {UNION_SCOPES} from './sequence-union-query-core.mjs';
 export {rationalDescriptor,causalTargets} from './sequence-workspace-core.mjs';
 export function descriptor(value){
   if(value?.collection!=='archive')return legacyDescriptor(value);
@@ -12,8 +13,13 @@ export function workspaceState(value={}){
   const selected=descriptor(value.selected),records=value.records??[];
   if(!Array.isArray(records)||records.length>12)throw Error('Keep up to 12 records in a working set.');
   const mode=value.searchMode??'all';if(!['all','advanced','archive'].includes(mode))throw Error('Choose a supported search mode.');
-  const result=legacyState({...value,selected:selected?.collection==='archive'?null:selected,searchMode:mode==='archive'?'all':mode});
+  const union=UNION_SCOPES.includes(value.grammar),extended=['formulas','congruences'].includes(value.panel);
+  if(value.toolsEnabled!==undefined&&typeof value.toolsEnabled!=='boolean')throw Error('Invalid tools toggle.');
+  const result=legacyState({...value,panel:extended?'find':value.panel,grammar:union?'causal':value.grammar,selected:selected?.collection==='archive'?null:selected,searchMode:mode==='archive'?'all':mode});
+  if(union)result.grammar=value.grammar;if(extended)result.panel=value.panel;result.toolsEnabled=value.toolsEnabled??(result.panel==='tools');
+  if(selected?.collection==='archive'&&result.panel==='inspect')result.panel='formulas';
   result.selected=selected;result.searchMode=mode;result.records=records.map(descriptor);result.archive=archiveFilters(value.archive);
+  result.targetFilter=value.targetFilter??'';if(typeof result.targetFilter!=='string'||result.targetFilter.length>200)throw Error('Use up to 200 characters for the saved target filter.');
   if(result.records.some(r=>!r)||new Set(result.records.map(r=>r.record_id)).size!==result.records.length)throw Error('Working-set records must have distinct typed identifiers.');
   return result;
 }
@@ -21,8 +27,10 @@ export function readWorkspaceLink(href){
   const url=new URL(href),raw=new URLSearchParams(url.hash.split('?').slice(1).join('?')).get('workspace');
   if(raw){if(raw.length>40000)throw Error('Workspace link is too long.');return workspaceState(JSON.parse(raw));}
   const result=workspaceState(legacyRead(href));
+  if(url.searchParams.has('union')){const scope=url.searchParams.get('union');if(!UNION_SCOPES.includes(scope))throw Error('Choose a declared union query scope.');result.grammar=scope;result.panel='connections';}
   if(url.searchParams.has('archive')){result.searchMode='archive';result.query=url.searchParams.get('archive');result.panel='find';}
   if(url.hash.split('?')[0]==='#archived-formulas'){result.searchMode='archive';result.panel='find';}
+  const hash=url.hash.split('?')[0];if(['#sequence-formulas','#archived-formulas'].includes(hash)||url.searchParams.has('archive'))result.panel='formulas';if(hash==='#sequence-congruences'||result.panel==='connections'&&['modular','modular-any'].includes(result.grammar))result.panel='congruences';
   return workspaceState(result);
 }
 export function workspaceLink(href,state){const url=new URL(href);url.search='';url.hash='workspace?'+new URLSearchParams({workspace:JSON.stringify(workspaceState(state))});if(url.href.length>16000)throw Error('Export workspace JSON for a larger state.');return url.href;}
