@@ -21,13 +21,13 @@ export function mountRecordReading(root,{library,network,select,openRelations}){
     const article=node('article');out.insertBefore(article,more);article.className='uws-relation';article.dataset.recordedRelation=edge.key;
     node('h4',kinds[edge.kind]||edge.kind,article);const route=node('p',undefined,article);
     for(const [i,id] of [...edge.inputs,edge.target].entries()){
-     if(i)node('span',i===edge.inputs.length?' → ':' + ',route);
+     if(i)node('span',i===edge.inputs.length?' → ':', ',route);
      const a=node('a',id,route);a.title=names.get(id)||id;a.href='sequence-library.html?model='+encodeURIComponent(id);a.onclick=event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();if(isCurrent())select(id);};
     }
     const others=[...new Set([...edge.inputs,edge.target])].filter(id=>!profile.labels.includes(id));if(others.length)node('p',others.map(id=>names.get(id)||id).join(' · '),article);
     const formatted=formatNetworkMath(edge),expression=formatted.specialized||formatted;article.append(mathLine(expression.plain,expression.tex,'uws-relation-expression'));
     node('p',grades[edge.evidence]||edge.evidence,article);
-    const assumptions=node('details',undefined,article);node('summary','Domain, parameters and source',assumptions);node('p','Domain: '+edge.domain+'.',assumptions);node('p',edge.expression,assumptions);if(formatted.definition)assumptions.append(mathLine(formatted.definition.plain,formatted.definition.tex));if(formatted.help)node('p',formatted.help,assumptions);for(const [key,value] of formatted.parameters||[])node('p',key+' = '+value,assumptions);node('p','Source receipt: '+edge.source_receipt+'; proof reference: '+edge.proof_ref,assumptions);
+    const assumptions=node('details',undefined,article);node('summary','Domain, parameters and source',assumptions);node('p','Domain: '+edge.domain+'.',assumptions);node('p',edge.expression,assumptions);if(formatted.definition)assumptions.append(mathLine(formatted.definition.plain,formatted.definition.tex));if(formatted.help)node('p',formatted.help,assumptions);for(const [key,value] of formatted.parameters||[])node('p',key+' = '+value,assumptions);if(Object.keys(edge.index_maps||{}).length)node('p','Exact index maps: '+JSON.stringify(edge.index_maps),assumptions);node('p','Source receipt: '+edge.source_receipt+'; proof reference: '+edge.proof_ref,assumptions);
     const b=node('button','Read relationship details',article);b.type='button';b.onclick=()=>{if(isCurrent())openRelations(profile.labels[0]||edge.target);};
    }
    shown=Math.min(shown+6,profile.edges.length);more.hidden=shown>=profile.edges.length;more.textContent='Show 6 more relationships ('+shown+' of '+profile.edges.length+')';enhanceMath(out);
