@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "checks": [
+    "reading view has no ambiguous billion-scale headline",
+    "library-first search opens maintained representations, assumptions and complete record links",
+    "explicit A-number associations retrieve library formulas",
+    "library query and connected-block mode survive workspace restore",
+    "model, associated library formulas and on-demand OEIS text share one retained selection",
+    "ordinary GF source previews typeset while original wording remains available",
+    "real cross-line query finds a complete 32-line source block with conditions and attribution",
+    "physical-line mode stays distinct and does not combine separate lines",
+    "inline and selected source readers have distinct control IDs",
+    "integrated formulas and source blocks fit 1280px",
+    "integrated formulas and source blocks fit 390px",
+    "integrated formulas and source blocks fit 320px",
+    "research counts explain counting units, arithmetic and overlap in Sources"
+  ],
+  "pageErrors": []
+}

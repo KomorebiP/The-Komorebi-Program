@@ -56,10 +56,10 @@ def build_discovery(site,entries,generalized):
     from graph_formula_atlas_transfers import compile_transfers
     _,_,_,_,graphs,_=load(site.root);_,added=compile_transfers(site.root,graphs,evaluate);graphs+=added
     rows=[]
-    def add(kind,rid,title,url,text,reading=None):rows.append(dict(collection=kind,id=rid,record_id='SINS-01:'+kind+':'+rid,title=title,url=url,text=text,**({'reading':reading} if reading else {})))
-    for r in entries:add('interactive',r['id'],r['title'],r['url'],' '.join([r.get('kind',''),str(r.get('formula','')),str(r.get('formulas','')),str(r.get('tags',''))]))
+    def add(kind,rid,title,url,text,reading=None,oeis=None):rows.append(dict(collection=kind,id=rid,record_id='SINS-01:'+kind+':'+rid,title=title,url=url,text=text,**({'reading':reading} if reading else {}),**({'oeis':oeis} if oeis else {})))
+    for r in entries:add('interactive',r['id'],r['title'],r['url'],' '.join([r.get('kind',''),str(r.get('formula','')),str(r.get('formulas','')),str(r.get('tags',''))]),oeis=r.get('oeis'))
     for r in generalized['families']:add('generalized',r['id'],r['name'] if 'name' in r else r['title'],'generalized-families/'+r['id']+'.html',dump(r),dict(formulas=[dict(expression=r['formula'],title=r['title'],kind=r['mode'],note='Parameters and domain: '+r['domain']+'. '+r['note'],source=r['source'])]))
-    for r in graphs:add('graph',r['id'],r['title'],family_url(r['family'])+'#'+r['id'],r['family']+' '+' '.join(r['oeis'])+' '+r['body'],dict(formulas=[dict(expression=r['body'],title=r['title'],kind=r['family'],source=family_url(r['family'])+'#'+r['id'])]))
+    for r in graphs:add('graph',r['id'],r['title'],family_url(r['family'])+'#'+r['id'],r['family']+' '+' '.join(r['oeis'])+' '+r['body'],dict(formulas=[dict(expression=r['body'],title=r['title'],kind=r['family'],source=family_url(r['family'])+'#'+r['id'])]),oeis=r['oeis'])
     from sequence_coverage_extension import load as load_coverage
     _,coverage_status,coverage_models,sources,_,_,_=load_coverage(site.root)
     for r in coverage_models:

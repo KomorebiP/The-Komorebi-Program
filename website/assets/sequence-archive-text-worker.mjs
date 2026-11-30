@@ -1,5 +1,5 @@
 import {readManifest,readShard} from './sequence-archive-text-core.mjs';
-import {archivePlan,archiveMatch,archiveExcerpt} from './sequence-archive-search-core.mjs';
+import {archivePlan,archiveMatch,archiveExcerpt,archiveUnits} from './sequence-archive-search-core.mjs';
 let session=null;
 const cache=new Map();
 async function recordsFor(manifest,shard){
@@ -7,7 +7,7 @@ async function recordsFor(manifest,shard){
   const records=await readShard(manifest,shard),value={records,byId:new Map(records.map(r=>[r.id,r]))};
   cache.set(shard.bucket,value);while(cache.size>2)cache.delete(cache.keys().next().value);return value;
 }
-function result(record,formula,plan){return {id:'A'+String(record.id).padStart(6,'0'),name:record.name,line:formula.line,body:archiveExcerpt(formula.body,plan.words)};}
+function result(record,formula,plan){return {id:'A'+String(record.id).padStart(6,'0'),name:record.name,line:formula.first??formula.line,last:formula.last??formula.line,line_count:formula.lines?.length??1,body:archiveExcerpt(formula.body,plan.words)};}
 self.onmessage=async({data})=>{const {id}=data;try{
   if(data.kind==='page'){
     const s=session,offset=data.offset;
@@ -15,7 +15,7 @@ self.onmessage=async({data})=>{const {id}=data;try{
     const results=[];
     for(let i=offset;i<Math.min(offset+50,s.total);i++){
       const rid=s.matches[2*i],position=s.matches[2*i+1],shard=s.manifest.shards[Math.floor(rid/10000)];
-      const record=(await recordsFor(s.manifest,shard)).byId.get(rid),formula=record?.formulas[position];
+      const record=(await recordsFor(s.manifest,shard)).byId.get(rid),formula=record&&archiveUnits(record,s.plan)[position];
       if(!formula||!archiveMatch(record,formula,s.plan))throw Error('The selected source page no longer matches its authenticated search.');
       results.push(result(record,formula,s.plan));
     }
@@ -27,7 +27,7 @@ self.onmessage=async({data})=>{const {id}=data;try{
   const matches=new Uint32Array(plan.lines*2),results=[];let total=0,labels=0,loaded=0,scanned=0,done=0;
   for(const shard of plan.shards){
     const {records}=await recordsFor(manifest,shard);
-    for(const record of records){let matched=false;for(const [position,formula]of record.formulas.entries()){
+    for(const record of records){let matched=false;for(const [position,formula]of archiveUnits(record,plan).entries()){
       scanned++;if(!archiveMatch(record,formula,plan))continue;
       if(total>=plan.lines)throw Error('Archive search exceeded its declared match bound.');
       matches[2*total]=record.id;matches[2*total+1]=position;total++;matched=true;

@@ -4,7 +4,7 @@ const base=process.argv[2]||'http://127.0.0.1:8865/',out=process.argv[3]||'archi
 (async()=>{fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'msedge'}:{})});let p;const checks=[],pageErrors=[];
 try{
   p=await browser.newPage({viewport:{width:1280,height:1000}});p.on('pageerror',e=>pageErrors.push(e.message));let shardRequests=0;p.on('request',r=>{if(/\/[0-9]{2}\.json\.gz(?:\?|$)/.test(r.url()))shardRequests++;});
-  const open=async()=>{await p.goto(new URL('sequence-library.html#archived-formulas',base).href);await p.locator('[data-workspace-ready=true]').waitFor();await p.check('#uws-tools-toggle');};
+  const open=async()=>{await p.goto(new URL('sequence-library.html#archived-formulas',base).href);await p.locator('[data-workspace-ready=true]').waitFor();await p.check('#uws-tools-toggle');await p.selectOption('#af-unit','lines');};
   const search=async()=>{await p.locator('#af-form button').first().click();await p.waitForFunction(()=>document.querySelector('#af-status').textContent.startsWith('Complete:'),null,{timeout:180000});};
   await open();await p.fill('#af-query','A45');await p.waitForFunction(()=>document.querySelector('#af-estimate').textContent.includes('1 of 41 ranges'));checks.push('A-number download estimate narrows to one authenticated range');
   await search();assert.equal(await p.locator('#af-results li').count(),50);assert.match(await p.locator('#af-status').textContent(),/155 matching/);const first=await p.locator('#af-results button').first().getAttribute('data-archive-line');let before=shardRequests;

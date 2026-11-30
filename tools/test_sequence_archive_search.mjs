@@ -25,6 +25,6 @@ test('physical source lines and archive filters survive links and old states rem
   const r={collection:'archive',id:'A000045',record_id:'SUI-01:archive:A000045',line:27};
   const state=workspaceState({panel:'inspect',selected:r,records:[r],archive:{field:'formula',notation:0,bucket:0}});
   assert.deepEqual(readWorkspaceLink(workspaceLink('https://example.test/library',state)),state);
-  assert.deepEqual(workspaceState().archive,{field:'all',notation:'',bucket:''});
+  assert.deepEqual(workspaceState().archive,{field:'all',notation:'',bucket:'',unit:'blocks'});
   for(const line of [-1,1.5,'27',1000001])assert.throws(()=>workspaceState({selected:{...r,line}}));
 });

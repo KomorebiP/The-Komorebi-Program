@@ -48,6 +48,10 @@ def ensure_schema(db):
           expression, tags, formula_id UNINDEXED, oeis_id UNINDEXED,
           tokenize='unicode61 remove_diacritics 2'
         );
+        CREATE VIRTUAL TABLE IF NOT EXISTS source_block_fts USING fts5(
+          expression, block_id UNINDEXED, oeis_id UNINDEXED,
+          tokenize='unicode61 remove_diacritics 2'
+        );
         ''')
     except sqlite3.OperationalError as e:
         raise RuntimeError('SQLite FTS5 is required for scalable formula search') from e
@@ -113,10 +117,41 @@ def index_formulas(db,batch_size=1000):
                            (fid,mentioned,'mentioned_in_formula_text'))
         if (inserted+updated+unchanged)%batch_size==0:db.commit()
     db.commit()
+    blocks=index_source_blocks(db)
     return {'indexed':db.execute('SELECT count(*) FROM formula_text_receipts').fetchone()[0],
+            'source_blocks':blocks,
             'inserted':inserted,'updated':updated,'unchanged':unchanged,'removed':removed,
             'unproved_lexical_leads':db.execute('SELECT count(*) FROM formula_text_leads').fetchone()[0],
             'scope':'all raw formula text retained; lexical tags and references are not proofs'}
+
+
+def index_source_blocks(db):
+    """Derived search index; never reconstruct source blocks without original bytes."""
+    db.execute('DELETE FROM source_block_fts')
+    exists=db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='source_formula_blocks'").fetchone()
+    if exists:
+        db.execute('INSERT INTO source_block_fts(expression,block_id,oeis_id) SELECT expression,block_id,oeis_id FROM source_formula_blocks ORDER BY block_id')
+    db.commit()
+    return db.execute('SELECT count(*) FROM source_block_fts').fetchone()[0]
+
+
+def search_blocks(db,query,limit=20):
+    if not 1<=limit<=100:raise ValueError('limit out of range')
+    ensure_schema(db)
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='source_formula_blocks'").fetchone():return []
+    rows=db.execute('''SELECT b.block_id,b.oeis_id,b.source_sha256,b.first_line,b.last_line,b.expression,b.lines_json,b.structure_json
+      FROM source_block_fts JOIN source_formula_blocks b ON source_block_fts.block_id=b.block_id
+      WHERE source_block_fts MATCH ? ORDER BY bm25(source_block_fts) LIMIT ?''',(query,limit))
+    result=[]
+    for bid,sid,sha,first,last,expression,lines,structure in rows:
+        source_lines=json.loads(lines)
+        expected='SRD-02:source-block:'+hashlib.sha256(json.dumps((sid,sha,source_lines),ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+        if bid!=expected or not source_lines or expression!='\n'.join(line['body'] for line in source_lines) or (first,last)!=(source_lines[0]['line'],source_lines[-1]['line']):
+            raise ValueError('Source block provenance/content mismatch; re-ingest original source bytes')
+        result.append(dict(block_id=bid,oeis_id=sid,source_sha256=sha,first_line=first,last_line=last,
+            expression=expression,source_lines=source_lines,structure=json.loads(structure),
+            proof_status='unassessed',verification='source_structure_only'))
+    return result
 
 
 def search(db,query,limit=20,required_tag=None,verified_only=False):
@@ -154,10 +189,13 @@ def main(argv=None):
     sub=p.add_subparsers(dest='command',required=True)
     sub.add_parser('index')
     q=sub.add_parser('query');q.add_argument('text');q.add_argument('--limit',type=int,default=20)
-    q.add_argument('--tag');q.add_argument('--verified-only',action='store_true')
+    q.add_argument('--tag');q.add_argument('--verified-only',action='store_true');q.add_argument('--unit',choices=['formulas','blocks'],default='formulas')
     args=p.parse_args(argv)
     with sqlite3.connect(args.db) as db:
         if args.command=='index':out=index_formulas(db)
+        elif args.unit=='blocks':
+            if args.tag or args.verified_only:p.error('Block search retains source context; use formula mode for formula tags or finite verification filters.')
+            out=search_blocks(db,args.text,args.limit)
         else:out=search(db,args.text,args.limit,args.tag,args.verified_only)
     print(json.dumps(out,indent=2,ensure_ascii=False))
 
