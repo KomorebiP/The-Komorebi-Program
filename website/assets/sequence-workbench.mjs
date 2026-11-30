@@ -52,6 +52,7 @@ export function mountWorkbench({root,entries,snapshot,referenceClient}){
     <details id="sw-certificate-notes" class="sw-certificate-notes"><summary>What does an exact comparison certificate verify?</summary>
       <p>The certificate contains its exact stored integer inputs, source data SHA-256 fingerprints, recorded index conventions, selected transforms, every displayed integer and finite agreement counts. It independently replays these calculations with exact integer arithmetic before download.</p>
       <p>It proves only the finite calculation relative to the embedded inputs, not equality of infinite sequences, source authority or novelty. For local records the complete indexed data is also checked against its published catalogue receipt. OEIS excerpt positions do not provide mathematical offsets.</p>
+      <p>Cited windows retain their origin in comparison links, notebooks and CSV. An origin is a source citation, not independently authenticated source identity or a replay of a rational model. The comparison certificate checks the embedded finite integers and their selected calculations.</p>
       <p><a href="https://github.com/KomorebiP/The-Komorebi-Program/blob/main/tools/verify_sequence_comparison_certificate.mjs">Offline verification script</a> (run with Node.js 24 using the repository checkout). The exact CSV export remains available separately.</p>
     </details>
     <details id="sw-verify-certificate" class="sw-verify-certificate">
@@ -244,14 +245,16 @@ export function mountWorkbench({root,entries,snapshot,referenceClient}){
   }
   function refreshReceipts(){
     const list=$('receipt-list');list.replaceChildren();
-    const unpinned=sources.some(source=>source.type==='local'&&!source.receipt);
-    $('receipt-status').textContent=restoredSchema===1
+    const locals=sources.filter(source=>source.type==='local'),origins=sources.some(source=>source.origin),unpinned=locals.some(source=>!source.receipt);
+    $('receipt-status').textContent=(!locals.length
+      ?'This comparison embeds finite inputs. Window origins are citations; source identity and model replay are not independently checked.'
+      :restoredSchema===1
       ?'Legacy comparison link. Its local record IDs were not bound to the original exact data, so their stored terms might have changed.'
       :restoredSchema===2
       ?'The SHA-256 receipts in this shared comparison match the current local catalogue. The comparison retains its original view settings.'
       :unpinned
       ?'Some local entries have no exact-data receipt. Links containing those entries use the earlier, unpinned format.'
-      :'New comparison links pin the full indexed integer data of local records. See the receipts below.';
+      :'New comparison links pin the full indexed integer data of local records. See the receipts below.')+(locals.length&&origins?' Window origins remain citations, without an independent source identity or model replay check.':'');
     for(const source of sources){
       const item=node('li'),name=node('strong',source.id+' · '),details=node('span');
       if(source.type==='local'&&source.receipt){
@@ -263,7 +266,12 @@ export function mountWorkbench({root,entries,snapshot,referenceClient}){
         details.textContent='OEIS excerpt · retained snapshot: ';
         details.append(node('code',hash));
       }else if(source.type==='family')details.textContent='Generated family · reconstructed from explicit parameters (no source-code digest).';
-      else details.textContent='Pasted exact integers embedded directly in the comparison link.';
+      else if(source.origin){
+        details.textContent='Cited finite window · '+source.origin.record_id+' · input SHA-256: ';
+        details.append(node('code',source.origin.input_sha256));
+        if(source.origin.record_sha256)details.append(node('span',' · supplied record SHA-256: '),node('code',source.origin.record_sha256));
+        details.append(node('span',' · '+source.origin.scope+' · Citation only; source identity and model replay are not independently checked.'));
+      }else details.textContent='Pasted exact integers embedded directly in the comparison link.';
       item.append(name,details);list.append(item);
     }
   }
@@ -271,7 +279,7 @@ export function mountWorkbench({root,entries,snapshot,referenceClient}){
     $('sources').replaceChildren();for(const [i,source]of sources.entries()){const li=node('li'),heading=node('strong',`${i+1}. ${source.title}`),info=node('p',source.pending?'Pending reference excerpt.':`${source.indexKind}: ${source.offset}–${source.offset+source.terms.length-1} · ${source.terms.length} stored integers.`),remove=node('button','Remove '+source.id);remove.type='button';remove.addEventListener('click',()=>{const previous=sources.findIndex(s=>s.key===source.key);
     const labels=Array.from({length:sources.length},(_,i)=>chartLabels.seriesLabels[i]||'');
     labels.splice(previous,1);chartLabels=validateComparisonChart({...chartLabels,seriesLabels:labels});
-    restoredSchema=null;sources=sources.filter(s=>s.key!==source.key);refresh();$('heading').focus({preventScroll:true});});li.append(heading,info);if(!source.pending&&source.url){const link=node('a',source.type==='oeis'?'Open OEIS entry':source.type==='family'?'Open family parameters and formulas':'Read definitions and formulas');link.href=source.url;li.append(link);}li.append(remove);$('sources').append(li);}
+    restoredSchema=null;sources=sources.filter(s=>s.key!==source.key);refresh();$('heading').focus({preventScroll:true});});li.append(heading,info);if(!source.pending&&source.url){const link=node('a',source.type==='oeis'?'Open OEIS entry':source.type==='family'?'Open family parameters and formulas':source.origin?'Open cited exact window':'Read definitions and formulas');link.href=source.url;li.append(link);}li.append(remove);$('sources').append(li);}
     const hasReference=sources.some(s=>s.type==='oeis');$('alignment').querySelector('[value="indices"]').disabled=hasReference;if(hasReference&&state.alignment==='indices'){state.alignment='positions';$('alignment').value='positions';}
     $('restore').hidden=!sources.some(s=>s.pending);$('clear').disabled=!sources.length;refreshReceipts();showChartLabels();draw();
   }
@@ -482,5 +490,5 @@ export function mountWorkbench({root,entries,snapshot,referenceClient}){
   }
   refresh();
   function validate(data){if(!data||data.schema!==1)throw Error('Unsupported comparison workspace.');const url=new URL(location.href);url.search='';url.searchParams.set('wb',JSON.stringify(data));const parsed=readWorkbenchLink(url.href,entries,snapshot);if(data.appearance)validateAppearance(data.appearance);if(data.chartLabels)validateComparisonChart(data.chartLabels);return parsed;}
-  return {addLocal:entry=>add(localSource(entry,location.href)),addReference:hit=>add(referenceSource(hit,snapshot)),addFamily:(engine,params)=>add(familySource(engine,params,location.href)),addCustom:(terms,title='Identification input',offset=0)=>add(customSource({terms,title,offset})),snapshot:()=>({schema:1,state:{...state},sources:sources.map(source=>source.pending?source.descriptor:descriptor(source)),appearance:appearance.state,chartLabels:{...chartLabels,seriesLabels:[...chartLabels.seriesLabels]}}),validate,restore(data){const next=validate(data);sources=next.sources;state=next.state;chartLabels=validateComparisonChart(data.chartLabels||next.chartLabels);for(const key of fields)$(key).value=state[key];if(data.appearance)appearance.set(data.appearance);refresh();textFields.resetDrafts();say('Comparison restored. Reference excerpts load only when explicitly requested.');}};
+  return {addLocal:entry=>add(localSource(entry,location.href)),addReference:hit=>add(referenceSource(hit,snapshot)),addFamily:(engine,params)=>add(familySource(engine,params,location.href)),addCustom:(terms,title='Identification input',offset=0)=>add(customSource({terms,title,offset})),addWindow:(terms,title,offset,origin)=>add(customSource({terms,title,offset,...(origin===undefined?{}:{origin})},location.href)),snapshot:()=>({schema:1,state:{...state},sources:sources.map(source=>source.pending?source.descriptor:descriptor(source)),appearance:appearance.state,chartLabels:{...chartLabels,seriesLabels:[...chartLabels.seriesLabels]}}),validate,restore(data){const next=validate(data);sources=next.sources;state=next.state;chartLabels=validateComparisonChart(data.chartLabels||next.chartLabels);for(const key of fields)$(key).value=state[key];if(data.appearance)appearance.set(data.appearance);refresh();textFields.resetDrafts();say('Comparison restored. Reference excerpts load only when explicitly requested.');}};
 }

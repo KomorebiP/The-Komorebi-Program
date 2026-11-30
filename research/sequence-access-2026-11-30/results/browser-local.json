@@ -1,0 +1,85 @@
+{
+  "record_id": "SUI-01:browser-local",
+  "status": "PASS",
+  "new_journeys": 23,
+  "retained_regressions": {
+    "reuse": 14,
+    "constructor": 19,
+    "union-tail": 9,
+    "overlap": 9,
+    "workspace": 13,
+    "compat": 7,
+    "hub": 14,
+    "inspector": 13,
+    "coverage": 16,
+    "parser": 8
+  },
+  "total_focused_checks": 145,
+  "new_checks": [
+    "homepage searches the broad collections and normalizes shortened A-numbers",
+    "result title opens the record with focus in the revealed panel",
+    "working set retains typed records and unsupported identification is disabled",
+    "selected exact window, indices, origin citation and working set enter the notebook",
+    "unsubmitted endpoint edits are captured without starting a calculation",
+    "sharing and task navigation preserve record, drafts, window and working set through reload",
+    "shared Find view reruns and renders its restored query",
+    "homepage-style integer prefixes reach exact term search",
+    "raw archived formulas open and export with literal lines, source binding and no executable-model claim",
+    "archive results support stable next and previous pages beyond the first 50 lines",
+    "the access map opens archive search inside the correct workspace panel",
+    "unsafe integer and absent second offsets remain exact in browser presentation",
+    "full literal text search verifies and scans all 41 shards in a worker",
+    "global archive search can be cancelled without reporting completion",
+    "corrupted archive response fails closed and a retry recovers",
+    "late model data cannot replace the new selection or leave a stale export",
+    "sources and downloads fit 1280px",
+    "sources and downloads fit 390px",
+    "sources and downloads fit 320px",
+    "no-JavaScript access map and all archive range downloads remain reachable",
+    "a selection made during bootstrap is queued and opened after initialization",
+    "late optional tool initialization cannot reset the chosen task",
+    "New notebook cancels a pending restoration without a late selection commit"
+  ],
+  "usability": {
+    "status": "passed",
+    "widths": [
+      {
+        "width": 1440,
+        "eightPages": true,
+        "crossPageTransfer": true,
+        "standaloneComparison": true,
+        "researchDirectory": true,
+        "focusedResearchTools": true,
+        "legacyHashes": true,
+        "math": true,
+        "noOverflow": true
+      },
+      {
+        "width": 390,
+        "eightPages": true,
+        "crossPageTransfer": true,
+        "standaloneComparison": true,
+        "researchDirectory": true,
+        "focusedResearchTools": true,
+        "legacyHashes": true,
+        "math": true,
+        "noOverflow": true
+      },
+      {
+        "width": 320,
+        "eightPages": true,
+        "crossPageTransfer": true,
+        "standaloneComparison": true,
+        "researchDirectory": true,
+        "focusedResearchTools": true,
+        "legacyHashes": true,
+        "math": true,
+        "noOverflow": true
+      }
+    ],
+    "noJavaScript": true,
+    "errors": []
+  },
+  "page_errors": [],
+  "scope": "Local installed Edge; raw production builders. CI, packaged site and deployment recorded separately."
+}

@@ -1,0 +1,27 @@
+{
+  "record_id": "SUI-01:input-pins",
+  "files": [
+    {
+      "path": "recovered/oeis_formula_catalogue.sqlite",
+      "size_bytes": 255770624,
+      "sha256": "90a2d5253b0a4e7992675b3959fc1c7c7a4e8bec4f995facd94cb0487859a532",
+      "included": false
+    },
+    {
+      "path": "recovered/oeisdata-main.zip",
+      "sha256": "45724bf5d0630cf87f150328296bce1f65a864df458c1f67c5e909b2056cf01d",
+      "included": false
+    },
+    {
+      "path": "predecessor/SRB01.zip",
+      "size_bytes": 5977626,
+      "sha256": "60dd410195e1a5f2bd3cf350ac295f0f4314db9b06f148c931855c47b332c4c1",
+      "included": false
+    },
+    {
+      "path": "data/archive/manifest.json",
+      "sha256": "1ca94332704e5797ac20a66fd5dffc928b9643b0b6586bd09cc64239372609eb",
+      "included": true
+    }
+  ]
+}
