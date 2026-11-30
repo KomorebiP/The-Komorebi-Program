@@ -1,0 +1,52 @@
+{
+  "schema": "SBC01-operator-v1",
+  "record_id": "SBC01:operator:A000004:A000004:causal:k0:d0:e0:v1",
+  "author": "Komorebi P.",
+  "mode": "causal",
+  "scope": "full aligned local index n>=0; fixed endpoints over Q",
+  "source_identity": "CONDITIONAL",
+  "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+  "index_scope": "Aligned local index; original offsets are metadata, not absolute-index shifts.",
+  "source": {
+    "id": "SINS:A000004",
+    "archive_id": 4,
+    "offset": 0,
+    "p": [
+      "0"
+    ],
+    "q": [
+      "1"
+    ]
+  },
+  "target": {
+    "id": "SINS:A000004",
+    "archive_id": 4,
+    "offset": 0,
+    "p": [
+      "0"
+    ],
+    "q": [
+      "1"
+    ]
+  },
+  "interpretation": "The regular rational multiplier is exact for every local index n>=0; no finite correction is used.",
+  "basis": null,
+  "causal": {
+    "numerator": [
+      "0"
+    ],
+    "denominator": [
+      "1"
+    ]
+  },
+  "description_bytes": {
+    "source": 67,
+    "target": 67,
+    "operator": 39,
+    "boundary": 0,
+    "other_payload": 974,
+    "full_payload": 1147,
+    "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+    "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+  }
+}

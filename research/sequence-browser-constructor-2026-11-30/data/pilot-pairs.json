@@ -1,0 +1,299 @@
+{
+  "schema": "SBC01-pilot-selection-v1",
+  "record_id": "SBC01:pilot-selection:v1",
+  "author": "Komorebi P.",
+  "selection": "17 expected successful requests in three modes, five bounded algebra controls, two engineering caps. Includes one zero self-pair; requests are not a nonself pair census or unique operator count.",
+  "requests": [
+    {
+      "record_id": "SBC01:pilot:001",
+      "source": 79,
+      "target": 45,
+      "options": {
+        "mode": "causal",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "constructed",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:002",
+      "source": 4,
+      "target": 4,
+      "options": {
+        "mode": "causal",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "constructed",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:003",
+      "source": 35,
+      "target": 4766,
+      "options": {
+        "mode": "full",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "constructed",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:004",
+      "source": 35,
+      "target": 290,
+      "options": {
+        "mode": "full",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "constructed",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:005",
+      "source": 45,
+      "target": 32,
+      "options": {
+        "mode": "full",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "constructed",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:006",
+      "source": 129,
+      "target": 1333,
+      "options": {
+        "mode": "full",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "constructed",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:007",
+      "source": 4,
+      "target": 7,
+      "options": {
+        "mode": "tail",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "constructed",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:008",
+      "source": 4,
+      "target": 20821,
+      "options": {
+        "mode": "tail",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "constructed",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:009",
+      "source": 4,
+      "target": 21036,
+      "options": {
+        "mode": "tail",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "constructed",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:010",
+      "source": 63524,
+      "target": 89012,
+      "options": {
+        "mode": "tail",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "constructed",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:011",
+      "source": 35,
+      "target": 338,
+      "options": {
+        "mode": "tail",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "constructed",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:012",
+      "source": 35,
+      "target": 655,
+      "options": {
+        "mode": "tail",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "constructed",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:013",
+      "source": 45,
+      "target": 6355,
+      "options": {
+        "mode": "tail",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "constructed",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:014",
+      "source": 45,
+      "target": 54886,
+      "options": {
+        "mode": "tail",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "constructed",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:015",
+      "source": 73,
+      "target": 135491,
+      "options": {
+        "mode": "tail",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "constructed",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:016",
+      "source": 78,
+      "target": 135492,
+      "options": {
+        "mode": "tail",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "constructed",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:017",
+      "source": 35,
+      "target": 4766,
+      "options": {
+        "mode": "tail",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "constructed",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:018",
+      "source": 45,
+      "target": 79,
+      "options": {
+        "mode": "causal",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "unavailable",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:019",
+      "source": 4,
+      "target": 7,
+      "options": {
+        "mode": "full",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "unavailable",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:020",
+      "source": 45,
+      "target": 69476,
+      "options": {
+        "mode": "full",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "unavailable",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:021",
+      "source": 4,
+      "target": 12,
+      "options": {
+        "mode": "tail",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "unavailable",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:022",
+      "source": 45,
+      "target": 69476,
+      "options": {
+        "mode": "tail",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "unavailable",
+      "kind": "algebra"
+    },
+    {
+      "record_id": "SBC01:pilot:023",
+      "source": 35,
+      "target": 4766,
+      "options": {
+        "mode": "full",
+        "max_shift": 3,
+        "max_degree": 3,
+        "limits": {
+          "operations": 1
+        }
+      },
+      "expected_status": "unavailable",
+      "kind": "forced operation cap"
+    },
+    {
+      "record_id": "SBC01:pilot:024",
+      "source": 8,
+      "target": 12,
+      "options": {
+        "mode": "causal",
+        "max_shift": 3,
+        "max_degree": 3
+      },
+      "expected_status": "unavailable",
+      "kind": "archived input degree cap"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "record_id": "SBC01:input-pins:v1",
+  "predecessor_packet": {
+    "checkpoint": "SUT-01",
+    "sha256": "b633e01a518fb666bf8c8d6f74b245fa30a0b36c78b6c7c2c39517175f960586",
+    "bytes": 3297542
+  },
+  "files": [
+    {
+      "path": "inputs/rational-models.jsonl.gz",
+      "size_bytes": 2616664,
+      "sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8"
+    },
+    {
+      "path": "inputs/reference/check_tail.py",
+      "size_bytes": 9370,
+      "sha256": "11247b76b02d9f8457e39a01baf69117ea806f63d872943b6bb62bac5428fc38"
+    },
+    {
+      "path": "inputs/reference/construct_tail.py",
+      "size_bytes": 7708,
+      "sha256": "de9e74b3fdc6b9ca5d354a519785bac5ed4c8867882977a1ff72b74bbdec6464"
+    },
+    {
+      "path": "inputs/reference/full_checker.py",
+      "size_bytes": 5835,
+      "sha256": "d8c061c52f1725b351cd675e938d6f1b2e877e2c5b1c7a4d8f36fc2cfc27ed71"
+    },
+    {
+      "path": "inputs/reference/full_construct.py",
+      "size_bytes": 5794,
+      "sha256": "65016f01539f3d86d64113f0d6bf9f3f20ee68fca208f678c0ff18c1f433373a"
+    },
+    {
+      "path": "inputs/sut01-proofs.md",
+      "size_bytes": 3244,
+      "sha256": "642a6ba8c52d6103d90cc521e3a35b1c4ceaecce37af941752bd12d1e9628cfe"
+    },
+    {
+      "path": "inputs/sut01-proofs_tail.md",
+      "size_bytes": 9119,
+      "sha256": "1ae477178af43a634aa2fd350419a2544266f3476afcc57898e6b351c563341c"
+    },
+    {
+      "path": "inputs/sut01-status.json",
+      "size_bytes": 1075,
+      "sha256": "2b8e81e6dde99b40a1c5087afa3e074d823d69411282be7a44866f81c9eae641"
+    },
+    {
+      "path": "inputs/sut01-tail-pairs.json",
+      "size_bytes": 3766,
+      "sha256": "373a7b6cdf33d2293d0f40d247ce570253f2bd314a17d4925900ecb1d6ff87bc"
+    }
+  ],
+  "network": "Local pinned mathematical inputs only; GitHub publication and live verification use network separately"
+}
