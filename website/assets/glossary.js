@@ -83,8 +83,11 @@ if (glossaryBrowser) {
   const readingControls = document.querySelector("#glossary-reading-controls");
   const sectionPicker = document.querySelector("#glossary-section");
   const termPicker = document.querySelector("#glossary-term");
+  const termPickerBox = document.querySelector("#glossary-term-picker");
   const position = document.querySelector("#glossary-position");
   const search = document.querySelector("#glossary-search");
+  const resume = document.querySelector("#glossary-resume");
+  const resumeLink = document.querySelector("#glossary-resume-link");
   const modeButtons = ["long", "slides"].map(mode => document.querySelector("#glossary-view-" + mode));
   const steps = Array.from(glossaryBrowser.querySelectorAll(".glossary-step-controls"));
   const groups = Array.from(panels.querySelectorAll("[data-glossary-panel]"), panel => ({
@@ -92,6 +95,7 @@ if (glossaryBrowser) {
     terms: Array.from(panel.querySelectorAll("[data-glossary-term]"))
   }));
   let mode = "long", selected = -1, current = 0, pickerSection = "";
+  let scrollTimer;
 
   function savedMode() {
     try { return localStorage.getItem("glossary-view") === "slides" ? "slides" : "long"; }
@@ -110,12 +114,39 @@ if (glossaryBrowser) {
     const term = target?.closest("[data-glossary-term]");
     return {group, term: group >= 0 ? Math.max(0, groups[group].terms.indexOf(term)) : 0};
   }
+  function rememberTerm() {
+    if (selected < 0) return;
+    try { localStorage.setItem("glossary-last-term", groups[selected].terms[current].dataset.glossaryTerm); }
+    catch { /* Reading works without storage. */ }
+  }
+  function updateResume() {
+    let id;
+    try { id = localStorage.getItem("glossary-last-term"); } catch { /* Storage is optional. */ }
+    const target = id && document.getElementById(id);
+    const term = target?.closest?.("[data-glossary-term]");
+    resume.hidden = !term;
+    if (!term) return;
+    resumeLink.href = "#" + encodeURIComponent(id);
+    resumeLink.textContent = "Continue reading: " + term.dataset.title;
+  }
+  function termInView() {
+    const terms = groups[selected].terms;
+    const toolbar = controls.getBoundingClientRect();
+    // A sticky toolbar can cover the bottom of the preceding entry.
+    const top = toolbar.top <= 1 ? Math.max(0, toolbar.bottom) : 0;
+    const readingLine = Math.min(top + 72, window.innerHeight - 1);
+    const index = terms.findIndex(term => {
+      const rect = term.getBoundingClientRect();
+      return rect.bottom > readingLine && rect.top < window.innerHeight;
+    });
+    return index < 0 ? current : index;
+  }
   function render() {
     const group = groups[selected];
-    overview.hidden = panels.hidden = false;
     overview.hidden = !!group;
     panels.hidden = !group;
     readingControls.hidden = !group;
+    termPickerBox.hidden = !group;
     sectionPicker.value = group?.id || "";
     glossaryBrowser.dataset.view = mode;
     modeButtons.forEach((button, i) => button.setAttribute("aria-pressed", String(mode === ["long", "slides"][i])));
@@ -125,7 +156,8 @@ if (glossaryBrowser) {
     });
     if (group) {
       if (pickerSection !== group.id) {
-        termPicker.replaceChildren(...group.terms.map(term => {
+        const alphabetical = [...group.terms].sort((a, b) => a.dataset.title.localeCompare(b.dataset.title, "en"));
+        termPicker.replaceChildren(...alphabetical.map(term => {
           const option = document.createElement("option");
           option.value = term.dataset.glossaryTerm;
           option.textContent = term.dataset.title;
@@ -137,7 +169,10 @@ if (glossaryBrowser) {
       position.textContent = mode === "slides"
         ? group.title + " · Term " + (current + 1) + " of " + group.terms.length
         : group.title + " · " + group.terms.length + " terms · Long view";
-    } else position.textContent = "";
+    } else {
+      position.textContent = "";
+      updateResume();
+    }
     steps.forEach(nav => {
       nav.hidden = !group;
       const previous = nav.querySelector("[data-glossary-previous]");
@@ -158,6 +193,7 @@ if (glossaryBrowser) {
       if (parent.tagName === "DETAILS") parent.open = true;
     }
     render();
+    if (found.group >= 0 && target.closest("[data-glossary-term]")) rememberTerm();
     return target;
   }
   function restore() {
@@ -174,7 +210,7 @@ if (glossaryBrowser) {
       current = 0;
       render();
     }
-    if (params.get("q") || params.get("subject")) search.open = true;
+    if (selected < 0 && (params.get("q") || params.get("subject"))) search.open = true;
   }
   function go(groupIndex, termIndex, focus = true, sectionHeading = false) {
     selected = groupIndex;
@@ -188,12 +224,13 @@ if (glossaryBrowser) {
     history.pushState(null, "", url);
     search.open = false;
     render();
+    rememberTerm();
+    const heading = sectionHeading ? group.node.querySelector("h2") : group.terms[current].querySelector("h3");
     if (focus) {
-      const heading = sectionHeading ? group.node.querySelector("h2") : group.terms[current].querySelector("h3");
       heading.setAttribute("tabindex", "-1");
       heading.focus({preventScroll: true});
-      heading.scrollIntoView({block: "start"});
     }
+    heading.scrollIntoView({block: "start"});
   }
   function step(direction) {
     if (selected < 0) return;
@@ -207,13 +244,7 @@ if (glossaryBrowser) {
   modeButtons.forEach((button, index) => button.addEventListener("click", () => {
     const nextMode = ["long", "slides"][index];
     if (nextMode === mode) return;
-    if (selected >= 0 && nextMode === "slides") {
-      const visible = groups[selected].terms.findIndex(term => {
-        const rect = term.getBoundingClientRect();
-        return rect.bottom > 0 && rect.top < window.innerHeight;
-      });
-      if (visible >= 0) current = visible;
-    }
+    if (selected >= 0 && nextMode === "slides") current = termInView();
     mode = nextMode;
     rememberMode();
     if (selected >= 0) go(selected, current, false);
@@ -240,6 +271,18 @@ if (glossaryBrowser) {
     const next = groups[selected]?.terms.findIndex(term => term.dataset.glossaryTerm === termPicker.value);
     if (next >= 0) go(selected, next);
   });
+  window.addEventListener("scroll", () => {
+    clearTimeout(scrollTimer);
+    if (selected < 0 || mode !== "long") return;
+    scrollTimer = setTimeout(() => {
+      if (selected < 0 || mode !== "long") return;
+      const activeTerm = termInView();
+      if (activeTerm === current) return;
+      current = activeTerm;
+      termPicker.value = groups[selected].terms[current].dataset.glossaryTerm;
+      rememberTerm();
+    }, 150);
+  }, {passive: true});
   steps.forEach(nav => {
     nav.querySelector("[data-glossary-previous]").addEventListener("click", () => step(-1));
     nav.querySelector("[data-glossary-next]").addEventListener("click", () => step(1));
