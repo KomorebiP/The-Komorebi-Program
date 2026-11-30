@@ -12,7 +12,14 @@ export function validateManifest(value){
   return {...value,base_url:base.href};
 }
 async function bounded(stream,maximum,signal){const reader=stream.getReader(),chunks=[];let size=0;try{while(true){if(signal?.aborted)throw new DOMException('Cancelled','AbortError');const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>maximum)throw Error('Archived formula response exceeds its declared byte bound.');chunks.push(value);}}finally{await reader.cancel().catch(()=>{});}const out=new Uint8Array(size);let offset=0;for(const c of chunks){out.set(c,offset);offset+=c.byteLength;}return out;}
-export async function readManifest(url,expected,signal){const r=await fetch(url,{signal,redirect:'error'});if(!r.ok)throw Error('The archive manifest could not be loaded. Retry the search.');const raw=await bounded(r.body,100000,signal);if(await sha256(raw)!==expected)throw Error('Archive manifest hash mismatch.');const value=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));value.base_url=new URL(value.base_url,url).href;return validateManifest(value);}
+export async function readManifest(url,expected,signal){
+  if(!/^[0-9a-f]{64}$/.test(expected))throw Error('Invalid archive manifest pin.');
+  const request=new URL(url,globalThis.location?.href);request.searchParams.set('sha256',expected);
+  const r=await fetch(request,{signal,redirect:'error',cache:'no-cache'});
+  if(!r.ok)throw Error('The archive manifest could not be loaded. Retry the search.');
+  const raw=await bounded(r.body,100000,signal);if(await sha256(raw)!==expected)throw Error('Archive manifest hash mismatch.');
+  const value=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));value.base_url=new URL(value.base_url||'./',url).href;return validateManifest(value);
+}
 export async function readShard(manifest,shard,signal){
   const response=await fetch(new URL(shard.path,manifest.base_url),{signal,redirect:'error'});if(!response.ok)throw Error('An archive shard could not be loaded. Retry, or download the complete source packet.');
   const packed=await bounded(response.body,shard.gzip_bytes,signal);if(packed.byteLength!==shard.gzip_bytes||await sha256(packed)!==shard.gzip_sha256)throw Error('Archived formula gzip identity mismatch.');
