@@ -1,0 +1,1 @@
+{"status": "PASS", "independent_word_decisions": 5184, "matched_tasks": {"training": 0, "heldout": 0, "calibration": 8}, "main_bundles_roundtripped": 32, "main_cost_partitions_checked": 32, "independent_greedy_or_literal_regenerations": 32, "forced_calibration_advance_bundles": 8, "original_benchmark_unchanged": true, "elapsed_seconds": 17.093}

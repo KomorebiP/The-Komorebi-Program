@@ -1,0 +1,34 @@
+{
+  "record_id": "SRB01:final-author-self-review:v1",
+  "author": "Komorebi P.",
+  "status": "PASS_WITH_STATED_SCOPE",
+  "review_type": "Local author self-review; no external review or formal verification",
+  "scope": "All six new narrative/interface/proof files and the source/pair/cost scope in their measured tables",
+  "inputs_sha256": {
+    "README.md": "23357728443a4e926617a476e10298a1f7d6bb74ae1359c34bf816066b850da2",
+    "HANDOFF.md": "28bcdc84e73a79e782a4633ffba61b33cd3d1f06c76cbabd3ebdb9be9e3a70e5",
+    "PROOFS.md": "1e1e008f67cf5cb91dfa21cf1200d99e7a12524d91158de723a4a4817072519c",
+    "PROOFS_CODEC.md": "8ada9420df09d5b989b49726b664f569e35405d824130ea7a862d27aad939d78",
+    "GAPS.md": "7e8e5ea469faa20143497d8fa3efbca1c5fe66418140807616faef7d8df8493d",
+    "INTERFACE.md": "a8d69ca1618cce769015de7492b6bb4174bd06b56ea8901ea56b7cf914557ac3"
+  },
+  "checks": [
+    "Quantified regular rational assumptions and zero/nonunit/finite cases retained",
+    "Local shift distinguished from archived offset metadata",
+    "Raw-restoration and literal-reference equality distinguished from hash commitment",
+    "128 training/512 heldout/8 calibration and5184 events not conflated",
+    "32 bundles/16 comparisons and forced8controls separated from cost evidence",
+    "Negative22524bytes decomposed and not generalized beyond8words orcodec",
+    "No new labels, universal transfer, novelty, external/Lean grade claimed"
+  ],
+  "proofreading": {
+    "mode": "self-review",
+    "routine_edits": "none",
+    "mathematical_token_changes": "None during proofreading; separately authored T01 scope clarification preserves charged codec proof bytes"
+  },
+  "remaining": [
+    "Wider operator/task usefulness unestablished",
+    "Source identities CONDITIONAL",
+    "Publication/live acceptance remains separate"
+  ]
+}

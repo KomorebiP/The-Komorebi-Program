@@ -266,6 +266,8 @@ def build(site,atlas):
     union_tail_counts,union_tail_archive=union_tail_build(site)
     from sequence_browser_constructor import build as constructor_build,panel as constructor_panel,MODULES as constructor_modules
     constructor_build(site)
+    from sequence_reuse_benchmark import build as reuse_build,panel as reuse_panel
+    reuse_results,reuse_archive=reuse_build(site)
     from sequence_model_inspector import build_discovery
     build_discovery(site,entries,generalized)
     site.write('assets/sequence-generalized-data.json',json.dumps(generalized,ensure_ascii=False,separators=(',',':'))+'\n')
@@ -683,7 +685,7 @@ def build(site,atlas):
     from sequence_workspace import render as workspace
     workspace_body=workspace(site,header=header,overview=overview(site.root,total,representations),finder=finder(),advanced=controls,census=census(site.root),inspector=inspector(),transfers=transfers,generalized=lambda keys: reference if keys==['reference'] else generalized_sections(only=keys),calculator=closed_calculator,sources=tools_and_sources(),about=about,research=research_hub+network_gateway)
     workspace_body=workspace_body.replace('<div data-sequence-workspace','<div id="sequence-research-desk" data-sequence-workspace',1)
-    workspace_body=workspace_body.replace('<section class="uws-browse">',constructor_panel(site)+'<section class="uws-browse">',1)
+    workspace_body=workspace_body.replace('<section class="uws-browse">',constructor_panel(site)+reuse_panel(site,reuse_results,reuse_archive)+'<section class="uws-browse">',1)
     overlap_css='assets/sequence-overlap.css?v='+hashlib.sha256((site.root/'website/assets/sequence-overlap.css').read_bytes()).hexdigest()[:12]
     arithmetic=union_tail_section(site,union_tail_counts,union_tail_archive)+'<details class="uws-census-details sut-legacy"><summary>Per-modulus accounting and earlier full-index constructions</summary>'+overlap_section(site,overlap_table,overlap_archive)+'</details>'
     workspace_body='<link rel="stylesheet" href="'+overlap_css+'">'+workspace_body.replace('<details class="uws-census-details">',arithmetic+'<details class="uws-census-details">',1)

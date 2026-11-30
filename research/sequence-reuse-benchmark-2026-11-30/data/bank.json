@@ -1,0 +1,42 @@
+{
+  "SRB01:G:m2:k1": {
+    "id": "SRB01:G:m2:k1",
+    "gain": "-2",
+    "shift": 1
+  },
+  "SRB01:G:m2:k2": {
+    "id": "SRB01:G:m2:k2",
+    "gain": "-2",
+    "shift": 2
+  },
+  "SRB01:G:m1:k1": {
+    "id": "SRB01:G:m1:k1",
+    "gain": "-1",
+    "shift": 1
+  },
+  "SRB01:G:m1:k2": {
+    "id": "SRB01:G:m1:k2",
+    "gain": "-1",
+    "shift": 2
+  },
+  "SRB01:G:p1:k1": {
+    "id": "SRB01:G:p1:k1",
+    "gain": "1",
+    "shift": 1
+  },
+  "SRB01:G:p1:k2": {
+    "id": "SRB01:G:p1:k2",
+    "gain": "1",
+    "shift": 2
+  },
+  "SRB01:G:p2:k1": {
+    "id": "SRB01:G:p2:k1",
+    "gain": "2",
+    "shift": 1
+  },
+  "SRB01:G:p2:k2": {
+    "id": "SRB01:G:p2:k2",
+    "gain": "2",
+    "shift": 2
+  }
+}

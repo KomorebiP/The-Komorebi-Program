@@ -1,0 +1,67 @@
+{
+  "claim_id": "SRB01:heldout-eight-advance-codec",
+  "mathematics": {
+    "assertion_tested": "Check all8 frozen signed-advance identities on128 training,512 blind heldout and8 calibration tasks; independently decode all32 literal/bank bundles, recover exact raw models/offsets/arrays, authenticate support bytes and agree on disjoint complete logical costs at six heldout prefixes in two source contexts",
+    "coefficient_domain": "Q exact integer/Fraction polynomial and formal power series arithmetic",
+    "conventions": "Canonical aliases kept together; blind task selection independent of success; calibrated positives separate. k is aligned local forward shift, raw offsets metadata. Raw presentation restored via charged polynomial H and array lengths. Literal fallback retained. No corpus lookup during decoding.",
+    "inputs": [
+      "Pinned41013-row rational archive",
+      "Frozen8 signed advances from historical56bank",
+      "Preselected128/512/8 tasks and629 exact raw models",
+      "Separate producer and independent decoder/checker and raw support proofs"
+    ],
+    "bounds": {
+      "input_degree": 16,
+      "input_digits": 64,
+      "polynomial_degree": 64,
+      "coefficient_bits": 8192,
+      "words": 8,
+      "training_tasks": 128,
+      "heldout_tasks": 512,
+      "calibration_tasks": 8,
+      "word_assertion_events_per_implementation": 5184,
+      "prefixes": [
+        1,
+        8,
+        32,
+        128,
+        256,
+        512
+      ]
+    },
+    "non_claims": [
+      "No unrestricted model/formula or whole-archive compression claim",
+      "No historical novelty, external review, Lean execution, new OEIS label or source semantics upgrade",
+      "Known historical bank is not statistically unseen; source identities CONDITIONAL",
+      "An engineering cap is not nonmembership; exact8-word exclusion is only that fixed bank",
+      "Research ZIP size is separate from logical codec size"
+    ]
+  },
+  "execution_artifacts": [
+    "workspaces/continuation_13_operator_reuse/INTERFACE.md",
+    "workspaces/continuation_13_operator_reuse/src/run_benchmark.py",
+    "workspaces/continuation_13_operator_reuse/src/reuse_codec.py",
+    "workspaces/continuation_13_operator_reuse/src/literal_codec.py",
+    "workspaces/continuation_13_operator_reuse/src/check_reuse.py",
+    "workspaces/continuation_13_operator_reuse/src/select_tasks.py",
+    "workspaces/continuation_13_operator_reuse/PROOFS_CODEC.md",
+    "workspaces/continuation_13_operator_reuse/data/literal-proof.md",
+    "workspaces/continuation_13_operator_reuse/data/tasks.json",
+    "workspaces/continuation_13_operator_reuse/data/models.json",
+    "workspaces/continuation_13_operator_reuse/data/bank.json",
+    "workspaces/continuation_13_operator_reuse/inputs/rational-models.jsonl.gz",
+    "workspaces/continuation_13_operator_reuse/inputs/fixed-bank-pairs.jsonl.gz",
+    "workspaces/continuation_13_operator_reuse/results/selection.json"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "Deterministic SHA256 ordering and fixed four-bucket split, not random sampling",
+    "seed": null
+  }
+}

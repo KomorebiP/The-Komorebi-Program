@@ -1,0 +1,550 @@
+{
+  "schema": "SRB01-selection-proof-review-v1",
+  "record_id": "SRB01:selection-proof-review:v1",
+  "author": "Komorebi P.",
+  "created_utc": "2026-11-30T03:24:29.337725+00:00",
+  "status": "PASS_WITH_STATED_SCOPE",
+  "primary_verdict": "computationally verified only in a stated range",
+  "review_provenance": "Local author self-review of selector and focused mathematical/implementation audit; not external review or formal verification.",
+  "normalized_claim": "For the predeclared 128 training/512 held-out/8 calibration fixed-model tasks and eight signed advances, the saved exact word and codec receipts establish the stated finite outcomes and costs. The printed one-sided advance/restoration algorithms are sound under their regular rational fixed-model assumptions; greedy choices are local, not global optima.",
+  "inputs_sha256": {
+    "workspaces/continuation_13_operator_reuse/INTERFACE.md": "a8d69ca1618cce769015de7492b6bb4174bd06b56ea8901ea56b7cf914557ac3",
+    "workspaces/continuation_13_operator_reuse/src/run_benchmark.py": "914d80ef34a74176d60ce13e7cea9bee1048363786f83464c828bb52e1a9cd0f",
+    "workspaces/continuation_13_operator_reuse/src/reuse_codec.py": "89ca2cfaba31640aeb459e1e46a49a03b14df115d1832a42e7579cacf82829e0",
+    "workspaces/continuation_13_operator_reuse/src/literal_codec.py": "63d2bd32acc5066016e50dc9e3d74b9b5f592dc1e45da37536fe18de0456899c",
+    "workspaces/continuation_13_operator_reuse/src/check_reuse.py": "0a4920ca818d43abb40a4f84b52597a7b1ef09d426011ce39556acb8c0c19699",
+    "workspaces/continuation_13_operator_reuse/src/select_tasks.py": "18d8057f9470b423b02e74705f8f76251db448e7734cbc4fafff42d836ef20ae",
+    "workspaces/continuation_13_operator_reuse/PROOFS_CODEC.md": "8ada9420df09d5b989b49726b664f569e35405d824130ea7a862d27aad939d78",
+    "workspaces/continuation_13_operator_reuse/data/literal-proof.md": "1ee7d802ceedfc9d50abced55934c9d08d7359e25fb5d6442e7345e60709736e",
+    "workspaces/continuation_13_operator_reuse/data/tasks.json": "8607e75e65ff373e915890e67e39341365e05efc0d1e8b1ed4030991b00973ac",
+    "workspaces/continuation_13_operator_reuse/data/models.json": "4f4073649f1b981b8fcbf9385309848819a7115d38b1e16cf194de3c001e2735",
+    "workspaces/continuation_13_operator_reuse/data/bank.json": "39bf238ef577d19d328598ca5ed0dcb0b32fd0e0bc984b4c4bce030f69f3218e",
+    "workspaces/continuation_13_operator_reuse/inputs/rational-models.jsonl.gz": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+    "workspaces/continuation_13_operator_reuse/inputs/fixed-bank-pairs.jsonl.gz": "bcf7919fe10fb04cd5e117ee6060e1fd8cfd5a3b333eafeb4c7c3f219f741937",
+    "workspaces/continuation_13_operator_reuse/results/selection.json": "46e19748f9d3dbc333b01602341c8182524dba65266e7224bd9bda060da33405"
+  },
+  "additional_reviewed_inputs_sha256": {
+    "tests/test_selection.py": "7aaeb2f1cfed3d9ecbdc1c356a8191b1f19ab3564effb1b18bab27c7d456e4a0"
+  },
+  "reviewed_outputs_sha256": {
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/stdout.txt": "8ddce7469360e6ad209d80403d9d0067f96780dfc3dc964f98609d4d0a5af713",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/benchmark.json": "7e046a2e8351d85da3fb3aa965eaf76c439898841a28d528983e7b2e8581124f",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/checks.jsonl": "11500aa79689e9f1fe873bced0e2614f4a313aec3d5bb45449cc4a20616e8133",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0001-literal.json": "20c976002589ff6abd4434574a5bd7808f05916c07c8b6b186b0746d2cf11dc8",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0001-bank.json": "3d61059505121fb3ce78b1e5eb69781edcd10271d4a1e651c27095e185ab5d17",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0008-literal.json": "1ca49923b5fa5960df81ca19894c433efea75a40141bc77826f3bc072a3539d2",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0008-bank.json": "b0800038d2f175b25c2bd264475771ecaa80b64f9280d7fdda2e44365bfac6fe",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0032-literal.json": "53ff4b0166af734f7b92819ec17fea9f64e06bea52de4fa03c4c0a4300b7488c",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0032-bank.json": "57d617011a9c17a17cb4ecc37f66353c417142e572441e58a478469b5e4c0f42",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0128-literal.json": "b3c2e3939cb91fb2c2badaa10575a86010e6f8f1e9a88c5fc3353b8e974f751f",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0128-bank.json": "b7752fe88a7630c05667f90ea540699746b0537870b4dbbbacb95c00d51ce64c",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0256-literal.json": "563a9f308a440930b4f37876417f742567d3123e6fba1c8fd95bb46a283ea854",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0256-bank.json": "46902037de3534cc23a98d604ac23abc6a13123b1b19b03cce8ce9fe78c8ac34",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0512-literal.json": "a82212ffcddcbf718e334408d91ea832c33339a9e3eff9109992cc5883261e69",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0512-bank.json": "895e87a11a08b8c60360b974004c5032877145ff4c3242c9b8c7e83d80b5351e",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0001-literal.json": "20c976002589ff6abd4434574a5bd7808f05916c07c8b6b186b0746d2cf11dc8",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0001-bank.json": "3d61059505121fb3ce78b1e5eb69781edcd10271d4a1e651c27095e185ab5d17",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0001.json": "59c32cab041c53d8f427a662f3913fbcf1c8ffeb652ee65859416759d8e488b7",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0008-literal.json": "754ad692018f8a03b7a1bc83640969c0e465179f2c857d44142c5319f4421720",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0008-bank.json": "09d5b38484e39b65dfcf592770bcaad7c5591be778a410e9a575c8f431bfea54",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0008.json": "701bf93925fbb2e55d20d20dc5196d28d67e27d4891d1f9fe49f81768d224874",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0032-literal.json": "5fcb7b1448460e32044639bf935c2b04d77e62b9d8880162cf3dc2da8e3b9198",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0032-bank.json": "c84734b277e2da2cb2d2b660ebe0026e369ae2ae2925b956f41a9e03bb7edcc6",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0032.json": "4cd915cc0054dc45ab7104ad488de35feb3759f9b1195980d40298f8bf640a72",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0128-literal.json": "a0f5a513f935c7e1d6fb31ca6549d25646b9a38ae4aa8dc7956df8661996c47c",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0128-bank.json": "20805dfede11c04b05b855b3a8b59533e9fe2fd589754c33b1757589595f406d",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0128.json": "c09800c229b51f80553bc87a745bb7de3e7bd71d8d7a26661401fc087439d0e2",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0256-literal.json": "f70e18391a14c9d8b5d7314ed602e4d1c615bad6dca20de51a8fed836382c074",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0256-bank.json": "b6d111a7e2d76d9de040f528a44f0630b94a22ec6831c1be3aa4222d34dc4e68",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0256.json": "4a641743eb298f7ef68b75a9893a86e0b2a182c1bd8b81600fa06b1c6685c5f7",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0512-literal.json": "b863a5bb2a198891ffd31ae12d9b93ae20684c9c6f45e4ebd3066c34f63a1ddb",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0512-bank.json": "04eee907bcc4d7039dc4648f4d29dcd6cff73792bf26b5a8221220ff930f23aa",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0512.json": "7059da0518ee8cf46379aefe9b7b815b171d20cb7351833254ec2065f73f43a7",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/training-standalone-n0128-literal.json": "2c97d63bd0912624ab7e28675d7575cb4e28abb5a76d849563b7affad0d52f7c",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/training-standalone-n0128-bank.json": "12bfa66673ee04d071e809fdb9c5eb0bbf61184b50845aca9fff4030da3414bb",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/training-source-preloaded-n0128-literal.json": "7c85eb01a9217626d6de486d63f9d7fe5bac4336b6786aa8d4181909fbd21fe1",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/training-source-preloaded-n0128-bank.json": "d63c267f5e0925c5a5a7768655d67a8bc2b068e391370c4e8d01dc0eace6c462",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/training-source-preloaded-n0128.json": "e66446ae7f8912f2e56fc036b08d37653730e8d19390e6ec131b67a5b45e2fb3",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/calibration-standalone-n0008-literal.json": "be4bd46beab9c6b06866411a3d10b92a404bb54fd36220368a7569818553ff3c",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/calibration-standalone-n0008-bank.json": "96a80253ee76773c90e876ad562ad4549dfb67c5ddd51b1ef2d186992cc62d0c",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/calibration-source-preloaded-n0008-literal.json": "563ad416d27f92c5a79c9c34b4fa5b11a2549002b5b4cace2c5b45e564715c13",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/calibration-source-preloaded-n0008-bank.json": "f8e997a88a0c004f9ebc890d06d245486adb9d41e77df32e9eb0bb684ad0346b",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/calibration-source-preloaded-n0008.json": "33ddfed10a9a2faa18cbe2bd077a484abc4935c41a94896633a41c2c8bbb930e"
+  },
+  "manifest_sha256": "b50adcb368ec2bb1303f8e870465ad5a06ab793e163eefb7836b00bb61f95924",
+  "manifest_run_status": "completed",
+  "manifest_runtime_seconds": 7.828,
+  "input_and_output_hashes_match": true,
+  "dependency_graph": [
+    "Hash-pinned raw models and canonical alias groups -> deterministic split and predeclared tasks.",
+    "Raw P/Q recurrence -> correct forward boundary subtraction -> exact c*S^k identity.",
+    "Euclidean normalization -> canonical Pc/Qc -> polynomial H restores raw Pt,Qt and array lengths.",
+    "Explicit common/transmitted source dictionaries + frozen words -> no corpus lookup or target dependency chains.",
+    "Independent exact verification and literal archive comparison -> finite word/round-trip evidence.",
+    "Canonical serialization + authenticated support + identical common-input charge -> complete logical byte totals."
+  ],
+  "obligations": [
+    {
+      "id": "selection-outcome-isolation",
+      "status": "passed",
+      "evidence": "Independently reconstructed all640 blind task records from raw eligibility/canonical hashes/literal Q only before reading historical G edges; exact stored-list agreement."
+    },
+    {
+      "id": "alias-representative-and-partitions",
+      "status": "passed",
+      "evidence": "Minimum numeric representative before eligibility; all629 subset models exactly match authenticated raw archive; all label/canonical endpoint intersections between splits zero."
+    },
+    {
+      "id": "calibration-scope",
+      "status": "passed",
+      "evidence": "Independently reconstructed the8 smallest eligible G-edge hashes from404 reserved-bucket candidates; calibration is separate from held-out evidence."
+    },
+    {
+      "id": "one-sided-advance",
+      "status": "passed",
+      "evidence": "Exact prefix subtraction and forced x^k cancellation preserve every local index, including zeros/finite inputs/nonunit integer Q(0); small direct recurrence checks supplement the algebraic proof."
+    },
+    {
+      "id": "canonicalization-restorer",
+      "status": "passed",
+      "evidence": "Exact QQ polynomial gcd/constant normalization is unique. H=Qt/Qc exists for equal rational functions; producer checks H*Pc=Pt and H*Qc=Qt. Decoder derives Pc/Qc independently, requires integral restored coefficients and forbids truncation."
+    },
+    {
+      "id": "raw-presentation-and-metadata",
+      "status": "passed",
+      "evidence": "Full target ID/offset/length/padding and digest are checked. expected_models is only compared, never used to supply missing input."
+    },
+    {
+      "id": "greedy-local-increment",
+      "status": "passed",
+      "evidence": "Target dictionary growth and any newly transmitted source dictionary growth are computed as complete canonical dictionary byte differences, including keys/commas. Fixed support/bank/common costs are constant across choices. Literal wins ties; advance ties use source/word IDs. No global optimum is claimed."
+    },
+    {
+      "id": "complete-logical-costs",
+      "status": "passed",
+      "evidence": "Independently reserialized all32 saved bundles and authenticated every support file; identical common-source dictionaries per prefix/context; all costs agree with receipts."
+    },
+    {
+      "id": "actual-greedy-advance-decode-coverage",
+      "status": "not addressed by benchmark-v1",
+      "evidence": "All greedy benchmark entries are literal/source references, including calibration. Separate forced8 calibration decoding is a separate audit obligation and must never be counted as compression evidence."
+    },
+    {
+      "id": "source-semantics-and-generalization",
+      "status": "conditional",
+      "evidence": "Formal model identities and raw bytes are audited; OEIS interpretation remains CONDITIONAL. Holdout is for this codec evaluation on historically scanned data, not statistically unseen corpus data."
+    }
+  ],
+  "benchmark_receipts": {
+    "training_tasks": 128,
+    "heldout_tasks": 512,
+    "calibration_tasks": 8,
+    "blind_matches": 0,
+    "calibration_matched_tasks": 8,
+    "word_assertion_events_per_implementation": 5184,
+    "matched_word_instances": 8,
+    "resource_refusals": 0,
+    "main_greedy_advance_entries": 0,
+    "unique_heldout_targets": 445,
+    "complete_logical_costs": {
+      "standalone": {
+        "literal": 134535,
+        "bank": 157059
+      },
+      "source_preloaded": {
+        "literal": 143334,
+        "bank": 165858
+      },
+      "bank_excess_each": 22524,
+      "fixed_excess_decomposition": {
+        "support": 21931,
+        "bank_dictionary_value": 483,
+        "envelope": 110
+      }
+    },
+    "cost_bundle_audit_records": [
+      {
+        "partition": "heldout",
+        "context": "standalone",
+        "prefix": 1,
+        "profile": "literal",
+        "bundle_sha256": "20c976002589ff6abd4434574a5bd7808f05916c07c8b6b186b0746d2cf11dc8",
+        "complete_logical_bytes": 5156
+      },
+      {
+        "partition": "heldout",
+        "context": "standalone",
+        "prefix": 1,
+        "profile": "bank",
+        "bundle_sha256": "3d61059505121fb3ce78b1e5eb69781edcd10271d4a1e651c27095e185ab5d17",
+        "complete_logical_bytes": 27680
+      },
+      {
+        "partition": "heldout",
+        "context": "standalone",
+        "prefix": 8,
+        "profile": "literal",
+        "bundle_sha256": "1ca49923b5fa5960df81ca19894c433efea75a40141bc77826f3bc072a3539d2",
+        "complete_logical_bytes": 7074
+      },
+      {
+        "partition": "heldout",
+        "context": "standalone",
+        "prefix": 8,
+        "profile": "bank",
+        "bundle_sha256": "b0800038d2f175b25c2bd264475771ecaa80b64f9280d7fdda2e44365bfac6fe",
+        "complete_logical_bytes": 29598
+      },
+      {
+        "partition": "heldout",
+        "context": "standalone",
+        "prefix": 32,
+        "profile": "literal",
+        "bundle_sha256": "53ff4b0166af734f7b92819ec17fea9f64e06bea52de4fa03c4c0a4300b7488c",
+        "complete_logical_bytes": 13564
+      },
+      {
+        "partition": "heldout",
+        "context": "standalone",
+        "prefix": 32,
+        "profile": "bank",
+        "bundle_sha256": "57d617011a9c17a17cb4ecc37f66353c417142e572441e58a478469b5e4c0f42",
+        "complete_logical_bytes": 36088
+      },
+      {
+        "partition": "heldout",
+        "context": "standalone",
+        "prefix": 128,
+        "profile": "literal",
+        "bundle_sha256": "b3c2e3939cb91fb2c2badaa10575a86010e6f8f1e9a88c5fc3353b8e974f751f",
+        "complete_logical_bytes": 38613
+      },
+      {
+        "partition": "heldout",
+        "context": "standalone",
+        "prefix": 128,
+        "profile": "bank",
+        "bundle_sha256": "b7752fe88a7630c05667f90ea540699746b0537870b4dbbbacb95c00d51ce64c",
+        "complete_logical_bytes": 61137
+      },
+      {
+        "partition": "heldout",
+        "context": "standalone",
+        "prefix": 256,
+        "profile": "literal",
+        "bundle_sha256": "563a9f308a440930b4f37876417f742567d3123e6fba1c8fd95bb46a283ea854",
+        "complete_logical_bytes": 70515
+      },
+      {
+        "partition": "heldout",
+        "context": "standalone",
+        "prefix": 256,
+        "profile": "bank",
+        "bundle_sha256": "46902037de3534cc23a98d604ac23abc6a13123b1b19b03cce8ce9fe78c8ac34",
+        "complete_logical_bytes": 93039
+      },
+      {
+        "partition": "heldout",
+        "context": "standalone",
+        "prefix": 512,
+        "profile": "literal",
+        "bundle_sha256": "a82212ffcddcbf718e334408d91ea832c33339a9e3eff9109992cc5883261e69",
+        "complete_logical_bytes": 134535
+      },
+      {
+        "partition": "heldout",
+        "context": "standalone",
+        "prefix": 512,
+        "profile": "bank",
+        "bundle_sha256": "895e87a11a08b8c60360b974004c5032877145ff4c3242c9b8c7e83d80b5351e",
+        "complete_logical_bytes": 157059
+      },
+      {
+        "partition": "heldout",
+        "context": "source-preloaded",
+        "prefix": 1,
+        "profile": "literal",
+        "bundle_sha256": "20c976002589ff6abd4434574a5bd7808f05916c07c8b6b186b0746d2cf11dc8",
+        "complete_logical_bytes": 5281
+      },
+      {
+        "partition": "heldout",
+        "context": "source-preloaded",
+        "prefix": 1,
+        "profile": "bank",
+        "bundle_sha256": "3d61059505121fb3ce78b1e5eb69781edcd10271d4a1e651c27095e185ab5d17",
+        "complete_logical_bytes": 27805
+      },
+      {
+        "partition": "heldout",
+        "context": "source-preloaded",
+        "prefix": 8,
+        "profile": "literal",
+        "bundle_sha256": "754ad692018f8a03b7a1bc83640969c0e465179f2c857d44142c5319f4421720",
+        "complete_logical_bytes": 7354
+      },
+      {
+        "partition": "heldout",
+        "context": "source-preloaded",
+        "prefix": 8,
+        "profile": "bank",
+        "bundle_sha256": "09d5b38484e39b65dfcf592770bcaad7c5591be778a410e9a575c8f431bfea54",
+        "complete_logical_bytes": 29878
+      },
+      {
+        "partition": "heldout",
+        "context": "source-preloaded",
+        "prefix": 32,
+        "profile": "literal",
+        "bundle_sha256": "5fcb7b1448460e32044639bf935c2b04d77e62b9d8880162cf3dc2da8e3b9198",
+        "complete_logical_bytes": 14453
+      },
+      {
+        "partition": "heldout",
+        "context": "source-preloaded",
+        "prefix": 32,
+        "profile": "bank",
+        "bundle_sha256": "c84734b277e2da2cb2d2b660ebe0026e369ae2ae2925b956f41a9e03bb7edcc6",
+        "complete_logical_bytes": 36977
+      },
+      {
+        "partition": "heldout",
+        "context": "source-preloaded",
+        "prefix": 128,
+        "profile": "literal",
+        "bundle_sha256": "a0f5a513f935c7e1d6fb31ca6549d25646b9a38ae4aa8dc7956df8661996c47c",
+        "complete_logical_bytes": 41739
+      },
+      {
+        "partition": "heldout",
+        "context": "source-preloaded",
+        "prefix": 128,
+        "profile": "bank",
+        "bundle_sha256": "20805dfede11c04b05b855b3a8b59533e9fe2fd589754c33b1757589595f406d",
+        "complete_logical_bytes": 64263
+      },
+      {
+        "partition": "heldout",
+        "context": "source-preloaded",
+        "prefix": 256,
+        "profile": "literal",
+        "bundle_sha256": "f70e18391a14c9d8b5d7314ed602e4d1c615bad6dca20de51a8fed836382c074",
+        "complete_logical_bytes": 75677
+      },
+      {
+        "partition": "heldout",
+        "context": "source-preloaded",
+        "prefix": 256,
+        "profile": "bank",
+        "bundle_sha256": "b6d111a7e2d76d9de040f528a44f0630b94a22ec6831c1be3aa4222d34dc4e68",
+        "complete_logical_bytes": 98201
+      },
+      {
+        "partition": "heldout",
+        "context": "source-preloaded",
+        "prefix": 512,
+        "profile": "literal",
+        "bundle_sha256": "b863a5bb2a198891ffd31ae12d9b93ae20684c9c6f45e4ebd3066c34f63a1ddb",
+        "complete_logical_bytes": 143334
+      },
+      {
+        "partition": "heldout",
+        "context": "source-preloaded",
+        "prefix": 512,
+        "profile": "bank",
+        "bundle_sha256": "04eee907bcc4d7039dc4648f4d29dcd6cff73792bf26b5a8221220ff930f23aa",
+        "complete_logical_bytes": 165858
+      },
+      {
+        "partition": "training",
+        "context": "standalone",
+        "prefix": 128,
+        "profile": "literal",
+        "bundle_sha256": "2c97d63bd0912624ab7e28675d7575cb4e28abb5a76d849563b7affad0d52f7c",
+        "complete_logical_bytes": 38413
+      },
+      {
+        "partition": "training",
+        "context": "standalone",
+        "prefix": 128,
+        "profile": "bank",
+        "bundle_sha256": "12bfa66673ee04d071e809fdb9c5eb0bbf61184b50845aca9fff4030da3414bb",
+        "complete_logical_bytes": 60937
+      },
+      {
+        "partition": "training",
+        "context": "source-preloaded",
+        "prefix": 128,
+        "profile": "literal",
+        "bundle_sha256": "7c85eb01a9217626d6de486d63f9d7fe5bac4336b6786aa8d4181909fbd21fe1",
+        "complete_logical_bytes": 40388
+      },
+      {
+        "partition": "training",
+        "context": "source-preloaded",
+        "prefix": 128,
+        "profile": "bank",
+        "bundle_sha256": "d63c267f5e0925c5a5a7768655d67a8bc2b068e391370c4e8d01dc0eace6c462",
+        "complete_logical_bytes": 62912
+      },
+      {
+        "partition": "calibration",
+        "context": "standalone",
+        "prefix": 8,
+        "profile": "literal",
+        "bundle_sha256": "be4bd46beab9c6b06866411a3d10b92a404bb54fd36220368a7569818553ff3c",
+        "complete_logical_bytes": 6941
+      },
+      {
+        "partition": "calibration",
+        "context": "standalone",
+        "prefix": 8,
+        "profile": "bank",
+        "bundle_sha256": "96a80253ee76773c90e876ad562ad4549dfb67c5ddd51b1ef2d186992cc62d0c",
+        "complete_logical_bytes": 29465
+      },
+      {
+        "partition": "calibration",
+        "context": "source-preloaded",
+        "prefix": 8,
+        "profile": "literal",
+        "bundle_sha256": "563ad416d27f92c5a79c9c34b4fa5b11a2549002b5b4cace2c5b45e564715c13",
+        "complete_logical_bytes": 7533
+      },
+      {
+        "partition": "calibration",
+        "context": "source-preloaded",
+        "prefix": 8,
+        "profile": "bank",
+        "bundle_sha256": "f8e997a88a0c004f9ebc890d06d245486adb9d41e77df32e9eb0bb684ad0346b",
+        "complete_logical_bytes": 30057
+      }
+    ],
+    "counting_note": "Training/heldout/calibration are disjoint task sets. Prefixes/profile contexts overlap and their records are not added as new reuse. Five-component totals are not added again to their components."
+  },
+  "small_synthetic_audit": {
+    "status": "PASS",
+    "fixtures": 4,
+    "raw_coefficient_equalities": 64,
+    "index_range": [
+      0,
+      15
+    ],
+    "independent_decoder_round_trips": 5,
+    "mutations_rejected": 15,
+    "features": [
+      "zero raw model with restored nontrivial denominator",
+      "finite input and forced forward boundary",
+      "nonunit Q(0), negative gain and nonconstant common factor",
+      "target offsets and original trailing zeros",
+      "large integer nonreduced presentation"
+    ],
+    "greedy_tie_test": "A nonreduced1/(1-2x) source with a degree15 common factor having46-to47-digit coefficients and target4/(1-2x) selects p1:k2 over equally sized p2:k1 with source preloaded. Without preload, exact source charging retains literal.",
+    "compression_claim": false,
+    "archive_bank_evaluation_rerun": false,
+    "fixture_data": [
+      {
+        "source_p": [
+          "0",
+          "0"
+        ],
+        "source_q": [
+          "2",
+          "1",
+          "0"
+        ],
+        "target_p": [
+          "0",
+          "0",
+          "0"
+        ],
+        "target_q": [
+          "3",
+          "-1",
+          "0"
+        ],
+        "source_offset": -5,
+        "target_offset": 13,
+        "word": "SRB01:G:m1:k2",
+        "restorer": [
+          "3",
+          "-1"
+        ]
+      },
+      {
+        "source_p": [
+          "0",
+          "6",
+          "2",
+          "5"
+        ],
+        "source_q": [
+          "2"
+        ],
+        "target_p": [
+          "12",
+          "16",
+          "14",
+          "10",
+          "0"
+        ],
+        "target_q": [
+          "2",
+          "2",
+          "0"
+        ],
+        "source_offset": -5,
+        "target_offset": 13,
+        "word": "SRB01:G:p2:k1",
+        "restorer": [
+          "2",
+          "2"
+        ]
+      },
+      {
+        "source_p": [
+          "3"
+        ],
+        "source_q": [
+          "2",
+          "-1"
+        ],
+        "target_p": [
+          "-6",
+          "-6",
+          "0"
+        ],
+        "target_q": [
+          "8",
+          "4",
+          "-4",
+          "0"
+        ],
+        "source_offset": 0,
+        "target_offset": 17,
+        "word": "SRB01:G:m2:k2",
+        "restorer": [
+          "8",
+          "8"
+        ]
+      }
+    ],
+    "large_fixture_definition": "H[i]=(i+1)*10^45 for i=0..15; source P=H,Q=(1-2x)H; target P=4H,Q=(1-2x)H; offsets -7 and11; source A000001,target A000002."
+  },
+  "proofreading": {
+    "scope": "Entire PROOFS_CODEC.md plus mathematical claim text in INTERFACE.md and source docstrings",
+    "routine_edits": "none; report-only review",
+    "mathematical_token_changes": "none",
+    "unresolved_mathematical_or_typographical_issues": []
+  },
+  "issues_found": [],
+  "limitations": [
+    "No whole benchmark rerun; this review checked receipts, reconstructed selection, independently reserialized stored costs and used small synthetic operator/restoration tests.",
+    "The null result is exact for these640 blind fixed-model pairs and frozen eight words, not a theorem about all56 operators, arbitrary words, other tasks or global compression.",
+    "Historical bank outcomes were available in the project. Observable algorithmic blindness is verified; no claim of historically unseen data or analyst-level statistical blindness is made.",
+    "The main greedy outputs exercise no archive advance entries; a separate forced calibration decode audit is needed for that coverage and is not compression evidence.",
+    "Proof bytes/support descriptions are part of these explicit logical-code profiles, not universal shortest programs. No global cost optimum is asserted.",
+    "Source identities remain CONDITIONAL. No new label coverage, universal recurrence-space transfer, historical novelty, external review or formal kernel verification."
+  ]
+}
