@@ -33,6 +33,7 @@ def main():
     site.revision = subprocess.check_output(
         ['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
     site.search = []
+    site.archive_preview_local = True
     output.mkdir(parents=True, exist_ok=True)
     shutil.copytree(root/'website/assets', output/'assets', dirs_exist_ok=True)
     publish_mathjax(args.mathjax_root, output/'assets/mathjax')
@@ -42,6 +43,8 @@ def main():
     from sequence_coverage_extension import build as build_coverage
     report['coverage'] = build_coverage(site)
     report['federation'] = hub_report
+    from home_page import home_page
+    site.page('index.html','Home',home_page())
     site.write('sequence-build-info.json', json.dumps(report, indent=2)+'\n')
     print(json.dumps(dict(output=str(output), sequence_atlas=report), indent=2))
 

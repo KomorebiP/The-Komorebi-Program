@@ -20,9 +20,24 @@ export function familySource(engine,params,base='https://komorebip.github.io/The
   const appellReadout=engine==='appell'?(result.params.appellMode==='column'?', column='+result.params.column:', x='+result.params.x):'';
   return {key:'FAMILY:'+JSON.stringify(descriptor),type:'family',id:'FAMILY-'+engine,title:result.title+' · '+(['linear','kbonacci'].includes(engine)?`k=${result.params.k}, r=${result.params.r}, c=${result.params.c}, ${result.params.seedMode}`:engine==='theta'?`x=${result.params.x}`:engine==='theta-column'?`column=${result.params.column}`:`N=${result.params.N}, r=${result.params.r}, j=${result.params.j}${appellReadout}${engine==='secancy'?', column='+result.params.column:''}${engine==='section'?', '+result.params.parent:''}`)+(result.rationalTerms?' · '+result.params.component:''),indexKind:'local family n'+(result.rationalTerms?' · reduced '+result.params.component+'; original q(n) in family explorer':''),offset:result.offset,terms:result.terms,url:familyURL(base,family,result.params),familyDescriptor:descriptor};
 }
-export function customSource(data){
+// These fields cite the window's origin. They do not authenticate its integers,
+// a generating function, or a model replay; finite arithmetic uses embedded terms.
+export function validateWindowOrigin(origin){
+  const required=['record_id','collection','id','input_sha256','scope'],allowed=[...required,'record_sha256'];
+  if(!origin||typeof origin!=='object'||Array.isArray(origin)||![Object.prototype,null].includes(Object.getPrototypeOf(origin))||Object.keys(origin).some(key=>!allowed.includes(key))||required.some(key=>!Object.hasOwn(origin,key)))throw Error('A window origin needs its record, collection, ID, input hash and scope.');
+  if(!['interactive','generalized','graph','coverage','rational'].includes(origin.collection)||typeof origin.id!=='string'||!/^[-A-Za-z0-9_.:]{1,120}$/.test(origin.id)||origin.record_id!==`SINS-01:${origin.collection}:${origin.id}`||typeof origin.input_sha256!=='string'||!/^[0-9a-f]{64}$/.test(origin.input_sha256)||typeof origin.scope!=='string'||!origin.scope.trim()||origin.scope.length>2000||/[\u0000-\u001f\u007f]/.test(origin.scope)||(Object.hasOwn(origin,'record_sha256')&&(typeof origin.record_sha256!=='string'||!/^[0-9a-f]{64}$/.test(origin.record_sha256))))throw Error('The window origin citation is malformed.');
+  return {record_id:origin.record_id,collection:origin.collection,id:origin.id,input_sha256:origin.input_sha256,...(Object.hasOwn(origin,'record_sha256')?{record_sha256:origin.record_sha256}:{}),scope:origin.scope};
+}
+export function customSource(data,base='https://komorebip.github.io/The-Komorebi-Program/sequence-library.html'){
   if(!data||typeof data.title!=='string'||!data.title.trim()||data.title.length>120||!Number.isSafeInteger(data.offset)||Math.abs(data.offset)>1000000||!Array.isArray(data.terms)||!data.terms.length||data.terms.length>64||data.terms.some(v=>typeof v!=='string'||!/^(-?[1-9]\d*|0)$/.test(v)||v.replace('-','').length>300))throw Error('A pasted comparison needs 1–64 exact integers, up to 300 digits each, a bounded index and a title.');
-  return {key:'CUSTOM:'+data.offset+':'+data.terms.join(','),type:'custom',id:'PASTED',title:data.title,indexKind:'pasted window position n',offset:data.offset,terms:data.terms.slice(),url:''};
+  const origin=Object.hasOwn(data,'origin')?validateWindowOrigin(data.origin):null;
+  const source={key:'CUSTOM:'+(origin?JSON.stringify(origin)+':':'')+data.offset+':'+data.terms.join(','),type:'custom',id:origin?.id||'PASTED',title:data.title,indexKind:origin?'cited finite window index n':'pasted window position n',offset:data.offset,terms:data.terms.slice(),url:'',...(origin?{origin}:{})};
+  if(origin){
+    // A one-window comparison reopens these embedded integers at this offset.
+    // Oversized windows remain available through notebook JSON and CSV.
+    try{source.url=workbenchLink(new URL('sequence-library.html',base).href,[source],{count:Math.min(source.terms.length,64)});}catch(error){if(!/too large/.test(error.message))throw error;}
+  }
+  return source;
 }
 export function referenceSource(hit,snapshot){
   if(!/^A\d{6}$/.test(hit.id)||!Number.isSafeInteger(hit.sample_position)||hit.sample_position<0||!Array.isArray(hit.values)||!hit.values.length||hit.values.length>256||hit.values.some(v=>typeof v!=='string'||!/^(-?[1-9]\d*|0)$/.test(v)||v.length>10000))throw Error('Choose a reference excerpt with 1–256 integer values, at most 10,000 digits each.');
@@ -42,7 +57,7 @@ export function agreements(result){
 }
 export function descriptor(source){
   if(source.type==='family')return source.familyDescriptor;
-  if(source.type==='custom')return {type:'custom',title:source.title,offset:source.offset,terms:source.terms};
+  if(source.type==='custom')return {type:'custom',title:source.title,offset:source.offset,terms:source.terms.slice(),...(source.origin?{origin:validateWindowOrigin(source.origin)}:{})};
   if(source.type==='local')return source.receipt
     ?{type:'local',id:source.id,offset:source.offset,count:source.terms.length,sha256:source.receipt}
     :{type:'local',id:source.id};
@@ -76,7 +91,7 @@ export function readWorkbenchLink(href,entries,snapshot){
     return restored;
   }
     if(item.type==='family')return familySource(item.engine,validateFamily(item.engine,item.params),href);
-    if(item.type==='custom')return customSource(item);
+    if(item.type==='custom')return customSource(item,href);
     if(item.type!=='oeis'||!/^A\d{6}$/.test(item.id)||!Number.isSafeInteger(item.position)||item.position<0||!Number.isSafeInteger(item.count)||item.count<1||item.count>256||item.snapshot!==snapshot)throw Error('This shared OEIS excerpt does not match the available reference data. Add the excerpt again from an OEIS search.');
     return {key:`OEIS:${item.id}:${item.position}`,type:'oeis',id:item.id,title:item.id+' · OEIS excerpt · select Load OEIS excerpts',pending:true,descriptor:item};});
   // Older links kept irrelevant family fields in their descriptors. They can
@@ -85,4 +100,4 @@ export function readWorkbenchLink(href,entries,snapshot){
   if(new Set(restored.map(source=>source.key)).size!==restored.length)throw Error('A comparison link contains duplicate sources.');if(state.alignment==='indices'&&restored.some(source=>source.type==='oeis'))throw Error('Use position alignment for reference excerpts.');return {sources:restored,state,schema:data.schema,chartLabels};
 }
 const escape=value=>'"'+String(value??'').replaceAll('"','""')+'"';
-export function comparisonCSV(result){return [['series_id','series_name','index_kind','stored_index_or_export_position','window_position','raw_integer','plotted_exact_integer','view','transform','alignment','modulus','source_url','reference_snapshot_sha256','attribution','license'],...result.series.flatMap(({source,rows})=>rows.map(row=>[source.id,source.title,source.indexKind,row.index,row.position,row.raw,row.value??'',result.state.view,result.state.transform,result.state.alignment,result.state.view==='mod'?result.state.modulus:'',source.url,source.snapshot||'',source.type==='oeis'?'The Online Encyclopedia of Integer Sequences, OEIS Foundation Inc.':'',source.type==='oeis'?'CC-BY-SA-4.0':'']))].map(row=>row.map(escape).join(',')).join('\r\n')+'\r\n';}
+export function comparisonCSV(result){return [['series_id','series_name','index_kind','stored_index_or_export_position','window_position','raw_integer','plotted_exact_integer','view','transform','alignment','modulus','source_url','reference_snapshot_sha256','attribution','license','origin_record_id','origin_collection','origin_id','origin_input_sha256','origin_record_sha256','origin_scope','origin_verification'],...result.series.flatMap(({source,rows})=>rows.map(row=>[source.id,source.title,source.indexKind,row.index,row.position,row.raw,row.value??'',result.state.view,result.state.transform,result.state.alignment,result.state.view==='mod'?result.state.modulus:'',source.url,source.snapshot||'',source.type==='oeis'?'The Online Encyclopedia of Integer Sequences, OEIS Foundation Inc.':'',source.type==='oeis'?'CC-BY-SA-4.0':'',source.origin?.record_id||'',source.origin?.collection||'',source.origin?.id||'',source.origin?.input_sha256||'',source.origin?.record_sha256||'',source.origin?.scope||'',source.origin?'Citation only; source identity and model replay not independently checked.':'']))].map(row=>row.map(escape).join(',')).join('\r\n')+'\r\n';}
