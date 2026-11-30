@@ -56,13 +56,19 @@ function page(address = '', saved = 'long', storageAvailable = true, lastTerm = 
   });
   for (const id of ['glossary-controls', 'glossary-overview', 'glossary-panels', 'glossary-reading-controls',
     'glossary-section', 'glossary-term', 'glossary-term-picker', 'glossary-resume', 'glossary-resume-link',
-    'glossary-position', 'glossary-search', 'glossary-view-long',
+    'glossary-position', 'glossary-search', 'glossary-view-long', 'glossary-path-links', 'glossary-path-notes',
     'glossary-view-slides', 'glossary-sections']) node(id);
   ids['glossary-panels'].querySelectorAll = () => groups;
   const browser = node('glossary-browser', {classList: {add() {}}});
   browser.querySelectorAll = () => navs;
   const guide = node('guide', {tagName: 'DETAILS'});
   node('alphabetical-index', {parentElement: guide});
+  node('route-sample', {parentElement: guide});
+  const pathList = node('glossary-paths', {tagName: 'DETAILS'});
+  const pathCard = node('path-sample', {parentElement: pathList,
+    dataset: {glossaryPath: 'sample', terms: 'kernel projector scalar', title: 'Sample path', notes: 'route-sample'}});
+  pathCard.setAttribute('data-glossary-path', 'sample');
+  pathList.querySelectorAll = () => [pathCard];
   const location = new URL('https://example.test/collection/GLOSSARY.html' + address);
   const history = {pushState(a, b, url) { location.href = String(url); }, replaceState(a, b, url) { location.href = String(url); }};
   let afterScroll;
@@ -79,6 +85,12 @@ function page(address = '', saved = 'long', storageAvailable = true, lastTerm = 
     mode(mode) { ids['glossary-view-' + mode].emit('click'); },
     step(direction) { ids[(direction > 0 ? 'next-' : 'previous-') + '0'].emit('click'); },
     restore(url) { location.href = new URL(url, location).href; events.popstate(); },
+    startPath() {
+      pathCard.href = new URL('?view=slides&path=sample#kernel', location).href;
+      let intercepted = false;
+      events['document:click']({target: pathCard, preventDefault() { intercepted = true; }});
+      assert.equal(intercepted, true);
+    },
     link(hash, modifiers = {}) {
       const target = node('', {href: new URL(hash, location).href});
       events['document:click']({target, ...modifiers});
@@ -127,6 +139,34 @@ test('slides retain one term, cross section boundaries, and return to the same e
   p.jump('scalar');
   assert.deepEqual(p.visible(), ['scalar']);
   assert.equal(p.ids['previous-0'].disabled, true);
+});
+
+test('guided paths use their curated order across subjects, with bounded navigation and resume', () => {
+  const p = page();
+  p.startPath();
+  assert.deepEqual(p.visible(), ['kernel']);
+  assert.equal(p.ids['glossary-position'].textContent, 'Sample path · Step 1 of 3');
+  assert.equal(p.ids['previous-0'].disabled, true);
+  assert.deepEqual(p.ids['glossary-term'].children.map(option => option.value), ['kernel', 'projector', 'scalar']);
+  p.step(1);
+  assert.deepEqual(p.visible(), ['projector'], 'Skip to the route’s next term across sections');
+  assert.equal(p.ids['glossary-section'].value, 'operators');
+  assert.equal(p.location.searchParams.get('path'), 'sample');
+  p.jump('scalar');
+  assert.equal(p.ids['next-0'].disabled, true);
+  p.step(1);
+  assert.deepEqual(p.visible(), ['scalar']);
+  p.link('#glossary-paths');
+  assert.equal(p.ids['glossary-paths'].open, true);
+  assert.equal(p.ids['glossary-resume-link'].href, '?view=slides&path=sample#scalar');
+  p.restore('?view=slides&path=sample#projector');
+  assert.equal(p.ids['glossary-position'].textContent, 'Sample path · Step 2 of 3');
+  p.mode('long');
+  assert.deepEqual(p.visible(), ['seed', 'projector']);
+  assert.equal(p.location.hash, '#projector');
+  assert.equal(p.location.searchParams.has('path'), false);
+  p.restore('?view=slides&path=sample#seed');
+  assert.equal(p.ids['glossary-path-links'].hidden, true, 'A related term outside the path opens in ordinary Slides');
 });
 
 test('direct links, cross-subject search links, routes and history reveal their targets', () => {

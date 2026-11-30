@@ -1,6 +1,7 @@
 """A local lookup over the glossary's maintained definitions and subject groups."""
 import html
 import re
+from urllib.parse import urlencode, quote
 
 
 def glossary_return_links(content, config):
@@ -69,6 +70,33 @@ def glossary_search_text(term):
                      term.get('example_text', ''), term.get('quick_example', ''), term.get('note', '')])
 
 
+def glossary_paths(config):
+    """Link the maintained reading routes to their ordered term slides."""
+    e = html.escape
+    paths = []
+    if config.get('glossary_start'):
+        paths.append(dict(id='first-reading', title='A first reading',
+            question='Start with the terms used across the collection.',
+            terms=[term for step in config['glossary_start'] for term in step['terms']],
+            notes='a-first-reading'))
+    paths.extend(dict(route, notes='route-'+route['id']) for route in config.get('glossary_routes', []))
+    cards = []
+    for route in paths:
+        terms = list(dict.fromkeys(route['terms']))
+        href = '?' + urlencode(dict(view='slides', path=route['id'])) + '#' + quote(terms[0])
+        cards.append(
+            '<a class="glossary-section-card" href="'+e(href, quote=True)+'" '
+            'data-glossary-path="'+e(route['id'], quote=True)+'" '
+            'data-title="'+e(route['title'], quote=True)+'" '
+            'data-terms="'+e(' '.join(terms), quote=True)+'" '
+            'data-notes="'+e(route['notes'], quote=True)+'">'
+            '<span class="glossary-section-count">'+str(len(terms))+' terms</span>'
+            '<strong>'+e(route['title'])+'</strong><span>'+e(route['question'])+'</span></a>')
+    return ('<details id="glossary-paths" class="glossary-paths"><summary>Guided reading paths</summary>'
+            '<nav class="glossary-section-grid" aria-label="Guided reading paths">' +
+            ''.join(cards) + '</nav></details>')
+
+
 def glossary_reader_page(content, config):
     """Arrange the unchanged reference into subjects and complete term slides.
 
@@ -93,10 +121,10 @@ def glossary_reader_page(content, config):
     preface = content[heading.end():starts[0]]
     guide = preface + content[end:]
     body = (content[:heading.end()] +
-        '<p class="glossary-intro">Browse by subject or find a term. Read the whole section in <strong>Long</strong> '
-        'or step through terms in <strong>Slides</strong>.</p>' +
+        '<p class="glossary-intro">Browse by subject, <a href="#alphabetical-index">look up terms A–Z</a>, '
+        'or follow a guided reading path.</p>' +
         '<details id="glossary-search" class="glossary-search"><summary>Find a term</summary>' +
-        glossary_lookup(config) + '</details>' +
+        glossary_lookup(config) + '</details>' + glossary_paths(config) +
         '<div id="glossary-browser" class="glossary-browser">'
         '<div id="glossary-controls" class="glossary-controls" hidden>'
         '<div class="glossary-section-picker"><label for="glossary-section">Section</label>'
@@ -119,6 +147,9 @@ def glossary_reader_page(content, config):
             '<strong>'+e(section['title'])+'</strong><span>'+e(section['description'])+'</span></a>')
     body += ('</nav></div><div id="glossary-reading-controls" class="glossary-reading-controls" hidden>'
         '<a href="#glossary-sections">All sections</a>'
+        '<nav id="glossary-path-links" aria-label="Reading path" hidden>'
+        '<a href="#glossary-paths">All paths</a>'
+        '<a id="glossary-path-notes" href="#subject-reading-routes">Path notes and reading</a></nav>'
         '<p id="glossary-position" role="status" aria-atomic="true"></p></div>')
     def navigation():
         return ('<nav class="glossary-step-controls" aria-label="Glossary reading navigation" hidden>'

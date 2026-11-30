@@ -51,7 +51,7 @@ class GlossaryLookupTests(unittest.TestCase):
         enhanced = glossary_reader_page(original, config)
         class ReaderHTML(LookupHTML):
             def __init__(self, source):
-                self.ids, self.panels, self.terms = [], [], []
+                self.ids, self.panels, self.terms, self.paths = [], [], [], []
                 super().__init__(source)
             def handle_starttag(self, tag, attrs):
                 super().handle_starttag(tag, attrs)
@@ -61,6 +61,8 @@ class GlossaryLookupTests(unittest.TestCase):
                     self.panels.append(attrs)
                 if 'data-glossary-term' in attrs:
                     self.terms.append(attrs)
+                if 'data-glossary-path' in attrs:
+                    self.paths.append(attrs)
         parsed = ReaderHTML(enhanced)
         self.assertTrue(all(count == 1 for count in Counter(parsed.ids).values()))
         self.assertEqual([p['data-glossary-panel'] for p in parsed.panels], [s['id'] for s in config['glossary_sections']])
@@ -79,6 +81,13 @@ class GlossaryLookupTests(unittest.TestCase):
         self.assertIn('glossary-guide', parsed.elements)
         self.assertIn('glossary-view-long', parsed.elements)
         self.assertIn('glossary-view-slides', parsed.elements)
+        first_reading = [term for step in config['glossary_start'] for term in step['terms']]
+        expected_paths = {'first-reading': first_reading, **{r['id']: r['terms'] for r in config['glossary_routes']}}
+        self.assertEqual({p['data-glossary-path']: p['data-terms'].split() for p in parsed.paths},
+                         {key: list(dict.fromkeys(terms)) for key, terms in expected_paths.items()})
+        for path in parsed.paths:
+            self.assertIn(path['data-notes'], parsed.ids)
+            self.assertTrue(path['href'].endswith('#' + path['data-terms'].split()[0]))
 
     def test_every_maintained_definition_has_its_original_anchor(self):
         root = Path(__file__).resolve().parents[1]
