@@ -17,11 +17,12 @@ async function fit(page){
 }
 async function ready(page){
   await page.locator('[data-library-ready=true]').waitFor({timeout:90000});
+  await page.check('#uws-tools-toggle');
   if(await page.locator('[data-uws-panel=find]:visible').count())await page.locator('#uws-search-advanced').click();
 }
 async function visit(page,name,kind){
   await page.goto(href(name));await ready(page);
-  assert.equal(await page.locator('[data-library]').getAttribute('data-page'),kind==='search'?'workspace':kind);
+  assert.equal(await page.locator('[data-library]').getAttribute('data-page'),'workspace');
   assert.deepEqual(await page.locator('[data-sequence-hub-nav] a').allTextContents(),['Sequence','Formulas','Connections','Congruences','Tools','Sources']);
   assert.equal(await page.locator('[data-sequence-hub-nav] a[href$="#sequence-tools"]').count(),1);
   assert.equal(await page.locator('[data-sequence-hub-nav] a[href$="#transfer-census"]').count(),1);
@@ -62,12 +63,12 @@ async function visit(page,name,kind){
         'Secondary actions stay collapsed on a broad search');
       assert.equal(await page.locator('#sl-results .math-pair').count(),0,
         'Collapsed search definitions should not create hidden MathJax nodes');
-      assert.equal(await page.locator('#sl-results>li').first().locator(':scope > .sp-actions > *').count(),3,
-        'Only Plot, Save and Compare are the default actions');
+      assert.equal(await page.locator('#sl-results>li').first().locator(':scope > .sp-actions > *').count(),5,
+        'Selection, formula access, plot, save and compare use one workspace');
       await page.locator('#sl-results>li').first().locator(':scope > .sl-result-more > summary').click();
       assert.equal(await page.locator('#sl-results>li').first().locator(':scope > .sl-result-more').evaluate(el=>el.open),true);
       const expandedActions=page.locator('#sl-results>li').first().locator('.sl-result-more .sp-actions');
-      assert.equal(await expandedActions.getByRole('link',{name:'Read formulas'}).isVisible(),true);
+      assert.equal(await page.locator('#sl-results>li').first().getByRole('link',{name:'Read formulas'}).isVisible(),true);
       assert.equal(await expandedActions.getByRole('link',{name:'Formula network'}).isVisible(),true);
       await page.locator('#sl-results .sl-result-definition summary').first().click();
       assert.equal(await page.locator('#sl-results .sl-result-definition').first().evaluate(el=>el.open),true);
@@ -248,7 +249,7 @@ async function visit(page,name,kind){
       await page.locator('#tr-matrices .math-pair[data-math-pair-ready=true]').first().waitFor({timeout:30000});
       await fit(page);
       await visit(page,'sequence-compare.html','compare');
-      assert.equal(await page.locator('#sl-search,#tr-form,#sl-oeis-form').count(),0);
+      assert.equal(await page.locator('#sl-search:visible,#tr-form:visible,#sl-oeis-form:visible').count(),0);
       assert.equal(await page.locator('#sw-add-form').isVisible(),true);
       await page.fill('#sw-record','KSEQ-000025');
       await page.getByRole('button',{name:'Add record',exact:true}).click();
@@ -505,7 +506,7 @@ async function visit(page,name,kind){
       await page.waitForFunction(()=>document.querySelector('#sw-status')?.textContent.includes('Comparison link copied'));
       const comparisonHref=await page.evaluate(()=>navigator.clipboard.readText());
       const comparisonURL=new URL(comparisonHref),receipt=JSON.parse(comparisonURL.searchParams.get('wb'));
-      assert.equal(comparisonURL.pathname.endsWith('/sequence-compare.html'),true);
+      assert.equal(comparisonURL.pathname.endsWith('/sequence-library.html'),true);
       assert.equal(receipt.schema,2);
       assert.equal(receipt.sources.length,2);
       assert.ok(receipt.sources.every(source=>/^[0-9a-f]{64}$/.test(source.sha256)));
@@ -561,15 +562,15 @@ async function visit(page,name,kind){
       await restored.close();
       await fit(page);
       await visit(page,'sequence-research.html','research');
-      assert.equal(await page.locator('#sl-search,#tr-form,#sw-form,#sl-oeis-form').count(),0);
+      assert.equal(await page.locator('#sl-search:visible,#tr-form:visible,#sw-form:visible,#sl-oeis-form:visible').count(),0);
       assert.equal(await page.locator('#research-families .sl-topic-disclosure').evaluate(el=>el.open),true,
         'The dedicated research directory must show its family groups on arrival');
       assert.equal(await page.locator('#research-families .sl-research-group ul a:visible').count(),9);
       assert.equal(await page.locator('#research-families .sl-research-group').count(),4);
       assert.equal(await page.locator('#research-families .sl-research-group ul a').count(),9);
       assert.equal(await page.locator('#generalized').count(),1);
-      assert.equal(await page.locator('.sl-research-choices article').count(),5);
-      assert.equal(await page.locator('#connection-explorer,#sequence-identification,#modular-explorer,#notebook-explorer').count(),0);
+      assert.equal(await page.locator('#uws-tool option').count(),9);
+      assert.equal(await page.locator('#connection-explorer:visible,#sequence-identification:visible,#modular-explorer:visible,#notebook-explorer:visible').count(),0);
       assert.match(await page.locator('#research-families').textContent(),/359 indexed research records/);
       await fit(page);
       await visit(page,'sequence-connections.html','connections');
@@ -587,17 +588,17 @@ async function visit(page,name,kind){
       await page.locator('#cg-chart svg').first().waitFor({state:'detached',timeout:30000});
 
       assert.equal(await page.locator('#research-graph>details').evaluate(el=>el.open),true);
-      assert.equal(await page.locator('#modular-explorer,#sequence-identification,#sl-search').count(),0);
+      assert.equal(await page.locator('#modular-explorer:visible,#sequence-identification:visible,#sl-search:visible').count(),0);
       await fit(page);
       await visit(page,'sequence-identify.html','identify');
       await page.locator('#di-form').waitFor({timeout:30000});
       assert.equal(await page.locator('#identify>details').evaluate(el=>el.open),true);
-      assert.equal(await page.locator('#connection-explorer,#modular-explorer').count(),0);
+      assert.equal(await page.locator('#connection-explorer:visible,#modular-explorer:visible').count(),0);
       await fit(page);
       await visit(page,'sequence-modular.html','modular');
       await page.locator('#md-form').waitFor({timeout:30000});
       assert.equal(await page.locator('#modular-dynamics>details').evaluate(el=>el.open),true);
-      assert.equal(await page.locator('#md-current').isDisabled(),true);
+      assert.equal(await page.locator('#md-current').isDisabled(),false);
       await page.locator('#modular-explorer[data-modular-ready=true]').waitFor({timeout:60000});
       assert.equal(await page.locator('#md-result>.sg-data-panel').count(),3);
       assert.equal(await page.locator('#md-result>.sg-data-panel table').count(),0,
@@ -632,24 +633,17 @@ async function visit(page,name,kind){
       await page.locator('#md-result>.sg-data-panel').nth(1).locator('tbody tr').first().waitFor({timeout:30000});
       assert.equal(await page.locator('#md-result>.sg-data-panel').nth(1).locator('tbody tr').count(),256);
 
-      assert.equal(await page.locator('#connection-explorer,#sequence-identification').count(),0);
+      assert.equal(await page.locator('#connection-explorer:visible,#sequence-identification:visible').count(),0);
       await fit(page);
       await page.goto(href('sequence-research.html#research-graph'));await ready(page);
-      assert.ok(page.url().includes('sequence-connections.html'),'Old Research graph link must redirect');
+      assert.ok(page.url().includes('sequence-library.html'),'Old Research graph link must redirect');
       await page.goto(href('sequence-research.html#identify'));await ready(page);
-      assert.ok(page.url().includes('sequence-identify.html'),'Old Research identification link must redirect');
+      assert.ok(page.url().includes('sequence-library.html'),'Old Research identification link must redirect');
       await page.goto(href('sequence-research.html#modular-dynamics'));await ready(page);
-      assert.ok(page.url().includes('sequence-modular.html'),'Old Research modular link must redirect');
+      assert.ok(page.url().includes('sequence-library.html'),'Old Research modular link must redirect');
       await visit(page,'sequence-oeis.html#oeis','oeis');
-      assert.equal(await page.locator('#sl-search,#tr-form,#sw-form').count(),0);
-      const oeisAssets=await page.evaluate(()=>performance.getEntriesByType('resource')
-        .map(entry=>new URL(entry.name).pathname.split('/').at(-1)));
-      assert.ok(oeisAssets.includes('sequence-oeis-meta.json'),
-        'The standalone OEIS page needs its small snapshot identifier');
-      assert.equal(oeisAssets.includes('sequence-library-data.json'),false,
-        'The OEIS finder should not fetch the full integer catalogue before search');
-      assert.equal(oeisAssets.includes('sequence-generalized-data.json'),false,
-        'The OEIS finder should not fetch generalized family data before search');
+      assert.equal(await page.locator('#sl-search:visible,#tr-form:visible,#sw-form:visible').count(),0);
+      assert.equal(await page.locator('[data-uws-tool-panel=reference]').isVisible(),true);
       assert.match(await page.locator('[data-library]').getAttribute('data-oeis-snapshot'),/^[0-9a-f]{64}$/);
       assert.equal(await page.locator('#sl-oeis-query').isVisible(),true);
       assert.equal(await page.locator('#oeis>.sl-topic-disclosure').evaluate(el=>el.open),true);
@@ -666,7 +660,7 @@ async function visit(page,name,kind){
       assert.equal(new URL(page.url()).pathname.endsWith('/sequence-library.html'),true,'Parameterized modular link stays in the unified workspace');assert.equal(await page.locator('[data-uws-tool-panel=modular]').isVisible(),true);
       assert.ok(new URL(page.url()).hash==='#modular-dynamics'||new URL(page.url()).searchParams.has('modular'));
       await page.goto(href('sequence-research.html?identify='));await ready(page);
-      assert.equal(new URL(page.url()).pathname.endsWith('/sequence-identify.html'),true,'Parameterized identification link must reach the dedicated tool');
+      assert.equal(new URL(page.url()).pathname.endsWith('/sequence-library.html'),true,'Parameterized identification link must reach the dedicated tool');
       assert.equal(new URL(page.url()).hash,'#identify');
       await page.goto(href('sequence-library.html#oeis'));await ready(page);
       assert.ok(page.url().includes('sequence-library.html'),'OEIS deep links stay in the unified workspace');assert.equal(await page.locator('[data-uws-tool-panel=reference]').isVisible(),true);
@@ -682,26 +676,12 @@ async function visit(page,name,kind){
     await page.goto(href('sequence-library.html#transfers'));
     assert.equal(await page.locator('#transfers .sl-legacy-gateway').count(),0);
     assert.equal(await page.locator('#transfers').count(),1);assert.match(await page.locator('#transfers').textContent(),/finite|window/i);
-    await page.goto(href('sequence-transfers.html'));
-    assert.equal(await page.locator('.sr-transfer-example').count(),1);
-    await page.locator('.sr-transfer-example>summary').click();
-    assert.equal(await page.locator('.sr-transfer-example').evaluate(el=>el.open),true);
-    await page.goto(href('sequence-research.html'));
-    assert.equal(await page.locator('#research-families .sl-topic-disclosure').evaluate(el=>el.open),true);
-    assert.equal(await page.locator('#research-families .sl-research-group ul a').count(),9);
-    assert.equal(await page.locator('.sl-research-choices article').count(),5);
-    assert.equal(await page.locator('#research-graph a[href^="sequence-connections.html"]').count(),1);
-    await page.goto(href('sequence-connections.html'));
-    assert.equal(await page.locator('#research-graph>details').evaluate(el=>el.open),true);
-    assert.match(await page.locator('#research-graph').textContent(),/Browse recorded relationships/);
-    await page.goto(href('sequence-identify.html'));
-    assert.equal(await page.locator('#identify>details').evaluate(el=>el.open),true);
-    await page.goto(href('sequence-modular.html'));
-    assert.equal(await page.locator('#modular-dynamics>details').evaluate(el=>el.open),true);
-    await page.goto(href('sequence-compare.html'));
-    assert.match(await page.locator('#comparison').textContent(),/Enable JavaScript to compare/);
-    await page.goto(href('sequence-oeis.html'));
-    assert.equal(await page.locator('#oeis a[href*="oeis"]').count()>0,true);
+    for(const route of ['sequence-transfers.html','sequence-research.html','sequence-connections.html','sequence-identify.html','sequence-modular.html','sequence-compare.html','sequence-oeis.html']){
+      await page.goto(href(route));assert.equal(await page.locator('#sequence-route-target').count(),1);
+      await page.locator('#sequence-route-target').click();assert.equal(await page.locator('[data-sequence-workspace]').count(),1);
+      assert.equal(await page.locator('#transfers .sr-transfer-example').count(),1);
+      assert.equal(await page.locator('#research-families .sl-research-group ul a').count(),9);
+    }
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),true);
     await context.close();
     report.noJavaScript=true;

@@ -2,7 +2,7 @@
 import hashlib,html
 from sequence_hub import SECTIONS
 
-def render(site,*,header,overview,finder,advanced,census,inspector,transfers,generalized,calculator,sources,about,research,archive_panel=''):
+def render(site,*,header,overview,finder,advanced,census,inspector,transfers,generalized,calculator,sources,about,research,archive_panel='',network=''):
     prefix='<section id="library-search">';assert advanced.startswith(prefix) and advanced.endswith('</section>')
     advanced=advanced[len(prefix):-len('</section>')]
     advanced=advanced.replace('<h2>Search interactive sequence and formula records</h2>','<h3>Exact terms and advanced filters</h3>',1)
@@ -49,6 +49,7 @@ def render(site,*,header,overview,finder,advanced,census,inspector,transfers,gen
     nav='<nav class="uws-tabs" data-sequence-hub-nav aria-label="Sequence workspace">'+''.join('<a href="#'+anchor+'" data-uws-tab="'+key+'">'+label+'</a>' for key,label,anchor in [('find','Sequence','library-search'),('formulas','Formulas','sequence-formulas'),('connections','Connections','transfer-census'),('congruences','Congruences','sequence-congruences'),('tools','Tools','sequence-tools'),('evidence','Sources','sequence-sources')])+'</nav><div class="uws-reading-options" hidden><label for="uws-tools-toggle"><input type="checkbox" id="uws-tools-toggle" hidden> Enable tools</label><label for="uws-formula-display">Formula display<select id="uws-formula-display"><option value="source">Original text</option><option value="typeset">Math preview</option><option value="both">Math + original text</option></select></label><label for="uws-formula-size">Formula size<select id="uws-formula-size"><option value="normal">Standard</option><option value="large">Large</option></select></label><label for="uws-formula-wrap">Long formulas<select id="uws-formula-wrap"><option value="wrap">Wrap lines</option><option value="scroll">Horizontal scroll</option></select></label><p id="uws-display-status" role="status" aria-live="polite"></p></div>'
     # One pair form is moved between the rational and congruence views on demand.
     connections=connections.replace(controls,'<div id="uws-connection-workbench">'+controls,1).removesuffix('</section>')+'</div></section>'
+    connections=connections.removesuffix('</section>')+'<details id="uws-formula-network"><summary>Formula relationships and transfer operators</summary>'+network+'</details></section>'
     congruences='<section id="sequence-congruences" class="uws-panel" data-uws-panel="congruences"><h2>Congruences</h2><p>Choose a modulus to explore exact modular connections. Denominator exclusions and the distinction from integer equality stay visible.</p><div id="uws-congruence-host"></div><noscript><p><a href="#transfer-census">Read the modular census and source definitions</a>.</p></noscript></section>'
     # The hero has one navigation bar. The shared navigation on all other pages
     # continues to point at the same preserved anchors.

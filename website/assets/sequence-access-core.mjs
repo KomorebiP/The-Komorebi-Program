@@ -2,6 +2,7 @@
 import {workspaceState as legacyState,descriptor as legacyDescriptor,readWorkspaceLink as legacyRead} from './sequence-workspace-core.mjs';
 import {archiveFilters} from './sequence-archive-search-core.mjs';
 import {UNION_SCOPES} from './sequence-union-query-core.mjs';
+import {readingPreferences} from './sequence-reading-options.mjs';
 export {rationalDescriptor,causalTargets} from './sequence-workspace-core.mjs';
 export function descriptor(value){
   if(value?.collection!=='archive')return legacyDescriptor(value);
@@ -24,6 +25,9 @@ export function workspaceState(value={}){
   if(typeof result.sequenceQuery!=='string'||result.sequenceQuery.length>20000||typeof result.archiveQuery!=='string'||result.archiveQuery.length>200||!['all','advanced'].includes(result.sequenceSearchMode))throw Error('Invalid saved Sequence or Formulas search.');
   result.targetFilter=value.targetFilter??'';if(typeof result.targetFilter!=='string'||result.targetFilter.length>200)throw Error('Use up to 200 characters for the saved target filter.');
   result.formulaQuery=value.formulaQuery??'';if(typeof result.formulaQuery!=='string'||result.formulaQuery.length>200)throw Error('Use up to 200 characters for the saved library formula query.');
+  result.networkQuery=value.networkQuery??'';result.networkKind=value.networkKind??'all';
+  if(typeof result.networkQuery!=='string'||result.networkQuery.length>200||!['all','hyperedge','gauge','riordan','quadratic'].includes(result.networkKind))throw Error('Choose supported formula network settings.');
+  result.reading=value.reading==null?null:readingPreferences(value.reading);
   if(result.records.some(r=>!r)||new Set(result.records.map(r=>r.record_id)).size!==result.records.length)throw Error('Working-set records must have distinct typed identifiers.');
   return result;
 }
@@ -35,6 +39,10 @@ export function readWorkspaceLink(href){
   if(url.searchParams.has('archive')){result.searchMode='archive';result.query=url.searchParams.get('archive');result.archiveQuery=result.query;result.panel='find';}
   if(url.hash.split('?')[0]==='#archived-formulas'){result.searchMode='archive';if(!result.archiveQuery)result.archiveQuery=result.query;result.panel='find';}
   const hash=url.hash.split('?')[0];if(['#sequence-formulas','#archived-formulas'].includes(hash)||url.searchParams.has('archive'))result.panel='formulas';if(hash==='#sequence-congruences'||result.panel==='connections'&&['modular','modular-any'].includes(result.grammar))result.panel='congruences';
+  if(hash==='#sequence-network'||url.searchParams.has('network')){result.panel='connections';result.networkQuery=url.searchParams.get('network')||'';}
+  if(hash==='#research-families'){result.panel='tools';result.tool='families';}
+  const tools=[['wb','comparison'],['tr-source','finite'],['graph','graph'],['identify','identify'],['modular','modular'],['notebook','notebook']];
+  if(!url.hash||hash==='#library-search')for(const [key,tool]of tools)if(url.searchParams.has(key)){result.panel='tools';result.tool=tool;break;}
   return workspaceState(result);
 }
 export function workspaceLink(href,state){const url=new URL(href);url.search='';url.hash='workspace?'+new URLSearchParams({workspace:JSON.stringify(workspaceState(state))});if(url.href.length>16000)throw Error('Export workspace JSON for a larger state.');return url.href;}
