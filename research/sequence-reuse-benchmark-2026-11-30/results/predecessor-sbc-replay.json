@@ -1,0 +1,37 @@
+{
+  "schema": "SBC01-portable-replay-v1",
+  "record_id": "SBC01:portable-replay:v1",
+  "author": "Komorebi P.",
+  "status": "PASS",
+  "source_identity": "CONDITIONAL",
+  "new_oeis_labels": 0,
+  "manifest": {
+    "present": true,
+    "files_checked": 66,
+    "status": "PASS",
+    "manifest_sha256": "0604501082c00adbb33788748f47b7a0b9a9c2da7a7142639885d0eb78612046"
+  },
+  "pinned_model_labels": 41013,
+  "subset_models_checked": 25,
+  "certificates_checked": 17,
+  "mode_counts": {
+    "causal": 2,
+    "tail": 11,
+    "full": 4
+  },
+  "exact_identity_assertion_events": 62,
+  "raw_boundary_assertion_events": 52,
+  "archive_bindings_checked": 17,
+  "unavailable": {
+    "records_checked": 7,
+    "status": "PASS",
+    "interpretation": "Every unavailable result is bounded by the stated input, basis or engineering caps; no general nonmembership or impossibility is established."
+  },
+  "fresh_rejected_mutations": {
+    "offset": 17,
+    "word": 2,
+    "cutoff": 1
+  },
+  "node_executed": false,
+  "scope": "Selected construction requests, including one zero self-pair; not a unique-formula, operator or nonself endpoint census. No source identity, coverage or semantic upgrade."
+}

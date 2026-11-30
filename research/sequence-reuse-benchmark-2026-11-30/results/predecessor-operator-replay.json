@@ -1,0 +1,43 @@
+{
+  "author": "Komorebi P.",
+  "status": "PASS_WITH_PRESERVED_PLATFORM_FAILURE",
+  "original_zip_sha256": "741306b4b1b9603d878557dd127f12279dbf72972250664c0d618afbfcb36967",
+  "python": "3.12.14",
+  "original_unchanged": true,
+  "first_failure_log": "recovery/SRB01_PREDECESSOR_manifest.log",
+  "first_failure": "Original manifest program compares Windows backslash names to its POSIX manifest; independent byte check below verifies all same files before tests rewrite disposable receipts",
+  "scope": "Documented kernel/unit checks on disposable extraction; no full fixed-bank or phase census rerun",
+  "checks": [
+    {
+      "check": "portable independent manifest",
+      "status": "PASS",
+      "sealed_files": 82,
+      "adaptation": "Only filesystem path separators normalized to POSIX for member-set comparison; every original byte/hash preserved"
+    },
+    {
+      "check": "kernel",
+      "command": [
+        "python",
+        "-B",
+        "src/verify_kernel.py"
+      ],
+      "exit_code": 0,
+      "seconds": 32.813
+    },
+    {
+      "check": "tests",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 6.531
+    }
+  ]
+}

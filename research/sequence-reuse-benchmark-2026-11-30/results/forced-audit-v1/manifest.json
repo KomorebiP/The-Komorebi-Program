@@ -1,0 +1,469 @@
+{
+  "schema_version": 2,
+  "claim_id": "SRB01:independent-greedy-and-forced-calibration-audit",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "<user>\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-B",
+    "<project>\\workspaces\\continuation_13_operator_reuse\\src\\audit_benchmark.py",
+    "--root",
+    "<project>\\workspaces\\continuation_13_operator_reuse",
+    "--output",
+    "<project>\\workspaces\\continuation_13_operator_reuse\\results\\forced-audit-v1\\table.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.14"
+      }
+    ],
+    "hardware": "Windows-11-10.0.26300-SP0"
+  },
+  "mathematics": {
+    "assertion_tested": "Authenticate original completed benchmark and all629rawmodels; independently recompute5184worddecisions, regenerate32literal/greedybundles, verify32costpartitions/16comparisons; forceoneadvancebundleforeachof8knowncalibrationtasks and independentlydecodeexactrawtargets; preserveeveryoriginalbenchmarkbyte",
+    "coefficient_domain": "Q exact Fraction/integer polynomials",
+    "conventions": "Forcedknownpositivebundles arepathcontrols, notheldoutcompressionevidence; fullindexlocalshifts, originaloffsetsandrawarraysretained; sourceidentityCONDITIONAL",
+    "inputs": [
+      "Frozen mainbenchmark v1 and source hashes",
+      "Predeclared tasks and8fixedwords",
+      "Separateindependentarithmetic/encoder costpolicy"
+    ],
+    "bounds": {
+      "tasks": 648,
+      "word_tests": 5184,
+      "main_bundles": 32,
+      "cost_comparisons": 16,
+      "forced_positive_controls": 8,
+      "input_degree": 16,
+      "input_digits": 64,
+      "polynomial_degree": 64,
+      "coefficient_bits": 8192
+    },
+    "non_claims": [
+      "No positivecodec compressionclaimfromforcedcontrols",
+      "No archive-wide bankcensus,newcoverage,novelty,externalrevieworLeanverification",
+      "No changes tooriginalpolicy,supportcosts,taskselectionorresults"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-30T03:26:48.187077+00:00",
+    "runtime_seconds": 17.313,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 180.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "workspaces/continuation_13_operator_reuse/INTERFACE.md",
+    "workspaces/continuation_13_operator_reuse/src/audit_benchmark.py",
+    "workspaces/continuation_13_operator_reuse/src/reuse_codec.py",
+    "workspaces/continuation_13_operator_reuse/src/literal_codec.py",
+    "workspaces/continuation_13_operator_reuse/src/check_reuse.py",
+    "workspaces/continuation_13_operator_reuse/PROOFS_CODEC.md",
+    "workspaces/continuation_13_operator_reuse/data/literal-proof.md",
+    "workspaces/continuation_13_operator_reuse/data/tasks.json",
+    "workspaces/continuation_13_operator_reuse/data/models.json",
+    "workspaces/continuation_13_operator_reuse/data/bank.json",
+    "workspaces/continuation_13_operator_reuse/inputs/rational-models.jsonl.gz",
+    "workspaces/continuation_13_operator_reuse/results/selection.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/benchmark.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/calibration-source-preloaded-n0008-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/calibration-source-preloaded-n0008-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/calibration-standalone-n0008-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/calibration-standalone-n0008-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0001-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0001-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0008-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0008-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0032-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0032-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0128-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0128-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0256-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0256-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0512-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0512-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0001-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0001-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0008-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0008-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0032-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0032-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0128-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0128-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0256-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0256-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0512-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0512-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/training-source-preloaded-n0128-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/training-source-preloaded-n0128-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/training-standalone-n0128-bank.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/training-standalone-n0128-literal.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/checks.jsonl",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/calibration-source-preloaded-n0008.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0001.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0008.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0032.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0128.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0256.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0512.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/training-source-preloaded-n0128.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/manifest.json",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/stderr.txt",
+    "workspaces/continuation_13_operator_reuse/results/benchmark-v1/stdout.txt"
+  ],
+  "input_artifacts": [
+    {
+      "path": "workspaces/continuation_13_operator_reuse/INTERFACE.md",
+      "sha256": "a8d69ca1618cce769015de7492b6bb4174bd06b56ea8901ea56b7cf914557ac3",
+      "sha256_after": "a8d69ca1618cce769015de7492b6bb4174bd06b56ea8901ea56b7cf914557ac3"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/src/audit_benchmark.py",
+      "sha256": "b2c3c4770dd1e99197599c998e8a4841b9ff3bf3a27244158db418cee25aceb8",
+      "sha256_after": "b2c3c4770dd1e99197599c998e8a4841b9ff3bf3a27244158db418cee25aceb8"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/src/reuse_codec.py",
+      "sha256": "89ca2cfaba31640aeb459e1e46a49a03b14df115d1832a42e7579cacf82829e0",
+      "sha256_after": "89ca2cfaba31640aeb459e1e46a49a03b14df115d1832a42e7579cacf82829e0"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/src/literal_codec.py",
+      "sha256": "63d2bd32acc5066016e50dc9e3d74b9b5f592dc1e45da37536fe18de0456899c",
+      "sha256_after": "63d2bd32acc5066016e50dc9e3d74b9b5f592dc1e45da37536fe18de0456899c"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/src/check_reuse.py",
+      "sha256": "0a4920ca818d43abb40a4f84b52597a7b1ef09d426011ce39556acb8c0c19699",
+      "sha256_after": "0a4920ca818d43abb40a4f84b52597a7b1ef09d426011ce39556acb8c0c19699"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/PROOFS_CODEC.md",
+      "sha256": "8ada9420df09d5b989b49726b664f569e35405d824130ea7a862d27aad939d78",
+      "sha256_after": "8ada9420df09d5b989b49726b664f569e35405d824130ea7a862d27aad939d78"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/data/literal-proof.md",
+      "sha256": "1ee7d802ceedfc9d50abced55934c9d08d7359e25fb5d6442e7345e60709736e",
+      "sha256_after": "1ee7d802ceedfc9d50abced55934c9d08d7359e25fb5d6442e7345e60709736e"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/data/tasks.json",
+      "sha256": "8607e75e65ff373e915890e67e39341365e05efc0d1e8b1ed4030991b00973ac",
+      "sha256_after": "8607e75e65ff373e915890e67e39341365e05efc0d1e8b1ed4030991b00973ac"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/data/models.json",
+      "sha256": "4f4073649f1b981b8fcbf9385309848819a7115d38b1e16cf194de3c001e2735",
+      "sha256_after": "4f4073649f1b981b8fcbf9385309848819a7115d38b1e16cf194de3c001e2735"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/data/bank.json",
+      "sha256": "39bf238ef577d19d328598ca5ed0dcb0b32fd0e0bc984b4c4bce030f69f3218e",
+      "sha256_after": "39bf238ef577d19d328598ca5ed0dcb0b32fd0e0bc984b4c4bce030f69f3218e"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/inputs/rational-models.jsonl.gz",
+      "sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+      "sha256_after": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/selection.json",
+      "sha256": "46e19748f9d3dbc333b01602341c8182524dba65266e7224bd9bda060da33405",
+      "sha256_after": "46e19748f9d3dbc333b01602341c8182524dba65266e7224bd9bda060da33405"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/benchmark.json",
+      "sha256": "7e046a2e8351d85da3fb3aa965eaf76c439898841a28d528983e7b2e8581124f",
+      "sha256_after": "7e046a2e8351d85da3fb3aa965eaf76c439898841a28d528983e7b2e8581124f"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/calibration-source-preloaded-n0008-bank.json",
+      "sha256": "f8e997a88a0c004f9ebc890d06d245486adb9d41e77df32e9eb0bb684ad0346b",
+      "sha256_after": "f8e997a88a0c004f9ebc890d06d245486adb9d41e77df32e9eb0bb684ad0346b"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/calibration-source-preloaded-n0008-literal.json",
+      "sha256": "563ad416d27f92c5a79c9c34b4fa5b11a2549002b5b4cace2c5b45e564715c13",
+      "sha256_after": "563ad416d27f92c5a79c9c34b4fa5b11a2549002b5b4cace2c5b45e564715c13"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/calibration-standalone-n0008-bank.json",
+      "sha256": "96a80253ee76773c90e876ad562ad4549dfb67c5ddd51b1ef2d186992cc62d0c",
+      "sha256_after": "96a80253ee76773c90e876ad562ad4549dfb67c5ddd51b1ef2d186992cc62d0c"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/calibration-standalone-n0008-literal.json",
+      "sha256": "be4bd46beab9c6b06866411a3d10b92a404bb54fd36220368a7569818553ff3c",
+      "sha256_after": "be4bd46beab9c6b06866411a3d10b92a404bb54fd36220368a7569818553ff3c"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0001-bank.json",
+      "sha256": "3d61059505121fb3ce78b1e5eb69781edcd10271d4a1e651c27095e185ab5d17",
+      "sha256_after": "3d61059505121fb3ce78b1e5eb69781edcd10271d4a1e651c27095e185ab5d17"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0001-literal.json",
+      "sha256": "20c976002589ff6abd4434574a5bd7808f05916c07c8b6b186b0746d2cf11dc8",
+      "sha256_after": "20c976002589ff6abd4434574a5bd7808f05916c07c8b6b186b0746d2cf11dc8"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0008-bank.json",
+      "sha256": "09d5b38484e39b65dfcf592770bcaad7c5591be778a410e9a575c8f431bfea54",
+      "sha256_after": "09d5b38484e39b65dfcf592770bcaad7c5591be778a410e9a575c8f431bfea54"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0008-literal.json",
+      "sha256": "754ad692018f8a03b7a1bc83640969c0e465179f2c857d44142c5319f4421720",
+      "sha256_after": "754ad692018f8a03b7a1bc83640969c0e465179f2c857d44142c5319f4421720"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0032-bank.json",
+      "sha256": "c84734b277e2da2cb2d2b660ebe0026e369ae2ae2925b956f41a9e03bb7edcc6",
+      "sha256_after": "c84734b277e2da2cb2d2b660ebe0026e369ae2ae2925b956f41a9e03bb7edcc6"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0032-literal.json",
+      "sha256": "5fcb7b1448460e32044639bf935c2b04d77e62b9d8880162cf3dc2da8e3b9198",
+      "sha256_after": "5fcb7b1448460e32044639bf935c2b04d77e62b9d8880162cf3dc2da8e3b9198"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0128-bank.json",
+      "sha256": "20805dfede11c04b05b855b3a8b59533e9fe2fd589754c33b1757589595f406d",
+      "sha256_after": "20805dfede11c04b05b855b3a8b59533e9fe2fd589754c33b1757589595f406d"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0128-literal.json",
+      "sha256": "a0f5a513f935c7e1d6fb31ca6549d25646b9a38ae4aa8dc7956df8661996c47c",
+      "sha256_after": "a0f5a513f935c7e1d6fb31ca6549d25646b9a38ae4aa8dc7956df8661996c47c"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0256-bank.json",
+      "sha256": "b6d111a7e2d76d9de040f528a44f0630b94a22ec6831c1be3aa4222d34dc4e68",
+      "sha256_after": "b6d111a7e2d76d9de040f528a44f0630b94a22ec6831c1be3aa4222d34dc4e68"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0256-literal.json",
+      "sha256": "f70e18391a14c9d8b5d7314ed602e4d1c615bad6dca20de51a8fed836382c074",
+      "sha256_after": "f70e18391a14c9d8b5d7314ed602e4d1c615bad6dca20de51a8fed836382c074"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0512-bank.json",
+      "sha256": "04eee907bcc4d7039dc4648f4d29dcd6cff73792bf26b5a8221220ff930f23aa",
+      "sha256_after": "04eee907bcc4d7039dc4648f4d29dcd6cff73792bf26b5a8221220ff930f23aa"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-source-preloaded-n0512-literal.json",
+      "sha256": "b863a5bb2a198891ffd31ae12d9b93ae20684c9c6f45e4ebd3066c34f63a1ddb",
+      "sha256_after": "b863a5bb2a198891ffd31ae12d9b93ae20684c9c6f45e4ebd3066c34f63a1ddb"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0001-bank.json",
+      "sha256": "3d61059505121fb3ce78b1e5eb69781edcd10271d4a1e651c27095e185ab5d17",
+      "sha256_after": "3d61059505121fb3ce78b1e5eb69781edcd10271d4a1e651c27095e185ab5d17"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0001-literal.json",
+      "sha256": "20c976002589ff6abd4434574a5bd7808f05916c07c8b6b186b0746d2cf11dc8",
+      "sha256_after": "20c976002589ff6abd4434574a5bd7808f05916c07c8b6b186b0746d2cf11dc8"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0008-bank.json",
+      "sha256": "b0800038d2f175b25c2bd264475771ecaa80b64f9280d7fdda2e44365bfac6fe",
+      "sha256_after": "b0800038d2f175b25c2bd264475771ecaa80b64f9280d7fdda2e44365bfac6fe"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0008-literal.json",
+      "sha256": "1ca49923b5fa5960df81ca19894c433efea75a40141bc77826f3bc072a3539d2",
+      "sha256_after": "1ca49923b5fa5960df81ca19894c433efea75a40141bc77826f3bc072a3539d2"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0032-bank.json",
+      "sha256": "57d617011a9c17a17cb4ecc37f66353c417142e572441e58a478469b5e4c0f42",
+      "sha256_after": "57d617011a9c17a17cb4ecc37f66353c417142e572441e58a478469b5e4c0f42"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0032-literal.json",
+      "sha256": "53ff4b0166af734f7b92819ec17fea9f64e06bea52de4fa03c4c0a4300b7488c",
+      "sha256_after": "53ff4b0166af734f7b92819ec17fea9f64e06bea52de4fa03c4c0a4300b7488c"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0128-bank.json",
+      "sha256": "b7752fe88a7630c05667f90ea540699746b0537870b4dbbbacb95c00d51ce64c",
+      "sha256_after": "b7752fe88a7630c05667f90ea540699746b0537870b4dbbbacb95c00d51ce64c"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0128-literal.json",
+      "sha256": "b3c2e3939cb91fb2c2badaa10575a86010e6f8f1e9a88c5fc3353b8e974f751f",
+      "sha256_after": "b3c2e3939cb91fb2c2badaa10575a86010e6f8f1e9a88c5fc3353b8e974f751f"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0256-bank.json",
+      "sha256": "46902037de3534cc23a98d604ac23abc6a13123b1b19b03cce8ce9fe78c8ac34",
+      "sha256_after": "46902037de3534cc23a98d604ac23abc6a13123b1b19b03cce8ce9fe78c8ac34"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0256-literal.json",
+      "sha256": "563a9f308a440930b4f37876417f742567d3123e6fba1c8fd95bb46a283ea854",
+      "sha256_after": "563a9f308a440930b4f37876417f742567d3123e6fba1c8fd95bb46a283ea854"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0512-bank.json",
+      "sha256": "895e87a11a08b8c60360b974004c5032877145ff4c3242c9b8c7e83d80b5351e",
+      "sha256_after": "895e87a11a08b8c60360b974004c5032877145ff4c3242c9b8c7e83d80b5351e"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/heldout-standalone-n0512-literal.json",
+      "sha256": "a82212ffcddcbf718e334408d91ea832c33339a9e3eff9109992cc5883261e69",
+      "sha256_after": "a82212ffcddcbf718e334408d91ea832c33339a9e3eff9109992cc5883261e69"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/training-source-preloaded-n0128-bank.json",
+      "sha256": "d63c267f5e0925c5a5a7768655d67a8bc2b068e391370c4e8d01dc0eace6c462",
+      "sha256_after": "d63c267f5e0925c5a5a7768655d67a8bc2b068e391370c4e8d01dc0eace6c462"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/training-source-preloaded-n0128-literal.json",
+      "sha256": "7c85eb01a9217626d6de486d63f9d7fe5bac4336b6786aa8d4181909fbd21fe1",
+      "sha256_after": "7c85eb01a9217626d6de486d63f9d7fe5bac4336b6786aa8d4181909fbd21fe1"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/training-standalone-n0128-bank.json",
+      "sha256": "12bfa66673ee04d071e809fdb9c5eb0bbf61184b50845aca9fff4030da3414bb",
+      "sha256_after": "12bfa66673ee04d071e809fdb9c5eb0bbf61184b50845aca9fff4030da3414bb"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/bundles/training-standalone-n0128-literal.json",
+      "sha256": "2c97d63bd0912624ab7e28675d7575cb4e28abb5a76d849563b7affad0d52f7c",
+      "sha256_after": "2c97d63bd0912624ab7e28675d7575cb4e28abb5a76d849563b7affad0d52f7c"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/checks.jsonl",
+      "sha256": "11500aa79689e9f1fe873bced0e2614f4a313aec3d5bb45449cc4a20616e8133",
+      "sha256_after": "11500aa79689e9f1fe873bced0e2614f4a313aec3d5bb45449cc4a20616e8133"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/calibration-source-preloaded-n0008.json",
+      "sha256": "33ddfed10a9a2faa18cbe2bd077a484abc4935c41a94896633a41c2c8bbb930e",
+      "sha256_after": "33ddfed10a9a2faa18cbe2bd077a484abc4935c41a94896633a41c2c8bbb930e"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0001.json",
+      "sha256": "59c32cab041c53d8f427a662f3913fbcf1c8ffeb652ee65859416759d8e488b7",
+      "sha256_after": "59c32cab041c53d8f427a662f3913fbcf1c8ffeb652ee65859416759d8e488b7"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0008.json",
+      "sha256": "701bf93925fbb2e55d20d20dc5196d28d67e27d4891d1f9fe49f81768d224874",
+      "sha256_after": "701bf93925fbb2e55d20d20dc5196d28d67e27d4891d1f9fe49f81768d224874"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0032.json",
+      "sha256": "4cd915cc0054dc45ab7104ad488de35feb3759f9b1195980d40298f8bf640a72",
+      "sha256_after": "4cd915cc0054dc45ab7104ad488de35feb3759f9b1195980d40298f8bf640a72"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0128.json",
+      "sha256": "c09800c229b51f80553bc87a745bb7de3e7bd71d8d7a26661401fc087439d0e2",
+      "sha256_after": "c09800c229b51f80553bc87a745bb7de3e7bd71d8d7a26661401fc087439d0e2"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0256.json",
+      "sha256": "4a641743eb298f7ef68b75a9893a86e0b2a182c1bd8b81600fa06b1c6685c5f7",
+      "sha256_after": "4a641743eb298f7ef68b75a9893a86e0b2a182c1bd8b81600fa06b1c6685c5f7"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/heldout-source-preloaded-n0512.json",
+      "sha256": "7059da0518ee8cf46379aefe9b7b815b171d20cb7351833254ec2065f73f43a7",
+      "sha256_after": "7059da0518ee8cf46379aefe9b7b815b171d20cb7351833254ec2065f73f43a7"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/common/training-source-preloaded-n0128.json",
+      "sha256": "e66446ae7f8912f2e56fc036b08d37653730e8d19390e6ec131b67a5b45e2fb3",
+      "sha256_after": "e66446ae7f8912f2e56fc036b08d37653730e8d19390e6ec131b67a5b45e2fb3"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/manifest.json",
+      "sha256": "b50adcb368ec2bb1303f8e870465ad5a06ab793e163eefb7836b00bb61f95924",
+      "sha256_after": "b50adcb368ec2bb1303f8e870465ad5a06ab793e163eefb7836b00bb61f95924"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/benchmark-v1/stdout.txt",
+      "sha256": "8ddce7469360e6ad209d80403d9d0067f96780dfc3dc964f98609d4d0a5af713",
+      "sha256_after": "8ddce7469360e6ad209d80403d9d0067f96780dfc3dc964f98609d4d0a5af713"
+    }
+  ],
+  "output_directory": "workspaces/continuation_13_operator_reuse/results/forced-audit-v1",
+  "declared_results": [
+    "workspaces/continuation_13_operator_reuse/results/forced-audit-v1/table.json",
+    "workspaces/continuation_13_operator_reuse/results/forced-audit-v1/forced-advance-bundle.json"
+  ],
+  "outputs": [
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/forced-audit-v1/stdout.txt",
+      "sha256": "8bf598694a0db5d5c57104032b8379b9d94a8264830811ae0d5cd2f29304c2b3",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/forced-audit-v1/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/forced-audit-v1/table.json",
+      "sha256": "ae940e36d04c9da423f55f4e7f99129bde04dbac6d893224ba4bad36f0775ee6",
+      "kind": "result"
+    },
+    {
+      "path": "workspaces/continuation_13_operator_reuse/results/forced-audit-v1/forced-advance-bundle.json",
+      "sha256": "a86a1e598ae456d20b5793a7bd679cc24cf929373ea7912a62cf9d592372de7a",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

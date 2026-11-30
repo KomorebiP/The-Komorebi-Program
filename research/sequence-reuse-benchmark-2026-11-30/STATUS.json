@@ -1,0 +1,32 @@
+{
+  "checkpoint": "SRB-01",
+  "author": "Komorebi P.",
+  "status": "local benchmark and independent forced-calibration audit passed; publication pending",
+  "source_identity": "CONDITIONAL",
+  "new_oeis_labels": 0,
+  "covered_labels": 89624,
+  "population": 401918,
+  "training_tasks": 128,
+  "heldout_tasks": 512,
+  "calibration_tasks": 8,
+  "training_matches": 0,
+  "heldout_matches": 0,
+  "calibration_matches": 8,
+  "independent_word_events": 5184,
+  "heldout_unique_targets": 445,
+  "heldout_bank_excess_bytes": 22524,
+  "heldout_codec_benefit_established": false,
+  "browser_bank_controls_added": false,
+  "scope": "Only frozen eight signed advances, fixed archived models and declared compact JSON codec",
+  "network_use": "Only authorized GitHub publication, CI/Pages and direct live verification",
+  "forced_calibration_advance_bundles": 8,
+  "main_bundles_roundtripped": 32,
+  "cost_partitions_checked": 32,
+  "encoder_policy_regenerations": 32,
+  "browser_checks": {
+    "raw": 14,
+    "packaged": 14,
+    "page_errors": 0,
+    "constructor_worker_requests": 0
+  }
+}

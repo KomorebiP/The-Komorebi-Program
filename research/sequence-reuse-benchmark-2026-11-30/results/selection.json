@@ -1,0 +1,65 @@
+{
+  "author": "Komorebi P.",
+  "bank_evaluation_executed": false,
+  "blind_selection_sha256": "9954cf4cd6544686877a60c063b26fa5dc1a1d9567d556ad8ef6bc1edeea5527",
+  "counts": {
+    "calibration": 8,
+    "heldout": 512,
+    "training": 128
+  },
+  "created_utc": "2026-11-30T03:10:49.745000+00:00",
+  "inputs_sha256": {
+    "INTERFACE.md": "a8d69ca1618cce769015de7492b6bb4174bd06b56ea8901ea56b7cf914557ac3",
+    "inputs/fixed-bank-pairs.jsonl.gz": "bcf7919fe10fb04cd5e117ee6060e1fd8cfd5a3b333eafeb4c7c3f219f741937",
+    "inputs/rational-models.jsonl.gz": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+    "src/select_tasks.py": "18d8057f9470b423b02e74705f8f76251db448e7734cbc4fafff42d836ef20ae"
+  },
+  "inputs_unchanged": true,
+  "known_positive_scope": "Only the eight calibration tasks use the historical G-class ledger; no new matches or costs computed",
+  "outputs": {
+    "models": {
+      "bytes": 223107,
+      "path": "data/models.json",
+      "sha256": "4f4073649f1b981b8fcbf9385309848819a7115d38b1e16cf194de3c001e2735"
+    },
+    "tasks": {
+      "bytes": 94534,
+      "path": "data/tasks.json",
+      "sha256": "8607e75e65ff373e915890e67e39341365e05efc0d1e8b1ed4030991b00973ac"
+    }
+  },
+  "partition_intersections": {
+    "heldout_calibration": {
+      "canonical_groups": 0,
+      "labels": 0
+    },
+    "training_calibration": {
+      "canonical_groups": 0,
+      "labels": 0
+    },
+    "training_heldout": {
+      "canonical_groups": 0,
+      "labels": 0
+    }
+  },
+  "python": "3.12.14",
+  "record_id": "SRB01:selection-receipt:v1",
+  "schema": "SRB01-selection-receipt-v1",
+  "seconds": 1.5150000000139698,
+  "source_identity": "CONDITIONAL",
+  "status": "PASS",
+  "strata": {
+    "calibration": {
+      "calibration": 8
+    },
+    "heldout": {
+      "cross-denominator": 256,
+      "same-denominator": 256
+    },
+    "training": {
+      "cross-denominator": 64,
+      "same-denominator": 64
+    }
+  },
+  "unique_models": 629
+}

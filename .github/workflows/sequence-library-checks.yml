@@ -75,6 +75,9 @@ jobs:
           python -B -m unittest discover -s tools -p 'test_sequence_overlap.py' -v
           python -B -m unittest discover -s tools -p 'test_sequence_union_tail.py' -v
           python -B -m unittest discover -s tools -p 'test_sequence_browser_constructor.py' -v
+          python -B -m unittest discover -s tools -p 'test_sequence_reuse_benchmark.py' -v
+          python -B research/sequence-reuse-benchmark-2026-11-30/src/replay.py
+          python -B -m unittest discover -s research/sequence-reuse-benchmark-2026-11-30/tests -v
           python -B research/sequence-browser-constructor-2026-11-30/src/replay.py
           python -B -m unittest discover -s research/sequence-browser-constructor-2026-11-30/tests -p test_replay.py -v
           node --test research/sequence-browser-constructor-2026-11-30/tests/test_constructor_core.mjs research/sequence-browser-constructor-2026-11-30/tests/test_constructor_checker.mjs
@@ -146,6 +149,7 @@ jobs:
           node tools/test_sequence_overlap_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/overlap-browser 2>&1 | tee .sequence-checks/reports/overlap-browser.log
           node tools/test_sequence_union_tail_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/union-tail-browser 2>&1 | tee .sequence-checks/reports/union-tail-browser.log
           node tools/test_sequence_browser_constructor_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/browser-constructor 2>&1 | tee .sequence-checks/reports/browser-constructor.log
+          node tools/test_sequence_reuse_benchmark_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/reuse-benchmark 2>&1 | tee .sequence-checks/reports/reuse-benchmark.log
           node tools/test_sequence_inspector_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/inspector-browser 2>&1 | tee .sequence-checks/reports/inspector-browser.log
           node tools/test_sequence_quadratic_coverage_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/quadratic-coverage-browser 2>&1 | tee .sequence-checks/reports/quadratic-coverage-browser.log
           node tools/test_sequence_source_parser_audit_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/source-parser-audit-browser 2>&1 | tee .sequence-checks/reports/source-parser-audit-browser.log

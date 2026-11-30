@@ -1,0 +1,35 @@
+{
+  "record_id": "SRB01:public-path-redactions:v1",
+  "files": [
+    {
+      "path": "results/benchmark-v1/manifest.json",
+      "local_original_sha256": "b50adcb368ec2bb1303f8e870465ad5a06ab793e163eefb7836b00bb61f95924",
+      "public_sha256": "96676e9ace4cd13eb9e699a8aa5a023ddede47520a9380095d5a30edb9aa6834",
+      "change": "Only machine-local path prefixes replaced by <project>/<user>; raw local receipt retained"
+    },
+    {
+      "path": "results/browser-acceptance-packaged.json",
+      "local_original_sha256": "f0db4aa0fdc574b2ad1d4e4cb4ba7a6908e62403c5086e9b49656761cf56403c",
+      "public_sha256": "fbe117bdc447756556c0842d70cc674306f937f5120fe2128afb3f991f8ecdf6",
+      "change": "Only machine-local path prefixes replaced by <project>/<user>; raw local receipt retained"
+    },
+    {
+      "path": "results/browser-acceptance-raw.json",
+      "local_original_sha256": "9af4f94d09d66e24ad3a313d45cd5cea49625c44664cf18c8dda10352efdc4ad",
+      "public_sha256": "253540a1d735d88da26d0454b25acd90142e8ffd73df6b6b738681a66ef26ecb",
+      "change": "Only machine-local path prefixes replaced by <project>/<user>; raw local receipt retained"
+    },
+    {
+      "path": "results/forced-audit-v1/manifest.json",
+      "local_original_sha256": "1fbcfc497df2a92a2c03c1783bf8b597ecf84a0efe862ad8040d9eb28fb088c2",
+      "public_sha256": "9db5af96280efafe0a307ea57809b735c2dcea02373e9b986154f867a8763812",
+      "change": "Only machine-local path prefixes replaced by <project>/<user>; raw local receipt retained"
+    },
+    {
+      "path": "results/predecessor-manifest.failed.log",
+      "local_original_sha256": "7bf74250a072de6537960e9c8f8f53476228867c784026ed60b6eefdc9b4f230",
+      "public_sha256": "ecbd77e7ef48e28c55c2664bf859519c489ae17f90845c19a421775d91747762",
+      "change": "Only machine-local path prefixes replaced by <project>/<user>; raw local receipt retained"
+    }
+  ]
+}

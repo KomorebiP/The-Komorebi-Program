@@ -1,0 +1,16 @@
+#srb01-benchmark{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#srb01-benchmark>summary{font-weight:700;line-height:1.6;cursor:pointer}
+#srb01-benchmark p{max-width:76ch}
+#srb01-benchmark code{white-space:normal;overflow-wrap:anywhere}
+#srb01-benchmark .srb-context{margin:1.25rem 0;padding-top:.3rem;border-top:1px solid var(--line,#839182)}
+#srb01-benchmark h4{margin:.8rem 0 .4rem}
+#srb01-benchmark .srb-scroll{overflow-x:auto;max-width:100%;margin:.8rem 0;border:1px solid var(--line,#839182);border-radius:.3rem}
+#srb01-benchmark .srb-scroll table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;line-height:1.5}
+#srb01-benchmark .srb-scroll caption{text-align:left;white-space:normal;min-width:15rem;padding:.6rem .7rem;font-weight:500}
+#srb01-benchmark .srb-scroll th,#srb01-benchmark .srb-scroll td{text-align:right;white-space:nowrap;padding:.6rem .7rem;border-top:1px solid var(--line,#839182)}
+#srb01-benchmark .srb-scroll th{font-weight:600}
+#srb01-benchmark .srb-scroll tbody th{text-align:left}
+#srb01-benchmark .srb-cost-details,#srb01-benchmark .srb-controls{margin:1rem 0}
+#srb01-benchmark .srb-scroll-help{font-size:.95rem}
+#srb01-benchmark :focus-visible,#srb01-benchmark.srb-card:focus-visible{outline:3px solid var(--accent,#45764d);outline-offset:3px}
+@media(max-width:420px){#srb01-benchmark .srb-scroll th,#srb01-benchmark .srb-scroll td{padding:.5rem}#srb01-benchmark .srb-scroll caption{padding:.5rem}#srb01-benchmark .srb-context{margin:1rem 0}}
