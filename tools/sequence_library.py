@@ -275,6 +275,7 @@ def build(site,atlas):
     site.write('assets/sequence-generalized-data.json',json.dumps(generalized,ensure_ascii=False,separators=(',',':'))+'\n')
     scripts=['math-display.mjs','sequence-research-ui.mjs','sequence-reading-theme.mjs','sequence-oeis-core.mjs','sequence-family-core.mjs','sequence-transfer-core.mjs','sequence-math.mjs','sequence-graph-core.mjs','sequence-modular-core.mjs','sequence-discovery-core.mjs','sequence-notebook-core.mjs','sequence-research-worker.mjs','sequence-research-common.mjs','sequence-oeis-worker.mjs','sequence-oeis-client.mjs','sequence-comparison-chart.mjs','sequence-chart-labels.mjs','sequence-workbench-core.mjs','sequence-comparison-certificate.mjs','sequence-certificate-inspection.mjs','sequence-workbench.mjs','sequence-triangle-core.mjs','sequence-triangle.mjs','sequence-transfers.mjs','sequence-families-ui.mjs','sequence-connections-ui.mjs','sequence-identification-ui.mjs','sequence-modular-ui.mjs','sequence-notebooks-ui.mjs','sequence-library-membership.mjs','sequence-research-studio.mjs','sequence-library-search.mjs','sequence-inspection-links.mjs','sequence-differential-hankel.mjs','sequence-closed-forms-core.mjs','sequence-closed-forms-worker.mjs','sequence-closed-forms-ui.mjs','sequence-library.js']
     scripts.append('sequence-linear-hankel.mjs')
+    scripts.append('sequence-network-math.mjs')
     workspace_modules=['sequence-workspace-core.mjs','sequence-rational-core.mjs','sequence-modular-transfer-core.mjs','sequence-four-lane-core.mjs','sequence-connection-worker.mjs','sequence-workspace-ui.mjs']
     scripts+=workspace_modules
     access_modules=['sequence-formula-library.mjs','sequence-formula-library-ui.mjs','sequence-reading-options.mjs','sequence-formula-blocks.mjs','sequence-access-core.mjs','sequence-access-ui.mjs','sequence-archive-text-core.mjs','sequence-archive-text-worker.mjs','sequence-archive-text-ui.mjs','sequence-archive-search-core.mjs','sequence-archive-inspector.mjs','sequence-union-query-core.mjs','sequence-union-certificate.mjs','sequence-union-query-worker.mjs']
@@ -302,6 +303,9 @@ def build(site,atlas):
         return ''.join('<link rel="stylesheet" href="'+prefix+'assets/'+name+'?v='+hashlib.sha256((site.output/'assets'/name).read_bytes()).hexdigest()[:12]+'">' for name in ['sequence-archive.css','sequence-plot-options.css','sequence-library.css','sequence-reading.css','sequence-research.css'])+'<div class="sar sl-library" data-library'+attrs+'>'+body+'</div><script type="module" src="'+prefix+'assets/sequence-library.js?v='+hashlib.sha256((site.output/'assets/sequence-library.js').read_bytes()).hexdigest()[:12]+'"></script>'
     from sequence_network_site import build_site_assets, network_section, local_network_link
     network_meta=build_site_assets(site,entries)
+    script_path=site.output/'assets/sequence-library.js'
+    script=script_path.read_text(encoding='utf-8').replace("'./sequence-network-ui.mjs'", "'./sequence-network-ui.mjs?v="+hashlib.sha256((site.output/'assets/sequence-network-ui.mjs').read_bytes()).hexdigest()[:12]+"'")
+    site.write('assets/sequence-library.js',script)
     site.write('assets/sequence-research-connections.json',json.dumps(research_connections(),ensure_ascii=False,separators=(',',':'))+'\n')
     generalized_pages(site,generalized,wrap)
     total=len(entries);representations=sum(len(x['formulas']) for x in entries)
@@ -688,73 +692,24 @@ def build(site,atlas):
     from sequence_hub import overview, census, tools_and_sources
     from sequence_model_inspector import finder,inspector,assets
     from sequence_workspace import render as workspace
-    workspace_body=workspace(site,header=header,overview=overview(site.root,total,representations),finder=finder(),advanced=controls,census=census(site.root),inspector=inspector(),transfers=transfers,generalized=lambda keys: reference if keys==['reference'] else generalized_sections(only=keys),calculator=closed_calculator,sources=tools_and_sources(),about=about,research=research_hub+network_gateway,archive_panel=archive_text_panel(archive_metadata))
+    workspace_body=workspace(site,header=header,overview=overview(site.root,total,representations),finder=finder(),advanced=controls,census=census(site.root),inspector=inspector(),transfers=transfers,generalized=lambda keys: reference if keys==['reference'] else (research if keys==['generalized'] else '')+generalized_sections(only=keys),calculator=closed_calculator,sources=tools_and_sources(),about=about,research=research_hub+network_gateway,archive_panel=archive_text_panel(archive_metadata),network=network_section(network_meta))
     workspace_body=workspace_body.replace('<div data-sequence-workspace','<div id="sequence-research-desk" data-sequence-workspace',1)
     workspace_body=workspace_body.replace('<section class="uws-browse">',constructor_panel(site)+reuse_panel(site,reuse_results,reuse_archive)+'<section class="uws-browse">',1)
     overlap_css='assets/sequence-overlap.css?v='+hashlib.sha256((site.root/'website/assets/sequence-overlap.css').read_bytes()).hexdigest()[:12]
     arithmetic=union_tail_section(site,union_tail_counts,union_tail_archive)+'<details class="uws-census-details sut-legacy"><summary>Per-modulus accounting and earlier full-index constructions</summary>'+overlap_section(site,overlap_table,overlap_archive)+'</details>'
     workspace_body='<link rel="stylesheet" href="'+overlap_css+'">'+workspace_body.replace('<details class="uws-census-details">',arithmetic+'<details class="uws-census-details">',1)
-    workspace_body=workspace_body.replace('<div data-uws-tool-panel="families">','<div id="research-families" data-uws-tool-panel="families">',1)
-    workspace_body=workspace_body.replace('<section id="transfers" class="sr-transfer-reading">','<section id="transfers" class="sr-transfer-reading"><p><a href="sequence-transfers.html#transfers">Open the focused transfer page and its static worked example</a></p>',1)
+    from sequence_workspace_routes import integrate_links, build_routes
+    workspace_body=integrate_links(workspace_body)
     controls=controls.replace('<section id="library-search">','<section id="library-search">'+finder(),1)
     hub_assets='<script type="module" src="assets/sequence-hub-ui.mjs?v='+assets(site.root)+'"></script>'
     site.page('sequence-library.html','Sequence Library · Formulas, transfers and congruences',
-        wrap(hub_assets+closed_css+workspace_body,page_kind='workspace'))
-    site.page('sequence-transfers.html','Sequence Library · Transfer',
-              wrap(page_heading('Transfer between sequences',
-                  'Calculate exact forward and inverse convolution maps between stored scalar prefixes. All certificates refer to the selected finite window.',
-                  'transfer','transfers')+network_gateway+transfers,page_kind='transfer'))
-    site.page('sequence-network.html','Sequence Library · Network',
-              wrap(page_heading('Formula transfer network',
-                   'Search source-linked OEIS formula relationships. The original sequence search and exact calculators remain available.',
-                   'network','sequence-network')+network_section(network_meta),page_kind='network')
-              +'<link rel="stylesheet" href="'+network_meta['styles']+'">'
-              +'<script type="module" src="'+network_meta['script']+'"></script>')
-    site.search.append(dict(title='Sequence transfer network',group='Tools',
-                            kind='Sequence search',work_ids=[],url='sequence-network.html',
+        wrap(hub_assets+closed_css+'<link rel="stylesheet" href="'+network_meta['styles']+'">'+workspace_body,page_kind='workspace'))
+    site.search.append(dict(title='Sequence formula connections',group='Tools',
+                            kind='Sequence search',work_ids=[],url='sequence-library.html#sequence-network',
                             text='OEIS formula identities gauge Riordan quadratic channels polyphase transfers network search'))
-    site.page('sequence-compare.html','Sequence Library · Compare',
-              wrap(page_heading('Compare sequences',
-                  'Compare up to four stored sequences or OEIS excerpts. Exact values remain in the data table while plots show finite windows.',
-                  'compare','comparison')+
-                  '<section id="comparison"><h2>Comparison workbench</h2><p>Enable JavaScript to compare records. You can browse the <a href="sequence-library.html#library-search">sequence search</a> without it.</p></section>',
-                  page_kind='compare'))
-    research_nav=('<nav class="sl-research-nav" aria-label="Research and tool pages">'
-                  '<a href="#research-families">Research families</a><a href="#generalized">Generalized families</a>'
-                  '<a href="sequence-closed-forms.html#closed-forms">Closed forms II–III</a>'
-                  '<a href="sequence-connections.html#research-graph">Connections</a>'
-                  '<a href="sequence-identify.html#identify">Identify terms</a>'
-                  '<a href="sequence-modular.html#modular-dynamics">Modular dynamics</a>'
-                  '<a href="sequence-workspace.html#research-notebooks">Combined notebooks</a></nav>')
     closed_entries=[item for item in entries if item.get('closed_form_collection')]
     closed_families=[item for item in generalized['families'] if item['id'].startswith('GF-CF-')]
     active_closed_families=sum(bool(family['record_ids']) for family in closed_families)
-    research_choices=('<div class="sl-research-choices" aria-label="Specialized research tools">'
-                      '<article><h3><a href="sequence-closed-forms.html#closed-forms">Closed forms II–III</a></h3>'
-                      '<p>Read '+str(active_closed_families)+' exact constructions, '+str(len(closed_entries))+
-                      ' curated integer records and their source derivations.</p></article>'
-                      '<article><h3><a href="sequence-connections.html#research-graph">Connection graph</a></h3>'
-                      '<p>Inspect documented sequence relationships, directed paths and exact transfer compositions.</p></article>'
-                      '<article><h3><a href="sequence-identify.html#identify">Identify terms</a></h3>'
-                      '<p>Test integer patterns and transformations against local records or retained OEIS excerpts.</p></article>'
-                      '<article><h3><a href="sequence-modular.html#modular-dynamics">Modular dynamics</a></h3>'
-                      '<p>Explore recurrence states and verify a finite modular cycle certificate.</p></article>'
-                      '<article><h3><a href="sequence-workspace.html#research-notebooks">Research notebooks</a></h3>'
-                      '<p>Save settings across several tools in the combined compatibility workspace.</p></article></div>')
-    research_legacy=''.join(
-        '<section class="sl-legacy-gateway" id="'+key+'"><h2>'+label+'</h2>'
-        '<p>Open the <a href="'+url+'">'+label.lower()+' page</a>.</p></section>'
-        for key,url,label in [
-            ('research-graph','sequence-connections.html#research-graph','Connection graph'),
-            ('identify','sequence-identify.html#identify','Sequence identification'),
-            ('modular-dynamics','sequence-modular.html#modular-dynamics','Modular dynamics'),
-            ('research-notebooks','sequence-workspace.html#research-notebooks','Research notebooks')])
-    site.page('sequence-research.html','Sequence Library · Research',
-              wrap(page_heading('Research families',
-                  'Browse exact research records and generalized family definitions. Each interactive research tool has its own page.',
-                  'research','research-families')+research_nav+research.replace('<details class="sl-topic-disclosure">','<details class="sl-topic-disclosure" open>',1)+generalized_sections(only=['generalized'])+
-                   '<h2 class="sl-tool-heading">Research workbenches</h2>'+research_choices+research_legacy,
-                   page_kind='research'))
     # The closed-form supplement is a focused reading page, not a sixth tool
     # crowded into Search. Its exact records also appear in the unified index.
     closed_cards=''.join(
@@ -1291,35 +1246,9 @@ def build(site,atlas):
                             text='Euler up down numbers period preperiod Gulec p-adic jet Eulerian polynomial spectral odd modulus '
                                  'Hankel Cauchy numerator algebraic kernel proof conjecture'))
 
-    for filename,title,description,section_id,page_kind in [
-        ('sequence-connections.html','Sequence connections',
-         'Inspect documented relationships, directed paths and exact scalar transfer compositions.',
-         'research-graph','connections'),
-        ('sequence-identify.html','Identify a sequence',
-         'Check finite integer patterns and their transforms against local records or the retained OEIS data.',
-         'identify','identify'),
-        ('sequence-modular.html','Modular dynamics',
-         'Explore recurrence states modulo m and check exact finite cycle certificates.',
-         'modular-dynamics','modular')]:
-        site.page(filename,'Sequence Library · '+title,
-                  wrap(page_heading(title,description,'research',section_id)+
-                       '<nav class="sl-tool-back"><a href="sequence-research.html#research-families">Research families and other tools</a>'
-                       ' · <a href="sequence-workspace.html#research-notebooks">Combined workspace</a></nav>'+
-                       generalized_sections(only=[section_id]).replace('<details>','<details open>',1),page_kind=page_kind))
-    standalone_reference=reference.replace('<details class="sl-topic-disclosure">',
-                                           '<details class="sl-topic-disclosure" open>',1)
-    site.page('sequence-oeis.html','Sequence Library · OEIS',
-              wrap(page_heading('OEIS reference lookup',
-                  'Search the retained OEIS terms and names in your browser. Reference excerpts do not include mathematical offsets.',
-                  'oeis','oeis')+standalone_reference,page_kind='oeis'))
-    # Optional compatibility workspace supports notebooks spanning several tools.
-    site.page('sequence-workspace.html','Sequence Library · Combined workspace',
-              wrap(page_heading('Combined research workspace',
-                  'Advanced compatibility view for saved notebooks and links that use several tools together.',
-                  'research','library-search')+controls+transfers+research+generalized_sections()+
-                  '<section id="comparison"></section>'+reference+about,
-                  page_kind='workspace'))
-
+    # Every retained interactive URL now enters the same maintained workspace.
+    # Reading editions and exact per-record pages remain static source documents.
+    build_routes(site,wrap)
     rows=''.join('<tr><th scope="row"><a href="../'+x['url']+'">'+e(x['id'])+'</a></th><td>'+e(x['title'])+'</td><td>'+e(x['kind'])+'</td><td>'+str(len(x['formulas']))+'</td><td>'+str(x['offset'])+'</td></tr>' for x in entries)
     site.page('sequence-library/index.html','Complete sequence index',wrap('<nav><a href="../sequence-library.html">Search the library</a></nav><h1>Complete sequence index</h1><p>This index lists all '+str(total)+' local records. Definitions and exact tables remain available without JavaScript.</p><div class="sar-scroll" tabindex="0" role="region" aria-label="Complete sequence index"><table><thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Family</th><th scope="col">Formulas</th><th scope="col">Offset</th></tr></thead><tbody>'+rows+'</tbody></table></div>','../'))
     urls={item['id']:item['url'] for item in entries}

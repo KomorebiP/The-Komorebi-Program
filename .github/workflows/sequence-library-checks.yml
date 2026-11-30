@@ -96,6 +96,8 @@ jobs:
           python -B -m unittest discover -s tools -p 'test_sequence_quadratic_orders.py' -v
           node --test tools/test_sequence_workspace_core.mjs tools/test_sequence_modular_transfer_core.mjs tools/test_sequence_four_lane_core.mjs
           node --test tools/test_sequence_formula_blocks.mjs tools/test_sequence_formula_integration.mjs
+          node --test tools/test_sequence_workspace_routes.mjs
+          python -B -m unittest discover -s tools -p test_sequence_workspace_routes.py -v
           python -B tools/audit_sequence_formula_blocks.py --output .sequence-checks/reports/formula-blocks-census.json
           python -B -m unittest discover -s tools -p test_sequence_formula_ingestion.py -v
           python -B -m unittest discover -s tools -p test_sequence_formula_integration.py -v
@@ -153,6 +155,7 @@ jobs:
           node tools/test_sequence_workspace_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/workspace-browser 2>&1 | tee .sequence-checks/reports/workspace-browser.log
           node tools/test_sequence_access_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/access-browser 2>&1 | tee .sequence-checks/reports/access-browser.log
           node tools/test_sequence_formula_integration_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/formula-integration
+          node tools/test_sequence_complete_interface_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/complete-interface
           node tools/test_sequence_reading_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/sequence-reading 2>&1 | tee .sequence-checks/reports/sequence-reading.log
           node tools/test_sequence_union_query_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/union-query-browser 2>&1 | tee .sequence-checks/reports/union-query-browser.log
           node tools/test_sequence_archive_search_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/archive-search-browser 2>&1 | tee .sequence-checks/reports/archive-search-browser.log

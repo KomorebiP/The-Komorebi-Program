@@ -3,6 +3,8 @@ import {enhanceMath,clearMath} from './math-display.mjs';
 import {searchEntries} from './sequence-atlas-search.mjs';
 import {SEARCH_KEYS,RECORD_FILTERS,FAMILY_FILTERS,emptySearch,normalizeSearch,librarySearch,librarySearchCSV} from './sequence-library-search.mjs';
 import {createInspectionLink,readInspectionLink} from './sequence-inspection-links.mjs';
+import {sourceFormulaLatex} from './sequence-network-math.mjs';
+import {previewInput} from './sequence-formula-blocks.mjs';
 
 import {referenceQuery,referenceNetworkUrl} from './sequence-oeis-core.mjs';
 import {createReferenceClient} from './sequence-oeis-client.mjs';
@@ -254,6 +256,7 @@ function definitionPreview(formula,label,expanded,recordedVariants=[],entry=null
     function updateInformation(){
       formulaCopyGeneration++;
       const item=variants[selected];
+      formula.setAttribute('data-math-latex',item.latex||sourceFormulaLatex(previewInput(item.expression))||'');
       kind.textContent=`${item.kind||'Representation'} · ${selected+1} of ${variants.length}`;
       const currentLabel=item.expression===definingExpression?'Defining formula':'Alternative formula';
       name.textContent=currentLabel;summary.setAttribute('aria-label',currentLabel+' for '+label);
@@ -323,6 +326,15 @@ function comparisonHandoff(entries,snapshot){
     addFamily(engine,params){link([familySource(engine,params,location.href)]);return true;}
   };
 }
+function bindWorkspaceSelection(element,entry,view='find',start=0){
+  if(!root.querySelector('[data-sequence-workspace]'))return;
+  element.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button>0)return;
+    event.preventDefault();
+    const collection=entry.collection==='generalized'?'generalized':'interactive';
+    root.dispatchEvent(new CustomEvent('sequence:select',{detail:{collection,id:entry.id,record_id:'SINS-01:'+collection+':'+entry.id,...(entry.record_sha256?{record_sha256:entry.record_sha256}:{}),view,start}}));
+  });
+}
 const collectionLabels={atlas:'Curated sequences',recovered:'Research archive',formulas:'Formula families'};
 const keys=SEARCH_KEYS;
 let results=[],page=0,applied={},workbench,transfers,toggleSaved,saved=new Set(),searchShareGeneration=0;
@@ -348,17 +360,19 @@ function render(){
     const entry=hit.entry;
     if(entry.collection==='generalized'){
       const li=make('li'),heading=make('h3'),link=make('a',entry.title),formula=make('p',entry.formula),actions=make('div');
-      li.dataset.resultId=entry.id;li.className='sl-family-result';link.href=entry.url;heading.append(link);formula.className='sar-formula';actions.className='sp-actions';
+      li.dataset.resultId=entry.id;li.className='sl-family-result';link.href=entry.url;bindWorkspaceSelection(link,entry);heading.append(link);formula.className='sar-formula';actions.className='sp-actions';
       const identifier=make('p',entry.id),mode=make('span',entry.mode),domain=make('p'),sourceNote=make('p',entry.paper_title);
       identifier.className='sar-kicker';mode.className='sl-result-badge';sourceNote.className='sl-family-source';domain.append(make('strong','Parameters: '),document.createTextNode(entry.domain));
       const explore=make('a',entry.engine?'Explore parameters':entry.examples?.length?'Read construction and examples':'Read definition and source');explore.href=entry.url+(entry.engine?'#family-explorer':'#definition');
       const source=make('a','Defining source');source.href=entry.source;actions.append(explore,source);
+      if(root.querySelector('[data-sequence-workspace]')){const select=make('button','Select family'),formulas=make('button','Read formulas');select.type=formulas.type='button';bindWorkspaceSelection(select,entry);bindWorkspaceSelection(formulas,entry,'formulas');actions.prepend(select,formulas);}
       if(entry.record_ids.length){const members=make('a','Search '+entry.record_ids.length+' integer record'+(entry.record_ids.length===1?'':'s'));members.href='sequence-library.html?q='+encodeURIComponent('family:'+entry.id)+'#library-search';actions.append(members);}
       const overview=make('div');overview.className='sl-result-main';overview.append(identifier,heading,mode,sourceNote,domain,make('p',entry.note));
       li.append(overview,definitionPreview(formula,entry.title,expandFormulas),actions);$('results').append(li);continue;
     }
     const li=make('li'),label=make('p',entry.id+' / '+(collectionLabels[entry.collection]||'Sequence library'));label.className='sar-kicker';const heading=make('h3'),link=make('a',entry.title),overview=make('div');overview.className='sl-result-main';link.href=entry.url;heading.append(link);overview.append(label,heading,make('p',entry.kind+' · '+entry.formulas.length+' representation'+(entry.formulas.length===1?'':'s')+' · first index '+entry.offset));li.append(overview);
     li.dataset.resultId=entry.id;if(entry.triangle){const tableNote=make('p',`${entry.triangle.row_lengths.length} complete rows · row/column inspection · ${entry.terms.length} exact coefficients`);tableNote.className='sl-match-reason';overview.append(tableNote);}
+    bindWorkspaceSelection(link,entry,'find',hit.termMatch?.start||0);
     const expression=make('p',entry.formula);expression.className='sar-formula';li.append(definitionPreview(expression,entry.title,expandFormulas,entry.formulas,entry,hit.termMatch?.start||0));
     const start=hit.termMatch?Math.max(0,hit.termMatch.start-(hit.termMatch.length<8?1:0)):0,count=Math.min(Math.max(6,hit.termMatch?.length||0),8),values=entry.terms.slice(start,start+count),symbol=entry.index_symbol||'n';
     const excerpt=make('div'),caption=make('p',`${symbol} = ${entry.offset+start}–${entry.offset+start+values.length-1} · exact stored terms`),terms=make('div');excerpt.className='sl-term-preview';caption.className='sl-term-caption';terms.className='sl-term-values';terms.tabIndex=0;terms.setAttribute('role','region');terms.setAttribute('aria-label',`Exact term preview for ${entry.id}`);
@@ -366,24 +380,24 @@ function render(){
     if(hit.termMatch){const reason=make('p',hit.reason);reason.className='sl-match-reason';overview.append(reason);}
     const review=make('p',entry.status);review.className='sl-result-status';overview.append(review);
     if(entry.tags.includes('hypergeometric')){const badge=make('span','Hypergeometric representation');badge.className='sl-result-badge';overview.append(badge);}
-    const links=make('div'),plot=make('a','Plot and inspect'),formulas=make('a','Read formulas'),bookmark=make('button'),compare=make('button','Add to comparison');links.className='sp-actions';plot.href=entry.url+(entry.collection==='atlas'?'#analysis':'#plot');formulas.href=entry.url+(entry.collection==='recovered'?'#definition':'#formulas');bookmark.type=compare.type='button';bookmark.dataset.saveSequence=entry.id;bookmark.addEventListener('click',()=>toggleSaved(entry.id));compare.setAttribute('aria-label','Add '+entry.id+' to comparison');compare.addEventListener('click',()=>{if(workbench)workbench.addLocal(entry);else comparisonHandoff([],null).addLocal(entry);});links.append(plot,bookmark,compare);
+    const links=make('div'),plot=make('a','Plot and inspect'),formulas=make('a','Read formulas'),bookmark=make('button'),compare=make('button','Add to comparison');links.className='sp-actions';plot.href=entry.url+(entry.collection==='atlas'?'#analysis':'#plot');formulas.href=entry.url+(entry.collection==='recovered'?'#definition':'#formulas');bookmark.type=compare.type='button';bookmark.dataset.saveSequence=entry.id;bookmark.addEventListener('click',()=>toggleSaved(entry.id));compare.dataset.sequenceToolAction='comparison';compare.setAttribute('aria-label','Add '+entry.id+' to comparison');compare.addEventListener('click',()=>{if(workbench)workbench.addLocal(entry);else comparisonHandoff([],null).addLocal(entry);});links.append(plot,bookmark,compare);
+    if(root.querySelector('[data-sequence-workspace]')){const select=make('button','Select sequence');select.type='button';bindWorkspaceSelection(select,entry,'find',start);bindWorkspaceSelection(plot,entry,'find',start);bindWorkspaceSelection(formulas,entry,'formulas',start);links.prepend(select);links.append(formulas);}
     if(entry.calculator_url){
       const calculate=make('a','Calculate exact');
-      calculate.href=entry.calculator_url;
+      calculate.href=entry.calculator_url;calculate.dataset.sequenceToolAction='calculator';
       calculate.setAttribute('aria-label','Recalculate exact integer values for '+entry.id);
       links.append(calculate);
     }
     li.append(links);
     const more=make('details'),moreSummary=make('summary',entry.match_count?`More actions · ${entry.match_count.toLocaleString()} OEIS match${entry.match_count===1?'':'es'}`:'More actions'),secondary=make('div');
-    more.className='sl-result-more';more.open=results.length<=3;secondary.className='sp-actions';secondary.append(formulas);const network=make('a','Formula network');network.href='sequence-network.html?q='+encodeURIComponent(entry.id)+'#sequence-network';secondary.append(network);
+    more.className='sl-result-more';more.open=results.length<=3;secondary.className='sp-actions';if(!root.querySelector('[data-sequence-workspace]'))secondary.append(formulas);const network=make('a','Formula network');network.href='sequence-network.html?q='+encodeURIComponent(entry.id)+'#sequence-network';secondary.append(network);
     if(entry.closed_form_collection){
       const proof=make('a','Research definitions and proofs');
       proof.href='sequence-closed-forms.html#closed-theorems';
       secondary.append(proof);
     }
-    if(root.querySelector('[data-sequence-workspace]')){const select=make('button','Use in workspace');select.type='button';select.addEventListener('click',()=>root.dispatchEvent(new CustomEvent('sequence:select',{detail:{collection:'interactive',id:entry.id,record_id:'SINS-01:interactive:'+entry.id,record_sha256:entry.record_sha256}})));secondary.append(select);}
     more.append(moreSummary,secondary);li.append(more);
-    if(!entry.triangle&&entry.id!=='KOM084'){const transfer=make('button','Build a transfer');transfer.type='button';transfer.addEventListener('click',()=>{if(transfers)transfers.source(entry);else{const url=new URL('sequence-transfers.html',location.href);url.searchParams.set('tr-source',entry.id);url.hash='transfers';location.href=url.href;}});secondary.append(transfer);}
+    if(!entry.triangle&&entry.id!=='KOM084'){const transfer=make('button','Build a transfer');transfer.dataset.sequenceToolAction='finite';transfer.type='button';transfer.addEventListener('click',()=>{if(transfers)transfers.source(entry);else{const url=new URL('sequence-transfers.html',location.href);url.searchParams.set('tr-source',entry.id);url.hash='transfers';location.href=url.href;}});secondary.append(transfer);}
     const comparisons=make('details'),summary=make('summary',entry.oeis_checked===false?'OEIS bulk comparison pending':`OEIS comparisons (${entry.match_count.toLocaleString()} ${entry.match_count===1?'match':'matches'})`);comparisons.className='sl-matches';comparisons.append(summary);
     if(entry.oeis_checked===false){
       if(entry.source_claimed_oeis&&entry.oeis){
@@ -587,6 +601,26 @@ if(!legacyRoute)try{
         let detail=target.closest('details');while(detail){detail.open=true;detail=detail.parentElement?.closest('details');}
       }
       addEventListener('hashchange',revealWorkspaceTarget);revealWorkspaceTarget();
+      const networkDisclosure=root.querySelector('#uws-formula-network'),networkRoot=root.querySelector('[data-sequence-network]');
+      let networkPromise;
+      const loadNetwork=()=>networkPromise??=import('./sequence-network-ui.mjs').then(({mountSequenceNetwork})=>mountSequenceNetwork(networkRoot,{query:networkRoot.querySelector('#sn-query').value,kind:networkRoot.querySelector('#sn-filter').value})).catch(error=>{networkPromise=null;networkRoot.querySelector('#sn-status').textContent=error.message;throw error;});
+      async function openNetwork(query,kind='all',activate=true){
+        networkRoot.querySelector('#sn-query').value=query;networkRoot.querySelector('#sn-filter').value=kind;
+        if(activate){workspace.show('connections');networkDisclosure.open=true;}
+        if(!activate&&!networkDisclosure.open&&!networkPromise)return;
+        const network=await loadNetwork();network.search(networkRoot.querySelector('#sn-query').value,networkRoot.querySelector('#sn-filter').value);
+      }
+      networkDisclosure.addEventListener('toggle',()=>{if(networkDisclosure.open)loadNetwork().catch(()=>{});});
+      workspace.connect({network:{restore:openNetwork}});
+      root.addEventListener('click',event=>{
+        const a=event.target.closest('a[href]');if(!a||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button>0)return;
+        const url=new URL(a.href,location.href);if(url.origin!==location.origin)return;
+        if(url.pathname.endsWith('/sequence-network.html')||url.hash==='#sequence-network'&&url.searchParams.has('network')){
+          event.preventDefault();event.stopPropagation();openNetwork(url.searchParams.get('network')||url.searchParams.get('q')||'').catch(()=>{});
+        }
+      },true);
+      const networkState=workspace.snapshot();
+      if(location.hash.split('?')[0]==='#sequence-network'||networkState.panel==='connections'&&networkState.networkQuery)await openNetwork(networkState.networkQuery,networkState.networkKind);
       const {mountOverlapJourneys}=await import('./sequence-overlap-ui.mjs');mountOverlapJourneys(root);
       const {mountUnionTail}=await import('./sequence-union-tail-ui.mjs');mountUnionTail(root);
       const {mountBrowserConstructor}=await import('./sequence-constructor-ui.mjs');mountBrowserConstructor(root);
