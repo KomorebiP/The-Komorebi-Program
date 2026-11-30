@@ -1,0 +1,243 @@
+{
+  "schema": "SUT01-tail-operator-v1",
+  "record_id": "SUT01:tail:A000078:A135492:k3:d3:e8:v1",
+  "author": "Komorebi P.",
+  "scope": "eventual aligned local index m>=0; fixed endpoints over Q; finite correction is DATA",
+  "source_identity": "CONDITIONAL",
+  "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+  "index_scope": "Aligned local index; original offsets are metadata, not absolute-index shifts.",
+  "source": {
+    "id": "SINS:A000078",
+    "archive_id": 78,
+    "offset": 0,
+    "p": [
+      "0",
+      "0",
+      "0",
+      "1"
+    ],
+    "q": [
+      "1",
+      "-1",
+      "-1",
+      "-1",
+      "-1"
+    ]
+  },
+  "target": {
+    "id": "SINS:A135492",
+    "archive_id": 135492,
+    "offset": 0,
+    "p": [
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    "q": [
+      "1",
+      "-1",
+      "-1",
+      "-1",
+      "-1"
+    ]
+  },
+  "basis": {
+    "max_shift": 3,
+    "max_degree": 3,
+    "residual_degree": 8,
+    "nonzero_distinct_operator_columns": 64
+  },
+  "source_lanes": {
+    "denominator": [
+      "1",
+      "-15",
+      "17",
+      "-7",
+      "1"
+    ],
+    "numerators": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "2",
+        "-1"
+      ],
+      [
+        "0",
+        "4",
+        "-4",
+        "1"
+      ],
+      [
+        "1",
+        "-7",
+        "5",
+        "-1"
+      ]
+    ]
+  },
+  "target_lanes": {
+    "denominator": [
+      "1",
+      "-15",
+      "17",
+      "-7",
+      "1"
+    ],
+    "numerators": [
+      [
+        "1",
+        "1",
+        "-7",
+        "5",
+        "-1"
+      ],
+      [
+        "2"
+      ],
+      [
+        "4",
+        "-2"
+      ],
+      [
+        "8",
+        "-8",
+        "2"
+      ]
+    ]
+  },
+  "operators": [
+    [
+      {
+        "source_lane": 0,
+        "shift": 0,
+        "degree": 0,
+        "coefficient": "-8"
+      },
+      {
+        "source_lane": 0,
+        "shift": 1,
+        "degree": 0,
+        "coefficient": "40"
+      },
+      {
+        "source_lane": 0,
+        "shift": 2,
+        "degree": 0,
+        "coefficient": "-58"
+      },
+      {
+        "source_lane": 0,
+        "shift": 3,
+        "degree": 0,
+        "coefficient": "4"
+      }
+    ],
+    [
+      {
+        "source_lane": 0,
+        "shift": 1,
+        "degree": 0,
+        "coefficient": "2"
+      }
+    ],
+    [
+      {
+        "source_lane": 0,
+        "shift": 0,
+        "degree": 0,
+        "coefficient": "-2"
+      },
+      {
+        "source_lane": 0,
+        "shift": 1,
+        "degree": 0,
+        "coefficient": "4"
+      }
+    ],
+    [
+      {
+        "source_lane": 0,
+        "shift": 0,
+        "degree": 0,
+        "coefficient": "6"
+      },
+      {
+        "source_lane": 0,
+        "shift": 1,
+        "degree": 0,
+        "coefficient": "-26"
+      },
+      {
+        "source_lane": 0,
+        "shift": 2,
+        "degree": 0,
+        "coefficient": "30"
+      },
+      {
+        "source_lane": 0,
+        "shift": 3,
+        "degree": 0,
+        "coefficient": "-2"
+      }
+    ]
+  ],
+  "residuals": [
+    [
+      "-1"
+    ],
+    [
+      "0"
+    ],
+    [
+      "0"
+    ],
+    [
+      "0"
+    ]
+  ],
+  "boundary": {
+    "classification": "DATA; finite correction, not source-derived",
+    "lane_thresholds": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "lane_cutoff": 1,
+    "safe_local_cutoff": 4,
+    "minimal_local_cutoff": 1,
+    "values": [
+      [
+        "-1"
+      ],
+      [
+        "0"
+      ],
+      [
+        "0"
+      ],
+      [
+        "0"
+      ]
+    ],
+    "minimality": "Cutoffs are minimal for these printed residuals; no optimality over other operators is asserted."
+  },
+  "identity": "B_r - sum c*theta^d*S^k*A_j = E_r in Q(z); E_r is the printed polynomial residual.",
+  "interpretation": "The source-only operator is exact for lane m>=N. At earlier indices the printed DATA correction is required; it is not a source-only full-index construction.",
+  "description_bytes": {
+    "source": 100,
+    "target": 108,
+    "operator": 645,
+    "boundary": 329,
+    "other_payload": 1521,
+    "full_payload": 2703,
+    "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+    "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+  }
+}

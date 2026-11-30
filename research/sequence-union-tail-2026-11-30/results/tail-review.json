@@ -1,0 +1,468 @@
+{
+  "schema": "SUT01-tail-review-v1",
+  "record_id": "SUT01:tail-review:v1",
+  "author": "Komorebi P.",
+  "status": "PASS_WITH_STATED_SCOPE",
+  "created_utc": "2026-11-30T00:33:57.956704+00:00",
+  "review_type": "Local author self-review of implementation, proof and finite assertions; no external review and no formal verification.",
+  "inputs_sha256": {
+    "workspaces/continuation_11_union_tail/src/full_construct.py": "65016f01539f3d86d64113f0d6bf9f3f20ee68fca208f678c0ff18c1f433373a",
+    "workspaces/continuation_11_union_tail/src/full_checker.py": "d8c061c52f1725b351cd675e938d6f1b2e877e2c5b1c7a4d8f36fc2cfc27ed71",
+    "workspaces/continuation_11_union_tail/src/construct_tail.py": "de9e74b3fdc6b9ca5d354a519785bac5ed4c8867882977a1ff72b74bbdec6464",
+    "workspaces/continuation_11_union_tail/src/check_tail.py": "11247b76b02d9f8457e39a01baf69117ea806f63d872943b6bb62bac5428fc38",
+    "workspaces/continuation_11_union_tail/src/run_tail_pilot.py": "7f755249ce734fa5db7e858a4918ffac09e79ce301349761affa456437f7231a",
+    "workspaces/continuation_11_union_tail/tests/test_tail.py": "3202cb703224ef56b46b370c35fc1548a722476cf77738fbc403558a062ccaae",
+    "workspaces/continuation_11_union_tail/data/tail-pairs.json": "373a7b6cdf33d2293d0f40d247ce570253f2bd314a17d4925900ecb1d6ff87bc",
+    "workspaces/continuation_11_union_tail/PROOFS_TAIL.md": "1ae477178af43a634aa2fd350419a2544266f3476afcc57898e6b351c563341c",
+    "workspaces/continuation_11_union_tail/inputs/rational-models.jsonl.gz": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+    "workspaces/continuation_11_union_tail/inputs/lane-index.json": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7"
+  },
+  "software": {
+    "python": "3.12.14",
+    "sympy": "1.14.0"
+  },
+  "unit_tests": {
+    "command": "python -B -m unittest discover -s workspaces/continuation_11_union_tail/tests -p test_tail.py -v",
+    "returncode": 0,
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 1.7030000000086147,
+    "stdout": "",
+    "stderr": "test_independent_raw_recurrence_oracle_all_indices_in_range (test_tail.TailTests.test_independent_raw_recurrence_oracle_all_indices_in_range) ... ok\ntest_input_caps_and_syntax (test_tail.TailTests.test_input_caps_and_syntax) ... ok\ntest_nonreduced_cancellation_offsets_and_fractional_operator (test_tail.TailTests.test_nonreduced_cancellation_offsets_and_fractional_operator) ... ok\ntest_rejected_mutations_are_not_merely_cost_mismatches (test_tail.TailTests.test_rejected_mutations_are_not_merely_cost_mismatches) ... ok\ntest_repeated_poles_proper_source_improper_target (test_tail.TailTests.test_repeated_poles_proper_source_improper_target) ... ok\ntest_sealed_packet_output_guard (test_tail.TailTests.test_sealed_packet_output_guard) ... ok\ntest_unavailable_has_only_declared_bounded_meaning (test_tail.TailTests.test_unavailable_has_only_declared_bounded_meaning) ... ok\ntest_zero_and_finite_source_transients (test_tail.TailTests.test_zero_and_finite_source_transients) ... ok\ntest_zero_to_finite_sharp_degree_and_minimal_cutoffs (test_tail.TailTests.test_zero_to_finite_sharp_degree_and_minimal_cutoffs) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.449s\n\nOK\n"
+  },
+  "finite_assertions": {
+    "direct_raw_recurrence": {
+      "cases": 4,
+      "target_lanes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lane_index_m": [
+        0,
+        15
+      ],
+      "equalities": 256,
+      "source_indices_generated": [
+        0,
+        79
+      ],
+      "target_indices_checked": [
+        0,
+        63
+      ],
+      "source_only_or_corrected": "Every B[4m+r] minus printed source-only expression equals E_r[m]; E_r[m]=0 beyond its degree.",
+      "method": "Independent raw P/Q recurrence, not checker lane extraction/shift/theta.",
+      "cases_data": [
+        {
+          "source_p": [
+            0
+          ],
+          "source_q": [
+            1
+          ],
+          "target_p": [
+            1,
+            0,
+            0,
+            0,
+            3
+          ],
+          "target_q": [
+            1
+          ]
+        },
+        {
+          "source_p": [
+            0,
+            1
+          ],
+          "source_q": [
+            1,
+            0,
+            -1
+          ],
+          "target_p": [
+            2,
+            -2,
+            1
+          ],
+          "target_q": [
+            1,
+            -2,
+            1
+          ]
+        },
+        {
+          "source_p": [
+            2,
+            0,
+            0,
+            0,
+            -1
+          ],
+          "source_q": [
+            1,
+            -1
+          ],
+          "target_p": [
+            1
+          ],
+          "target_q": [
+            1,
+            -1
+          ]
+        },
+        {
+          "source_p": [
+            0,
+            2,
+            0,
+            -2
+          ],
+          "source_q": [
+            1,
+            0,
+            -2,
+            0,
+            1
+          ],
+          "target_p": [
+            2,
+            -1
+          ],
+          "target_q": [
+            1,
+            -1
+          ]
+        }
+      ]
+    },
+    "rejected_mutations": 15,
+    "mutation_note": "Each non-cost mutation recomputes byte costs before checking, so rejection does not merely detect stale serialization size.",
+    "sharp_cap_case": {
+      "source": "0",
+      "target": "x^32",
+      "residual_lane_zero": "z^8",
+      "lane_cutoff": 9,
+      "safe_local_cutoff": 36,
+      "minimal_local_cutoff": 33,
+      "raw_boundary_values_checked": 36
+    },
+    "selection_predicates_checked": 12,
+    "selection_validation": "Only frozen membership predicates were checked; this review did not execute archive synthesis."
+  },
+  "mathematical_audit": {
+    "SUT01_T03": "EXACT soundness under stated regular rational fixed-model assumptions: full lane extraction and exact Fraction residual cross-products prove the corrected identity at every m>=0; source-only equality follows eventually.",
+    "SUT01_T04": "EXACT printed-residual cutoff: N_r=deg(E_r)+1, deg(0)=-1; N=max N_r; safe original cutoff4N; minimal printed-residual original cutoff L=max(4deg(E_r)+r+1,0). No optimization over other operators.",
+    "SUT01_T05": "EXACT residual bound for input degree<=32: polynomial lanes have degree<=8; shift/theta preserve properness and do not increase polynomial-part degree. Any polynomial residual therefore has degree<=8. The zero->x^32 case attains eight.",
+    "source_bindings": "OEIS interpretations remain CONDITIONAL. Pilot uses a hash-checked model map; standalone checking explicitly reports archived_bindings=false.",
+    "boundary_verification": "Every displayed value in all four lane prefixes m=0..N-1 is independently recomputed from the raw endpoint recurrence.",
+    "costs": "Actual compact UTF-8 serialization is recomputed; source, target, operator, boundary and other_payload are disjoint and sum to full_payload. Boundary residuals and values are charged DATA.",
+    "sealed_output_guard": "Constructor CLI checks the manifest/output-root guard before model loading; within-root output is rejected for sealed packets. Checker writes standard output only."
+  },
+  "caps": {
+    "producer": {
+      "input_degree": 32,
+      "input_digits": 256,
+      "max_shift": 3,
+      "max_degree": 3,
+      "operator_columns": 64,
+      "residual_degree": 8,
+      "residual_columns": 9,
+      "identity_degree": 512
+    },
+    "checker": "Frozen Fraction kernel: input wires<=4096 characters; intermediate coefficient numerator/denominator bits<=32768; polynomial multiply len(a)+len(b)<=8194. Tail checker also enforces raw input degree32/digits256, <=64 terms/lane and residual degree<=8.",
+    "resource_interpretation": "Unavailable means only declared finite search failure/cap; checker cap failure is resource inconclusive. No complete nonmembership or wall-clock guarantee."
+  },
+  "archive_pilot": {
+    "executed_by_this_review": false,
+    "positive_label_pairs": 10,
+    "nonfinite_improper_targets": 6,
+    "finite_targets": 4,
+    "bounded_negative_controls": 2,
+    "orchestration": "Parent-owned bounded manifest runner; accepted pilot results are separate evidence.",
+    "documented_inner_command": "python -B workspaces/continuation_11_union_tail/src/run_tail_pilot.py --models workspaces/continuation_11_union_tail/inputs/rational-models.jsonl.gz --lane-index workspaces/continuation_11_union_tail/inputs/lane-index.json --pairs workspaces/continuation_11_union_tail/data/tail-pairs.json --output workspaces/continuation_11_union_tail/results/tail-pilot-v1.json",
+    "status": "PASS",
+    "manifest_path": "workspaces/continuation_11_union_tail/results/tail-pilot-v1/manifest.json",
+    "manifest_sha256": "5f6522ab73dea2a9a9e88051bec0ec805125abb65c81fe13142584df1d2dc79d",
+    "manifest_schema_version": 2,
+    "manifest_run_status": "completed",
+    "manifest_runtime_seconds": 18.094,
+    "timeout_seconds": 180.0,
+    "result_path": "workspaces/continuation_11_union_tail/results/tail-pilot-v1/table.json",
+    "result_sha256": "2ac2eb1863568733dde22aff855fe9653f47b795f18cbadfee5baef22ac831d4",
+    "producer_seconds": 16.28100000001723,
+    "input_hashes_before_after_and_current_match": true,
+    "result_and_log_output_hashes_match": true,
+    "positive_certificates_checked": 10,
+    "unavailable_controls": 2,
+    "exact_residual_identities": 40,
+    "exact_lane_extractions": 20,
+    "raw_boundary_values_checked": 52,
+    "distinct_positive_endpoint_labels": 16,
+    "certificate_recheck": {
+      "executed_by_this_review": true,
+      "method": "check_tail.verify on every saved constructed certificate with check_tail.read_models on the pinned archive; no resynthesis",
+      "certificates": 10,
+      "status": "PASS",
+      "seconds": 0.031000000017229468
+    },
+    "records": [
+      {
+        "record_id": "SUT01:tail:A000004:A000007:k3:d3:e8:v1",
+        "source": 4,
+        "target": 7,
+        "certificate_compact_sha256": "7babf8bc7576cc9446bf3f244fc20a5ee0f288fe1c4572a839c7adb89c06469f",
+        "exact_residual_identities": 4,
+        "exact_lane_extractions": 2,
+        "raw_boundary_values_checked": 4,
+        "lane_cutoff": 1,
+        "safe_local_cutoff": 4,
+        "minimal_local_cutoff": 1,
+        "archived_bindings": true,
+        "description_bytes": {
+          "source": 67,
+          "target": 67,
+          "operator": 13,
+          "boundary": 327,
+          "other_payload": 1405,
+          "full_payload": 1879,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "record_id": "SUT01:tail:A000004:A020821:k3:d3:e8:v1",
+        "source": 4,
+        "target": 20821,
+        "certificate_compact_sha256": "4889f994861ccd731a3811a3e0c21a0cbe23d77a7486cb6e73eefb5f45b29c2b",
+        "exact_residual_identities": 4,
+        "exact_lane_extractions": 2,
+        "raw_boundary_values_checked": 4,
+        "lane_cutoff": 1,
+        "safe_local_cutoff": 4,
+        "minimal_local_cutoff": 3,
+        "archived_bindings": true,
+        "description_bytes": {
+          "source": 67,
+          "target": 79,
+          "operator": 13,
+          "boundary": 327,
+          "other_payload": 1405,
+          "full_payload": 1891,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "record_id": "SUT01:tail:A000004:A021036:k3:d3:e8:v1",
+        "source": 4,
+        "target": 21036,
+        "certificate_compact_sha256": "0e04083614c5bccf4bfc2bff4eb017d0cc0a1a4c37876e4678d9e0c72c67efc9",
+        "exact_residual_identities": 4,
+        "exact_lane_extractions": 2,
+        "raw_boundary_values_checked": 8,
+        "lane_cutoff": 2,
+        "safe_local_cutoff": 8,
+        "minimal_local_cutoff": 5,
+        "archived_bindings": true,
+        "description_bytes": {
+          "source": 67,
+          "target": 87,
+          "operator": 13,
+          "boundary": 347,
+          "other_payload": 1409,
+          "full_payload": 1923,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "record_id": "SUT01:tail:A063524:A089012:k3:d3:e8:v1",
+        "source": 63524,
+        "target": 89012,
+        "certificate_compact_sha256": "a3b0feabf96745ac798c9fd5d3d3db22b803bf50a2dc83eaefb14ac58dd42ad0",
+        "exact_residual_identities": 4,
+        "exact_lane_extractions": 2,
+        "raw_boundary_values_checked": 12,
+        "lane_cutoff": 3,
+        "safe_local_cutoff": 12,
+        "minimal_local_cutoff": 11,
+        "archived_bindings": true,
+        "description_bytes": {
+          "source": 75,
+          "target": 111,
+          "operator": 125,
+          "boundary": 377,
+          "other_payload": 1423,
+          "full_payload": 2111,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "record_id": "SUT01:tail:A000035:A000338:k3:d3:e8:v1",
+        "source": 35,
+        "target": 338,
+        "certificate_compact_sha256": "18e5a5ec231605fff76ce3bd6674e1114667c76ea6545bfec632a471551f4283",
+        "exact_residual_identities": 4,
+        "exact_lane_extractions": 2,
+        "raw_boundary_values_checked": 4,
+        "lane_cutoff": 1,
+        "safe_local_cutoff": 4,
+        "minimal_local_cutoff": 1,
+        "archived_bindings": true,
+        "description_bytes": {
+          "source": 81,
+          "target": 96,
+          "operator": 706,
+          "boundary": 327,
+          "other_payload": 1471,
+          "full_payload": 2681,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "record_id": "SUT01:tail:A000035:A000655:k3:d3:e8:v1",
+        "source": 35,
+        "target": 655,
+        "certificate_compact_sha256": "8a3869c84ac131d4621e7034499a68ca7860692e419d1e8f4bc68d2864b62305",
+        "exact_residual_identities": 4,
+        "exact_lane_extractions": 2,
+        "raw_boundary_values_checked": 4,
+        "lane_cutoff": 1,
+        "safe_local_cutoff": 4,
+        "minimal_local_cutoff": 3,
+        "archived_bindings": true,
+        "description_bytes": {
+          "source": 81,
+          "target": 87,
+          "operator": 237,
+          "boundary": 331,
+          "other_payload": 1429,
+          "full_payload": 2165,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "record_id": "SUT01:tail:A000045:A006355:k3:d3:e8:v1",
+        "source": 45,
+        "target": 6355,
+        "certificate_compact_sha256": "ae8ea0c11cdbb2c6a0eb5a6e23c916e235c12ef0e0163372a1b9e5151ee6fecd",
+        "exact_residual_identities": 4,
+        "exact_lane_extractions": 2,
+        "raw_boundary_values_checked": 4,
+        "lane_cutoff": 1,
+        "safe_local_cutoff": 4,
+        "minimal_local_cutoff": 1,
+        "archived_bindings": true,
+        "description_bytes": {
+          "source": 82,
+          "target": 89,
+          "operator": 423,
+          "boundary": 329,
+          "other_payload": 1466,
+          "full_payload": 2389,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "record_id": "SUT01:tail:A000045:A054886:k3:d3:e8:v1",
+        "source": 45,
+        "target": 54886,
+        "certificate_compact_sha256": "ff471bd2be5c0dc10f4dbc56aebff58a33279eb6ddb09ba1f0a7b5bf8ccd0cc8",
+        "exact_residual_identities": 4,
+        "exact_lane_extractions": 2,
+        "raw_boundary_values_checked": 4,
+        "lane_cutoff": 1,
+        "safe_local_cutoff": 4,
+        "minimal_local_cutoff": 2,
+        "archived_bindings": true,
+        "description_bytes": {
+          "source": 82,
+          "target": 93,
+          "operator": 423,
+          "boundary": 331,
+          "other_payload": 1467,
+          "full_payload": 2396,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "record_id": "SUT01:tail:A000073:A135491:k3:d3:e8:v1",
+        "source": 73,
+        "target": 135491,
+        "certificate_compact_sha256": "19d7a5703b54ff62b4698a37c9dfe62bd5f33b9401f0e7ac20bc2ab428976f5d",
+        "exact_residual_identities": 4,
+        "exact_lane_extractions": 2,
+        "raw_boundary_values_checked": 4,
+        "lane_cutoff": 1,
+        "safe_local_cutoff": 4,
+        "minimal_local_cutoff": 1,
+        "archived_bindings": true,
+        "description_bytes": {
+          "source": 91,
+          "target": 99,
+          "operator": 534,
+          "boundary": 329,
+          "other_payload": 1493,
+          "full_payload": 2546,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      },
+      {
+        "record_id": "SUT01:tail:A000078:A135492:k3:d3:e8:v1",
+        "source": 78,
+        "target": 135492,
+        "certificate_compact_sha256": "19eb8299be796e6117d9130b167da0a6f459d9323053cdeebce81c1102581b8b",
+        "exact_residual_identities": 4,
+        "exact_lane_extractions": 2,
+        "raw_boundary_values_checked": 4,
+        "lane_cutoff": 1,
+        "safe_local_cutoff": 4,
+        "minimal_local_cutoff": 1,
+        "archived_bindings": true,
+        "description_bytes": {
+          "source": 100,
+          "target": 108,
+          "operator": 645,
+          "boundary": 329,
+          "other_payload": 1521,
+          "full_payload": 2703,
+          "encoding": "UTF-8 compact JSON; sorted keys; complete certificate includes this cost field",
+          "accounting": "Disjoint JSON value bytes: source + target + operator + boundary + other_payload = full_payload. Boundary includes residuals and boundary values. Do not add the total to its components."
+        }
+      }
+    ],
+    "actual_inner_command": "python -B workspaces/continuation_11_union_tail/src/run_tail_pilot.py --models workspaces/continuation_11_union_tail/inputs/rational-models.jsonl.gz --lane-index workspaces/continuation_11_union_tail/inputs/lane-index.json --pairs workspaces/continuation_11_union_tail/data/tail-pairs.json --output workspaces/continuation_11_union_tail/results/tail-pilot-v1/table.json",
+    "reviewed_result_artifacts": {
+      "workspaces/continuation_11_union_tail/results/tail-pilot-v1/manifest.json": "5f6522ab73dea2a9a9e88051bec0ec805125abb65c81fe13142584df1d2dc79d",
+      "workspaces/continuation_11_union_tail/results/tail-pilot-v1/table.json": "2ac2eb1863568733dde22aff855fe9653f47b795f18cbadfee5baef22ac831d4",
+      "workspaces/continuation_11_union_tail/results/tail-pilot-v1/stdout.txt": "2a077e7fbd5df2dcc24e72d54bdf421a8f1327be351083958883f2004e1ef94c",
+      "workspaces/continuation_11_union_tail/results/tail-pilot-v1/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "proofreading": {
+    "scope": "PROOFS_TAIL.md, complete new file",
+    "routine_edits": "Theorem labels aligned to root registry: T03 soundness, T04 cutoff, T05 residual bound.",
+    "mathematical_token_changes": "No equation, hypothesis or conclusion changed during final proofreading.",
+    "unresolved_issues": []
+  },
+  "limitations": [
+    "Finite design oracle is not an archive-wide construction census.",
+    "Nonzero residual correction is DATA, not a source-only full-index operator or free target information.",
+    "No universal recurrence-solution-space transfer, new admitted labels, historical novelty, integer realization, or optimal certificate/operator cost is established.",
+    "No external review, proof-assistant kernel check or arbitrary browser synthesis is claimed."
+  ],
+  "review_completed_utc": "2026-11-30T00:35:06.555349+00:00",
+  "verdict": "Implementation and finite assertions verified in the stated unit/pilot ranges; all-index tail soundness follows from the exact residual identity argument under stated fixed-model assumptions. Local author self-review only; no external or formal verification.",
+  "change_scope": "No code, frozen predecessor copy, input model/index or selected-pair data changed after the accepted archive run. Only this local review record was completed."
+}

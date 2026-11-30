@@ -1,0 +1,44 @@
+{
+  "claim_id": "SUT01:all-moduli-union",
+  "mathematics": {
+    "assertion_tested": "Exactly count union of all16 modular predicates and intersections with C/F/T on41013 labels; verify every M_m subset M_p for each prime p dividing m and the four-prime union reduction",
+    "coefficient_domain": "Exact finite incidence; Q and Z/m endpoint predicates",
+    "conventions": "Ordered nonself label pairs; distinct coincident labels retained; raw denominator unit guards and aligned local indices; C full inside T",
+    "inputs": [
+      "Pinned UWS-01 lane and modular incidence indexes"
+    ],
+    "bounds": {
+      "labels": 41013,
+      "moduli": 16,
+      "basis_primes": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "universe": 1682025156
+    },
+    "non_claims": [
+      "No sum of modular counts",
+      "No unique formula total",
+      "No simultaneous-modulus or exact-integer operator assertion",
+      "No new coverage labels; source identities CONDITIONAL"
+    ]
+  },
+  "execution_artifacts": [
+    "workspaces/continuation_11_union_tail/src/union.py",
+    "workspaces/continuation_11_union_tail/inputs/lane-index.json",
+    "workspaces/continuation_11_union_tail/inputs/modular-membership-index.json"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

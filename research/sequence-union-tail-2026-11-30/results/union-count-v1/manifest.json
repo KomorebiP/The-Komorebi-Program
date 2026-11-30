@@ -1,0 +1,138 @@
+{
+  "schema_version": 2,
+  "claim_id": "SUT01:all-moduli-union",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "<user>\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-B",
+    "<project>\\workspaces\\continuation_11_union_tail\\src\\union.py",
+    "--inputs",
+    "<project>\\workspaces\\continuation_11_union_tail\\inputs",
+    "--output",
+    "<project>\\workspaces\\continuation_11_union_tail\\results\\union-count-v1\\table.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.14"
+      }
+    ],
+    "hardware": "Windows-11-10.0.26300-SP0"
+  },
+  "mathematics": {
+    "assertion_tested": "Exactly count union of all16 modular predicates and intersections with C/F/T on41013 labels; verify every M_m subset M_p for each prime p dividing m and the four-prime union reduction",
+    "coefficient_domain": "Exact finite incidence; Q and Z/m endpoint predicates",
+    "conventions": "Ordered nonself label pairs; distinct coincident labels retained; raw denominator unit guards and aligned local indices; C full inside T",
+    "inputs": [
+      "Pinned UWS-01 lane and modular incidence indexes"
+    ],
+    "bounds": {
+      "labels": 41013,
+      "moduli": 16,
+      "basis_primes": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "universe": 1682025156
+    },
+    "non_claims": [
+      "No sum of modular counts",
+      "No unique formula total",
+      "No simultaneous-modulus or exact-integer operator assertion",
+      "No new coverage labels; source identities CONDITIONAL"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-30T00:23:17.790519+00:00",
+    "runtime_seconds": 10.719,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 180.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "workspaces/continuation_11_union_tail/src/union.py",
+    "workspaces/continuation_11_union_tail/inputs/lane-index.json",
+    "workspaces/continuation_11_union_tail/inputs/modular-membership-index.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "workspaces/continuation_11_union_tail/src/union.py",
+      "sha256": "a1f5098d8b0c48bf2468ca10ab558198fc4e8b59da1a09bdd28b4653e32b2153",
+      "sha256_after": "a1f5098d8b0c48bf2468ca10ab558198fc4e8b59da1a09bdd28b4653e32b2153"
+    },
+    {
+      "path": "workspaces/continuation_11_union_tail/inputs/lane-index.json",
+      "sha256": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7",
+      "sha256_after": "2469c06edbd5bc8a88607cb27e42690a32a70421cff51fd35933a380a5c4b2c7"
+    },
+    {
+      "path": "workspaces/continuation_11_union_tail/inputs/modular-membership-index.json",
+      "sha256": "698f95338382fef1c9f5682f9d3b2ba5f8478f8c66b083aca95051f79ce503d5",
+      "sha256_after": "698f95338382fef1c9f5682f9d3b2ba5f8478f8c66b083aca95051f79ce503d5"
+    }
+  ],
+  "output_directory": "workspaces/continuation_11_union_tail/results/union-count-v1",
+  "declared_results": [
+    "workspaces/continuation_11_union_tail/results/union-count-v1/table.json"
+  ],
+  "outputs": [
+    {
+      "path": "workspaces/continuation_11_union_tail/results/union-count-v1/stdout.txt",
+      "sha256": "5f90ce9c77a3d945856e2ba7f0b9cbff901de675a6d6697e39472079bbda3322",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_11_union_tail/results/union-count-v1/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "workspaces/continuation_11_union_tail/results/union-count-v1/table.json",
+      "sha256": "09b6e1138101a7316ca569aa211dada4d579f98765d910ee16182aafad6822e6",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}
