@@ -1,0 +1,23 @@
+{
+  "record_id": "SUT01:public-path-redactions:v1",
+  "files": [
+    {
+      "path": "results/tail-pilot-v1/manifest.json",
+      "local_original_sha256": "5f6522ab73dea2a9a9e88051bec0ec805125abb65c81fe13142584df1d2dc79d",
+      "public_sha256": "10127013911621fd9c41780334fa0d6612664518281e1041ce16441f382876e6",
+      "change": "Only machine-local path prefixes replaced by <project> or <user> in public receipts; original local receipt retained"
+    },
+    {
+      "path": "results/union-check-v1/manifest.json",
+      "local_original_sha256": "120479a14ff7b7e12115b611dade734b25d6be71735a3f5ff76ae8cb45e16299",
+      "public_sha256": "28a4c85535ecdc6e400e45ea6c69a9afc4acfdb9e9fb144643051eb1393b2e4d",
+      "change": "Only machine-local path prefixes replaced by <project> or <user> in public receipts; original local receipt retained"
+    },
+    {
+      "path": "results/union-count-v1/manifest.json",
+      "local_original_sha256": "74fb48a76abd4245b8066842dcfeac66b06e127d8f6ff12d4fd4e8d16572bfc8",
+      "public_sha256": "7dca3fccf3ab87d9c8877cce09947c4af825c2668ab58d3619050a207f2cd3ae",
+      "change": "Only machine-local path prefixes replaced by <project> or <user> in public receipts; original local receipt retained"
+    }
+  ]
+}

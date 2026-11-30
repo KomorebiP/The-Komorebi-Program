@@ -1,0 +1,1 @@
+{"status": "PASS", "positive_label_pairs": 10, "positive_certificates_checked": 10, "negative_control_label_pairs": 2, "bounded_unavailable_controls": 2, "seconds": 16.28100000001723}
