@@ -94,6 +94,7 @@ jobs:
           python -B tools/verify_sequence_quadratic_orders_bridge.py --output .sequence-checks/reports/quadratic-orders-bridge.json
           python -B -m unittest discover -s tools -p 'test_sequence_quadratic_orders.py' -v
           node --test tools/test_sequence_workspace_core.mjs tools/test_sequence_modular_transfer_core.mjs tools/test_sequence_four_lane_core.mjs
+          node --test tools/test_sequence_access_core.mjs tools/test_sequence_access_comparison.mjs
           node --test tools/test_sequence_hankel_orders.mjs 2>&1 | tee .sequence-checks/reports/interior-order-core.log
           python -B -m unittest discover -s tools -p 'test_sequence_families.py' -v 2>&1 | tee .sequence-checks/reports/family-tests.log
           python -B -m unittest discover -s tools -p 'test_sequence_library.py' -v
@@ -145,6 +146,7 @@ jobs:
           node tools/test_sequence_math_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/math-browser 2>&1 | tee .sequence-checks/reports/math-browser.log
           node tools/test_sequence_usability_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/usability-browser 2>&1 | tee .sequence-checks/reports/usability-browser.log
           node tools/test_sequence_workspace_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/workspace-browser 2>&1 | tee .sequence-checks/reports/workspace-browser.log
+          node tools/test_sequence_access_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/access-browser 2>&1 | tee .sequence-checks/reports/access-browser.log
           node tools/test_sequence_workspace_compat_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/workspace-compat-browser 2>&1 | tee .sequence-checks/reports/workspace-compat-browser.log
           node tools/test_sequence_overlap_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/overlap-browser 2>&1 | tee .sequence-checks/reports/overlap-browser.log
           node tools/test_sequence_union_tail_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/union-tail-browser 2>&1 | tee .sequence-checks/reports/union-tail-browser.log

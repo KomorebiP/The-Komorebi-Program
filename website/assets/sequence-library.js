@@ -15,6 +15,7 @@ import {STORAGE_KEY,readSaved,writeSaved,updateSaveButtons} from './sequence-atl
 import {familySearchEntries} from './sequence-library-membership.mjs';
 
 const root=document.querySelector('[data-library]'),$=id=>document.getElementById('sl-'+id),make=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
+root?.addEventListener('sequence:select',event=>{if(root.querySelector('[data-sequence-workspace]')&&!root.sequenceWorkspace)root.sequencePendingSelection=event.detail;});
 /** Deep links reveal optional panels without discarding static source content. */
 function revealLibraryTarget(){
   if(!location.hash||!root)return;
@@ -278,6 +279,7 @@ function definitionPreview(formula,label,expanded,recordedVariants=[],entry=null
 }
 
 function legacyDestination(){
+  if(root?.querySelector('[data-sequence-workspace]'))return null;
   const onSearch=root?.dataset.page==='search'||(root?.dataset.page==='workspace'&&!!root.querySelector('[data-sequence-workspace]')),onResearch=root?.dataset.page==='research';
   if(!onSearch&&!onResearch)return null;
   let hash='';try{hash=decodeURIComponent(location.hash.slice(1));}catch{}
@@ -576,18 +578,7 @@ if(!legacyRoute)try{
     if($('oeis-form'))setupReference(client);
     let workspace;
     if(root.querySelector('[data-sequence-workspace]')){
-      const {mountSequenceWorkspace}=await import('./sequence-workspace-ui.mjs');workspace=await mountSequenceWorkspace({root,entries,workbench,transfers,search});
-      const {mountOverlapJourneys}=await import('./sequence-overlap-ui.mjs');mountOverlapJourneys(root);
-      const {mountUnionTail}=await import('./sequence-union-tail-ui.mjs');mountUnionTail(root);
-      const {mountBrowserConstructor}=await import('./sequence-constructor-ui.mjs');mountBrowserConstructor(root);
-      const constructorElement=id=>root.querySelector('#'+id);
-      function saveConstructorPair(){
-        const saved=workspace.snapshot();
-        if(saved.source?.id!==constructorElement('sh-source').value||saved.target?.id!==constructorElement('sh-target').value||saved.grammar!==constructorElement('uws-grammar').value)constructorElement('sh-pair-form').requestSubmit();
-      }
-      constructorElement('sbc01-form')?.addEventListener('submit',saveConstructorPair);
-      const constructorCard=constructorElement('sbc01-constructor');
-      if(constructorCard)new MutationObserver(()=>{if(constructorCard.dataset.status==='verified')saveConstructorPair();}).observe(constructorCard,{attributes:true,attributeFilter:['data-status']});
+      const {mountSequenceWorkspace}=await import('./sequence-access-ui.mjs');workspace=await mountSequenceWorkspace({root,entries,workbench,transfers,search});
       function revealWorkspaceTarget(){
         let id;try{id=decodeURIComponent(location.hash.slice(1).split('?')[0]);}catch{return;}
         const target=document.getElementById(id);if(!target)return;
@@ -596,11 +587,24 @@ if(!legacyRoute)try{
         let detail=target.closest('details');while(detail){detail.open=true;detail=detail.parentElement?.closest('details');}
       }
       addEventListener('hashchange',revealWorkspaceTarget);revealWorkspaceTarget();
+      const {mountOverlapJourneys}=await import('./sequence-overlap-ui.mjs');mountOverlapJourneys(root);
+      const {mountUnionTail}=await import('./sequence-union-tail-ui.mjs');mountUnionTail(root);
+      const {mountBrowserConstructor}=await import('./sequence-constructor-ui.mjs');mountBrowserConstructor(root);
+      const constructorElement=id=>root.querySelector('#'+id);
+      function saveConstructorPair(){
+        if(workspace.syncPair){workspace.syncPair();return;}
+        const saved=workspace.snapshot();
+        if(saved.source?.id!==constructorElement('sh-source').value||saved.target?.id!==constructorElement('sh-target').value||saved.grammar!==constructorElement('uws-grammar').value)constructorElement('sh-pair-form').requestSubmit();
+      }
+      constructorElement('sbc01-form')?.addEventListener('submit',saveConstructorPair);
+      const constructorCard=constructorElement('sbc01-constructor');
+      if(constructorCard)new MutationObserver(()=>{if(constructorCard.dataset.status==='verified')saveConstructorPair();}).observe(constructorCard,{attributes:true,attributeFilter:['data-status']});
       if(transfers?.source){const original=transfers.source;transfers.source=(entry)=>{workspace.tool('finite');return original(entry);};}
-      for(const key of ['addLocal','addReference','addFamily','addCustom'])if(workbench?.[key]){const original=workbench[key];workbench[key]=(...args)=>{const result=original(...args);workspace.tool('comparison');return result;};}
+      for(const key of ['addLocal','addReference','addFamily','addCustom','addWindow'])if(workbench?.[key]){const original=workbench[key];workbench[key]=(...args)=>{const result=original(...args);workspace.tool('comparison');return result;};}
     }
     if(root.querySelector('#family-explorer-controls')||['research','workspace','connections','identify','modular'].includes(root.dataset.page)){
       const {mountStudio}=await import('./sequence-research-studio.mjs');const tools=mountStudio({root,entries,data:generalized,referenceClient:client,workbench:workbench||handoff,transfers,search,workspace});workspace?.connect(tools);
+      if(workspace)root.dataset.workspaceReady='true';
     }
   }
   // The central Search desk and focused Closed Forms page share one

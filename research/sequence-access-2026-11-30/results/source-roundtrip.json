@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "labels": 193545,
+  "literal_lines": 547653,
+  "shards": 41,
+  "database_sha256": "90a2d5253b0a4e7992675b3959fc1c7c7a4e8bec4f995facd94cb0487859a532",
+  "fixtures": {
+    "45": [
+      "0",
+      "4"
+    ],
+    "59095": [
+      "1",
+      null
+    ],
+    "202955": [
+      "666262452970848504",
+      "1"
+    ]
+  },
+  "evidence": "COMPUTATIONAL complete source projection comparison; not formula validity"
+}

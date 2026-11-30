@@ -260,6 +260,8 @@ def build(site,atlas):
     generalized=generalized_catalogue(entries)
     from sequence_workspace_data import build as workspace_data
     workspace_data(site)
+    from sequence_archive_text import build as archive_text, panel as archive_text_panel
+    archive_metadata=archive_text(site)
     from sequence_overlap import build as overlap_build,section as overlap_section
     overlap_table,overlap_archive=overlap_build(site)
     from sequence_union_tail import build as union_tail_build,section as union_tail_section
@@ -275,19 +277,22 @@ def build(site,atlas):
     scripts.append('sequence-linear-hankel.mjs')
     workspace_modules=['sequence-workspace-core.mjs','sequence-rational-core.mjs','sequence-modular-transfer-core.mjs','sequence-four-lane-core.mjs','sequence-connection-worker.mjs','sequence-workspace-ui.mjs']
     scripts+=workspace_modules
+    access_modules=['sequence-access-core.mjs','sequence-access-ui.mjs','sequence-archive-text-core.mjs','sequence-archive-text-worker.mjs','sequence-archive-text-ui.mjs']
+    scripts+=access_modules
     scripts+=['sequence-overlap-ui.mjs']
     scripts+=['sequence-union-tail-ui.mjs']
     scripts+=constructor_modules
-    workspace_version=hashlib.sha256(b''.join((site.root/'website/assets'/name).read_bytes() for name in workspace_modules)+(site.root/'research/sequence-workspace-2026-11-29/DATA_SHA256.json').read_bytes()).hexdigest()[:12]
+    workspace_version=hashlib.sha256(b''.join((site.root/'website/assets'/name).read_bytes() for name in workspace_modules+access_modules)+(site.root/'research/sequence-workspace-2026-11-29/DATA_SHA256.json').read_bytes()).hexdigest()[:12]
     constructor_version=hashlib.sha256(b''.join((site.root/'website/assets'/name).read_bytes() for name in constructor_modules)).hexdigest()[:12]
     for name in scripts:
         content=(site.root/'website/assets'/name).read_text(encoding='utf-8')
         content=content.replace('__OEIS_TERMS_SHA256__',snapshot['stripped_sha256']).replace('__OEIS_NAMES_SHA256__',snapshot['names_sha256'])
         for dep in scripts+['sequence-atlas-search.mjs','sequence-archive-core.mjs','sequence-archive-plot.mjs','sequence-atlas-core.mjs','sequence-atlas-saved.mjs','sequence-plot-options.mjs','sequence-library-data.json','sequence-generalized-data.json','sequence-oeis-meta.json']:
             path=site.output/'assets'/dep
-            if path.exists():content=content.replace("'./"+dep+"'","'./"+dep+'?v='+(workspace_version if dep in workspace_modules else constructor_version if dep in constructor_modules else hashlib.sha256(path.read_bytes()).hexdigest()[:12])+"'")
+            if path.exists():content=content.replace("'./"+dep+"'","'./"+dep+'?v='+(workspace_version if dep in workspace_modules+access_modules else constructor_version if dep in constructor_modules else hashlib.sha256(path.read_bytes()).hexdigest()[:12])+"'")
         site.write('assets/'+name,content)
     site.write('assets/sequence-library.css',(site.root/'website/assets/sequence-library.css').read_text(encoding='utf-8'))
+    site.write('assets/sequence-access.css',(site.root/'website/assets/sequence-access.css').read_text(encoding='utf-8'))
     site.write('assets/sequence-research.css',(site.root/'website/assets/sequence-research.css').read_text(encoding='utf-8'))
     site.write('assets/sequence-closed-forms.css',(site.root/'website/assets/sequence-closed-forms.css').read_text(encoding='utf-8'))
     site.write('assets/sequence-workspace.css',(site.root/'website/assets/sequence-workspace.css').read_text(encoding='utf-8'))
@@ -683,7 +688,7 @@ def build(site,atlas):
     from sequence_hub import overview, census, tools_and_sources
     from sequence_model_inspector import finder,inspector,assets
     from sequence_workspace import render as workspace
-    workspace_body=workspace(site,header=header,overview=overview(site.root,total,representations),finder=finder(),advanced=controls,census=census(site.root),inspector=inspector(),transfers=transfers,generalized=lambda keys: reference if keys==['reference'] else generalized_sections(only=keys),calculator=closed_calculator,sources=tools_and_sources(),about=about,research=research_hub+network_gateway)
+    workspace_body=workspace(site,header=header,overview=overview(site.root,total,representations),finder=finder(),advanced=controls,census=census(site.root),inspector=inspector(),transfers=transfers,generalized=lambda keys: reference if keys==['reference'] else generalized_sections(only=keys),calculator=closed_calculator,sources=tools_and_sources(),about=about,research=research_hub+network_gateway,archive_panel=archive_text_panel(archive_metadata))
     workspace_body=workspace_body.replace('<div data-sequence-workspace','<div id="sequence-research-desk" data-sequence-workspace',1)
     workspace_body=workspace_body.replace('<section class="uws-browse">',constructor_panel(site)+reuse_panel(site,reuse_results,reuse_archive)+'<section class="uws-browse">',1)
     overlap_css='assets/sequence-overlap.css?v='+hashlib.sha256((site.root/'website/assets/sequence-overlap.css').read_bytes()).hexdigest()[:12]

@@ -2,7 +2,7 @@
 import hashlib,html
 from sequence_hub import SECTIONS
 
-def render(site,*,header,overview,finder,advanced,census,inspector,transfers,generalized,calculator,sources,about,research):
+def render(site,*,header,overview,finder,advanced,census,inspector,transfers,generalized,calculator,sources,about,research,archive_panel=''):
     prefix='<section id="library-search">';assert advanced.startswith(prefix) and advanced.endswith('</section>')
     advanced=advanced[len(prefix):-len('</section>')]
     advanced=advanced.replace('<h2>Search interactive sequence and formula records</h2>','<h3>Exact terms and advanced filters</h3>',1)
@@ -10,10 +10,16 @@ def render(site,*,header,overview,finder,advanced,census,inspector,transfers,gen
     begin=finder.index('<p>');end=finder.index('</p>',begin)+4
     finder=finder[:begin]+'<p>Search identifiers, formulas and archived names across all five collections.</p>'+finder[end:]
     mode='<div class="uws-search-modes" role="group" aria-label="Search mode"><button type="button" id="uws-search-all" aria-pressed="true">All collections</button><button type="button" id="uws-search-advanced" aria-pressed="false">Exact terms &amp; advanced</button></div>'
+    mode=mode.replace('</div>','<button type="button" id="uws-search-archive" aria-pressed="false">Archived formula text</button></div>')
     find='<section id="library-search" class="uws-panel" data-uws-panel="find" aria-label="Find sequences">'+mode+'<div id="uws-all-search">'+finder+'</div><div id="uws-advanced-search">'+advanced+'</div></section>'
+    find=find.removesuffix('</section>')+archive_panel+'</section>'
     selection='''<section id="uws-selection" class="uws-selection" aria-label="Selected sequence"><div><span class="uws-eyebrow">Selected record</span><strong id="uws-selected-label">Choose a search result to begin</strong><p id="uws-selected-note">Keep one selection as you inspect, compare and explore connections.</p></div><div class="uws-actions"><button type="button" data-uws-action="inspect">Inspect</button><button type="button" data-uws-action="source">Use as source</button><button type="button" data-uws-action="target">Use as target</button><button type="button" data-uws-action="compare">Plot &amp; compare</button><button type="button" data-uws-action="identify">Identify terms</button></div><p id="uws-action-status" role="status" aria-live="polite"></p></section>'''
+    selection=selection.replace('<p id="uws-action-status"','<p id="uws-capabilities"></p><div class="uws-actions"><button type="button" data-uws-action="keep">Keep record</button><button type="button" data-uws-action="record">Download record JSON</button><button type="button" data-uws-action="permalink">Copy record link</button><button type="button" data-uws-action="sources">Sources &amp; downloads</button></div><p id="uws-action-status"')
+    selection+='<details class="uws-working-set"><summary>Working set · <span id="uws-record-count">0 / 12 records</span></summary><p>Keep records here as you explore. Selection links, workspace JSON and notebooks retain the set.</p><ol id="uws-records"></ol><button type="button" id="uws-save-notebook">Open notebook save &amp; export</button></details>'
     inspect='<div class="uws-panel" data-uws-panel="inspect">'+inspector+'''<section id="uws-selected" class="sequence-hub"><h2>Selected record and exact values</h2><div id="uws-selected-detail"><p>Select a record from any collection. Its exact model or stored terms will appear here.</p></div><form id="uws-window-form" hidden><div class="uws-window"><label for="uws-start">Local starting position<input id="uws-start" type="number" min="0" max="4096" value="0"></label><label for="uws-count">Values to inspect<input id="uws-count" type="number" min="1" max="64" value="24"></label><button>Update exact window</button></div></form><div id="uws-selected-values"></div></section></div>'''
     controls='''<section class="uws-connection-controls"><h2>Explore a connection</h2><p>Choose two archived models and a mathematical scope. The classifications represent the billion-scale families compactly; construct or check a certificate for a particular pair.</p><div class="uws-window"><label for="uws-grammar">Connection scope<select id="uws-grammar"><option value="causal">Causal rational multiplier</option><option value="full">Rational / four-lane union · full index</option><option value="tail">Rational / four-lane union · eventual tail</option><option value="modular">Causal congruence transfer</option></select></label><label for="uws-modulus">Modulus<select id="uws-modulus">'''+''.join('<option'+(' selected' if m==900 else '')+'>'+str(m)+'</option>' for m in (2,3,4,5,6,7,8,9,12,16,25,27,30,72,432,900))+'''</select></label></div><p id="uws-scope-summary" role="status">The causal rational subfamily contains 1,359,887,866 ordered nonself pairs.</p></section>'''
+    # Lead with the current record; retain the standalone lookup and its anchors.
+    inspect=inspect.replace(inspector,'',1).removesuffix('</div>')+'<details class="uws-model-lookup"><summary>Look up another archived P/Q model</summary>'+inspector+'</details></div>'
     # Preserve the census and its established pair form/selectors, but put its
     # long count tables behind one disclosure instead of before the action.
     begin=census.index('<details open><summary>Inspect the causal rational subfamily</summary>');end=census.index('</details>',begin)+len('</details>')
@@ -27,12 +33,16 @@ def render(site,*,header,overview,finder,advanced,census,inspector,transfers,gen
     lab='<section id="sequence-tools" class="uws-panel" data-uws-panel="tools"><h2>Tools for the selected sequence</h2>'+toolnav+toolpanels+'</section>'
     marker='<section class="sequence-hub" id="sequence-sources">';_,separator,sourcebody=sources.partition(marker);assert separator
     evidence='<div class="uws-panel" data-uws-panel="evidence">'+marker+sourcebody+about+research+'</div>'
+    from sequence_access import render_access
+    evidence=evidence.replace(marker,render_access()+marker,1)
     toolbar='''<details class="uws-workspace-options"><summary>Save, share or restore this workspace</summary><div class="uws-toolbar"><span id="uws-context-status" role="status" aria-live="polite">Links and selection JSON save the query, chosen record, window and connection scope. Use Tools → Save a notebook for all tool settings.</span><div><button type="button" id="uws-share">Copy selection &amp; scope link</button><button type="button" id="uws-export">Export selection JSON</button><label class="uws-import" for="uws-import">Import<input id="uws-import" type="file" accept="application/json,.json"></label></div><label id="uws-link-wrap" hidden for="uws-link">Copy this link<input id="uws-link" readonly></label></div></details>'''
     nav='<nav class="uws-tabs" data-sequence-hub-nav aria-label="Sequence workspace">'+''.join('<a href="#'+anchor+'" data-uws-tab="'+key+'">'+label+'</a>' for (key,label),(_,anchor) in zip([('find','Find'),('inspect','Inspect'),('connections','Connections'),('tools','Tools & notebooks'),('evidence','Proofs & sources')],SECTIONS))+'</nav>'
+    nav=nav.replace('Proofs & sources','Sources &amp; downloads')
     # The hero has one navigation bar. The shared navigation on all other pages
     # continues to point at the same preserved anchors.
     start=header.find('<nav class="sequence-hub-nav"');stop=header.find('</nav>',start)
     if start>=0:header=header[:start]+header[stop+6:]
     header=header.replace('Explore sequences, formulas, transfers and congruences. Search interactive records, inspect the research census, and follow the proofs.','Find a sequence, inspect its formulas, and explore exact connections from one workspace.')
     css='assets/sequence-workspace.css';asset='<link rel="stylesheet" href="'+css+'?v='+hashlib.sha256((site.root/'website'/css).read_bytes()).hexdigest()[:12]+'">'
+    access_css='assets/sequence-access.css';asset+='<link rel="stylesheet" href="'+access_css+'?v='+hashlib.sha256((site.root/'website'/access_css).read_bytes()).hexdigest()[:12]+'">'
     return asset+'<div data-sequence-workspace class="uws-root">'+header+'<details class="uws-overview"><summary>Research scope: 1.419 billion full-index pairs · 984 million modulo 900</summary>'+overview+'</details>'+nav+toolbar+selection+find+inspect+connections+lab+evidence+'</div>'

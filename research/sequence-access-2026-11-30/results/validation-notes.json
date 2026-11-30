@@ -1,0 +1,16 @@
+{
+  "record_id": "SUI-01:validation-notes",
+  "access_unit_tests": 17,
+  "retained_math_core_tests": 25,
+  "sympy_reference_pair_decisions": 4608,
+  "master_manifest_members": 312,
+  "reader_delivery_tests": 12,
+  "preserved_failures": [
+    "Initial archive v1 unsafe offset projection; accepted v2 repeated all source comparisons.",
+    "Initial source-map archive anchor failed because the site scroll helper used pushState without hashchange; explicit workspace task-link handling added and journey test passes.",
+    "Constructor bridge assumed snapshot omitted drafts; replaced with explicit syncPair classification synchronization.",
+    "Deep source tests updated to inspect in the main workspace and use explicit complete-source links.",
+    "Windows Python alias initially blocked retained SymPy check; rerun with pinned PYTHON passed25/25.",
+    "Existing Windows URL.pathname checker test defect reproduced; portable standalone checker accepts exact certificate and rejects altered integers."
+  ]
+}

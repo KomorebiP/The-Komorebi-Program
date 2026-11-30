@@ -1,0 +1,11 @@
+{
+  "record_id": "SUI-01:rejected-v1-numeric-offset",
+  "evidence": "FAILED browser numeric projection",
+  "id": "A202955",
+  "exact_offset": "666262452970848504",
+  "rounded_javascript_value": "666262452970848512",
+  "failed_manifest_sha256": "bb725f1a077b54a90758e3e45f6a6923435e139e53fd744efdedee3a100f90ce",
+  "retained_local_path": "data/archive",
+  "accepted_path": "data/archive-v2",
+  "fix": "Canonical decimal strings or null, schema v2. Full database source comparison repeated."
+}
