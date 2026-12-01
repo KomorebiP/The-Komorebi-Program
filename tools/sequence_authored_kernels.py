@@ -181,7 +181,9 @@ def authored_kernel_catalogue():
         item['formulas'].extend(additional_forms(number))
         from sequence_authored_reading import explicit_forms, reading_relations
         item['formulas'].extend(explicit_forms(number))
-        relations=[r for r in declared_relations()+reading_relations() if r['target_id']==item['id']]
+        from sequence_authored_shifted import shifted_forms, shifted_relations
+        item['formulas'].extend(shifted_forms(number))
+        relations=[r for r in declared_relations()+reading_relations()+shifted_relations() if r['target_id']==item['id']]
         if relations:item['library_relations']=relations
         result.append(item)
     assert len(result) == 25

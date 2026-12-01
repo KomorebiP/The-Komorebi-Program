@@ -48,7 +48,7 @@ class GeneralizedFamiliesTests(unittest.TestCase):
         data = family_catalogue(entries)
         self.assertEqual(entries,before)
         ids = {e['id'] for e in entries}
-        self.assertEqual(len(data['relations']), 1251)
+        self.assertEqual(len(data['relations']), 1254)
         from sequence_authored_reading import reading_relations
         self.assertEqual({e['key'] for e in data['relations'] if e['key'].startswith('SFA-05:')},
                          {e['key'] for e in reading_relations()})
