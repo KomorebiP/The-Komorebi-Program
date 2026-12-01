@@ -4,7 +4,7 @@ const base=process.argv[2]||'http://127.0.0.1:8861/',out=process.argv[3]||'acces
 (async()=>{fs.mkdirSync(out,{recursive:true});const b=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'msedge'}:{})}),checks=[],errors=[];let p;
 const newPage=async options=>{const page=await b.newPage(options);page.on('pageerror',e=>errors.push(e.message));return page;};
 const ready=async page=>{await page.locator('[data-workspace-ready=true]').waitFor();await page.check('#uws-tools-toggle');};
-const selected=async(page,id)=>{await page.waitForFunction(id=>document.querySelector('#uws-selected-label').textContent.includes(id)&&!document.querySelector('#uws-selected-label').textContent.includes('Loading'),id);};
+const selected=async(page,id)=>{await page.waitForFunction(id=>document.querySelector('#uws-selected-label').textContent.includes(id)&&!document.querySelector('#uws-selected-label').textContent.includes('Loading')&&document.querySelector('[data-library]').dataset.recordReaderReady==='true',id);};
 const find=async(page,id)=>{await page.locator('[data-uws-tab=find]').click();await page.locator('#uws-search-all').click();await page.fill('#sh-find-query',id);await page.locator('#sh-find-form button').first().click();await page.locator('[data-record-id="SINS-01:rational:'+id+'"]').waitFor();await page.locator('[data-record-id="SINS-01:rational:'+id+'"] a').click();};
 const archive=async(page,id)=>{await page.locator('[data-uws-tab=formulas]').click();await page.fill('#af-query',id);await page.locator('#af-form button').first().click();await page.waitForFunction(()=>document.querySelector('#af-status').textContent.startsWith('Complete:'));await page.locator('#af-results button').first().click();await selected(page,id);};
 try{
