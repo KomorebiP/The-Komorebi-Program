@@ -316,5 +316,67 @@
     "diagnostics": [
       []
     ]
+  },
+  {
+    "id": "SFA-04:complete-conditional",
+    "lines": [
+      {
+        "line": 1,
+        "body": "If n is prime then a(n)=2."
+      },
+      {
+        "line": 2,
+        "body": "b(n)=n+1."
+      }
+    ],
+    "groups": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "roles": [
+      "condition",
+      "expression"
+    ],
+    "diagnostics": [
+      [],
+      []
+    ]
+  },
+  {
+    "id": "SFA-04:attributed-condition",
+    "lines": [
+      {
+        "line": 1,
+        "body": "With signs: a(n)=(-1)^n. - _Example_, Jan 01 2000"
+      },
+      {
+        "line": 2,
+        "body": "b(n)=n+1."
+      }
+    ],
+    "groups": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "roles": [
+      "condition",
+      "expression"
+    ],
+    "diagnostics": [
+      [],
+      []
+    ]
   }
 ]
