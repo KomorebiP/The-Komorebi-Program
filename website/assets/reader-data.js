@@ -6,7 +6,7 @@
   const nativeFetch = globalThis.fetch.bind(globalThis);
   let manifestPromise, fallbackPromise;
   const searchIndex = /^search\/[0-9a-f]{40}\/(?:metadata|terms|postings\/[0-9]+)\.json$/;
-  const selected = path => searchIndex.test(path) || /^(?:notation\/(?:data|reader)\/[a-z0-9-]+\.json|notation\/(?:index|search)\.json|side-reader-index\.json|downloads\/selection\.json|search-index\.json|assets\/sequence-(?:library-data|generalized-data|formulas)\.json|sequence-models\/(?:discovery|data\/[0-9]{2})\.json|sequence-workspace\/(?:lane-index|modular-membership-index)\.json)$/.test(path);
+  const selected = path => searchIndex.test(path) || /^(?:notation\/(?:data|reader)\/[a-z0-9-]+\.json|notation\/(?:index|search)\.json|side-reader-index\.json|downloads\/selection\.json|search-index\.json|assets\/sequence-(?:library-data|generalized-data|formulas|contextual-formulas)\.json|sequence-models\/(?:discovery|data\/[0-9]{2})\.json|sequence-workspace\/(?:lane-index|modular-membership-index)\.json)$/.test(path);
   function manifest() {
     manifestPromise ||= nativeFetch(new URL('delivery.json', base), {cache: 'no-cache'}).then(async response => {
       if (!response.ok) throw new Error('Reader download record unavailable');

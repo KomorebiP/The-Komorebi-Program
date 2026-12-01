@@ -26,7 +26,7 @@ class DeliveryTests(unittest.TestCase):
                  'notation/search.json': data, 'search-index.json': data, 'side-reader-index.json': data,
                  'sequence-models/data/00.json': data, 'sequence-models/discovery.json': data,
                  'assets/sequence-library-data.json': data, 'assets/sequence-generalized-data.json': data,
-                 'assets/sequence-formulas.json': data, 'assets/sequence-formula-source.zip': b'exact sequence source archive',
+                 'assets/sequence-formulas.json': data, 'assets/sequence-contextual-formulas.json': data, 'assets/sequence-formula-source.zip': b'exact sequence source archive',
                  'downloads/komorebi-sequence-inspector-sins01.zip': b'exact model audit archive',
                  'downloads/komorebi-quadratic-source-coverage-kce03.zip': b'exact quadratic audit archive',
                  'downloads/komorebi-source-parser-audit-kpa01.zip': b'exact independent parser audit archive',
