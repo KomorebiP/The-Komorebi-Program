@@ -15,6 +15,7 @@ import re
 from pathlib import Path
 
 from oeis_formula_database import connect, fingerprint, verify_formula
+from sequence_formula_blocks import PARSER_PROFILE, formula_blocks, normalization_source
 
 # Reject text that looks like prose, definitions, compound formulae, or code.
 ASSIGNMENT = re.compile(r'(?<![A-Za-z0-9_])a\s*\(\s*n\s*\)\s*=\s*', re.I)
@@ -92,13 +93,21 @@ def extract_simple_terms(text):
     truncating a more complicated formula into a plausible false one.
     """
     found = []
+    # Strip only an exact terminal citation. Inspect conditions before any
+    # sentence truncation, including conditions preceding the assignment.
+    text=re.sub(r'\s+-\s+_[^\n]+?_,\s+[A-Z][a-z]{2}\s+\d{1,2}\s+\d{4}[.;]?\s*$','',text)
+    guard=re.compile(r'\b(?:for|if|when|where|with|provided|assuming|unless)\b',re.I)
     for assignment in ASSIGNMENT.finditer(text):
         tail = text[assignment.end():].strip()
-        # Do not silently erase an explicitly conditional trailing clause.
-        if re.search(r';\s*(?:for|if|when|where)\b', tail, flags=re.I):
+        prefix=text[:assignment.start()]
+        if guard.search(tail) or guard.search(prefix) or re.search(r'\ba\(\s*-?\d+\s*\)\s*=',tail):
             continue
-        # A . is an OEIS sentence delimiter only if followed by whitespace/end.
-        tail = re.split(r'\.(?=\s|$)|;\s|\s+-\s+_', tail, maxsplit=1)[0].strip()
+        # Only discard empty punctuation or the explicitly recognized pointer.
+        # Unknown prose might contain an exceptional index or domain constraint.
+        pieces=re.split(r'\.(?=\s|$)|;\s|\s+-\s+_',tail,maxsplit=1)
+        if len(pieces)>1 and pieces[1].strip() not in ('','See related terms.'):
+            continue
+        tail=pieces[0].strip()
         # Avoid accidentally accepting a prefix of a conditional formula or one
         # with a comma outside any supported function call.
         for trailer in (' for ', ' if ', ' where ', ' when ', ' with ', ' = ', ' ~ ', ' approximately '):
@@ -123,36 +132,54 @@ def normalize_oeis(db, limit=None, min_terms=12, max_terms=24, batch_size=500):
     """
     if not 1 <= min_terms <= max_terms <= 100:
         raise ValueError('require 1 <= min_terms <= max_terms <= 100')
-    rows = db.execute('SELECT oeis_id,name,offset FROM sequences ORDER BY oeis_id')
+    rows = db.execute('SELECT oeis_id,name,offset,source_sha256 FROM sequences ORDER BY oeis_id')
     counts = {'sequences_scanned': 0, 'formula_lines_scanned': 0,
               'parsed_candidates': 0, 'finite_checked': 0,
               'insufficient_terms': 0, 'rejected': 0, 'negative_offset_skipped': 0,
-              'source_blocks_scanned':0,'contextual_blocks_retained':0}
-    for sid, name, offset in rows:
+              'source_blocks_scanned':0,'contextual_blocks_retained':0,
+              'stale_source_blocks':0,'legacy_formula_lines_retained':0}
+    for sid, name, offset, source_sha in rows:
         if limit is not None and counts['sequences_scanned'] >= limit:
             break
         counts['sequences_scanned'] += 1
         if offset < 0:
             counts['negative_offset_skipped'] += 1
             continue
-        # Changed formulas are regenerated with content-addressed IDs.
+        blocks=db.execute('SELECT block_id,source_sha256,first_line,last_line,expression,lines_json,structure_json FROM source_formula_blocks WHERE oeis_id=? ORDER BY first_line',(sid,)).fetchall()
+        validated=[];physical=[]
+        for bid,sha,first,last,expression,lines_json,structure_json in blocks:
+            try:
+                lines=json.loads(lines_json);structure=json.loads(structure_json)
+                formula_blocks(lines)  # Validate physical order and line types.
+                if sha!=source_sha or bid!='SRD-02:source-block:'+fingerprint(sid,sha,lines) or not lines or expression!='\n'.join(l['body'] for l in lines) or (first,last)!=(lines[0]['line'],lines[-1]['line']):raise ValueError('mismatch')
+                physical.extend(lines);validated.append((bid,lines,structure))
+            except (ValueError,TypeError,KeyError,AttributeError) as exc:
+                raise ValueError('Source block provenance/content mismatch; re-ingest original source bytes') from exc
+        regrouped=formula_blocks(physical)
+        fresh=all(structure.get('profile')==PARSER_PROFILE for _,_,structure in validated)
+        if fresh and blocks and (len(regrouped)!=len(validated) or any(b['lines']!=lines or any(b[k]!=structure.get(k) for k in ['reason','closed','profile','diagnostics']) for b,(_,lines,structure) in zip(regrouped,validated))):
+            raise ValueError('Source block structure mismatch; re-ingest original source bytes')
+        # Validation precedes mutation. Old-profile candidates must be rebuilt
+        # from original source bytes; never invent missing historical context.
         db.execute("DELETE FROM formulas WHERE oeis_id=? AND origin='oeis_normalized'", (sid,))
-        blocks=db.execute('SELECT block_id,first_line,expression,lines_json,structure_json FROM source_formula_blocks WHERE oeis_id=? ORDER BY first_line',(sid,)).fetchall()
         raws=[('N',-1,name,None)]
         if blocks:
-            for block_id,first,expression,lines_json,structure_json in blocks:
+            for index,(block_id,lines,structure) in enumerate(validated):
                 counts['source_blocks_scanned']+=1
                 # Multi-line contexts need a quantified-domain compiler. Keep
                 # them searchable; only direct continued assignments enter the
                 # existing elementary finite-window evaluator.
-                lines=json.loads(lines_json)
-                if len(lines)>1 and (json.loads(structure_json)['reason']=='explicit OEIS block' or not ASSIGNMENT.match(expression.strip())):
+                if not fresh:
+                    counts['stale_source_blocks']+=1
+                    continue
+                block=regrouped[index]
+                expression=normalization_source(block)
+                if expression is None:
                     counts['contextual_blocks_retained']+=1
                     continue
-                raws.append(('F',first,' '.join(expression.split()),block_id))
+                raws.append(('F',block['first'],expression,block_id))
         else:
-            raws += [(field,ordinal,expression,None) for field,ordinal,expression in db.execute("""SELECT field,ordinal,expression
-                FROM formulas WHERE oeis_id=? AND origin='oeis_formula' ORDER BY ordinal""",(sid,))]
+            counts['legacy_formula_lines_retained']+=db.execute("SELECT count(*) FROM formulas WHERE oeis_id=? AND origin='oeis_formula'",(sid,)).fetchone()[0]
         seen = {}
         for field, ordinal, line, block_id in raws:
             counts['formula_lines_scanned'] += 1
