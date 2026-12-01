@@ -1,0 +1,17 @@
+{
+  "record_id": "SFA-03:predecessor-records",
+  "base_revision": "a6614ca95db8dbfc62a2ed056dc8091f0c1e4e7b",
+  "records": 2358,
+  "sha256": "33019bbeb81b7054e1cab5591bb2dae60d39c3967b7e272c6feb7312d96f787b",
+  "source": "SFA-02 retained delivery projected to the maintained keys of each record",
+  "allowed_delivery_enrichment_fields": [
+    "matches",
+    "oeis_prefix_note",
+    "match_count",
+    "record_sha256",
+    "oeis_snapshot",
+    "oeis_checked",
+    "source_degrees"
+  ],
+  "delivery_sha256": "f14a3203222ed875d45c89e497d6b5bb4b39123ebeaf9712c21b6c80f1a8b77f"
+}

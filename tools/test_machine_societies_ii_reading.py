@@ -14,6 +14,7 @@ from build_reader_site import Site
 from check_reader_site import Page, check_readable_chapter
 from machine_societies_ii_reading import BOOK, CHAPTERS, ROOT, MAIN, WORK, source_specs
 from reader_documents import ReadingDocuments, source_lines
+from reading_navigation import verify as verify_navigation
 
 REPOSITORY = Path(__file__).resolve().parents[1]
 
@@ -58,6 +59,8 @@ class MachineSocietiesIIReadingTests(TestCase):
             documents = dict(files=list(reader.records.values()), images=list(reader.images.values()))
             self.assertEqual(check_readable_chapter(output, documents, pages), 2083)
             self.assertEqual(len(CHAPTERS), 79)
+            self.assertEqual(verify_navigation(output, pages, documents),
+                             dict(editions=1, reading_pages=80, navigation_controls=160))
             book = reader.readable_books[WORK]
             chapters = [chapter for _, _, chapter in book["chapters"]]
             self.assertEqual(sum(len(c.proof_pairs) for c in chapters), 49)

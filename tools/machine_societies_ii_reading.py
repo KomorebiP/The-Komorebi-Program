@@ -19,7 +19,7 @@ BOOK = dict(
     base=BASE, main=MAIN, macro_source=LAYOUT, bib=BIB, custom_reader="machine_societies_ii",
     chapters=CHAPTERS, index=PREFIX + "index.html", bib_page=PREFIX + "references.html",
     contents_groups=DATA["groups"], main_chapters=60, number_floats=True, show_figure_numbers=True,
-    statement_navigation=True, reader_controls=True, inline_bibliography=True,
+    statement_navigation=True, reader_controls=True, inline_bibliography=True, footer_index_only=True,
     required_macros=["R", "N", "E", "ind", "A", "F", "C", "K", "I", "Policy"],
     figure_receipts="assets/figures/machine-societies-ii/figures.json",
     reading_introduction="Read the audited monograph by Komorebi P. The edition includes 60 main sections, 14 appendices, all 49 propositions and written proofs, and four figures.",
