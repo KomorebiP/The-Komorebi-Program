@@ -211,9 +211,20 @@ export function formatNetworkMath(edge) {
   }
   if(edge?.kind==='riordan'){
     const m=RIORDAN.exec(raw);
-    return {plain:'Riordan transform of the source ordinary generating function',
-      tex:null,parameters:m?[['c',m[1]],['s',m[2]],['r',m[3]],['t',m[4]]]:[],
-      help:'The archive records Riordan parameters and a conditional generating-function transfer. It does not provide a display-ready full OGF equation here.'};
+    if(!m||!/^A\d{6}$/.test(edge.target)||edge.inputs?.length!==1||!/^A\d{6}$/.test(edge.inputs[0]))return {plain:raw,tex:null,parameters:[],help:'Unsupported transformation specification.'};
+    const [c,s,r,t]=m.slice(1).map(Number);
+    if(![c,s,r,t].every(Number.isSafeInteger)||s<0||r<1||t<1)return {plain:raw,tex:null,parameters:[],help:'Unsupported transformation domain.'};
+    const base=c===0?'1':c===1?'1-x':c===-1?'1+x':'1'+(c<0?'+':'-')+Math.abs(c)+'x';
+    const power=(v,n)=>'('+v+')'+(n===1?'':'^'+n);
+    const txPower=(v,n)=>n===1?v:'\\left('+v+'\\right)^{'+n+'}';
+    const sub=c===0?(r===1?'x':'x^'+r):(r===1?'x':'x^'+r)+'/'+power(base,t);
+    const txSub=c===0?(r===1?'x':'x^{'+r+'}'):'\\frac{'+(r===1?'x':'x^{'+r+'}')+'}{'+txPower(base,t)+'}';
+    const weight=s===0||c===0?'':'1/'+power(base,s)+' × ';
+    return {plain:'G_'+edge.target+'(x) = '+weight+'G_'+edge.inputs[0]+'('+sub+')',
+      tex:'G_{\\mathrm{'+edge.target+'}}(x)='+(s===0||c===0?'':'\\frac{1}{'+txPower(base,s)+'}')+'G_{\\mathrm{'+edge.inputs[0]+'}}\\!\\left('+txSub+'\\right)',
+      parameters:[['c',m[1]],['s',m[2]],['r',m[3]],['t',m[4]]],
+      definition:{plain:'G_ID(x) = sum(n>=0) a_ID(offset_ID+n) x^n',tex:'G_{\\mathrm{ID}}(x)=\\sum_{n\\geq0}a_{\\mathrm{ID}}(o_{\\mathrm{ID}}+n)x^n'},
+      help:'Each generating function starts at its recorded offset. This is the exact formal operator (1-cx)^(-s) A(x^r/(1-cx)^t) from SPARSE_AND_RIORDAN_V14, section 4. The source generating-function identifications remain premises; term agreement alone is not a proof.'};
   }
   return {plain:raw,tex:null,parameters:[],help:'Archived expression.'};
 }
