@@ -205,6 +205,12 @@ def discovery_section(entries):
         '<p class="sa-note">Inspired by the <a href="https://oeis.org/wiki/Sequence_transforms">OEIS transform toolbox</a>. Matches are finite suggestions, not sequence identities or evidence of novelty. This tool searches '+str(len(entries))+' local entries; <a id="sa-discovery-oeis" href="https://oeis.org/">open OEIS</a> for a broader search. Pasted terms stay in this browser unless you copy or open a link containing them.</p></section>')
 
 
+def record_export(entry,snapshot=None):
+    """Keep every displayed representation in the downloadable base record."""
+    public_base='https://komorebip.github.io/The-Komorebi-Program/'
+    return dict(entry,formulas=formula_variants(entry),public_url=public_base+'sequences/'+entry['id']+'.html',source_url=entry['source'] if entry['source'].startswith('https:') else public_base+entry['source'],oeis_reference=dict(license='CC-BY-SA-4.0',attribution='The Online Encyclopedia of Integer Sequences, OEIS Foundation Inc.',source='https://oeis.org/',snapshot_retrieved_at=snapshot['retrieved_at'] if snapshot else None))
+
+
 def build(site):
     entries = catalogue()
     graph = connection_graph(entries)
@@ -322,7 +328,7 @@ def build(site):
         site.write('sequences/'+identifier+'.csv', csv)
         site.write('sequences/'+identifier+'.txt','# '+identifier+' '+entry['title']+'\n# Stored terms only; index starts at 0.\n'+''.join(f'{n} {value}\n' for n,value in enumerate(entry['terms'])))
         public_base='https://komorebip.github.io/The-Komorebi-Program/'
-        export=dict(entry,public_url=public_base+'sequences/'+identifier+'.html',source_url=entry['source'] if entry['source'].startswith('https:') else public_base+entry['source'],oeis_reference=dict(license='CC-BY-SA-4.0',attribution='The Online Encyclopedia of Integer Sequences, OEIS Foundation Inc.',source='https://oeis.org/',snapshot_retrieved_at=snapshot['retrieved_at'] if snapshot else None))
+        export=record_export(entry,snapshot)
         site.write('sequences/'+identifier+'.json',json.dumps(export,ensure_ascii=False,indent=2)+'\n')
         rows = ''.join('<tr id="n-'+str(n)+'" tabindex="-1"><th scope="row">'+str(n)+'</th><td>'+value+'</td></tr>' for n, value in enumerate(entry['terms']))
         at=entries.index(entry)
