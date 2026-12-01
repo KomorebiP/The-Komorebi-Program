@@ -14,12 +14,12 @@ def render_access():
     """Return a no-JavaScript access section, capped at 8 KiB of UTF-8 HTML."""
     rows = [
         ('Interactive catalogue',
-         '2,333 records with 7,126 formula representations. Stored prefixes and representations are separate units.',
+         '2,358 records with 7,201 formula representations. Stored prefixes and representations are separate units.',
          _link('Static record index', 'sequence-library/index.html') + ' · ' +
          _link('Index CSV', 'assets/sequence-library-index.csv', True) + ' · ' +
          _link('Representations JSON', 'assets/sequence-formulas.json', True)),
         ('Generalized families',
-         '46 indexed family definitions; parameters and supported calculators are stated per family.',
+         '47 indexed family definitions; parameters and supported calculators are stated per family.',
          _link('Family directory', 'generalized-families/index.html') + ' · ' +
          _link('Definitions JSON', 'assets/sequence-generalized-data.json', True)),
         ('Graph and array formulas',
