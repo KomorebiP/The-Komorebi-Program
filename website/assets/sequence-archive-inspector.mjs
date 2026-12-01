@@ -1,5 +1,5 @@
 import {formulaBlocks,previewSource,blockParts,previewInput,previewLabel} from './sequence-formula-blocks.mjs';
-import {formulaLatex,enhanceMath} from './math-display.mjs';
+import {formulaLatex,enhanceMath,clearMath} from './math-display.mjs';
 /* Physical source lines retain their original text and numbering. Komorebi P. */
 const node=(tag,text,parent)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(parent)parent.append(el);return el;};
 const transcribe=source=>{const tex=formulaLatex(previewInput(source)),label=previewLabel(source);return tex&&label?'\\text{'+label+'}\\quad '+tex:tex;};
@@ -17,7 +17,26 @@ export function mountArchivedLines(detail,record,line,onLine,options={}){
     for(const b of blockList.children){const chosen=Number(b.dataset.firstLine)<=value&&Number(b.dataset.lastLine)>=value;b.classList.toggle('af-selected-line',chosen);if(chosen&&focus){b.focus({preventScroll:true});b.scrollIntoView({block:'center'});}}
     const row=Array.from(list.children).find(r=>Number(r.dataset.sourceLine)===value);if(row&&focus&&raw.open){row.focus({preventScroll:true});row.scrollIntoView({block:'center'});}
   }
-  function renderBlocks(){blockList.replaceChildren();for(const b of blocks.slice(blockStart,blockStart+20)){const article=node('article',undefined,blockList);article.className='af-formula-block';article.dataset.firstLine=b.first;article.dataset.lastLine=b.last;article.tabIndex=-1;node('h4','Source '+(b.first===b.last?'line '+b.first:'lines '+b.first+'–'+b.last),article);if(!b.closed)node('p','The retained excerpt has an unclosed Start block. No missing lines were reconstructed.',article);const original=node('pre',b.body,article);original.className='af-block-source';original.tabIndex=0;original.setAttribute('role','region');original.setAttribute('aria-label','Original formula source lines '+b.first+' to '+b.last+'; scroll horizontally when selected');const source=previewSource(b),tex=source&&transcribe(source);if(tex){const preview=node('pre',source,article);preview.className='sar-formula af-block-preview';preview.setAttribute('data-math-latex',tex);original.dataset.previewAvailable='true';}else {const expressions=blockParts(b).filter(p=>p.kind==='expression');let previews=0;for(const part of expressions){const source=previewSource({...part,reason:'source entry'}),tex=source&&transcribe(source);if(!tex)continue;const section=node('div',undefined,article);section.className='af-expression-preview';node('p','Math preview of source '+(part.first===part.last?'line '+part.first:'lines '+part.first+'–'+part.last)+'; read conditions and attribution in the complete block above.',section);const preview=node('pre',source,section);preview.className='sar-formula af-block-preview';preview.setAttribute('data-math-latex',tex);previews++;}if(!previews)node('p','Original notation retained; no automatic math transcription.',article);}const select=node('button','Select source line '+b.first,article);select.type='button';select.onclick=()=>focusLine(b.first);if(current>=b.first&&current<=b.last)article.classList.add('af-selected-line');}bp.disabled=blockStart===0;bn.disabled=blockStart+20>=blocks.length;enhanceMath(reading);}
+  function renderBlocks(){
+    clearMath(blockList);blockList.replaceChildren();
+    for(const b of blocks.slice(blockStart,blockStart+20)){
+      const article=node('article',undefined,blockList);article.className='af-formula-block';article.dataset.firstLine=b.first;article.dataset.lastLine=b.last;article.tabIndex=-1;
+      node('h4','Source '+(b.first===b.last?'line '+b.first:'lines '+b.first+'–'+b.last),article);
+      if(b.diagnostics.length)node('p','Source structure needs review ('+b.diagnostics.join(', ').replaceAll('_',' ')+'). Read the literal source; missing text has not been reconstructed.',article);
+      const parts=node('div',undefined,article);parts.className='af-source-parts';
+      for(const part of blockParts(b)){
+        const section=node('section',undefined,parts);section.dataset.sourceRole=part.role;
+        node('h5',({expression:'Expression',condition:'Conditions',attribution:'Attribution',context:'Context'})[part.role]+' · '+(part.first===part.last?'line '+part.first:'lines '+part.first+'–'+part.last),section);
+        const literal=node('pre',part.body,section);literal.tabIndex=0;literal.setAttribute('role','region');literal.setAttribute('aria-label','Original '+part.role+' text at line '+part.first);
+        const source=part.role==='expression'&&!b.diagnostics.length&&previewSource({...part,reason:'source entry'}),tex=source&&transcribe(source);
+        if(tex){literal.className='sar-formula';literal.setAttribute('data-math-latex',tex);}
+      }
+      const full=node('details',undefined,article);node('summary','Complete literal block',full);
+      const original=node('pre',b.body,full);original.className='af-block-source';original.tabIndex=0;original.setAttribute('role','region');original.setAttribute('aria-label','Original formula source lines '+b.first+' to '+b.last);
+      const select=node('button','Select source line '+b.first,article);select.type='button';select.onclick=()=>focusLine(b.first);if(current>=b.first&&current<=b.last)article.classList.add('af-selected-line');
+    }
+    bp.disabled=blockStart===0;bn.disabled=blockStart+20>=blocks.length;enhanceMath(reading);
+  }
   bp.onclick=()=>{blockStart=Math.max(0,blockStart-20);renderBlocks();blockList.firstElementChild?.focus();};bn.onclick=()=>{blockStart+=20;renderBlocks();blockList.firstElementChild?.focus();};
   function render(){
     list.replaceChildren();list.start=start+1;

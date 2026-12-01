@@ -177,9 +177,12 @@ def store_source_blocks(db, sid, raw, source_sha):
     for block in blocks:
         block_id='SRD-02:source-block:'+fingerprint(sid,source_sha,block['lines'])
         expected.append((block_id,sid,source_sha,block['first'],block['last'],block['body'],
-            json.dumps(block['lines'],ensure_ascii=False),json.dumps(dict(reason=block['reason'],closed=block['closed']))))
+            json.dumps(block['lines'],ensure_ascii=False),json.dumps({k:block[k] for k in ['reason','closed','profile','diagnostics']})))
     old=db.execute('SELECT block_id,oeis_id,source_sha256,first_line,last_line,expression,lines_json,structure_json FROM source_formula_blocks WHERE oeis_id=? ORDER BY first_line',(sid,)).fetchall()
     if old==expected:return
+    # A parser/profile change invalidates derived candidates, even when the
+    # original source hash is unchanged. Physical formula IDs remain intact.
+    db.execute("DELETE FROM formulas WHERE oeis_id=? AND origin='oeis_normalized'",(sid,))
     db.execute('DELETE FROM source_formula_blocks WHERE oeis_id=?',(sid,))
     db.executemany('INSERT INTO source_formula_blocks VALUES (?,?,?,?,?,?,?,?)',expected)
 

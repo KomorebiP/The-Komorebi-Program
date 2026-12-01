@@ -1,0 +1,294 @@
+[
+  {
+    "id": "SFA-04:end-barrier",
+    "lines": [
+      {
+        "line": 1,
+        "body": "(Start)"
+      },
+      {
+        "line": 2,
+        "body": "a(n)=n."
+      },
+      {
+        "line": 3,
+        "body": "(End)"
+      },
+      {
+        "line": 4,
+        "body": "  b(n)=n+1."
+      }
+    ],
+    "groups": [
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "roles": null,
+    "diagnostics": null
+  },
+  {
+    "id": "SFA-04:quoted-markers",
+    "lines": [
+      {
+        "line": 1,
+        "body": "a(n)=n. \"(Start) [\""
+      },
+      {
+        "line": 2,
+        "body": "b(n)=n+1."
+      }
+    ],
+    "groups": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "roles": null,
+    "diagnostics": [
+      [],
+      []
+    ]
+  },
+  {
+    "id": "SFA-04:minus-continuation",
+    "lines": [
+      {
+        "line": 1,
+        "body": "a(n) = n^2"
+      },
+      {
+        "line": 2,
+        "body": "- n"
+      },
+      {
+        "line": 3,
+        "body": "where n >= 0."
+      }
+    ],
+    "groups": [
+      [
+        1,
+        3
+      ]
+    ],
+    "roles": [
+      "expression",
+      "condition"
+    ],
+    "diagnostics": null
+  },
+  {
+    "id": "SFA-04:conditions",
+    "lines": [
+      {
+        "line": 1,
+        "body": "a(n)=n^2."
+      },
+      {
+        "line": 2,
+        "body": "with n >= 5."
+      },
+      {
+        "line": 3,
+        "body": "b(n)=n+1."
+      }
+    ],
+    "groups": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "roles": [
+      "expression",
+      "condition",
+      "expression"
+    ],
+    "diagnostics": null
+  },
+  {
+    "id": "SFA-04:recurrence-seeds",
+    "lines": [
+      {
+        "line": 1,
+        "body": "a(n)=a(n-1)+a(n-2)."
+      },
+      {
+        "line": 2,
+        "body": "a(0)=0; a(1)=1."
+      }
+    ],
+    "groups": [
+      [
+        1,
+        2
+      ]
+    ],
+    "roles": [
+      "expression",
+      "expression"
+    ],
+    "diagnostics": null
+  },
+  {
+    "id": "SFA-04:typed-delimiters",
+    "lines": [
+      {
+        "line": 1,
+        "body": "a(n)=([n)]"
+      }
+    ],
+    "groups": [
+      [
+        1,
+        1
+      ]
+    ],
+    "roles": null,
+    "diagnostics": [
+      [
+        "mismatched_delimiter"
+      ]
+    ]
+  },
+  {
+    "id": "SFA-04:unclosed",
+    "lines": [
+      {
+        "line": 1,
+        "body": "(Start)"
+      },
+      {
+        "line": 2,
+        "body": "a(n)=(n+1"
+      }
+    ],
+    "groups": [
+      [
+        1,
+        2
+      ]
+    ],
+    "roles": null,
+    "diagnostics": [
+      [
+        "unclosed_delimiter",
+        "unclosed_start"
+      ]
+    ]
+  },
+  {
+    "id": "SFA-04:orphan-end",
+    "lines": [
+      {
+        "line": 1,
+        "body": "(End)"
+      },
+      {
+        "line": 2,
+        "body": "  a(n)=n."
+      }
+    ],
+    "groups": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "roles": null,
+    "diagnostics": [
+      [
+        "orphan_end"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "SFA-04:nested",
+    "lines": [
+      {
+        "line": 1,
+        "body": "(Start)"
+      },
+      {
+        "line": 2,
+        "body": "(Start)"
+      },
+      {
+        "line": 3,
+        "body": "a(n)=n"
+      },
+      {
+        "line": 4,
+        "body": "(End)"
+      },
+      {
+        "line": 5,
+        "body": "(End)"
+      },
+      {
+        "line": 6,
+        "body": "  next"
+      }
+    ],
+    "groups": [
+      [
+        1,
+        5
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    "roles": null,
+    "diagnostics": null
+  },
+  {
+    "id": "SFA-04:bracket-literal",
+    "lines": [
+      {
+        "line": 1,
+        "body": "a(n) = n + \"[\""
+      },
+      {
+        "line": 2,
+        "body": "b(n)=n+1"
+      }
+    ],
+    "groups": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "roles": null,
+    "diagnostics": [
+      [],
+      []
+    ]
+  }
+]
