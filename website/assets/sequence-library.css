@@ -1082,3 +1082,6 @@
   font-size:.9rem;line-height:1.5;overflow-wrap:anywhere;
 }
 .sl-library .sl-result-state[hidden]{display:none}
+
+/* Small worked sums retain the target column on narrow readers. */
+.uws-worked-table{table-layout:fixed;width:100%!important;min-width:0!important}.uws-worked-table caption{white-space:normal;overflow-wrap:anywhere}.uws-worked-table th,.uws-worked-table td{padding:.45rem .35rem;white-space:normal;overflow-wrap:anywhere;min-width:0}.uws-worked-table th:first-child{width:2rem}.uws-worked-table th:last-child{width:2.75rem}.uws-worked-table .uws-example-calculation{min-width:0;white-space:normal;overflow-wrap:anywhere}.uws-example-calculation p{margin:.25rem 0}

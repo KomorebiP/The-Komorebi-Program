@@ -1,4 +1,4 @@
-import {recordRelations} from './sequence-record-reading.mjs';
+import {recordRelations,relationExamples} from './sequence-record-reading.mjs';
 import {mathLine} from './sequence-math.mjs';
 import {enhanceMath} from './math-display.mjs';
 import {formatNetworkMath} from './sequence-network-format.mjs';
@@ -27,6 +27,19 @@ export function mountRecordReading(root,{library,network,select,selectLibrary,op
     node('p','Exact identity of the linked library definitions; a is the source and b the target.',article);
     const details=node('details',undefined,article);node('summary','Index map, assumptions and proof',details);node('p',relation.domain+' '+relation.note,details);node('p','Source index: '+relation.index_map.source+'; target index: '+relation.index_map.target+'.',details);
     const proof=node('a','Proof and construction source',details);proof.href=relation.proof_url;
+    const examples=relationExamples(relation);
+    if(relation.examples?.length&&!examples.length)node('p','Worked values could not be checked against the stored records.',article);
+    if(examples.length){
+      const worked=node('details',undefined,article);worked.dataset.relationExamples=relation.key;node('summary','Worked values from the linked records',worked);
+      node('p','a is the source and b the target. Each row expands the displayed generating-function product using exact stored values. These finite examples illustrate the separate all-index proof.',worked);
+      const region=node('div',undefined,worked);region.className='sh-scroll';region.tabIndex=0;region.setAttribute('role','region');region.setAttribute('aria-label','Worked relationship values');
+      const table=node('table',undefined,region);table.className='uws-worked-table';node('caption','Source indices, weights and target values',table);const head=node('tr',undefined,node('thead',undefined,table));for(const label of ['n','Source calculation','b(n)'])node('th',label,head).scope='col';
+      const body=node('tbody',undefined,table);
+      for(const row of examples){const tr=node('tr',undefined,body);node('th',String(row.index),tr).scope='row';
+        const expression=values=>row.terms.map((t,i)=>{const c=BigInt(t.coefficient),abs=c<0n?-c:c,value=values?(BigInt(t.value)<0n?'('+t.value+')':t.value):'a('+t.index+')';return(i?(c<0n?' − ':' + '):(c<0n?'−':''))+(abs===1n?'':String(abs)+' × ')+value;}).join('')||'0';
+        const cell=node('td',undefined,tr);cell.className='uws-example-calculation';node('p',expression(false),cell);node('p',expression(true),cell);node('td',row.value,tr);
+      }
+    }
   }
   function next(){
    for(const edge of profile.edges.slice(shown,shown+6)){
