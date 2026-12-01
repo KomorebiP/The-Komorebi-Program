@@ -73,5 +73,6 @@ The evidence records describe the reviews and runs completed for this edition.
 ## Continue browsing
 
 - [Previous: Machine Theory Compendium](machine-theory-compendium.md)
+- [Next: Machine Societies II](monographs-machine-societies-ii.md)
 - [Back to Books and companion volumes](../browse/MONOGRAPHS.md#contents)
 - [All collections](../BROWSE.md)

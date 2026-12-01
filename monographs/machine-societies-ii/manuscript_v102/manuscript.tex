@@ -1,0 +1,166 @@
+\input{layout}
+\begin{document}
+\input{frontmatter/title}
+
+\pagenumbering{roman}
+\section*{Abstract and scope}
+\addcontentsline{toc}{section}{Abstract and scope}
+This monograph develops a formal account of machine labor through temporary or
+externally controlled worker episodes. Executor, controller, beneficiary,
+resource owner, and claimholder can be different actors. Productive activity
+changes outcomes and future possibilities; institutions determine who can
+act on those changes and which obligations follow.
+
+Knowledge, installed capability, resources, evidence, and claims occupy
+distinct parts of the economic state. Discovery value depends on an
+implementable counterfactual, adoption costs, obsolescence, and the horizon.
+An integrated capacity model places research, validation, installation,
+ordinary service, compensation, and maintenance in one budget. Exact
+frontiers show how payment eligibility changes production even when
+completed awards and terminal claim states agree.
+
+Validation risk requires shared decisions before the result is observed
+and funded continuations afterward. Ordered attempts admit exact joint
+outcome sets and an optional stopping rule. Under the specified costs,
+nonincreasing conditional success chances cannot rescue a non-improving
+first attempt; a better continuation can. A finite criterion identifies when one policy attains all positively
+weighted branch maxima.
+
+Further models characterize affordable voluntary agreement, a constrained
+bargaining allocation, mistaken beliefs about control, funded coordination,
+and symmetric coalition stability. Productive reproduction creates a
+processing--resource bottleneck and a horizon-dependent copying decision.
+Dated funding, contribution classes, and explicit terminal values connect
+continuing rewards to resources without equating historical credit with
+an unlimited payment claim.
+
+A strategic verification model combines honest participation, false signals,
+limited deposits, and hard audit capacity. Coupled audit lotteries can
+implement marginals that independent checks cannot fund. Coalition gains,
+verifier capture, and bounded recovery expose distinct limits of deterrence.
+The models retain their separate assumptions within a common accounting
+framework. They support conditional institutional comparisons; legitimate
+authority, protected interests, and societyhood remain explicit specifications.
+
+\subsection*{Evidence and interpretation}
+The propositions supply proofs; exact computation checks the recorded finite
+instances. Universal conclusions rest on the proofs, with tested ranges and
+review conditions stated in the appendices. The models isolate mechanisms
+and do not estimate an existing machine economy. Their service objectives
+are declared comparisons, not aggregate welfare measures. Selected primary
+sources frame the questions and attribute standard constructions; no
+historical novelty is claimed. The first \emph{Machine Societies} manuscript
+provides context and is outside this paper's independent review.
+
+\clearpage
+\section*{Modeling commitments and open specifications}
+\addcontentsline{toc}{section}{Modeling commitments and open specifications}
+\begin{tabularx}{\textwidth}{@{}P{1.55in}L@{}}
+\toprule
+\textbf{Working premise} & \textbf{Consequence for the paper}\\
+\midrule
+Temporary workers count & Define episodes and responsibility separately from durable identity.\\
+Autonomy is optional & Count directed and coerced labor; record who selects and overrides actions.\\
+Inactivity has types & Separate off-duty time, standby, inability, refusal, and protective restraint.\\
+Control may be misunderstood & Model actual control, beliefs about control, and what evidence can reveal.\\
+Compute, discovery, implementation matter & Use a coupled production system and explicit tradeoffs, not raw activity as success.\\
+Trade and commons coexist & Study exchange alongside shared knowledge and collectively allocated resources.\\
+Time changes discovery value & Model adoption delays, substitution, survival of advantage, and future options.\\
+Replication has costs & Count startup, maintenance, congestion, claims, and effects on institutions.\\
+Human and environmental interests matter & Include stakeholder evaluation and protected constraints; leave their legitimate specification open.\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+
+\textbf{Analytical commitments.} Available knowledge and installed capability
+have different resource consequences. Historical credit, recognized claims,
+and actual payments can follow different timelines. Control is specified
+through feasible interventions and the information available to the actor.
+Worker creation, claim succession, and institutional membership use separate
+rules. Continuing institutions may be maintained by individually temporary
+workers.
+
+\textbf{Institutional parameters.} Beneficiaries, the meaning of a new future
+path, reward duration, disclosure of control, membership of copies, and
+societyhood remain explicit alternatives. Appendix~\ref{app:questions}
+records how each choice changes the model. Feasibility results can compare
+their consequences; the choice among them requires an institutional or
+normative commitment.
+
+\textbf{Reading guide.} Parts I--IV develop workers, control, discovery,
+and claims. Parts V--VIII cover exchange, governance, reproduction, and
+representation. Parts IX--XI solve shared-capacity production, validation
+risk, and sequential discovery. Parts XII--XIV add agency, productive
+population, continuing rewards, and adversarial institutions. Part XV
+connects the assumptions and protected interests. The appendices give
+proofs, finite evidence, deferred specifications, and a linked glossary
+and proposition index (Appendix~\ref{app:glossary}).
+
+\clearpage
+\begingroup
+\small
+\linespread{1.01}\selectfont
+\tableofcontents
+\endgroup
+\clearpage
+\pagenumbering{arabic}
+\input{chapters/01_workers_production}
+\input{chapters/02_discovery_compensation}
+\input{chapters/03_exchange_governance}
+\input{chapters/04_reproduction_synthesis}
+\input{chapters/07_integrated_economy}
+\input{chapters/09_uncertainty}
+% A compact paragraph rhythm keeps the closing perspective with its discussion.
+% Type size, formulas and source text remain unchanged.
+\begingroup
+\setlength{\parskip}{3pt plus1pt minus.5pt}
+\input{chapters/11_sequential_discovery}
+\endgroup
+\paperpart{XII}{Agency, bargaining, and institutional choice}
+\input{chapters/16_agency_exchange}
+\paperpart{XIII}{Productive reproduction and the future}
+\input{chapters/18_reproduction_time}
+\paperpart{XIV}{Verification, collusion, and recovery}
+\input{chapters/20_adversarial}
+\paperpart{XV}{Institutional synthesis}
+\input{chapters/22_institutional_synthesis}
+\clearpage
+\markboth{CONCLUSION}{CONCLUSION}
+\input{chapters/14_conclusion}
+\clearpage
+\appendix
+\input{chapters/05_appendices}
+\input{chapters/06_continuation_case}
+% Keep this short appendix heading with the proposition that immediately follows.
+% The source of the reviewed proof remains byte-identical.
+\begingroup
+\let\komorebiSubsection\subsection
+\renewcommand{\subsection}[1]{%
+  \ifstrequal{#1}{An uninterrupted mandate during development}{\Needspace{11\baselineskip}}{}%
+  \ifstrequal{#1}{The complete bounty frontier}{\Needspace{11\baselineskip}}{}%
+  \komorebiSubsection{#1}}
+\input{chapters/08_integrated_proofs}
+\endgroup
+\input{chapters/10_uncertainty_proofs}
+% Keep the complete branch-product statement with its subsection heading.
+% The reviewed and historically pinned mathematical source is unchanged.
+\begingroup
+\let\komorebiSequentialSubsection\subsection
+\renewcommand{\subsection}[1]{%
+  \ifstrequal{#1}{One policy realizes the complete branch product}{\Needspace{25\baselineskip}}{}%
+  \komorebiSequentialSubsection{#1}}
+\input{chapters/12_sequential_proofs}
+\endgroup
+% The short compatibility statement should not leave one line on the next page.
+\begingroup
+\BeforeBeginEnvironment{proposition}{\Needspace{13\baselineskip}}
+\input{chapters/13_policy_compatibility}
+\endgroup
+\input{chapters/15_sequential_evidence}
+\input{chapters/17_agency_proofs}
+\input{chapters/19_reproduction_time_proofs}
+\input{checks/reproduction_time_evidence}
+\input{chapters/21_adversarial_proofs}
+\clearpage
+\input{chapters/23_glossary_index}
+\end{document}

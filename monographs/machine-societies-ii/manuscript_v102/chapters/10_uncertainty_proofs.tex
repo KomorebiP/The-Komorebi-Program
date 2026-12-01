@@ -1,0 +1,402 @@
+% Author: Komorebi P.
+\par\Needspace{12\baselineskip}
+\section{Uncertain validation and feasible contingent policies}
+\label{app:uncertainty}
+
+This appendix changes one assumption of the integrated economy: validation
+can fail. Its cost is paid before the result is observed. The old service
+method remains available, and every promised branch must satisfy its own
+resource and endpoint conditions. No resources can be transferred between
+mutually exclusive outcomes.
+
+\subsection{The two-outcome policy domain}
+Let \(H,B\in\mathbb Z_{\ge0}\). Capacity remains
+\(c\in\{1,2,4\}\), initially four, with the maintenance transition in
+\eqref{eq:integrated-transition-proof}. Stages zero, one, two, and three
+retain their meanings. Add the absorbing project stage \(\mathsf F\),
+which records failed validation. Maintenance and old-method service remain
+available there. There is one candidate and no retry.
+
+A period chooses maintenance \(m\), an allowed stage advance \(a\),
+ordinary quantity \(q\), and beneficiary compute \(p\). The first two
+are binary and the latter two are nonnegative integers. The common budget is
+\begin{equation}
+m+g_j a+\ind_{\{q>0\}}+\ell q+p\le c,
+\label{eq:risk-budget}
+\end{equation}
+where \((g_0,g_1,g_2)=(1,2,1)\) and \(g_3=g_{\mathsf F}=0\).
+No advance is available at three or \(\mathsf F\).
+The old method, with \(\ell=2\), is always available;
+the new method, with \(\ell=1\), is available only in periods beginning
+installed.
+
+Candidate generation and installation succeed deterministically. A
+validation advance pays its two-unit cost in the current period and, at
+that period's end, reaches stage two with probability \(\theta\) and
+stage \(\mathsf F\) with probability \(1-\theta\), where
+\(\theta\in[0,1]\) is fixed and known. The outcome is observed
+correctly. This is uncertainty about a usable outcome, not an imperfect
+or adversarial test.
+
+A deterministic policy makes identical choices on the two branches until
+the result is observed. Later choices can depend on that result. In the
+\emph{committed comparison}, it attempts validation once, installs on
+success, delivers all \(B\) units on that branch, and pays no project
+reward on failure. Both branches end at capacity four. The bounty branch
+has no remaining debt, and the capped-use branch has an exhausted cap.
+Both branches are certified even at \(\theta=0\) or \(1\); those
+probabilities change their expected weights, not the contingency-policy
+domain.
+
+Let \(d\) denote the unpaid bounty or remaining contingent cap,
+as appropriate; it is initially zero. The bounty permits settlement
+during installation, as in Appendix~\ref{app:integratedcase}.
+The capped rule opens its cap after installation and pays
+\(p=\min(q,d)\), with \(d'=d-p\), only on new-method uses.
+An old-method use pays zero
+and leaves the cap unchanged. Cap exhaustion is a completed-compensation
+condition, not a definition of default. Failure pays zero under these
+stipulated agreements; the failed work still consumes its actual resources.
+
+Write \(Q_{\mathrm s}\) and \(Q_{\mathrm f}\) for total ordinary
+service on success and failure. In this class,
+\begin{equation}
+\E Q=\theta Q_{\mathrm s}+(1-\theta)Q_{\mathrm f},
+\qquad \E P=\theta B,
+\label{eq:risk-expectations}
+\end{equation}
+and the installation probability is \(\theta\). The endpoints
+\((4,3,0)\) and \((4,\mathsf F,0)\) each permit maintained
+old-method service indefinitely, without a remaining project reward.
+
+\subsection{The service cost of an unsuccessful attempt}
+
+\begin{proposition}[Complete failure-branch service interval]
+\label{prop:risk-failure}
+A history that generates the candidate, observes failed validation, and
+ends at capacity four exists exactly when \(H\ge2\). Its attainable
+ordinary totals are precisely the integers
+\begin{equation}
+0\le Q_{\mathrm f}\le H-2.
+\label{eq:risk-failure-bound}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Every service on this branch uses the old method, so a positive quantity
+is at most one. Validation costs two and cannot share a period with a
+positive service, whose setup and execution cost three.
+
+If candidate generation also supplies no service, these two distinct
+periods already give \(Q_{\mathrm f}\le H-2\). Otherwise candidate
+generation and one service cost all four units. Maintenance is omitted,
+leaving capacity two. A later maintenance period must occur to reach
+terminal capacity four. Until its first occurrence, capacity is at most
+two, so that repair period cannot supply a positive service. It also
+cannot coincide with validation: maintenance and validation would cost
+three at capacity at most two. Thus there are again at least two distinct
+zero-service periods.
+
+The two stage advances require \(H\ge2\). Conversely, maintain and
+advance with \(q=p=0\) in the first two periods. Following failure,
+maintain in every remaining period and choose service quantity zero or
+one. This realizes every integer from zero through \(H-2\), including
+the case \(H=2\).
+\end{proof}
+
+The two units in this service bound are two ordinary services forgone.
+They are not the raw stage-compute bill: candidate generation and
+validation use one and two compute units, respectively.
+
+\subsection{Success frontiers with the old method retained}
+Define the two feasibility domains
+\begin{align}
+\mathcal D_{\mathrm b}
+&=\{(H,B):H\ge3,\ B\le3H-7\},\\
+\mathcal D_{\mathrm c}
+&=\{(H,B):H\ge B+3\},
+\end{align}
+with nonnegative integer coordinates. On their respective domains, put
+\begin{align}
+M_{\mathrm b}(H,B)&=2H-L(B),
+&L(B)&=\max\!\left\{6,
+\left\lceil\frac{14+2B}{3}\right\rceil\right\},\\
+M_{\mathrm c}(H,B)&=2H-6-B.
+\end{align}
+The functions are not feasible output values outside their domains.
+
+The success-branch intervals from Appendix~\ref{app:integratedcase}
+remain exact when old-method
+service is retained. For a bounty, replacing an installed old-method use
+by a new-method use with the same \((m,a,q,p)\) weakly lowers its cost
+and leaves the debt transition unchanged. The earlier upper bound
+therefore still applies, and its attaining schedules remain available.
+
+For capped use, an installed old-method action has \(p=0\). It still
+satisfies the potential inequality
+\begin{equation}
+q+p\le2+U(c,j)-U(c',j')
+\label{eq:risk-cap-potential}
+\end{equation}
+from Appendix~\ref{app:integratedcase}. At capacity four, positive old-method service has
+\(q=1\), while the right side is two with maintenance and three
+without it. At capacities one and two, positive old-method service is
+impossible. The zero-service cases satisfy the same bound. New-method
+and preinstallation actions are unchanged. Also \(p\le q\) holds
+for either method. Summing gives \(B\le Q_{\mathrm s}\) and
+\(Q_{\mathrm s}+B\le2H-6\). The earlier all-new-method
+construction attains the entire interval. Thus retaining the old option
+does not enlarge either completed-compensation success interval.
+
+\subsection{A shared prefix attains every branch pair}
+For integers \(u\le v\), write
+\([u,v]_{\mathbb Z}=\{n\in\mathbb Z:u\le n\le v\}\).
+
+\begin{proposition}[Complete nonanticipating branch rectangles]
+\label{prop:risk-rectangle}
+The committed bounty policy class is nonempty exactly on
+\(\mathcal D_{\mathrm b}\). There its attainable branch pairs are
+\begin{equation}
+\mathcal R_{\mathrm b}(H,B)
+=[0,M_{\mathrm b}(H,B)]_{\mathbb Z}
+\times[0,H-2]_{\mathbb Z}.
+\label{eq:risk-bounty-rectangle}
+\end{equation}
+The committed capped-use class is nonempty exactly on
+\(\mathcal D_{\mathrm c}\). There its branch pairs are
+\begin{equation}
+\mathcal R_{\mathrm c}(H,B)
+=[B,M_{\mathrm c}(H,B)]_{\mathbb Z}
+\times[0,H-2]_{\mathbb Z}.
+\label{eq:risk-cap-rectangle}
+\end{equation}
+Both statements hold for every \(\theta\in[0,1]\) under the
+two-branch certification convention.
+\end{proposition}
+\begin{proof}
+Every success path is an installed, completed-compensation history in
+the retained-method deterministic system just analyzed. Every failure
+path satisfies Proposition~\ref{prop:risk-failure}. These facts give
+the asserted domains and rectangular upper inclusions.
+
+For the reverse inclusion, use the same actions before observation:
+maintained candidate generation in period zero and maintained validation
+in period one, with \(q=p=0\) in both. On success, perform maintained
+installation in period two and follow the bounty or capped-use attainment
+construction from Appendix~\ref{app:integratedcase}. Those constructions begin with exactly
+this candidate/validation prefix and realize every allowed success total.
+
+On failure, choose maintained zero- or one-unit old-method service in
+periods two through \(H-1\), realizing any desired failure total
+independently of the success total. The two histories have identical
+pre-observation actions, and their different continuations begin only
+after the observed result. Hence each pair is realized by one admissible
+nonanticipating policy, not by two incompatible anticipatory plans.
+\end{proof}
+
+Consequently the exact deterministic expected-service set is the finite
+weighted image
+\begin{equation}
+\left\{\theta s+(1-\theta)f:
+(s,f)\in\mathcal R_r(H,B)\right\},
+\qquad r\in\{\mathrm b,\mathrm c\}.
+\label{eq:risk-weighted-set}
+\end{equation}
+It is not generally every real number between its extremes. If an
+external randomization mechanism is explicitly added, mixtures of these
+policies give its convex hull. Such mixing leaves expected compensation
+\(\theta B\) and installation probability \(\theta\) unchanged
+within the committed class, but is not assumed in
+\eqref{eq:risk-weighted-set}.
+
+\subsection{Expected output and the decision to develop}
+On the appropriate feasibility domain, define
+\begin{equation}
+A_r(H,B,\theta)
+=\theta M_r(H,B)+(1-\theta)(H-2).
+\label{eq:risk-committed-max}
+\end{equation}
+The letter \(A_r\) here denotes the committed expected ordinary-service
+maximum. It is not a welfare value.
+
+\begin{proposition}[Exact expected maxima and development thresholds]
+\label{prop:risk-expected}
+For each reward rule, the maximum expected ordinary service in the
+committed class is \(A_r\). In the optional-development class, every
+branch still ends at full capacity and every installed branch must
+complete its compensation. The maximum is
+\begin{equation}
+V_r(H,B,\theta)=
+\begin{cases}
+\max\{H,A_r(H,B,\theta)\},&(H,B)\in\mathcal D_r,\\
+H,&(H,B)\notin\mathcal D_r.
+\end{cases}
+\label{eq:risk-optional-max}
+\end{equation}
+On the feasible committed domain, the gain in maximum expected ordinary
+service over maintained old-method service is
+\begin{align}
+A_{\mathrm b}-H&=\theta\bigl(H-L(B)+2\bigr)-2,
+\label{eq:risk-bounty-gain}\\
+A_{\mathrm c}-H&=\theta\bigl(H-B-4\bigr)-2.
+\label{eq:risk-cap-gain}
+\end{align}
+At \(\theta=0\), development never strictly improves this objective.
+For \(0<\theta\le1\), the first integer horizons at which it does
+strictly improve are
+\begin{align}
+H_{\mathrm b}^{\mathrm{strict}}
+&=\left\lfloor L(B)-2+\frac2\theta\right\rfloor+1,\\
+H_{\mathrm c}^{\mathrm{strict}}
+&=\left\lfloor B+4+\frac2\theta\right\rfloor+1.
+\end{align}
+\end{proposition}
+\begin{proof}
+Both weights in \eqref{eq:risk-expectations} are nonnegative. The
+rectangle's corner \((M_r,H-2)\) therefore maximizes expected service
+and is attained by the common-prefix construction. This remains true
+when a weight is zero; uniqueness is not asserted.
+
+For optional development, a deterministic policy either attempts
+validation at a fixed time or never attempts it: before that result
+there is no exogenous randomness. If the policy never installs,
+old-method service is at most one per
+period. Its expected output is at most \(H\), which is attained by
+maintained old-method service throughout. If it installs on success,
+the pathwise endpoint and compensation requirements put it in the
+committed class, so its expected output is at most \(A_r\). Both
+possibilities are attainable when that class is nonempty; otherwise
+only the first can occur. This proves \eqref{eq:risk-optional-max}.
+
+Substituting the two success maxima into
+\eqref{eq:risk-committed-max} gives the displayed gains. For positive
+\(\theta\), strict improvement is equivalent to
+\(H>L(B)-2+2/\theta\) for the bounty and
+\(H>B+4+2/\theta\) for capped use. The first integer strictly
+above each real threshold is its floor plus one. These horizons are
+inside the appropriate feasibility domains: the bounty threshold is
+at least \(L(B)\ge6\), and \(3L(B)\ge14+2B\) implies
+\(B\le3(L(B)+1)-7\); the capped threshold is at least
+\(B+6\). At \(\theta=0\), the committed total is \(H-2\)
+whenever defined, below the no-development total.
+\end{proof}
+
+At \(\theta=1\), the success maxima and their ordinary-service
+comparisons recover the deterministic results. For \(H=0,1,2\),
+both committed classes are empty and the optional optimum is \(H\).
+At equality in either gain condition, developing and avoiding the
+project tie under the stated objective. Their compensation and installed
+capability outcomes can still differ.
+
+\subsection{Matched risk and payment timing}
+When both schemes are feasible, \(H\ge B+3\), their maximizers
+have the same failure total \(H-2\), the same random compensation
+\(B\ind_{\{\mathrm{success}\}}\), and the same branch endpoints.
+Their difference in expected ordinary service is
+\begin{align}
+A_{\mathrm b}-A_{\mathrm c}
+&=\theta\bigl(B+6-L(B)\bigr)\\
+&=\theta\min\!\left\{B,
+\left\lfloor\frac{B+4}{3}\right\rfloor\right\}\ge0.
+\label{eq:risk-timing-gap}
+\end{align}
+The equality follows by subtracting the maximum defining \(L(B)\)
+and using an integer-minus-ceiling identity. This is a matched
+ordinary-service comparison under the stated uncertainty. It does not
+evaluate preferences over payment time or settle legitimate ownership.
+
+For example, \(H=12,B=4\) gives
+\begin{equation}
+A_{\mathrm b}=10+6\theta,
+\qquad A_{\mathrm c}=10+4\theta,
+\qquad \E P=4\theta.
+\end{equation}
+The no-development schedule supplies twelve ordinary services. The
+bounty first strictly improves on it when \(\theta>1/3\); capped
+use requires \(\theta>1/2\). At \(\theta=2/5\), committed
+ordinary totals are \(62/5\) and \(58/5\), respectively, with
+expected compensation \(8/5\) in either committed comparison.
+An optional controller maximizing only ordinary service consequently
+develops under the bounty but avoids development under capped use.
+Those optional choices no longer have equal compensation or equal
+installation probabilities.
+
+\subsection{Why an expected award cannot replace a branch obligation}
+
+\begin{example}[A mean-payment feasibility test accepts an unfunded promise]
+\label{ex:risk-meanbudget}
+Take \(H=3,B=3,\theta=1/2\). Replacing the conditional bounty by
+its expectation in the zero-service bounty bound would give
+\begin{equation}
+\theta B=\frac32\le3H-7=2.
+\end{equation}
+Nevertheless no committed policy is feasible. On the success branch,
+the three required advances occupy the three periods. Payment is
+ineligible before installation, and terminal capacity four requires
+maintenance in the installation period. Installation and maintenance
+leave at most two of the four units for the three-unit bounty.
+The success branch therefore fails its settlement requirement.
+\end{example}
+
+The example refutes that substituted scalar test, not every formulation
+using expected quantities. Expected ordinary service and expected
+compensation are useful outcome summaries after branchwise feasibility
+has been established. They do not permit unused capacity in the failure
+world to settle an obligation in the success world.
+
+The present failure state allows no new project, retry, salvage, or
+learning-dependent opportunity. Adding such uses for a negative result
+would change the continuation state and its value. The exact formulas
+above belong to the declared one-candidate system.
+
+
+% Evidence subsection added after the frozen, freshly audited mathematical text.
+\subsection{Exact finite evidence and its scope}
+The completed first run [S8] checks both reward rules at every
+\(H=0,\ldots,10\) and \(B=0,\ldots,8\), together with the
+additional \((H,B)=(12,4)\) illustration. It uses the exact probabilities
+\(0,1/4,1/3,1/2,2/3,3/4,1\). Integer and rational arithmetic require no
+numerical tolerance. These finite checks supplement the all-horizon proofs
+above; they do not establish an empirical or welfare claim.
+
+\begin{tabularx}{\textwidth}{@{}P{1.72in}L@{}}
+\toprule
+\textbf{Independent comparison} & \textbf{Recorded scope and result}\\
+\midrule
+Action catalogues & Residual-budget construction agrees with a rectangular
+inequality oracle on all 486 parameterized state catalogues.\\
+Complete outcome counts & Backward policy recursion agrees with independent
+forward decomposition into a common prefix and two observed tails on all
+200 rule--horizon--award cases.\\
+Committed branch sets & All 200 complete branch-pair sets agree with the
+stated rectangles, including empty domains.\\
+Expected maxima & Separate Bellman optimization agrees with complete-set
+maxima in 2,800 optional and committed comparisons.\\
+Expanded short policies & Thirty cases, with \(H=0,\ldots,4\) and
+\(B\in\{0,1,4\}\), agree with explicit policy-tree expansion.\\
+Failure certificate & All 33 local failure transitions satisfy the auxiliary
+failure-potential inequality recorded in [S8].\\
+\bottomrule
+\end{tabularx}
+
+The explicit short expansion accepts 2,961 completed policy trees across
+its parameterized cases; its deterministic tail walks visit 3,572 leaves,
+including rejected endpoints. These are different counters, not counts of
+globally distinct policies across parameter choices. Larger cases use exact
+state aggregation and are not described as individually expanded trees.
+Both branches are checked for feasibility before any probability weighting,
+including at the boundary probabilities \(\theta\in\{0,1\}\).
+
+The result files preserve the complete committed branch sets, policy counts,
+expected maxima, comparison counters, and the unfunded-promise example.
+The frozen contract, verifier, inputs, logs, provenance, and validated manifest
+are retained in the accompanying research package. The first recorded run
+completed without a failed assertion; no input was changed after that run.
+The earlier version's separately preserved failed action-count assertion
+remains part of its historical record, not a failure of these new checks.
+
+A fresh internal proof audit reconstructed the shared-prefix construction
+from the declared action law and reviewed the integer bounds, retained-method
+arguments, boundary probabilities, and strict thresholds without relying on
+these finite outputs. It found no gap under the stated hypotheses. This
+internal review does not constitute external peer review or establish
+historical novelty.

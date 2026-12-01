@@ -196,6 +196,7 @@ Jump to a work:
 - [Grounded Abstraction](#monographs-grounded-abstraction)
 - [Machine Theory Compendium](#machine-theory-compendium)
 - [Realization Calculus: twin edition](#realization-calculus-twin-edition)
+- [Machine Societies II](#monographs-machine-societies-ii)
 
 <a id="realization-calculus-book"></a>
 
@@ -434,6 +435,19 @@ Jump to a work:
 - [Return to this work’s written proofs section](../works/realization-calculus-twin-edition.md#written-proofs)
 - [Work overview](../works/realization-calculus-twin-edition.md)
 - [Status and evidence](../STATUS_CATALOG.md#realization-calculus-twin-edition)
+
+[Back to collection menu](#collections)
+
+<a id="monographs-machine-societies-ii"></a>
+
+### [Machine Societies II](../works/monographs-machine-societies-ii.md#written-proofs)
+
+- [Read PDF](../../monographs/machine-societies-ii/release/Komorebi_Machine_Societies_II_Monograph_v1.0.2.pdf)
+- [Manuscript source (TeX)](../../monographs/machine-societies-ii/manuscript_v102/manuscript.tex)
+- [Release SHA-256 checksums](../../monographs/machine-societies-ii/SHA256SUMS.txt)
+- [Return to this work’s written proofs section](../works/monographs-machine-societies-ii.md#written-proofs)
+- [Work overview](../works/monographs-machine-societies-ii.md)
+- [Status and evidence](../STATUS_CATALOG.md#monographs-machine-societies-ii)
 
 [Back to collection menu](#collections)
 

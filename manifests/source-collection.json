@@ -217,6 +217,9 @@
       "physics-energy-backreaction",
       "physics-origin-locking",
       "realization-calculus-twin-edition"
+    ],
+    "machine-societies-ii-1.0.2": [
+      "monographs-machine-societies-ii"
     ]
   },
   "components": [
@@ -12351,6 +12354,30 @@
       "notes": [
         "Oct24 paired editorial edition of Space1.15 and Boundaries1.0. Shared source, paired PDFs and worked proofs retained; separate current Space1.16 remains canonical for the later development. No new joint Lean replay. Author current open grant supersedes dated pending-license prose; Boundaries MIT grant retained.",
         "Active reader README updated for public source links and the current collection license; original README preserved with a metadata-change receipt. All other 258 existing files are byte-unchanged."
+      ]
+    },
+    {
+      "id": "monographs-machine-societies-ii",
+      "destination": "monographs/machine-societies-ii",
+      "title": "Machine Societies II",
+      "category": "machine",
+      "collection": "primary",
+      "summary": "Machine labor, control, discovery, exchange, productive reproduction, and funded verification.",
+      "boundary": "The written proofs concern specified models. The exact replays cover finite declared inputs.",
+      "source": {
+        "kind": "zip-url",
+        "url": "https://raw.githubusercontent.com/KomorebiP/The-Komorebi-Program/main/publication/machine-societies-ii/Machine_Societies_II_v1.0.2_GitHub_Release_Candidate.zip",
+        "prefix": "Machine_Societies_II_v1.0.2/",
+        "root_extra_files": [],
+        "sha256": "cf5d563a16089377cfe81def66575e0150ec8354ab2596d70c1622eed890d667"
+      },
+      "expected": {
+        "file_count": 104,
+        "tree_sha256": "a45d5abe349919b456659ae720225dec9096350265f488f8a6f20d63a834a325"
+      },
+      "notes": [
+        "Audited monograph revision 1.0.2 by Komorebi P.",
+        "The receipt binds the exact public audit package."
       ]
     }
   ]

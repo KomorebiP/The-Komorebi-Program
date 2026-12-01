@@ -1,0 +1,98 @@
+{
+  "claim_id": "MSII_V05_UNCERTAIN_VALIDATION",
+  "mathematics": {
+    "assertion_tested": "Compare complete finite action catalogues, nonanticipating optional-policy outcome counters and policy counts from backward recursion and forward validation-event decomposition; compare installed-on-success branch-pair sets with the proposed exact rectangles; independently compute optional and committed expected-Q Bellman maxima at seven exact rational probabilities; expand selected short policy trees without memoization; check every physical local transition of the failure potential; verify one counterexample to replacing conditional bounty by its expectation in pathwise funding.",
+    "coefficient_domain": "Z and Q; Python arbitrary-precision integers and fractions.Fraction",
+    "conventions": "The exact target is manuscript_v05/notes/TARGET.md. Capacity starts at four and is 1,2,4. Stages 0,1,2,3,F record candidate generation, observed validation, installation, and absorbing failure. Validation costs two before its outcome is known. One shared action prefix precedes the sole random outcome. Both branches must be feasible and end with capacity four and completed settlement, including when theta is zero or one. The old method remains available after installation. Fixed bounty may settle during installation; capped use pays only on later new-method service. Ordinary Q and delivered beneficiary P are distinct. No retry or external randomization is used.",
+    "inputs": [
+      "all valid capacity/stage/debt states for B=0..8 and both reward schemes",
+      "H=0..10,B=0..8 complete optional-policy counters",
+      "single additional illustration H=12,B=4 for both schemes",
+      "theta=0,1/4,1/3,1/2,2/3,3/4,1",
+      "explicit short policy trees H=0..4,B=0,1,4",
+      "failure-potential table R on c=1,2,4 and j=0,1,F",
+      "expected-funding substitution counterexample H=3,B=3,theta=1/2"
+    ],
+    "bounds": {
+      "main_horizons": [
+        0,
+        10
+      ],
+      "bounty_or_cap": [
+        0,
+        8
+      ],
+      "additional_cases": [
+        {
+          "H": 12,
+          "B": 4
+        }
+      ],
+      "probabilities": [
+        "0",
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3",
+        "3/4",
+        "1"
+      ],
+      "full_policy_tree_horizons": [
+        0,
+        4
+      ],
+      "full_policy_tree_bounties": [
+        0,
+        1,
+        4
+      ],
+      "action_rectangular_q": [
+        0,
+        3
+      ],
+      "action_rectangular_p": [
+        0,
+        4
+      ],
+      "capacities": [
+        1,
+        2,
+        4
+      ],
+      "stages": [
+        0,
+        1,
+        2,
+        3,
+        -1
+      ]
+    },
+    "non_claims": [
+      "Finite agreement does not prove every-horizon formulas or every real probability.",
+      "The two contingent branches are both certified even at probability zero or one; probabilities do not waive feasibility.",
+      "The model has one observed validation outcome, no false signal, no retry, no adversarial equilibrium, and no added physical capacity.",
+      "A deterministic-policy expected outcome set need not contain the whole interval between its minimum and maximum.",
+      "Expected ordinary output is not a welfare, consent, fairness, or legitimate-beneficiary criterion."
+    ]
+  },
+  "execution_artifacts": [
+    "manuscript_v05/notes/TARGET.md",
+    "manuscript_v05/notes/BASE_CHECKPOINT.json",
+    "manuscript_v05/checks/verify_uncertainty.py"
+  ],
+  "software": [
+    {
+      "name": "computation Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "fractions.Fraction",
+      "version": "Python standard library 3.12.14"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

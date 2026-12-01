@@ -2,7 +2,7 @@
 
 Recorded 2026-10-30.
 
-90 primary components and 71 supporting source collections are present with verified file receipts. The receipts cover **138,326 distinct source files**. Older source imports remain separately available.
+91 primary components and 71 supporting source collections are present with verified file receipts. The receipts cover **138,430 distinct source files**. Older source imports remain separately available.
 
 [Browse by completion stage, Lean coverage, and confidence](COMPLETION_STATUS.md) · [Cleanup and finalization queue](FINALIZATION_QUEUE.md). Status labels describe the scope of each linked record. File counts do not measure proof or completion.
 
@@ -48,6 +48,7 @@ For direct PDFs, manuscript text, Lean, and code, use the [clickable browse hub]
 | [Grounded Abstraction](works/monographs-grounded-abstraction.md) | [Reading edition complete](STATUS_CATALOG.md#monographs-grounded-abstraction) | No Lean claim | Recorded written review | 150 | [file record](../manifests/source-imports/monographs-grounded-abstraction.json) |
 | [Machine Theory Compendium](works/machine-theory-compendium.md) | [Needs assessment](STATUS_CATALOG.md#machine-theory-compendium) | Not assessed | Unassessed | 159 | [file record](../manifests/source-imports/machine-theory-compendium.json) |
 | [Realization Calculus: twin edition](works/realization-calculus-twin-edition.md) | [Needs assessment](STATUS_CATALOG.md#realization-calculus-twin-edition) | Not assessed | Unassessed | 261 | [file record](../manifests/source-imports/realization-calculus-twin-edition.json) |
+| [Machine Societies II](works/monographs-machine-societies-ii.md) | [Reading edition complete](STATUS_CATALOG.md#monographs-machine-societies-ii) | No Lean claim | Recorded written review | 104 | [file record](../manifests/source-imports/monographs-machine-societies-ii.json) |
 
 ## Software packages
 

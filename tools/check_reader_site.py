@@ -159,6 +159,9 @@ def check_readable_chapter(root, documents, pages):
         if BOOKS[spec['work']].get('custom_reader')=='large_signal':
             from large_signal_reading import source_math
             expressions=source_math(raw.decode('utf-8-sig'),spec)
+        elif BOOKS[spec['work']].get('custom_reader')=='machine_societies_ii':
+            from machine_societies_ii_reading import source_math
+            expressions=source_math(raw.decode('utf-8-sig'),spec)
         elif BOOKS[spec['work']].get('custom_reader')=='machine_native_reasoning':
             from machine_native_reasoning_reading import source_math
             expressions=source_math(raw.decode('utf-8-sig'),spec)
@@ -210,7 +213,9 @@ def check_readable_chapter(root, documents, pages):
         elif BOOKS[spec['work']].get('custom_reader')=='kcos':
             from kcos_reading import source_macros
             expected_macros=source_macros((root/records[macro_source]['file_url']).read_text(encoding='utf-8-sig'))
-        else:expected_macros=manuscript_macros(main,BOOKS[spec['work']].get('required_macros'))
+        else:
+            macro_text = (root/records[macro_source]['file_url']).read_text(encoding='utf-8-sig') if macro_source != main_path else main
+            expected_macros=manuscript_macros(macro_text,BOOKS[spec['work']].get('required_macros'))
         assert report['macros']==expected_macros
         assert not report['new_proof_review'] and not report['new_lean_execution']
         for node in report['nodes']+report.get('nested_tables',[]):

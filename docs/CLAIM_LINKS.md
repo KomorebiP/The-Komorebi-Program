@@ -726,4 +726,12 @@ A detailed statement index has not yet been transcribed for this work. Follow it
 
 [Written proofs](works/realization-calculus-twin-edition.md#written-proofs) · [Lean](works/realization-calculus-twin-edition.md#lean) · [Code](works/realization-calculus-twin-edition.md#code) · [Evidence](works/realization-calculus-twin-edition.md#evidence)
 
+<a id="monographs-machine-societies-ii"></a>
+
+## Machine Societies II
+
+A detailed statement index has not yet been transcribed for this work. Follow its written proofs and any linked correspondence map. This does not imply that a map or proof is absent from the source edition.
+
+[Written proofs](works/monographs-machine-societies-ii.md#written-proofs) · [Lean](works/monographs-machine-societies-ii.md#lean) · [Code](works/monographs-machine-societies-ii.md#code) · [Evidence](works/monographs-machine-societies-ii.md#evidence)
+
 [Browse works](BROWSE.md) · [Evidence labels](COMPLETION_STATUS.md)

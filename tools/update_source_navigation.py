@@ -289,7 +289,7 @@ Each study includes written derivations, explicit failure controls, and exact Py
             ('Quantum models and circuit constructions',[('monographs-quantum-and-circuits','Quantum and Circuits'),('paper-vii','Quantum Seed Calculus')]),
             ('Discrete and continuous physical models',[('monographs-physics','Physics')]),
             ('Algebraic signal models',[('monographs-large-signal-model','Large Signal Model')]),
-            ('Machine reasoning, abstraction, and interacting agents',[('monographs-machine-native-reasoning','Machine Native Reasoning'),('monographs-machine-societies','Machine Societies')]),
+            ('Machine reasoning, abstraction, and interacting agents',[('monographs-machine-native-reasoning','Machine Native Reasoning'),('monographs-machine-societies','Machine Societies'),('monographs-machine-societies-ii','Machine Societies II')]),
             ('Discovery, proof, and review',[('proof-path-theory','Proof Path Theory'),('komorebi-methodology','Komorebi Methodology')])]
         text+='\n## Further reading\n\n'+table(['Interest','Starting point'],
             [(interest,available_links(items)) for interest,items in routes if available_links(items)])

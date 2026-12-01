@@ -548,6 +548,12 @@ These are reading selections. TeX may depend on additional files, and the ZIP is
 
 [Reading ZIP and contents](https://KomorebiP.github.io/The-Komorebi-Program/downloads.html#realization-calculus-twin-edition) · [Work and evidence](works/realization-calculus-twin-edition.md)
 
+<a id="monographs-machine-societies-ii"></a>
+
+## Machine Societies II
+
+[Reading ZIP and contents](https://KomorebiP.github.io/The-Komorebi-Program/downloads.html#monographs-machine-societies-ii) · [Work and evidence](works/monographs-machine-societies-ii.md)
+
 ## Obtain a full component
 
 Use Git 2.25 or later for sparse checkout. Replace COMPONENT_PATH with the exact source directory linked from the work page. Record the checked-out revision.

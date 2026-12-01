@@ -1,0 +1,67 @@
+% Author: Komorebi P. Evidence summary, separate from frozen proof sources.
+\subsection{Finite evidence, review, and reproducibility}
+The completed record [S10] tests both reward rules at
+\(H=0,\ldots,10\), \(B=0,\ldots,5\), and \(N=0,\ldots,3\),
+plus \((H,B,N)=(12,4,2)\). For positive \(N\), it uses five
+conditional-probability families, truncated to the attempt count:
+all zero, all one, all \(1/2\), \((1/4,3/4,1/3)\), and
+\((3/4,1/4,2/3)\). With \(N=0\), the empty vector is used once.
+These are exact integer and rational calculations without sampling.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Recorded finite check} & \textbf{Count}\\
+\midrule
+Physical parameter cases & 530\\
+Independent action catalogues compared & 1,548\\
+Complete committed branch sets compared & 398\\
+Branch vectors retained across those cases & 80,165\\
+Full optional expected maxima compared & 2,122\\
+Committed expected maxima compared & 2,122\\
+Additional weighted maxima over complete sets & 1,990\\
+Explicit short-policy cases & 62\\
+Accepted policy trees expanded and replayed & 31,255\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 398 positive-attempt cases use \(K=N=1,2,3\). The 2,122
+expected-value comparisons consist of 132 zero-attempt cases and five
+probability vectors for each positive-attempt case. These counts describe
+overlapping parameterized checks, not distinct economies or globally
+distinct policies. The local certificate checks cover 492 bounty-envelope
+edges, 546 capped-use edges, and 240 uninstalled-service edges for the
+declared finite attempt counts and cap states.
+
+Backward branching constructs complete first-success/all-failure vectors.
+A separate forward observation-event construction enumerates the common
+history up to each possible validation and attaches continuations only
+after that observation. Both agree with the stated Cartesian products.
+The optional Bellman calculation admits unfinished research and abandoned
+successes before comparison with the prefix formula. It checks both
+successors for feasibility before applying probabilities, including zero
+and unit probabilities.
+
+Explicit policy trees use \(H=0,\ldots,4\), \(B\in\{0,4\}\),
+\(N=0,1,2\), and both rules, plus \(H=5,B=0,N=2\) for both rules.
+The latter case permits a completed second installation. The trees are
+generated without state aggregation and replayed against an independent
+action enumeration. Raw generation visits 20,800 terminal leaves, including
+rejected endpoints; replay of accepted whole trees visits 63,377 terminal
+branches. These are different operations and counting units.
+
+The first recorded run completed successfully in approximately 4.08 seconds
+under a 60-second wall limit, a 45-second CPU limit, and a 1-GiB memory
+limit. The contract, verifier, input hashes, full result sets, logs, and
+validated manifest are retained under manuscript\_v06 in the research package.
+No failed sequential run occurred, and the recorded grid was not expanded
+after it passed. Earlier failed and completed records remain separate.
+
+The universal claims rest on the proofs. A separate isolated internal audit
+read the target, new raw proofs, and necessary older proof slices without
+numerical evidence or prior verdicts; it found the claims proved as written.
+The package preserves this report, exact source identities, and an initial
+review's disclosed late exposure to prior material. These are internal
+checks, not external peer review or empirical replication. Reproduction
+uses fresh output directories and preserves delivered evidence.

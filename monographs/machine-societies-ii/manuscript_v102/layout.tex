@@ -1,0 +1,153 @@
+% Author: Komorebi P. — monograph presentation, revision 1.0.2.
+\documentclass[11pt,oneside,parskip=half]{scrartcl}
+\usepackage[letterpaper,top=0.90in,bottom=0.88in,left=0.90in,right=0.90in,headsep=0.24in,footskip=0.34in]{geometry}
+\usepackage{fontspec}
+\IfFileExists{fonts/P052-Roman.otf}{%
+  \setmainfont{P052}[Path=fonts/,Extension=.otf,UprightFont=*-Roman,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+}{%
+  \setmainfont{P052}[Ligatures=TeX]
+}
+\IfFileExists{fonts/P052-Roman.otf}{%
+  \setsansfont{NimbusSans}[Path=fonts/,Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Scale=0.92,Ligatures=TeX]
+}{%
+  \setsansfont{Nimbus Sans}[Scale=0.92,Ligatures=TeX]
+}
+\IfFileExists{fonts/P052-Roman.otf}{%
+  \setmonofont{DejaVuSansMono}[Path=fonts/,Extension=.ttf,UprightFont=*,ItalicFont=*-Oblique,BoldFont=*-Bold,BoldItalicFont=*-BoldOblique,Scale=0.78]
+}{%
+  \setmonofont{DejaVu Sans Mono}[Scale=0.78]
+}
+\usepackage{amsmath,amsthm}
+\usepackage{unicode-math}
+\IfFileExists{fonts/P052-Roman.otf}{%
+  \setmathfont[Path=fonts/]{latinmodern-math.otf}
+}{%
+  \setmathfont{Latin Modern Math}
+}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,booktabs,tabularx,longtable,array,enumitem,tikz}
+\usepackage{needspace,etoolbox}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{scrlayer-scrpage}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\definecolor{Ink}{HTML}{382D40}
+\definecolor{Accent}{HTML}{795672}
+\definecolor{Pale}{HTML}{F7F4F7}
+\definecolor{Muted}{HTML}{716C75}
+\definecolor{Rule}{HTML}{DAD4DD}
+\definecolor{LightInk}{HTML}{E7DEE8}
+\definecolor{Gold}{HTML}{A98D5E}
+\definecolor{Cover}{HTML}{3D2943}
+\definecolor{BodyInk}{HTML}{24282A}
+\IfFileExists{fonts/P052-Roman.otf}{%
+  \newfontfamily\displayface{P052-Roman.otf}[Path=fonts/,Ligatures=TeX]
+}{%
+  \newfontfamily\displayface{P052}[Ligatures=TeX]
+}
+\newcommand{\booklabel}[1]{{\sffamily\fontsize{8}{11}\selectfont\addfontfeatures{LetterSpace=9}\MakeUppercase{#1}}}
+\AtBeginDocument{\color{BodyInk}}
+\hypersetup{colorlinks=true,linkcolor=Ink,urlcolor=Accent,citecolor=Accent,
+ pdftitle={Machine Societies II: Labor, Control, Discovery, and Exchange},
+ pdfauthor={Komorebi P.},pdfsubject={Machine labor, agency, discovery, productive reproduction, and adversarial institutions, monograph revision 1.0.2},
+ bookmarksopen=true,bookmarksopenlevel=1,pdfdisplaydoctitle=true}
+
+% The established monograph hierarchy: Palatino-style text and headings, quiet sans-serif navigation.
+\setkomafont{disposition}{\rmfamily\color{Ink}}
+\setkomafont{section}{\rmfamily\fontsize{16}{20}\selectfont\color{Ink}}
+\setkomafont{subsection}{\rmfamily\bfseries\fontsize{12}{15}\selectfont\color{Ink}}
+\setkomafont{subsubsection}{\rmfamily\bfseries\normalsize\color{Ink}}
+\setkomafont{caption}{\sffamily\small\color{Muted}}
+\setkomafont{captionlabel}{\sffamily\bfseries\small\color{Ink}}
+\setkomafont{sectionentry}{\normalfont\rmfamily\color{Ink}}
+\setkomafont{sectionentrypagenumber}{\color{Muted}}
+\setkomafont{partentry}{\rmfamily\bfseries\fontsize{11.3}{14}\selectfont\color{Ink}}
+\setcapindent{0pt}
+\setkomafont{pageheadfoot}{\sffamily\fontsize{7.2}{9}\selectfont\color{Muted}}
+\clearpairofpagestyles
+\manualmark
+\ihead[MACHINE SOCIETIES II]{MACHINE SOCIETIES II}
+\ohead[\leftmark]{\leftmark}
+\ifoot[]{}
+\ofoot[{\rmfamily\fontsize{10}{12}\selectfont\thepage}]{{\rmfamily\fontsize{10}{12}\selectfont\thepage}}
+\pagestyle{scrheadings}
+\markboth{FRONT MATTER}{FRONT MATTER}
+\setlength{\headheight}{17pt}
+\setlength{\emergencystretch}{4em}
+\linespread{1.08}
+\setlength{\parskip}{5.5pt plus1pt minus.5pt}
+\lefthyphenmin=2
+\righthyphenmin=3
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=5000
+\setlength{\parfillskip}{0pt plus1fil}
+\setlist[itemize]{leftmargin=1.3em,itemsep=0.24em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=0.24em,topsep=0.35em}
+\setcounter{tocdepth}{1}
+\RedeclareSectionCommand[tocnumwidth=2.8em,tocbeforeskip=0.32em,
+ beforeskip=1.25\baselineskip,afterskip=0.5\baselineskip]{section}
+\RedeclareSectionCommand[beforeskip=1.1\baselineskip,afterskip=0.35\baselineskip]{subsection}
+\DeclareTOCStyleEntry[beforeskip=0.72em]{part}{part}
+\DeclareTOCStyleEntry[pagenumberwidth=2.6em]{tocline}{section}
+
+% Open table rows and restrained rules remain legible at screen magnification.
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{6pt}
+\setlength{\heavyrulewidth}{0.6pt}
+\setlength{\lightrulewidth}{0.35pt}
+\arrayrulecolor{Muted}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Policy}{\Pi}
+\newcommand{\status}[1]{\par\noindent{\sffamily\bfseries\color{Accent}#1}\quad}
+\newcommand{\purpose}[1]{\status{Purpose}#1\par}
+\newcommand{\develop}[1]{\status{Develop}#1\par}
+\newcommand{\fork}[1]{\status{Open decision}#1\par}
+\newcommand{\target}[1]{\status{Research target}#1\par}
+\newcommand{\paperpart}[2]{\clearpage
+ \phantomsection
+ \markboth{PART #1}{PART #1}
+ \addcontentsline{toc}{part}{Part #1: #2}
+ \vspace*{0.18in}
+ \noindent{\color{Accent}\booklabel{Part #1}}\par\nobreak
+ \vspace{0.20in}
+ {\raggedright\displayface\fontsize{27}{32}\selectfont\color{Ink}#2\par}\nobreak
+ \vspace{0.12in}
+ \noindent{\color{Gold}\rule{42pt}{0.75pt}}\par\nobreak
+ \vspace{-0.10in}}
+\apptocmd{\appendix}{\markboth{APPENDICES}{APPENDICES}}{}{}
+\newtcolorbox{thesisbox}[1][]{enhanced,colback=Pale,colframe=Pale,
+ boxrule=0pt,arc=0pt,borderline west={1.1pt}{0pt}{Gold},
+ left=11pt,right=11pt,top=9pt,bottom=9pt,before skip=10pt,after skip=10pt,#1}
+
+% Keep statements visually distinct without enclosing the subsequent proof.
+\newtheoremstyle{komorebiplain}{0pt}{0pt}{\normalfont}{}
+ {\rmfamily\bfseries\color{Ink}}{.}{0.6em}{}
+\newtheoremstyle{komorebidefinition}{8pt}{8pt}{\normalfont}{}
+ {\rmfamily\bfseries\color{Ink}}{.}{0.6em}{}
+\theoremstyle{komorebiplain}
+\newtheorem{proposition}{Proposition}[section]
+\tcolorboxenvironment{proposition}{enhanced,breakable,colback=Pale,colframe=Pale,
+ boxrule=0pt,arc=0pt,borderline west={1pt}{0pt}{Gold},
+ left=10pt,right=8pt,top=6pt,bottom=6pt,boxsep=0pt,
+ before skip=11pt,after skip=10pt}
+\BeforeBeginEnvironment{proposition}{\Needspace{5\baselineskip}}
+\theoremstyle{komorebidefinition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+\renewcommand{\proofname}{\rmfamily\bfseries\upshape\color{Muted}Proof}
+% Ragged proof paragraphs keep long inline mathematics from producing rivers
+% of stretched word spaces. This changes composition, never statement text.
+\AtBeginEnvironment{proof}{\raggedright}

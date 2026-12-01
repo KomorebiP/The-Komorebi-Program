@@ -6,7 +6,7 @@ Recorded 2026-10-27 · **Komorebi P.**
 
 **Completion, Lean coverage, and confidence describe different things.** A finished book may contain open research. A checked Lean proof may belong to an unfinished project. Choose a completion stage below, open a work's evidence record, then follow its paper, proofs, Lean, and code link.
 
-This guide summarizes the existing release and status records at [source revision `4c09d41f2793`](https://github.com/KomorebiP/The-Komorebi-Program/commit/4c09d41f2793cde15485eb52b789c081d1cfa27c). It covers **90 primary components** and **71 supporting collections**. The labels report those records, rather than a new proof review or Lean run. Each recorded pass keeps its original date and scope.
+This guide summarizes the existing release and status records at [source revision `4c09d41f2793`](https://github.com/KomorebiP/The-Komorebi-Program/commit/4c09d41f2793cde15485eb52b789c081d1cfa27c). It covers **91 primary components** and **71 supporting collections**. The labels report those records, rather than a new proof review or Lean run. Each recorded pass keeps its original date and scope.
 
 [Finalization queue](FINALIZATION_QUEUE.md) · [Detailed evidence catalogue](STATUS_CATALOG.md) · [Component/file index](COMPONENT_INDEX.md) · [Machine-readable status](../manifests/project-status.json)
 
@@ -21,7 +21,7 @@ Entries deferred from the main reading lists remain in the [incubator](INCUBATOR
 | Stage | Primary entries | Meaning |
 |---|---|---|
 | Scoped release | 10 | The release record marks the stated mathematical or executable requirements as complete. The scope below defines what is covered. |
-| Reading edition complete | 41 | The stated manuscript or reader set is released. Formal coverage, review depth, and wider research can remain incomplete. |
+| Reading edition complete | 42 | The stated manuscript or reader set is released. Formal coverage, review depth, and wider research can remain incomplete. |
 | Active development | 19 | A candidate, working manuscript or bounded research milestone with identified unfinished work. |
 | Experiment / prototype | 12 | A research instrument, implementation or experiment whose tested scope does not establish a general scientific endpoint. |
 | Reader available, source qualification pending | 1 | The PDF edition and reading scope have been identified. Matching editable sources, full page review, and reproducible build qualification remain pending. |
@@ -75,7 +75,7 @@ All executable software remains **beta / work in progress**, including implement
 | [Realization Boundaries](STATUS_CATALOG.md#realization-boundaries) | Declared contract recorded | Recorded formal evidence |
 | [Machine Native Reasoning](STATUS_CATALOG.md#monographs-machine-native-reasoning) | Declared contract recorded | Recorded formal evidence |
 
-## Reading edition complete (41)
+## Reading edition complete (42)
 
 | Project and exact scope | Lean | Confidence basis |
 |---|---|---|
@@ -120,6 +120,7 @@ All executable software remains **beta / work in progress**, including implement
 | [Signal Reconstruction](STATUS_CATALOG.md#signal-reconstruction) | Inherited / related evidence | Historical formal evidence |
 | [Stratified Universality](STATUS_CATALOG.md#stratified-universality) | Source available, no current pass | Recorded written review |
 | [Strong Artin: source and evidence](STATUS_CATALOG.md#strong-artin-reader) | Inherited / related evidence | Historical formal evidence |
+| [Machine Societies II](STATUS_CATALOG.md#monographs-machine-societies-ii) | No Lean claim | Recorded written review |
 
 ## Active development (19)
 

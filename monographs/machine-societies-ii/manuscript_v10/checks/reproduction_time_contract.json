@@ -1,0 +1,118 @@
+{
+  "claim_id": "MSII_V10_REPRODUCTION_TIME",
+  "mathematics": {
+    "assertion_tested": "Compare complete bounded integer service action catalogues with the productive-population formula and full maximizing set; compare independent action-enumerating dynamic programs with the single-copy marginal expression; explicitly expand service histories in the named reproduction example; compare dated balance simulation with prefix funding; compute average marginal allocations by complete permutations and independent subset weights, check successor splitting and copied-name counterexamples; compare complete observed-history policy trees with backward terminal-value optimization and both approximation bounds.",
+    "coefficient_domain": "Z and Q, exact Python integers and fractions.Fraction",
+    "conventions": "Population integer, viable if m*n+gamma*n*(n-1)/2<=R. Processing limit a*n, one resource per service. Startup reduces current resource but does not add productive capacity until next period. Single-copy comparison permits copy now once or never, no later births/departures. Rewards have dated nonnegative surplus; storage is an explicit reserve law with no interest, borrowing, or spoilage. Attribution uses normalized monotone games. Terminal toy MDP has three observed states, stay or search actions, and known probabilities; distinct observed successor states retain separate continuations at probability zero and one. When both outcomes lead to state0, one shared continuation is required because policies observe state/action history, not a hidden event label.",
+    "inputs": [
+      "Population grid R=0..20,a=1..5,m=1..3,gamma=0..3",
+      "Copy grid R=0..8,a=1..3,m=1..2,gamma=0..2; every viable n>=1 with n+1 viable, startup=0..3 when affordable; H=1..4,delta=0,1/2,1; terminal W=0 or n^2/2",
+      "Named copy R20,a4,m1,gamma1,n2,startup12,H1..4,delta1/2,W0; all integer service histories",
+      "Funding T0..3, all g and p entries0..2, b0 and K0..3",
+      "Attribution n1..5 with substitutes, complements, weighted cyclic coverage, additive-plus-pair synergy; rho0,1/3,1; successor weights1..k normalized,k1..4; copied substitute names k1..6,s7/3",
+      "Terminal MDP H0..3,theta0,1/2,1,delta0,1/2,1,each initial state0,1,2; W=(0,0,0),(0,2,4),(4,0,3); epsilon0 or1/2,all eight signed perturbations"
+    ],
+    "bounds": {
+      "population_R": [
+        0,
+        20
+      ],
+      "population_a": [
+        1,
+        5
+      ],
+      "population_m": [
+        1,
+        3
+      ],
+      "population_gamma": [
+        0,
+        3
+      ],
+      "copy_R": [
+        0,
+        8
+      ],
+      "copy_a": [
+        1,
+        3
+      ],
+      "copy_m": [
+        1,
+        2
+      ],
+      "copy_gamma": [
+        0,
+        2
+      ],
+      "copy_startup": [
+        0,
+        3
+      ],
+      "copy_H": [
+        1,
+        4
+      ],
+      "funding_T": [
+        0,
+        3
+      ],
+      "funding_entry": [
+        0,
+        2
+      ],
+      "funding_initial": [
+        0,
+        3
+      ],
+      "funding_implementation": [
+        0,
+        3
+      ],
+      "attribution_n": [
+        1,
+        5
+      ],
+      "duplicate_k": [
+        1,
+        6
+      ],
+      "terminal_H": [
+        0,
+        3
+      ],
+      "terminal_states": 3,
+      "terminal_configurations": 5184,
+      "terminal_tree_occurrences": 46224
+    },
+    "non_claims": [
+      "No finite computation proves all real parameter choices, infinite funding horizons, or arbitrary policy systems.",
+      "Processing output is not welfare, and productive admission is not legitimate membership.",
+      "The reserve variant requires genuine storage; unused compute is not a stock.",
+      "The Shapley convention and finite dynamic programming are standard constructions, without novelty or fairness claims.",
+      "Explicit tree counts are parameterized occurrences, including probability-zero branch choices; they are not counts of globally distinct policies.",
+      "No learning, endogenous candidate ordering, unrestricted population control, empirical fit, or identity authentication is established."
+    ]
+  },
+  "execution_artifacts": [
+    "manuscript_v10/notes/TARGET.md",
+    "manuscript_v10/notes/BASE_CHECKPOINT.json",
+    "manuscript_v10/checks/reproduction_time_verify.py",
+    "manuscript_v10/chapters/19_reproduction_time_proofs.tex"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "fractions.Fraction",
+      "version": "Python standard library"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

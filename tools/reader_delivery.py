@@ -24,7 +24,9 @@ JSON_FILES = {'notation/index.json', 'notation/search.json', 'side-reader-index.
 SOURCE_ZIPS = {'downloads/komorebi-sequence-formula-integration-srd02.zip', 'downloads/komorebi-sequence-reading-srd01.zip', 'downloads/komorebi-sequence-union-queries-suq01.zip', 'downloads/komorebi-sequence-archive-navigation-san01.zip', 'downloads/komorebi-sequence-access-sui01.zip', 'downloads/komorebi-sequence-reuse-benchmark-srb01.zip', 'downloads/komorebi-sequence-browser-constructor-sbc01.zip', 'downloads/komorebi-sequence-union-tail-sut01.zip', 'downloads/komorebi-sequence-overlap-construction-sov01.zip', 'downloads/komorebi-sequence-workspace-uws01.zip', 'downloads/komorebi-source-parser-audit-kpa01.zip', 'downloads/komorebi-quadratic-source-coverage-kce03.zip', 'assets/sequence-formula-source.zip',
                'downloads/komorebi-sequence-library-federation-shub01.zip',
                'downloads/komorebi-restored-source-coverage-kce02.zip',
-               'downloads/komorebi-sequence-inspector-sins01.zip'}
+               'downloads/komorebi-sequence-inspector-sins01.zip',
+               'assets/chemistry/stage15-replay.zip', 'assets/chemistry/stage16-replay.zip',
+               'assets/chemistry/stage17-replay.zip', 'assets/chemistry/stage18-replay.zip'}
 PAPER_DOWNLOADS = {'assets/weighted-central-binomial-hankel.pdf',
                    'assets/weighted-central-binomial-hankel.html'}
 
@@ -34,7 +36,9 @@ def sha(raw):
 
 
 def compressed_json(path):
-    return path in JSON_FILES or bool(re.fullmatch(r'(?:notation/(?:data|reader)/[a-z0-9-]+|sequence-models/data/[0-9]{2})\.json', path))
+    return path in JSON_FILES or bool(re.fullmatch(
+        r'(?:notation/(?:data|reader)/[a-z0-9-]+|sequence-models/data/[0-9]{2}'
+        r'|search/[0-9a-f]{40}/(?:metadata|terms|postings/[0-9]+))\.json', path))
 
 
 def asset_name(path):

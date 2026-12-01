@@ -1,0 +1,240 @@
+\section{Productive reproduction under a shared resource ceiling}
+\label{sec:rep-productive}
+A new agent can add productive competence while increasing the demands on
+its institution. Those effects must enter the same resource account.
+The earlier claim-preserving copies changed neither hardware nor productive
+opportunity. Their erasure argument therefore does not apply to the
+productive population considered here.
+
+Let \(n\) be the number of active task-capable agents. A common resource
+ceiling \(R\) supports upkeep \(mn\), pairwise congestion
+\(\gamma n(n-1)/2\), and service production at one resource unit per
+service. Each agent can process at most \(a\) services per period. Thus
+\begin{align}
+ M(n)&=mn+\frac{\gamma n(n-1)}2,\\
+ Y(n)&=\min\{an,R-M(n)\},\qquad M(n)\le R.
+ \label{eq:rep-main-output}
+\end{align}
+Here \(a,m>0\) and \(\gamma\ge0\). The quantities are divisible;
+population remains integer. The institution receives the stated resource
+ceiling each period. This model does not manufacture that resource by
+copying software, and it does not describe energy or material self-sufficiency.
+Pairwise congestion is a specified reduced cost, not a universal law.
+
+The first term in \eqref{eq:rep-main-output} is a processing limit and the
+second is a resource limit. Additional agents raise the first while reducing
+the second. Let \(n_c\) be the largest integer satisfying
+\(an+M(n)\le R\). Proposition~\ref{prop:rep-population} proves that it suffices to compare \(n_c\) with \(n_c+1\) when the latter is viable.
+The comparison is exact, including a possible tie, rather than a continuous
+approximation rounded to the nearest integer.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/productive_reproduction.pdf}
+\caption{A productive copy changes processing capacity and resource demand.
+The left panel shows the exact viable integer populations. The right panel
+compares creating one copy now with never copying at the stated startup cost and
+discount. Lines guide the eye between integer cases; the values are conditional
+model outputs, not observations. Exact provenance is recorded in [S14].}
+\label{fig:productive-reproduction}
+\end{figure}
+The figure uses \(R=20\), \(a=4\), \(m=1\), and \(\gamma=1\).
+Six agents are not viable because upkeep and congestion alone cost 21.
+Three maximize service. That statement neither prohibits a fourth agent
+for another purpose nor grants the first three a right to exclude it.
+Different objectives, permissions, capabilities, or resource inputs change
+the decision. Population arithmetic and membership authority remain
+separate questions.
+
+\subsection*{Startup cost, future benefit, and the endpoint}
+Suppose a copy costs \(\kappa\) resource units now and becomes productive
+next period. Startup and ordinary service compete for the current budget;
+the copy does not already supply its next-period processing capacity.
+Compare creating one copy now with never copying, with no further births or
+departures. Let
+\[
+ L=Y(n)-\min\{an,R-M(n)-\kappa\},\qquad
+ \Delta=Y(n+1)-Y(n).
+\]
+Feasibility requires both the current startup budget and a viable new
+population. With \(H\) measured periods, discount \(\delta\), and explicit
+terminal evaluation \(W\), the exact gain is
+\begin{equation}
+ G_H^W=-L+\Delta\sum_{t=1}^{H-1}\delta^t
+       +\delta^H\bigl(W(n+1)-W(n)\bigr).
+ \label{eq:rep-main-gain}
+\end{equation}
+Proposition~\ref{prop:rep-copy} proves the formula. It compares those two
+policies; delayed births, departures, heterogeneous workers, or further
+replication require a larger policy set. A startup resource cost can exceed
+the loss of ordinary service when some current resource would otherwise
+be unused. That spare capacity still has possible alternative uses that
+this service-only objective does not price.
+
+For the displayed facility, start with two agents and set \(\kappa=12\).
+The copying period supplies five services instead of eight, so \(L=3\).
+Thereafter three agents supply twelve rather than eight, so \(\Delta=4\).
+At \(\delta=1/2\) and \(W=0\), the gains for horizons one through four
+are \(-3,-1,0,1/2\). The same physically feasible birth therefore has a
+different ranking as the evaluation horizon changes.
+
+For \(0\le\delta<1\), \(W=0\), and \(\Delta>0\), some finite
+horizon favors the copy exactly when
+\(\delta\Delta/(1-\delta)>L\). A positive processing contribution does
+not by itself establish a positive discounted return. Conversely, an
+endpoint that discards all future service can undervalue a productive copy.
+
+\section{Continuing discovery rewards and dated funding}
+\label{sec:tail-rewards}
+Permanent usefulness, a permanent record of contribution, and a permanent
+fixed payment are three different statements. A record can remain after a
+method is superseded. A contract can remain in force after its original
+funding source disappears. A method can remain technically usable while
+contributing little against a better available alternative.
+
+At each date, let \(g_t\) be the nonnegative resource surplus available
+for project awards after agreed baseline service, upkeep, and the costs
+charged to that date. This quantity requires a declared counterfactual and
+an actual implementation plan. It is not raw theoretical compute savings.
+An upfront implementation cost \(K\) is charged once, not subtracted again
+from the same surplus flow.
+
+Without storage, reward payments must satisfy
+\begin{equation}
+ \sum_i p_{i,t}\le g_t.
+ \label{eq:tail-flow}
+\end{equation}
+A perpetual share can be written \(p_t=\rho_tg_t\), with
+\(0\le\rho_t\le1\). The rule may remain in effect indefinitely while
+actual payment falls to zero. This preserves a continuing contractual rule
+without pretending that an obsolete method continues to release resources.
+An institution may instead finance a fixed award from other sources, but
+those sources must be identified in its funding account.
+
+\subsection*{A reserve is an additional technology}
+A separate model allows a genuine storable resource reserve \(b_0\), no
+borrowing or interest, and payments after the current surplus arrives.
+After paying \(K\), the balance is
+\begin{equation}
+ b_T=b_0-K+\sum_{t=1}^T(g_t-p_t).
+ \label{eq:tail-main-balance}
+\end{equation}
+Proposition~\ref{prop:tail-funding} proves that funding is possible exactly
+when implementation is affordable and every prefix balance is nonnegative.
+Unused compute time is not automatically a stored resource. A promise of
+future compute introduces an issuer and its future capacity obligations;
+the balance equation alone does not certify those obligations.
+
+If a discovery releases ten resource units in each of two periods and none
+thereafter, its total available surplus is twenty. With no initial reserve
+or implementation charge, payments of five can be supported for four
+periods by carrying the early surplus forward, but the fifth payment fails.
+Without storage, the third payment already fails. For any finite initial
+reserve and finite total future surplus, a strictly positive eventual
+payment floor is impossible within this funding model.
+
+Discounted affordability is weaker than dated funding. With discount
+\(1/2\), a payment of two today and a surplus of four next period have
+the same present value. With no initial reserve, today's payment still
+cannot be made. Conversely, a perpetual payment of one funded by a
+perpetual surplus of two is feasible under the stated flow rule. Its
+discounted payment value is finite for every discount below one. Neither
+the word ``perpetual'' nor a finite present value resolves liquidity.
+
+\section{Cumulative attribution, successors, and claim boundaries}
+\label{sec:tail-attribution}
+When methods replace or complement one another, attributing the full
+standalone benefit to each contributor can spend the same resource surplus
+several times. A contribution rule needs a common baseline, a date, a
+defined set of contributors, and a joint value function.
+
+One explicit convention uses the finite average-marginal allocation [E4].
+Let \(C_t\) be recognized contribution classes and let \(v_t(S)\) be
+the resource surplus available when the classes in \(S\) are available
+for optional use. Assume \(v_t(\varnothing)=0\) and monotonicity. Keeping
+previously feasible methods available at their original surplus ensures
+monotonicity. Compulsory deployment or unavoidable membership costs can
+violate it.
+Average each class's marginal increase over all orders of arrival and
+call it \(\phi_{i,t}\). Proposition~\ref{prop:tail-attribution} gives
+\begin{equation}
+ \phi_{i,t}\ge0,
+ \qquad \sum_{i\in C_t}\phi_{i,t}=v_t(C_t).
+ \label{eq:tail-main-shares}
+\end{equation}
+Therefore the project payments \(p_{i,t}=\rho_t\phi_{i,t}\), with
+\(0\le\rho_t\le1\), respect the currently available surplus. The rule
+allocates the declared joint surplus exactly once.
+The choice of \(\rho_t\), the counterfactual, and the contribution classes
+remains institutional.
+
+For example, suppose an older method alone releases ten units and a newer
+substitute alone releases fifteen; together they still release fifteen.
+With both counted as contributors, their average-marginal shares are five
+and ten. The older method receives a positive share because the convention
+evaluates its contribution in coalitions where the newer method is absent.
+A rule based solely on actual use could instead give it zero. The arithmetic
+does not decide which attribution policy is legitimate. New contributions
+can change prospective shares without rewriting payments already made.
+
+\subsection*{A claimant name is not a new contribution}
+The attribution unit matters. If either of two substitute contributors can
+independently produce surplus \(s\), each receives \(s/2\) under the
+same convention. If the first is relabeled as \(k\) identical claimant
+names and each name is counted independently, their aggregate share becomes
+\(ks/(k+1)\), although the available surplus and technology did not change.
+The formula rewards identity proliferation under that admission rule.
+
+Recognizing a contribution class and dividing its existing payment among
+successors with weights summing to one preserves its aggregate claim.
+This is a conditional accounting safeguard, not proof that lineage is
+observable or that admission cannot be corrupted. A descendant that adds
+productive capability can have a distinct contribution; the earlier result
+about copied names does not deny that possibility. Project attribution also
+does not determine wages, consent, exit rights, or the standing of a
+temporary executor.
+
+\section{Preserving future possibilities at a finite horizon}
+\label{sec:tail-options}
+Two institutions can end with equal capacity and settled claims while
+retaining different discoveries, untried candidates, or permissions. They
+are not equivalent for a future objective merely because their current
+resource accounts agree.
+
+For a finite fully observed policy system with a sufficient Markov state,
+give the terminal state an explicit
+value \(W(x_H)\) and evaluate
+\begin{equation}
+ \mathbb E\!\left[\sum_{t=0}^{H-1}\delta^tq_t
+                         +\delta^HW(x_H)\right].
+ \label{eq:tail-main-objective}
+\end{equation}
+The state must retain the information on which future feasibility and
+valuation depend. If \(W\) is derived from a specified continuation
+problem, backward optimization composes the measured and future periods.
+If it is a declared value judgment, the resulting policy is conditional on
+that judgment. A scalar terminal number does not itself reserve resources
+for future claims or replace the action constraints.
+
+Proposition~\ref{prop:tail-terminal} supplies the finite recursion and a
+useful error bound. If an approximate terminal value is uniformly within
+\(\epsilon\) of the stated one, the optimized value changes by at most
+\(\delta^H\epsilon\). A policy selected using the approximation loses
+at most \(2\delta^H\epsilon\) under the stated objective. No such
+guarantee follows if the omitted future opportunity has no established
+bound.
+
+A one-period example makes the distinction concrete. One feasible action
+produces five services and leaves no further valued opportunity. Another
+produces four and leaves an opportunity worth four continuation units.
+At discount \(1/2\), their totals are five and six, respectively. Ignoring
+the endpoint reverses the ranking. The example stipulates the continuation
+value; obtaining it from learning, candidate selection, or a future economy
+is a further modeling task.
+
+The resulting account can accommodate a discovery useful for one week, a
+method that permanently reduces a recurring resource demand, or a copy
+whose main contribution occurs after the reporting date. Each comparison
+still needs its feasible implementation, counterfactual, payment rule, and
+continuation. A permanent historical contribution does not eliminate any
+of those requirements.

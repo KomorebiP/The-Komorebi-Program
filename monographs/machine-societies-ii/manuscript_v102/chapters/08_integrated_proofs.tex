@@ -1,0 +1,422 @@
+\par\Needspace{12\baselineskip}
+\section{Exact results for the integrated capacity economy}
+\label{app:integratedcase}
+
+This appendix proves the integrated model's production and compensation
+frontiers. The state is \((c,j)\), where \(c\in\{1,2,4\}\) is available
+capacity and \(j\in\{0,1,2,3\}\) records no candidate, a candidate, a
+validated method, or an installed method. Initially \((c,j)=(4,0)\).
+All three project stages succeed. They can be carried out by different
+temporary worker episodes.
+
+An action chooses maintenance \(m\in\{0,1\}\), one possible stage advance
+\(a\in\{0,1\}\), ordinary service quantity \(q\in\mathbb Z_{\ge0}\),
+and delivered beneficiary compute \(p\ge0\). Advancement is forbidden at
+\(j=3\). With \((g_0,g_1,g_2,g_3)=(1,2,1,0)\), the common budget and
+transition are
+\begin{align}
+m+g_ja+\ind_{\{q>0\}}+(2-\ind_{\{j=3\}})q+p&\le c,
+\label{eq:integrated-budget-proof}\\
+c'&=\begin{cases}4,&m=1,\\\max(1,c-2),&m=0,\end{cases}
+&j'&=j+a.
+\label{eq:integrated-transition-proof}
+\end{align}
+Ordinary service uses the beginning-of-period method. An installation
+therefore improves its cost only from the next period. Payment is compute
+actually supplied to the beneficiary account's designated tasks, possibly
+through delegated execution; it is charged once in the displayed budget.
+It is recorded separately from ordinary service.
+
+For the bounty model, \(B,p\in\mathbb Z_{\ge0}\). Outstanding bounty
+\(d\) begins at zero, installation creates it once, and
+\begin{equation}
+e=\ind_{\{j=2,\,a=1\}},\qquad
+0\le p\le d+Be,\qquad d'=d+Be-p.
+\end{equation}
+Settlement in the installation period is permitted by this aggregate
+timing convention. No bounty is payable earlier. The measured endpoint
+requires \(c_H=4\) and \(d_H=0\). Write
+\(Q=\sum_{t=0}^{H-1}q_t\) and \(P=\sum_{t=0}^{H-1}p_t\).
+An installed, fully settled history has \(P=B\).
+
+\subsection{Local certificates for uniform bounds}
+The following three functions are state potentials used in the proofs.
+They introduce no additional resource or entitlement.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(j\)&\(c\)&\(U(c,j)\)&\(V(c,j)\)&\(W(c,j)\)\\
+\midrule
+0&1&0&0&0\\
+0&2&0&0&0\\
+0&4&0&0&0\\
+1&1&1&1&0\\
+1&2&1&1&0\\
+1&4&2&3&1\\
+2&1&3&4&1\\
+2&2&4&6&2\\
+2&4&4&6&2\\
+3&1&5&5&2\\
+3&2&5&5&2\\
+3&4&6&7&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For every bounty transition, with \(s=(c,j)\) and \(s'=(c',j')\),
+\begin{align}
+q&\le2+U(s)-U(s'),\label{eq:integrated-potential-u}\\
+p+q+\left\lceil\frac q2\right\rceil
+&\le3+V(s)-V(s').\label{eq:integrated-potential-v}
+\end{align}
+Both inequalities can be checked directly from the budget. Before
+installation, \(q\) is zero or one; afterward it is at most three.
+For the second inequality, before the installation period \(p=0\), so
+its left side is zero or two. With the debt limit relaxed, its maximum
+during installation is \(c-m-1\), attained with \(q=0\).
+After installation that maximum is \(c-m\), except at \(c=4,m=0\),
+where \(q=3\) gives five. Substitution in the table proves the displayed
+bounds, as does direct substitution of the largest feasible \(q\) for
+the first inequality.
+
+For clarity, this local case check can use the larger transition set
+allowing every affordable integer payment during installation or afterward,
+without requiring an available debt balance. It contains 72 transitions
+over the twelve states. The actual bounty histories form a subset. The
+bounded ranges \(0\le q\le3\), \(0\le p\le4\) omit no physically
+admissible action. The accompanying exact checker verifies this entire
+certificate domain separately from its finite-horizon calculations.
+
+\subsection{The complete bounty frontier}
+
+\begin{proposition}[Installed production with a fully settled bounty]
+\label{prop:integrated-frontier}
+Let \(H\ge3\), \(B\ge0\), and \(Q\ge0\) be integers. An installed
+history from \((4,0)\) ending at capacity four, paying bounty \(B\) in
+full, and producing \(Q\) ordinary services exists if and only if
+\begin{equation}
+Q\le2H-6,\qquad
+B+Q+\left\lceil\frac Q2\right\rceil\le3H-7.
+\label{eq:integrated-frontier}
+\end{equation}
+No installed history exists for \(H<3\).
+\end{proposition}
+\begin{proof}
+Summing \eqref{eq:integrated-potential-u}, using
+\(U(4,0)=0\) and \(U(4,3)=6\), gives \(Q\le2H-6\).
+Summing \eqref{eq:integrated-potential-v}, using
+\(V(4,0)=0\), \(V(4,3)=7\), and \(P=B\), gives
+\[
+B+Q+\sum_{t=0}^{H-1}\left\lceil\frac{q_t}{2}\right\rceil
+\le3H-7.
+\]
+The sum of the ceilings is at least \(\lceil Q/2\rceil\), proving
+necessity.
+
+For sufficiency, maintain and advance in each of the first three periods,
+with no ordinary service. This reaches \((4,3)\); the installation period
+has capacity to pay up to two bounty units. In the remaining \(n=H-3\)
+periods, maintain throughout and pack the \(Q\le2n\) services into
+\(A=\lceil Q/2\rceil\) positive-service periods. Use two services in
+each such period except for one possible single service.
+
+A maintained period with \(q=0,1,2\) respectively permits
+\(p\le3,1,0\). Including the installation period, the total available
+payment capacity is therefore
+\[
+2+3n-Q-A=3H-7-Q-\left\lceil\frac Q2\right\rceil.
+\]
+Each period permits every integer from zero through its payment capacity,
+so every integer total up to this sum can be distributed among them.
+Choose payments totaling \(B\). Nonnegative partial sums cannot exceed
+that total; hence each payment fits the remaining bounty. The construction
+ends with capacity four and no debt. Finally, installation requires three
+distinct stage advances, so fewer than three periods cannot suffice.
+\end{proof}
+
+The installed branch is feasible exactly when
+\(H\ge3\) and \(B\le3H-7\). On that domain its maximum ordinary
+output is
+\begin{equation}
+Q_H^{\mathrm{bounty}}(B)
+=\min\!\left\{2H-6,
+\left\lfloor\frac{2(3H-7-B)}3\right\rfloor\right\}.
+\label{eq:integrated-bounty-max}
+\end{equation}
+Indeed, \(Q+\lceil Q/2\rceil=\lceil3Q/2\rceil\), and the
+inequality in \eqref{eq:integrated-frontier} can be inverted exactly.
+When the feasibility condition fails, this branch is empty; a negative
+expression is not an attainable output.
+
+For a fixed bounty, set
+\begin{equation}
+L(B)=\max\!\left\{6,
+\left\lceil\frac{14+2B}{3}\right\rceil\right\}.
+\end{equation}
+Then \(Q_H^{\mathrm{bounty}}(B)=2H-L(B)\) on its feasible domain.
+Without installation, ordinary quantity is at most one per period, and
+maintained service attains \(H\). Thus an objective counting only ordinary
+service first strictly prefers funded installation at \(H=L(B)+1\),
+with a tie at \(H=L(B)\). Both comparison horizons are feasible.
+This is a service-output comparison; beneficiary compute remains a
+separately evaluated outcome.
+
+\subsection{Matching completed compensation with a capped use rule}
+For the capped rule, installation opens a remaining contingent entitlement
+\(d=B\), but pays nothing in that period. When a period begins installed,
+\(p=\min(q,d)\) and \(d'=d-p\). Once the cap is exhausted, later
+installed service is uncharged. Here \(B,d,p\) are integers.
+For the completed-compensation comparison require
+\((c_H,j_H,d_H)=(4,3,0)\). A positive unexhausted cap is not by itself
+a matured debt or default; exhaustion is an explicit comparison condition.
+
+\begin{proposition}[Exact capped-use production interval]
+\label{prop:integrated-capped}
+For nonnegative integers \(H,B\), an installed history exhausting this
+cap and ending at capacity four exists exactly when \(H\ge B+3\).
+On that domain its attainable ordinary totals are exactly the integers
+\begin{equation}
+B\le Q\le2H-6-B.
+\label{eq:integrated-capped}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Every payment satisfies \(p\le q\), so complete payment gives \(B\le Q\).
+The potential \(U\) also satisfies
+\[
+q+p\le2+U(s)-U(s')
+\]
+for this rule. Before installation, including the installation period,
+\(p=0\) and this is \eqref{eq:integrated-potential-u}.
+After installation, positive service implies \(q+p\le c-m-1\).
+At capacity four the right side is two with maintenance and three
+without it, matching the potential bound. At capacity two or one,
+the remaining feasible cases satisfy the same inequality; \(q=0\)
+also forces \(p=0\). Telescoping yields \(Q+B\le2H-6\).
+Together with \(B\le Q\), this requires \(H\ge B+3\).
+
+Conversely, use three maintained stage advances, then \(B\) maintained
+periods with \(q=p=1\), exhausting the cap. In the remaining
+\(H-3-B\) periods choose maintained quantities from \(\{0,1,2\}\),
+with \(p=0\). Every integer in the stated interval is obtained.
+The construction includes \(B=0\) and preserves terminal capacity four.
+\end{proof}
+
+At \(H=7,B=4\), the bounty permits \((Q,P)=(6,4)\), whereas the
+exhausted capped rule permits only \((4,4)\). Both end installed at
+capacity four with no further reward from this project. The difference
+comes from settlement eligibility and timing: the bounty can use the
+installation period's spare capacity. These rules still allocate
+different risks before the outcome is known.
+
+\subsection{A continuing unit royalty}
+The uncapped unit royalty instead imposes \(p=q\) whenever a period
+begins installed, and \(p=0\) otherwise. It continues after the measured
+horizon.
+
+\begin{proposition}[Installed throughput under a unit royalty]
+\label{prop:integrated-unit-royalty}
+For every integer \(H\ge3\), the maximum ordinary output among installed
+histories ending at capacity four and respecting the unit royalty is
+\begin{equation}
+Q_H^{\mathrm{unit}}=H-3.
+\end{equation}
+An attaining history supplies \(P=H-3\) beneficiary compute and admits
+uninterrupted future service under the same rule.
+\end{proposition}
+\begin{proof}
+The local potential \(W\) satisfies
+\[
+q\le1+W(s)-W(s')
+\]
+for every unit-royalty transition. Before installation \(q\le1\);
+afterward \(q=2\) would cost at least five even without maintenance,
+so again \(q\le1\). Substituting the possible maintenance and stage
+transitions in the table gives the inequality. Its sum, with
+\(W(4,0)=0\) and \(W(4,3)=3\), proves \(Q\le H-3\).
+Three maintained advances followed by maintained \(q=p=1\) periods
+attain equality. The latter action costs four and returns to capacity
+four, so it can continue indefinitely.
+\end{proof}
+
+An institution permitted to avoid installation can instead produce \(H\)
+ordinary services. The installed witness supplies a different output
+vector because it also delivers beneficiary compute. Neither comparison
+chooses a legitimate valuation of those outcomes. Other maximizing
+histories can deliver some ordinary service before installation, so
+\(P=Q\) is asserted for the stated witness, not every maximizer.
+
+\subsection{An uninterrupted mandate during development}
+
+\begin{proposition}[A service mandate blocks the first advance]
+\label{prop:integrated-mandate}
+Starting at \((4,0)\), imposing \(q_t\ge1\) in every measured period
+and terminal capacity four leaves the unique action history
+\begin{equation}
+(m_t,a_t,q_t,p_t)=(1,0,1,0)
+\quad\text{for every }t.
+\end{equation}
+This holds for the bounty, capped-use, and uncapped royalty rules.
+\end{proposition}
+\begin{proof}
+Before any first advance, a positive quantity is exactly one and costs
+three. Adding maintenance uses all four units. Advancing stage zero
+as well requires omitting maintenance, leaving capacity two. The next
+positive uninstalled service would then be impossible. Thus the first
+advance cannot precede the last period; at the last period it would
+violate the terminal requirement. No advance occurs. The same argument
+excludes every omission of maintenance, leaving the stated history.
+At \(H=0\), the empty history gives the corresponding vacuous case.
+\end{proof}
+
+The mandate is an institution-level service promise. Its effect does not
+depend on requiring each individual worker to remain active throughout.
+
+\subsection{The contract-aware continuation set}
+For real \(\rho\ge0\), require divisible payment \(p=\rho q\) on
+every installed service. Let \(\mathscr K_\rho\subseteq\{1,2,4\}\)
+be the installed capacities from which some infinite history provides
+\(q\ge1\) in every future period while honoring that rule.
+
+\begin{proposition}[The royalty changes the continuation kernel]
+\label{prop:integrated-kernel}
+For the compulsory installed-method rule,
+\begin{equation}
+\mathscr K_\rho=
+\begin{cases}
+\{4\},&0\le\rho\le1,\\
+\varnothing,&\rho>1.
+\end{cases}
+\end{equation}
+If the old method remains an available royalty-free alternative,
+capacity four admits uninterrupted service for every \(\rho\ge0\).
+\end{proposition}
+\begin{proof}
+For \(\rho\le1\), maintained \(q=1,p=\rho\) costs
+\(3+\rho\le4\) and returns to capacity four.
+Capacity one cannot supply a positive service. At capacity two,
+\(\rho>0\) prevents even the next service; when \(\rho=0\),
+the only positive action omits maintenance and reaches capacity one.
+Neither low-capacity state has an infinite positive-service continuation.
+
+If \(\rho>1\), positive service with maintenance costs more than four.
+Any positive-service action must omit maintenance and move from capacity
+four to two, where the next service is impossible. This proves the empty
+kernel. With the old method retained, maintained one-unit ordinary
+service costs \(1+1+2=4\), bears no royalty, and returns to four
+regardless of \(\rho\).
+\end{proof}
+
+The distinction preserves the optional-knowledge result: adding an optional
+method does not remove the previous continuation when the old policy and
+its evaluated resource law remain available. Compulsory post-installation
+use changes that policy domain.
+
+\subsection{Copies, available slack, and future commitments}
+The specified copy creates an additional episode, consumes \(\gamma\)
+capacity units once, and splits one beneficiary's share without changing
+the aggregate claim. It adds no hardware, independent evidence, stage
+parallelism, or authority. Individual split allocations are divisible;
+the aggregate payment conventions remain unchanged.
+
+\begin{proposition}[Copy costs at a finite deadline]
+\label{prop:integrated-copy}
+An optional copy of nonnegative cost does not change the projected
+feasible set of aggregate service, aggregate payment, project stage,
+terminal capacity, and aggregate outstanding claim.
+If exactly one copy is required, the installed bounty frontier
+\eqref{eq:integrated-frontier} remains attainable for integer
+\(\gamma=1\) or \(2\). For \(\gamma=3,H=3\), no installed
+terminal-capable history exists, even at bounty zero.
+\end{proposition}
+\begin{proof}
+Deleting an optional copy weakly relaxes each budget, preserves the
+aggregate claim, and leaves the other transitions and projected outcomes
+unchanged. Conversely, choosing no copy is permitted. This proves equality
+of the two projected sets.
+
+For a required copy of cost one or two, place it in the first maintained
+research period of the attainment construction for
+Proposition~\ref{prop:integrated-frontier}. Research and maintenance use
+two units there, leaving two available. All later actions and claims can
+remain as constructed.
+
+At \(H=3\), installation requires an advance in every period. A
+cost-three copy cannot share verification, whose cost is already two.
+It cannot share the final installation with maintenance, whose combined
+cost is two. If it shares the first advance, maintenance must be omitted,
+leaving capacity two. Verification then omits maintenance and leaves
+capacity one, where final installation and terminal maintenance cannot
+coexist. This exhausts the three possible copy periods.
+\end{proof}
+
+The projection deliberately omits the additional worker's existence and
+the individual beneficiary vector. Positive copying cost can occupy
+otherwise unused capacity; this does not make that cost physically zero.
+
+\begin{proposition}[A future copying promise competes with a royalty]
+\label{prop:integrated-future-copy}
+Begin installed at capacity four, require ordinary service \(q\ge1\)
+in every future period, and impose compulsory royalty \(\rho\ge0\).
+Requiring one future copy of cost \(\gamma>0\) is feasible exactly when
+\begin{equation}
+\gamma+\rho\le1.
+\end{equation}
+For the contract's positive integer copy costs, this permits only
+\(\gamma=1,\rho=0\).
+\end{proposition}
+\begin{proof}
+Every infinite positive-service history must maintain in every period:
+omission from capacity four reaches capacity two, from which no such
+infinite continuation exists. In the copy period, the minimum combined
+cost is therefore \(1+1+(1+\rho)+\gamma=3+\rho+\gamma\).
+Capacity four requires the stated inequality. Conversely, maintain
+\(q=1\) in every period and perform the copy once. The inequality makes
+that period feasible, and conservation of the aggregate royalty permits
+the same maintained service afterward.
+\end{proof}
+
+This last result concerns an additional future promise. A service-only
+continuation certificate does not certify future reproduction, just as
+a physical capacity certificate does not automatically certify the
+payment obligations attached to its use.
+
+\subsection{Exact finite evidence and its limits}
+The accompanying computation [S6] uses exact integers and rational fractions.
+For every \(H,B\in\{0,\ldots,12\}\), it compares complete installed outcome
+sets with the displayed bounty and capped-use formulas under flexible
+service, and with the empty installed set under the every-period
+positive-service requirement. It also records
+perpetual-royalty outcomes at rates zero and one over the same horizons.
+Separate forward and backward recurrences agree, and direct expansion of
+complete action histories checks 100 selected cases through \(H=4\).
+Those expansions visit 9,504 complete leaves across the cases; this is not a
+count of globally distinct action histories.
+
+The local certificate checks cover all 72 bounty-envelope transitions,
+47 unit-royalty transitions, and 76 capped-use action shapes. The physical
+budget supplies finite bounds on \(q,p\); for the capped local rule,
+\(\min(q,d)\) takes no new value once \(d\ge3\). These local checks have
+no horizon cutoff. The preceding arguments supply the telescoping,
+endpoint, and constructive-attainment steps needed for the universal claims.
+
+Two graph procedures compute the perpetual-service kernel at the exact
+rates \(0,\tfrac12,1,\tfrac32,2\), including the retained-old-method variant.
+Copying checks use costs zero through three, bounties \(0,2,4\), and
+horizons zero through eight; 455 exact share calculations check conservation
+under divisible individual settlement. The proofs above, rather than an
+extrapolation from these samples, establish the stated real-parameter and
+all-horizon conclusions.
+
+The first recorded run stopped at an incorrect expected count of 82 for
+the bounty-envelope transitions. The correct count is 72. No potential
+inequality failed. Its original inputs, logs, and failed manifest remain
+preserved separately from the corrected, completed run. The research
+package supplies the computation contract, source hashes, output records,
+review provenance, and commands for a fresh reproduction without replacing
+the delivered evidence.
+
+All of these checks concern the declared deterministic economy. They do
+not supply worker preferences, strategic incentives, empirical transition
+laws, or a legitimate entitlement rule. Those are further model choices
+and research questions, not consequences of an exact calculation.

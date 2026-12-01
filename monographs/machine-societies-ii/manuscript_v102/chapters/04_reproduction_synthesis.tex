@@ -1,0 +1,508 @@
+\paperpart{VII}{Reproduction, maintenance, and societal continuity}
+
+\section{Creating agents under shared resource constraints}
+\label{sec:replication}
+Creating an agent changes an economic state. It may add a worker episode,
+a competence, an independent decision center, a claimant, or an institutional
+member. Copying executable code alone does not entail each of these effects.
+A new process can share the same hardware bottleneck, policy controller,
+evidence source, and account as its parent.
+
+The transition should identify its startup resources, expected maintenance,
+access permissions, liabilities, and effects on other participants.
+Under a declared scalar evaluation and horizon, one possible decomposition is
+\begin{align}
+\Delta W={}&\Delta B_{\mathrm{capability}}-C_{\mathrm{start}}
+-C_{\mathrm{maintain}}\\
+&-\Delta C_{\mathrm{congestion}}-\Delta C_{\mathrm{coordination}}.
+\end{align}
+The terms must be mutually consistent: maintenance cannot be subtracted once
+as a direct expense and again as the same loss of productive capacity.
+Shared resource effects require comparison with a specified allocation
+without the new agent.
+
+\subsection*{A small congestion example}
+For homogeneous workers, consider
+\begin{equation}
+W(n)=3\min(n,3)-n-\frac{n(n-1)}4,\qquad n\in\N.
+\end{equation}
+Benefit saturates at three workers, each worker costs one unit, and each
+pair incurs one-half unit of congestion cost. The values are
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(n\) & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+\(W(n)\) & 2 & \(3.5\) & \(4.5\) & 2 & \(-1\) & \(-4.5\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The maximum occurs at three because of the stipulated benefit and cost
+functions. The example establishes a possible congestion mechanism, not
+a preferred population size for machine societies.
+
+For general benefit \(B(n)\), unit cost \(c\), and congestion \(D(n)\),
+an additional worker improves the scalar total exactly when
+\begin{equation}
+B(n+1)-B(n)>c+D(n+1)-D(n).
+\end{equation}
+A creator facing only \(c\) can favor an expansion whose congestion burden
+falls elsewhere. A creator whose discovery benefits others can instead
+underinvest. Admission deposits, quotas, marginal-cost charges, negotiated
+creation, and collective scheduling respond to different parts of this
+problem. Their administrative cost and tendency to protect incumbents belong
+in the comparison.
+
+\subsection*{Replication and the creation of rights}
+The resource-admission rule and the membership rule should be separate.
+An institution may permit another execution while withholding an additional
+vote; it may divide an existing claim among descendants while recognizing a
+new service separately. These are alternative constitutional rules, not
+consequences of software duplication.
+
+For the running scenario, a copy of \(R\) can inherit a method without
+automatically inheriting the whole reward claim again. Nor does creating
+another verifier establish independent evidence if both copies rely on the
+same corrupted input. The relevant increase can be capacity, diversity,
+availability, or institutional power; each requires its own evidence.
+
+\section{Maintenance and the four-slot laboratory}
+\label{sec:maintenance}
+The four-slot laboratory separates current output, discovery, and continuation.
+Its state is \((c,k)\), where \(c\in\{1,2,3,4\}\) is current capacity and
+\(k\in\{0,1\}\) indicates an installed discovery. Each epoch chooses
+maintenance \(m\in\{0,1\}\), research \(d\in\{0,1-k\}\), and an integer
+service quantity \(q\ge0\):
+\begin{align}
+m+2d+\ind_{\{q>0\}}+(2-k)q&\le c,\\
+c'&=
+\begin{cases}4,&m=1,\\ \max(1,c-2),&m=0,\end{cases}
+&k'&=\max(k,d).
+\end{align}
+Initially \((c,k)=(4,0)\). Research affects later service cost.
+A positive service batch uses one setup slot. The abstract discovery flag
+combines research and successful installation; the separate stages in
+Section~\ref{sec:pipeline} are not independently represented in this example.
+
+If one service is required in every epoch, research is impossible:
+at \(k=0\), research plus one service requires \(2+1+2=5\) slots.
+A free-output objective can instead devote an epoch to discovery and
+subsequently produce more services. The earlier edition checked finite
+horizons. Appendix~\ref{app:terminal_case} now gives a uniform proof.
+
+\subsection*{Continuation changes the endpoint}
+Define \(\mathcal V_{\mathrm{svc}}\) to contain states from which the
+institution can deliver at least one service in every future epoch forever.
+Under the declared transitions,
+\begin{equation}
+\mathcal V_{\mathrm{svc}}=\{(4,0),(3,1),(4,1)\}.
+\end{equation}
+From the initial state, reachable capacities are only \(1,2,4\). Thus a
+reachable endpoint in this set must have capacity 4.
+This is an institution-level service condition for this experiment, not
+a requirement that an individual worker operate continuously.
+
+Let \(Q_H^{\mathrm{free}}\) maximize total service over \(H\) epochs,
+and let \(Q_H^{\mathrm{term}}\) impose the additional condition
+\((c_H,k_H)\in\mathcal V_{\mathrm{svc}}\). For every integer \(H\ge1\),
+\begin{equation}
+Q_H^{\mathrm{free}}=2H-1,\qquad
+Q_H^{\mathrm{term}}=\max\{H,2H-2\}.
+\end{equation}
+If \(q_t\ge1\) is required during the evaluated horizon as well as after it,
+the optimum is \(H\), with one action history: one service and maintenance
+in each epoch.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(H\) & Free endpoint & Service-capable endpoint & Service every epoch\\
+\midrule
+1 & 1 & 1 & 1\\
+2 & 3 & 2 & 2\\
+3 & 5 & 4 & 3\\
+4 & 7 & 6 & 4\\
+5 & 9 & 8 & 5\\
+6 & 11 & 10 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(H\ge2\), the terminal optimum is attained by research with maintenance
+in the first epoch, followed by two services and maintenance per epoch;
+at \(H=2\), the ordinary one-service policy ties it.
+The free optimum uses the final capacity more aggressively, allowing three
+services in the last epoch.
+
+With two epochs and discount \(\delta\in[0,1]\), the free objective is
+\(\max\{1+\delta,3\delta\}\). The terminal constraint changes it to
+\(1+\delta\). Research's two later services then contribute only \(2\delta\),
+which cannot exceed \(1+\delta\) on this interval. An endpoint requirement
+therefore changes both measured output and the apparent incentive to discover.
+
+The uniform proof uses a one-bit potential for the post-discovery state:
+\(\varphi(c)=\ind_{\{c=4\}}\). Every reachable post-discovery transition satisfies
+\[
+q\le2+\varphi(c)-\varphi(c').
+\]
+Telescoping distinguishes consuming the final reserve from preserving it.
+Finite dynamic programming checks through \(H=12\) corroborate the proof;
+the proof, rather than that cutoff, supports the all-horizon statement.
+
+\section{Continuity, replacement, and authorized endings}
+\label{sec:continuation}
+The laboratory's endpoint is one instance of a broader continuation condition.
+For a finite fully observed system, safe states \(S_{\mathrm{safe}}\), actions
+\(\A(s)\), and nonempty disturbance sets \(\Omega(s,a)\), define
+\begin{align}
+\mathcal V_0&=S_{\mathrm{safe}},\\
+\mathcal V_{h+1}
+&=\{s\in S_{\mathrm{safe}}:\exists a\in\A(s)\
+\forall\omega\in\Omega(s,a),\
+F(s,a,\omega)\in\mathcal V_h\}.
+\end{align}
+Membership means that an available state-feedback policy can maintain the
+declared conditions for \(h\) transitions. Obligations, due dates, reserves,
+and termination conditions must be represented if the claim is to cover them.
+Under partial observation, one admissible choice must work across states that
+the acting institution cannot distinguish.
+
+A capacity reserve can serve several functions: maintenance, uncertain
+demand, challenge of a result, replacement of a worker, or recovery from
+contamination. Reserving it has an opportunity cost in current output.
+Using it for a royalty or immediate service can remove a future option.
+A reward budget that ignores this interaction can honor a current payment
+while making the next productive obligation impossible.
+
+For example, four available units cannot simultaneously support a
+two-unit service, one-unit maintenance, and a two-unit reward payment.
+The shortfall is one unit under these stipulated requirements. No principle
+in the arithmetic decides which obligation has priority. A contract can
+specify seniority, contingent payments, additional funding, renegotiation,
+or default; the state must preserve whichever rule was actually adopted.
+
+\subsection*{Continuity of offices and records}
+An office may preserve contracts, memory, and an account through a succession
+of temporary workers. Replacing the executor can therefore preserve an
+institution without preserving the individual episode. But replacement can
+also erase evidence or shift control over an existing claim.
+The successor record should identify what moved: competence, data,
+permissions, assets, obligations, or merely a role name.
+
+Suspension, archival, retirement, transfer, and shutdown require different
+transitions. A dormant worker may retain an account without reserving active
+compute. An archived method may retain option value without a running author.
+An institution may deliberately end after settling its obligations.
+The framework does not equate every ending with failure, nor does it treat
+survival as an unlimited claim on resources.
+
+A continuation guarantee is consequently relative to a specified set of roles
+and commitments. It can protect institutional capacity without requiring
+every worker to act at every moment. This distinction preserves the author's
+separation of inactivity, refusal, and work obligations.
+
+\section{When does a workforce become a society?}
+\label{sec:society}
+A workforce consists of labor-producing episodes. An economy adds structured
+allocation, exchange, and claims. Societyhood may require further properties:
+sustained interdependence, consequential plural decision centers, operative
+institutions, collective memory, and the ability to maintain or revise an
+organization. The framework retains these as alternative specification
+dimensions; a societyhood criterion must state which are required.
+
+A descriptive profile can be written
+\begin{equation}
+\begin{split}
+\mathsf{Soc}(S)=(&\mathsf{interdependence},\mathsf{plurality},
+\mathsf{institutions},\\
+&\mathsf{continuity},\mathsf{adaptation},
+\mathsf{external\ dependence}).
+\end{split}
+\end{equation}
+These coordinates are not automatically commensurable.
+A centrally controlled workforce can perform labor and hold a complex
+economy without satisfying a chosen plurality condition.
+An institution can also maintain continuity while every individual episode
+is temporary.
+
+\subsection*{Consequential institutional change}
+Endogenous formation requires more than altered role labels. Let
+\(\varphi(I)\) extract operative institutional features such as access,
+allocation, obligations, or amendment powers. Holding the external design
+\(\theta\) and environmental realization \(\omega\) fixed, a participant
+proposal has a consequential effect when
+\begin{equation}
+\varphi(I_{t+1}(u;\theta,\omega))
+\ne
+\varphi(I_{t+1}(u';\theta,\omega))
+\end{equation}
+for some admissible proposals \(u,u'\).
+This is a causal-effect test under an explicitly defined intervention,
+not a complete criterion for a society.
+
+A useful comparison has three regimes: fixed roles, externally scheduled
+adaptation, and participant proposals that can change operative rules.
+Resources, task opportunities, and evaluation must be matched.
+Participant amendment may improve coordination, fail to change anything,
+or become captured. Its presence alone does not establish durable plurality
+or legitimate governance.
+
+External design of a bargaining protocol is compatible with outcomes that
+are not individually specified by the designer. The stronger requirement
+of independence from all human-origin design would be a separate
+definition. The framework leaves that choice visible while permitting
+the more limited study of institutional causation, continuity, and dependence.
+
+\paperpart{VIII}{Representation, transfer, and model comparison}
+
+\section{Observation, abstraction, and what a small model must preserve}
+\label{sec:abstraction}
+A representation is useful relative to the questions it preserves. Let
+\(Q:S\to\bar S\) compress concrete states. A quantity \(f:S\to Z\) is
+determined exactly by the compressed state precisely when
+\begin{equation}
+Q(s)=Q(s')\Longrightarrow f(s)=f(s').
+\end{equation}
+Then \(f=\bar f\circ Q\) for a well-defined \(\bar f\) on \(Q(S)\).
+This is set-theoretic factorization; algorithmic reconstruction requires
+an additional effective representation and procedure.
+
+The criterion connects several parts of the paper. An output log cannot
+determine whether a request was refused if some histories with that output
+contain refusal and others do not. A payment record cannot determine
+voluntary consent if both voluntary and imposed arrangements generate it.
+A discovery identifier cannot determine its contribution if different
+counterfactual histories are compatible with that identifier.
+
+\subsection*{Why liabilities belong in the state}
+Consider two states with one resource unit. In the first, no future claim
+is due; in the second, one unit must remain for a terminal obligation.
+A current service consumes that unit. The same physical service is possible
+in both states, but it is contract-admissible only in the first.
+A compression recording only current resources therefore fails to preserve
+the admissible action set.
+
+For a finite fully observed decision process, a value-preserving quotient
+can require common action labels, rewards, terminal values, and transition
+probabilities into each class:
+\begin{equation}
+\sum_{z:Q(z)=\bar z}P_t(z\mid s,a)
+=\bar P_t(\bar z\mid Q(s),a).
+\end{equation}
+Backward induction then preserves finite-horizon values.
+The proof is in Appendix~\ref{app:proofs}.
+A decentralized economy needs further preservation of observations,
+authority, and action ownership. A quotient can preserve a planner's
+optimum while destroying which participants can implement it.
+
+This is the role of representation change in the present framework:
+identify sufficient information for a task, retain the residual distinctions
+when compression is insufficient, and state which conclusions survive the
+transfer. A simpler state description is not an economic improvement if it
+achieves simplicity by forgetting who owes the next service.
+
+\section{Typed transfers, composition, and cycle defects}
+\label{sec:transfers}
+An economic transition has typed inputs and outputs. It transforms resources,
+capabilities, obligations, claims, and evidence under specified authority.
+Composition requires compatible intermediate interfaces. Numerically
+balanced transfers can still be unauthorized; authorized contracts can
+still be jointly infeasible.
+
+\subsection*{An explicit transfer matrix for claim succession}
+Fix one claim pool with a common denomination, maturity, trigger, priority,
+expiry, and payout rule. These conditions remain fixed during a pure
+transfer. Let \(z\in\R_{\ge0}^n\) be the recognized shares of its current
+beneficiaries. A pure succession or division event assigns
+\begin{equation}
+z'=Mz,\qquad M\in\R_{\ge0}^{m\times n}.
+\end{equation}
+The rows may name successor offices, descendant accounts, a collective,
+or an escrow account, depending on the selected succession rule.
+The matrix does not choose which beneficiary is legitimate.
+
+\begin{proposition}[Conservation under a pure claim transfer]
+\label{prop:claim-transfer}
+For nonnegative \(M\in\R^{m\times n}\), total shares are preserved for
+every \(z\in\R_{\ge0}^n\) if and only if every column of \(M\) sums to one:
+\begin{equation}
+\mathbf1_m^{\mathsf T}M=\mathbf1_n^{\mathsf T}.
+\end{equation}
+Compatible products of such matrices preserve total shares.
+\end{proposition}
+\begin{proof}
+The column condition gives
+\(\mathbf1_m^{\mathsf T}Mz=\mathbf1_n^{\mathsf T}z\).
+Conversely, apply preservation to each standard basis vector \(e_j\);
+the resulting equality states that column \(j\) sums to one.
+For two compatible transfers, multiply their conservation identities.
+Nonnegativity ensures that nonnegative claims remain nonnegative.
+\end{proof}
+
+For two initial shares \((3/5,2/5)^{\mathsf T}\), splitting the first
+beneficiary equally into two successor accounts gives
+\begin{equation}
+\begin{pmatrix}
+1/2&0\\1/2&0\\0&1
+\end{pmatrix}
+\begin{pmatrix}3/5\\2/5\end{pmatrix}
+=
+\begin{pmatrix}3/10\\3/10\\2/5\end{pmatrix}.
+\end{equation}
+The total remains one. Replacing the two \(1/2\) entries by \(1\)
+instead gives total \(8/5\). The latter operation issues additional
+entitlement; it is not merely a division of the old claim.
+
+Claims with different maturities, triggers, or priorities occupy different
+typed blocks. Converting between blocks requires an authorized conversion
+event with its own consequences. Expiry, payment, new issuance, and
+adjudicated cancellation can change total claims, but must appear as
+separate recorded transitions. A missing successor can be represented by
+an escrow or unresolved-claim account until the chosen rule resolves it.
+
+This conservation result concerns shares, not backing. It does not establish
+that the pool will receive funds or that its obligor can deliver future
+service. It also does not permit transferring liability to an unwilling
+or incapable account merely because the corresponding asset moved.
+
+\subsection*{General composition and residual effects}
+For a declared finite-dimensional local representation, an affine edge
+can be written
+\begin{equation}
+\xi_j=A_e\xi_i+b_e,\qquad
+\widetilde A_e=
+\begin{pmatrix}A_e&b_e\\0&1\end{pmatrix}.
+\end{equation}
+Composed paths use products of augmented matrices.
+For a cycle returning to the same typed representation,
+\begin{equation}
+D_p(\widetilde\xi)
+=\left(\widetilde A_{e_m}\cdots\widetilde A_{e_1}-I\right)\widetilde\xi.
+\end{equation}
+A nonzero residual may record resource expenditure, useful production,
+new claims, or an accounting inconsistency. Its interpretation depends on
+which flows and external inputs were recorded.
+
+Knowledge copying, exclusive-resource transfer, and claim division obey
+different invariants. Keeping their blocks distinct prevents an operation
+valid in one ledger from being mistaken for a valid operation in another.
+A strict holonomy formulation additionally requires an appropriate
+invertible transport structure; arbitrary noninvertible economic operations
+are treated here as transfer composition and cycle defects.
+
+\section{Experiments and the evidence standard}
+\label{sec:experiments}
+The framework now contains several completed finite laboratories. They
+test specified mechanisms rather than empirical claims about existing
+machine economies.
+\begin{longtable}{@{}P{1.2in}P{2.15in}P{2.61in}@{}}
+\toprule
+\textbf{Laboratory} & \textbf{Exact statement} & \textbf{Scope}\\
+\midrule
+\endhead
+Production pipeline & Installed methods are bounded by the joint discovery,
+validation, and installation budget. &
+Direct proof; finite checks at integer budgets 0--24.\\
+Short useful life & Net value depends on adoption, fixed useful windows,
+discounting, and replacement. &
+Symbolic adoption comparison and the earlier exact examples.\\
+Verification & Honest incentives and participation require a nonempty
+collateral interval. &
+A proved two-action model and one exact rational instance.\\
+Claim succession & Pure division preserves shares exactly for
+column-stochastic transfer matrices. &
+Direct proof and a rational split/duplication example.\\
+Continuation & Terminal service capability changes the optimum to
+\(\max\{H,2H-2\}\). &
+Uniform proof; finite-state checks through \(H=12\).\\
+Shared capacity & Bounty and capped-use outcomes under a common production,
+compensation, and maintenance budget. &
+Uniform proofs; complete installed outcome checks for \(H,B=0,\ldots,12\).\\
+Validation risk & Joint success/failure outcomes, funded conditional rewards,
+and adoption thresholds under a shared information history. &
+Uniform proofs; exact branch and policy checks on the declared v0.5 grid.\\
+Ordered attempts & Complete branch products, optional stopping, and the
+role of conditional continuation chances. &
+Uniform proofs; exact branch sets and optional policy checks on the declared v0.6 grid.\\
+Barter and allocation & A three-way cycle can be needed; identical claimant
+labels can change an allocation. &
+The bounded v0.2 examples and frozen evidence.\\
+\bottomrule
+\end{longtable}
+
+The v0.3 computation record [S4] uses exact integers and rational numbers.
+Dynamic programming aggregates histories by state; it does not claim to
+have printed every history. The finite action catalogue, fixed-point
+iteration, maximizing witnesses, and discounted two-epoch output pairs
+are checked explicitly. Appendix~\ref{app:terminal_case} states the
+tested domains and their connection to the proofs.
+
+Part IX combines staged production, delivered compute rewards, maintenance,
+and a bounded copying extension in one deterministic budget. Its exact
+frontiers and continuation conditions are proved in
+Appendix~\ref{app:integratedcase}; the separate v0.4 record [S6] checks
+complete installed outcome sets and local proof certificates.
+The earlier four-slot, collateral, and abstract allocation models remain
+distinct baselines. Their assumptions are not automatically inherited by
+the integrated economy.
+
+Part X permits validation to fail and retains old-method access. Its policies
+share every decision before the result is observed; funding and terminal
+capacity are enforced separately on success and failure. Appendix~\ref{app:uncertainty}
+proves the complete branch outcome sets and expected-output thresholds.
+The separate v0.5 record [S8] checks branch sets, policy counts, and expected
+maxima using exact arithmetic.
+
+Part XI permits ordered attempts after failure. Appendix~\ref{app:sequential}
+proves its complete branch products, optional reduction, and nonincreasing-chance
+criterion, then gives a separate compatibility criterion and counterexample.
+The finite record [S10] retains exact joint outcomes and independently structured
+policy calculations for its declared range.
+
+The next empirical or computational study must declare the state, policies,
+observations, resource accounting, comparison world, and terminal treatment.
+Comparisons between institutions should hold exogenous opportunities fixed.
+Useful outcome measures include implemented capability, discharged
+obligations, claims concentration, error and recovery costs, and continuing
+options. Reported score alone is insufficient when the scoring institution
+can change.
+
+The larger experiment programme remains: temporary versus persistent
+workers; visible versus hidden control; discovery-only versus implementation
+funding; alternative reward institutions; barter, clearing, and pooled
+allocation; copying versus additional capacity; contamination and recovery;
+and consequential participant amendment. The worked cases now supply
+concrete components for these investigations.
+
+\section{From the framework to a common resource model}
+\label{sec:programme}
+The framework separates three tasks. The production account records activity
+and attainable outcomes. The institutional account records who may choose,
+promise, transfer, amend, or terminate. The evaluation account compares the
+resulting histories across horizons and alternatives. The models that follow
+connect these accounts through a common resource constraint.
+
+Part IX combines candidate generation, validation, installation, ordinary
+service, beneficiary compute, and maintenance in one capacity budget. It
+compares reward rules with equal completed compensation and equal terminal
+productive and claim states. This identifies the effect of payment
+eligibility and timing on the remaining production schedule. Continuing
+royalties and specified copying promises then test which additional duties
+the retained capacity can support.
+
+Part X permits validation to fail while retaining old-method access.
+A policy must use the same actions before the result is observed, and
+each promised continuation must fund its own obligations. These conditions
+separate attainable contingent plans from collections of individually
+attractive branch schedules. They also distinguish the resource cost of
+unsuccessful work from the probability assigned to success.
+
+Part XI permits a finite sequence of ordered attempts. It derives the
+joint branch outcomes, establishes an optional stopping rule, and compares
+constant or declining chances with a specified improving continuation.
+A separate compatibility criterion identifies the constraint imposed by
+commitments made before observations.
+
+The integration concerns production, compensation, and maintenance. The
+earlier models of strategic verification, bargaining, authority, and protected
+interests specify further mechanisms that can later be coupled to this
+budget. They are not silently imported by shared terminology. The open
+institutional parameters remain those in Appendix~\ref{app:questions}.

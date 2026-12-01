@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.build/
+manuscript_v102/fonts/
+manuscript_v102/manuscript.aux
+manuscript_v102/manuscript.log
+manuscript_v102/manuscript.out
+manuscript_v102/manuscript.pdf
+manuscript_v102/manuscript.toc
