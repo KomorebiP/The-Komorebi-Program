@@ -181,6 +181,8 @@ def build(site,atlas):
     source_files+=['tools/sequence_authored_kernels.py','tools/test_sequence_authored_kernels.py','research/sequence-closed-forms/AUTHORED_KERNEL_CATALOGUE.md']
     source_files+=['tools/sequence_authored_residues.py','tools/test_sequence_authored_residues.py','research/sequence-closed-forms/AUTHORED_KERNEL_RESIDUES.md']
     source_files+=['tools/fixtures/sequence-authored-predecessor.json']
+    source_files+=['tools/sequence_authored_tools.py','tools/test_sequence_authored_tools.py','tools/test_sequence_authored_core.mjs','tools/test_sequence_authored_tools_bridge.mjs','tools/fixtures/sequence-authored-tools-predecessor.json','website/assets/sequence-authored-core.mjs','website/assets/sequence-authored-ui.mjs','website/assets/sequence-authored-worker.mjs','research/sequence-closed-forms/AUTHORED_KERNEL_CALCULATOR.md']
+    source_files+=['tools/fixtures/sequence-authored-tools-presets.json','tools/test_sequence_authored_tools_browser.cjs']
     source_files+=['tools/sequence_central_binomial.py','tools/test_sequence_closed_forms_central.py','research/sequence-closed-forms/CENTRAL_BINOMIAL_RECURRENCE.md','tools/test_sequence_closed_form_handoffs.py','tools/test_sequence_closed_form_handoffs.mjs']
     source_files+=['research/sequence-closed-forms/CONJECTURE_APPLICATIONS_READING.md',
                    'tools/sequence_euler_spectral_jet.py',
