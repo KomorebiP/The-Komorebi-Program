@@ -17,7 +17,7 @@ from urllib.parse import unquote, urlsplit
 
 REPOSITORY = 'KomorebiP/The-Komorebi-Program'
 BASE_PATH = '/The-Komorebi-Program/'
-JSON_FILES = {'notation/index.json', 'notation/search.json', 'side-reader-index.json',
+JSON_FILES = {'assets/sequence-contextual-formulas.json', 'notation/index.json', 'notation/search.json', 'side-reader-index.json',
               'downloads/selection.json', 'search-index.json',
               'assets/sequence-library-data.json', 'assets/sequence-generalized-data.json',
               'assets/sequence-formulas.json', 'sequence-models/discovery.json','sequence-workspace/lane-index.json','sequence-workspace/modular-membership-index.json'}

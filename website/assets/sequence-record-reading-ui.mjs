@@ -15,7 +15,8 @@ export function mountRecordReading(root,{library,network,select,selectLibrary,op
   let data,error;try{data=await network();}catch(e){error=e;}
   if(ticket!==request||!isCurrent())return;
   const profile=recordRelations(record,rows,data),available=root.querySelectorAll('#uws-selected-formulas :is([data-stored-formula],[data-derived-formula],[data-related-expression])').length,names=new Map((data?.records||[]).map(r=>[r.id,r.name]));
-  $('uws-reader-summary').textContent=available+' available representations · '+(error?profile.declared.length+' library relationships; relationship index unavailable':(profile.edges.length+profile.declared.length)+' recorded relationships')+'.';
+  const sourceLeads=root.querySelectorAll('#uws-selected-formulas [data-contextual-formula]').length;
+  $('uws-reader-summary').textContent=available+' available representations'+(sourceLeads?' · '+sourceLeads+' checked source leads':'')+' · '+(error?profile.declared.length+' library relationships; relationship index unavailable':(profile.edges.length+profile.declared.length)+' recorded relationships')+'.';
   out.replaceChildren();let shown=0;
   for(const relation of profile.declared){
     const product=relation.operator_type==='egf-convolution',inputs=product?relation.input_records:[relation.source_record],targetSymbol=product?'c':'b';
