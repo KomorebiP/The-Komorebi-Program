@@ -51,11 +51,11 @@ async function main(){
     assert.equal(await page.locator('#sn-source-formulas').isVisible(),true);
     await page.locator('#sn-source-load').focus();
     await page.keyboard.press('Enter');
-    await page.locator('#af-reading-blocks .af-formula-block').first().waitFor();
+    await page.locator('[data-record-reader-ready=true]').waitFor();assert.equal(await page.locator('#af-form').count(),0);
     assert.equal(await page.locator('[data-uws-panel=formulas]').isVisible(),true);
-    assert.match(await page.locator('#af-reading-blocks').textContent(),/binomial/);
+    assert.match(await page.locator('#uws-selected-formulas').textContent(),/binom/);
     assert.equal(await page.locator('#sn-source-results li').count(),0,
-      'Network source access must use the connected-block reader');
+      'Network access must open maintained mathematics in the shared reader');
     await page.locator('[data-uws-tab=connections]').click();
     await page.selectOption('#sn-filter','gauge');
     await page.waitForFunction(()=>Boolean(document.querySelector('.sn-result .sn-definition')));

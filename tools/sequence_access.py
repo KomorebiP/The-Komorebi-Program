@@ -38,7 +38,7 @@ def render_access():
          _link('Coefficient-shard manifest', 'sequence-models/manifest.json')),
         ('Archived Stage 22 formula source',
          '547,653 literal formula rows across 193,545 labels, within the 401,918-label source population. Source/parser records only; these are not independently proved identities.',
-         _link('Archived formula viewer: source/parser only', '#archived-formulas') + ' · ' +
+         _link('Research archive downloads and attribution', 'sequence-archive-text/index.html') + ' · ' +
          _link('Search audit ZIP', 'downloads/komorebi-sequence-archive-navigation-san01.zip', True) + ' · ' +
          _link('SHA-256', 'sequence-archive-text/navigation-audit.json')),
         ('Typed rational-or-modular endpoint unions',
