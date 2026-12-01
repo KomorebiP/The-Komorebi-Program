@@ -94,12 +94,12 @@ class AuthoredReadingTests(unittest.TestCase):
         from sequence_library import library_entries
         import hashlib,json
         from pathlib import Path
-        records=library_entries(catalogue());self.assertEqual(len(records),2358);self.assertEqual(sum(len(r['formulas']) for r in records),7262)
+        records=library_entries(catalogue());self.assertEqual(len(records),2358);self.assertEqual(sum(len(r['formulas']) for r in records),7367)
         original=deepcopy(records)
         for row in original:
-            row['formulas']=[f for f in row['formulas'] if not f.get('id','').startswith(('SFA-05:','SFA-06:'))]
+            row['formulas']=[f for f in row['formulas'] if not f.get('id','').startswith(('SFA-05:','SFA-06:','SFA-07:'))]
             if 'library_relations' in row:
-                row['library_relations']=[r for r in row['library_relations'] if not r['key'].startswith(('SFA-05:','SFA-06:'))]
+                row['library_relations']=[r for r in row['library_relations'] if not r['key'].startswith(('SFA-05:','SFA-06:','SFA-07:'))]
                 if not row['library_relations']:row.pop('library_relations')
         pin=json.loads((Path(__file__).resolve().parents[1]/'tools/fixtures/sequence-authored-tools-predecessor.json').read_bytes())
         self.assertEqual(hashlib.sha256(json.dumps(original,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest(),pin['sha256'])

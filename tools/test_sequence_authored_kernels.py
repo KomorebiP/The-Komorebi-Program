@@ -41,7 +41,8 @@ class AuthoredKernelTests(unittest.TestCase):
     def test_all_predecessor_records_are_unchanged(self):
         from sequence_atlas import catalogue
         from sequence_library import library_entries
-        old=[r for r in library_entries(catalogue()) if not r.get('authored_kernel_addition')]
+        from check_sequence_reciprocal_products import strip_products
+        old=[r for r in strip_products(library_entries(catalogue())) if not r.get('authored_kernel_addition')]
         raw=json.dumps(old,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')
         self.assertEqual(len(old),2333)
         self.assertEqual(hashlib.sha256(raw).hexdigest(),'b4310846eb8b44c802c6c6340906cc20d8094e42986552f86d9dcc957a3e6ce8')
@@ -75,7 +76,7 @@ class AuthoredKernelTests(unittest.TestCase):
         family=next(f for f in data['families'] if f['id']==FAMILY_ID)
         self.assertEqual(set(family['record_ids']),{r['id'] for r in authored_kernel_catalogue()})
         self.assertEqual(len(rows),2358)
-        self.assertEqual(sum(len(r['formulas']) for r in rows),7262)
+        self.assertEqual(sum(len(r['formulas']) for r in rows),7367)
         self.assertEqual(len(authored_kernel_families()),1)
 
     def test_existing_oeis_receipt_keeps_new_records_pending(self):

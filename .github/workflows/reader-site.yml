@@ -88,6 +88,8 @@ jobs:
           python -B -m unittest discover -s tools -p 'test_sequence_closed_forms_extended.py' -v
           python -B -m unittest discover -s tools -p 'test_sequence_closed_forms_central.py' -v
           python -B -m unittest discover -s tools -p 'test_sequence_algebraic_kernel_examples.py' -v
+          python -B -m unittest discover -s tools -p 'test_sequence_reciprocal_products.py' -v
+          node --test tools/test_sequence_reciprocal_products.mjs
           python -B -m unittest discover -s tools -p 'test_sequence_polynomial_hankel.py' -v
           python -B -m unittest discover -s tools -p 'test_sequence_differential_hankel.py' -v
           python -B -m unittest discover -s tools -p 'test_sequence_differential_hankel_bridge.py' -v

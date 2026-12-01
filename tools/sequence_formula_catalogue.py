@@ -135,6 +135,9 @@ def formula_variants(entry):
         if kind in alternatives:
             title,typ,text=alternatives[kind]
             result.append(variant(title,typ,text,'(x)_n is the rising factorial; formulas have the entry’s original index convention.',source))
+    if kind=='reciprocal' and entry['power']>=2:
+        from sequence_reciprocal_products import product_formula
+        result.append(product_formula(entry['N'],entry['power']))
     return result
 
 
