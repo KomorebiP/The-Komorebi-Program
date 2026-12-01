@@ -32,7 +32,7 @@ export async function mountSequenceWorkspace({root,entries,workbench,transfers,s
   state.models_sha256=meta.models_sha256;
   let tools={comparison:workbench,transfer:transfers,search},selected=null,selectedEntry=null,selectedModel=null,currentWindow=null,selectionTicket=0,windowTicket=0,pairTicket=0,browseTicket=0,discovery,coveragePromise,lanePromise,modularPromise,currentTargets=[],shown=0,lastReceipt=null,browseReceipt=null;
   const cohort=await hub.index();
-  let restorationTicket=0,lookupIntent=null;
+  let restorationTicket=0,lookupIntent=null,formulaType='all';
   const lookup=new Map(entries.map(r=>[r.id,r])),windowWorker=workerClient(),pairWorker=workerClient(),unionWorker=workerClient(new URL('./sequence-union-query-worker.mjs',import.meta.url)),authoredWindowWorker=workerClient(new URL('./sequence-authored-worker.mjs',import.meta.url)),authoredToolWorker=workerClient(new URL('./sequence-authored-worker.mjs',import.meta.url));let unionIndexPromise;
   const discoveryData=()=>discovery??=(hub.discovery().then(data=>({data,byKey:new Map(data.records.map(r=>[r.record_id,r])),rational:new Map(data.records.filter(r=>r.collection==='rational').map(r=>[number(r.id),r]))}))).catch(error=>{discovery=undefined;throw error;});
   const formulaLibrary=mountFormulaLibrary(root,{entries,records:async()=>(await discoveryData()).data.records,onSelect:async r=>{const request=selectionTicket+1;await choose(r,false);if(request===selectionTicket&&selected?.record_id===r.record_id)show('formulas',true);}});
@@ -86,6 +86,17 @@ export async function mountSequenceWorkspace({root,entries,workbench,transfers,s
     }
     const origins=[...host.querySelectorAll('.uws-model-origin')],retry=[...host.querySelectorAll('[data-model-retry]')];const provenance=[...host.children].filter(el=>!el.matches('.sfl-related')&&el.querySelector('summary')?.textContent==='Exact numerator, denominator and model source');
     host.replaceChildren(...origins);for(const kind of ['Closed forms','Other formulas and definitions','Finite sums','Recurrences','Generating functions','Coefficient formulas'])if(groups.has(kind))host.append(groups.get(kind));
+    if(groups.size>1){
+      const controls=node('div');controls.className='uws-formula-filter';
+      const label=node('label','Show formulas ',controls),select=node('select',undefined,label);select.id='uws-formula-type';
+      const all=node('option','All types',select);all.value='all';
+      for(const kind of groups.keys()){const option=node('option',kind,select);option.value=kind;}
+      if(!groups.has(formulaType))formulaType='all';select.value=formulaType;
+      const status=node('span',undefined,controls);status.id='uws-formula-type-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+      select.setAttribute('aria-describedby',status.id);
+      const filter=()=>{formulaType=select.value;let visible=0;for(const [kind,section] of groups){section.hidden=formulaType!=='all'&&kind!==formulaType;if(!section.hidden)visible+=section.querySelectorAll('[data-stored-formula],[data-derived-formula],[data-related-expression]').length;}status.textContent='Showing '+visible+' of '+forms.length+' representations.';};
+      select.onchange=filter;host.prepend(controls);filter();
+    }
     for(const el of [...provenance,...retry])host.append(el);
   }
   function setTools(enabled){state.toolsEnabled=enabled;host.dataset.toolsEnabled=String(enabled);host.querySelector('.uws-record-actions').open=enabled;$('uws-record-detail').open=enabled;$('uws-tools-toggle').checked=enabled;for(const el of host.querySelectorAll('[data-uws-action=compare],[data-uws-action=identify],.uws-working-set,#uws-save-notebook'))el.hidden=!enabled;$('uws-authored-open').hidden=!enabled||!authoredContext();if(!enabled&&state.panel==='tools')show('find');}
@@ -101,7 +112,7 @@ export async function mountSequenceWorkspace({root,entries,workbench,transfers,s
   async function choose(value,move=true,context={}){
     if(context.signal?.aborted||context.isCurrent?.()===false)return false;
     lookupIntent=null;reading.clear();
-    $('uws-selection').hidden=false;const ticket=++selectionTicket;windowWorker.cancel();authoredWindowWorker.cancel();state.selected=descriptor(value);currentWindow=null;selected=null;selectedEntry=null;selectedModel=null;$('uws-selected-values').replaceChildren();$('uws-selected-detail').replaceChildren();$('uws-selected-formulas').replaceChildren();$('uws-formula-context').textContent='Formulas for '+state.selected.id+'.';$('uws-window-form').hidden=true;updateActions();
+    formulaType='all';$('uws-selection').hidden=false;const ticket=++selectionTicket;windowWorker.cancel();authoredWindowWorker.cancel();state.selected=descriptor(value);currentWindow=null;selected=null;selectedEntry=null;selectedModel=null;$('uws-selected-values').replaceChildren();$('uws-selected-detail').replaceChildren();$('uws-selected-formulas').replaceChildren();$('uws-formula-context').textContent='Formulas for '+state.selected.id+'.';$('uws-window-form').hidden=true;updateActions();
     $('uws-selected-label').textContent='Loading selected record…';setStatus('');
     const cancelled=()=>{if(ticket===selectionTicket){selectionTicket++;windowWorker.cancel();authoredWindowWorker.cancel();currentWindow=null;selected=null;selectedModel=null;selectedEntry=null;$('uws-selected-values').replaceChildren();$('uws-selected-label').textContent='Selection loading cancelled';updateActions();}};
     context.signal?.addEventListener('abort',cancelled,{once:true});
