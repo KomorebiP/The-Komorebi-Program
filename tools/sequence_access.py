@@ -18,6 +18,10 @@ def render_access(catalogue_counts=None):
          _link('Static record index', 'sequence-library/index.html') + ' · ' +
          _link('Index CSV', 'assets/sequence-library-index.csv', True) + ' · ' +
          _link('Representations JSON', 'assets/sequence-formulas.json', True)),
+        ('Checked contextual source leads',
+         '839 declarations, 826 labels; 666 parsed-expression models. OEIS identity CONDITIONAL.',
+         _link('Static checked formulas', 'sequence-contextual-formulas.html') + ' · ' +
+         _link('Leads JSON', 'assets/sequence-contextual-formulas.json', True)),
         ('Generalized families',
          '47 indexed family definitions; parameters and supported calculators are stated per family.',
          _link('Family directory', 'generalized-families/index.html') + ' · ' +
@@ -89,8 +93,8 @@ def render_access(catalogue_counts=None):
     content = (
         '<section id="sequence-access" class="sequence-hub" aria-labelledby="sequence-access-title">'
         '<h2 id="sequence-access-title">Sources &amp; downloads</h2>'
-        '<p>Choose a collection by its counting unit. Records, source rows, labels, objects and endpoint pairs describe different sets; their totals overlap and must not be added.</p>'
-        '<p>On narrow screens, scroll the table horizontally. Keyboard users can focus the table region and use the arrow keys.</p>'
+        '<p>Records, source rows, labels, objects and endpoint pairs count different, overlapping sets. Do not add their totals.</p>'
+        '<p>Scroll the table horizontally; keyboard users can focus it and use arrow keys.</p>'
         '<div class="sh-scroll" tabindex="0" role="region" aria-label="Sequence collections, counting units and static access">'
         '<table><caption>Available sequence records and scoped research data</caption><thead><tr>'
         '<th scope="col">Collection / scope</th><th scope="col">What is counted</th><th scope="col">Open or download</th>'
@@ -99,10 +103,10 @@ def render_access(catalogue_counts=None):
         '<p>' + _link('Current federated count inventory', 'sequence-federation/current-inventory.json') + '.</p>'
         '<p>Preserved KCE-02: ' + _link('Earlier coverage summary', 'sequence-coverage/summary.json') + ' · ' +
         _link('845-record audit ZIP', 'downloads/komorebi-restored-source-coverage-kce02.zip', True) + '.</p>'
-        '<p>KPA-01 audits the declared parser range; it does not certify every source formula. Algebraic certificates, finite checks and source identity remain separate evidence. Bounded construction failure is unavailable, not general impossibility.</p></details>'
+        '<p>KPA-01 audits its declared range. Algebraic certificates, finite checks and source identity are separate. Bounded failures do not prove impossibility.</p></details>'
         '<p>Archived OEIS text and names: ' + _link('OEIS Foundation Inc. and contributors', 'https://oeis.org/') + ', ' +
         _link('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/') +
-        '. Original attributions, offsets and source hashes remain in the linked records and packets. This access view adds no OEIS labels or new mathematical claims.</p></section>'
+        '. Linked records retain attributions, offsets and hashes. No new OEIS admissions.</p></section>'
     )
     if len(content.encode('utf-8')) > 8192:
         raise ValueError('Sequence access markup exceeds the 8 KiB budget')

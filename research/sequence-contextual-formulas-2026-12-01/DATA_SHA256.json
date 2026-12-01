@@ -1,0 +1,14 @@
+{
+  "record_id": "SFA-08:source-subset",
+  "database_sha256": "90a2d5253b0a4e7992675b3959fc1c7c7a4e8bec4f995facd94cb0487859a532",
+  "files": {
+    "data/candidates.jsonl": {
+      "bytes": 2245665,
+      "sha256": "27f5b322d3735fc8fef192af6d452c7a6d0ad60d5c713b7eee097d2692235b68"
+    },
+    "data/sources.jsonl": {
+      "bytes": 805180,
+      "sha256": "f05ca11b85cae8406fd5ef3061104d5ef5e671aee7bece063d08b6c64d169182"
+    }
+  }
+}
