@@ -1,6 +1,6 @@
 # Introductory example coverage by work
 
-24 of 90 work pages have introductory example routes in this guide. 66 do not yet have a tutorial linked here. Their source editions may contain their own examples.
+24 of 91 work pages have introductory example routes in this guide. 67 do not yet have a tutorial linked here. Their source editions may contain their own examples.
 
 This is a reading aid. An example route does not measure proof completion, Lean coverage or confidence. Those records remain on each work page.
 
@@ -44,6 +44,7 @@ This is a reading aid. An example route does not measure proof completion, Lean 
 - [Grounded Abstraction](works/monographs-grounded-abstraction.md#worked-examples-for-this-work): [23. Find the reusable part of a calibration](examples/23_CALIBRATED_CONTINUATION.md)
 - [Machine Theory Compendium](works/machine-theory-compendium.md#read): No introductory tutorial linked in this guide yet.
 - [Realization Calculus: twin edition](works/realization-calculus-twin-edition.md#read): No introductory tutorial linked in this guide yet.
+- [Machine Societies II](works/monographs-machine-societies-ii.md#read): No introductory tutorial linked in this guide yet.
 
 ## Software packages
 

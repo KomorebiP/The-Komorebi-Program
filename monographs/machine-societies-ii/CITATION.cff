@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this monograph or its verification materials, please cite the audited revision."
+title: "Machine Societies II verification materials"
+authors:
+  - family-names: "Komorebi P."
+type: software
+version: "1.0.2"
+preferred-citation:
+  type: book
+  title: "Machine Societies II: Labor, Control, Discovery, and Exchange"
+  authors:
+    - family-names: "Komorebi P."
+  year: 2026
+  edition: "First edition 1.0, audited monograph revision 1.0.2"

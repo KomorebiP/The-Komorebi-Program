@@ -6,7 +6,7 @@
   "new_lean_execution": false,
   "new_mathematical_proof_audit": false,
   "confidence_is_probability": false,
-  "coverage": "All 161 selected imported components: 90 primary and 71 supporting records. Prior scientific assessments are retained for the remaining components; the current inventory excludes the ARC-AGI-2 experiment and its four supporting collections, removed on 30 October 2026.",
+  "coverage": "All 162 selected imported components: 91 primary and 71 supporting records. Prior scientific assessments are retained for the remaining components; the current inventory excludes the ARC-AGI-2 experiment and its four supporting collections, removed on 30 October 2026.",
   "labels": {
     "stage": {
       "scoped_release": [
@@ -258,9 +258,10 @@
       "evidence": [
         {
           "path": "papers/paper-vi/current/README.md",
-          "git_blob_sha1": "adddfe0214f586a4940298c6464ecb721c006559",
-          "sha256": "e2057302c2e3a333df619a659ccbdd22b0953d9cc13fe6fbe2ec4c086679fd0c",
-          "kind": "release/status record"
+          "git_blob_sha1": "b50b57c6c01fd8c2a7b66d11cb070c8a75b31a28",
+          "sha256": "03c84706a98bbd9b88cb4799de4040de6d34a2ff95721630d4489319f1710d8c",
+          "kind": "release/status record",
+          "source_receipt": "manifests/source-imports/paper-vi.json"
         },
         {
           "path": "papers/paper-vi/current/SERIES_STATUS.json",
@@ -289,9 +290,10 @@
       "evidence": [
         {
           "path": "papers/paper-vii/current/README.md",
-          "git_blob_sha1": "c9a4f2fab0a212f3f71d8edfe6a0975be3704b1f",
-          "sha256": "6945978e8d47d5bc94274b21487cf94e3586806fe9a2b3f5fbeb8fcd6cffe0cc",
-          "kind": "release/status record"
+          "git_blob_sha1": "a5670e3fd27cb636ba99a6cfd3f540a59d5b432d",
+          "sha256": "ca667145cdbdc149559606219fbce240a72813c09f3853e47f01b7be94eeef35",
+          "kind": "release/status record",
+          "source_receipt": "manifests/source-imports/paper-vii.json"
         },
         {
           "path": "papers/paper-vii/current/SERIES_STATUS.json",
@@ -320,9 +322,10 @@
       "evidence": [
         {
           "path": "papers/paper-viii/current/README.md",
-          "git_blob_sha1": "3c3839ca148c49b03826f808a354e6ace6682a74",
-          "sha256": "4f697b23a4bc211f660ed4aa549bc2470a6165c9f29ca7bc9befa5ebd2c377f1",
-          "kind": "release/status record"
+          "git_blob_sha1": "73bf089d316a2453c4ac47ffd44dac1f7d489ec3",
+          "sha256": "c9a2b763e4b9219d24d0bc891d888c8c08a904ecb3f6e4789318964ea80235d1",
+          "kind": "release/status record",
+          "source_receipt": "manifests/source-imports/paper-viii.json"
         },
         {
           "path": "papers/paper-viii/current/SERIES_STATUS.json",
@@ -351,9 +354,10 @@
       "evidence": [
         {
           "path": "papers/paper-ix/current/README.md",
-          "git_blob_sha1": "96c87a5b454f1be5fc073a76117b63e9ddcf67bb",
-          "sha256": "14b4274e41f1f6cc7fda08dbeafd1d3d44c4b0b717379bf55d01775153abab57",
-          "kind": "release/status record"
+          "git_blob_sha1": "08b12ac69ca214459a67acb4be2ca386654fcf82",
+          "sha256": "579332d34137eae4abea0eec02d052e297ed74d909399cdc334428defeee7f32",
+          "kind": "release/status record",
+          "source_receipt": "manifests/source-imports/paper-ix.json"
         },
         {
           "path": "papers/paper-ix/current/publication/README.txt",
@@ -382,9 +386,10 @@
       "evidence": [
         {
           "path": "papers/paper-x/current/README.md",
-          "git_blob_sha1": "25bfc46a769a45c6807dad9f3231f13607e3c58a",
-          "sha256": "1bfe996d8b8214c72ef2c6136e06a060ec49e8820b6645a660f71532ae378624",
-          "kind": "release/status record"
+          "git_blob_sha1": "8467cb384dd08ceef4dc77dc9586f54644069139",
+          "sha256": "51e3e20f27a581574d9a2e1b6886a452ee4a5253df0cbb15c72e09870b83ebeb",
+          "kind": "release/status record",
+          "source_receipt": "manifests/source-imports/paper-x.json"
         }
       ]
     },
@@ -401,9 +406,10 @@
       "evidence": [
         {
           "path": "papers/paper-xi/current/README.md",
-          "git_blob_sha1": "bbc81564eb19a5781d3a805e859301737ecf1ced",
-          "sha256": "9903d7a7709962ba62a184ff4bfb9cba7803d67bd7326e45979524e26e816670",
-          "kind": "release/status record"
+          "git_blob_sha1": "9a304f4aee07472abc21b957bd08313e1dab656e",
+          "sha256": "62a0f15100556463d0e6a354d2ee79aa3d646f21a592e0051475c88caef168c1",
+          "kind": "release/status record",
+          "source_receipt": "manifests/source-imports/paper-xi.json"
         },
         {
           "path": "papers/paper-xi/current/formalization/README.md",
@@ -1922,9 +1928,10 @@
         },
         {
           "path": "research/beal-reader/evidence/FORMAL_STATUS.md",
-          "git_blob_sha1": "2c9406744a3084f32c09a5a5d139bf1766d527e8",
-          "sha256": "7658c70bd96fb52e2946f1a00896683eeac189275dae150b587da96c4146c261",
-          "kind": "release/status record"
+          "git_blob_sha1": "b7e97d275ecbd68b39955ea16a68cf473925f85a",
+          "sha256": "0cf06be8217fd31d6ca2269bcdf500337fbde7a08e3e6a39a66dd1da96878a8c",
+          "kind": "release/status record",
+          "source_receipt": "manifests/source-imports/beal-reader.json"
         },
         {
           "path": "research/beal-reader/evidence/computation/contracts/block67_status.json",
@@ -2030,7 +2037,7 @@
       "reader_guide": "docs/demonstrations/EULER_PACKETS.md",
       "worked_example": {
         "record": "manifests/euler-packets-worked-example-2026-10-29.json",
-        "sha256": "c6a93b3662e8d40cb9365ccd3b120bdffa5ff16e8e67737451caef44edd15e2a"
+        "sha256": "9bcbd053ef0b8fb118c439979677cf384aff0af4baa5195991a3671643732097"
       }
     },
     {
@@ -2353,7 +2360,7 @@
         "pdf": "website/assets/publications/machine-native-mathematics.pdf",
         "build_record": "publication/machine-native-mathematics/build-record.json",
         "record": "manifests/machine-native-reading-edition-2026-10-29.json",
-        "sha256": "f58999a16a5b01c7e51bfccabb08100526f1c08583fa3254cef2b64253aa7753"
+        "sha256": "1bda08a6ee20b60111149b506d06203e651719359633eae31d88485a010fd041"
       }
     },
     {
@@ -2453,7 +2460,7 @@
       "reader_guide": "docs/components/RESOLUTION_SEMANTICS_LEAN.md",
       "formal_verification": {
         "path": "verification/resolution-semantics/ranks-windows-2026-11-01-run2/receipt.json",
-        "sha256": "a012ac5e3e7128279f9cd9102249176b1c568d7a4e48f11ad0c546d52f946cfe",
+        "sha256": "f0bc6c5f6de2da26787f61f1474cfebf66a4ac13816dd9ed5c249ab3caf8417a",
         "source_root": "formal/resolution-semantics-v0.8.0",
         "main_theorems": [
           "KRS.TwoWorld.no_swap_equivariant_additive_retraction",
@@ -3948,9 +3955,10 @@
       "evidence": [
         {
           "path": "manifests/source-imports/support-research-osl-neuralese-supporting-sources-komorebi-neuralese-g1d-v0-1-0.json",
-          "git_blob_sha1": "d56af0a5f874ca6b39ff7d1ddd3a80e196957f9a",
-          "sha256": "ff471d29b2870804279421566e7f8e41a5a0f3e74fa2590bfa37493b22b113b8",
-          "kind": "availability only; no new scientific assessment"
+          "git_blob_sha1": "7b65f6bba2c40de1c51913d0df30b23569233a3f",
+          "sha256": "f0b3e5c0d11b3e503306be879b45362bec54e0a28264d94111f1e557d72b2a83",
+          "kind": "availability only; no new scientific assessment",
+          "assessed_receipt_blob": "d56af0a5f874ca6b39ff7d1ddd3a80e196957f9a"
         }
       ]
     },
@@ -4328,9 +4336,10 @@
       "evidence": [
         {
           "path": "manifests/source-imports/paper-i-supporting-sources.json",
-          "git_blob_sha1": "4de562fbc9a86e1501803dd0e350ef82f8613afc",
-          "sha256": "fefd4e6e21dfceb6da3a17b640998431364063a86ba5f8221887d513c6cc123a",
-          "kind": "availability only; no new scientific assessment"
+          "git_blob_sha1": "06ed2cfdd25512cd4ee5dd3fb9d9b6d8dfb7315e",
+          "sha256": "c57f321652e112795353df3d78f75899d832d231e725cc72af5617807793f3b8",
+          "kind": "availability only; no new scientific assessment",
+          "assessed_receipt_blob": "4de562fbc9a86e1501803dd0e350ef82f8613afc"
         }
       ]
     },
@@ -4366,9 +4375,10 @@
       "evidence": [
         {
           "path": "manifests/source-imports/paper-ix-supporting-sources.json",
-          "git_blob_sha1": "fd7ef00df92f608cb16a40f23715047b1ebdf815",
-          "sha256": "19d411ea8c9b0b0fabbb0f63f1da68de3e37e0b6509658f5c3fd380cf3cffa2f",
-          "kind": "availability only; no new scientific assessment"
+          "git_blob_sha1": "a573c25e0b71a57abbe217a8d0aacd5ba85a8dd3",
+          "sha256": "8a63c2bb9857ddcd65c9136476a839777a0a778cdef8409d32db77ad1780131e",
+          "kind": "availability only; no new scientific assessment",
+          "assessed_receipt_blob": "fd7ef00df92f608cb16a40f23715047b1ebdf815"
         }
       ]
     },
@@ -4442,9 +4452,10 @@
       "evidence": [
         {
           "path": "manifests/source-imports/paper-xii-supporting-sources.json",
-          "git_blob_sha1": "7d8719b64e69fe60fc94fcbb203d1e6e77cac092",
-          "sha256": "8d696f636fdcb12d8a7f3ccf431971c3462a59a704904ac5d340bf285c088259",
-          "kind": "availability only; no new scientific assessment"
+          "git_blob_sha1": "56a29dcd47ec0135cb33d36f11040ff8cca29c36",
+          "sha256": "75e14f533834427aaaca2ec4287d682f3470f149e03328d836d9b1acb2032045",
+          "kind": "availability only; no new scientific assessment",
+          "assessed_receipt_blob": "7d8719b64e69fe60fc94fcbb203d1e6e77cac092"
         }
       ]
     },
@@ -4576,9 +4587,10 @@
       "evidence": [
         {
           "path": "manifests/source-imports/certified-inference-recovery-v14-supporting-sources.json",
-          "git_blob_sha1": "a6361dcf3476f39a9d754512b174458bd1de0b18",
-          "sha256": "fff9f2e584db81d045454ca55def1e146891a78b76cd3e54f6a8a5a996d74b96",
-          "kind": "Source-import identity only; scientific evidence unassessed"
+          "git_blob_sha1": "57238920f512c2975c9537074a7c9e647826a7f6",
+          "sha256": "7c4dcc88deb44f153f311f96987463bc6d2122f4561821e399bc2aae229ef47e",
+          "kind": "Source-import identity only; scientific evidence unassessed",
+          "assessed_receipt_blob": "a6361dcf3476f39a9d754512b174458bd1de0b18"
         }
       ]
     },
@@ -4636,9 +4648,10 @@
       "evidence": [
         {
           "path": "manifests/source-imports/machine-theory-compendium.json",
-          "git_blob_sha1": "3fb34b115a156435ce1af550a8604de64a112c29",
-          "sha256": "879a022ed118fda669bd4ee371b4aba8ba6ed0d2ac9865b76c128043d36be04f",
-          "kind": "Source-import identity only; scientific evidence unassessed"
+          "git_blob_sha1": "d362fdaf6dd0bcc06bdb6800d40c7243e1216616",
+          "sha256": "d51326ab7254c48eb188e1a99a1a8c57967603e8e07a566420ad9310575be0c7",
+          "kind": "Source-import identity only; scientific evidence unassessed",
+          "assessed_receipt_blob": "3fb34b115a156435ce1af550a8604de64a112c29"
         }
       ]
     },
@@ -4721,6 +4734,27 @@
           "kind": "Source-import identity only; scientific evidence unassessed"
         }
       ]
+    },
+    {
+      "id": "monographs-machine-societies-ii",
+      "title": "Machine Societies II",
+      "destination": "monographs/machine-societies-ii",
+      "import_role": "primary",
+      "stage": "reading_release",
+      "lean": "none",
+      "confidence": "reviewed",
+      "scope": "Audited monograph revision 1.0.2. Written review covers 49 propositions and their proofs. Eight exact experiment families reproduced on their declared finite inputs. The written proofs concern specified models. The exact replays cover finite declared inputs.",
+      "next_step": "The open research docket covers joint institutions, learning, private types, heterogeneous populations, and verification design.",
+      "evidence": [
+        {
+          "path": "monographs/machine-societies-ii/FINAL_AUDIT.md",
+          "git_blob_sha1": "0deea547ace0a852e143f23ce0d95645e89865e5",
+          "sha256": "8811ae5e88a7e2eeb95fd18a24cf3d7f71bb4458dd180027fa2db6b0cb0132e3",
+          "kind": "written audit record",
+          "source_receipt": "manifests/source-imports/monographs-machine-societies-ii.json"
+        }
+      ],
+      "reader_summary": "Audited monograph revision 1.0.2. Written review covers 49 propositions and their proofs. Eight exact experiment families reproduced on their declared finite inputs."
     }
   ],
   "finalization_queue": [

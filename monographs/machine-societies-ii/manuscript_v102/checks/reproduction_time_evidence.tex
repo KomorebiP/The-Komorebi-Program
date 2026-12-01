@@ -1,0 +1,58 @@
+\subsection{Exact finite evidence and its limits}
+The accompanying computation uses exact integers and rational fractions.
+The corrected second run completed under a 60-second wall limit, 45-second
+CPU limit, and 1-GiB address-space limit. Its frozen contract, verifier,
+results, logs, and manifest are retained alongside the original run.
+
+The first run executed successfully but its terminal-tree catalogue allowed
+separate continuations after two events with the same observed next state.
+The corrected oracle shares that continuation. On the unchanged parameter
+grid, the tree count falls from 66,096 event-labelled occurrences to 46,224
+state/action-history occurrences. The recorded maxima, approximation-error
+comparisons, and worst-maximizer regret digest remain unchanged. Original
+code, descriptions, and evidence are preserved with this correction.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Configured finite check} & \textbf{Count}\\
+\midrule
+Population maxima and complete maximizing sets & 1,260\\
+Single-copy value comparisons & 14,976\\
+Explicit service histories in the copy example & 21,660\\
+Dated-funding comparisons & 13,120\\
+Monotone attribution games & 20\\
+Additional duplicated-name games & 6\\
+Successor-share conservation checks & 720\\
+Terminal-value comparisons & 5,184\\
+Complete state/action-history trees across those cases & 46,224\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Population tests use integer \(R=0,\ldots,20\), \(a=1,\ldots,5\),
+\(m=1,\ldots,3\), and \(\gamma=0,\ldots,3\). A direct service-action
+catalogue is compared with the bottleneck formula and its full maximizing
+set. The smaller copy grid uses \(R=0,\ldots,8\),
+\(a=1,2,3\), \(m=1,2\), \(\gamma=0,1,2\), affordable startup
+\(\kappa=0,1,2,3\), all viable initial populations with a viable copy,
+horizons one through four, discounts \(0,1/2,1\), and terminal values
+zero or \(n^2/2\). The named larger example additionally expands every
+integer service history under both compared policies.
+
+Funding tests use horizons zero through three, all surplus/payment entries
+zero through two, and initial reserve/implementation costs zero through
+three. Attribution compares complete permutations with independently
+weighted subsets. Terminal tests use a specified three-state system through
+horizon three, boundary and half probabilities, all three discounts, and
+uniformly bounded terminal perturbations. Complete contingent trees are
+valued before maximization. Distinct observed successor states retain their
+continuations even at zero probability; identical observed successors share
+one continuation.
+
+The counts describe configured comparisons, not distinct economies or
+globally distinct policies. In particular, signed terminal perturbations
+coincide when their magnitude is zero. The finite tests check the
+implementation and declared examples; the proofs supply the all-parameter
+statements. They do not establish empirical population laws, legitimate
+attribution, a physical storage technology, or knowledge of terminal values.

@@ -1,0 +1,306 @@
+{
+  "adversarial": {
+    "case": "adversarial",
+    "status": "passed",
+    "execution": "finished",
+    "returncode": 0,
+    "python": "3.12.14",
+    "platform": "Windows AMD64",
+    "argv": [
+      "python",
+      "-X",
+      "utf8",
+      "-B",
+      "manuscript_v10/checks/adversarial_verify.py",
+      "--output",
+      "fresh"
+    ],
+    "wall_seconds": 6.031,
+    "wall_limit_seconds": 60,
+    "inputs_before": {
+      "manuscript_v10/checks/adversarial_verify.py": "753733e260e7c53dd265b04394c6deb8ccd9a6d32e6c657d4263cab9de406775",
+      "manuscript_v10/checks/adversarial_contract.json": "ad8f86c946d665fc850444e59566e36a2e8fa34adf24884ce0ee357a1fdda96f"
+    },
+    "inputs_after": {
+      "manuscript_v10/checks/adversarial_verify.py": "753733e260e7c53dd265b04394c6deb8ccd9a6d32e6c657d4263cab9de406775",
+      "manuscript_v10/checks/adversarial_contract.json": "ad8f86c946d665fc850444e59566e36a2e8fa34adf24884ce0ee357a1fdda96f"
+    },
+    "baseline": "manuscript_v10/evidence/adversarial_run_01/adversarial_results.json",
+    "baseline_sha256": "3532328efbae79b844e02ddbf6cf4f6c9cd1355e5e3634bc22b64cddad3df0bc",
+    "result_sha256": "ac545971b304bec886a540c1346fc187cf4b7574d987981065af8ed78835da88",
+    "logs_sha256": {
+      "stdout.txt": "dd3a4f3a69346d3cb7585b05ab4d56f22b9181a6f5141867a371141f11bc59f8",
+      "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "json_equal": true
+  },
+  "agency": {
+    "case": "agency",
+    "status": "passed",
+    "execution": "finished",
+    "returncode": 0,
+    "python": "3.12.14",
+    "platform": "Windows AMD64",
+    "argv": [
+      "python",
+      "-X",
+      "utf8",
+      "-B",
+      "manuscript_v10/checks/agency_verify.py",
+      "--output",
+      "fresh"
+    ],
+    "wall_seconds": 2.578,
+    "wall_limit_seconds": 60,
+    "inputs_before": {
+      "manuscript_v10/checks/agency_verify.py": "5da06e3dae759c595928f2a9a833675647f199cb950919bf300c39db12fbab02",
+      "manuscript_v10/checks/agency_contract.json": "37baf1a76ce7ece7d2bc4428e78ba58da387e82eaf18d3dee9ceb43d5d1570a9"
+    },
+    "inputs_after": {
+      "manuscript_v10/checks/agency_verify.py": "5da06e3dae759c595928f2a9a833675647f199cb950919bf300c39db12fbab02",
+      "manuscript_v10/checks/agency_contract.json": "37baf1a76ce7ece7d2bc4428e78ba58da387e82eaf18d3dee9ceb43d5d1570a9"
+    },
+    "baseline": "manuscript_v10/evidence/agency_run_02/agency_results.json",
+    "baseline_sha256": "d38b335ff478e3154164fbe98167c0db21cdf2da7c3042eb775ff058358f158e",
+    "result_sha256": "a3e7312a494dae5baf1fadf5e931765af41dafed73f461b088882bb49c91015d",
+    "logs_sha256": {
+      "stdout.txt": "4e8aeaf74124cd83e517d4e4ade33062c20389eb28e44c07ad4084fed481c860",
+      "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "json_equal": true
+  },
+  "reproduction": {
+    "case": "reproduction",
+    "status": "passed",
+    "execution": "finished",
+    "returncode": 0,
+    "python": "3.12.14",
+    "platform": "Windows AMD64",
+    "argv": [
+      "python",
+      "-X",
+      "utf8",
+      "-B",
+      "manuscript_v10/checks/reproduction_time_verify.py",
+      "--output",
+      "fresh"
+    ],
+    "wall_seconds": 2.796,
+    "wall_limit_seconds": 60,
+    "inputs_before": {
+      "manuscript_v10/checks/reproduction_time_verify.py": "f6ae2b81bcbc7a4232f6c20048ef2bf2b0724fa9e90cb1bfb1f526d4059a882c",
+      "manuscript_v10/checks/reproduction_time_contract.json": "c117cfe67c1f5077228659816ed4b740bc89755ffbaeee31d90bc6afb75c6611"
+    },
+    "inputs_after": {
+      "manuscript_v10/checks/reproduction_time_verify.py": "f6ae2b81bcbc7a4232f6c20048ef2bf2b0724fa9e90cb1bfb1f526d4059a882c",
+      "manuscript_v10/checks/reproduction_time_contract.json": "c117cfe67c1f5077228659816ed4b740bc89755ffbaeee31d90bc6afb75c6611"
+    },
+    "baseline": "manuscript_v10/evidence/reproduction_time_run_02/results.json",
+    "baseline_sha256": "4b38e4ab92ce6359a080d36aefe72f29f7fe0fe8a9750a4eaa5dc2b8e3182dba",
+    "result_sha256": "aba114bc9e6ca02d5c8d096f5235e5cffe17c5077812b9846c9d63d66affaa85",
+    "logs_sha256": {
+      "stdout.txt": "37ba6082fa2b8be1e5417933e22d3e4721a659c33e07256e25c1882096b0a5e7",
+      "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "json_equal": true
+  },
+  "v02": {
+    "case": "v02",
+    "status": "passed",
+    "execution": "finished",
+    "returncode": 0,
+    "python": "3.12.14",
+    "platform": "Windows AMD64",
+    "argv": [
+      "python",
+      "-X",
+      "utf8",
+      "-B",
+      "manuscript_v02/checks/verify_bounded_examples.py"
+    ],
+    "wall_seconds": 0.328,
+    "wall_limit_seconds": 30,
+    "inputs_before": {
+      "manuscript_v02/checks/verify_bounded_examples.py": "6ccf0fb2189d80816669bcbbd01c236e4e01ee19b17b4c4ece9dd049a1cc9012",
+      "manuscript_v02/checks/computation_contract.json": "4298bf6953a1f58156196efb5d4a04b4f7348af05164d913fc11664e725853b4",
+      "source_v01/HANDOFF.md": "11675ca66fa961ff4992368ef5d710b155fd38002821656f6e0bc907d6abd172",
+      "source_v01/SHA256SUMS.txt": "5813e5f472b8a243fea373c9f7524aceb07f5828733f79add7afd6de08ccc9f9",
+      "source_v01/machine_labor_four_slot_verifier.py": "6275029c12698fe79640ca9f8957bff002b72ff208a2acd73359b0d447cc0ac4",
+      "manuscript_v02/checks/machine_labor_four_slot_verifier.py": "6275029c12698fe79640ca9f8957bff002b72ff208a2acd73359b0d447cc0ac4"
+    },
+    "inputs_after": {
+      "manuscript_v02/checks/verify_bounded_examples.py": "6ccf0fb2189d80816669bcbbd01c236e4e01ee19b17b4c4ece9dd049a1cc9012",
+      "manuscript_v02/checks/computation_contract.json": "4298bf6953a1f58156196efb5d4a04b4f7348af05164d913fc11664e725853b4",
+      "source_v01/HANDOFF.md": "11675ca66fa961ff4992368ef5d710b155fd38002821656f6e0bc907d6abd172",
+      "source_v01/SHA256SUMS.txt": "5813e5f472b8a243fea373c9f7524aceb07f5828733f79add7afd6de08ccc9f9",
+      "source_v01/machine_labor_four_slot_verifier.py": "6275029c12698fe79640ca9f8957bff002b72ff208a2acd73359b0d447cc0ac4",
+      "manuscript_v02/checks/machine_labor_four_slot_verifier.py": "6275029c12698fe79640ca9f8957bff002b72ff208a2acd73359b0d447cc0ac4"
+    },
+    "baseline": "manuscript_v02/evidence/results.json",
+    "baseline_sha256": "d8e9c21fa56d8fd2bab03b102ae8c057f652f13baa8203f84a3402acf43986a0",
+    "result_sha256": "d3aca136ae0ed9c878f7609cac2b876414ca73f4379beb2184c5981e56087bf4",
+    "logs_sha256": {
+      "stdout.txt": "59a0056cc790a9a5227dd40505eee5e81f37989041c49908d798338bd5c52c37",
+      "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "json_equal": true
+  },
+  "v03": {
+    "case": "v03",
+    "status": "passed",
+    "execution": "finished",
+    "returncode": 0,
+    "python": "3.12.14",
+    "platform": "Windows AMD64",
+    "argv": [
+      "python",
+      "-X",
+      "utf8",
+      "-B",
+      "manuscript_v03/checks/verify_continuation.py"
+    ],
+    "wall_seconds": 0.172,
+    "wall_limit_seconds": 30,
+    "inputs_before": {
+      "manuscript_v03/checks/verify_continuation.py": "54fb2f3c879b6134b0e82362a32b84f09b0a13b58b728258ad6f6f951a9cdafc",
+      "manuscript_v03/checks/continuation_contract.json": "b53135099a77915a4de8a6ee0f4801308c381754cbd8b61b00545b62e845dcc3",
+      "source_v01/HANDOFF.md": "11675ca66fa961ff4992368ef5d710b155fd38002821656f6e0bc907d6abd172",
+      "source_v01/SHA256SUMS.txt": "5813e5f472b8a243fea373c9f7524aceb07f5828733f79add7afd6de08ccc9f9",
+      "source_v01/machine_labor_four_slot_verifier.py": "6275029c12698fe79640ca9f8957bff002b72ff208a2acd73359b0d447cc0ac4"
+    },
+    "inputs_after": {
+      "manuscript_v03/checks/verify_continuation.py": "54fb2f3c879b6134b0e82362a32b84f09b0a13b58b728258ad6f6f951a9cdafc",
+      "manuscript_v03/checks/continuation_contract.json": "b53135099a77915a4de8a6ee0f4801308c381754cbd8b61b00545b62e845dcc3",
+      "source_v01/HANDOFF.md": "11675ca66fa961ff4992368ef5d710b155fd38002821656f6e0bc907d6abd172",
+      "source_v01/SHA256SUMS.txt": "5813e5f472b8a243fea373c9f7524aceb07f5828733f79add7afd6de08ccc9f9",
+      "source_v01/machine_labor_four_slot_verifier.py": "6275029c12698fe79640ca9f8957bff002b72ff208a2acd73359b0d447cc0ac4"
+    },
+    "baseline": "manuscript_v03/evidence/continuation_results.json",
+    "baseline_sha256": "baeb3abe979fad256c7a88a56009305bd76e5f265db74c6f9ad4e38c91e724bd",
+    "result_sha256": "501cdadb8b757f328a57cfe80c98ac3af1f662b45d0c69c4ab0f8863627cdecc",
+    "logs_sha256": {
+      "stdout.txt": "36bb89b74e032e3d61650ef00383a71bb7d69df3d21bb83cdf7b6a11df1c9b45",
+      "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "json_equal": true
+  },
+  "v04": {
+    "case": "v04",
+    "status": "passed",
+    "execution": "finished",
+    "returncode": 0,
+    "python": "3.12.14",
+    "platform": "Windows AMD64",
+    "argv": [
+      "python",
+      "-X",
+      "utf8",
+      "-B",
+      "manuscript_v04/checks/verify_integrated.py",
+      "--output",
+      "fresh"
+    ],
+    "wall_seconds": 1.641,
+    "wall_limit_seconds": 60,
+    "inputs_before": {
+      "manuscript_v04/checks/verify_integrated.py": "bad13ca77c3ac8d08a30093a69d1d411198dc04d8f2072f94772994d6df4c8a4",
+      "manuscript_v04/checks/integrated_contract.json": "6edc3609a7de0fa1285a332ddc4efdb9e50dad315da9757a5703f031024b1f59",
+      "manuscript_v04/notes/TARGET.md": "a0e63df5eac73cfdf3b19b644e502dbfbb8a14efdf1608f3416662b0b1de2ef4",
+      "manuscript_v04/notes/BASE_CHECKPOINT.json": "6ac8966418da315ccac464ba0dcff446d30c5491dcc058e6a2ef9218fe4696ab",
+      "manuscript_v04/notes/CONVENTION_REVISIONS.md": "30ddc4b35d55f4e9d34baa4d0bb100c7162890cb0597849e37c43fe3d6fed7a8"
+    },
+    "inputs_after": {
+      "manuscript_v04/checks/verify_integrated.py": "bad13ca77c3ac8d08a30093a69d1d411198dc04d8f2072f94772994d6df4c8a4",
+      "manuscript_v04/checks/integrated_contract.json": "6edc3609a7de0fa1285a332ddc4efdb9e50dad315da9757a5703f031024b1f59",
+      "manuscript_v04/notes/TARGET.md": "a0e63df5eac73cfdf3b19b644e502dbfbb8a14efdf1608f3416662b0b1de2ef4",
+      "manuscript_v04/notes/BASE_CHECKPOINT.json": "6ac8966418da315ccac464ba0dcff446d30c5491dcc058e6a2ef9218fe4696ab",
+      "manuscript_v04/notes/CONVENTION_REVISIONS.md": "30ddc4b35d55f4e9d34baa4d0bb100c7162890cb0597849e37c43fe3d6fed7a8"
+    },
+    "baseline": "manuscript_v04/evidence/integrated_results.json",
+    "baseline_sha256": "14ea73a9c67aa0a3bfd74fa5773235adf822817c2b689ea97888fa52375631c5",
+    "result_sha256": "df642d3d59708bb0bd0c9c5cbc847cdfd4739910e07b4ca243288f2001b64b22",
+    "logs_sha256": {
+      "stdout.txt": "35924ff81b7e891b7be0319046bafb62a9c5788fde9be5bda045a6d4a26409f0",
+      "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "json_equal": true
+  },
+  "v05": {
+    "case": "v05",
+    "status": "passed",
+    "execution": "finished",
+    "returncode": 0,
+    "python": "3.12.14",
+    "platform": "Windows AMD64",
+    "argv": [
+      "python",
+      "-X",
+      "utf8",
+      "-B",
+      "manuscript_v05/checks/verify_uncertainty.py",
+      "--output",
+      "fresh"
+    ],
+    "wall_seconds": 2.563,
+    "wall_limit_seconds": 60,
+    "inputs_before": {
+      "manuscript_v05/checks/verify_uncertainty.py": "3f020b31ee4ec17be12876113f7a9e5837bda0d024244ef6a57b4aec7b857ef8",
+      "manuscript_v05/checks/uncertainty_contract.json": "89b44faa4b6f9d85982faf45941b37c9309b46f3766fecbae0c884898df41f9c",
+      "manuscript_v05/notes/TARGET.md": "2219bfbc25732d9f8e94bde289d5cd2b51470a57a401af4ba5591ea0dc3ec8d0",
+      "manuscript_v05/notes/BASE_CHECKPOINT.json": "ee85895f0271bbb4832e5073f69e15c2ee997f44cc89b91bd49c2176a3cf23e4"
+    },
+    "inputs_after": {
+      "manuscript_v05/checks/verify_uncertainty.py": "3f020b31ee4ec17be12876113f7a9e5837bda0d024244ef6a57b4aec7b857ef8",
+      "manuscript_v05/checks/uncertainty_contract.json": "89b44faa4b6f9d85982faf45941b37c9309b46f3766fecbae0c884898df41f9c",
+      "manuscript_v05/notes/TARGET.md": "2219bfbc25732d9f8e94bde289d5cd2b51470a57a401af4ba5591ea0dc3ec8d0",
+      "manuscript_v05/notes/BASE_CHECKPOINT.json": "ee85895f0271bbb4832e5073f69e15c2ee997f44cc89b91bd49c2176a3cf23e4"
+    },
+    "baseline": "manuscript_v05/evidence/run_01/uncertainty_results.json",
+    "baseline_sha256": "a4dbb83fcbfaf293bb54d92b8b00627ce9fb2533b00a3238d58ecc21a18b6a3c",
+    "result_sha256": "36e5e4606c0c3737c89e87c92eb9e756a565296ff6eda52964f588f45dce4674",
+    "logs_sha256": {
+      "stdout.txt": "b11e434ec41efde6a80303dd1e49c259b370e1958707f1b1570e51e429d51a1e",
+      "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "json_equal": true
+  },
+  "v06": {
+    "case": "v06",
+    "status": "passed",
+    "execution": "finished",
+    "returncode": 0,
+    "python": "3.12.14",
+    "platform": "Windows AMD64",
+    "argv": [
+      "python",
+      "-X",
+      "utf8",
+      "-B",
+      "manuscript_v06/checks/verify_sequential.py",
+      "--output",
+      "fresh"
+    ],
+    "wall_seconds": 5.188,
+    "wall_limit_seconds": 60,
+    "inputs_before": {
+      "manuscript_v06/checks/verify_sequential.py": "948302cbe9ae87f45e73f1d98d1cd132b376c9fe1ae199bd8a5a3798eef3a0d5",
+      "manuscript_v06/checks/sequential_contract.json": "86273443686d4a8ad84cd586520f09ef201c2fcdcb7e5b672b3c8ac23cf4513d",
+      "manuscript_v06/notes/TARGET.md": "aac341ccf763f5c535df18376309615e79cf114bd95ebb45e16fe367763a8af7",
+      "manuscript_v06/notes/BASE_CHECKPOINT.json": "df4a23685eb6eeb16d1d46c437dc7e396cd1b7443d41ff92e604f44a83aa2151"
+    },
+    "inputs_after": {
+      "manuscript_v06/checks/verify_sequential.py": "948302cbe9ae87f45e73f1d98d1cd132b376c9fe1ae199bd8a5a3798eef3a0d5",
+      "manuscript_v06/checks/sequential_contract.json": "86273443686d4a8ad84cd586520f09ef201c2fcdcb7e5b672b3c8ac23cf4513d",
+      "manuscript_v06/notes/TARGET.md": "aac341ccf763f5c535df18376309615e79cf114bd95ebb45e16fe367763a8af7",
+      "manuscript_v06/notes/BASE_CHECKPOINT.json": "df4a23685eb6eeb16d1d46c437dc7e396cd1b7443d41ff92e604f44a83aa2151"
+    },
+    "baseline": "manuscript_v06/evidence/run_01/sequential_results.json",
+    "baseline_sha256": "c31322a61700d39e45521bcae3dc20e15556727c04c74cb7f655e78e790630f2",
+    "result_sha256": "8168be817bfd8b6decb330573b5cd550fb50e10d6372ed9977bba00f5409621a",
+    "logs_sha256": {
+      "stdout.txt": "5ace32912fd9e7c2a686f36a62d61026ca5dd3e4a2dbc7fb2d28f3f67dcf699c",
+      "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "json_equal": true
+  }
+}

@@ -1,0 +1,3 @@
+G.1–G.4: 8 states, H=1..16, 6 table counts, 13 rational discounts
+7.1, 20.1 and A.6: exact budgets and printed fractions agree
+A.1: positive control for information leaked by mechanism-dependent record lengths

@@ -27,6 +27,7 @@ PDF, manuscript text, Lean sources, code, and existing evidence are linked separ
 - [Grounded Abstraction](../works/monographs-grounded-abstraction.md)
 - [Machine Theory Compendium](../works/machine-theory-compendium.md)
 - [Realization Calculus: twin edition](../works/realization-calculus-twin-edition.md)
+- [Machine Societies II](../works/monographs-machine-societies-ii.md)
 
 <a id="realization-calculus-book"></a>
 
@@ -215,5 +216,15 @@ PDF, manuscript text, Lean sources, code, and existing evidence are linked separ
 [Open work page: Realization Calculus: twin edition](../works/realization-calculus-twin-edition.md)
 
 [PDF](../../monographs/realization-calculus-twin-edition/books/Realization_Calculus_Volume_I_Komorebi_Space.pdf) · [Text](../../monographs/realization-calculus-twin-edition/publication/volume_i/source/) · [Code](../../monographs/realization-calculus-twin-edition/tools/) · [Work page](../works/realization-calculus-twin-edition.md)
+
+[Back to contents](#contents) · [Browse all collections](../BROWSE.md)
+
+<a id="monographs-machine-societies-ii"></a>
+
+## Machine Societies II
+
+[Open work page: Machine Societies II](../works/monographs-machine-societies-ii.md)
+
+[PDF](../../monographs/machine-societies-ii/release/Komorebi_Machine_Societies_II_Monograph_v1.0.2.pdf) · [Text](../../monographs/machine-societies-ii/manuscript_v102/manuscript.tex) · [Code](../../monographs/machine-societies-ii/tools/replay_exact.py) · [Work page](../works/monographs-machine-societies-ii.md)
 
 [Back to contents](#contents) · [Browse all collections](../BROWSE.md)

@@ -1,0 +1,40 @@
+{
+  "local_certificates": {
+    "bounty": 72,
+    "unit_royalty": 47,
+    "old_only": 47,
+    "failure": 6,
+    "sequential_bounty": 106,
+    "retained_capped": 76
+  },
+  "finite_exact_comparisons": {
+    "fixed_bounty_or_cap": 120,
+    "unit_royalty": 10,
+    "mandate": 130,
+    "required_copy": 95,
+    "committed_vectors": 192,
+    "failure_only": 192,
+    "optional_values": 1344
+  },
+  "continuation_graphs": {
+    "royalty_kernels": 12,
+    "copy_and_royalty": 24
+  },
+  "information_controls": {
+    "coincident_successor_horizon_2_observed_tree_count": 4,
+    "coincident_successor_horizon_2_event_tree_count": 6,
+    "terminal_grid_tree_occurrences": {
+      "observed": 46224,
+      "event_labelled": 66096
+    },
+    "zero_probability_unfundable_branch": {
+      "horizon": 3,
+      "bounty": 3,
+      "theta": "0"
+    },
+    "increasing_chances_one_attempt_two_attempt_values": [
+      "23/2",
+      "49/4"
+    ]
+  }
+}

@@ -9,7 +9,7 @@ The collection centers on Realization Calculus and Komorebi Space and extends th
 | Area | Available primary components | Reader index |
 |---|---|---|
 | Experimental laboratories | 5 | [Browse](experiments/README.md) |
-| Monographs and companion volumes | 19 | [Browse](monographs/README.md) |
+| Monographs and companion volumes | 20 | [Browse](monographs/README.md) |
 | Software packages | 5 | [Browse](packages/README.md) |
 | Core papers | 12 | [Browse](papers/README.md) |
 | Research programs | 49 | [Browse](research/README.md) |

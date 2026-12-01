@@ -1,0 +1,82 @@
+{
+  "claim_id": "MSII_V02_BOUNDED_EXACT_EXAMPLES",
+  "mathematics": {
+    "assertion_tested": "Reproduce the documented v0.1 four-slot verifier; independently verify all finite action-history counts and output optima for horizons 1..6 and exact rational two-epoch objectives at six discounts; verify six population values, three bilateral swaps and a three-way barter cycle, two- and three-identity substitute-game Shapley allocations, one-week and fallback savings, and a four-period rational obsolescence instance.",
+    "coefficient_domain": "Z and Q using Python integers and fractions.Fraction; the unchanged archived reproduction script additionally performs six floating-point discount assertions at tolerance 1e-12, which are cross-checked exactly by the new suite.",
+    "conventions": "Four-slot history counts distinguish action sequences even if they reach the same state. Research affects only the next epoch; each positive batch uses one validation slot. Barter utilities are own good=1, desired good=2, remaining good=0. Substitute-game v(S)=1 iff S is nonempty. Obsolescence revenue is received at each period end only after surviving that period.",
+    "inputs": [
+      "archived v0.1 source and documented command",
+      "all histories H=1..6 with and without mandatory q>=1",
+      "n=1..6 population model",
+      "three agents A,B,C and goods a,b,c",
+      "two and three substitute identities",
+      "one-week gross savings 40*100, implementation cost 300",
+      "fallback probability 1/20, avoided loss 10000, retention cost 40",
+      "obsolescence H=4, delta=9/10, survival q=4/5, savings s=100, initial cost K=30"
+    ],
+    "bounds": {
+      "four_slot_horizons": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "discounts": [
+        "0",
+        "1/4",
+        "1/2",
+        "51/100",
+        "3/4",
+        "1"
+      ],
+      "population_n": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "barter_agents": 3,
+      "barter_permutations": 6,
+      "shapley_players": [
+        2,
+        3
+      ],
+      "obsolescence_horizon": 4,
+      "obsolescence_trial_sequences": 16
+    },
+    "non_claims": [
+      "No proof of a general population law, market inevitability, or endogenous institutional formation.",
+      "No empirical performance claim about actual machines.",
+      "No all-horizons proof of the free four-slot optimum.",
+      "No general clone-proof compensation claim; a finite counterexample to unprotected identity-based Shapley allocation only.",
+      "No real-world obsolescence estimates; survival and savings are stipulated rational inputs.",
+      "The archived four-slot objective has no terminal viability or reserve condition; its finite-horizon optimum is not automatically sustainable long-run policy."
+    ]
+  },
+  "execution_artifacts": [
+    "source_v01/HANDOFF.md",
+    "source_v01/SHA256SUMS.txt",
+    "source_v01/machine_labor_four_slot_verifier.py",
+    "manuscript_v02/checks/machine_labor_four_slot_verifier.py",
+    "manuscript_v02/checks/verify_bounded_examples.py"
+  ],
+  "software": [
+    {
+      "name": "computation Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "fractions.Fraction",
+      "version": "Python standard library 3.12.14"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

@@ -71,7 +71,7 @@ Each study includes written derivations, explicit failure controls, and exact Py
 | Quantum models and circuit constructions | [Quantum and Circuits](docs/works/monographs-quantum-and-circuits.md) and [Quantum Seed Calculus](docs/works/paper-vii.md) |
 | Discrete and continuous physical models | [Physics](docs/works/monographs-physics.md) |
 | Algebraic signal models | [Large Signal Model](docs/works/monographs-large-signal-model.md) |
-| Machine reasoning, abstraction, and interacting agents | [Machine Native Reasoning](docs/works/monographs-machine-native-reasoning.md) and [Machine Societies](docs/works/monographs-machine-societies.md) |
+| Machine reasoning, abstraction, and interacting agents | [Machine Native Reasoning](docs/works/monographs-machine-native-reasoning.md) and [Machine Societies](docs/works/monographs-machine-societies.md) and [Machine Societies II](docs/works/monographs-machine-societies-ii.md) |
 | Discovery, proof, and review | [Proof Path Theory](docs/works/proof-path-theory.md) and [Komorebi Methodology](docs/works/komorebi-methodology.md) |
 
 ## Software and experiments

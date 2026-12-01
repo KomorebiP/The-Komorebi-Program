@@ -201,6 +201,9 @@ CHAPTERS += KCOS_CHAPTERS
 from physics_reading import BOOK as PHYSICS_BOOK, CHAPTERS as PHYSICS_CHAPTERS
 BOOKS[PHYSICS_BOOK['work']] = PHYSICS_BOOK
 CHAPTERS += PHYSICS_CHAPTERS
+from machine_societies_ii_reading import BOOK as MACHINE_SOCIETIES_II_BOOK, CHAPTERS as MACHINE_SOCIETIES_II_CHAPTERS
+BOOKS[MACHINE_SOCIETIES_II_BOOK['work']] = MACHINE_SOCIETIES_II_BOOK
+CHAPTERS += MACHINE_SOCIETIES_II_CHAPTERS
 # One full chapter menu per page; footers keep direct reading routes.
 for _book in BOOKS.values():
     _book['footer_index_only']=True
@@ -892,7 +895,9 @@ def prepare(reader):
     reader.readable_books={}
     for work,config in BOOKS.items():
         if config.get('custom_reader'):
-            if config['custom_reader'] == 'large_signal':
+            if config['custom_reader'] == 'machine_societies_ii':
+                from machine_societies_ii_reading import prepare_book
+            elif config['custom_reader'] == 'large_signal':
                 from large_signal_reading import prepare_book
             elif config['custom_reader'] == 'machine_native_reasoning':
                 from machine_native_reasoning_reading import prepare_book
@@ -1456,6 +1461,9 @@ def render_book(reader,book):
         if config.get('custom_reader')=='large_signal':
             from large_signal_reading import source_math
             expressions=source_math(raw.decode('utf-8-sig'),spec)
+        elif config.get('custom_reader')=='machine_societies_ii':
+            from machine_societies_ii_reading import source_math
+            expressions=source_math(raw.decode('utf-8-sig'),spec)
         elif config.get('custom_reader')=='machine_native_reasoning':
             from machine_native_reasoning_reading import source_math
             expressions=source_math(raw.decode('utf-8-sig'),spec)
@@ -1603,11 +1611,14 @@ def render_bibliography(reader,book):
         body+='<p>Entries and citation numbers follow the retained manuscript. Citation keys keep links stable. These links do not establish what a cited source proves.</p>'
     else:
         body+='<p>Entries follow the retained bibliography source. Citation keys keep references stable without relying on older generated bibliography numbering. These links do not establish what a cited source proves.</p>'
+    entry_parser=Chapter('',book['macros'])
+    entry_parser.url=page
+    entry_parser.labels=book['chapters'][0][2].labels
     for i,entry in enumerate(book['references'],1):
         reference_number=('['+str(i)+'] ') if config.get('numbered_bibliography') else ''
         body+='<section id="ref-'+entry['key']+'"><h2>'+reference_number+html.escape(entry['key'])+'</h2><dl>'
         if 'body' in entry:
-            body+='</dl>'+Chapter('',book['macros']).paragraphs(presentation_tex(entry['body']))
+            body+='</dl>'+entry_parser.paragraphs(presentation_tex(entry['body']))
         else:
             for field,value in entry['fields'].items():
                 body+='<dt>'+html.escape(field.capitalize())+'</dt><dd>'+html.escape(typography(value).replace('{','').replace('}',''))+'</dd>'

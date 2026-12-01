@@ -1,0 +1,485 @@
+% Author: Komorebi P.
+\par\Needspace{12\baselineskip}
+\section{Sequential attempts, conditional opportunities, and stopping}
+\label{app:sequential}
+
+This appendix permits a finite ordered sequence of attempts. The physical
+costs, reward rules, retained old method, and full-capacity endpoints are
+those of Appendix~\ref{app:uncertainty}. A failed validation now permits
+the next candidate, until the declared opportunities are exhausted. The
+proofs account for this new transition explicitly.
+
+\subsection{The ordered policy tree}
+Let \(H,B,N\) be nonnegative integers. The state includes capacity
+\(c\in\{1,2,4\}\), the number \(i\) of failed validations, local
+stage \(j\), and outstanding bounty or remaining cap \(d\). Initially
+\((c,i,j,d)=(4,0,0,0)\). Stages \(0,1,2,3\) mean no candidate,
+candidate, validated success, and installed method. At stage zero, another
+candidate is available only if \(i<N\). After the \(N\)-th failure,
+stage \(\mathsf F\) allows only maintenance and old-method service.
+
+Actions satisfy
+\begin{equation}
+m+g_j a+\ind_{\{q>0\}}+\ell q+p\le c,
+\qquad
+c'=\begin{cases}4,&m=1,\\\max(1,c-2),&m=0,\end{cases}
+\label{eq:seq-budget}
+\end{equation}
+where \(m,a\) are binary, \(q,p\) are nonnegative integers, and
+\((g_0,g_1,g_2)=(1,2,1)\). Old-method service has \(\ell=2\).
+New-method service has \(\ell=1\) and is available only in periods
+beginning installed. Candidate generation and installation are deterministic.
+The payment rules and their eligibility times are unchanged: the bounty
+can settle during installation; the capped reward opens afterward and pays
+only on new-method use. Every installed endpoint completes payment \(B\).
+
+Validation on attempt \(k=i+1\) pays its cost before the result. It
+succeeds with specified probability \(\theta_k\in[0,1]\), reaching
+stage two without changing \(i\). Failure increments \(i\), returning
+to stage zero or reaching \(\mathsf F\) when exhausted. A successful
+validation ends the sequence of research opportunities: the institution
+may install or abandon that success, but cannot continue to a new candidate.
+
+The number \(\theta_k\) is the transition probability after the preceding
+\(k-1\) failures. No independence assumption is needed. It is specified
+even for a counterfactual history whose probability is zero. The model
+stipulates these conditional probabilities; it does not derive an inference
+rule, permit a different candidate order, or introduce additional signals.
+All actions before an observed result must agree on its possible branches.
+Both outcomes at each attempted node retain their resource and endpoint
+requirements, including when one has probability zero.
+
+A \emph{committed \(K\)-attempt policy}, for \(1\le K\le N\),
+continues after each failure until the first success or \(K\) failures.
+It installs and completely pays \(B\) on every success branch, and ends
+all branches at capacity four. The all-failure branch pays no discovery
+award and makes no further attempt. For \(K<N\), unused opportunities
+remain outside the measured objective; they are not identified with an
+exhausted project merely because capacity and debt agree.
+
+Write \(Q_k\) for service when the first success is on attempt \(k\),
+and \(Q_F\) for service after all \(K\) failures. Set
+\begin{equation}
+s_0=1,\qquad s_k=\prod_{j=1}^{k}(1-\theta_j),
+\qquad w_k=s_{k-1}\theta_k=s_{k-1}-s_k.
+\label{eq:seq-probabilities}
+\end{equation}
+Thus \(w_k\) is the first-success probability and \(s_K\) the
+all-failure probability. They satisfy
+\mbox{\(\sum_{k=1}^{K}w_k+s_K=1\)}.
+
+\subsection{Uniform certificates for repeated failures}
+Let \(U,V\) be the potentials tabulated in
+Appendix~\ref{app:integratedcase}. Define \(\widehat U,\widehat V\)
+by changing only the entry at \((c,j)=(1,0)\) to
+\(\widehat U(1,0)=-1\), \(\widehat V(1,0)=-2\). Put
+\begin{equation}
+\mathscr U(c,i,j)=\widehat U(c,j)+4i,
+\qquad
+\mathscr V(c,i,j)=\widehat V(c,j)+6i.
+\label{eq:seq-potentials}
+\end{equation}
+At \(\mathsf F\), use the corresponding stage-zero entries.
+These signed bookkeeping functions are not resource stocks.
+When evaluated on the full state \(s=(c,i,j,d)\), they ignore \(d\).
+
+For bounty actions, the resulting inequalities are
+\begin{align}
+q&\le2+\mathscr U(s)-\mathscr U(s'),\\
+p+q+\left\lceil\frac q2\right\rceil
+&\le3+\mathscr V(s)-\mathscr V(s').
+\label{eq:seq-bounty-certificates}
+\end{align}
+For capped-use actions, including retained old-method service,
+\begin{equation}
+q+p\le2+\mathscr U(s)-\mathscr U(s').
+\label{eq:seq-cap-certificate}
+\end{equation}
+
+Here is a direct check of the changes to the earlier certificates. Apart
+from failure edges, only transitions incident to \((c,j)=(1,0)\)
+are altered. Lowering its potential preserves inequalities on incoming
+edges. Its feasible outgoing actions have \(q=p=0\): idle without
+maintenance, maintain without advancing, or generate without maintenance.
+The respective right sides for \((\mathscr U,\mathscr V)\) are
+\((2,3)\), \((1,1)\), and \((0,0)\). They are nonnegative.
+At an exhausted stage the generation action is simply absent.
+
+A failure edge has \(q=p=0\). There are exactly three capacity and
+maintenance cases:
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(c\)&\(m\)&\(c'\)&
+\(\widehat U(c,1)-\widehat U(c',0)\)&
+\(\widehat V(c,1)-\widehat V(c',0)\)\\
+\midrule
+2&0&1&2&3\\
+4&0&2&2&3\\
+4&1&4&2&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since failure increases \(i\) by one, both right sides in
+\eqref{eq:seq-bounty-certificates} are zero on these edges.
+The capped inequality is also tight there. Every other edge has unchanged
+\(i\); the earlier certificates and the retained-method argument in
+Appendix~\ref{app:uncertainty} apply.
+
+For histories that never install, define the additional base potential
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(j\)&\(R(1,j)\)&\(R(2,j)\)&\(R(4,j)\)\\
+\midrule
+0&-1&0&0\\
+1&0&0&1\\
+2&1&2&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use stage zero for \(\mathsf F\), and put
+\(\mathscr R(c,i,j)=R(c,j)+2i\). Every uninstalled transition obeys
+\begin{equation}
+q\le1+\mathscr R(s)-\mathscr R(s').
+\label{eq:seq-old-certificate}
+\end{equation}
+To check it directly, positive old-method service has \(c=4,q=1\).
+Maintenance without advancement leaves \(R\) unchanged; omitting
+maintenance weakly lowers it. The only advancing positive-service action
+is generation without maintenance, from \((4,0)\) to \((2,1)\),
+whose base values are both zero. For zero-service actions, maintenance or
+generation increases \(R\) by at most one, as the table shows. Every
+successful or failed validation increases \(\mathscr R\) by exactly
+one in the three capacity cases above. This proves the inequality on
+the entire uninstalled action domain.
+
+\subsection{Exact single-branch outcome sets}
+Use the domains \(\mathcal D_r\) and the function \(L(B)\) from
+Appendix~\ref{app:uncertainty}, and define
+\begin{align}
+\kappa_{\mathrm b}(B)&=L(B),&
+\kappa_{\mathrm c}(B)&=6+B,\\
+h_k&=H-2(k-1),&
+M_{r,k}&=2h_k-\kappa_r(B).
+\label{eq:seq-branch-maxima}
+\end{align}
+On their feasibility domains, let
+\begin{equation}
+\mathcal I_{\mathrm b}(h,B)=[0,2h-L(B)]_{\mathbb Z},
+\qquad
+\mathcal I_{\mathrm c}(h,B)=[B,2h-6-B]_{\mathbb Z}.
+\label{eq:seq-intervals}
+\end{equation}
+Set \(\mathcal I_r(h,B)=\varnothing\) outside \(\mathcal D_r\),
+including at negative \(h\). A formula outside its domain is not an
+attainable negative output.
+
+\begin{proposition}[Uniform branch intervals after sequential attempts]
+\label{prop:seq-branches}
+Fix \(1\le k\le N\). For a prescribed first success on attempt \(k\), an installed history
+ending at capacity four and completing award \(B\) exists exactly when
+\((h_k,B)\in\mathcal D_r\). Its ordinary-service totals are exactly
+\(\mathcal I_r(h_k,B)\).
+
+An uninstalled history completing exactly \(k\) validations and ending
+at capacity four has ordinary service at most \(H-2k\). For either
+\(k\) failures, or \(k-1\) failures followed by an abandoned success,
+every integer from zero through \(H-2k\) is attainable exactly when
+\(H\ge2k\), provided those attempts are available. For \(k=0\),
+the no-attempt totals are \([0,H]_{\mathbb Z}\).
+\end{proposition}
+\begin{proof}
+On the installed first-success branch, the failure count is \(k-1\).
+The initial potentials \(\mathscr U,\mathscr V\) are zero; their
+full-capacity installed endpoint values are \(6+4(k-1)\) and
+\(7+6(k-1)\). Summing the bounty certificates and using total payment
+\(P=B\) gives
+\begin{equation}
+Q\le2h_k-6,\qquad
+B+Q+\left\lceil\frac Q2\right\rceil\le3h_k-7.
+\label{eq:seq-bounty-branch}
+\end{equation}
+Here \(\sum_t\lceil q_t/2\rceil\ge\lceil Q/2\rceil\).
+There must also be \(2k+1\) distinct advancing periods: two for each
+attempt, then installation. Thus \(h_k\ge3\). The same integer
+inversion as in Appendix~\ref{app:integratedcase} yields exactly the
+bounty interval and domain asserted above.
+
+For the cap, \(p\le q\) for either method, and summing
+\eqref{eq:seq-cap-certificate} gives
+\begin{equation}
+B\le Q,\qquad Q+B\le2h_k-6.
+\label{eq:seq-cap-branch}
+\end{equation}
+These inequalities force \(h_k\ge B+3\) and the stated upper bound.
+
+Both installed intervals are attained by performing \(k-1\) maintained
+failed attempts with \(q=p=0\) in their \(2(k-1)\) periods,
+then using the complete deterministic success construction on the remaining
+\(h_k\) periods. This also proves sufficiency of their domains. The
+horizon shift describes attainable totals; its proof does not require
+deleting periods from an arbitrary history.
+
+For an uninstalled history, \(\mathscr R\) starts at zero. After
+\(k\) failures its full-capacity value is \(2k\) at stage zero or
+\(\mathsf F\), and \(2k+1\) if an additional unfinished candidate
+remains. After an abandoned success on validation \(k\), it is
+\(2(k-1)+2=2k\). Equation~\eqref{eq:seq-old-certificate} therefore
+gives \(Q\le H-2k\) in every case. The \(2k\) advances require
+\(H\ge2k\). Conversely, maintain and advance through the prescribed
+\(k\) outcomes with zero service, then use maintained old-method
+quantities zero or one in the remaining periods. Every total in the stated
+interval is attained. No-attempt maintained service proves the \(k=0\)
+case.
+\end{proof}
+
+\subsection{One policy realizes the complete branch product}
+
+\begin{proposition}[Compatible sequential outcomes and expected maxima]
+\label{prop:seq-product}
+Fix \(1\le K\le N\). The committed class is nonempty exactly when
+\((h_K,B)\in\mathcal D_r\). On that domain its complete ordinary
+branch-output set is
+\begin{equation}
+\mathcal C_{r,K}(H,B)
+=\left(\prod_{k=1}^{K}\mathcal I_r(h_k,B)\right)
+\times[0,H-2K]_{\mathbb Z}.
+\label{eq:seq-product}
+\end{equation}
+Its maximum expected ordinary output is
+\begin{equation}
+A_{r,K}(H,B;\boldsymbol\theta)
+=\sum_{k=1}^{K}w_kM_{r,k}+s_K(H-2K).
+\label{eq:seq-committed-max}
+\end{equation}
+Every committed policy has
+\begin{equation}
+\E P=B(1-s_K),\qquad
+\Pr\{\text{installation}\}=1-s_K.
+\label{eq:seq-other-outcomes}
+\end{equation}
+The statements include boundary probabilities zero and one under the
+declared certification of every attempted branch.
+\end{proposition}
+\begin{proof}
+Proposition~\ref{prop:seq-branches} bounds every coordinate. The last
+success branch is the tightest feasibility requirement because \(h_k\)
+decreases with \(k\). Its domain also implies \(H\ge2K+1\),
+so the all-failure interval is nonempty.
+
+For reverse inclusion, fix any tuple in the displayed product. As long
+as validation has failed, generate the next candidate and validate it in
+two maintained periods, with \(q=p=0\). These choices are shared by
+every outcome that remains possible at that node. If attempt \(k\)
+succeeds, use the deterministic success construction to attain its chosen
+coordinate \(Q_k\) and settle \(B\). That construction begins with
+exactly the maintained generation and validation already performed for
+attempt \(k\). If all \(K\) attempts fail, use maintained old service
+in selected remaining periods to attain the chosen \(Q_F\). Success
+tails begin only after their distinct observations and impose no conflicting
+action on the continuing failure history. Thus one nonanticipating policy
+attains the entire tuple.
+
+The expected output is \(\sum_k w_kQ_k+s_KQ_F\). Every coefficient
+is nonnegative, and the product's upper corner is attained, which proves
+\eqref{eq:seq-committed-max}. A zero coefficient affects uniqueness,
+not the maximum or branch feasibility. The award is \(B\) on each
+first-success branch and zero after all failures. Summing the corresponding
+probabilities gives \eqref{eq:seq-other-outcomes}.
+\end{proof}
+
+In explicit parameters, committed bounty feasibility is
+\(H\ge2K+1\) and \(B\le3H-6K-1\); committed capped-use
+feasibility is \(H\ge B+2K+1\). For fixed probabilities, the exact
+expected-service set is the finite weighted image of
+\(\mathcal C_{r,K}\). A continuum between its extremes requires an
+explicit lottery over policies. No such lottery is needed for its maximum.
+
+\subsection{Optional development, including abandoned successes}
+Let
+\begin{equation}
+\mathcal K_r(H,B,N)=\{K\in\{1,\ldots,N\}:
+(h_K,B)\in\mathcal D_r\},
+\qquad A_{r,0}=H.
+\label{eq:seq-feasible-prefixes}
+\end{equation}
+The set \(\mathcal K_r\) is an initial integer interval, possibly
+empty. The optional class permits permanent stopping, unfinished research,
+and declining to install after a successful validation. It retains full
+terminal capacity and completed compensation on every installed branch.
+
+\begin{proposition}[The exact optional value is a maximum over prefixes]
+\label{prop:seq-optional}
+The maximum expected ordinary service in this full optional class is
+\begin{equation}
+V_r(H,B,N;\boldsymbol\theta)
+=\max_{K\in\{0\}\cup\mathcal K_r(H,B,N)}
+A_{r,K}(H,B;\boldsymbol\theta).
+\label{eq:seq-optional}
+\end{equation}
+In particular, some maximizing policy uses a maintained sequence of
+attempts, installs at its first success, and stops after a fixed number
+of failures, or makes no attempt. This is an existence statement about
+the stated objective, not a claim that every optimal policy has that form.
+\end{proposition}
+\begin{proof}
+Every quantity on the right is attained: \(K=0\) by maintained old
+service and each feasible positive \(K\) by
+Proposition~\ref{prop:seq-product}. It remains to bound arbitrary optional
+policies without assuming that they install on every success.
+
+Follow such a policy on the history in which every observed validation
+fails. Because there are no other random observations and the policy is
+deterministic, this fixes a finite number \(L\le N\) of completed
+validations. There can additionally be an unfinished candidate at the
+endpoint. The tree's other leaves are first successes at
+\(k=1,\ldots,L\), followed by installation or abandonment. Their
+probabilities are \(w_k\), and the all-failure probability is \(s_L\).
+This description also includes zero-probability certified leaves.
+
+Put \(D_k=H-2k\). At a first-success leaf \(k\), an installed
+endpoint requires \(k\in\mathcal K_r\) and has output at most
+\(M_{r,k}\). An uninstalled endpoint has output at most \(D_k\)
+by Proposition~\ref{prop:seq-branches}. The all-failure leaf has output
+at most \(D_L\), including when another candidate was generated but
+not validated.
+
+The installed advantage over an abandoned success is
+\begin{equation}
+M_{r,k}-D_k=H-\kappa_r(B)-2k+4.
+\label{eq:seq-success-advantage}
+\end{equation}
+It decreases by two at each successive attempt. Feasibility is also an
+initial-interval condition. Let \(T\) be the largest integer at most
+\(L\) for which \(k\) is feasible and \(M_{r,k}\ge D_k\)
+for all \(1\le k\le T\), taking \(T=0\) if that interval is
+empty. On every success leaf \(k\le T\), either installation or
+abandonment is therefore bounded by \(M_{r,k}\). For \(k>T\),
+installation is infeasible or has \(M_{r,k}<D_k\); hence that leaf
+has output at most \(D_k\le D_T\). The all-failure leaf also
+has output at most \(D_L\le D_T\).
+
+The probability of all leaves beyond the first \(T\) successes is
+\(\sum_{k=T+1}^{L}w_k+s_L=s_T\). Consequently the optional
+policy's expected output is at most
+\[
+\sum_{k=1}^{T}w_kM_{r,k}+s_TD_T=A_{r,T}.
+\]
+For \(T=0\), this is \(H\). For positive \(T\), it is a feasible
+committed-prefix value. This proves the reverse bound in
+\eqref{eq:seq-optional}. No division by a branch probability was used.
+\end{proof}
+
+The maximizing prefix is a result of the declared ordinary-service objective.
+Different prefix lengths can leave different untried opportunities and
+deliver different expected compensation. The formula does not identify
+their full terminal economic states or aggregate those other outcomes
+into ordinary service.
+
+\subsection{When another opportunity can change the decision}
+For feasible consecutive prefixes, direct subtraction gives
+\begin{equation}
+A_{r,K}-A_{r,K-1}
+=s_{K-1}\bigl[\theta_K
+\bigl(H-\kappa_r(B)-2K+4\bigr)-2\bigr].
+\label{eq:seq-increment}
+\end{equation}
+This includes \(K=1\), with \(s_0=1,A_{r,0}=H\).
+Indeed, only the previous all-failure leaf changes: it is replaced by
+success \(K\) or one further failure, and \(D_K=D_{K-1}-2\).
+The factor \(s_{K-1}\) weights the continuation's contribution to
+the initial expectation. It does not reduce the award due on success.
+
+\begin{proposition}[Adoption under nonincreasing conditional chances]
+\label{prop:seq-nonincreasing}
+Suppose \(N\ge1\) and
+\(1\ge\theta_1\ge\theta_2\ge\cdots\ge\theta_N\ge0\).
+If the one-attempt installed class is empty, then \(V_r=H\).
+Otherwise
+\begin{equation}
+V_r>H
+\quad\Longleftrightarrow\quad
+\theta_1\bigl(H-\kappa_r(B)+2\bigr)>2.
+\label{eq:seq-nonincreasing-adoption}
+\end{equation}
+Thus repeated attempts with nonincreasing conditional success chances do
+not turn a non-improving one-attempt project into a strictly improving
+program under this objective and these common costs.
+\end{proposition}
+\begin{proof}
+If the first installed branch is infeasible, every longer prefix is also
+infeasible, and Proposition~\ref{prop:seq-optional} gives \(V_r=H\).
+On the feasible domain, a strict positive first increment in
+\eqref{eq:seq-increment} is already attained by \(K=1\).
+
+Conversely, suppose
+\(\theta_1(H-\kappa_r(B)+2)\le2\). For any later feasible
+\(K\), write \(G_K=H-\kappa_r(B)-2K+4\). If \(G_K<0\),
+then \(\theta_KG_K-2<0\). If \(G_K\ge0\), then
+\(\theta_KG_K\le\theta_1G_1\le2\). Every increment in
+\eqref{eq:seq-increment} is therefore nonpositive. Every feasible
+\(A_{r,K}\le A_{r,0}=H\), proving the claim. Equality permits a
+tie and does not imply strict development preference.
+\end{proof}
+
+\begin{example}[A continuation option reverses the one-attempt decision]
+\label{ex:seq-option-rescue}
+Take \(H=12,B=4,N=2\), with
+\(\theta_1=1/4\) and \(\theta_2=3/4\). The second probability
+is specified conditional on the first failure, in the fixed candidate
+order. Under the bounty, \(\kappa_{\mathrm b}=8\). The first
+attempt alone gives
+\[
+A_{\mathrm b,1}=\frac14(16)+\frac34(10)=\frac{23}{2}<12.
+\]
+The two-attempt branch maxima are \((16,12,8)\), with weights
+\((1/4,9/16,3/16)\). Hence
+\[
+A_{\mathrm b,2}
+=\frac14(16)+\frac9{16}(12)+\frac3{16}(8)
+=\frac{49}{4}>12.
+\]
+The one-attempt loss is \(1/2\); the extra opportunity contributes
+\((3/4)[(3/4)4-2]=3/4\), leaving a net gain of \(1/4\).
+The optional bounty policy therefore chooses both attempts. If instead
+both conditional probabilities equal \(1/4\), the two-attempt value is
+\(43/4\), and maintained old service remains optimal.
+
+With the same two probabilities and the same conditional award under
+capped use, the branch maxima are \((14,10,8)\), giving
+\(A_{\mathrm c,1}=11\) and \(A_{\mathrm c,2}=85/8\).
+Its optional optimum is twelve. The committed two-attempt policies have
+common installation probability \(13/16\) and expected award \(13/4\);
+their separately selected optional policies do not retain those matched
+outcomes.
+\end{example}
+
+The example assigns the improved conditional chance as part of the transition
+law. It establishes the option's value under that law, without claiming that
+failure necessarily improves later research or that this order would be
+chosen if candidates could be freely reordered.
+
+\subsection{The matched reward comparison survives the sequence}
+On the common committed domain \(H\ge B+2K+1\), each success
+coordinate differs between the reward rules by
+\(\kappa_{\mathrm c}(B)-\kappa_{\mathrm b}(B)\), while their
+all-failure maxima agree. Therefore
+\begin{align}
+A_{\mathrm b,K}-A_{\mathrm c,K}
+&=(1-s_K)\bigl(B+6-L(B)\bigr)\\
+&=(1-s_K)\min\!\left\{B,
+\left\lfloor\frac{B+4}{3}\right\rfloor\right\}\ge0.
+\label{eq:seq-timing-gap}
+\end{align}
+This matches the entire random award, the attempted sequence, and branchwise
+terminal capacity and claim states. Its amount is weighted by the probability
+of at least one success. Payment timing remains different, and no beneficiary
+preference over those dates is supplied by the ordinary-service comparison.
+
+Repeated attempts preserve simultaneous attainment in this model because
+the maintained generation/validation sequence is compatible with every
+success construction. Candidate choice, alternative preparation costs,
+additional observations, or useful work beyond the declared horizon can
+change that compatibility. The present result applies to the ordered,
+known-probability, common-cost system specified here.

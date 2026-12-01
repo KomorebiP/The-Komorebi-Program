@@ -268,6 +268,7 @@ def verify(root, pages, documents):
     from readable_chapters import BOOKS
     from special_functions_reading import source_specs
     sources={r['repository_path']:r for r in documents['files']}
+    def load_bytes(path):return (root/sources[path]['file_url']).read_bytes()
     def load(path):return (root/sources[path]['file_url']).read_text(encoding='utf-8-sig')
     records=json.loads((root/RECORD).read_bytes())
     assert set(records)==set(BOOKS), 'Reading editions missing from navigation'
@@ -277,6 +278,9 @@ def verify(root, pages, documents):
         if config.get('custom_reader') == 'large_signal':
             from large_signal_reading import source_specs as large_signal_specs
             config['chapters']=large_signal_specs(load)
+        elif config.get('custom_reader') == 'machine_societies_ii':
+            from machine_societies_ii_reading import source_specs as machine_societies_ii_specs
+            config['chapters']=machine_societies_ii_specs(load_bytes)
         elif config.get('custom_reader') == 'machine_native_reasoning':
             from machine_native_reasoning_reading import source_specs as machine_native_specs
             config['chapters']=machine_native_specs(load)
