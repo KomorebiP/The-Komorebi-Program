@@ -2,7 +2,7 @@
 import hashlib,html
 from sequence_hub import SECTIONS
 
-def render(site,*,header,overview,finder,advanced,census,inspector,transfers,generalized,calculator,sources,about,research,archive_panel='',network=''):
+def render(site,*,header,overview,finder,advanced,census,inspector,transfers,generalized,calculator,sources,about,research,network=''):
     prefix='<section id="library-search">';assert advanced.startswith(prefix) and advanced.endswith('</section>')
     advanced=advanced[len(prefix):-len('</section>')]
     advanced=advanced.replace('<h2>Search interactive sequence and formula records</h2>','<h3>Exact terms and advanced filters</h3>',1)
@@ -11,7 +11,7 @@ def render(site,*,header,overview,finder,advanced,census,inspector,transfers,gen
     finder=finder[:begin]+'<p>Search identifiers, formulas and archived names across all five collections.</p>'+finder[end:]
     mode='<div class="uws-search-modes" role="group" aria-label="Search mode"><button type="button" id="uws-search-all" aria-pressed="true">All collections</button><button type="button" id="uws-search-advanced" aria-pressed="false">Exact terms &amp; advanced</button></div>'
     find='<section id="library-search" class="uws-panel" data-uws-panel="find" aria-label="Find sequences">'+mode+'<div id="uws-all-search">'+finder+'</div><div id="uws-advanced-search">'+advanced+'</div></section>'
-    # Literal formula search has its own reading view.
+    # Maintained formula search is optional within the shared reader.
     library_search='''<section id="library-formulas"><h3>Search library formulas and constructions</h3><p>Explore our maintained representations, parameterized families and graph formulas. Select a result to read all its available representations in this same reader.</p><form id="lf-form" role="search" hidden><label for="lf-query">Formula, family, topic or associated A-number<input id="lf-query" type="search" maxlength="200" placeholder="Try Hankel, binomial, or A45"></label><button>Search library formulas</button></form><p id="lf-status" role="status" aria-live="polite">Search the maintained library, or browse the <a href="sequence-library/index.html">record index</a>, <a href="generalized-families/index.html">general families</a> and <a href="graph-formulas.html">graph formulas</a>.</p><div id="lf-results"></div><div class="uws-actions"><button type="button" id="lf-previous" hidden>Previous 25 records</button><button type="button" id="lf-more" hidden>Next 25 records</button></div></section>'''
     reader='''<section id="uws-sequence-reader" class="uws-sequence-reader" hidden aria-label="Selected sequence reader"><h2>Selected sequence</h2><p id="uws-reader-summary" role="status" aria-live="polite"></p><p id="uws-reading-terms"></p><nav class="uws-reader-nav" aria-label="Within this sequence"><a href="#uws-selected-formulas">Formulas</a><a href="#uws-reader-relations">Relationships</a></nav><p id="uws-formula-context">Select a sequence to read its formulas.</p><h3 id="uws-formulas-heading">Formulas</h3><div id="uws-selected-formulas"></div><section id="uws-reader-relations"><h3>Relationships</h3><div id="uws-reader-relations-list"></div></section></section>'''
     find=find.replace(mode,'<div id="uws-sequence-reader-host"></div>'+mode,1)
