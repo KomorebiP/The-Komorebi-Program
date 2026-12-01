@@ -77,7 +77,8 @@
     const url = new URL(location.href);
     if (!url.pathname.startsWith(base.pathname)) return;
     const path = decodeURIComponent(url.pathname.slice(base.pathname.length));
-    if (!selected(path) && !/^downloads\/[a-z0-9-]+\.zip$/.test(path) && path !== 'assets/sequence-formula-source.zip') return;
+    if (!selected(path) && !/^downloads\/[a-z0-9-]+\.zip$/.test(path) &&
+        !/^assets\/(?:sequence-formula-source|chemistry\/stage1[5-8]-replay)\.zip$/.test(path)) return;
     try {
       const record = (await manifest()).files[path];
       if (record) location.replace(record.export_url);
