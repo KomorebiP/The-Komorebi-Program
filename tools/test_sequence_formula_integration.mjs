@@ -29,5 +29,6 @@ test('new searches save blocks and formula query; explicit old line-mode states 
 test('explicit GF labels and standard binomial notation transcribe without altering source',()=>{
  assert.equal(previewInput('G.f.: x/(1-x-x^2).'),'x/(1-x-x^2).');assert.equal(previewInput('E.g.f.: exp(x).'),'exp(x).');assert.match(formulaLatex(previewInput('a(n)=binomial(n,2).')),/\\binom/);assert.equal(formulaLatex(previewInput('Unresolved prose about a(n).')),null);
  assert.match(formulaLatex('a(n)=A000688(n)+A060689(n).'),/\\operatorname\{A000688\}/);
+ const two='a(n)=n^2. - _Example_, Jan 01 2000 for n>=5. - _Other_, Jan 01 2001';assert.equal(previewSource(formulaBlocks([row(1,two)])[0]),'a(n)=n^2. - _Example_, Jan 01 2000 for n>=5.');assert.equal(formulaLatex(previewInput(previewSource(formulaBlocks([row(1,two)])[0]))),null);
  assert.equal(previewInput('G.f.: t/(1-t).'),'t/(1-t).');assert.equal(previewLabel('E.g.f.: exp(t).'),'E.g.f.:');const conditional='a(n)=n^2. - _Example_, Jan 01 2000 for n >= 5';assert.equal(previewSource(formulaBlocks([row(1,conditional)])[0]),conditional);assert.equal(formulaLatex(previewInput(conditional)),null);assert.equal(previewSource(formulaBlocks([row(1,'a(n)=n^2. - _Example_, Jan 01 2000.')])[0]),'a(n)=n^2.');
 });

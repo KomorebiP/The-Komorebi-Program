@@ -1,5 +1,5 @@
 /* Lossless reading structure only. Komorebi P. */
-export const PARSER_PROFILE='SFA-04:connected-context-v1';
+export const PARSER_PROFILE='SFA-04:connected-context-v2';
 const attribution=/^\s*-\s+_[^_]+_,/,condition=/^\s*(?:For|where|with|if|when|provided|assuming|unless)\b/i;
 export function scanSource(text){
  let masked='',quote=null,escaped=false;
@@ -61,7 +61,7 @@ export function blockParts(block){
 // it in the always-available literal source. Never split a paragraph at periods.
 export function previewSource(block){
   if(block.reason==='explicit OEIS block'||block.lines.some(f=>/^\s*\||-{5}/.test(f.body)))return null;
-  const source=block.body.replace(/\s+-\s+_[^\n]+?_,\s+[A-Z][a-z]{2}\s+\d{1,2}\s+\d{4}[.;]?\s*$/,'').trim();
+  const source=block.body.replace(/\s+-\s+_[^_\n]+_,\s+[A-Z][a-z]{2}\s+\d{1,2}\s+\d{4}[.;]?\s*$/,'').trim();
   return source.length<=12000?source:null;
 }
 
