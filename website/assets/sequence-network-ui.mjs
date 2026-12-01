@@ -385,7 +385,7 @@ export async function mountSequenceNetwork(root=document.querySelector('[data-se
     const fromUrl=initial.query??params.get('network')??params.get('q')??'';
     input.value=fromUrl.slice(0,200);
     filter.value=initial.kind||'all';
-    if(root.closest('[data-sequence-workspace]'))sourceButton.textContent='Read connected source formulas';
+    if(root.closest('[data-sequence-workspace]'))sourceButton.textContent='Read this sequence in the library';
     root.querySelector('#sn-form').addEventListener('submit',event=>{
       event.preventDefault();
       if(!root.closest('[data-sequence-workspace]')){

@@ -18,7 +18,7 @@ async function fit(page){
 async function ready(page){
   await page.locator('[data-library-ready=true]').waitFor({timeout:90000});
   await page.check('#uws-tools-toggle');
-  if(await page.locator('[data-uws-panel=find]:visible').count())await page.locator('#uws-search-advanced').click();
+  if(await page.locator('[data-uws-tab=find][aria-current=page]').count())await page.locator('#uws-search-advanced').click();
 }
 async function visit(page,name,kind){
   await page.goto(href(name));await ready(page);
@@ -241,7 +241,7 @@ async function visit(page,name,kind){
       assert.ok(page.url().includes('sequence-library.html'));assert.equal(await page.locator('[data-uws-tool-panel=finite]').isVisible(),true);
       assert.equal(await page.locator('#tr-source').inputValue(),'KSEQ-000025');
       assert.match(await page.locator('#tr-summary').textContent(),/coefficients verified exactly/);
-      assert.equal(await page.locator('#sl-search:visible,#sw-form:visible,#sl-oeis-form:visible').count(),0);
+      assert.equal(await page.locator('#sw-form:visible,#sl-oeis-form:visible').count(),0);assert.equal(await page.locator('#sl-search').isVisible(),true,'The continuous document retains the search context while a tool opens');
       assert.equal(await page.locator('#tr-matrices').evaluate(el=>el.open),false);
       assert.equal(await page.locator('#tr-result-nav a').count(),4);
       await page.locator('#tr-result-nav a[href="#tr-matrices"]').click();

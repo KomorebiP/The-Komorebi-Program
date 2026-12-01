@@ -72,8 +72,8 @@ test('formula and quadratic channels render without executing or altering the so
   const f=formatNetworkMath(gauge);
   assert.match(f.definition.tex,/961/);
   assert.match(f.definition.tex,/u/);
-  assert.equal(formatNetworkMath(data.edges.find(x=>x.kind==='riordan')).tex,null,
-    'a Riordan parameter record must not invent a missing OGF equation');
+  assert.match(formatNetworkMath(data.edges.find(x=>x.kind==='riordan')).tex,/G_/,
+    'the retained V14 definition supplies the exact generating-function operator');
 });
 test('bounded arithmetic translator preserves fractions, powers, and rejects unexpected syntax',()=>{
   assert.equal(algebraLatex('A000108(n)/2'),'\\frac{\\mathrm{A000108}\\!\\left(n\\right)}{2}');
