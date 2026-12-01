@@ -114,6 +114,7 @@ jobs:
           python -B -m unittest discover -s tools -p 'test_sequence_algebraic_kernel_examples.py' -v 2>&1 | tee .sequence-checks/reports/algebraic-kernel-tests.log
           python -B -m unittest discover -s tools -p 'test_sequence_authored_kernels.py' -v 2>&1 | tee .sequence-checks/reports/authored-kernel-tests.log
           python -B -m unittest discover -s tools -p 'test_sequence_authored_residues.py' -v 2>&1 | tee .sequence-checks/reports/authored-residue-tests.log
+          python -B -m unittest discover -s tools -p 'test_sequence_authored_reading.py' -v 2>&1 | tee .sequence-checks/reports/authored-reading-tests.log
           node --test tools/test_sequence_declared_relations.mjs
           node --test tools/test_sequence_authored_core.mjs
           python -B -m unittest discover -s tools -p 'test_sequence_authored_tools.py' -v
@@ -166,6 +167,7 @@ jobs:
           node tools/test_sequence_access_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/access-browser 2>&1 | tee .sequence-checks/reports/access-browser.log
           node tools/test_sequence_formula_integration_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/formula-integration
           node tools/test_sequence_context_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/source-context
+          node tools/test_sequence_authored_reading_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/authored-reading
           node tools/test_sequence_authored_kernels_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/authored-kernels
           node tools/test_sequence_authored_residues_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/authored-residues-packaged
           node tools/test_sequence_authored_tools_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/authored-tools .sequence-checks/reports/authored-tools-fixture.json

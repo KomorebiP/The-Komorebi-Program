@@ -86,7 +86,8 @@ def research_connections():
     source=next(item for item in entries if item['collection']=='atlas' and item['kind']=='euler');target=next(item for item in entries if item['collection']=='atlas' and item['kind']=='fibonacci')
     add(source['id'],target['id'],'ordinary convolution','H(z)A(z)=sum F(n+1)z^n, H=1/((1-z-z^2)A). The Fibonacci shift and transported shift boundary are part of the construction.',EULER,reversible=True)
     from sequence_authored_residues import declared_relations
-    for relation in declared_relations():
+    from sequence_authored_reading import reading_relations
+    for relation in declared_relations()+reading_relations():
         assert relation['source_id'] in lookup and relation['target_id'] in lookup
         edges.append(dict(key=relation['key'],source=relation['source_id'],target=relation['target_id'],kind=relation['kind'],statement=relation['domain']+' '+relation['note'],source_url=relation['proof_url'],reversible=False,checked_overlaps=0,rows=[],math_plain=relation['expression'],math_tex=relation['latex'],evidence='EXACT',index_map=relation['index_map']))
     return dict(schema=1,scope='Definition relations and source-derived formal identities, with exact checks of available overlaps. Sampling/extraction/evaluation need not be invertible. Generic finite transfers are calculated separately.',edges=edges,urls={item['id']:item['url'] for item in entries})

@@ -179,7 +179,9 @@ def authored_kernel_catalogue():
         item['tags'] += ['algebraic kernels', 'weighted blocks', 'authored constructions']
         from sequence_authored_residues import additional_forms, declared_relations
         item['formulas'].extend(additional_forms(number))
-        relations=[r for r in declared_relations() if r['target_id']==item['id']]
+        from sequence_authored_reading import explicit_forms, reading_relations
+        item['formulas'].extend(explicit_forms(number))
+        relations=[r for r in declared_relations()+reading_relations() if r['target_id']==item['id']]
         if relations:item['library_relations']=relations
         result.append(item)
     assert len(result) == 25
