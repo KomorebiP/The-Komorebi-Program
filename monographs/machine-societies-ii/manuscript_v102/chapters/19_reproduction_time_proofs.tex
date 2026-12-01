@@ -1,0 +1,265 @@
+\section{Productive reproduction and funded continuation}
+\label{app:reproduction-time}
+This appendix changes the physical technology deliberately. Population is
+now productive, service and resource quantities may be divisible, and a
+resource ceiling replaces the earlier four-state capacity law. Population
+is integer valued. No earlier copying or sequential-discovery result is
+silently transferred to this technology.
+
+\subsection{A finite productive population}
+Fix real parameters \(R\ge0\), \(a>0\), \(m>0\), and \(\gamma\ge0\).
+For an integer population \(n\ge0\), put
+\begin{equation}
+ M(n)=mn+\frac{\gamma n(n-1)}2,
+ \qquad
+ \mathcal N_R=\{n\in\mathbb Z_{\ge0}:M(n)\le R\}.
+ \label{eq:rep-upkeep}
+\end{equation}
+A period's nonnegative service \(q\) must obey \(q\le an\) and
+\(q+M(n)\le R\). Define
+\begin{equation}
+ Y(n)=\min\{an,R-M(n)\},\qquad n\in\mathcal N_R.
+ \label{eq:rep-output}
+\end{equation}
+Here \(an\) is a service-processing limit, not a claim that copying creates
+the resource \(R\). Positive upkeep makes \(\mathcal N_R\) finite.
+
+\begin{proposition}[The productive population optimum is at the bottleneck]
+\label{prop:rep-population}
+Let \(n_{\max}=\max\mathcal N_R\) and
+\[
+ n_c=\max\{n\in\mathbb Z_{\ge0}:an+M(n)\le R\}.
+\]
+The service maximum over viable populations is attained in
+\(\{n_c,n_c+1\}\cap\mathcal N_R\), and no other population maximizes it.
+Within this candidate set, retain exactly the populations with the larger
+value of \(Y\), including both in a tie.
+\end{proposition}
+\begin{proof}
+Since \(M(n+1)-M(n)=m+\gamma n>0\), the viable populations form the
+integer interval from zero to a finite \(n_{\max}\). Likewise
+\(an+M(n)\) increases strictly, so the population set defining \(n_c\)
+is an initial integer interval contained in \(\mathcal N_R\).
+For \(n\le n_c\), equation~\eqref{eq:rep-output} gives \(Y(n)=an\),
+which increases strictly. For viable \(n\ge n_c+1\), it gives
+\(Y(n)=R-M(n)\), which decreases strictly. Thus all earlier populations
+are worse than \(n_c\), and all later viable populations are worse than
+\(n_c+1\). Comparing those two values completes the proof, including
+\(n_{\max}=n_c=0\) and the case \(n_c=n_{\max}\).
+\end{proof}
+
+\subsection{One productive copy and its continuation}
+A copy at the beginning of period zero costs a resource amount
+\(\kappa\ge0\). It becomes available in period one. The service-processing
+limit in period zero remains \(an\); startup is a separate activity whose
+resource cost is charged in the same budget. Assume \(n\ge1\),
+\(n+1\in\mathcal N_R\), and \(\kappa\le R-M(n)\). The largest service in
+the copying period is
+\[
+ Y_{\kappa}(n)=\min\{an,R-M(n)-\kappa\}.
+\]
+Compare two policies only: copy now once, or never copy. No later births,
+departures, uncertainty, or effect on service quality is allowed in this
+comparison. Let \(H\ge1\), \(\delta\in[0,1]\), and let \(W(n)\) be a
+specified real terminal value in the same evaluation units as service.
+
+\begin{proposition}[Exact marginal value of one productive copy]
+\label{prop:rep-copy}
+Set \(L=Y(n)-Y_{\kappa}(n)\ge0\) and
+\(\Delta=Y(n+1)-Y(n)\). For the objective
+\(\sum_{t=0}^{H-1}\delta^tq_t+\delta^HW(n_H)\), the difference between
+the maximum under copy-now and the maximum under never-copy is
+\begin{equation}
+ G_H^W=-L+\Delta\sum_{t=1}^{H-1}\delta^t
+              +\delta^H\bigl(W(n+1)-W(n)\bigr).
+ \label{eq:rep-copy-gain}
+\end{equation}
+Copying is strictly preferred exactly when this expression is positive.
+For \(W=0\) and \(\Delta\le0\), it is never strictly preferred. For
+\(W=0\), \(\Delta>0\), and \(0\le\delta<1\), some finite horizon
+strictly favors copying exactly when
+\begin{equation}
+ \frac{\delta\Delta}{1-\delta}>L.
+ \label{eq:rep-copy-threshold}
+\end{equation}
+For \(\delta=1\), \(W=0\), and \(\Delta>0\), strict preference holds
+exactly when \((H-1)\Delta>L\).
+\end{proposition}
+\begin{proof}
+Neither policy has a stock linking service choices across periods, and all
+service coefficients are nonnegative. Taking each period's largest service
+is therefore optimal, including a zero-discount period where this choice
+may tie other choices. The copying policy supplies \(Y_\kappa(n)\) first
+and \(Y(n+1)\) thereafter; the comparison policy supplies \(Y(n)\)
+throughout. Their endpoints are fixed. Subtracting gives
+\eqref{eq:rep-copy-gain}.
+When \(W=0\) and \(\Delta\le0\), every term is nonpositive.
+For \(0<\delta<1\) and \(\Delta>0\), the gain increases with \(H\)
+toward \(-L+\delta\Delta/(1-\delta)\). Every finite gain is strictly
+below that limit. Thus a positive finite gain exists exactly when the limit
+is positive. At \(\delta=0\), every gain is \(-L\), and the displayed
+criterion is false. At \(\delta=1\), the sum has \(H-1\) terms equal to
+one, which gives the final criterion.
+\end{proof}
+
+\subsection{Continuing payments require dated funding}
+Let \(g_t\ge0\), \(t\ge1\), be the realized resource surplus available
+for project rewards after baseline service, upkeep, and all costs assigned
+to that period. Upfront implementation costs \(K\ge0\) are counted once,
+separately. A reserve variant starts with a genuine storable resource
+\(b_0\ge0\), deducts \(K\) before period one, and then receives \(g_t\)
+before paying an aggregate award \(p_t\ge0\). There is no interest,
+borrowing, spoilage, storage cost, or other inflow. This is an additional
+storage technology; unused compute time in the earlier capacity models
+does not supply such a reserve.
+
+\begin{proposition}[Prefix funding and the limit of a perpetual fixed award]
+\label{prop:tail-funding}
+A prescribed payment sequence is feasible through every required period
+if and only if \(b_0\ge K\) and, for every required integer \(T\ge1\),
+\begin{equation}
+ \sum_{t=1}^{T}p_t\le b_0-K+\sum_{t=1}^{T}g_t.
+ \label{eq:tail-prefix-funding}
+\end{equation}
+If \(b_0<\infty\) and \(\sum_{t\ge1}g_t<\infty\), no feasible
+sequence can satisfy \(p_t\ge\varepsilon>0\) for all sufficiently large
+\(t\). By contrast, if \(b_0\ge K\), \(g_t\ge g>0\), and
+\(0\le p\le g\), the constant payment \(p_t=p\) is feasible forever.
+Without the storage technology, dated flow funding instead requires
+\(p_t\le g_t\) in each period.
+\end{proposition}
+\begin{proof}
+After the upfront cost, the unique reserve balance after period \(T\) is
+\(b_T=b_0-K+\sum_{t=1}^{T}(g_t-p_t)\).
+Implementation and subsequent payments are feasible precisely when the
+initial post-cost reserve and every later reserve are nonnegative. This is
+the stated prefix condition. An eventual positive payment floor makes the
+left side tend to infinity, whereas finite initial reserve and summable
+surplus bound the right side. For constant \(p\le g\), every reserve
+increment is nonnegative. In the absence of storage, the only available
+reward resource in period \(t\) is its stipulated flow \(g_t\), giving
+the last condition directly.
+\end{proof}
+
+\subsection{Cumulative contributions and duplicated claim names}
+At a fixed date, let \(C\) be a nonempty finite set of recognized
+contribution classes. Let \(v:2^C\to\mathbb R_{\ge0}\) satisfy
+\(v(\varnothing)=0\) and \(v(S)\le v(T)\) whenever \(S\subseteq T\).
+It measures available resource surplus under a declared counterfactual and
+optional implementation rule. In particular, it is not automatically a
+measure of labor, welfare, causal responsibility, or moral entitlement.
+For a permutation \(\sigma\), let \(P_i^\sigma\) be the classes before
+\(i\), and define the familiar average-marginal allocation [E4]
+\begin{equation}
+ \phi_i(v)=\frac1{|C|!}\sum_{\sigma}
+       \bigl(v(P_i^\sigma\cup\{i\})-v(P_i^\sigma)\bigr).
+ \label{eq:tail-class-allocation}
+\end{equation}
+
+\begin{proposition}[Budget conservation and attribution units]
+\label{prop:tail-attribution}
+The shares in \eqref{eq:tail-class-allocation} are nonnegative and sum to
+\(v(C)\). Thus, for \(0\le\rho\le1\), payments
+\(p_i=\rho\phi_i(v)\) consume at most \(v(C)\). If a class is divided
+among any finite number of successors with nonnegative weights summing to
+one, its aggregate payment is unchanged.
+
+That invariance need not hold if duplicated account names are treated as new
+contribution classes. In the game \(v(S)=s\ind_{\{S\ne\varnothing\}}\),
+\(s>0\), two original substitute contributors each receive \(s/2\).
+Replacing the first contributor by \(k\ge1\) identical claimant names,
+while keeping the same substitute technology, gives its names aggregate
+share \(ks/(k+1)\). Aggregating those names back into their original
+class restores \(s/2\).
+\end{proposition}
+\begin{proof}
+Monotonicity makes every summand nonnegative. For any one permutation, the
+marginal increments telescope from \(v(\varnothing)=0\) to \(v(C)\).
+Averaging preserves their sum. Multiplication by \(\rho\in[0,1]\)
+therefore respects the surplus budget. Multiplying one class payment by
+successor weights summing to one also preserves that payment.
+
+For the substitute game, a claimant has marginal contribution \(s\)
+exactly when it is first in the permutation, and zero otherwise. Among
+\(k+1\) names each is first in exactly a fraction \(1/(k+1)\) of the
+permutations. Each receives \(s/(k+1)\), so the \(k\) copied names
+receive \(ks/(k+1)\) together. Replacing the names by the two original
+classes returns the two-player calculation.
+\end{proof}
+
+The proposition is an accounting comparison, not an identity-verification
+mechanism. Recognizing contribution classes requires evidence and a rule.
+A productive descendant with a distinct new contribution need not belong
+to the parent's class. Project attribution also does not settle the wages
+or rights of the workers executing any of these contributions.
+
+\subsection{Explicit values for the unmeasured future}
+Consider a finite fully observed controlled Markov system over \(H\ge0\)
+periods, with finite nonempty action sets \(A_t(x)\), transition probabilities
+\(P_t(x'\mid x,a)\), and real service evaluations \(q_t(x,a)\).
+The state includes every variable needed for those laws and is observed
+before each action. Available actions already satisfy the declared physical
+and institutional constraints. The initial state \(x_0\) is fixed and
+observed. Policies are deterministic functions of the observed state/action
+history; finite sets ensure attainment. The same feasible policy class is
+used for every terminal value compared below. For \(\delta\in[0,1]\), define
+\begin{equation}
+ J^W(\pi)=\mathbb E_\pi\!\left[
+    \sum_{t=0}^{H-1}\delta^tq_t(x_t,a_t)+\delta^HW(x_H)\right],
+ \qquad V^W=\max_\pi J^W(\pi).
+ \label{eq:tail-value}
+\end{equation}
+We use \(\delta^0=1\), including when \(\delta=0\).
+The optimized value is \(V^W=V_0^W(x_0)\).
+The terminal function may be a stipulated valuation or a separately
+established continuation value. It is not inferred from capacity alone.
+
+\begin{proposition}[Terminal values compose, with an explicit approximation loss]
+\label{prop:tail-terminal}
+The maximum in \eqref{eq:tail-value} is given by the backward recursion
+\begin{align}
+ V_H^W(x)&=W(x),\\
+ V_t^W(x)&=\max_{a\in A_t(x)}
+   \left(q_t(x,a)+\delta\sum_{x'}P_t(x'\mid x,a)V_{t+1}^W(x')\right).
+ \label{eq:tail-bellman}
+\end{align}
+If \(|W(x)-\widetilde W(x)|\le\epsilon\) for all reachable terminal
+states, then
+\begin{equation}
+ |V^W-V^{\widetilde W}|\le\delta^H\epsilon.
+ \label{eq:tail-value-error}
+\end{equation}
+Every maximizing policy \(\widetilde\pi\) for \(\widetilde W\) satisfies
+\begin{equation}
+ 0\le V^W-J^W(\widetilde\pi)\le2\delta^H\epsilon.
+ \label{eq:tail-policy-loss}
+\end{equation}
+\end{proposition}
+\begin{proof}
+At the last decision, conditioning on the next state gives the displayed
+one-step expression. A maximizing action exists. Backward induction chooses
+a maximizing continuation at each observed next state and then a maximizing
+current action. Full observation makes these choices admissible. The state law makes the same continuation value apply to
+all histories with that state. This proves the recursion and constructs
+an optimal state-dependent policy within the allowed history-dependent
+class.
+
+For each policy, the only objective difference is its terminal term, so
+\(|J^W(\pi)-J^{\widetilde W}(\pi)|\le\delta^H\epsilon\).
+Taking maxima proves \eqref{eq:tail-value-error}. For any maximizer
+\(\widetilde\pi\),
+\[
+ V^W-J^W(\widetilde\pi)
+ \le |V^W-V^{\widetilde W}|+
+       |J^{\widetilde W}(\widetilde\pi)-J^W(\widetilde\pi)|,
+\]
+because \(V^{\widetilde W}=J^{\widetilde W}(\widetilde\pi)\).
+The two bounds give \eqref{eq:tail-policy-loss}; nonnegativity follows from
+the definition of \(V^W\). These arguments also cover \(H=0\).
+\end{proof}
+
+The last result is a standard finite optimization argument, included to
+make the terminal convention and its consequences explicit. It does not
+estimate \(W\), prove that the state is sufficient for a real economy, or
+give a funding certificate for a terminal reward that was omitted from
+the feasible action set.

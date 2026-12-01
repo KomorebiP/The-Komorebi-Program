@@ -1,0 +1,48 @@
+{
+  "claim_id": "MSII_V10_ADVERSARIAL_INSTITUTIONS",
+  "mathematics": {
+    "assertion_tested": "Compare the exact audit-frequency interval with event-by-event honest/false/buyer payoffs and an independently constructed affine root-cell feasibility oracle. Compare every quarter-grid marginal vector through four projects with exhaustive four-ticket lotteries over funded audit subsets and verify a separate constructive rounding distribution. Compare coalition gain formulas with direct joint audit/flag payoff enumeration under independent and common-uniform flags. Check the detector-capture obstruction on a bounded grid. Compare the reserve threshold with explicit replay of every bounded integer loss path and initial stock in the declared domain. Verify named examples.",
+    "coefficient_domain": "Z and Q; Python arbitrary-precision integers and fractions.Fraction",
+    "conventions": "The submitting decision-maker bears the contract payoffs. Audit selection is committed independently of submission actions, concealed until after action, and funded before its results. Honest cost exceeds false-submission cost. An unflagged submission receives the award and gets its bond returned; a flagged submission receives no award and forfeits its bond to a separate fund. Honest false-flag probability is alpha; false-submission flag probability is kappa. Bond opportunity cost is paid regardless of outcome. Buyer benefit arises only on accepted honest output. Deposits cannot be funded from the future award. Award reservations and audit slots are separate. Coalitions have additive project payoffs plus the declared external gain; they cannot alter the fixed detection law except in the separate capture check. Recovery is a carryable inventory, with guaranteed refill before repair expenditure and a rectangular loss domain.",
+    "inputs": [
+      "Audit interval parameters: r,d,W each in {0,2,5} x {0,1,3} x {0,2,4}; (cH,cF) in {(1,0),(2,0),(2,1),(4,1)}; lambda in {0,1/4}; outside option in {0,1}; alpha in {0,1/4,1/2}; kappa in {1/2,1} restricted to alpha<kappa; net accepted buyer benefit in {0,2}; audit cost in {1,2}",
+      "For each interval parameter case: eta in {0,1/4,1/2,3/4,1}, plus the exact roots and intervening midpoints of the three affine payoff conditions obtained from branch payoffs at eta=0 and eta=1",
+      "Audit coupling: n=1..4; m=0..n; all vectors in {0,1/4,1/2,3/4,1}^n; exhaustive unordered multisets of four allowed audit subsets, each ticket with probability1/4",
+      "Coalitions: n=1..3; every eta vector in {0,1/2,1}^n; alpha in {0,1/4}, kappa in {1/2,1}; r=d=5,cH=4,cF=0; every nonempty changed subset; independent and common-uniform flag laws, exactly represented by quarter-bin midpoint uniforms; gains 0, 2 for subsets of size at least2, and |S|/2",
+      "Capture: r in {0,2,5},d in {0,1,4},eta in {0,1/2,1},alpha,kappa in {0,1/2,1} restricted to kappa<=alpha; costs (1,0),(2,1)",
+      "Recovery: T=0..4; every refill and loss-bound sequence in {0,1,2}^T; every integer loss path 0<=z_t<=L_t; every initial stock 0..sum(L)+1",
+      "Named two-project coupling, strict-detection, coalition-synergy, timing-sensitive recovery, and per-label grant counterexamples"
+    ],
+    "bounds": {
+      "audit_parameter_cases": 8640,
+      "audit_quarter_probes_per_parameter": 5,
+      "coupling_n_max": 4,
+      "coupling_grid_denominator": 4,
+      "coalition_n_max": 3,
+      "recovery_horizon_max": 4,
+      "recovery_refill_and_loss_bound_max": 2,
+      "recovery_initial_stock_max": "sum(L)+1, at most9"
+    },
+    "non_claims": [
+      "Finite exact checks do not establish the universal propositions for arbitrary real parameters, project counts, or time horizons.",
+      "Successful weak incentive inequalities do not force honesty or participation at ties.",
+      "Audit correlation supports the stated resource schedule; credible marginal detection probabilities remain assumptions and are not inferred from these tests.",
+      "The selected coalition family does not include arbitrary verifier capture, concealed common control, or an unbounded external attack gain.",
+      "Per-project identity invariance presumes conservation of admitted claims and liabilities; it does not solve identity recognition or voting governance.",
+      "A recovery inventory requires an actual carryable resource and a repair conversion law; it is not created by unspent processor time or expected future fines.",
+      "No empirical calibration, social welfare conclusion, legitimate governance claim, or historical novelty follows from the computation.",
+      "Case and replay counts overlap across parameter families and are not counts of distinct real societies or independently replicated implementations."
+    ]
+  },
+  "execution_artifacts": [
+    "manuscript_v10/notes/BASE_CHECKPOINT.json",
+    "manuscript_v10/checks/adversarial_verify.py",
+    "manuscript_v06/tools/run_experiment.py",
+    "manuscript_v06/tools/validate_manifest.py"
+  ],
+  "software": [
+    {"name": "Python", "version": "3.12.14"},
+    {"name": "fractions.Fraction", "version": "Python standard library"}
+  ],
+  "randomness": {"used": false, "generator": "", "seed": null}
+}

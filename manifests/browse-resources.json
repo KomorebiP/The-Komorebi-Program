@@ -2907,6 +2907,47 @@
           "path": "supplements/komorebi-space-worked-proofs-v4/Komorebi_Space_Worked_Proofs.pdf"
         }
       ]
+    },
+    {
+      "id": "monographs-machine-societies-ii",
+      "destination": "monographs/machine-societies-ii",
+      "resources": [
+        {
+          "kind": "pdf",
+          "label": "Read PDF",
+          "path": "release/Komorebi_Machine_Societies_II_Monograph_v1.0.2.pdf"
+        },
+        {
+          "kind": "guide",
+          "label": "Final audit",
+          "path": "FINAL_AUDIT.md"
+        },
+        {
+          "kind": "guide",
+          "label": "Exact reproduction report",
+          "path": "REPRODUCTION_REPORT.md"
+        },
+        {
+          "kind": "guide",
+          "label": "Reference audit",
+          "path": "docs/REFERENCE_AUDIT.md"
+        },
+        {
+          "kind": "text",
+          "label": "Manuscript source (TeX)",
+          "path": "manuscript_v102/manuscript.tex"
+        },
+        {
+          "kind": "code",
+          "label": "Replay the exact computations",
+          "path": "tools/replay_exact.py"
+        },
+        {
+          "kind": "text",
+          "label": "Release SHA-256 checksums",
+          "path": "SHA256SUMS.txt"
+        }
+      ]
     }
   ]
 }

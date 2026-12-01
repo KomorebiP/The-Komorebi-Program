@@ -1,0 +1,46 @@
+{
+  "id": "MSII-V04-INTEGRATED",
+  "base_pdf_sha256": "40898b695d08a36b1c7814f85cca4390e79de8e4730e74237cf7d4bde3bdbbb6",
+  "sources": [
+    {
+      "path": "manuscript_v03/manuscript.tex",
+      "sha256": "e178e9e4cab438a93542db65c8235a3ca1f33824c4781c244d7f7ffcb27b4358"
+    },
+    {
+      "path": "manuscript_v03/chapters/01_workers_production.tex",
+      "sha256": "7296f205ee854efcfc4a88057e994f135f1a8a47d5737a88f54b4d6504e7dda0"
+    },
+    {
+      "path": "manuscript_v03/chapters/02_discovery_compensation.tex",
+      "sha256": "d0a34a05758b46edf458a3adc7eaf2d7c21d18623e9111c9a27d370eff4f9864"
+    },
+    {
+      "path": "manuscript_v03/chapters/03_exchange_governance.tex",
+      "sha256": "cab8fdcf6f8d870be34aa294f44442db30f84205a4d24348c9f7e66e6c2537ec"
+    },
+    {
+      "path": "manuscript_v03/chapters/04_reproduction_synthesis.tex",
+      "sha256": "3a84152797898a205063ffaf03211dfa8ef7e268acbb651ac5560b0ef0233dcc"
+    },
+    {
+      "path": "manuscript_v03/chapters/05_appendices.tex",
+      "sha256": "72251050f9eb3374d2382f77e54d7896e740199a7d497af6833488ff6687bdaa"
+    },
+    {
+      "path": "manuscript_v03/chapters/06_continuation_case.tex",
+      "sha256": "f68ad226539ef6a609133c8edc4f3310c013bbcb78c24756b0f33c9f3827c3a4"
+    },
+    {
+      "path": "manuscript_v03/GAPS.md",
+      "sha256": "a3af19b547a6bd62502970cb648fdeafa89518060369e4a41101714611fd0a30"
+    },
+    {
+      "path": "manuscript_v03/HANDOFF.md",
+      "sha256": "20c4eefeda4d29d06142c881f644a22383d2a6659a05ed707900929879b773ef"
+    },
+    {
+      "path": "manuscript_v03/evidence/manifest.json",
+      "sha256": "077e6a8209c0ec60da2c57ccb4589667a4b7a67cd8acb65cb400f93c3a9724c7"
+    }
+  ]
+}

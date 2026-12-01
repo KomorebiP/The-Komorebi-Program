@@ -1,0 +1,752 @@
+\clearpage
+\section{Foundational mathematical results}
+\label{app:proofs}
+These statements establish only their declared implications. They are
+self-contained mathematical tools, not claims of historical novelty or
+complete institutional adequacy.
+
+\Needspace{10\baselineskip}
+\subsection{Passive observations need not identify control}
+\Needspace{5\baselineskip}
+\hypertarget{result:foundation-1}{}\label{nav:foundation-1}
+\begin{proposition}[An indistinguishable pair]
+Let \(u,a\in\{0,1\}\). Mechanism \(M_1\) executes \(a=u\), while \(M_0\)
+executes \(a=0\). Fix a common number \(n\ge1\) of trials with input
+\(u=0\) and record only the ordered pairs \((u,a)\). The two mechanisms
+give the same record. Under equal prior probabilities, a classifier using
+only that record has success probability at most \(1/2\).
+\end{proposition}
+\begin{proof}
+Both records consist of \(n\) copies of \((0,0)\), so the law is the same
+under each. A classifier therefore has the same output distribution under
+each mechanism. If its probability of choosing \(M_1\) is \(p\), average
+success is \(\tfrac12p+\tfrac12(1-p)=\tfrac12\).
+\end{proof}
+An admissible intervention \(u=1\) distinguishes this particular pair.
+Whether the worker can make that intervention, and whether the resulting
+record is trustworthy, are additional facts. The proposition does not say
+that control is never observable.
+
+\Needspace{10\baselineskip}
+\subsection{Information and the ability to act safely}
+\Needspace{5\baselineskip}
+\hypertarget{result:foundation-2}{}\label{nav:foundation-2}
+\begin{proposition}[Intersection over an observation fiber]
+Let \(C,U\) be finite nonempty sets, \(P:C\to Y\) an observation map, and
+\(S(c)\subseteq U\) the actions that are feasible and successful in
+configuration \(c\). There exists a deterministic policy
+\(\pi:P(C)\to U\) satisfying \(\pi(P(c))\in S(c)\) for every \(c\) if and
+only if
+\begin{equation}
+\bigcap_{c:P(c)=y}S(c)\ne\varnothing
+\quad\text{for every }y\in P(C).
+\end{equation}
+\end{proposition}
+\begin{proof}
+If the policy exists, its action \(\pi(y)\) belongs to every \(S(c)\) in
+that fiber, making the intersection nonempty. Conversely, choose one
+element from each of the finitely many nonempty intersections and use it
+as \(\pi(y)\).
+\end{proof}
+For \(C=U=\{0,1\}\), \(S(c)=\{c\}\), and constant observation, each
+configuration has a successful action but no observation-based policy works
+in both. Refining observation can help choose an action; it cannot create
+an action absent from the underlying feasible sets.
+
+\Needspace{10\baselineskip}
+\subsection{Exact reconstruction and compression}
+\Needspace{5\baselineskip}
+\hypertarget{result:foundation-3}{}\label{nav:foundation-3}
+\begin{proposition}[Fiber factorization]
+For maps \(Q:S\to Z\) and \(f:S\to W\), there exists
+\(\bar f:Q(S)\to W\) with \(f=\bar f\circ Q\) if and only if \(f\) is
+constant on every fiber of \(Q\).
+\end{proposition}
+\begin{proof}
+If the factorization holds and \(Q(s)=Q(s')\), then
+\(f(s)=\bar f(Q(s))=\bar f(Q(s'))=f(s')\). Conversely, define
+\(\bar f(Q(s))=f(s)\). Constancy on each fiber makes this definition
+independent of the chosen representative.
+\end{proof}
+Output-only observations can reconstruct a quantity only if that quantity
+does not vary among histories with the same recorded output. This is the
+precise obstruction to inferring refusal or consent from output alone.
+
+\Needspace{10\baselineskip}
+\subsection{A partial resource order cannot become an exact total order}
+\Needspace{5\baselineskip}
+\hypertarget{result:foundation-4}{}\label{nav:foundation-4}
+\begin{proposition}[No faithful real scalarization]
+For \(d\ge2\), no function \(f:\R_{\ge0}^d\to\R\) satisfies
+\[
+x\preceq y\quad\Longleftrightarrow\quad f(x)\le f(y)
+\]
+for every \(x,y\), where \(\preceq\) is coordinatewise order.
+\end{proposition}
+\begin{proof}
+Take \(x=(1,0,0,\ldots)\) and \(y=(0,1,0,\ldots)\). Neither
+\(x\preceq y\) nor \(y\preceq x\). Real numbers are totally ordered, so
+either \(f(x)\le f(y)\) or \(f(y)\le f(x)\). The asserted equivalence
+would make one of the two false coordinatewise comparisons true.
+\end{proof}
+Weighted objectives can select among tradeoffs. The proposition does not
+forbid them; it forbids claiming that one scalar preserves all and only
+the original dominance comparisons.
+
+\Needspace{10\baselineskip}
+\subsection{Optional knowledge and evaluated redundancy}
+\Needspace{5\baselineskip}
+\hypertarget{result:foundation-5}{}\label{nav:foundation-5}
+\begin{proposition}[Policy embedding]
+Fix a common evaluated history space and an evaluation function \(U\) with
+finite expectations. Let nonempty policy sets \(\Policy^-,\Policy^+\)
+induce history laws \(L^-_\pi,L^+_\sigma\). If a map
+\(\iota:\Policy^-\to\Policy^+\) satisfies
+\(L^+_{\iota(\pi)}=L^-_\pi\) for every \(\pi\), then
+\[
+V^+:=\sup_{\sigma\in\Policy^+}\E_{L^+_\sigma}[U]
+\ \ge\
+V^-:=\sup_{\pi\in\Policy^-}\E_{L^-_\pi}[U].
+\]
+The suprema are taken in the extended reals. A law-preserving map in
+the reverse direction gives equality.
+\end{proposition}
+\begin{proof}
+Every attainable expected value in the minus system is attained in the
+plus system by the embedded policy. Taking suprema proves the inequality.
+Applying the same argument in reverse gives equality.
+\end{proof}
+“Ignore the new artefact” is a sufficient embedding only if ignoring it
+preserves resources, observation, access, laws, and obligations. Storage costs,
+mandatory installation, risk, or budget depletion can invalidate the
+hypothesis. Equality is relative to the chosen evaluation, not a claim
+that the artefact has no conceivable intellectual significance.
+
+\Needspace{10\baselineskip}
+\subsection{Time-dependent savings}
+\Needspace{5\baselineskip}
+\hypertarget{result:foundation-6}{}\label{nav:foundation-6}
+\begin{proposition}[Finite horizon with absorbing obsolescence]
+Let \(X_j\) be independent Bernoulli variables with
+\(\Pr(X_j=1)=q\), and \(Y_t=\prod_{j=1}^{t}X_j\).
+For initial scalar cost \(K\ge0\), per-period saving \(s\ge0\), discount
+\(\delta\in[0,1]\), and finite \(H\ge1\), define
+\[
+Z_H=-K+s\sum_{t=1}^{H}\delta^tY_t.
+\]
+Then, writing \(r=\delta q\),
+\[
+\E[Z_H]=
+\begin{cases}
+-K+s\,r(1-r^H)/(1-r),&r<1,\\
+-K+sH,&r=1.
+\end{cases}
+\]
+\end{proposition}
+\begin{proof}
+Independence gives \(\E[Y_t]=q^t\). Linearity of expectation gives
+\(\E[Z_H]=-K+s\sum_{t=1}^{H}r^t\). The finite geometric sum gives
+the stated formula, and for \(r=1\) each term equals one.
+\end{proof}
+For \(r<1\), the infinite-horizon expected value is
+\(-K+sr/(1-r)\). For \(r=1,s>0\), finite-horizon values diverge as
+\(H\to\infty\) under the stipulated unlimited-demand and fixed-saving
+assumptions. The result does not imply unlimited physical productive capacity.
+
+\Needspace{10\baselineskip}
+\subsection{Payments must have resource backing}
+\Needspace{5\baselineskip}
+\hypertarget{result:foundation-7}{}\label{nav:foundation-7}
+\begin{proposition}[Cumulative reward budget]
+Let \(Q_0\ge0\), \(F_t\ge0\), and \(p_{i,t}\ge0\), with a finite set of
+claimants at each \(t\). Assume
+\(\sum_i p_{i,t}\le Q_t+F_t\) and
+\(Q_{t+1}=Q_t+F_t-\sum_i p_{i,t}\).
+Then for every \(H\ge1\),
+\[
+Q_H\ge0,\qquad
+\sum_{t=0}^{H-1}\sum_i p_{i,t}
+\le Q_0+\sum_{t=0}^{H-1}F_t.
+\]
+\end{proposition}
+\begin{proof}
+The period constraint gives nonnegativity of the next reserve. Summing
+the reserve updates yields
+\[
+\sum_{t=0}^{H-1}\sum_i p_{i,t}
+=Q_0+\sum_{t=0}^{H-1}F_t-Q_H,
+\]
+which gives the bound.
+\end{proof}
+If \(F_t=0\) always and \(Q_0<\infty\), a payout of at least
+\(\varepsilon>0\) every period fails for \(H>Q_0/\varepsilon\).
+The proof concerns the named reward resource. It does not establish
+fulfillment of other service obligations or determine an equitable division.
+
+\Needspace{10\baselineskip}
+\subsection{Coalition interaction and additive accounting}
+\Needspace{5\baselineskip}
+\hypertarget{result:foundation-8}{}\label{nav:foundation-8}
+\begin{proposition}[Finite interaction decomposition]
+Let \(N\) be finite, \(v:2^N\to\R\), and \(v(\varnothing)=0\).
+Define
+\[
+\mu(T)=\sum_{S\subseteq T}(-1)^{|T|-|S|}v(S).
+\]
+Then \(v(A)=\sum_{T\subseteq A}\mu(T)\). Moreover,
+\(v(A)=\sum_{i\in A}v(\{i\})\) for every \(A\) if and only if
+\(\mu(T)=0\) whenever \(|T|\ge2\).
+\end{proposition}
+\begin{proof}
+In the double sum \(\sum_{T\subseteq A}\sum_{S\subseteq T}
+(-1)^{|T|-|S|}v(S)\), the coefficient of \(v(S)\) is
+\(\sum_{T:S\subseteq T\subseteq A}(-1)^{|T|-|S|}
+=(1-1)^{|A\smallsetminus S|}\).
+It is one for \(S=A\) and zero otherwise. This proves inversion.
+If higher terms vanish, only singleton terms remain, with
+\(\mu(\{i\})=v(\{i\})\). Conversely, substitute additive \(v\) into
+the defining sum; each singleton contribution cancels when \(|T|\ge2\).
+\end{proof}
+The indispensable-pair example has interaction \(\mu(\{A,B\})=10\).
+Its two removal effects are both ten, explaining why their sum is not
+a feasible division of the ten-unit total.
+
+\Needspace{10\baselineskip}
+\subsection{Identity splitting and average marginal allocation}
+\Needspace{5\baselineskip}
+\hypertarget{result:foundation-9}{}\label{nav:foundation-9}
+\begin{proposition}[A substitute-game counterexample]
+For any nonempty finite participant set \(N\), define \(v(\varnothing)=0\)
+and \(v(S)=1\) for \(S\ne\varnothing\). Average marginal allocation across
+all participant orderings gives each participant \(1/|N|\).
+If one controller replaces one of two participants by \(k\ge1\)
+interchangeable identities, its combined allocation becomes \(k/(k+1)\).
+\end{proposition}
+\begin{proof}
+Only the first participant in an ordering changes the coalition value,
+from zero to one. Each label is first in the same fraction \(1/|N|\)
+of orderings. After the split there are \(k+1\) labels, \(k\) belonging
+to the controller, so their combined allocation is \(k/(k+1)\).
+\end{proof}
+For \(k=2\), the share increases from \(1/2\) to \(2/3\).
+This is a failure of this allocation under this admission model.
+It does not prove that every allocation, copy, or collective is manipulable.
+
+\Needspace{10\baselineskip}
+\subsection{Finite-horizon value under a compatible quotient}
+\Needspace{5\baselineskip}
+\hypertarget{result:foundation-10}{}\label{nav:foundation-10}
+\begin{proposition}[Value preservation]
+Consider a finite fully observed Markov decision process of horizon \(H\).
+Let \(Q:S\to\bar S\) be surjective. Suppose states in each fiber have
+the same nonempty finite action set, equal stage rewards for each action,
+equal terminal reward, and equal transition probability into each fiber,
+for every time and action. Use the same additive objective and discount
+factor in both processes. Construct the quotient from these common
+quantities. Then
+\[
+V_t(s)=\bar V_t(Q(s)),\qquad t=0,\ldots,H.
+\]
+\end{proposition}
+\begin{proof}
+At \(H\), equality follows from the terminal-reward assumption. Assume
+it holds at \(t+1\). Group the expected continuation reward by fibers:
+\[
+\sum_{s'}P_t(s'\mid s,a)V_{t+1}(s')
+=\sum_{\bar s'}\bar P_t(\bar s'\mid Q(s),a)
+\bar V_{t+1}(\bar s').
+\]
+Stage rewards agree, and maximization is over the same actions, so
+the Bellman values agree at \(t\). Backward induction completes the proof.
+\end{proof}
+This result requires finite-horizon full observation. A quotient for
+decentralized labor must additionally preserve information and action
+ownership. A quotient that omits a debt is not covered if that debt changes
+admissibility or later reward.
+
+\Needspace{10\baselineskip}
+\subsection{Finite robust continuation}
+\Needspace{5\baselineskip}
+\hypertarget{result:foundation-11}{}\label{nav:foundation-11}
+\begin{proposition}[Backward continuation sets]
+In the finite fully observed deterministic system of
+Section~\ref{sec:continuation}, a state belongs to \(\mathcal V_h\) if and
+only if some time-dependent state-feedback policy keeps the state in
+\(S_{\mathrm{safe}}\), from the initial state through \(h\) transitions,
+against every admissible disturbance sequence.
+\end{proposition}
+\begin{proof}
+For \(h=0\), the assertion is membership in \(S_{\mathrm{safe}}\).
+For each \(j\ge1\) up to the horizon and each \(s\in\mathcal V_j\), fix
+an action witnessing membership. At state \(s\) with \(j\) steps left,
+use that action. Each possible successor lies in \(\mathcal V_{j-1}\),
+and all these sets lie in \(S_{\mathrm{safe}}\). Conversely, a successful
+\((h+1)\)-step policy starts in \(S_{\mathrm{safe}}\) and gives every
+possible successor an \(h\)-step successful continuation. By induction
+those successors lie in \(\mathcal V_h\), as the recursion requires.
+\end{proof}
+The quantified disturbance set must match the claim. Checking a few
+disturbance samples does not prove the universal statement. The result
+does not itself establish infinite-horizon viability.
+
+\Needspace{10\baselineskip}
+\subsection{A compositional constraint bound}
+\Needspace{5\baselineskip}
+\hypertarget{result:foundation-12}{}\label{nav:foundation-12}
+\begin{proposition}[Valid local bounds imply a global bound]
+For a finite component set, suppose the deployed joint-system quantity
+\(H_k\) satisfies \(H_k\le\sum_j h_{jk}\), each
+\(h_{jk}\le b_{jk}\), and \(\sum_j b_{jk}\le B_k\).
+Then \(H_k\le B_k\). For events \(A_j\) under a common joint law,
+if \(\Pr(A_j)\le\varepsilon_j\), then
+\(\Pr(\bigcup_j A_j)\le\sum_j\varepsilon_j\).
+\end{proposition}
+\begin{proof}
+The first assertion follows by chaining the assumed inequalities.
+For the second, the indicator inequality
+\(\ind_{\cup_j A_j}\le\sum_j\ind_{A_j}\) and expectation give the
+union bound, followed by the assumed component bounds.
+\end{proof}
+The result does not derive a welfare metric or validate a local estimate.
+An omitted interaction term or a change from isolated tests to joint
+deployment can invalidate the premises.
+
+\par\Needspace{12\baselineskip}
+\section{Worked examples and computation record}
+\label{app:computation}
+\subsection{Preserved v0.2 checks}
+The following computation record is preserved from v0.2 [S3]. The archived
+v0.1 verifier was reproduced unchanged. An independent
+recursive implementation cross-checked the complete action catalogue and
+history counts for horizons one through six. Additional exact calculations
+use rational arithmetic rather than rounding-sensitive numerical comparisons.
+
+\begin{tabularx}{\textwidth}{@{}P{1.75in}L@{}}
+\toprule
+\textbf{Check} & \textbf{Scope and result}\\
+\midrule
+Four-slot actions & All 16 combinations of capacity, discovery flag, and service regime; matched the archived implementation.\\
+Four-slot histories & Both original regimes, \(H=1,\ldots,6\); all counts and maxima in the table below matched.\\
+Two-period discount & Exact checks at \(0,1/4,1/2,51/100,3/4,1\) agreed with \(\max(1+\delta,3\delta)\).\\
+Population illustration & All six displayed values checked exactly.\\
+Barter & All three bilateral swaps and all six allocations; the cycle is the unique allocation strictly improving every agent in this example.\\
+Identity splitting & Average marginal shares over all two- and three-participant orderings.\\
+Short useful life & \(40(100)-300=3700\); isolated fallback calculation \(10000/20-40=460\).\\
+Obsolescence & Direct rational sum, closed form, and all sixteen survival-trial outcomes for the declared four-period instance agreed.\\
+\bottomrule
+\end{tabularx}
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+\(H\) & Free histories & Free maximum & Mandatory histories & Mandatory maximum\\
+\midrule
+1 & 6 & 1 & 2 & 1\\
+2 & 28 & 3 & 2 & 2\\
+3 & 120 & 5 & 2 & 3\\
+4 & 524 & 7 & 2 & 4\\
+5 & 2304 & 9 & 2 & 5\\
+6 & 10148 & 11 & 2 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+These original regimes impose no terminal continuation condition. The
+v0.3 results, including the terminal variant and checks of the pipeline,
+collateral example, and claim-transfer matrices, have a separate computation
+contract and evidence record [S4]; see Appendix~\ref{app:terminal_case}.
+
+\subsection{Interpretation and reproducibility}
+Each completed computation record [S3, S4, S6, S8, S10, S13--S15] retains its declared contract,
+input hashes, verifier, plain results, logs, and run manifest. The earlier
+records preserve the unmodified predecessor script where it is an input.
+Successful runs and the separately preserved failed attempt are identified
+explicitly; a valid manifest does not itself mean that its run succeeded.
+The checks establish the listed instances. They do not establish empirical
+claims, the optimality of a proposed institution, or results for untested
+parameter ranges.
+
+The two-period formula can also be checked analytically. At the initial state,
+an epoch with one service cannot include discovery; retaining capacity permits
+one more service, giving \(1+\delta\). Research plus maintenance without
+initial service permits three services next epoch, giving \(3\delta\).
+Without initial service no other first action permits more than three services
+in the next epoch, and with initial service no other first action improves the first
+branch. Hence the stated maximum for \(\delta\in[0,1]\).
+
+\subsection{Integrated v0.4 record}
+The separate completed run [S6] compares complete installed outcome sets
+for bounty amounts and horizons \(B,H=0,\ldots,12\), under flexible and
+every-period service rules. Forward outcome and history-count recurrences
+agree with independent backward calculations. Selected full action
+histories are expanded through \(H=4\). The record also checks the local
+potential certificates, royalty continuation kernels, retained old-method
+access, and bounded copying. These are exact integer and rational
+calculations; Appendix~\ref{app:integratedcase} supplies the proofs that
+extend beyond the tested horizons.
+
+The first run stopped on an incorrect expected count of 82 local bounty
+action shapes. The correct count is 72, obtained both by enumeration and
+by summing the stage counts. No potential inequality failed. The original
+inputs, logs, and failed manifest are preserved separately; the corrected
+completed run has its own record. Validation of the failed manifest
+establishes its provenance, not successful completion.
+
+\subsection{Corrections and qualifications carried forward}
+An earlier brainstorming population table assigned incorrect values at
+\(n=5\) and \(n=6\). The formula yields \(-1\) and \(-4.5\), respectively,
+as shown in Section~\ref{sec:replication}. The maximum remains \(n=3\).
+The v0.2 revision made the original finite model's absence of a terminal
+viability condition explicit. Version 0.3 solved the specified terminal
+variant and proved both throughput formulas for every horizon. The original
+finite evidence and recovered v0.1 source remain unchanged.
+
+\par\Needspace{12\baselineskip}
+\section{Theorem docket and unresolved research obligations}
+\label{app:docket}
+\begin{longtable}{@{}P{1.2in}P{1.95in}P{2.8in}@{}}
+\toprule
+\textbf{Target} & \textbf{Precise issue} & \textbf{Current status / next evidence}\\
+\midrule
+\endhead
+Worker boundary & A task-relative decomposition invariant under harmless relabeling. &
+Proposed ontology; need a concrete class of agents and boundary tests.\\
+Control identification & Which admissible interventions distinguish authority structures? &
+Passive nonidentifiability and finite observation criterion proved; general identification remains open.\\
+Knowledge contribution & Which new feasible policies arise through discovery or rediscovery? &
+Policy-embedding result proved; causal baselines and path interpretation remain author choices.\\
+Adoption timing & When does implementation delay destroy the value of research? &
+Finite adoption-window and funded-installation horizon comparisons proved; endogenous demand and competitors unmodeled.\\
+Reward feasibility & How can continuing rewards remain funded? &
+Budget, production-frontier, prefix-funding, and cumulative-attribution results proved; strategic audit incentives modeled; fair division and innovation incentives remain open.\\
+Replication-resistant claims & Can a sharing rule distinguish new contribution from identity multiplication affordably? &
+Share conservation, identity-splitting counterexamples, and a productive-population bottleneck proved; authenticating contribution classes and admission remain open.\\
+Exchange support & Which beneficial trades can be verified and settled within capacity? &
+Affordable agreement, constrained division, funded cycle coordination, and symmetric coalition stability characterized; private-information and general strategic exchange remain open.\\
+Shared-budget economy & Can staged production, rewards, and maintenance coexist under one capacity constraint? &
+Deterministic frontiers and ordered-attempt branch products are solved; candidate choice, cumulative methods, and strategic selection remain open.\\
+Contingent funding & Can one policy fund the continuations it promises? &
+Ordered retries, stopping, compatibility, and coupled audit lotteries proved; endogenous learning and general decentralized choice remain open.\\
+Reproductive viability & Can specified roles continue under obligations, turnover, and limited observations? &
+Continuation kernels, productive-copy value, terminal-value bounds, and bounded recovery reserves proved; heterogeneous populations and decentralized control remain open.\\
+Adversarial institutions & Can verification support participation and survive modeled deviations? &
+Audit intervals, shared-capacity lotteries, coalition conditions, capture obstruction, and repair funding proved; credible detection and unbounded harm remain outside the model.\\
+Protected interests & Can legitimate global constraints be implemented through valid local budgets? &
+Conditional composition bound proved; valid metrics, interaction bounds, and governance unresolved.\\
+Economic quotient & What can a smaller model preserve about rights, outcomes, and future duties? &
+Static fiber and finite Markov value results proved; decentralized institutional preservation open.\\
+Endogenous society & Do participants causally create and sustain consequential institutions? &
+Experimental design proposed; no successful demonstration claimed.\\
+Computability boundary & Which completion, equivalence, and verification questions admit algorithms? &
+Finite declared instances are checkable; unrestricted-program claims require their precise hypotheses.\\
+\bottomrule
+\end{longtable}
+
+The predecessor's unrestricted eventual-completion limit concerns arbitrary
+programs and unbounded execution [S1]. It should not be used to imply that
+all useful economic verification is impossible. A later paper should state
+its computational domain, resource bounds, and decidable subproblems before
+using a general impossibility result.
+
+\par\Needspace{12\baselineskip}
+\section{Deferred institutional specifications}
+\label{app:questions}
+The following specifications parameterize the framework. Different choices
+change its interpretation or admissible policies without blocking the
+conditional production results. The table identifies these choices and the
+formal consequences that an implementation must make explicit.
+
+\begin{longtable}{@{}P{1.35in}P{2.15in}P{2.45in}@{}}
+\toprule
+\textbf{Specification} & \textbf{Alternatives retained} & \textbf{Formal consequence}\\
+\midrule
+\endhead
+Beneficiary after an episode ends & Episode account, nominated successor, controller, collective, project, common fund, or agreed expiry. &
+Sets \(b_\theta\), succession, and who can spend a later payment. It does not follow from technical control alone.\\
+Meaning of a new future path & Novel output; greater assurance; access; eliminated dead ends; fallback; changed feasible action. &
+Determines which rediscoveries change evaluated possibilities and which are redundant under a specified regime.\\
+Reward after supersession & Continuing use, a defined causal role in successors, or a prior contractual promise; with separate cap, buyout, and expiry rules. &
+Changes eligibility, funding needs, and incentives to develop or obstruct a replacement.\\
+Disclosure of control & Protected disclosure, bounded audit access, delegated certification, or restricted visibility with declared exceptions. &
+Changes observation fibers and which policies workers can select using trustworthy evidence.\\
+Membership of copies & Capability alone; divided existing claims; newly earned claims; separately admitted membership and voting rights. &
+Separates productive reproduction from issuance of institutional power and liabilities.\\
+Societyhood & Functional interdependence, institutional continuity, consequential plural authority, or a stated combination. &
+Selects a criterion from the society profile rather than making autonomy an unstated entrance condition.\\
+\bottomrule
+\end{longtable}
+
+Several additional specifications can be developed after these choices:
+task-relative worker thresholds and contestability; consequences of
+refusal under freely accepted or imposed duties; priority among compute,
+discovery, and implementation; common research funding; protected human
+and environmental interests; claims arising from the creation of another
+worker; remedies for obstruction; and authorized institutional endings.
+Each requires its own rule, evidence, and feasibility test. The present
+paper does not silently resolve these matters through a scalar objective.
+
+\par\Needspace{12\baselineskip}
+\section{Continuity with the earlier outline}
+\label{app:crosswalk}
+\begin{longtable}{@{}P{2.3in}P{3.65in}@{}}
+\toprule
+\textbf{Earlier components and continuation} & \textbf{Place and change in this revision}\\
+\midrule
+\endhead
+Realized states and labor events & Sections~\ref{sec:worker}--\ref{sec:state}: worker episodes, proposal/execution distinction, parties, and installed capability added.\\
+Contract-relative feasibility & Sections~\ref{sec:frontier}, \ref{sec:contracts}, \ref{sec:continuation}: retained with explicit terminal treatment and separate unauthorized behavior.\\
+Resource vectors and ledgers & Sections~\ref{sec:state}, \ref{sec:frontier}, \ref{sec:commons}: resource types and claims distinguished; Part IX charges production and delivered compensation to one capacity budget.\\
+Coalitions and interactions & Sections~\ref{sec:coalitions}, \ref{sec:clones}: retained; removal double-counting and identity splitting made concrete.\\
+Epistemic labor and reconstruction & Sections~\ref{sec:control}, \ref{sec:options}, \ref{sec:abstraction}: connected to control knowledge, rediscovery, and verification.\\
+Reusable discoveries and dividends & Parts III--IV retain horizon value and succession; Part IX compares a settled bounty, completed capped use, and a continuing royalty.\\
+Recursive capital and maintenance & Sections~\ref{sec:replication}--\ref{sec:continuation}: spawning costs, congestion, retained capacity, and authorized endings.\\
+Four-slot model & Section~\ref{sec:maintenance} and Appendix~\ref{app:terminal_case}: preserved baseline with uniform bounds; Part IX separately models three stages and payment obligations.\\
+Contracts and specialization & Sections~\ref{sec:coalitions}, \ref{sec:contracts}: implementation costs made explicit; verification, collateral, and liquidity jointly modeled.\\
+Economic congruence & Section~\ref{sec:abstraction}: static factorization and finite value preservation retained; decentralized extension left open.\\
+Transfer interfaces and cycles & Section~\ref{sec:transfers}: typed composition retained; a share-conservation criterion added; noninvertible cycle defects distinguished from strict holonomy.\\
+Institutional reflexivity & Sections~\ref{sec:power}, \ref{sec:reflexivity}, \ref{sec:society}: control, amendment, and empirical institution formation connected.\\
+Synthesis of the earlier laboratories & Part IX and Appendix~\ref{app:integratedcase}: exact shared-capacity frontiers, contract-aware continuation, and bounded copying; no strategic equilibrium claim.\\
+Uncertain discovery and funding & Part X and Appendix~\ref{app:uncertainty}: a common pre-observation sequence attains all success/failure pairs; expected adoption thresholds keep conditional promises fully funded.\\
+Agency and institutional power & Part XII: actual assent, liquidity, perceived control, coordinated exchange, and feasible coalition departures.\\
+Productive copies and future rewards & Part XIII: resource bottleneck, startup timing, dated payments, contribution classes, and terminal options.\\
+Adversarial and protected institutions & Parts XIV--XV: funded verification, collusion, recovery, typed integration, and protected interests.\\
+General unbounded limits & Appendix~\ref{app:docket}: retained as a scope boundary, not used against finite checkable models.\\
+Author questions & Front matter and Appendix~\ref{app:questions}: answered premises incorporated; unresolved choices are deferred specifications.\\
+\bottomrule
+\end{longtable}
+
+\section{Notation and source record}
+\label{app:sources}
+\subsection*{Core notation}
+\begin{tabularx}{\textwidth}{@{}P{1.35in}L@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning}\\
+\midrule
+\(w_i,J_i\) & Worker episode and interval of activity.\\
+\(\Sigma_t\) & Full economic state.\\
+\(K_t,C_t\) & Available knowledge catalogue and installed capability configuration.\\
+\(R_t,O_t,L_t\) & Resources, obligations, and claims/accounts.\\
+\(E_t,I_t\) & Evidence and institutions.\\
+\(\Gamma,\Policy\) & Evaluation regime and implementable policy class.\\
+\(\F_H,V_t,\Delta_H^\Gamma\) & Feasible outcomes, scalar optimal value, and incremental discovery value.\\
+\(Z_H\) & Discounted net return in the obsolescence model.\\
+\(Q_t,F_t,p_{i,t}\) & Reward reserve, incoming funding, and payout in the reward model.\\
+\(v(S),\mu(T),\phi_i(v)\) & Coalition value, interaction term, and average marginal allocation.\\
+\(Q:S\to\bar S\) & State compression; distinct from time-indexed reward reserve \(Q_t\).\\
+\(\mathcal V_h,\mathcal V_{\mathrm{svc}}\) & Finite robust continuation set and four-slot service continuation kernel.\\
+\(z,M\) & Current shares of a fixed claim pool and its nonnegative succession matrix.\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+Local examples reuse lower-case letters with explicit definitions. In
+particular, \(q\) is survival probability in the obsolescence example and
+service quantity in the four-slot example. Neither is the compression map \(Q\).
+
+\subsection*{Local notation for the integrated economy}
+Part IX and Appendix~\ref{app:integratedcase} use the following local symbols.
+\par\smallskip\noindent
+\begin{tabularx}{\textwidth}{@{}P{1.35in}L@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning in the integrated model}\\
+\midrule
+\(c,j\) & Available per-period capacity and project stage \(j=0,1,2,3\).\\
+\(q,p;\ Q,P\) & Current ordinary service and delivered beneficiary compute; their respective totals over the horizon.\\
+\(d\) & Remaining bounty debt in the fixed-bounty rule, or remaining contingent entitlement cap in the capped-use rule.\\
+\(B,\rho,\gamma\) & Bounty or cap amount, royalty rate, and one-time copy cost, respectively.\\
+\(U,V,W\) & Finite state potentials used to prove uniform bounds; they are not additional resources or entitlements.\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+Here \(Q\) is an ordinary-service total, distinct from the compression map
+\(Q:S\to\bar S\) and the reward reserve \(Q_t\). The local total \(P\)
+is also distinct from the principal \(P\) in the running institutional
+scenario. The model and indices determine which meaning is in use.
+
+\subsection*{Local notation for uncertain validation}
+Part X and Appendix~\ref{app:uncertainty} retain the capacity and reward
+symbols above and add the following. Here \(r\) indexes the reward rule;
+\(\ell\) is the physical unit cost of the chosen service method.
+\par\smallskip\noindent
+\begin{tabularx}{\textwidth}{@{}P{1.35in}L@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning in the uncertainty extension}\\
+\midrule
+\(\theta,F\) & Known validation-success probability and the observed failure stage.\\
+\(Q_s,Q_f\) & Ordinary-service totals on the success and failure branches.\\
+\(\mathcal R_r(H,B)\) & Complete integer branch-pair set for a committed nonanticipating policy under rule \(r\).\\
+\(M_r,A_r,V_r\) & Success-branch maximum, committed expected maximum, and optional-development maximum, respectively.\\
+\(L(B)\) & Discrete bounty-overhead expression; distinct from the institutional claims/accounts \(L_t\).\\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Local notation for ordered attempts}
+Part XI and Appendix~\ref{app:sequential} retain the same physical resource
+units and use the following local notation.
+\par\smallskip\noindent
+\begin{tabularx}{\textwidth}{@{}P{1.35in}L@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning in the sequential model}\\
+\midrule
+\(N,K,i\) & Available attempts, committed attempt limit, and completed failures.\\
+\(\theta_k,s_k,w_k\) & Conditional success chance, probability of the first \(k\) failures, and probability of first success at \(k\).\\
+\(h_k,\kappa_r,M_{r,k}\) & Effective horizon, reward-rule overhead, and maximum output after first success at \(k\).\\
+\(\mathcal I_r,\mathcal C_{r,K}\) & Success interval and complete joint branch-output set.\\
+\(A_{r,K},\mathcal K_r,V_r\) & Committed expected maximum, feasible positive prefixes, and full optional maximum.\\
+\(\mathscr U,\mathscr V,\mathscr R\) & Failure-count-adjusted proof potentials; signed accounting functions, not resource stocks.\\
+\(G(w),\mathcal O_\omega\) & Compatibility gap and the policies maximizing a specified branch.\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+The \(w_k\) here are probabilities, distinct from worker episodes \(w_i\).
+The compatibility criterion uses \(U(w),V(w)\) for separate-coordinate
+and feasible weighted maxima; these are distinct from the state potentials.
+
+\subsection*{Internal sources and evidence}
+\begin{description}[leftmargin=2.8em,labelwidth=2em]
+\item[S1] Komorebi P. \emph{Machine Societies II: Labor, Value, and the
+Reproduction of Computational Institutions}.
+Version 0.1, 30 November 2026; package and handoff working label:
+\emph{Machine Labor Theory}. Recovered PDF, editable manuscript,
+handoff, gaps, and verifier preserved in the research archive.
+\item[S2] The author's working design premises concerning temporary
+workers, refusal, autonomy, compute/discovery/implementation, discovery
+rewards, horizon value, human interests, barter, adversarial agents, and
+reproduction. These are working commitments rather than external evidence.
+\item[S3] \emph{Bounded examples for the expanded machine labor outline}.
+Exact verifier, computation contract, outputs, provenance, and validated
+manifest preserved under manuscript\_v02 in the accompanying research
+package, 30 November 2026.
+\item[S4] \emph{Continuation and bounded institutional examples for the
+machine labor manuscript}. Version 0.3 computation contract, exact
+verifier, outputs, provenance, and validated manifest under manuscript\_v03,
+30 November 2026. Includes the terminal continuation model, pipeline,
+collateral example, and claim-transfer matrices.
+\item[S5] Komorebi P. \emph{Machine Societies II: Labor, Control,
+Discovery, and Exchange}. Expanded outline, version 0.2, 30 November 2026;
+editable source and evidence preserved in the research package.
+\item[S6] \emph{Exact integrated-economy checks}. Version 0.4 computation
+contract, verifier, outputs, provenance, and completed run manifest under
+manuscript\_v04, 30 November 2026. Includes complete installed outcome
+checks for \(H,B=0,\ldots,12\), local certificates, royalty kernels, and
+bounded copying. A separate failed attempt is preserved: its expected
+local-action count of 82 was corrected to 72; no potential inequality failed.
+\item[S7] Komorebi P. \emph{Machine Societies II: Labor, Control,
+Discovery, and Exchange}. Developed working manuscript, version 0.3,
+30 November 2026; archived PDF, editable source, and evidence preserved
+under manuscript\_v03 in the research package.
+\item[S8] \emph{Exact uncertain-validation checks}. Version 0.5 contract,
+verifier, outputs, provenance, and completed first-run manifest under
+manuscript\_v05, 30 November 2026. Checks both reward rules at
+\(H=0,\ldots,10\), \(B=0,\ldots,8\), and the additional
+\((H,B)=(12,4)\) case, using seven exact success probabilities.
+Appendix~\ref{app:uncertainty} distinguishes these finite checks from the
+universal proofs.
+\item[S9] Komorebi P. \emph{Machine Societies II: Labor, Control,
+Discovery, and Exchange}. Integrated working manuscript, version 0.4,
+30 November 2026; archived PDF, editable source, and evidence preserved
+under manuscript\_v04 in the research package.
+\item[S10] \emph{Exact sequential-discovery checks}. Version 0.6 contract,
+verifier, complete output sets, provenance, and completed first-run manifest
+under manuscript\_v06. The main grid uses \(H=0,\ldots,10\),
+\(B=0,\ldots,5\), \(N=0,\ldots,3\), both reward rules, and five
+conditional-probability families; an additional case has \(H=12,B=4,N=2\).
+Appendix~\ref{app:sequential} states the finite scope and review conditions.
+\item[S11] Komorebi P. \emph{Machine Societies II: Labor, Control,
+Discovery, and Exchange}. Revised manuscript, version 0.5, 30 November 2026;
+archived PDF, editable source, and evidence preserved under manuscript\_v05.
+\item[S12] Komorebi P. \emph{Machine Societies II: Labor, Control,
+Discovery, and Exchange}. Final draft, version 0.6, 30 November 2026;
+archived PDF, editable source, proofs, and evidence preserved under
+manuscript\_v06. The first edition retains the earlier evidence and its
+recorded failed attempt.
+\item[S13] \emph{Exact agency and exchange checks}. First-edition frozen
+contract, verifier, outputs, bounded-run manifest, and source review under
+manuscript\_v10. See Appendix~\ref{app:agency} for the mathematical domain
+and its finite evidence record.
+\item[S14] \emph{Exact reproduction and continuation checks}. First-edition
+contract, verifier, results, and bounded-run manifest under manuscript\_v10.
+See Appendix~\ref{app:reproduction-time} for the tested scope.
+\item[S15] \emph{Exact adversarial-institution checks}. First-edition
+contract, verifier, results, and bounded-run manifest under manuscript\_v10.
+See Appendix~\ref{app:adversarial} for the tested scope.
+\end{description}
+
+\subsection*{Selected external references}
+These sources support the focused connections in Section~\ref{sec:question}
+and the allocation attribution in Section~\ref{sec:clones}. They do not
+constitute a systematic literature review or a novelty claim.
+\begin{description}[leftmargin=2.8em,labelwidth=2em]
+\item[E1] Hayek, F. A. 1945. ``The Use of Knowledge in Society.''
+\emph{American Economic Review} 35(4): 519--530.
+\href{https://www.aeaweb.org/aer/top20/35.4.519-530.pdf}{Publisher copy}.
+\item[E2] Arrow, Kenneth J. 1962. ``Economic Welfare and the Allocation
+of Resources for Invention.'' In \emph{The Rate and Direction of Inventive
+Activity: Economic and Social Factors}, 609--626. Princeton University Press.
+\href{https://www.nber.org/system/files/chapters/c2144/c2144.pdf}{NBER chapter}.
+\item[E3] Ostrom, Elinor. 2009. ``Beyond Markets and States: Polycentric
+Governance of Complex Economic Systems.'' Nobel Prize Lecture, 8 December.
+\href{https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/lecture/}{Prize lecture}.
+\item[E4] Shapley, Lloyd S. 1953. ``A Value for n-Person Games.''
+In H. W. Kuhn and A. W. Tucker, eds., \emph{Contributions to the Theory
+of Games}, vol. II, 307--318. Princeton University Press.
+\href{https://doi.org/10.1515/9781400881970-018}{Publisher record};
+\href{https://app.crb.gov/document/download/24930}{1988 reprint of the author's text},
+pp. 32--36, especially equations (12)--(13).
+\item[E5] Douceur, John R. 2002. ``The Sybil Attack.''
+First International Workshop on Peer-to-Peer Systems (IPTPS).
+\href{https://www.microsoft.com/en-us/research/wp-content/uploads/2002/01/IPTPS2002.pdf}{Microsoft Research copy}.
+\item[E6] Smith, Adam. 1776. \emph{An Inquiry into the Nature and Causes
+of the Wealth of Nations}, Book I, chapter V. Edwin Cannan edition, 1904,
+based on the fifth edition (1789).
+\href{https://www.econlib.org/library/Smith/smWN.html?chapter_num=8}{Chapter text}.
+\item[E7] Ricardo, David. 1817. \emph{On the Principles of Political
+Economy and Taxation}, chapter I, sections I and IV; third-edition text
+(1821), in Piero Sraffa with M. H. Dobb, eds., \emph{The Works and
+Correspondence of David Ricardo}, vol. I. Liberty Fund edition, 2005.
+\href{https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/113/Ricardo_0687-01_EBk_v6.0.pdf}{Edition text}.
+\item[E8] Marx, Karl. 1867. \emph{Capital}, vol. I, chapter 1, section 1.
+English translation by Samuel Moore and Edward Aveling, edited by Friedrich
+Engels, 1887; Marxists Internet Archive transcription from the indicated
+Progress Publishers text.
+\href{https://www.marxists.org/archive/marx/works/download/pdf/Capital-Volume-I.pdf}{Text and edition note}.
+\item[E9] Coase, R. H. 1937. ``The Nature of the Firm.''
+\emph{Economica} 4(16): 386--405.
+\href{https://doi.org/10.1111/j.1468-0335.1937.tb00002.x}{Publisher text}.
+\item[E10] Nash, John F., Jr. 1950. ``The Bargaining Problem.''
+\emph{Econometrica} 18(2): 155--162.
+\href{https://jmvidal.cse.sc.edu/library/nash50a.pdf}{Article copy}.
+The product construction appears on p.~159; the weighted constrained
+variant in this paper is specified and derived separately.
+\item[E11] Rubinstein, Ariel. 1982. ``Perfect Equilibrium in a Bargaining
+Model.'' \emph{Econometrica} 50(1): 97--109.
+\href{https://arielrubinstein.tau.ac.il/papers/11.pdf}{Author's copy}.
+\item[E12] McDonald, Robert L., and Daniel Siegel. 1982.
+``The Value of Waiting to Invest.'' NBER Working Paper 1019, November.
+\href{https://doi.org/10.3386/w1019}{Working-paper record}.
+The abstract supplies the limited real-options comparison; no theorem
+from the full paper is used.
+\item[E13] Myerson, Roger B., and Mark A. Satterthwaite. 1983.
+``Efficient Mechanisms for Bilateral Trading.'' \emph{Journal of Economic
+Theory} 29(2): 265--281, especially section 2 and Corollary 1.
+\href{https://doi.org/10.1016/0022-0531(83)90048-0}{Publisher record};
+\href{https://bpb-us-e1.wpmucdn.com/campuspress-test.yale.edu/dist/3/352/files/2011/01/1983-bilateral-trade.pdf}{Inspected article copy}.
+\item[E14] Wellman, Michael P. 1993. ``A Market-Oriented Programming
+Environment and its Application to Distributed Multicommodity Flow Problems.''
+\emph{Journal of Artificial Intelligence Research} 1: 1--23.
+\href{https://www.cs.cmu.edu/afs/cs/project/jair/pub/volume1/wellman93a.pdf}{Journal article}.
+\item[E15] Zlotkin, Gilad, and Jeffrey S. Rosenschein. 1996.
+``Mechanism Design for Automated Negotiation, and its Application to
+Task Oriented Domains.'' \emph{Artificial Intelligence} 86(2): 195--244.
+\href{https://doi.org/10.1016/0004-3702(95)00104-2}{Publisher record};
+\href{https://jmvidal.cse.sc.edu/library/zlotkin06a.pdf}{Inspected article copy}.
+\item[E16] Sandholm, Tuomas W., and Victor R. Lesser. 1995.
+``Coalition Formation among Bounded Rational Agents.'' In \emph{Proceedings
+of IJCAI-95}.
+\href{https://ijcai.org/proceedings/1995/0087.pdf}{Official proceedings text}.
+\end{description}
+
+The source record in the research package identifies the passages and versions
+used, including the abstract-only scope for [E12]. The comparison is selective.
+Cumulative-innovation incentives, distributed settlement, learning, and
+population governance require further source-specific treatment when those
+questions become load-bearing claims.
+

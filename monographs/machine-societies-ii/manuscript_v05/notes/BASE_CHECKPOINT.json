@@ -1,0 +1,16 @@
+{
+  "phase": "MSII-V05-RISK-DESIGN",
+  "author": "Komorebi P.",
+  "date": "2026-11-30",
+  "base": "v0.4",
+  "pdf_sha256": "fde552ef00291ab55e5f46f4eeb3a4d25c1f958fcb3efec34f65b2f167ff7369",
+  "archive_sha256": "064cfefd9123b156b613c6d009905ec81f1cf1451e0578416dd21c5164d9dfb9",
+  "archive_bytes": 1725353,
+  "retained_library_version": 2,
+  "source_sha256": {
+    "manuscript_v04/manuscript.tex": "34e31c8465c7548d31b796c30fa76f4fddb8308bd5e3c99e142fe37c7050ea55",
+    "manuscript_v04/notes/TARGET.md": "a0e63df5eac73cfdf3b19b644e502dbfbb8a14efdf1608f3416662b0b1de2ef4",
+    "manuscript_v04/chapters/08_integrated_proofs.tex": "a9b6a2c3b67e0d25087b08e737ae63c3760ff503294f72daee8a7bee32ea0567",
+    "manuscript_v04/evidence/manifest.json": "6f2bc3274472ae62c355db210d90e79fd6f9d4f79153a7bf78ae3efa5e34d965"
+  }
+}

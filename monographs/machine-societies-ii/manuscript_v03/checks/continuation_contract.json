@@ -1,0 +1,67 @@
+{
+  "claim_id": "MSII_V03_TERMINAL_CONTINUATION",
+  "mathematics": {
+    "assertion_tested": "Check the entire eight-state action catalogue; compute the uninterrupted-service viability kernel by greatest-fixed-point deletion and independently by cycle reachability; verify the twelve reachable post-discovery transition potential inequalities; compare forward and backward exact dynamic programming for all H=0..12 in four service/terminal regimes; cross-check by full history enumeration for H=0..4; compare two-epoch discounted terminal and free objectives at seven exact rational discounts. Also exhaustively check pipeline allocation at integer budgets B=0..24, one conservative/duplicating claim-share matrix pair, and one rational verification-contract example including the distinction between weak truthful incentives and nonpositive fraud payoff.",
+    "coefficient_domain": "Z and Q; exact Python integers and fractions.Fraction, no floating arithmetic",
+    "conventions": "Initial state (4,0). Research changes next-epoch costs. Each positive service batch pays one setup/validation slot. Terminal condition requires indefinite q>=1 service to remain possible immediately after the horizon, with no recovery holiday. No disturbance or additional obligations. H=0 is a recurrence base case; formulas 2H-1 and comparison conclusions are stated for H>=1.",
+    "inputs": [
+      "all c=1..4 and k=0,1 states",
+      "preserved v0.1 verifier and original checksum record",
+      "horizons H=0..12",
+      "discounts 0,1/4,1/3,1/2,51/100,3/4,1",
+      "pipeline: x,y,z nonnegative integers, z<=y<=x, x+2y+z<=B, B=0..24",
+      "claim shares (3/5,2/5), split first share equally, compare full duplication",
+      "verification alpha=1/10,beta=2/5,c=4,p=5,v=7,a=1/2,kappa=1/50,b=7/2"
+    ],
+    "bounds": {
+      "states": 8,
+      "reachable_states": 6,
+      "horizon_min": 0,
+      "horizon_max": 12,
+      "full_history_max_horizon": 4,
+      "post_discovery_potential_edges": 12,
+      "discounts": [
+        "0",
+        "1/4",
+        "1/3",
+        "1/2",
+        "51/100",
+        "3/4",
+        "1"
+      ],
+      "pipeline_budgets": [
+        0,
+        24
+      ],
+      "claim_split_examples": 1,
+      "verification_contract_examples": 1
+    },
+    "non_claims": [
+      "The finite calculation does not prove all-horizon formulas; the separate manuscript proof does.",
+      "No empirical machine performance, fair allocation, human-welfare, endogenous society, stochastic resilience, or decentralized control conclusion.",
+      "The terminal promise is uninterrupted positive service under this deterministic transition model; no arbitrary class of future obligations is covered.",
+      "The verification example assumes the declared payoff model. Its interval [3,25/6] is weak truthful incentive plus participation; nonpositive fraud payoff has lower bound 100/31.",
+      "Pipeline and claim-share computations are finite checks; root-written symbolic proofs establish any universal statements."
+    ]
+  },
+  "execution_artifacts": [
+    "source_v01/SHA256SUMS.txt",
+    "source_v01/machine_labor_four_slot_verifier.py",
+    "manuscript_v03/checks/verify_continuation.py"
+  ],
+  "software": [
+    {
+      "name": "computation Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "fractions.Fraction",
+      "version": "Python standard library 3.12.14"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

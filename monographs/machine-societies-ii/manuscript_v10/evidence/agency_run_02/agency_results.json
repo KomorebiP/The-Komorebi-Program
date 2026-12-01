@@ -1,0 +1,484 @@
+{
+  "author": "Komorebi P.",
+  "claim_id": "MSII_V10_AGENCY_EXCHANGE",
+  "arithmetic": "Exact integers and fractions.Fraction; no randomness",
+  "liquidity": {
+    "counts": {
+      "cases": 14424,
+      "n1": 24,
+      "balance_vectors_visited": 66840,
+      "accepted_transfer_vectors": 30142,
+      "feasible_cases": 9310,
+      "n2": 576,
+      "n3": 13824
+    },
+    "case_digest": "7916ddda3b7bc5830d7bf6d7e5fbd1ee3193f6d115db6da8070b00330236e3e9",
+    "liquidity_counterexample": {
+      "v": [
+        -3,
+        5
+      ],
+      "outside": [
+        0,
+        0
+      ],
+      "initial_wealth": [
+        0,
+        2
+      ],
+      "agreement": false,
+      "with_buyer_wealth_3": true
+    }
+  },
+  "bargaining": {
+    "counts": {
+      "cases": 1728,
+      "feasible_cases": 768,
+      "participating_grid_points_scored": 3456,
+      "outside_option_comparisons": 552,
+      "unclipped_increments": 410
+    },
+    "case_digest": "0ec2bc8db51491600e03ebb1c6d8c7417a4abc2a3cb2862f9230e7c1008c7514",
+    "outside_option_example": [
+      {
+        "worker_outside": 0,
+        "payment": "5",
+        "worker_payoff": "3",
+        "buyer_payoff": "5"
+      },
+      {
+        "worker_outside": 2,
+        "payment": "6",
+        "worker_payoff": "4",
+        "buyer_payoff": "4"
+      }
+    ]
+  },
+  "awareness": {
+    "counts": {
+      "error_parameter_cases": 729,
+      "accepted_cases": 486,
+      "tight_witnesses": 9,
+      "retention_cases": 36,
+      "accepted_actual_loss_cases": 15
+    },
+    "retention_grid": [
+      [
+        "0",
+        0,
+        "-2",
+        "-2"
+      ],
+      [
+        "0",
+        1,
+        "-1",
+        "-2"
+      ],
+      [
+        "0",
+        2,
+        "0",
+        "-2"
+      ],
+      [
+        "0",
+        3,
+        "1",
+        "-2"
+      ],
+      [
+        "0",
+        4,
+        "2",
+        "-2"
+      ],
+      [
+        "0",
+        5,
+        "3",
+        "-2"
+      ],
+      [
+        "0",
+        6,
+        "4",
+        "-2"
+      ],
+      [
+        "0",
+        7,
+        "5",
+        "-2"
+      ],
+      [
+        "0",
+        8,
+        "6",
+        "-2"
+      ],
+      [
+        "1/4",
+        0,
+        "-2",
+        "-2"
+      ],
+      [
+        "1/4",
+        1,
+        "-1",
+        "-7/4"
+      ],
+      [
+        "1/4",
+        2,
+        "0",
+        "-3/2"
+      ],
+      [
+        "1/4",
+        3,
+        "1",
+        "-5/4"
+      ],
+      [
+        "1/4",
+        4,
+        "2",
+        "-1"
+      ],
+      [
+        "1/4",
+        5,
+        "3",
+        "-3/4"
+      ],
+      [
+        "1/4",
+        6,
+        "4",
+        "-1/2"
+      ],
+      [
+        "1/4",
+        7,
+        "5",
+        "-1/4"
+      ],
+      [
+        "1/4",
+        8,
+        "6",
+        "0"
+      ],
+      [
+        "1/2",
+        0,
+        "-2",
+        "-2"
+      ],
+      [
+        "1/2",
+        1,
+        "-1",
+        "-3/2"
+      ],
+      [
+        "1/2",
+        2,
+        "0",
+        "-1"
+      ],
+      [
+        "1/2",
+        3,
+        "1",
+        "-1/2"
+      ],
+      [
+        "1/2",
+        4,
+        "2",
+        "0"
+      ],
+      [
+        "1/2",
+        5,
+        "3",
+        "1/2"
+      ],
+      [
+        "1/2",
+        6,
+        "4",
+        "1"
+      ],
+      [
+        "1/2",
+        7,
+        "5",
+        "3/2"
+      ],
+      [
+        "1/2",
+        8,
+        "6",
+        "2"
+      ],
+      [
+        "1",
+        0,
+        "-2",
+        "-2"
+      ],
+      [
+        "1",
+        1,
+        "-1",
+        "-1"
+      ],
+      [
+        "1",
+        2,
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        3,
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        4,
+        "2",
+        "2"
+      ],
+      [
+        "1",
+        5,
+        "3",
+        "3"
+      ],
+      [
+        "1",
+        6,
+        "4",
+        "4"
+      ],
+      [
+        "1",
+        7,
+        "5",
+        "5"
+      ],
+      [
+        "1",
+        8,
+        "6",
+        "6"
+      ]
+    ],
+    "named_example": {
+      "payment": 3,
+      "retention_fraction": "1/3",
+      "perceived_gain": 1,
+      "actual_gain": -1,
+      "transfers": [
+        1,
+        2,
+        -3
+      ]
+    }
+  },
+  "cycles": {
+    "counts": {
+      "good_permutations": 5910,
+      "first_bilateral_swaps": 55,
+      "service_allocations_visited": 133272,
+      "overhead_cases": 8856,
+      "feasible_overhead_cases": 6372,
+      "participating_service_allocations": 83256
+    },
+    "case_digest": "0ea9f02fed5e10e4312f1e0eda2f5f4311eea48fa843f52b9638b18c81b1309c",
+    "institution_scale_example": [
+      {
+        "n": 3,
+        "costs": {
+          "clearing": "9",
+          "pooled": "11/2"
+        },
+        "feasible_net_gains": {
+          "pooled": "7/2"
+        },
+        "maximizers": [
+          "pooled"
+        ]
+      },
+      {
+        "n": 4,
+        "costs": {
+          "clearing": "10",
+          "pooled": "7"
+        },
+        "feasible_net_gains": {
+          "pooled": "5"
+        },
+        "maximizers": [
+          "pooled"
+        ]
+      },
+      {
+        "n": 5,
+        "costs": {
+          "clearing": "11",
+          "pooled": "17/2"
+        },
+        "feasible_net_gains": {
+          "pooled": "13/2"
+        },
+        "maximizers": [
+          "pooled"
+        ]
+      },
+      {
+        "n": 6,
+        "costs": {
+          "clearing": "12",
+          "pooled": "10"
+        },
+        "feasible_net_gains": {
+          "clearing": "6",
+          "pooled": "8"
+        },
+        "maximizers": [
+          "pooled"
+        ]
+      },
+      {
+        "n": 7,
+        "costs": {
+          "clearing": "13",
+          "pooled": "23/2"
+        },
+        "feasible_net_gains": {
+          "clearing": "8",
+          "pooled": "19/2"
+        },
+        "maximizers": [
+          "pooled"
+        ]
+      },
+      {
+        "n": 8,
+        "costs": {
+          "clearing": "14",
+          "pooled": "13"
+        },
+        "feasible_net_gains": {
+          "clearing": "10",
+          "pooled": "11"
+        },
+        "maximizers": [
+          "pooled"
+        ]
+      },
+      {
+        "n": 9,
+        "costs": {
+          "clearing": "15",
+          "pooled": "29/2"
+        },
+        "feasible_net_gains": {
+          "clearing": "12",
+          "pooled": "25/2"
+        },
+        "maximizers": [
+          "pooled"
+        ]
+      },
+      {
+        "n": 10,
+        "costs": {
+          "clearing": "16",
+          "pooled": "16"
+        },
+        "feasible_net_gains": {
+          "clearing": "14",
+          "pooled": "14"
+        },
+        "maximizers": [
+          "clearing",
+          "pooled"
+        ]
+      },
+      {
+        "n": 11,
+        "costs": {
+          "clearing": "17",
+          "pooled": "35/2"
+        },
+        "feasible_net_gains": {
+          "clearing": "16",
+          "pooled": "31/2"
+        },
+        "maximizers": [
+          "clearing"
+        ]
+      },
+      {
+        "n": 12,
+        "costs": {
+          "clearing": "18",
+          "pooled": "19"
+        },
+        "feasible_net_gains": {
+          "clearing": "18",
+          "pooled": "17"
+        },
+        "maximizers": [
+          "clearing"
+        ]
+      }
+    ]
+  },
+  "coalition_stability": {
+    "counts": {
+      "cases": 351,
+      "allocation_vectors_visited": 478791,
+      "feasible_cases": 181,
+      "stable_allocation_vectors": 111786
+    },
+    "case_digest": "9d40fec8b4c5f1cee44f12fb38b57062d1b10267e503a5693dd5b58044463138",
+    "empty_core_counterexample_and_boundary": [
+      {
+        "n": 3,
+        "proper_values": [
+          0,
+          4
+        ],
+        "grand": 5,
+        "stable_allocations": [],
+        "allocation_vectors_visited": 136
+      },
+      {
+        "n": 3,
+        "proper_values": [
+          0,
+          4
+        ],
+        "grand": 6,
+        "stable_allocations": [
+          [
+            "2",
+            "2",
+            "2"
+          ]
+        ],
+        "allocation_vectors_visited": 190
+      }
+    ]
+  },
+  "limits": "Finite implementation evidence under the frozen contract; universal claims require the separate proofs. No actual market formation, welfare, legitimacy, or empirical behavior is established."
+}

@@ -1,0 +1,857 @@
+{
+  "author": "Komorebi P.",
+  "outcome": "implementation and finite assertions verified in the stated range",
+  "archived_reproduction": {
+    "command": [
+      "python3",
+      "machine_labor_four_slot_verifier.py"
+    ],
+    "cwd": "manuscript_v02/checks",
+    "exit_code": 0,
+    "archived_float_discount_tolerance": "1e-12",
+    "new_discount_crosscheck": "exact fractions.Fraction"
+  },
+  "four_slot": [
+    {
+      "horizon": 1,
+      "free": {
+        "histories": 6,
+        "max_output": 1
+      },
+      "mandatory_service": {
+        "histories": 2,
+        "max_output": 1
+      }
+    },
+    {
+      "horizon": 2,
+      "free": {
+        "histories": 28,
+        "max_output": 3
+      },
+      "mandatory_service": {
+        "histories": 2,
+        "max_output": 2
+      }
+    },
+    {
+      "horizon": 3,
+      "free": {
+        "histories": 120,
+        "max_output": 5
+      },
+      "mandatory_service": {
+        "histories": 2,
+        "max_output": 3
+      }
+    },
+    {
+      "horizon": 4,
+      "free": {
+        "histories": 524,
+        "max_output": 7
+      },
+      "mandatory_service": {
+        "histories": 2,
+        "max_output": 4
+      }
+    },
+    {
+      "horizon": 5,
+      "free": {
+        "histories": 2304,
+        "max_output": 9
+      },
+      "mandatory_service": {
+        "histories": 2,
+        "max_output": 5
+      }
+    },
+    {
+      "horizon": 6,
+      "free": {
+        "histories": 10148,
+        "max_output": 11
+      },
+      "mandatory_service": {
+        "histories": 2,
+        "max_output": 6
+      }
+    }
+  ],
+  "four_slot_exact_discounts": [
+    {
+      "delta": {
+        "numerator": 0,
+        "denominator": 1,
+        "exact": "0"
+      },
+      "histories": 28,
+      "maximum": {
+        "numerator": 1,
+        "denominator": 1,
+        "exact": "1"
+      }
+    },
+    {
+      "delta": {
+        "numerator": 1,
+        "denominator": 4,
+        "exact": "1/4"
+      },
+      "histories": 28,
+      "maximum": {
+        "numerator": 5,
+        "denominator": 4,
+        "exact": "5/4"
+      }
+    },
+    {
+      "delta": {
+        "numerator": 1,
+        "denominator": 2,
+        "exact": "1/2"
+      },
+      "histories": 28,
+      "maximum": {
+        "numerator": 3,
+        "denominator": 2,
+        "exact": "3/2"
+      }
+    },
+    {
+      "delta": {
+        "numerator": 51,
+        "denominator": 100,
+        "exact": "51/100"
+      },
+      "histories": 28,
+      "maximum": {
+        "numerator": 153,
+        "denominator": 100,
+        "exact": "153/100"
+      }
+    },
+    {
+      "delta": {
+        "numerator": 3,
+        "denominator": 4,
+        "exact": "3/4"
+      },
+      "histories": 28,
+      "maximum": {
+        "numerator": 9,
+        "denominator": 4,
+        "exact": "9/4"
+      }
+    },
+    {
+      "delta": {
+        "numerator": 1,
+        "denominator": 1,
+        "exact": "1"
+      },
+      "histories": 28,
+      "maximum": {
+        "numerator": 3,
+        "denominator": 1,
+        "exact": "3"
+      }
+    }
+  ],
+  "population": [
+    {
+      "n": 1,
+      "benefit": {
+        "numerator": 3,
+        "denominator": 1,
+        "exact": "3"
+      },
+      "worker_cost": {
+        "numerator": 1,
+        "denominator": 1,
+        "exact": "1"
+      },
+      "congestion": {
+        "numerator": 0,
+        "denominator": 1,
+        "exact": "0"
+      },
+      "net": {
+        "numerator": 2,
+        "denominator": 1,
+        "exact": "2"
+      }
+    },
+    {
+      "n": 2,
+      "benefit": {
+        "numerator": 6,
+        "denominator": 1,
+        "exact": "6"
+      },
+      "worker_cost": {
+        "numerator": 2,
+        "denominator": 1,
+        "exact": "2"
+      },
+      "congestion": {
+        "numerator": 1,
+        "denominator": 2,
+        "exact": "1/2"
+      },
+      "net": {
+        "numerator": 7,
+        "denominator": 2,
+        "exact": "7/2"
+      }
+    },
+    {
+      "n": 3,
+      "benefit": {
+        "numerator": 9,
+        "denominator": 1,
+        "exact": "9"
+      },
+      "worker_cost": {
+        "numerator": 3,
+        "denominator": 1,
+        "exact": "3"
+      },
+      "congestion": {
+        "numerator": 3,
+        "denominator": 2,
+        "exact": "3/2"
+      },
+      "net": {
+        "numerator": 9,
+        "denominator": 2,
+        "exact": "9/2"
+      }
+    },
+    {
+      "n": 4,
+      "benefit": {
+        "numerator": 9,
+        "denominator": 1,
+        "exact": "9"
+      },
+      "worker_cost": {
+        "numerator": 4,
+        "denominator": 1,
+        "exact": "4"
+      },
+      "congestion": {
+        "numerator": 3,
+        "denominator": 1,
+        "exact": "3"
+      },
+      "net": {
+        "numerator": 2,
+        "denominator": 1,
+        "exact": "2"
+      }
+    },
+    {
+      "n": 5,
+      "benefit": {
+        "numerator": 9,
+        "denominator": 1,
+        "exact": "9"
+      },
+      "worker_cost": {
+        "numerator": 5,
+        "denominator": 1,
+        "exact": "5"
+      },
+      "congestion": {
+        "numerator": 5,
+        "denominator": 1,
+        "exact": "5"
+      },
+      "net": {
+        "numerator": -1,
+        "denominator": 1,
+        "exact": "-1"
+      }
+    },
+    {
+      "n": 6,
+      "benefit": {
+        "numerator": 9,
+        "denominator": 1,
+        "exact": "9"
+      },
+      "worker_cost": {
+        "numerator": 6,
+        "denominator": 1,
+        "exact": "6"
+      },
+      "congestion": {
+        "numerator": 15,
+        "denominator": 2,
+        "exact": "15/2"
+      },
+      "net": {
+        "numerator": -9,
+        "denominator": 2,
+        "exact": "-9/2"
+      }
+    }
+  ],
+  "population_correction": {
+    "earlier_incorrect_values_n5_n6": [
+      "1/2",
+      "-3/2"
+    ],
+    "correct_values_n5_n6": [
+      "-1",
+      "-9/2"
+    ]
+  },
+  "barter": {
+    "initial_allocation": [
+      "a",
+      "b",
+      "c"
+    ],
+    "initial_utilities": [
+      1,
+      1,
+      1
+    ],
+    "bilateral_swaps": [
+      {
+        "pair": [
+          "A",
+          "B"
+        ],
+        "allocation": [
+          "b",
+          "a",
+          "c"
+        ],
+        "utilities": [
+          0,
+          2,
+          1
+        ],
+        "individually_rational_for_both": false
+      },
+      {
+        "pair": [
+          "A",
+          "C"
+        ],
+        "allocation": [
+          "c",
+          "b",
+          "a"
+        ],
+        "utilities": [
+          2,
+          1,
+          0
+        ],
+        "individually_rational_for_both": false
+      },
+      {
+        "pair": [
+          "B",
+          "C"
+        ],
+        "allocation": [
+          "a",
+          "c",
+          "b"
+        ],
+        "utilities": [
+          1,
+          0,
+          2
+        ],
+        "individually_rational_for_both": false
+      }
+    ],
+    "all_six_allocations": [
+      {
+        "allocation": [
+          "a",
+          "b",
+          "c"
+        ],
+        "utilities": [
+          1,
+          1,
+          1
+        ],
+        "all_strictly_improve": false
+      },
+      {
+        "allocation": [
+          "a",
+          "c",
+          "b"
+        ],
+        "utilities": [
+          1,
+          0,
+          2
+        ],
+        "all_strictly_improve": false
+      },
+      {
+        "allocation": [
+          "b",
+          "a",
+          "c"
+        ],
+        "utilities": [
+          0,
+          2,
+          1
+        ],
+        "all_strictly_improve": false
+      },
+      {
+        "allocation": [
+          "b",
+          "c",
+          "a"
+        ],
+        "utilities": [
+          0,
+          0,
+          0
+        ],
+        "all_strictly_improve": false
+      },
+      {
+        "allocation": [
+          "c",
+          "a",
+          "b"
+        ],
+        "utilities": [
+          2,
+          2,
+          2
+        ],
+        "all_strictly_improve": true
+      },
+      {
+        "allocation": [
+          "c",
+          "b",
+          "a"
+        ],
+        "utilities": [
+          2,
+          1,
+          0
+        ],
+        "all_strictly_improve": false
+      }
+    ]
+  },
+  "shapley_clone": {
+    "game": "v(S)=1 iff S is nonempty; no replication cost in this toy game",
+    "original_orders": 2,
+    "clone_orders": 6,
+    "original_shares": {
+      "A": {
+        "numerator": 1,
+        "denominator": 2,
+        "exact": "1/2"
+      },
+      "B": {
+        "numerator": 1,
+        "denominator": 2,
+        "exact": "1/2"
+      }
+    },
+    "clone_shares": {
+      "A1": {
+        "numerator": 1,
+        "denominator": 3,
+        "exact": "1/3"
+      },
+      "A2": {
+        "numerator": 1,
+        "denominator": 3,
+        "exact": "1/3"
+      },
+      "B": {
+        "numerator": 1,
+        "denominator": 3,
+        "exact": "1/3"
+      }
+    },
+    "controller_original": {
+      "numerator": 1,
+      "denominator": 2,
+      "exact": "1/2"
+    },
+    "controller_after_clone": {
+      "numerator": 2,
+      "denominator": 3,
+      "exact": "2/3"
+    }
+  },
+  "one_week_savings": {
+    "executions": 40,
+    "saving_per_execution": 100,
+    "implementation_and_validation_cost": 300,
+    "net": {
+      "numerator": 3700,
+      "denominator": 1,
+      "exact": "3700"
+    }
+  },
+  "fallback": {
+    "event_probability": {
+      "numerator": 1,
+      "denominator": 20,
+      "exact": "1/20"
+    },
+    "avoided_loss": 10000,
+    "retention_cost": 40,
+    "net": {
+      "numerator": 460,
+      "denominator": 1,
+      "exact": "460"
+    }
+  },
+  "obsolescence": {
+    "formula": "-K+s*sum((delta*q)**t, t=1..H)",
+    "timing": "End-period receipt only after survival of that period; first failure absorbs.",
+    "H": 4,
+    "delta": {
+      "numerator": 9,
+      "denominator": 10,
+      "exact": "9/10"
+    },
+    "q": {
+      "numerator": 4,
+      "denominator": 5,
+      "exact": "4/5"
+    },
+    "s": {
+      "numerator": 100,
+      "denominator": 1,
+      "exact": "100"
+    },
+    "K": {
+      "numerator": 30,
+      "denominator": 1,
+      "exact": "30"
+    },
+    "expectation": {
+      "numerator": 2469354,
+      "denominator": 15625,
+      "exact": "2469354/15625"
+    },
+    "enumerated_sequences": [
+      {
+        "survival_trials": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "probability": {
+          "numerator": 1,
+          "denominator": 625,
+          "exact": "1/625"
+        },
+        "discounted_net": {
+          "numerator": -30,
+          "denominator": 1,
+          "exact": "-30"
+        }
+      },
+      {
+        "survival_trials": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "probability": {
+          "numerator": 4,
+          "denominator": 625,
+          "exact": "4/625"
+        },
+        "discounted_net": {
+          "numerator": -30,
+          "denominator": 1,
+          "exact": "-30"
+        }
+      },
+      {
+        "survival_trials": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "probability": {
+          "numerator": 4,
+          "denominator": 625,
+          "exact": "4/625"
+        },
+        "discounted_net": {
+          "numerator": -30,
+          "denominator": 1,
+          "exact": "-30"
+        }
+      },
+      {
+        "survival_trials": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "probability": {
+          "numerator": 16,
+          "denominator": 625,
+          "exact": "16/625"
+        },
+        "discounted_net": {
+          "numerator": -30,
+          "denominator": 1,
+          "exact": "-30"
+        }
+      },
+      {
+        "survival_trials": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "probability": {
+          "numerator": 4,
+          "denominator": 625,
+          "exact": "4/625"
+        },
+        "discounted_net": {
+          "numerator": -30,
+          "denominator": 1,
+          "exact": "-30"
+        }
+      },
+      {
+        "survival_trials": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "probability": {
+          "numerator": 16,
+          "denominator": 625,
+          "exact": "16/625"
+        },
+        "discounted_net": {
+          "numerator": -30,
+          "denominator": 1,
+          "exact": "-30"
+        }
+      },
+      {
+        "survival_trials": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "probability": {
+          "numerator": 16,
+          "denominator": 625,
+          "exact": "16/625"
+        },
+        "discounted_net": {
+          "numerator": -30,
+          "denominator": 1,
+          "exact": "-30"
+        }
+      },
+      {
+        "survival_trials": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "probability": {
+          "numerator": 64,
+          "denominator": 625,
+          "exact": "64/625"
+        },
+        "discounted_net": {
+          "numerator": -30,
+          "denominator": 1,
+          "exact": "-30"
+        }
+      },
+      {
+        "survival_trials": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "probability": {
+          "numerator": 4,
+          "denominator": 625,
+          "exact": "4/625"
+        },
+        "discounted_net": {
+          "numerator": 60,
+          "denominator": 1,
+          "exact": "60"
+        }
+      },
+      {
+        "survival_trials": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "probability": {
+          "numerator": 16,
+          "denominator": 625,
+          "exact": "16/625"
+        },
+        "discounted_net": {
+          "numerator": 60,
+          "denominator": 1,
+          "exact": "60"
+        }
+      },
+      {
+        "survival_trials": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "probability": {
+          "numerator": 16,
+          "denominator": 625,
+          "exact": "16/625"
+        },
+        "discounted_net": {
+          "numerator": 60,
+          "denominator": 1,
+          "exact": "60"
+        }
+      },
+      {
+        "survival_trials": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "probability": {
+          "numerator": 64,
+          "denominator": 625,
+          "exact": "64/625"
+        },
+        "discounted_net": {
+          "numerator": 60,
+          "denominator": 1,
+          "exact": "60"
+        }
+      },
+      {
+        "survival_trials": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "probability": {
+          "numerator": 16,
+          "denominator": 625,
+          "exact": "16/625"
+        },
+        "discounted_net": {
+          "numerator": 141,
+          "denominator": 1,
+          "exact": "141"
+        }
+      },
+      {
+        "survival_trials": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "probability": {
+          "numerator": 64,
+          "denominator": 625,
+          "exact": "64/625"
+        },
+        "discounted_net": {
+          "numerator": 141,
+          "denominator": 1,
+          "exact": "141"
+        }
+      },
+      {
+        "survival_trials": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "probability": {
+          "numerator": 64,
+          "denominator": 625,
+          "exact": "64/625"
+        },
+        "discounted_net": {
+          "numerator": 2139,
+          "denominator": 10,
+          "exact": "2139/10"
+        }
+      },
+      {
+        "survival_trials": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "probability": {
+          "numerator": 256,
+          "denominator": 625,
+          "exact": "256/625"
+        },
+        "discounted_net": {
+          "numerator": 27951,
+          "denominator": 100,
+          "exact": "27951/100"
+        }
+      }
+    ],
+    "probability_sum": {
+      "numerator": 1,
+      "denominator": 1,
+      "exact": "1"
+    }
+  },
+  "limits": [
+    "Finite specified inputs only; no empirical claims.",
+    "Original floating-point checks are reproduced, not rewritten; their specified inputs are independently checked exactly.",
+    "No all-horizons generalization of the unrestricted four-slot optimum.",
+    "No terminal viability or reserve condition is imposed in the archived finite-horizon model; its optimum is not a sustainable long-run certificate.",
+    "No implication that every cooperative allocation rule is susceptible to this exact clone example."
+  ]
+}

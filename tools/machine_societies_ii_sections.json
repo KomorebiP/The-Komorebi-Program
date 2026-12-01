@@ -1,0 +1,2431 @@
+{
+  "source_sha256": {
+    "monographs/machine-societies-ii/manuscript_v102/manuscript.tex": "94a0248ead0db05ca2df81e7fec56680d5a98c34f20b11e9ec7d340137d78d55",
+    "monographs/machine-societies-ii/manuscript_v102/layout.tex": "6b13b2f0a3ff53aad10ae6ca74f845706b7c7294124278ab4a4af0fbb9b29d14",
+    "monographs/machine-societies-ii/manuscript_v102/frontmatter/title.tex": "54a9e2a9f51f03415c458d2cffe23d19b54672c6bde8fd939bc2b01b21767bae",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/01_workers_production.tex": "e720170f27b8f0a72b54fc8d5ba9ba2d32797a344a7c26441bb6b35fbf92c57a",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/02_discovery_compensation.tex": "0e9be6dffae8b4a1f56808559768a4e40e133dfb69f8cb27fdc3597ca8608949",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/03_exchange_governance.tex": "822cd03e37e621c1dd2d0c837daf0e522a68ffdca94608c22069a79931f5ed0a",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/04_reproduction_synthesis.tex": "8613a98ab0c10bc67b7762059a44c8b7b96d710335097c8cc67fde65d18f9a84",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/07_integrated_economy.tex": "09380f0f5de0f8351ca67d3b54dd7329fac6fc46cebfda182a0481ead58fbc1b",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/09_uncertainty.tex": "84f85239273bd9aefa44a8994aa0abe7c56307bb3fff8c91729f662c939bdb29",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/11_sequential_discovery.tex": "467ff46eca119735afe5ac8d34a46b253a225cbf73bcef6ca6cffe63822cee0c",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/16_agency_exchange.tex": "6e529e7af110799726242d1d396094d33ec998af12e78cdaa0df5390d8a1a5e2",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/18_reproduction_time.tex": "39a1684e5b03455f7eded1dd5c6a1113128cd735924766749a04a307b03997de",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/20_adversarial.tex": "9625014fb346f078b57c0f91e3afb1110fab4d2f320909657dab092e332b5688",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/22_institutional_synthesis.tex": "11dfaf8ccb019a4ba50c3ebe348dee52e47ad6b2bc6c8163ee7c4eb0fedad51d",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/14_conclusion.tex": "5d3ec96c8b5e9c0278eb5b4868769c9dd518f35c841135293aa5172ab771b612",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/05_appendices.tex": "92a081e0628e2eb085783813668edb42ee202d6123f4888af65b91fe131f094e",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/06_continuation_case.tex": "f68ad226539ef6a609133c8edc4f3310c013bbcb78c24756b0f33c9f3827c3a4",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/08_integrated_proofs.tex": "1d4ea445c3cd266c1ab3083aa613228e049378dd3b89f509bde223fc7f8aca94",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/10_uncertainty_proofs.tex": "1e75a3dd6cbfb2916bd816d470da0e54d869f9bc8869b37fa064684622ce4cbc",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/12_sequential_proofs.tex": "e185be5fc42439469b9b155eeb0250da8719a48e3dfef9092776cdd6a24f66b9",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/13_policy_compatibility.tex": "02932344dcafe3b5c2a6aa7d530f3d3f527da27ea1c617aa75a890528c78cc43",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/15_sequential_evidence.tex": "042a89b600804643fa8baf22d1fdbd1b0426e89f503e9f05ec7877ed5f2ea390",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/17_agency_proofs.tex": "b15d1a39065f780e423825cc83ac40e8e18bb16a5d6e264ad1fb65c8b16c5c91",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/19_reproduction_time_proofs.tex": "b975eeabcc66ee0803e724fd0e57d77264266f55ffab05a6aa9a936ab45a6efb",
+    "monographs/machine-societies-ii/manuscript_v102/checks/reproduction_time_evidence.tex": "936c689afe6d039b0ef35970c8d504e14147013bb4a7603f288169c2aa147391",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/21_adversarial_proofs.tex": "deb4c56cfaac8a81072ba17862264386bda8670d4b4a2e669c2b9be3d442b2e4",
+    "monographs/machine-societies-ii/manuscript_v102/chapters/23_glossary_index.tex": "3e5b123cc5aabeac0f99da9b5c4f9f3ecc4d70f517a476b6c5eeb6ec4c23cdeb"
+  },
+  "chapters": [
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/manuscript.tex",
+      "start_line": 6,
+      "end_line": 55,
+      "title": "Abstract and scope",
+      "url": "read/monographs-machine-societies-ii/abstract.html",
+      "appendix": false,
+      "section_offset": 0,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/manuscript.tex",
+      "start_line": 56,
+      "end_line": 99,
+      "title": "Modeling commitments and open specifications",
+      "url": "read/monographs-machine-societies-ii/modeling.html",
+      "appendix": false,
+      "section_offset": 0,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/01_workers_production.tex",
+      "start_line": 1,
+      "end_line": 146,
+      "title": "1. The question a machine labor theory must answer",
+      "url": "read/monographs-machine-societies-ii/section-01.html",
+      "appendix": false,
+      "section_offset": 0,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/01_workers_production.tex",
+      "start_line": 147,
+      "end_line": 199,
+      "title": "2. Workers as task-capable episodes",
+      "url": "read/monographs-machine-societies-ii/section-02.html",
+      "appendix": false,
+      "section_offset": 1,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/01_workers_production.tex",
+      "start_line": 200,
+      "end_line": 262,
+      "title": "3. Labor events, inactivity, and refusal",
+      "url": "read/monographs-machine-societies-ii/section-03.html",
+      "appendix": false,
+      "section_offset": 2,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/01_workers_production.tex",
+      "start_line": 263,
+      "end_line": 321,
+      "title": "4. Effective control and knowledge of control",
+      "url": "read/monographs-machine-societies-ii/section-04.html",
+      "appendix": false,
+      "section_offset": 3,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/01_workers_production.tex",
+      "start_line": 322,
+      "end_line": 385,
+      "title": "5. The economic state and its typed ledgers",
+      "url": "read/monographs-machine-societies-ii/section-05.html",
+      "appendix": false,
+      "section_offset": 4,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/01_workers_production.tex",
+      "start_line": 386,
+      "end_line": 435,
+      "title": "6. Production possibilities and plural value",
+      "url": "read/monographs-machine-societies-ii/section-06.html",
+      "appendix": false,
+      "section_offset": 5,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/01_workers_production.tex",
+      "start_line": 436,
+      "end_line": 492,
+      "title": "7. From discovery to installed capability",
+      "url": "read/monographs-machine-societies-ii/section-07.html",
+      "appendix": false,
+      "section_offset": 6,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/01_workers_production.tex",
+      "start_line": 493,
+      "end_line": 541,
+      "title": "8. Complementarity, specialization, and necessary labor",
+      "url": "read/monographs-machine-societies-ii/section-08.html",
+      "appendix": false,
+      "section_offset": 7,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/02_discovery_compensation.tex",
+      "start_line": 1,
+      "end_line": 82,
+      "title": "9. Horizon value as a change in feasible policy",
+      "url": "read/monographs-machine-societies-ii/section-09.html",
+      "appendix": false,
+      "section_offset": 8,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/02_discovery_compensation.tex",
+      "start_line": 83,
+      "end_line": 166,
+      "title": "10. Rapid obsolescence, adoption delay, and permanent knowledge",
+      "url": "read/monographs-machine-societies-ii/section-10.html",
+      "appendix": false,
+      "section_offset": 9,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/02_discovery_compensation.tex",
+      "start_line": 167,
+      "end_line": 225,
+      "title": "11. Rediscovery, verification, and option value",
+      "url": "read/monographs-machine-societies-ii/section-11.html",
+      "appendix": false,
+      "section_offset": 10,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/02_discovery_compensation.tex",
+      "start_line": 226,
+      "end_line": 271,
+      "title": "12. Labor-saving discovery and the direction of progress",
+      "url": "read/monographs-machine-societies-ii/section-12.html",
+      "appendix": false,
+      "section_offset": 11,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/02_discovery_compensation.tex",
+      "start_line": 272,
+      "end_line": 340,
+      "title": "13. Credit, entitlement, payment, and succession",
+      "url": "read/monographs-machine-societies-ii/section-13.html",
+      "appendix": false,
+      "section_offset": 12,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/02_discovery_compensation.tex",
+      "start_line": 341,
+      "end_line": 393,
+      "title": "14. Perpetual benefits and the resources behind rewards",
+      "url": "read/monographs-machine-societies-ii/section-14.html",
+      "appendix": false,
+      "section_offset": 13,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/02_discovery_compensation.tex",
+      "start_line": 394,
+      "end_line": 451,
+      "title": "15. Collective contribution, shared surplus, and copied claimants",
+      "url": "read/monographs-machine-societies-ii/section-15.html",
+      "appendix": false,
+      "section_offset": 14,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/02_discovery_compensation.tex",
+      "start_line": 452,
+      "end_line": 506,
+      "title": "16. A design space for discovery rewards",
+      "url": "read/monographs-machine-societies-ii/section-16.html",
+      "appendix": false,
+      "section_offset": 15,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/03_exchange_governance.tex",
+      "start_line": 1,
+      "end_line": 53,
+      "title": "17. The objects machines can exchange",
+      "url": "read/monographs-machine-societies-ii/section-17.html",
+      "appendix": false,
+      "section_offset": 16,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/03_exchange_governance.tex",
+      "start_line": 54,
+      "end_line": 109,
+      "title": "18. Cyclic barter, clearing, and settlement",
+      "url": "read/monographs-machine-societies-ii/section-18.html",
+      "appendix": false,
+      "section_offset": 17,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/03_exchange_governance.tex",
+      "start_line": 110,
+      "end_line": 155,
+      "title": "19. Knowledge commons and exclusive resources",
+      "url": "read/monographs-machine-societies-ii/section-19.html",
+      "appendix": false,
+      "section_offset": 18,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/03_exchange_governance.tex",
+      "start_line": 156,
+      "end_line": 265,
+      "title": "20. Contracts, evidence, and the cost of trust",
+      "url": "read/monographs-machine-societies-ii/section-20.html",
+      "appendix": false,
+      "section_offset": 19,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/03_exchange_governance.tex",
+      "start_line": 266,
+      "end_line": 315,
+      "title": "21. Economic position as control over bottlenecks",
+      "url": "read/monographs-machine-societies-ii/section-21.html",
+      "appendix": false,
+      "section_offset": 20,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/03_exchange_governance.tex",
+      "start_line": 316,
+      "end_line": 367,
+      "title": "22. Sabotage, deception, and contamination across dependencies",
+      "url": "read/monographs-machine-societies-ii/section-22.html",
+      "appendix": false,
+      "section_offset": 21,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/03_exchange_governance.tex",
+      "start_line": 368,
+      "end_line": 420,
+      "title": "23. Human interests and environmental constraints at scale",
+      "url": "read/monographs-machine-societies-ii/section-23.html",
+      "appendix": false,
+      "section_offset": 22,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/03_exchange_governance.tex",
+      "start_line": 421,
+      "end_line": 463,
+      "title": "24. Institutions that can change their own valuation rules",
+      "url": "read/monographs-machine-societies-ii/section-24.html",
+      "appendix": false,
+      "section_offset": 23,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/04_reproduction_synthesis.tex",
+      "start_line": 1,
+      "end_line": 68,
+      "title": "25. Creating agents under shared resource constraints",
+      "url": "read/monographs-machine-societies-ii/section-25.html",
+      "appendix": false,
+      "section_offset": 24,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/04_reproduction_synthesis.tex",
+      "start_line": 69,
+      "end_line": 149,
+      "title": "26. Maintenance and the four-slot laboratory",
+      "url": "read/monographs-machine-societies-ii/section-26.html",
+      "appendix": false,
+      "section_offset": 25,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/04_reproduction_synthesis.tex",
+      "start_line": 150,
+      "end_line": 201,
+      "title": "27. Continuity, replacement, and authorized endings",
+      "url": "read/monographs-machine-societies-ii/section-27.html",
+      "appendix": false,
+      "section_offset": 26,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/04_reproduction_synthesis.tex",
+      "start_line": 202,
+      "end_line": 253,
+      "title": "28. When does a workforce become a society?",
+      "url": "read/monographs-machine-societies-ii/section-28.html",
+      "appendix": false,
+      "section_offset": 27,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/04_reproduction_synthesis.tex",
+      "start_line": 254,
+      "end_line": 301,
+      "title": "29. Observation, abstraction, and what a small model must preserve",
+      "url": "read/monographs-machine-societies-ii/section-29.html",
+      "appendix": false,
+      "section_offset": 28,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/04_reproduction_synthesis.tex",
+      "start_line": 302,
+      "end_line": 390,
+      "title": "30. Typed transfers, composition, and cycle defects",
+      "url": "read/monographs-machine-societies-ii/section-30.html",
+      "appendix": false,
+      "section_offset": 29,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/04_reproduction_synthesis.tex",
+      "start_line": 391,
+      "end_line": 474,
+      "title": "31. Experiments and the evidence standard",
+      "url": "read/monographs-machine-societies-ii/section-31.html",
+      "appendix": false,
+      "section_offset": 30,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/04_reproduction_synthesis.tex",
+      "start_line": 475,
+      "end_line": 508,
+      "title": "32. From the framework to a common resource model",
+      "url": "read/monographs-machine-societies-ii/section-32.html",
+      "appendix": false,
+      "section_offset": 31,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/07_integrated_economy.tex",
+      "start_line": 1,
+      "end_line": 66,
+      "title": "33. One capacity budget for production and compensation",
+      "url": "read/monographs-machine-societies-ii/section-33.html",
+      "appendix": false,
+      "section_offset": 32,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/07_integrated_economy.tex",
+      "start_line": 67,
+      "end_line": 126,
+      "title": "34. Three reward rules with explicit settlement",
+      "url": "read/monographs-machine-societies-ii/section-34.html",
+      "appendix": false,
+      "section_offset": 33,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/07_integrated_economy.tex",
+      "start_line": 127,
+      "end_line": 231,
+      "title": "35. The exact frontier and the timing of funded rewards",
+      "url": "read/monographs-machine-societies-ii/section-35.html",
+      "appendix": false,
+      "section_offset": 34,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/07_integrated_economy.tex",
+      "start_line": 232,
+      "end_line": 274,
+      "title": "36. Continuing claims can change the continuation set",
+      "url": "read/monographs-machine-societies-ii/section-36.html",
+      "appendix": false,
+      "section_offset": 35,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/07_integrated_economy.tex",
+      "start_line": 275,
+      "end_line": 324,
+      "title": "37. Copying, claim conservation, and future reproduction",
+      "url": "read/monographs-machine-societies-ii/section-37.html",
+      "appendix": false,
+      "section_offset": 36,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/07_integrated_economy.tex",
+      "start_line": 325,
+      "end_line": 364,
+      "title": "38. What the coupled model establishes",
+      "url": "read/monographs-machine-societies-ii/section-38.html",
+      "appendix": false,
+      "section_offset": 37,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/09_uncertainty.tex",
+      "start_line": 1,
+      "end_line": 51,
+      "title": "39. A result that must be learned before acting on it",
+      "url": "read/monographs-machine-societies-ii/section-39.html",
+      "appendix": false,
+      "section_offset": 38,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/09_uncertainty.tex",
+      "start_line": 52,
+      "end_line": 116,
+      "title": "40. Jointly attainable success and failure outcomes",
+      "url": "read/monographs-machine-societies-ii/section-40.html",
+      "appendix": false,
+      "section_offset": 39,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/09_uncertainty.tex",
+      "start_line": 117,
+      "end_line": 215,
+      "title": "41. Success probability changes the adoption threshold",
+      "url": "read/monographs-machine-societies-ii/section-41.html",
+      "appendix": false,
+      "section_offset": 40,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/09_uncertainty.tex",
+      "start_line": 216,
+      "end_line": 251,
+      "title": "42. Averages do not settle a branch's promise",
+      "url": "read/monographs-machine-societies-ii/section-42.html",
+      "appendix": false,
+      "section_offset": 41,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/11_sequential_discovery.tex",
+      "start_line": 1,
+      "end_line": 83,
+      "title": "43. Research after a failed attempt",
+      "url": "read/monographs-machine-societies-ii/section-43.html",
+      "appendix": false,
+      "section_offset": 42,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/11_sequential_discovery.tex",
+      "start_line": 84,
+      "end_line": 166,
+      "title": "44. Stopping, continuation options, and reward timing",
+      "url": "read/monographs-machine-societies-ii/section-44.html",
+      "appendix": false,
+      "section_offset": 43,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/11_sequential_discovery.tex",
+      "start_line": 167,
+      "end_line": 226,
+      "title": "45. When contingent plans can share one history",
+      "url": "read/monographs-machine-societies-ii/section-45.html",
+      "appendix": false,
+      "section_offset": 44,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/16_agency_exchange.tex",
+      "start_line": 1,
+      "end_line": 59,
+      "title": "46. Agreements, resources, and the authority to decline",
+      "url": "read/monographs-machine-societies-ii/section-46.html",
+      "appendix": false,
+      "section_offset": 45,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/16_agency_exchange.tex",
+      "start_line": 60,
+      "end_line": 115,
+      "title": "47. Outside options, bargaining, and concealed control",
+      "url": "read/monographs-machine-societies-ii/section-47.html",
+      "appendix": false,
+      "section_offset": 46,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/16_agency_exchange.tex",
+      "start_line": 116,
+      "end_line": 162,
+      "title": "48. When coordination can support an exchange institution",
+      "url": "read/monographs-machine-societies-ii/section-48.html",
+      "appendix": false,
+      "section_offset": 47,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/16_agency_exchange.tex",
+      "start_line": 163,
+      "end_line": 216,
+      "title": "49. Collective gains and coalition stability",
+      "url": "read/monographs-machine-societies-ii/section-49.html",
+      "appendix": false,
+      "section_offset": 48,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/18_reproduction_time.tex",
+      "start_line": 1,
+      "end_line": 86,
+      "title": "50. Productive reproduction under a shared resource ceiling",
+      "url": "read/monographs-machine-societies-ii/section-50.html",
+      "appendix": false,
+      "section_offset": 49,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/18_reproduction_time.tex",
+      "start_line": 87,
+      "end_line": 143,
+      "title": "51. Continuing discovery rewards and dated funding",
+      "url": "read/monographs-machine-societies-ii/section-51.html",
+      "appendix": false,
+      "section_offset": 50,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/18_reproduction_time.tex",
+      "start_line": 144,
+      "end_line": 196,
+      "title": "52. Cumulative attribution, successors, and claim boundaries",
+      "url": "read/monographs-machine-societies-ii/section-52.html",
+      "appendix": false,
+      "section_offset": 51,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/18_reproduction_time.tex",
+      "start_line": 197,
+      "end_line": 240,
+      "title": "53. Preserving future possibilities at a finite horizon",
+      "url": "read/monographs-machine-societies-ii/section-53.html",
+      "appendix": false,
+      "section_offset": 52,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/20_adversarial.tex",
+      "start_line": 1,
+      "end_line": 100,
+      "title": "54. Verification as a funded strategic institution",
+      "url": "read/monographs-machine-societies-ii/section-54.html",
+      "appendix": false,
+      "section_offset": 53,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/20_adversarial.tex",
+      "start_line": 101,
+      "end_line": 163,
+      "title": "55. Coupled audits under a hard resource limit",
+      "url": "read/monographs-machine-societies-ii/section-55.html",
+      "appendix": false,
+      "section_offset": 54,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/20_adversarial.tex",
+      "start_line": 164,
+      "end_line": 218,
+      "title": "56. Collusion, identities, and the limits of deterrence",
+      "url": "read/monographs-machine-societies-ii/section-56.html",
+      "appendix": false,
+      "section_offset": 55,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/20_adversarial.tex",
+      "start_line": 219,
+      "end_line": 280,
+      "title": "57. Containment and recovery require their own reserve",
+      "url": "read/monographs-machine-societies-ii/section-57.html",
+      "appendix": false,
+      "section_offset": 56,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/22_institutional_synthesis.tex",
+      "start_line": 1,
+      "end_line": 47,
+      "title": "58. Connecting the models without losing their assumptions",
+      "url": "read/monographs-machine-societies-ii/section-58.html",
+      "appendix": false,
+      "section_offset": 57,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/22_institutional_synthesis.tex",
+      "start_line": 48,
+      "end_line": 90,
+      "title": "59. Protected interests and institutional authority",
+      "url": "read/monographs-machine-societies-ii/section-59.html",
+      "appendix": false,
+      "section_offset": 58,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/14_conclusion.tex",
+      "start_line": 1,
+      "end_line": 55,
+      "title": "60. Conclusion: labor, claims, and continuing capability",
+      "url": "read/monographs-machine-societies-ii/section-60.html",
+      "appendix": false,
+      "section_offset": 59,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/05_appendices.tex",
+      "start_line": 1,
+      "end_line": 314,
+      "title": "A. Foundational mathematical results",
+      "url": "read/monographs-machine-societies-ii/appendix-a.html",
+      "appendix": true,
+      "section_offset": 0,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/05_appendices.tex",
+      "start_line": 315,
+      "end_line": 403,
+      "title": "B. Worked examples and computation record",
+      "url": "read/monographs-machine-societies-ii/appendix-b.html",
+      "appendix": true,
+      "section_offset": 1,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/05_appendices.tex",
+      "start_line": 404,
+      "end_line": 450,
+      "title": "C. Theorem docket and unresolved research obligations",
+      "url": "read/monographs-machine-societies-ii/appendix-c.html",
+      "appendix": true,
+      "section_offset": 2,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/05_appendices.tex",
+      "start_line": 451,
+      "end_line": 487,
+      "title": "D. Deferred institutional specifications",
+      "url": "read/monographs-machine-societies-ii/appendix-d.html",
+      "appendix": true,
+      "section_offset": 3,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/05_appendices.tex",
+      "start_line": 488,
+      "end_line": 516,
+      "title": "E. Continuity with the earlier outline",
+      "url": "read/monographs-machine-societies-ii/appendix-e.html",
+      "appendix": true,
+      "section_offset": 4,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/05_appendices.tex",
+      "start_line": 517,
+      "end_line": 752,
+      "title": "F. Notation and source record",
+      "url": "read/monographs-machine-societies-ii/appendix-f.html",
+      "appendix": true,
+      "section_offset": 5,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/06_continuation_case.tex",
+      "start_line": 1,
+      "end_line": 250,
+      "title": "G. A continuation requirement changes the production optimum",
+      "url": "read/monographs-machine-societies-ii/appendix-g.html",
+      "appendix": true,
+      "section_offset": 6,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/08_integrated_proofs.tex",
+      "start_line": 1,
+      "end_line": 422,
+      "title": "H. Exact results for the integrated capacity economy",
+      "url": "read/monographs-machine-societies-ii/appendix-h.html",
+      "appendix": true,
+      "section_offset": 7,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/10_uncertainty_proofs.tex",
+      "start_line": 1,
+      "end_line": 402,
+      "title": "I. Uncertain validation and feasible contingent policies",
+      "url": "read/monographs-machine-societies-ii/appendix-i.html",
+      "appendix": true,
+      "section_offset": 8,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/12_sequential_proofs.tex",
+      "start_line": 1,
+      "end_line": 485,
+      "title": "J. Sequential attempts, conditional opportunities, and stopping",
+      "url": "read/monographs-machine-societies-ii/appendix-j.html",
+      "appendix": true,
+      "section_offset": 9,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/13_policy_compatibility.tex",
+      "start_line": 1,
+      "end_line": 86,
+      "title": "J.6. Compatibility of branch maximizers",
+      "url": "read/monographs-machine-societies-ii/appendix-j-compatibility.html",
+      "appendix": true,
+      "section_offset": 10,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": false
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/15_sequential_evidence.tex",
+      "start_line": 1,
+      "end_line": 67,
+      "title": "J.7. Exact checks and reproducibility",
+      "url": "read/monographs-machine-societies-ii/appendix-j-evidence.html",
+      "appendix": true,
+      "section_offset": 10,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": false
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/17_agency_proofs.tex",
+      "start_line": 1,
+      "end_line": 280,
+      "title": "K. Agreements, control, and conditional institutional choice",
+      "url": "read/monographs-machine-societies-ii/appendix-k.html",
+      "appendix": true,
+      "section_offset": 10,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/19_reproduction_time_proofs.tex",
+      "start_line": 1,
+      "end_line": 265,
+      "title": "L. Productive reproduction and funded continuation",
+      "url": "read/monographs-machine-societies-ii/appendix-l.html",
+      "appendix": true,
+      "section_offset": 11,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/checks/reproduction_time_evidence.tex",
+      "start_line": 1,
+      "end_line": 58,
+      "title": "L.6. Exact checks and evidence limits",
+      "url": "read/monographs-machine-societies-ii/appendix-l-evidence.html",
+      "appendix": true,
+      "section_offset": 12,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": false
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/21_adversarial_proofs.tex",
+      "start_line": 1,
+      "end_line": 214,
+      "title": "M. Strategic verification, compatible audits, and recovery",
+      "url": "read/monographs-machine-societies-ii/appendix-m.html",
+      "appendix": true,
+      "section_offset": 12,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    },
+    {
+      "work": "monographs-machine-societies-ii",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/23_glossary_index.tex",
+      "start_line": 1,
+      "end_line": 130,
+      "title": "N. Glossary and result navigation",
+      "url": "read/monographs-machine-societies-ii/appendix-n.html",
+      "appendix": true,
+      "section_offset": 13,
+      "figure_roots": [
+        ""
+      ],
+      "section_heading": true
+    }
+  ],
+  "groups": [
+    {
+      "start": "read/monographs-machine-societies-ii/abstract.html",
+      "title": "Front matter"
+    },
+    {
+      "start": "read/monographs-machine-societies-ii/section-01.html",
+      "title": "Part I. Workers, actions, and control"
+    },
+    {
+      "start": "read/monographs-machine-societies-ii/section-05.html",
+      "title": "Part II. Production and actionable capability"
+    },
+    {
+      "start": "read/monographs-machine-societies-ii/section-09.html",
+      "title": "Part III. Discovery, time, and future possibilities"
+    },
+    {
+      "start": "read/monographs-machine-societies-ii/section-13.html",
+      "title": "Part IV. Compensation, claims, and collective authorship"
+    },
+    {
+      "start": "read/monographs-machine-societies-ii/section-17.html",
+      "title": "Part V. Barter, commons, and enforceable exchange"
+    },
+    {
+      "start": "read/monographs-machine-societies-ii/section-21.html",
+      "title": "Part VI. Power, adversaries, and protected interests"
+    },
+    {
+      "start": "read/monographs-machine-societies-ii/section-25.html",
+      "title": "Part VII. Reproduction, maintenance, and societal continuity"
+    },
+    {
+      "start": "read/monographs-machine-societies-ii/section-29.html",
+      "title": "Part VIII. Representation, transfer, and model comparison"
+    },
+    {
+      "start": "read/monographs-machine-societies-ii/section-33.html",
+      "title": "Part IX. A coupled economy of work, claims, and continuation"
+    },
+    {
+      "start": "read/monographs-machine-societies-ii/section-39.html",
+      "title": "Part X. Validation risk and contingent rewards"
+    },
+    {
+      "start": "read/monographs-machine-societies-ii/section-43.html",
+      "title": "Part XI. Sequential discovery and compatible plans"
+    },
+    {
+      "start": "read/monographs-machine-societies-ii/section-46.html",
+      "title": "Part XII. Agency, bargaining, and institutional choice"
+    },
+    {
+      "start": "read/monographs-machine-societies-ii/section-50.html",
+      "title": "Part XIII. Productive reproduction and the future"
+    },
+    {
+      "start": "read/monographs-machine-societies-ii/section-54.html",
+      "title": "Part XIV. Verification, collusion, and recovery"
+    },
+    {
+      "start": "read/monographs-machine-societies-ii/section-58.html",
+      "title": "Part XV. Institutional synthesis"
+    },
+    {
+      "start": "read/monographs-machine-societies-ii/appendix-a.html",
+      "title": "Appendices and evidence"
+    }
+  ],
+  "labels": {
+    "sec:question": [
+      "1",
+      "1"
+    ],
+    "sec:worker": [
+      "2",
+      "3"
+    ],
+    "sec:events": [
+      "3",
+      "4"
+    ],
+    "sec:control": [
+      "4",
+      "5"
+    ],
+    "sec:state": [
+      "5",
+      "7"
+    ],
+    "sec:frontier": [
+      "6",
+      "8"
+    ],
+    "sec:pipeline": [
+      "7",
+      "9"
+    ],
+    "prop:pipeline-budget": [
+      "7.1",
+      "9"
+    ],
+    "sec:coalitions": [
+      "8",
+      "9"
+    ],
+    "sec:horizon": [
+      "9",
+      "11"
+    ],
+    "sec:obsolescence": [
+      "10",
+      "12"
+    ],
+    "prop:adoption-window": [
+      "10.1",
+      "12"
+    ],
+    "eq:adoption-window": [
+      "20",
+      "13"
+    ],
+    "sec:options": [
+      "11",
+      "13"
+    ],
+    "sec:automation": [
+      "12",
+      "14"
+    ],
+    "sec:claims": [
+      "13",
+      "16"
+    ],
+    "sec:perpetuity": [
+      "14",
+      "17"
+    ],
+    "sec:clones": [
+      "15",
+      "18"
+    ],
+    "sec:rewardmenu": [
+      "16",
+      "19"
+    ],
+    "sec:exchange": [
+      "17",
+      "21"
+    ],
+    "sec:barter": [
+      "18",
+      "22"
+    ],
+    "sec:commons": [
+      "19",
+      "23"
+    ],
+    "sec:contracts": [
+      "20",
+      "24"
+    ],
+    "prop:collateral": [
+      "20.1",
+      "24"
+    ],
+    "sec:power": [
+      "21",
+      "26"
+    ],
+    "sec:adversaries": [
+      "22",
+      "27"
+    ],
+    "sec:welfare": [
+      "23",
+      "28"
+    ],
+    "sec:reflexivity": [
+      "24",
+      "29"
+    ],
+    "sec:replication": [
+      "25",
+      "30"
+    ],
+    "sec:maintenance": [
+      "26",
+      "31"
+    ],
+    "sec:continuation": [
+      "27",
+      "32"
+    ],
+    "sec:society": [
+      "28",
+      "33"
+    ],
+    "sec:abstraction": [
+      "29",
+      "35"
+    ],
+    "sec:transfers": [
+      "30",
+      "36"
+    ],
+    "prop:claim-transfer": [
+      "30.1",
+      "36"
+    ],
+    "sec:experiments": [
+      "31",
+      "37"
+    ],
+    "sec:programme": [
+      "32",
+      "39"
+    ],
+    "sec:coupledmodel": [
+      "33",
+      "40"
+    ],
+    "eq:integratedbudget": [
+      "72",
+      "40"
+    ],
+    "eq:integratedupdate": [
+      "73",
+      "40"
+    ],
+    "sec:coupledclaims": [
+      "34",
+      "41"
+    ],
+    "sec:coupledfrontier": [
+      "35",
+      "42"
+    ],
+    "eq:integratedfrontier": [
+      "78",
+      "42"
+    ],
+    "eq:cappedfrontier": [
+      "81",
+      "43"
+    ],
+    "sec:coupledcontinuation": [
+      "36",
+      "43"
+    ],
+    "fig:integratedfrontiers": [
+      "1",
+      "44"
+    ],
+    "sec:coupledcopy": [
+      "37",
+      "45"
+    ],
+    "sec:coupledinterpretation": [
+      "38",
+      "46"
+    ],
+    "sec:riskmodel": [
+      "39",
+      "47"
+    ],
+    "sec:riskfrontier": [
+      "40",
+      "48"
+    ],
+    "eq:risk-main-bounty-rectangle": [
+      "86",
+      "48"
+    ],
+    "eq:risk-main-cap-rectangle": [
+      "87",
+      "48"
+    ],
+    "eq:risk-main-outcome-image": [
+      "89",
+      "48"
+    ],
+    "sec:riskadoption": [
+      "41",
+      "49"
+    ],
+    "eq:risk-main-expected-max": [
+      "90",
+      "49"
+    ],
+    "eq:risk-main-timing-advantage": [
+      "91",
+      "49"
+    ],
+    "eq:risk-main-optional-max": [
+      "92",
+      "49"
+    ],
+    "eq:risk-main-adoption-gain": [
+      "93",
+      "49"
+    ],
+    "eq:risk-main-prob-threshold": [
+      "94",
+      "49"
+    ],
+    "fig:uncertaintyfrontiers": [
+      "2",
+      "50"
+    ],
+    "sec:riskfunding": [
+      "42",
+      "50"
+    ],
+    "sec:sequentialmodel": [
+      "43",
+      "52"
+    ],
+    "eq:seq-main-expected": [
+      "98",
+      "53"
+    ],
+    "sec:sequentialchoice": [
+      "44",
+      "53"
+    ],
+    "eq:seq-main-increment": [
+      "100",
+      "53"
+    ],
+    "fig:sequentialoptions": [
+      "3",
+      "54"
+    ],
+    "sec:compatibleplans": [
+      "45",
+      "55"
+    ],
+    "sec:agency-agreements": [
+      "46",
+      "56"
+    ],
+    "eq:agency-transfer": [
+      "104",
+      "56"
+    ],
+    "sec:agency-power": [
+      "47",
+      "57"
+    ],
+    "eq:agency-bargain": [
+      "107",
+      "57"
+    ],
+    "eq:agency-acceptance": [
+      "108",
+      "57"
+    ],
+    "sec:agency-institutions": [
+      "48",
+      "58"
+    ],
+    "eq:agency-clearing": [
+      "109",
+      "58"
+    ],
+    "sec:agency-coalitions": [
+      "49",
+      "58"
+    ],
+    "eq:agency-core": [
+      "111",
+      "58"
+    ],
+    "sec:rep-productive": [
+      "50",
+      "60"
+    ],
+    "eq:rep-main-output": [
+      "113",
+      "60"
+    ],
+    "fig:productive-reproduction": [
+      "4",
+      "61"
+    ],
+    "eq:rep-main-gain": [
+      "114",
+      "62"
+    ],
+    "sec:tail-rewards": [
+      "51",
+      "62"
+    ],
+    "eq:tail-flow": [
+      "115",
+      "62"
+    ],
+    "eq:tail-main-balance": [
+      "116",
+      "62"
+    ],
+    "sec:tail-attribution": [
+      "52",
+      "63"
+    ],
+    "eq:tail-main-shares": [
+      "117",
+      "63"
+    ],
+    "sec:tail-options": [
+      "53",
+      "64"
+    ],
+    "eq:tail-main-objective": [
+      "118",
+      "64"
+    ],
+    "sec:adv-institution": [
+      "54",
+      "65"
+    ],
+    "eq:adv-honest": [
+      "119",
+      "65"
+    ],
+    "eq:adv-false": [
+      "120",
+      "65"
+    ],
+    "eq:adv-buyer": [
+      "121",
+      "65"
+    ],
+    "eq:adv-audit-lower": [
+      "122",
+      "66"
+    ],
+    "eq:adv-audit-upper": [
+      "123",
+      "66"
+    ],
+    "sec:adv-shared-audits": [
+      "55",
+      "66"
+    ],
+    "eq:adv-slots": [
+      "124",
+      "66"
+    ],
+    "eq:adv-marginal-polytope": [
+      "125",
+      "66"
+    ],
+    "eq:adv-joint-test": [
+      "126",
+      "67"
+    ],
+    "ex:adv-coupling": [
+      "55.1",
+      "67"
+    ],
+    "sec:adv-coalitions": [
+      "56",
+      "67"
+    ],
+    "eq:adv-slack": [
+      "127",
+      "67"
+    ],
+    "eq:adv-coalition-gain": [
+      "128",
+      "67"
+    ],
+    "eq:adv-coalition-condition": [
+      "129",
+      "67"
+    ],
+    "sec:adv-recovery": [
+      "57",
+      "68"
+    ],
+    "eq:adv-reserve-law": [
+      "130",
+      "68"
+    ],
+    "eq:adv-reserve-threshold": [
+      "131",
+      "68"
+    ],
+    "sec:edition-synthesis": [
+      "58",
+      "70"
+    ],
+    "sec:edition-protection": [
+      "59",
+      "71"
+    ],
+    "sec:conclusion": [
+      "60",
+      "72"
+    ],
+    "app:proofs": [
+      "A",
+      "73"
+    ],
+    "nav:foundation-1": [
+      "A.1",
+      "73"
+    ],
+    "nav:foundation-2": [
+      "A.2",
+      "73"
+    ],
+    "nav:foundation-3": [
+      "A.3",
+      "74"
+    ],
+    "nav:foundation-4": [
+      "A.4",
+      "74"
+    ],
+    "nav:foundation-5": [
+      "A.5",
+      "74"
+    ],
+    "nav:foundation-6": [
+      "A.6",
+      "75"
+    ],
+    "nav:foundation-7": [
+      "A.7",
+      "75"
+    ],
+    "nav:foundation-8": [
+      "A.8",
+      "76"
+    ],
+    "nav:foundation-9": [
+      "A.9",
+      "76"
+    ],
+    "nav:foundation-10": [
+      "A.10",
+      "76"
+    ],
+    "nav:foundation-11": [
+      "A.11",
+      "77"
+    ],
+    "nav:foundation-12": [
+      "A.12",
+      "77"
+    ],
+    "app:computation": [
+      "B",
+      "78"
+    ],
+    "app:docket": [
+      "C",
+      "79"
+    ],
+    "app:questions": [
+      "D",
+      "81"
+    ],
+    "app:crosswalk": [
+      "E",
+      "82"
+    ],
+    "app:sources": [
+      "F",
+      "84"
+    ],
+    "app:terminal_case": [
+      "G",
+      "88"
+    ],
+    "eq:case-budget": [
+      "134",
+      "88"
+    ],
+    "eq:case-update": [
+      "135",
+      "88"
+    ],
+    "prop:servicekernel": [
+      "G.1",
+      "89"
+    ],
+    "eq:capacity-potential": [
+      "136",
+      "89"
+    ],
+    "prop:terminalthroughput": [
+      "G.2",
+      "90"
+    ],
+    "prop:mandatoryterminal": [
+      "G.3",
+      "91"
+    ],
+    "prop:terminaldiscount": [
+      "G.4",
+      "91"
+    ],
+    "app:integratedcase": [
+      "H",
+      "92"
+    ],
+    "eq:integrated-budget-proof": [
+      "137",
+      "92"
+    ],
+    "eq:integrated-transition-proof": [
+      "138",
+      "92"
+    ],
+    "eq:integrated-potential-u": [
+      "140",
+      "93"
+    ],
+    "eq:integrated-potential-v": [
+      "141",
+      "93"
+    ],
+    "prop:integrated-frontier": [
+      "H.1",
+      "94"
+    ],
+    "eq:integrated-frontier": [
+      "142",
+      "94"
+    ],
+    "eq:integrated-bounty-max": [
+      "143",
+      "94"
+    ],
+    "prop:integrated-capped": [
+      "H.2",
+      "95"
+    ],
+    "eq:integrated-capped": [
+      "145",
+      "95"
+    ],
+    "prop:integrated-unit-royalty": [
+      "H.3",
+      "95"
+    ],
+    "prop:integrated-mandate": [
+      "H.4",
+      "96"
+    ],
+    "prop:integrated-kernel": [
+      "H.5",
+      "96"
+    ],
+    "prop:integrated-copy": [
+      "H.6",
+      "97"
+    ],
+    "prop:integrated-future-copy": [
+      "H.7",
+      "98"
+    ],
+    "app:uncertainty": [
+      "I",
+      "99"
+    ],
+    "eq:risk-budget": [
+      "150",
+      "99"
+    ],
+    "eq:risk-expectations": [
+      "151",
+      "99"
+    ],
+    "prop:risk-failure": [
+      "I.1",
+      "100"
+    ],
+    "eq:risk-failure-bound": [
+      "152",
+      "100"
+    ],
+    "eq:risk-cap-potential": [
+      "157",
+      "101"
+    ],
+    "prop:risk-rectangle": [
+      "I.2",
+      "101"
+    ],
+    "eq:risk-bounty-rectangle": [
+      "158",
+      "101"
+    ],
+    "eq:risk-cap-rectangle": [
+      "159",
+      "101"
+    ],
+    "eq:risk-weighted-set": [
+      "160",
+      "101"
+    ],
+    "eq:risk-committed-max": [
+      "161",
+      "102"
+    ],
+    "prop:risk-expected": [
+      "I.3",
+      "102"
+    ],
+    "eq:risk-optional-max": [
+      "162",
+      "102"
+    ],
+    "eq:risk-bounty-gain": [
+      "163",
+      "102"
+    ],
+    "eq:risk-cap-gain": [
+      "164",
+      "102"
+    ],
+    "eq:risk-timing-gap": [
+      "168",
+      "103"
+    ],
+    "ex:risk-meanbudget": [
+      "I.1",
+      "103"
+    ],
+    "app:sequential": [
+      "J",
+      "105"
+    ],
+    "eq:seq-budget": [
+      "171",
+      "105"
+    ],
+    "eq:seq-probabilities": [
+      "172",
+      "105"
+    ],
+    "eq:seq-potentials": [
+      "173",
+      "106"
+    ],
+    "eq:seq-bounty-certificates": [
+      "175",
+      "106"
+    ],
+    "eq:seq-cap-certificate": [
+      "176",
+      "106"
+    ],
+    "eq:seq-old-certificate": [
+      "177",
+      "107"
+    ],
+    "eq:seq-branch-maxima": [
+      "179",
+      "107"
+    ],
+    "eq:seq-intervals": [
+      "180",
+      "107"
+    ],
+    "prop:seq-branches": [
+      "J.1",
+      "107"
+    ],
+    "eq:seq-bounty-branch": [
+      "181",
+      "107"
+    ],
+    "eq:seq-cap-branch": [
+      "182",
+      "107"
+    ],
+    "prop:seq-product": [
+      "J.2",
+      "108"
+    ],
+    "eq:seq-product": [
+      "183",
+      "108"
+    ],
+    "eq:seq-committed-max": [
+      "184",
+      "108"
+    ],
+    "eq:seq-other-outcomes": [
+      "185",
+      "108"
+    ],
+    "eq:seq-feasible-prefixes": [
+      "186",
+      "109"
+    ],
+    "prop:seq-optional": [
+      "J.3",
+      "109"
+    ],
+    "eq:seq-optional": [
+      "187",
+      "109"
+    ],
+    "eq:seq-success-advantage": [
+      "188",
+      "109"
+    ],
+    "eq:seq-increment": [
+      "189",
+      "110"
+    ],
+    "prop:seq-nonincreasing": [
+      "J.4",
+      "110"
+    ],
+    "eq:seq-nonincreasing-adoption": [
+      "190",
+      "110"
+    ],
+    "ex:seq-option-rescue": [
+      "J.1",
+      "110"
+    ],
+    "eq:seq-timing-gap": [
+      "192",
+      "111"
+    ],
+    "sec:compatibilityproof": [
+      "J.8",
+      "111"
+    ],
+    "eq:compatible-maximizers": [
+      "193",
+      "112"
+    ],
+    "eq:compatible-upper": [
+      "194",
+      "112"
+    ],
+    "eq:compatible-gap": [
+      "195",
+      "112"
+    ],
+    "prop:compatible-maximizers": [
+      "J.5",
+      "112"
+    ],
+    "eq:compatible-intersection": [
+      "196",
+      "112"
+    ],
+    "ex:incompatible-specialization": [
+      "J.2",
+      "112"
+    ],
+    "app:agency": [
+      "K",
+      "114"
+    ],
+    "prop:agency-liquidity": [
+      "K.1",
+      "114"
+    ],
+    "eq:agency-liquidity-constraints": [
+      "200",
+      "114"
+    ],
+    "prop:agency-bargaining": [
+      "K.2",
+      "115"
+    ],
+    "eq:agency-bargain-proof": [
+      "202",
+      "115"
+    ],
+    "prop:agency-awareness": [
+      "K.3",
+      "116"
+    ],
+    "prop:agency-cycle": [
+      "K.4",
+      "117"
+    ],
+    "eq:agency-cycle-proof": [
+      "206",
+      "117"
+    ],
+    "prop:agency-core": [
+      "K.5",
+      "118"
+    ],
+    "eq:agency-core-proof": [
+      "208",
+      "118"
+    ],
+    "app:reproduction-time": [
+      "L",
+      "118"
+    ],
+    "eq:rep-upkeep": [
+      "210",
+      "118"
+    ],
+    "eq:rep-output": [
+      "211",
+      "118"
+    ],
+    "prop:rep-population": [
+      "L.1",
+      "119"
+    ],
+    "prop:rep-copy": [
+      "L.2",
+      "119"
+    ],
+    "eq:rep-copy-gain": [
+      "212",
+      "119"
+    ],
+    "eq:rep-copy-threshold": [
+      "213",
+      "119"
+    ],
+    "prop:tail-funding": [
+      "L.3",
+      "120"
+    ],
+    "eq:tail-prefix-funding": [
+      "214",
+      "120"
+    ],
+    "eq:tail-class-allocation": [
+      "215",
+      "120"
+    ],
+    "prop:tail-attribution": [
+      "L.4",
+      "121"
+    ],
+    "eq:tail-value": [
+      "216",
+      "121"
+    ],
+    "prop:tail-terminal": [
+      "L.5",
+      "122"
+    ],
+    "eq:tail-bellman": [
+      "218",
+      "122"
+    ],
+    "eq:tail-value-error": [
+      "219",
+      "122"
+    ],
+    "eq:tail-policy-loss": [
+      "220",
+      "122"
+    ],
+    "app:adversarial": [
+      "M",
+      "123"
+    ],
+    "prop:adv-interval": [
+      "M.1",
+      "124"
+    ],
+    "eq:adv-interval-conditions": [
+      "221",
+      "124"
+    ],
+    "prop:adv-coupled": [
+      "M.2",
+      "124"
+    ],
+    "prop:adv-coalitions": [
+      "M.3",
+      "125"
+    ],
+    "prop:adv-reserve": [
+      "M.4",
+      "126"
+    ],
+    "app:glossary": [
+      "N",
+      "127"
+    ]
+  },
+  "propositions": [
+    {
+      "number": "7.1",
+      "label": "prop:pipeline-budget",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/01_workers_production.tex",
+      "line": 455
+    },
+    {
+      "number": "10.1",
+      "label": "prop:adoption-window",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/02_discovery_compensation.tex",
+      "line": 106
+    },
+    {
+      "number": "20.1",
+      "label": "prop:collateral",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/03_exchange_governance.tex",
+      "line": 205
+    },
+    {
+      "number": "30.1",
+      "label": "prop:claim-transfer",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/04_reproduction_synthesis.tex",
+      "line": 322
+    },
+    {
+      "number": "A.1",
+      "label": "nav:foundation-1",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/05_appendices.tex",
+      "line": 12
+    },
+    {
+      "number": "A.2",
+      "label": "nav:foundation-2",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/05_appendices.tex",
+      "line": 34
+    },
+    {
+      "number": "A.3",
+      "label": "nav:foundation-3",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/05_appendices.tex",
+      "line": 60
+    },
+    {
+      "number": "A.4",
+      "label": "nav:foundation-4",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/05_appendices.tex",
+      "line": 79
+    },
+    {
+      "number": "A.5",
+      "label": "nav:foundation-5",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/05_appendices.tex",
+      "line": 100
+    },
+    {
+      "number": "A.6",
+      "label": "nav:foundation-6",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/05_appendices.tex",
+      "line": 129
+    },
+    {
+      "number": "A.7",
+      "label": "nav:foundation-7",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/05_appendices.tex",
+      "line": 160
+    },
+    {
+      "number": "A.8",
+      "label": "nav:foundation-8",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/05_appendices.tex",
+      "line": 190
+    },
+    {
+      "number": "A.9",
+      "label": "nav:foundation-9",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/05_appendices.tex",
+      "line": 218
+    },
+    {
+      "number": "A.10",
+      "label": "nav:foundation-10",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/05_appendices.tex",
+      "line": 239
+    },
+    {
+      "number": "A.11",
+      "label": "nav:foundation-11",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/05_appendices.tex",
+      "line": 271
+    },
+    {
+      "number": "A.12",
+      "label": "nav:foundation-12",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/05_appendices.tex",
+      "line": 296
+    },
+    {
+      "number": "G.1",
+      "label": "prop:servicekernel",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/06_continuation_case.tex",
+      "line": 36
+    },
+    {
+      "number": "G.2",
+      "label": "prop:terminalthroughput",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/06_continuation_case.tex",
+      "line": 107
+    },
+    {
+      "number": "G.3",
+      "label": "prop:mandatoryterminal",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/06_continuation_case.tex",
+      "line": 162
+    },
+    {
+      "number": "G.4",
+      "label": "prop:terminaldiscount",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/06_continuation_case.tex",
+      "line": 188
+    },
+    {
+      "number": "H.1",
+      "label": "prop:integrated-frontier",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/08_integrated_proofs.tex",
+      "line": 92
+    },
+    {
+      "number": "H.2",
+      "label": "prop:integrated-capped",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/08_integrated_proofs.tex",
+      "line": 173
+    },
+    {
+      "number": "H.3",
+      "label": "prop:integrated-unit-royalty",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/08_integrated_proofs.tex",
+      "line": 217
+    },
+    {
+      "number": "H.4",
+      "label": "prop:integrated-mandate",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/08_integrated_proofs.tex",
+      "line": 251
+    },
+    {
+      "number": "H.5",
+      "label": "prop:integrated-kernel",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/08_integrated_proofs.tex",
+      "line": 281
+    },
+    {
+      "number": "H.6",
+      "label": "prop:integrated-copy",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/08_integrated_proofs.tex",
+      "line": 322
+    },
+    {
+      "number": "H.7",
+      "label": "prop:integrated-future-copy",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/08_integrated_proofs.tex",
+      "line": 357
+    },
+    {
+      "number": "I.1",
+      "label": "prop:risk-failure",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/10_uncertainty_proofs.tex",
+      "line": 74
+    },
+    {
+      "number": "I.2",
+      "label": "prop:risk-rectangle",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/10_uncertainty_proofs.tex",
+      "line": 154
+    },
+    {
+      "number": "I.3",
+      "label": "prop:risk-expected",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/10_uncertainty_proofs.tex",
+      "line": 221
+    },
+    {
+      "number": "J.1",
+      "label": "prop:seq-branches",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/12_sequential_proofs.tex",
+      "line": 178
+    },
+    {
+      "number": "J.2",
+      "label": "prop:seq-product",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/12_sequential_proofs.tex",
+      "line": 239
+    },
+    {
+      "number": "J.3",
+      "label": "prop:seq-optional",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/12_sequential_proofs.tex",
+      "line": 312
+    },
+    {
+      "number": "J.4",
+      "label": "prop:seq-nonincreasing",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/12_sequential_proofs.tex",
+      "line": 394
+    },
+    {
+      "number": "J.5",
+      "label": "prop:compatible-maximizers",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/13_policy_compatibility.tex",
+      "line": 31
+    },
+    {
+      "number": "K.1",
+      "label": "prop:agency-liquidity",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/17_agency_proofs.tex",
+      "line": 30
+    },
+    {
+      "number": "K.2",
+      "label": "prop:agency-bargaining",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/17_agency_proofs.tex",
+      "line": 68
+    },
+    {
+      "number": "K.3",
+      "label": "prop:agency-awareness",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/17_agency_proofs.tex",
+      "line": 125
+    },
+    {
+      "number": "K.4",
+      "label": "prop:agency-cycle",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/17_agency_proofs.tex",
+      "line": 186
+    },
+    {
+      "number": "K.5",
+      "label": "prop:agency-core",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/17_agency_proofs.tex",
+      "line": 244
+    },
+    {
+      "number": "L.1",
+      "label": "prop:rep-population",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/19_reproduction_time_proofs.tex",
+      "line": 27
+    },
+    {
+      "number": "L.2",
+      "label": "prop:rep-copy",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/19_reproduction_time_proofs.tex",
+      "line": 66
+    },
+    {
+      "number": "L.3",
+      "label": "prop:tail-funding",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/19_reproduction_time_proofs.tex",
+      "line": 116
+    },
+    {
+      "number": "L.4",
+      "label": "prop:tail-attribution",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/19_reproduction_time_proofs.tex",
+      "line": 159
+    },
+    {
+      "number": "L.5",
+      "label": "prop:tail-terminal",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/19_reproduction_time_proofs.tex",
+      "line": 217
+    },
+    {
+      "number": "M.1",
+      "label": "prop:adv-interval",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/21_adversarial_proofs.tex",
+      "line": 15
+    },
+    {
+      "number": "M.2",
+      "label": "prop:adv-coupled",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/21_adversarial_proofs.tex",
+      "line": 59
+    },
+    {
+      "number": "M.3",
+      "label": "prop:adv-coalitions",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/21_adversarial_proofs.tex",
+      "line": 124
+    },
+    {
+      "number": "M.4",
+      "label": "prop:adv-reserve",
+      "source": "monographs/machine-societies-ii/manuscript_v102/chapters/21_adversarial_proofs.tex",
+      "line": 176
+    }
+  ]
+}

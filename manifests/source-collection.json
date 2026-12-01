@@ -217,6 +217,9 @@
       "physics-energy-backreaction",
       "physics-origin-locking",
       "realization-calculus-twin-edition"
+    ],
+    "machine-societies-ii-1.0.2": [
+      "monographs-machine-societies-ii"
     ]
   },
   "components": [
@@ -268,7 +271,12 @@
       "notes": [],
       "expected": {
         "file_count": 2172,
-        "tree_sha256": "bb7d838cbefb6a6185fb6cdf8a57924670a9786c0bd79cdb9b888fb833ff9530"
+        "tree_sha256": "7cfbda0c6f5be6f011e3afc31c3b75a15df506220cb1291df3fbbdcc27a1ec35"
+      },
+      "public_edition": {
+        "original_tree_sha256": "bb7d838cbefb6a6185fb6cdf8a57924670a9786c0bd79cdb9b888fb833ff9530",
+        "edited_files": 5,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
       }
     },
     {
@@ -285,7 +293,12 @@
       "notes": [],
       "expected": {
         "file_count": 1242,
-        "tree_sha256": "411fec55ce6e14231fecfb599b922d35502f0206cda573035dac7a8ba37eedd8"
+        "tree_sha256": "0f5e46cd4beec04ba17a240dce6fc89124737d9e0a399cef7e4849bff65f4854"
+      },
+      "public_edition": {
+        "original_tree_sha256": "411fec55ce6e14231fecfb599b922d35502f0206cda573035dac7a8ba37eedd8",
+        "edited_files": 6,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
       }
     },
     {
@@ -302,7 +315,12 @@
       "notes": [],
       "expected": {
         "file_count": 1523,
-        "tree_sha256": "d3b0b448da7744fe58786be657065e5468fa6c05f4d2e14e20bf7dad3e6b44a6"
+        "tree_sha256": "abb2f5801c10b96b7020f9d6d4549d6b8bd3e505bdfddaccf20b22332961ad95"
+      },
+      "public_edition": {
+        "original_tree_sha256": "d3b0b448da7744fe58786be657065e5468fa6c05f4d2e14e20bf7dad3e6b44a6",
+        "edited_files": 6,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
       }
     },
     {
@@ -319,7 +337,12 @@
       "notes": [],
       "expected": {
         "file_count": 2146,
-        "tree_sha256": "bcb3cbadeced547e83cdd3849f3c0ced8fc502699f85ffab7b773f18ca2fc08c"
+        "tree_sha256": "76ed619dff675f86239e341643d3ab1c8d823bdc06da4d021928e835e0ff2ab4"
+      },
+      "public_edition": {
+        "original_tree_sha256": "bcb3cbadeced547e83cdd3849f3c0ced8fc502699f85ffab7b773f18ca2fc08c",
+        "edited_files": 16,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
       }
     },
     {
@@ -336,7 +359,12 @@
       "notes": [],
       "expected": {
         "file_count": 3299,
-        "tree_sha256": "9bcdd28e68da9a84f04be1c3642a4026cf885b169dcd5b8f17031fff3c27ee0b"
+        "tree_sha256": "2a773575402c143be5bd3568ffa633a081ef6f5ad8c63c85f1186509c4ccfc0f"
+      },
+      "public_edition": {
+        "original_tree_sha256": "9bcdd28e68da9a84f04be1c3642a4026cf885b169dcd5b8f17031fff3c27ee0b",
+        "edited_files": 3,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
       }
     },
     {
@@ -353,7 +381,12 @@
       "notes": [],
       "expected": {
         "file_count": 2735,
-        "tree_sha256": "ca055f070768b5ec86a7db70d7e74dfc06fb7fcf1d83eb213a7393c4517609ca"
+        "tree_sha256": "24cdf2a0f9663c65a38cb6e726e9f2e2d222ca9c907cd23c0e766d5473c4f533"
+      },
+      "public_edition": {
+        "original_tree_sha256": "ca055f070768b5ec86a7db70d7e74dfc06fb7fcf1d83eb213a7393c4517609ca",
+        "edited_files": 3,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
       }
     },
     {
@@ -372,7 +405,12 @@
       ],
       "expected": {
         "file_count": 3613,
-        "tree_sha256": "f5b1e43e6a1e5e6a03191b530380ea2c5c6f02df733bf0198e8508eac6c59c04"
+        "tree_sha256": "759b5efcd4ac6673fbdce7e9f3e62b7a7ee1fa1728f91497c40e161a2cb6f849"
+      },
+      "public_edition": {
+        "original_tree_sha256": "f5b1e43e6a1e5e6a03191b530380ea2c5c6f02df733bf0198e8508eac6c59c04",
+        "edited_files": 7,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
       }
     },
     {
@@ -391,7 +429,12 @@
       ],
       "expected": {
         "file_count": 4178,
-        "tree_sha256": "96304b5e8bf829590227906aac66ad0276e30230bd159651682d4de85a785e20"
+        "tree_sha256": "5cdfc0d1ede5a0951cfb9e51dce6f2633dd2cc9c9171a96fe1b709e2d76d2a3f"
+      },
+      "public_edition": {
+        "original_tree_sha256": "96304b5e8bf829590227906aac66ad0276e30230bd159651682d4de85a785e20",
+        "edited_files": 3,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
       }
     },
     {
@@ -410,7 +453,12 @@
       ],
       "expected": {
         "file_count": 2524,
-        "tree_sha256": "fb89e2652cc8d4fce545908e0c226f3b73d94eeec39a340fca19fa05034df647"
+        "tree_sha256": "a7b91d4ca4a2886ba9476bd969cdc2845ab0557a72034c07e17a4372b87461b2"
+      },
+      "public_edition": {
+        "original_tree_sha256": "fb89e2652cc8d4fce545908e0c226f3b73d94eeec39a340fca19fa05034df647",
+        "edited_files": 4,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
       }
     },
     {
@@ -427,7 +475,12 @@
       "notes": [],
       "expected": {
         "file_count": 3614,
-        "tree_sha256": "ee9d276e2016e717d26ce87148fd5f6dd7e4140e85db45f76c9ee48933683b0d"
+        "tree_sha256": "dbb314cca13b519dea64cf0cd6e2b597388339b6aef6ce785ba8d696d149a25c"
+      },
+      "public_edition": {
+        "original_tree_sha256": "ee9d276e2016e717d26ce87148fd5f6dd7e4140e85db45f76c9ee48933683b0d",
+        "edited_files": 25,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
       }
     },
     {
@@ -446,7 +499,12 @@
       ],
       "expected": {
         "file_count": 14963,
-        "tree_sha256": "1bcc708f29e86040ade703da67320f88d65985828cf759addf2d308c643fbd7d"
+        "tree_sha256": "8a86b30f07a994aafcec0e120f0aefe1eca6a192f3166e6e8a5238644c84d2e6"
+      },
+      "public_edition": {
+        "original_tree_sha256": "1bcc708f29e86040ade703da67320f88d65985828cf759addf2d308c643fbd7d",
+        "edited_files": 10,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
       }
     },
     {
@@ -516,7 +574,12 @@
       "notes": [],
       "expected": {
         "file_count": 1745,
-        "tree_sha256": "0d489fe9f89524ac4ebd569994de739780fac34cba59fd1af8f492407c556f9b"
+        "tree_sha256": "76ecd3020ac3b8b5c68ff88a08624ab84af4925083e13a0263e947bdf359ff29"
+      },
+      "public_edition": {
+        "original_tree_sha256": "0d489fe9f89524ac4ebd569994de739780fac34cba59fd1af8f492407c556f9b",
+        "edited_files": 3,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
       }
     },
     {
@@ -3131,11 +3194,16 @@
       },
       "expected": {
         "file_count": 5509,
-        "tree_sha256": "a5860c446e7559e26b819c1d0121a5ac7895600b59990bcc6064a459af5039f9"
+        "tree_sha256": "0365cb4cf1bcb0002763b752e1b4630525f907be6caeaad8d0e5a54b7947d402"
       },
       "notes": [
         "Older license-decision-pending wording occurs in historical records. Current user explicitly authorized public/open publication. Add current original-material grants while retaining third-party terms and dated historical evidence."
-      ]
+      ],
+      "public_edition": {
+        "original_tree_sha256": "a5860c446e7559e26b819c1d0121a5ac7895600b59990bcc6064a459af5039f9",
+        "edited_files": 12,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+      }
     },
     {
       "id": "monographs-machine-native-reasoning",
@@ -4584,9 +4652,14 @@
       },
       "expected": {
         "file_count": 2022,
-        "tree_sha256": "91fb3197a6271b28444adcb3aebea0a0be1646624b5df9bcf30cd5b0f047fef2"
+        "tree_sha256": "934b6b320c963b7d430385ae405e86bef644993143ab2aad8a7ba54fb3eb8802"
       },
-      "notes": []
+      "notes": [],
+      "public_edition": {
+        "original_tree_sha256": "91fb3197a6271b28444adcb3aebea0a0be1646624b5df9bcf30cd5b0f047fef2",
+        "edited_files": 3,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+      }
     },
     {
       "id": "monographs-physics",
@@ -6567,9 +6640,14 @@
       },
       "expected": {
         "file_count": 113,
-        "tree_sha256": "9a5899f2eb49763190343ef5939e7170e1e365737e6b68dad2c2a55bb615a7d9"
+        "tree_sha256": "6bb5c8b24bbc5abaef519493163d6b858a228e2fd167e216ad26eba738350950"
       },
-      "notes": []
+      "notes": [],
+      "public_edition": {
+        "original_tree_sha256": "9a5899f2eb49763190343ef5939e7170e1e365737e6b68dad2c2a55bb615a7d9",
+        "edited_files": 1,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+      }
     },
     {
       "id": "research-stratified-relational-workspace",
@@ -8135,9 +8213,14 @@
       },
       "expected": {
         "file_count": 402,
-        "tree_sha256": "251ed9af365651ab4a8716a08624f0bd91e0119f558007a9223b9db3ac4c831b"
+        "tree_sha256": "44ac0bd286772ed82b2bcbfcf78c89bc6f01c464fdffd5168827d1a58b5bfb9e"
       },
-      "notes": []
+      "notes": [],
+      "public_edition": {
+        "original_tree_sha256": "251ed9af365651ab4a8716a08624f0bd91e0119f558007a9223b9db3ac4c831b",
+        "edited_files": 2,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+      }
     },
     {
       "id": "abc-global-rr8",
@@ -8346,11 +8429,16 @@
       },
       "expected": {
         "file_count": 2748,
-        "tree_sha256": "3ed60d82a4d13170c999cc36e442570095d823ba50241b0b1d1b7782af3f88e6"
+        "tree_sha256": "e760f2b77e1be6974ea52f39ae1e9c91e85833208b11b17c75d80dff8900fea6"
       },
       "notes": [
         "General Beal and the recovered signature route remain incomplete. Preserved_Payload is the deliberately selected scientific history; 97 external papers/full-text/HTML captures were excluded by the reader release."
-      ]
+      ],
+      "public_edition": {
+        "original_tree_sha256": "3ed60d82a4d13170c999cc36e442570095d823ba50241b0b1d1b7782af3f88e6",
+        "edited_files": 7,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+      }
     },
     {
       "id": "catalan-constant-reader",
@@ -8836,11 +8924,16 @@
       },
       "expected": {
         "file_count": 574,
-        "tree_sha256": "8b6829e1bfef30e85a94d2b9028b0d452fde3ff77a3516cb8e6d6e918546be62"
+        "tree_sha256": "9193ee5a4b60cac8cff6bc7aab664ec55409d3092a90d31ef46c79bdcb057aef"
       },
       "notes": [
         "Do not promote source-only/uncompiled Lean material to a successful formalization. Actual cycle realization and the comparison correspondence remain open."
-      ]
+      ],
+      "public_edition": {
+        "original_tree_sha256": "8b6829e1bfef30e85a94d2b9028b0d452fde3ff77a3516cb8e6d6e918546be62",
+        "edited_files": 10,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+      }
     },
     {
       "id": "inverse-galois-reader",
@@ -9245,11 +9338,16 @@
       },
       "expected": {
         "file_count": 1155,
-        "tree_sha256": "6c82d891575c333a52e89796b3452f3245b72dc22bd3f1669d5a3cd3b5ec1d2d"
+        "tree_sha256": "a720aa7512cb3cde04d88152bba2ad5044fa1ac50850d176c9ff82b3b2575c2e"
       },
       "notes": [
         "Current traditional/, visual/, lean/ reading edition is canonical. Related Paper V formal source supports packet/known-edge infrastructure, not the new unknown-edge and self-calibration claims."
-      ]
+      ],
+      "public_edition": {
+        "original_tree_sha256": "6c82d891575c333a52e89796b3452f3245b72dc22bd3f1669d5a3cd3b5ec1d2d",
+        "edited_files": 1,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+      }
     },
     {
       "id": "stratified-universality",
@@ -9374,11 +9472,16 @@
       },
       "expected": {
         "file_count": 1088,
-        "tree_sha256": "3b3b793f2a5ea84ca46e5c00dc215d3185b74a5a573b802d253591f24cf2f064"
+        "tree_sha256": "513e09f160c1fd9db69564579a8ebc0b5ddf2cdd1185637c67349919ec7af2a8"
       },
       "notes": [
         "Latest retained v0.38 source has seven new modules. Historical checkpoint folders remain separate projects; no combined flat build or proof of general Strong Artin is claimed."
-      ]
+      ],
+      "public_edition": {
+        "original_tree_sha256": "3b3b793f2a5ea84ca46e5c00dc215d3185b74a5a573b802d253591f24cf2f064",
+        "edited_files": 3,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+      }
     },
     {
       "id": "universal-generative-deformation",
@@ -10835,9 +10938,14 @@
       },
       "expected": {
         "file_count": 59,
-        "tree_sha256": "445c5cf8fa1664f825ee05915a670c1875d6f7b2c013533fc6031a6daeff638f"
+        "tree_sha256": "fd76041d43176d4da0787909a376ff8eec705f79012259fc8fb09048e63d8f42"
       },
-      "notes": []
+      "notes": [],
+      "public_edition": {
+        "original_tree_sha256": "445c5cf8fa1664f825ee05915a670c1875d6f7b2c013533fc6031a6daeff638f",
+        "edited_files": 2,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+      }
     },
     {
       "id": "support-research-osl-neuralese-supporting-sources-komorebi-neuralese-invariant-observab-b8bade0d4778",
@@ -11595,11 +11703,16 @@
       },
       "expected": {
         "file_count": 966,
-        "tree_sha256": "7dd7851e5e29abbd645fb81c9263d4598395fda77399ed7894186bf19e6912e0"
+        "tree_sha256": "670b5e2d69b93b8afc51c53cba524046d9e23a302d8fafcbb4ecd61de46f1305"
       },
       "notes": [
         "Distinct archival authored sources and evidence; current publication statements govern scope."
-      ]
+      ],
+      "public_edition": {
+        "original_tree_sha256": "7dd7851e5e29abbd645fb81c9263d4598395fda77399ed7894186bf19e6912e0",
+        "edited_files": 3,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+      }
     },
     {
       "id": "paper-iv-supporting-sources",
@@ -11668,11 +11781,16 @@
       },
       "expected": {
         "file_count": 3273,
-        "tree_sha256": "bcd68ce439871bf418e94445224d8d42ca6cef9eecbcc3e5b4b0f6baa03e6faf"
+        "tree_sha256": "5e0f93cf317998adf885d50249575f2f8ed23a2143bee3aaa0ee453251e5b23c"
       },
       "notes": [
         "Distinct archival authored sources and evidence; current publication statements govern scope."
-      ]
+      ],
+      "public_edition": {
+        "original_tree_sha256": "bcd68ce439871bf418e94445224d8d42ca6cef9eecbcc3e5b4b0f6baa03e6faf",
+        "edited_files": 1,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+      }
     },
     {
       "id": "paper-v-supporting-sources",
@@ -11809,11 +11927,16 @@
       },
       "expected": {
         "file_count": 121,
-        "tree_sha256": "6231338608057a04e4a65d78aeed7561c7e381cdb5f133c1b8c37de2fa9cb67a"
+        "tree_sha256": "b66ec296f0ec1db7334dbe12334c500d8dd711b9cbfeb975f6fc69a09c5131fb"
       },
       "notes": [
         "Distinct archival authored sources and evidence; current publication statements govern scope."
-      ]
+      ],
+      "public_edition": {
+        "original_tree_sha256": "6231338608057a04e4a65d78aeed7561c7e381cdb5f133c1b8c37de2fa9cb67a",
+        "edited_files": 1,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+      }
     },
     {
       "id": "realization-boundaries-supporting-sources",
@@ -12047,11 +12170,16 @@
       },
       "expected": {
         "file_count": 1356,
-        "tree_sha256": "bb41488e979ccca2ddefd8dc46867e3224d461a8e144ff324229b8092d938f8d"
+        "tree_sha256": "9090f1a0c159d73b35c74cf2e150cacfd0dde87bd79efaa222e5210a7cc7c01d"
       },
       "notes": [
         "Distinct archival authored sources and evidence; current publication statements govern scope."
-      ]
+      ],
+      "public_edition": {
+        "original_tree_sha256": "bb41488e979ccca2ddefd8dc46867e3224d461a8e144ff324229b8092d938f8d",
+        "edited_files": 11,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+      }
     },
     {
       "id": "large-signal-model",
@@ -12189,11 +12317,16 @@
       },
       "expected": {
         "file_count": 159,
-        "tree_sha256": "441fc48b50ac71ec498e9945834f4813601378561183515b0cf318dec149977f"
+        "tree_sha256": "beef90f43032093c70dc3a774d0cfe4ae5b3bcbb50cc19f69d3af2f71ebc4307"
       },
       "notes": [
         "Historical connected reader with1,919 pages,27-page unique synthesis, assembler, figures and24 original source PDF inputs. Component work overlaps newer monographs; no integrated-agent claim. Nested complete archives are already represented elsewhere."
-      ]
+      ],
+      "public_edition": {
+        "original_tree_sha256": "441fc48b50ac71ec498e9945834f4813601378561183515b0cf318dec149977f",
+        "edited_files": 1,
+        "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+      }
     },
     {
       "id": "physics-curvature-states",
@@ -12351,6 +12484,30 @@
       "notes": [
         "Oct24 paired editorial edition of Space1.15 and Boundaries1.0. Shared source, paired PDFs and worked proofs retained; separate current Space1.16 remains canonical for the later development. No new joint Lean replay. Author current open grant supersedes dated pending-license prose; Boundaries MIT grant retained.",
         "Active reader README updated for public source links and the current collection license; original README preserved with a metadata-change receipt. All other 258 existing files are byte-unchanged."
+      ]
+    },
+    {
+      "id": "monographs-machine-societies-ii",
+      "destination": "monographs/machine-societies-ii",
+      "title": "Machine Societies II",
+      "category": "machine",
+      "collection": "primary",
+      "summary": "Machine labor, control, discovery, exchange, productive reproduction, and funded verification.",
+      "boundary": "The written proofs concern specified models. The exact replays cover finite declared inputs.",
+      "source": {
+        "kind": "zip-url",
+        "url": "https://raw.githubusercontent.com/KomorebiP/The-Komorebi-Program/main/publication/machine-societies-ii/Machine_Societies_II_v1.0.2_GitHub_Release_Candidate.zip",
+        "prefix": "Machine_Societies_II_v1.0.2/",
+        "root_extra_files": [],
+        "sha256": "cf5d563a16089377cfe81def66575e0150ec8354ab2596d70c1622eed890d667"
+      },
+      "expected": {
+        "file_count": 104,
+        "tree_sha256": "a45d5abe349919b456659ae720225dec9096350265f488f8a6f20d63a834a325"
+      },
+      "notes": [
+        "Audited monograph revision 1.0.2 by Komorebi P.",
+        "The receipt binds the exact public audit package."
       ]
     }
   ]

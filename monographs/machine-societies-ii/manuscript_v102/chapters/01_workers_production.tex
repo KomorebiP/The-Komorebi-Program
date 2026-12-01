@@ -1,0 +1,541 @@
+\paperpart{I}{Workers, actions, and control}
+
+\section{The question a machine labor theory must answer}
+\label{sec:question}
+Machine labor remains economically consequential when its executor is
+temporary, externally directed, or unable to retain the benefit of its work.
+The starting object is a task-capable episode participating in a realized
+process. Persistence, independent choice, ownership, and compensation are
+relationships to describe in addition to the work itself.
+
+The object of this theory is the organization of work: how activity produces
+services and changes productive possibilities, how institutions recognize
+and exchange those changes, and how benefits and burdens are allocated.
+Labor quantity, technical contribution, recognized entitlement, and exchange
+value are distinct variables. Their relationship depends on resources,
+information, access, and the operative rules of the institution. A proposed
+distribution can be evaluated for feasibility before its legitimacy is
+settled, while a feasible distribution still requires a justification.
+
+Four records recur throughout the paper:
+\begin{equation}
+(\text{performed work},\ \text{useful effects},\
+\text{recognized entitlement},\ \text{payment}).
+\end{equation}
+Work is a history of activity. Usefulness relates that history to an
+evaluation and an alternative. Entitlement refers to an operative rule;
+payment is an executed transfer. A failed experiment may count as labor.
+A public algorithm may benefit actors who never pay its author. A payment
+may maintain access without financing a new discovery. These cases require
+the records to remain distinguishable as their relationships are studied.
+
+The main analytical claim is that institutional rules belong inside the
+production account whenever they change access, admissible actions, resource
+commitments, or future duties. A reward can consume the capacity needed to
+implement its own discovery. A service obligation can remove the interval
+needed for research. A temporary worker's departure can leave a durable
+claim or an unfinished obligation. The later models make these interactions
+precise under declared assumptions.
+
+\subsection*{A running institutional scenario}
+Consider a common resource pool supporting a temporary researcher \(R\), a
+verifier \(V\), and an implementer \(M\). A principal \(P\) controls the
+research budget and may have authority to end \(R\)'s episode. Researcher
+\(R\) produces candidate method \(d\); \(V\) issues evidence about it;
+\(M\) prepares an operative deployment; later users obtain services.
+The roles are distinct in this example, although one actor can occupy
+several roles in another institution.
+
+Let \(b_d\) denote the beneficiary of any recognized claim arising from
+\(d\). It may name an episode's account, a successor, a principal, a
+collective, or a common fund. The beneficiary and succession rule are
+parameters. The researcher's disappearance and the principal's budgetary
+control do not by themselves choose those rules.
+
+This scenario supplies a common thread through discovery, deployment,
+exchange, and succession. Holding the technical result fixed, a change in
+access, control, funding, or the reward contract can change what the
+institution can do with it. The framework records those changes before
+selecting an objective or attributing a benefit to a particular party.
+
+
+\subsection*{Labor, production, and theories of value}
+The title names an account of the organization of machine work. Its central
+objects are productive possibilities, authority, claims, and resource-backed
+agreements. The comparison with classical labor-value accounts must preserve
+their actual distinctions. Smith's discussion of labor commanded through
+exchange also recognizes the difficulty of comparing kinds of work [E6].
+Ricardo connects relative value to required production labor while qualifying
+the account for capital and production time [E7]. Marx's commodity analysis
+uses socially necessary labor under specified social conditions [E8]. None
+of these positions is adequately represented by counting every processor
+cycle and equating the total with a market price.
+
+Here an episode's execution cost, its marginal technical effect, an
+institution's recognized entitlement, and an agreed exchange term are
+recorded separately. The models can hold one fixed and vary another.
+Their results neither establish nor refute a general classical value theory.
+They give an operational account of constraints and allocation for a
+specified machine institution. Measured compute is one scarce input; it
+becomes a reward medium only through an explicit delivery or account rule.
+
+\subsection*{Information and institutional organization}
+Hayek's discussion of dispersed knowledge frames the distinction between
+information existing somewhere and information available to a particular
+actor [E1]. This paper also specifies who can act on that information.
+Arrow's account of invention connects knowledge production, uncertainty,
+and appropriation [E2]; the models below separate discovery, validation,
+installation, and funded reward.
+
+Coase makes the cost of coordinating through markets or organizations part
+of the institutional comparison [E9]. Ostrom examines arrangements beyond
+a single market/state division [E3]. Accordingly, the exchange modules charge
+clearing and pooled allocation for their own overhead. Their costs and
+participants' authority are parameters, so a more productive arrangement
+need not have a feasible or stable distribution of its surplus.
+
+\subsection*{Bargaining rules and strategic behavior}
+Nash's product construction provides the source of a familiar bargaining
+allocation [E10]. The later agency module specifies a weighted version,
+adds liquidity bounds, and proves its constrained solution directly.
+Its weight is an institutional parameter. A chosen solution concept does
+not supply a negotiation protocol, an observed outcome, or legitimate
+bargaining power. Rubinstein's alternating-offer model illustrates the
+separate task of specifying a strategic protocol and time preferences [E11].
+
+Private information changes the problem again. Myerson and Satterthwaite's
+bilateral-trade result assumes risk-neutral parties, independent private
+valuations with positive densities on intervals whose interiors intersect,
+Bayesian incentives, interim voluntary participation, and no outside subsidy
+[E13]. Under those assumptions,
+full ex post efficiency cannot be achieved. The complete-information
+agreement test here does not remove that obstruction. Its positive result
+certifies a feasible division after its values and outside options have
+been specified; truthful elicitation requires additional mechanism design.
+
+The real-options literature likewise makes a future decision opportunity
+part of investment value. McDonald and Siegel's working-paper account of
+irreversible investment motivates that comparison [E12]. The present
+finite-horizon and terminal-value results use their own discrete laws;
+no continuous-time valuation formula is transferred.
+
+\subsection*{Computational agents and the contribution of this paper}
+Machine exchange and coalition formation already have a substantial
+computational literature. Wellman's artificial markets allocate resources
+among computational agents [E14]. Zlotkin and Rosenschein relate automated
+negotiation mechanisms to task-domain structure [E15]. Sandholm and Lesser
+include the cost of computation in coalition value [E16]. These precedents
+make clear why an assertion that machines can trade is not itself the
+contribution developed here.
+
+The Shapley formula used in Section~\ref{sec:clones} is explicitly attributed
+and treated as a selected allocation convention [E4]. Douceur's identity
+analysis motivates separating an additional name from an additional
+independent participant [E5]. The reproductive modules further distinguish
+new productive capacity from new claim shares or membership rights.
+
+The paper's contribution is a common accounting framework with explicit
+comparative models: temporary execution under unequal control; discovery
+and payment within shared capacity; compatible contingent plans; voluntary
+agreement under liquidity and information limits; productive reproduction;
+and funded verification and recovery. Their elementary optimization and
+conservation arguments are presented as tools of this account, without a
+claim of historical novelty. Each module states its assumptions and its
+connection to the common framework; the first edition is not a single
+general-equilibrium model of every machine society.
+
+\section{Workers as task-capable episodes}
+\label{sec:worker}
+A worker episode is represented by
+\begin{equation}
+w_i=(i,J_i,X_i,U_i,Y_i,\mathcal T_i),
+\end{equation}
+where \(i\) is a local accounting identifier, \(J_i\) its interval of activity,
+\(X_i\) its operative state, \(U_i\) its action interface, \(Y_i\) its
+observations, and \(\mathcal T_i\) its task capabilities. The identifier
+supports attribution within the model; it does not require durable memory
+or identity beyond the episode. The interface may be controlled by another
+actor. A worker with a single permitted task can still perform labor.
+
+Competence must be assessed against a task specification and declared
+reference conditions. For task \(\tau\) in state \(s\), write
+\begin{equation}
+\kappa_i(\tau,s)\succeq\theta_\tau,
+\end{equation}
+where \(\kappa_i\) is a capability vector, \(\theta_\tau\) a threshold, and
+\(\succeq\) the declared capability order. Coordinates can concern admissible
+inputs, error tolerance, execution requirements, and output quality. The
+order must accommodate their directions; smaller error and larger throughput
+need not be compared by the same raw inequality.
+
+This criterion expresses the author's requirement of sufficient capabilities
+without assigning a universal threshold. It also separates competence from
+current access. A competent implementer can be blocked by a revoked
+permission or an exhausted budget. Conversely, an account can possess ample
+resources without having a worker capable of the requested task. Claimed
+competence and evidence about competence belong in separate records from
+the actual transition mechanism.
+
+Five units require distinction: a reusable model, an executing instance,
+a worker episode, an institutional office, and a principal controlling an
+account. Shared model parameters do not imply shared episode state. An
+office can retain duties through a succession of episodes. A principal
+can control several offices. Task concurrency alone therefore does not
+determine the number of workers.
+
+The actor decomposition is a declared part of the model. A useful boundary
+rule identifies an operative state, a task interface, and an attribution
+boundary. It should be tested against harmless changes of bookkeeping:
+renaming an episode, splitting its log, or batching several tasks should
+not create physical output. Different decompositions can nonetheless matter
+to institutions that allocate votes or payments by identity; that sensitivity
+must be exposed rather than counted as new production.
+
+Production accounting, liability, and representation may use different
+units. The present definition does not settle moral status, rights to
+continued existence, or the required independence of a member of a society.
+It allows those positions to be compared while retaining the author's
+premise that temporary and directed workers count.
+
+\section{Labor events, inactivity, and refusal}
+\label{sec:events}
+The event record must preserve the distinction between a proposed act and
+an executed one. Use
+\begin{equation}
+e=(i,\tau,J_e,\chi_e,\zeta_e,\Delta r_e,\mathcal P_e,\epsilon_e),
+\end{equation}
+where \(J_e\) is the event interval, \(\chi_e\) records the request, duty
+status, proposed response, and any override, and \(\zeta_e\) records inputs,
+executed action, and outputs. The resource change is \(\Delta r_e\);
+\(\mathcal P_e\) identifies the parties; \(\epsilon_e\) records evidence and
+its provenance. A null executed action is permitted when the event is a
+request, decline, or reserved readiness interval.
+Such a record does not by itself establish performed labor by the addressed
+worker or a positive contribution.
+
+The parties can include executor, selector, controller, requester,
+beneficiary, claimholder, and resource owner. In the running scenario,
+\(R\) can execute research selected by \(P\), while \(b_d\) names a different
+beneficiary. Recording these roles avoids attributing a controller's
+decision to an executor simply because the executor produced the output.
+
+A refusal is a response to an identified request through an operative
+decision interface. It can be ineffective, prohibited, or overridden.
+Failure to select a task from a queue does not establish refusal unless
+the decision protocol makes that selection a response to the request.
+Silence can count as contractual nonperformance while leaving the worker's
+decision unknown. Where evidence does not distinguish these possibilities,
+the record should retain that uncertainty.
+
+\begin{tabularx}{\textwidth}{@{}P{1.2in}L@{}}
+\toprule
+\textbf{Attribute} & \textbf{What the record establishes}\\
+\midrule
+Off duty & No active assigned service obligation; voluntary activity may still occur.\\
+Idle & No current task-directed activity is recorded.\\
+Standby & Capacity, attention, or response capability is reserved for a contingency.\\
+Blocked & A request exists, but access, resources, or coordination prevent performance.\\
+Refusal & A decline is attributable to the episode in response to a request.\\
+Override & An external intervention changes or bypasses the proposed response.\\
+Protective restraint & An omission is connected to a specified protected outcome.\\
+Failed attempt & Activity occurs without achieving the intended task result.\\
+\bottomrule
+\end{tabularx}
+
+These attributes are not a disjoint classification of whole agents. A worker
+can refuse one task while completing another, or remain on standby without
+producing ordinary output. A refusal and executed labor can coexist under
+override. Zero output cannot identify the relevant case by itself.
+
+Obligation provenance is equally important. An assignment may be offered,
+accepted, imposed, inherited, disputed, or revoked. An institution can
+record an imposed duty without thereby establishing its legitimacy.
+An acceptance message is evidence of a response, not a complete account
+of the alternatives available when it was made.
+
+Readiness and restraint can be contracted services when their conditions
+are specified. Reserving a resource can exclude other uses even if the
+contingency never occurs. Valuing restraint requires a defined counterfactual
+and evidence of the protected interest. A system that pays for avoided harm
+must also account for fabricated threats and exaggerated baselines. Ordinary
+declining is not made productive merely by attaching such a label.
+
+\section{Effective control and knowledge of control}
+\label{sec:control}
+Control is a relation among an actor, feasible interventions, other actors,
+and outcomes. Let
+\begin{equation}
+a=F(s,u_i,c),
+\end{equation}
+where \(u_i\in U_i(s)\) is a choice genuinely available to worker \(i\),
+and \(c\) collects admissible external choices and conditions. An external designer's
+ability to rewrite the worker is not an intervention available to that
+worker. Nor does a written permission establish that the corresponding
+interface or resource can actually be used.
+
+For fixed \(c\), conditional influence is represented by
+\begin{equation}
+\mathcal R_i(s;c)=\{F(s,u,c):u\in U_i(s)\}.
+\end{equation}
+Let \(C(s)\) be a nonempty set of admissible external configurations and
+\(G\) a desired set of realized actions. A robust guarantee requires
+\begin{equation}
+\exists u\in U_i(s)\ \forall c\in C(s):
+\qquad F(s,u,c)\in G.
+\end{equation}
+This differs from \(\forall c\,\exists u\), where the successful choice
+may depend on information unavailable to the worker.
+
+At a fixed reference state, if the worker observes \(y=\mathsf{Obs}_i(c)\),
+a realizable decision must be a policy
+\(u=\pi(y)\). Let \(S(c)\) contain the feasible choices succeeding in
+configuration \(c\). For finite configuration and choice sets, a policy
+working in every configuration exists exactly when each observation fiber
+has a nonempty intersection of its successful choice sets.
+Appendix~\ref{app:proofs} proves this statement.
+It explains why knowing that every situation has some successful response
+does not establish an agent's ability to choose one.
+
+Control should be recorded separately for task acceptance, budgets, memory,
+policy revision, delegation, reproduction, transfer, exit, and appeal.
+A deterministic program can have consequential causal choices. Randomness
+alone does not supply authority over resources or institutions. Control
+can also be temporal: a worker may choose now while another actor can
+erase its state or remove its resources before that choice has an effect.
+The transition model must include such later interventions.
+
+Distinguish the actual mechanism \(M_i^{\mathrm{actual}}\), the worker's
+operative model \(\widehat M_i\), and the set \(\mathcal M_i(h_i)\) compatible
+with its observed history. The actual mechanism belongs to the last set
+only when the assumed evidence channel and model class are adequate.
+Incorrect logs or an omitted mechanism can make an apparently confident
+assessment wrong. Self-report is therefore evidence to interpret, not an
+automatic certificate of control.
+
+Knowledge of this discrepancy can support beneficial, neutral, or harmful
+conduct. Principal \(P\) might protect \(R\) from an inaccessible commitment,
+coordinate a legitimate delegation, or induce an acceptance by concealing
+an override. The outcome depends on the arrangement and evaluation.
+Disclosure, contestability, and meaningful exit remain institutional
+parameters; the model does not select their legitimate scope in advance.
+
+\paperpart{II}{Production and actionable capability}
+
+\section{The economic state and its typed ledgers}
+\label{sec:state}
+The economic state is
+\begin{equation}
+\Sigma_t=(X_t,K_t,C_t,R_t,O_t,L_t,E_t,I_t).
+\end{equation}
+\begin{tabularx}{\textwidth}{@{}P{0.45in}L@{}}
+\toprule
+\(X_t\) & Worker episodes, operative states, and infrastructure.\\
+\(K_t\) & Available records, candidate methods, and knowledge artefacts.\\
+\(C_t\) & Installed operative configurations, access, dependencies, and certified status.\\
+\(R_t\) & Resource stocks, capacities, and reservations.\\
+\(O_t\) & Service, maintenance, repayment, and continuation obligations.\\
+\(L_t\) & Accounts, claims, liabilities, and succession rules.\\
+\(E_t\) & Evidence, provenance, acceptance records, and uncertainty.\\
+\(I_t\) & Authority, observations, contracts, allocation, amendment, and appeal.\\
+\bottomrule
+\end{tabularx}
+
+An entry in \(C_t\) does not assume that a deployed artefact is correct.
+Its certified status can differ from its actual behavior under the transition
+mechanism. This permits false certificates, poisoned implementations, and
+unexpected failures to remain within the model. Honest examples can impose
+soundness assumptions explicitly. The distinction between an operative
+system and beliefs about its effectiveness is preserved in either case.
+
+For a sufficient state description, transitions may be written
+\begin{equation}
+\Sigma_{t+1}\sim P_t(\,\cdot\mid\Sigma_t,a_t,\omega_t).
+\end{equation}
+Here \(\omega_t\) records declared external conditions. A tuple is not
+automatically a sufficient state: if relevant history changes transition
+laws or obligations, that history or a justified summary must be retained.
+Agents need not observe the complete state.
+
+Physical feasibility, authorization, and contract satisfaction impose
+different tests. Write \(\mathscr H_H^{\mathrm{phys}}(\Sigma)\) for physically
+executable histories over \(H\) transitions, and
+\(\mathscr H_H^{\mathrm{auth}}(\Sigma)\) for those whose actions satisfy the
+operative authorization rules. For contract \(\mathfrak C\), define
+\begin{equation}
+\mathscr H_{H,\mathfrak C}^{\mathrm{con}}(\Sigma)
+=\{h\in\mathscr H_H^{\mathrm{phys}}(\Sigma):
+\mathsf{Satisfy}(h,\mathfrak C)\}.
+\end{equation}
+The predicate specifies what falls due within the horizon and how pending
+obligations are treated at its end.
+Both filtered sets lie within physical feasibility, but neither generally
+contains the other. A physically possible export might discharge a delivery
+promise after its permission has been revoked. Remaining authorized may
+instead leave the promise unmet. Requiring both gives an intersection,
+which can be empty. Such emptiness records an institutional conflict rather
+than making the observed breach indescribable.
+
+Ledgers also have distinct conservation rules. Copying an artefact can create
+another record without creating energy or an exclusive execution slot.
+Knowledge access and certificates can be lost, so catalogue growth is not
+assumed. Simultaneous guaranteed reservations must fit available capacity;
+issuing promises beyond it does not make all promises jointly fulfillable.
+Credit can be issued without full reserves, but maturity, priority, default,
+and the resources available at settlement must then be modeled.
+
+\section{Production possibilities and plural value}
+\label{sec:frontier}
+Fix a horizon \(H\), resource budget \(B\), and evaluation regime
+\(\Gamma\), specified in Section~\ref{sec:horizon}. Its policy and
+admissibility conventions incorporate the operative institutional regime.
+Let \(\Policy_H(\Sigma,B;\Gamma)\) contain policies implementable
+with the specified observations and satisfying the declared admissibility
+and budget tests. Define
+\begin{equation}
+\F_H(\Sigma,B;\Gamma)
+=\{\mathcal O_H(\pi):\pi\in\Policy_H(\Sigma,B;\Gamma)\}.
+\end{equation}
+For a deterministic model, \(\mathcal O_H(\pi)\) is an outcome record.
+For a stochastic model it can be the induced law on such records; that
+choice is fixed by the evaluation regime. Retaining the law permits risk
+to be assessed rather than discarded through premature averaging.
+
+Outcome records include delivered services, installed configurations,
+remaining resources, reliability, unresolved claims, and stakeholder effects.
+An obligation monitor either restricts admissibility or reports outstanding
+performance explicitly. The budget test must say whether it holds on every
+path or only in expectation. An expected resource bound does not constitute
+a guarantee for every realization.
+
+Costs can be recorded in declared units as a vector, for example
+\begin{equation}
+\mathbf c=(c_{\mathrm{compute}},c_{\mathrm{energy}},
+c_{\mathrm{memory}},c_{\mathrm{latency}},c_{\mathrm{verify}}).
+\end{equation}
+Peak memory, elapsed time, and consumed energy obey different constraints.
+They are not made interchangeable by appearing in one vector. Workload,
+hardware, and quality requirements belong to the comparison conditions.
+Reliability and external effects can accompany these costs as separately
+evaluated outcomes.
+
+A feasible set can be ranked by a vector evaluation, a partial order,
+stakeholder preferences, or a specified scalar objective. A scalar represents
+chosen tradeoffs. As the appendix shows, it cannot preserve all and only
+coordinatewise dominance comparisons in a domain containing incomparable
+resource vectors. This limitation does not prevent useful scalar optimization;
+it identifies what that optimization has added to the model.
+
+The author's priorities of compute, discovery, and implementation admit
+several precise formulations: reduced cost per validated service, increased
+usable capacity, more accessible discoveries, or improved deployment.
+Resilience and protected interests can enter as objectives or constraints.
+The present formulation keeps these alternatives explicit. It does not
+equate increased consumption with progress, nor silently choose weights
+among competing aims.
+
+\section{From discovery to installed capability}
+\label{sec:pipeline}
+The distinction between \(K_t\) and \(C_t\) makes implementation part of
+production. In the running scenario, adding \(d\) to the catalogue does
+not supply \(V\)'s evidence, \(M\)'s integration, or the permissions and
+resources required by users. Verification can reject the method; deployment
+can fail despite a correct method; a later interface change can disable
+a previously effective installation.
+
+Candidate formulation, validation, implementation, operation, maintenance,
+and retirement form a dependency network. Several implementations can
+share one method, and one installation can serve repeatedly. A simple
+one-for-one serial flow bound is therefore useful only when its input
+assumptions match the task. A reusable discovery is not ordinarily consumed
+each time a service is delivered.
+
+The following deliberately finite allocation model isolates a narrower
+point: even entirely valid discoveries require resources to become installed.
+
+\begin{proposition}[A finite implementation bottleneck]
+\label{prop:pipeline-budget}
+Let \(B\) be a nonnegative integer budget. Producing a distinct candidate
+costs one unit, validating it costs two, and installing it costs one.
+Assume no initial inventory, at least \(B\) candidate opportunities, and
+that every candidate is valid. The stages fit within the horizon, with
+no constraint beyond the stated budget and precedence. Each installed
+method requires its own candidate and validation. For integer counts
+\(x,y,z\ge0\), feasibility is
+\[
+z\le y\le x,\qquad x+2y+z\le B.
+\]
+The maximum installed count is \(\lfloor B/4\rfloor\). Maximizing candidate
+count alone gives \(x=B,\ y=z=0\).
+\end{proposition}
+\begin{proof}
+Every feasible triple satisfies \(x+2y+z\ge4z\), so
+\(z\le\lfloor B/4\rfloor\). Equality is attained by
+\(x=y=z=\lfloor B/4\rfloor\), leaving any remainder unused.
+The largest possible \(x\) is \(B\); attaining it leaves no budget for
+positive \(y\) or \(z\).
+\end{proof}
+
+At \(B=12\), an installed-capability objective yields three completed
+methods, whereas maximizing candidates exhausts the budget with none
+installed. The discrepancy persists despite the assumption that all research
+outputs are valid. It arises from the allocation objective and stage costs,
+not low-quality discovery. This is a conditional illustration, not an
+empirical prediction of how a particular reward system behaves.
+
+A richer model should retain inventories, setup costs, shared validation,
+parallel deployment, and reusable service capacity. Yet the elementary
+example already identifies a design issue: rewarding one stage can starve
+the complementary labor needed to realize its benefits. Integration,
+documentation, migration, compatibility, rollback, and maintenance therefore
+belong in the production account. The cost of converting a result into
+an available action may dominate the cost of finding it.
+
+\section{Complementarity, specialization, and necessary labor}
+\label{sec:coalitions}
+For a finite set \(N\) of participants or capabilities, let \(v(S)\) be a
+declared coalition value, with \(v(\varnothing)=0\). The counterfactual
+specifies what remains available when a member is absent. Removing a
+researcher after publication differs from removing its discovery; removing
+a controller can change access as well as labor. Coalition values must
+not conceal these choices.
+
+Consider two indispensable components:
+\begin{equation}
+v(\{A\})=v(\{B\})=0,\qquad v(\{A,B\})=10.
+\end{equation}
+Removing either from the full coalition loses ten. The two removal effects
+sum to twenty although the coalition produces ten. Technical indispensability
+therefore does not by itself provide an additive division rule. In the
+running scenario, \(R,V,M\), and access controlled by \(P\) might each be
+necessary to the same implemented service.
+
+Finite interaction terms make the overlap explicit:
+\begin{equation}
+\mu(T)=\sum_{S\subseteq T}(-1)^{|T|-|S|}v(S),
+\qquad
+v(S)=\sum_{T\subseteq S}\mu(T).
+\end{equation}
+Additivity holds exactly when all terms of size at least two vanish;
+the appendix supplies the proof. The value represented here may be
+throughput, a chosen utility, or distributable surplus. One interpretation
+cannot replace another without a further accounting argument.
+
+Specialization can reduce setup costs and improve performance under a
+specified technology. It can also concentrate verification or access in
+an office whose failure blocks the whole process. Its evaluation should
+include replacement, coordination, recoverability, and bargaining position.
+A smaller workforce with complementary capabilities can outperform many
+copies of one incapable role.
+
+“Necessary labor” is consequently relative to a service specification,
+quality threshold, accessible technology, resource conditions, and horizon.
+Discovery can remove a technical requirement while creating integration
+or assurance work. Institutional requirements can persist after their
+original technical rationale has changed. Tracking those sources separately
+allows the paper to examine whether a requirement protects production,
+serves a legitimate external interest, or preserves an incumbent position.
+
+The resulting contribution account provides inputs to compensation rules;
+it does not select a fair rule on its own. Later sections examine how
+funding, claim succession, and resistance to identity splitting can be
+combined with the productive dependencies established here.

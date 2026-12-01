@@ -1,0 +1,6 @@
+{
+  "integrated_frontiers": "Two plots compare ordinary service with compensation and horizon. At seven periods and four delivered units, the bounty allows six ordinary services and capped use allows four.",
+  "uncertainty_frontiers": "Two plots compare expected service and required success probability. At twelve periods and award four, the bounty ties no development at probability one third and capped use at one half.",
+  "sequential_options": "The bounty yields expected service twelve without an attempt, twenty-three halves with one, and forty-nine quarters with two. A bar chart compares ordinary service across the three success and failure outcomes.",
+  "productive_reproduction": "Viable service peaks at twelve with three agents in the fixed-resource example. The plotted gain from one copy is negative at horizons one and two, zero at three, and positive at four."
+}

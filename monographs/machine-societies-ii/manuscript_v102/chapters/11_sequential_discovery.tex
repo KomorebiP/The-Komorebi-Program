@@ -1,0 +1,226 @@
+\paperpart{XI}{Sequential discovery and compatible plans}
+
+\section{Research after a failed attempt}
+\label{sec:sequentialmodel}
+A discovery program can remain valuable after its first candidate fails.
+To study that possibility, retain Part X's physical costs, old-method access,
+payment rules, and full-capacity endpoints, but permit a finite ordered
+sequence of \(N\) attempts. Failure makes the next candidate available.
+The first successful validation ends the sequence: its method may be installed
+or abandoned, but no further candidate is attempted. The order and the costs
+are fixed. This extension studies a continuation opportunity within one
+resource account. Policies are deterministic functions of the observed
+history. There is no stage advancement after installation or exhaustion;
+the unused stage costs in those states are zero, as in the earlier model.
+
+Attempt \(k\) succeeds with specified probability \(\theta_k\in[0,1]\)
+after the preceding \(k-1\) failures. These are conditional transition
+probabilities; they require no independence assumption. They may describe
+a different fallback method or a declared change in prospects, but the model
+does not infer them from evidence or choose a candidate order. Before each
+result is observed, all still-possible branches use the same actions.
+Every attempted branch must meet its resource and endpoint conditions,
+including a branch assigned probability zero.
+
+A committed \(K\)-attempt policy, with \(1\le K\le N\), continues
+until its first success or \(K\) failures. It installs and settles the
+award \(B\) after any success. Let \(Q_k\) be ordinary service when
+attempt \(k\) is the first success, and \(Q_F\) service after all
+\(K\) failures. Define
+\begin{equation}
+s_0=1,\qquad s_k=\prod_{j=1}^{k}(1-\theta_j),
+\qquad w_k=s_{k-1}\theta_k.
+\end{equation}
+The branch weights are \(w_1,\ldots,w_K,s_K\). They sum to one;
+they weight outcomes without reducing any payment due on a success branch.
+
+The effective horizon after \(k-1\) failed attempts is
+\(h_k=H-2(k-1)\). For the bounty and capped-use rules, respectively, put
+\begin{equation}
+\kappa_{\mathrm b}(B)=L(B)
+=\max\!\left\{6,\left\lceil\frac{14+2B}{3}\right\rceil\right\},
+\qquad \kappa_{\mathrm c}(B)=6+B.
+\end{equation}
+Appendix~\ref{app:sequential} proves the following exact intervals.
+The brackets denote all integers between their endpoints.
+\par\smallskip\noindent
+\begin{tabularx}{\textwidth}{@{}P{0.84in}P{2.02in}L@{}}
+\toprule
+\textbf{Outcome} & \textbf{Ordinary service} & \textbf{Feasibility}\\
+\midrule
+Bounty, success \(k\) & \([0,\,2h_k-L(B)]_{\mathbb Z}\) &
+\(h_k\ge3\), \(B\le3h_k-7\).\\
+Capped use, success \(k\) & \([B,\,2h_k-6-B]_{\mathbb Z}\) &
+\(h_k\ge B+3\).\\
+All \(K\) fail & \([0,\,H-2K]_{\mathbb Z}\) & \(H\ge2K\).\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+
+For either rule, the complete committed outcome set is the Cartesian product
+of its \(K\) success intervals and its all-failure interval
+(Proposition~\ref{prop:seq-product}). This statement is stronger than
+separate bounds on each outcome. Any tuple in the product can be attained
+by one nonanticipating policy. Until success, that policy maintains capacity
+while generating and validating each candidate in two periods. After success,
+the corresponding installation and payment schedule begins. Each continuation
+branches only after its distinguishing observation.
+
+The last success branch gives the tightest funding condition. The committed
+bounty class exists exactly when
+\(H\ge2K+1\) and \(B\le3H-6K-1\); the capped-use class exists
+exactly when \(H\ge B+2K+1\). Subject to those conditions, its maximum
+expected ordinary service is
+\begin{equation}
+A_{r,K}=\sum_{k=1}^{K}w_k\bigl[2H-4(k-1)-\kappa_r(B)\bigr]
+         +s_K(H-2K).
+\label{eq:seq-main-expected}
+\end{equation}
+Every committed policy has expected project award \(B(1-s_K)\) and
+installation probability \(1-s_K\). Zero project award after complete
+failure does not imply that no labor occurred or determine what the workers
+should receive. It specifies only this discovery contract.
+
+\section{Stopping, continuation options, and reward timing}
+\label{sec:sequentialchoice}
+An institution may decline research, stop after a failure, leave a candidate
+unfinished, or decline installation after success. These actions belong to
+the optional policy class. Proposition~\ref{prop:seq-optional} proves,
+rather than assumes, that some policy maximizing ordinary service takes
+a simpler form: choose a feasible attempt limit in advance, install at the
+first success, and stop at that limit if all attempts fail. With
+\(A_{r,0}=H\),
+\begin{equation}
+V_r=\max_{K\in\{0\}\cup\mathcal K_r(H,B,N)}A_{r,K},
+\end{equation}
+where \(\mathcal K_r\) contains exactly the feasible positive attempt
+limits. The proof bounds abandoned successes and unfinished research before
+reducing the policy class. It does not treat their exclusion as a premise.
+
+The gain from extending one feasible committed prefix is
+\begin{equation}
+A_{r,K}-A_{r,K-1}
+=s_{K-1}\left[\theta_K
+\bigl(H-\kappa_r(B)-2K+4\bigr)-2\right].
+\label{eq:seq-main-increment}
+\end{equation}
+The loss of two ordinary services reflects the opportunity cost of another
+generation and validation sequence in the optimal construction. Later attempts leave fewer periods for the service gain conditional on success. If the conditional chances are nonincreasing,
+another attempt cannot rescue a first attempt that fails the strict
+ordinary-service adoption criterion
+(Proposition~\ref{prop:seq-nonincreasing}). A later opportunity with a better
+specified chance can change the initial decision.
+
+Take \(H=12\), \(B=4\), and two opportunities with
+\((\theta_1,\theta_2)=(1/4,3/4)\). The second chance is conditional
+on failure of the first and is available only in that order. The exact
+comparison is
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Rule} & \textbf{No project} & \textbf{One attempt} & \textbf{Two attempts}\\
+\midrule
+Bounty & \(12\) & \(23/2\) & \(49/4\)\\
+Capped use & \(12\) & \(11\) & \(85/8\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bounty's one-attempt loss is \(1/2\); preserving the second opportunity
+adds \(3/4\), producing a net gain of \(1/4\) over no project.
+The capped-use institution maximizes ordinary service by choosing no project.
+The example values the specified continuation opportunity; it does not show
+that failure itself raises success chances or that this order is optimal
+when methods can be freely rearranged.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/sequential_options.pdf}
+\caption{An ordered continuation opportunity changes adoption. Exact model
+values for \(H=12,B=4\) and conditional chances \((1/4,3/4)\).
+The optional institution selects the largest committed value, including
+the no-project baseline. Branch maxima remain subject to a single compatible
+policy and full settlement on each success. Source: Appendix~\ref{app:sequential}
+and finite record [S10]; these are model calculations.}
+\label{fig:sequentialoptions}
+\end{figure}
+
+Comparing equal committed prefixes preserves the reward comparison.
+On their common domain,
+\begin{equation}
+A_{\mathrm b,K}-A_{\mathrm c,K}
+=(1-s_K)\min\!\left\{B,
+\left\lfloor\frac{B+4}{3}\right\rfloor\right\}.
+\end{equation}
+The entire random award agrees: it is \(B\) on every first-success
+branch and zero after all failures. Terminal capacity, installed status,
+and settled project claims agree branch by branch. The payment schedules
+differ. In the two-attempt example both committed policies install with
+probability \(13/16\) and deliver expected compensation \(13/4\),
+while their ordinary output differs by \(13/8\).
+
+Separately optimizing each institution can select different attempt limits
+and therefore different compensation, installation chances, and untried
+opportunities. Those outcomes must remain visible. The \(Q\)-only maximum
+does not price a beneficiary's preferred payment date, future use beyond
+the horizon, or a worker's interest in continued participation.
+
+\section{When contingent plans can share one history}
+\label{sec:compatibleplans}
+The sequential model preserves simultaneous branch optimization. Repetition
+alone therefore does not create a conflict between its continuations.
+The decisive condition is whether the maximizing branch schedules can share
+their decisions before the relevant observation. A finite criterion makes
+that condition explicit (Proposition~\ref{prop:compatible-maximizers}).
+
+Let \(\Policy\) be a finite nonempty set of policies satisfying all
+declared information and branchwise funding requirements. On a finite
+outcome set \(\Omega\), let \(M_\omega\) be the largest output in
+branch \(\omega\) among those policies, and let
+\(\mathcal O_\omega\) be the policies attaining it. For nonnegative
+weights \(w_\omega\) summing to one, write \(Q_\omega(\pi)\) for
+policy \(\pi\)'s ordinary-service output in branch \(\omega\).
+Define the compatibility gap
+\begin{equation}
+G(w)=\sum_\omega w_\omega M_\omega
+-\max_{\pi\in\Policy}\sum_\omega w_\omega Q_\omega(\pi)\ge0.
+\end{equation}
+It vanishes exactly when
+\begin{equation}
+\bigcap_{\omega:\,w_\omega>0}\mathcal O_\omega\ne\varnothing.
+\end{equation}
+Every branch maximum here is a projection of the same feasible policy class.
+Zero-probability outcomes retain their funding requirements; they need not
+be output-maximizing for the weighted bound to be attained.
+
+For comparison, consider a different preparation technology. One indivisible
+unit must be committed to method \(a\), method \(b\), or neither,
+before learning which method will work. A match yields one service; a mismatch
+yields zero. The feasible output pairs are
+\(\{(1,0),(0,1),(0,0)\}\). Each branch separately permits one service,
+but no policy produces \((1,1)\). At outcome probabilities
+\((\theta,1-\theta)\), the separate-maxima bound is one, the feasible
+expected maximum is \(\max\{\theta,1-\theta\}\), and the gap is
+\(\min\{\theta,1-\theta\}\). This example changes the technology;
+it does not contradict the ordered capacity model.
+
+For an institution making contingent agreements, the distinction is practical.
+Sufficient resources in each proposed continuation do not establish that
+the continuations can follow one earlier commitment. Access rules,
+irreversible preparation, or the distribution of decision authority can
+make different branch plans incompatible. Section~\ref{sec:control}
+records who can choose and what they can observe; the compatibility
+criterion asks whether the resulting plans can coexist in one policy.
+
+The finite sequential model is closed under its stated order, transition
+probabilities, costs, and endpoints. A next comparison can make preparation
+method-specific or put the choice of candidate inside the policy. It must
+then derive its own feasible joint outcome set before averaging separately
+optimal continuations. This provides a precise route from the present
+resource account toward institutions with decentralized choices and learning.
+
+\begin{thesisbox}
+A failed attempt can consume labor and preserve a worthwhile continuation.
+The value of that continuation depends on its cost, its conditional prospects,
+and the promises left to fulfill. A collection of attractive future outcomes
+is implementable only when their earlier commitments can belong to one policy.
+\end{thesisbox}

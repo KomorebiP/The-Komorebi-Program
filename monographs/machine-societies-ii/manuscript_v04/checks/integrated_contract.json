@@ -1,0 +1,120 @@
+{
+  "claim_id": "MSII_V04_INTEGRATED_ECONOMY",
+  "mathematics": {
+    "assertion_tested": "Compare independently constructed full finite action catalogues; forward terminal outcome sets and history counts against backward maxima and counts; expand selected short histories; compute royalty service-continuation kernels by deletion and cycle reachability; check optional and required copying outcome inclusion and aggregate claim conservation. All ranges below are exact, without sampling. Include capped-use compensation at the same B/H range, and a retained-old-method royalty kernel variant. Compare complete installed outcome sets with the proposed bounty and capped frontiers; check royalty optimum formulas in the declared horizon range; verify U,V,W potential inequalities on complete finite local action envelopes, independently of horizon.",
+    "coefficient_domain": "Z and Q; Python integer and fractions.Fraction arithmetic",
+    "conventions": "The exact model is manuscript_v04/notes/TARGET.md. States c in {1,2,4}, j in {0,1,2,3}, initial (4,0). Costs for successive stages are 1,2,1. One stage per epoch. Installation changes ordinary service costs next period. A bounty is earned once and may be paid in the installation period; all bounty debt must be settled at the endpoint. Royalty is paid per installed use in the current period. Maintenance and compensation consume the same per-period capacity budget. Terminal capacity is four; royalty continuation uses its contract-aware kernel. H=0 is included only as a recurrence base. Capped royalty opens cap B upon installation, pays nothing in the installation epoch, then pays min(q,d) per installed use. Its completed-compensation endpoint exhausts the cap; a residual cap is not matured debt. Half-share beneficiary allocations are divisible while aggregate bounty payments remain integer.",
+    "inputs": [
+      "all valid physical/stage states and bounded bounty-debt states",
+      "bounty sizes B=0..12, horizons H=0..12, both measured service regimes",
+      "royalties rho=0,1 for full histories and dynamic programs",
+      "kernel royalties rho=0,1/2,1,3/2,2",
+      "one-time copy gamma=0,1,2,3; B=0,2,4; H=0..8; both service regimes; optional/required copy",
+      "divisible half-share allocations of each remaining integer bounty B=0..12",
+      "capped-use payments p=min(q,d) after installation, B=0..12,H=0..12, same two service regimes",
+      "retained old-method action at each kernel royalty value",
+      "proposed bounty frontier Q<=2H-6, B+Q+ceil(Q/2)<=3H-7",
+      "proposed capped frontier H>=B+3, B<=Q<=2H-6-B",
+      "explicit finite potential tables U,V,W, transcribed in the verifier and manuscript proof"
+    ],
+    "bounds": {
+      "horizon": [
+        0,
+        12
+      ],
+      "bounty": [
+        0,
+        12
+      ],
+      "full_history_horizon": [
+        0,
+        4
+      ],
+      "full_history_bounties": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "copy_horizon": [
+        0,
+        8
+      ],
+      "copy_bounties": [
+        0,
+        2,
+        4
+      ],
+      "copy_costs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "royalty_rates": [
+        "0",
+        "1"
+      ],
+      "kernel_rates": [
+        "0",
+        "1/2",
+        "1",
+        "3/2",
+        "2"
+      ],
+      "local_certificate_domains": {
+        "capacities": [
+          1,
+          2,
+          4
+        ],
+        "stages": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "q": [
+          0,
+          3
+        ],
+        "p": [
+          0,
+          4
+        ],
+        "capped_remaining_cap": [
+          0,
+          3
+        ]
+      }
+    },
+    "non_claims": [
+      "Finite passes do not prove universal horizon formulas.",
+      "The institution is deterministic, fully observed, with one valid method and no strategic action selection or adversarial verification.",
+      "Bounty and royalty beneficiary rules are stipulated alternatives, not author decisions or claims of legitimacy.",
+      "A paid compute unit has a resource cost; ordinary output Q and beneficiary compute P remain separate outcomes.",
+      "The copy adds neither hardware nor productive capability beyond another identical episode; these checks do not evaluate general productive replication."
+    ]
+  },
+  "execution_artifacts": [
+    "manuscript_v04/notes/TARGET.md",
+    "manuscript_v04/notes/BASE_CHECKPOINT.json",
+    "manuscript_v04/checks/verify_integrated.py",
+    "manuscript_v04/notes/CONVENTION_REVISIONS.md"
+  ],
+  "software": [
+    {
+      "name": "computation Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "fractions.Fraction",
+      "version": "Python standard library 3.12.14"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

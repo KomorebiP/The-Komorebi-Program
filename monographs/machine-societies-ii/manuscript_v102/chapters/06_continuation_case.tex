@@ -1,0 +1,250 @@
+\par\Needspace{12\baselineskip}
+\section{A continuation requirement changes the production optimum}
+\label{app:terminal_case}
+
+The finite four-slot laboratory can now be strengthened by specifying what
+must remain possible after its last measured period. The distinction matters
+because a finite-output optimizer can consume capacity that a continuing
+institution still needs. This case isolates that boundary effect and proves
+the optimal totals for every integer horizon, rather than extrapolating the
+earlier finite table.
+
+The model remains deliberately small. Its state is \(s=(c,k)\), where
+\(c\in\{1,2,3,4\}\) is available capacity and \(k\in\{0,1\}\) records whether
+the improved service method is installed. An action \((m,d,q)\) chooses
+maintenance, successful research, and an integer service quantity:
+\begin{align}
+m&\in\{0,1\},\qquad d\in\{0,1-k\},\qquad q\in\mathbb Z_{\ge0},\\
+m+2d+\ind_{\{q>0\}}+(2-k)q&\le c, \label{eq:case-budget}\\
+c'&=\begin{cases}4,&m=1,\\\max(1,c-2),&m=0,\end{cases}
+&k'&=\max(k,d). \label{eq:case-update}
+\end{align}
+The initial state is \(s_0=(4,0)\). Research changes the next period's service
+cost. In this laboratory its two-slot cost includes whatever work makes
+the result usable at that point; the broader manuscript separates discovery,
+validation, and installation. Acceptance is deterministic here. There are
+no disturbances, failed certificates, prices, or additional liabilities.
+
+\subsection{The service continuation set}
+
+Define \(\mathcal V_{\mathrm{svc}}\) as the states from which there exists an
+infinite admissible action sequence providing \(q\ge1\) in \emph{every}
+subsequent period. A maintenance-only recovery period is therefore not
+permitted after the terminal date. This is one specified future promise,
+not a general definition of institutional survival.
+
+\begin{proposition}[Exact service continuation set]
+\label{prop:servicekernel}
+For \eqref{eq:case-budget}--\eqref{eq:case-update},
+\[
+\mathcal V_{\mathrm{svc}}=\{(4,0),(3,1),(4,1)\}.
+\]
+From \(s_0\), the reachable capacity values are \(1,2,4\). Consequently,
+a reachable terminal state belongs to \(\mathcal V_{\mathrm{svc}}\) exactly
+when its capacity is four.
+\end{proposition}
+\begin{proof}
+At \((4,0)\), maintenance with one service returns to \((4,0)\).
+At \((3,1)\), maintenance with one service reaches \((4,1)\); at
+\((4,1)\), maintenance with two services returns to \((4,1)\).
+These actions construct the required infinite continuations.
+
+The states \((1,0),(2,0),(1,1)\) cannot provide even one immediate service.
+At \((3,0)\), any positive service requires no maintenance and leads to
+\((1,0)\). At \((2,1)\), any positive service similarly leads to \((1,1)\).
+Thus the five excluded states have no such infinite continuation.
+Finally, the capacity update sends each of \(1,2,4\) back into
+\(\{1,2,4\}\), and the initial capacity is four. Each of these capacities,
+with each flag value, is reachable by explicit idle, research, or maintenance
+actions. The reachable intersection with the displayed set is
+\(\{(4,0),(4,1)\}\).
+\end{proof}
+
+This exact kernel also results from repeatedly deleting states with no
+positive-service transition into the current set. The eight initial states
+reduce first to five, then to the three displayed states, where the process
+stabilizes. An independent graph calculation finds the same set by identifying
+states from which a positive-service cycle is reachable.
+
+\subsection{A capacity potential and all-horizon output}
+
+Let \(F_H\) be the maximum of \(\sum_{t=0}^{H-1}q_t\) over all admissible
+\(H\)-period histories from \(s_0\). Let \(F_H^{\mathrm{svc}}\) impose the
+additional requirement \(s_H\in\mathcal V_{\mathrm{svc}}\).
+There is no positive-service mandate during those \(H\) periods, so research
+can receive an initial interval with no ordinary service.
+
+For a reachable post-discovery state, define
+\[
+\phi(c)=\ind_{\{c=4\}}.
+\]
+Every admissible transition with \(k=1\) satisfies
+\begin{equation}
+q\le2+\phi(c)-\phi(c').
+\label{eq:capacity-potential}
+\end{equation}
+The bound can be verified directly by the six possible capacity/maintenance
+cases:
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(c\) & \(m\) & largest \(q\) & \(c'\) &
+\(2+\phi(c)-\phi(c')\)\\
+\midrule
+4&1&2&4&2\\
+4&0&3&2&3\\
+2&1&0&4&1\\
+2&0&1&1&2\\
+1&1&0&4&1\\
+1&0&0&1&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each allowed smaller service quantity satisfies the same inequality.
+The potential records a one-unit advantage available by ending with depleted
+capacity; it is a proof certificate, not an additional physical resource.
+
+\begin{proposition}[Output with and without continued service capability]
+\label{prop:terminalthroughput}
+For every integer \(H\ge1\),
+\[
+F_H=2H-1,
+\qquad
+F_H^{\mathrm{svc}}=\max\{H,\,2H-2\}.
+\]
+\end{proposition}
+\begin{proof}
+Before discovery, the budget permits at most one service per period.
+If no discovery occurs, total output is at most \(H\). If the first research
+action occurs at time \(\tau\in\{0,\ldots,H-1\}\), then \(q_\tau=0\):
+research and one service would require at least \(2+1+2=5\) slots.
+The preceding \(\tau\) periods therefore contribute at most \(\tau\).
+
+There are \(H-\tau-1\) periods after research. Summing
+\eqref{eq:capacity-potential} over them gives
+\[
+\sum_{t=\tau+1}^{H-1}q_t
+\le2(H-\tau-1)+\phi(c_{\tau+1})-\phi(c_H).
+\]
+Since \(\phi(c_{\tau+1})\le1\) and \(\phi(c_H)\ge0\), unrestricted total
+output is at most \(2H-\tau-1\le2H-1\).
+Under the terminal requirement, Proposition~\ref{prop:servicekernel}
+gives \(\phi(c_H)=1\), improving the research-path bound to
+\(2H-\tau-2\le2H-2\). Together with the no-discovery bound, this proves
+both asserted upper bounds.
+
+Maintenance with one service in every period attains \(H\) and ends at
+\((4,0)\). Research with maintenance in the first period, followed by
+maintenance with two services in every remaining period, attains \(2H-2\)
+and ends at \((4,1)\). These constructions attain the terminal maximum.
+For \(H\ge2\), replace the last maintenance/two-service action in the latter
+construction by no maintenance and three services. This attains \(2H-1\)
+without the terminal condition. At \(H=1\), one service attains
+\(2H-1=1\).
+\end{proof}
+
+The boundary case \(H=1\) favors current service over research under either
+criterion. At \(H=2\), research and ordinary service tie under the continuation
+condition. For every \(H\ge3\), the research construction produces more
+accepted service than the all-service construction while retaining the
+declared future capability.
+
+The exact cost of this particular terminal promise is
+\[
+F_H-F_H^{\mathrm{svc}}
+=\begin{cases}0,&H=1,\\1,&H\ge2.\end{cases}
+\]
+This unit difference follows from the stipulated dynamics. It is not a
+universal cost of maintaining a machine institution.
+
+\subsection{A service mandate during the research window}
+
+\begin{proposition}[Mandatory service with continuation]
+\label{prop:mandatoryterminal}
+For any \(H\ge1\), if \(q_t\ge1\) is required in every measured period
+and \(s_H\in\mathcal V_{\mathrm{svc}}\), the unique admissible action
+history is \((m_t,d_t,q_t)=(1,0,1)\) for every \(t\).
+Its total output is \(H\).
+\end{proposition}
+\begin{proof}
+Research and positive service cannot coexist while \(k=0\), so the service
+mandate prevents discovery. At capacity four, the only positive quantity
+is \(q=1\). Omitting maintenance would leave capacity two, from which the
+next positive service is impossible. This excludes omission at every
+nonterminal period. At the last period, omission would instead violate
+the terminal continuation requirement. Maintenance is therefore required
+in every period.
+\end{proof}
+
+The comparison isolates a scheduling conflict. A temporary interval without
+ordinary service can enable larger later throughput. A service promise that
+already covers that interval can make the research schedule inadmissible.
+The model does not decide whose promise has priority, whether an imposed
+promise is legitimate, or whether another institution could supply the missing
+service while this one conducts research.
+
+\subsection{Discounting and a two-period investment decision}
+
+\begin{proposition}[The terminal condition changes the two-period objective]
+\label{prop:terminaldiscount}
+For \(0\le\delta\le1\), the maximum of \(q_0+\delta q_1\) over two-period
+histories with \(s_2\in\mathcal V_{\mathrm{svc}}\) is \(1+\delta\).
+\end{proposition}
+\begin{proof}
+The possible terminal-feasible output pairs are exactly
+\[
+(0,0),\quad(0,1),\quad(0,2),\quad(1,0),\quad(1,1).
+\]
+If the first quantity is one, research is impossible and the second
+quantity is at most one. If the first quantity is zero, research with
+maintenance can install the improved method, but terminal maintenance
+limits the second quantity to two. Each listed pair is realized by an
+admissible choice of research, maintenance, and service. Their largest
+discounted value is \(\max\{1+\delta,2\delta\}=1+\delta\).
+\end{proof}
+
+Without the terminal condition the objective is
+\(\max\{1+\delta,3\delta\}\), as in the earlier model. Thus a preference for
+the research schedule at this short horizon can depend entirely on permission
+to leave the institution depleted. At \(\delta=1\), terminal-feasible research
+ties ordinary service; it does not strictly improve two-period output.
+This makes terminal accounting part of horizon valuation itself.
+
+\subsection{Finite verification and its scope}
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(H\)&\shortstack{Unrestricted\\maximum}&
+\shortstack{Continuation\\maximum}&\shortstack{Mandatory\\maximum}&
+\shortstack{Continuation\\histories}\\
+\midrule
+1&1&1&1&3\\
+2&3&2&2&12\\
+3&5&4&3&52\\
+4&7&6&4&224\\
+5&9&8&5&972\\
+6&11&10&6&4248\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here “continuation histories” counts all feasible measured action histories
+whose terminal state is in \(\mathcal V_{\mathrm{svc}}\), including
+suboptimal ones. The mandatory maximum is unchanged if the same terminal
+condition is added, but the mandatory history count falls from two to one:
+the last-period omission of maintenance is removed.
+
+The exact verifier checks the entire eight-state action catalogue against
+the preserved v0.1 implementation, uses independent forward and backward
+dynamic programs through \(H=12\), and expands every history through \(H=4\)
+as an additional check. It verifies all twelve reachable post-discovery
+transitions in \eqref{eq:capacity-potential}. Two independent graph methods
+agree on the continuation set. Seven rational discount values confirm the
+two-period comparisons. No random sampling or floating-point arithmetic is
+used in this new run.
+
+The all-horizon conclusions come from the proofs above. The computation
+checks the implementation and selected finite consequences. It establishes
+no resilience to unmodeled disturbances, no funding of reward claims,
+and no empirical claim about an actual machine society.

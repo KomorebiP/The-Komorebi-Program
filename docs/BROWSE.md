@@ -22,7 +22,7 @@ These are editorial primary categories. The files remain in their original repos
 | Collection | Open |
 |---|---|
 | Core papers | [12 works](browse/PAPERS.md) |
-| Books and companion volumes | [19 works](browse/MONOGRAPHS.md) |
+| Books and companion volumes | [20 works](browse/MONOGRAPHS.md) |
 | Research programs | [49 works](browse/RESEARCH.md) |
 | Software packages | [5 works](browse/PACKAGES.md) |
 | Experiments | [5 works](browse/EXPERIMENTS.md) |
