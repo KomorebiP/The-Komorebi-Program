@@ -9,12 +9,13 @@ try{
  await p.evaluate(async()=>{
   const {mountArchivedLines}=await import(new URL('assets/sequence-archive-inspector.mjs',document.baseURI));
   const host=document.createElement('section');host.id='sfa04-context-test';document.querySelector('[data-sequence-workspace]').append(host);
-  const bodies=['From _Example_: (Start)','For n >= 5:','a(n) = (n +','  1)*n/2.','- _Example_, Jan 01 2000','(End)','  b(n)=n+1.','a(n)=n^2. "<img src=x onerror=alert(1)>"'];
+  const bodies=['From _Example_: (Start)','For n >= 5:','a(n) = (n +','  1)*n/2.','- _Example_, Jan 01 2000','(End)','  b(n)=n+1. - _Example_, Jan 01 2000 for n>=5. - _Other_, Jan 01 2001','a(n)=n^2. "<img src=x onerror=alert(1)>"'];
   mountArchivedLines(host,{id:'SFA-04:fixture',formulas:bodies.map((body,i)=>({body,line:i+1,notation_mask:0}))},3,value=>window.sfa04Selected=value);
  });
  const host=p.locator('#sfa04-context-test');assert.equal(await host.locator('.af-formula-block').count(),3);assert.equal(await host.locator('img').count(),0);checks.push('End marker separates the following indented entry and source text remains inert');
  const expression=host.locator('[data-source-role=expression]').first();await expression.locator('mjx-container').waitFor({timeout:60000});
  assert.match(await expression.textContent(),/1\)\*n\/2/);assert.equal(await host.locator('[data-source-role=condition]').isVisible(),true);assert.equal(await host.locator('[data-source-role=attribution]').isVisible(),true);checks.push('continued expression typesets beside visible condition and attribution');
+ assert.equal(await host.locator('.af-formula-block').nth(1).locator('[data-math-latex]').count(),0);assert.match(await host.locator('.af-formula-block').nth(1).textContent(),/for n>=5/);checks.push('a condition between citations remains visible without an unconditional math preview');
  for(const mode of ['source','typeset','both']){
   await p.locator('.uws-display-settings').evaluate(el=>el.open=true);await p.selectOption('#uws-formula-display',mode);
   assert.equal(await host.locator('[data-source-role=condition]').isVisible(),true);assert.equal(await host.locator('[data-source-role=attribution]').isVisible(),true);

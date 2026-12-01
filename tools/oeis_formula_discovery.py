@@ -95,7 +95,7 @@ def extract_simple_terms(text):
     found = []
     # Strip only an exact terminal citation. Inspect conditions before any
     # sentence truncation, including conditions preceding the assignment.
-    text=re.sub(r'\s+-\s+_[^\n]+?_,\s+[A-Z][a-z]{2}\s+\d{1,2}\s+\d{4}[.;]?\s*$','',text)
+    text=re.sub(r'\s+-\s+_[^_\n]+_,\s+[A-Z][a-z]{2}\s+\d{1,2}\s+\d{4}[.;]?\s*$','',text)
     guard=re.compile(r'\b(?:for|if|when|where|with|provided|assuming|unless)\b',re.I)
     for assignment in ASSIGNMENT.finditer(text):
         tail = text[assignment.end():].strip()
