@@ -34,7 +34,9 @@ def sha(raw):
 
 
 def compressed_json(path):
-    return path in JSON_FILES or bool(re.fullmatch(r'(?:notation/(?:data|reader)/[a-z0-9-]+|sequence-models/data/[0-9]{2})\.json', path))
+    return path in JSON_FILES or bool(re.fullmatch(
+        r'(?:notation/(?:data|reader)/[a-z0-9-]+|sequence-models/data/[0-9]{2}'
+        r'|search/[0-9a-f]{40}/(?:metadata|terms|postings/[0-9]+))\.json', path))
 
 
 def asset_name(path):

@@ -38,6 +38,9 @@ class DeliveryTests(unittest.TestCase):
         bundle = dict(work='book', url='downloads/book.zip', archive_bytes=len(files['downloads/book.zip']),
                       archive_sha256=hashlib.sha256(files['downloads/book.zip']).hexdigest(), files=[{'path': 'book.pdf'}])
         files['downloads/index.json'] = json.dumps([bundle]).encode()
+        search = 'search/'+'a'*40+'/'
+        for path in ('metadata.json', 'terms.json', 'postings/0.json', 'entries/0.json'):
+            files[search+path] = data
         page = ('<!doctype html><html><head><title>Reader</title></head><body><main><h1>Book</h1>'
                 '<a href="../downloads/book.zip">Download</a><a href=data/book.json download>JSON</a>'
                 '<a href="../assets/weighted-central-binomial-hankel.pdf">Paper PDF</a>'
@@ -59,6 +62,10 @@ class DeliveryTests(unittest.TestCase):
             self.assertTrue(report['byte_identity_verified'])
             self.assertIn('sequence-models/data/00.json',manifest['files'])
             self.assertIn('assets/sequence-formula-source.zip',manifest['files'])
+            search = 'search/'+'a'*40+'/'
+            for path in ('metadata.json', 'terms.json', 'postings/0.json'):
+                self.assertEqual(manifest['files'][search+path]['gzip'], search+path+'.gz')
+            self.assertEqual((root/(search+'entries/0.json')).read_bytes(), original[search+'entries/0.json'])
             for name in ('pdf', 'html'):
                 self.assertIn('assets/weighted-central-binomial-hankel.'+name, manifest['files'])
             for path in ('documents/files/original/source.json', 'documents/files/original/book.pdf'):
