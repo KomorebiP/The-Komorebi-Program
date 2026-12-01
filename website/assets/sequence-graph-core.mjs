@@ -1,7 +1,8 @@
 import {sequenceTransfer,rationalConvolution,transferAnchor} from './sequence-transfer-core.mjs';
 import {readQ} from './sequence-family-core.mjs';
 import {exact} from './sequence-atlas-core.mjs';
-export function directedRelations(edges){return edges.flatMap(edge=>[{...edge,reversed:false},...(edge.reversible?[{...edge,key:edge.key+'-reverse',source:edge.target,target:edge.source,reversed:true,statement:'Inverse direction of the cited reversible relation. '+edge.statement}]:[])]);}
+export function relationInputs(edge){return Array.isArray(edge.inputs)?edge.inputs:[edge.source];}
+export function directedRelations(edges){return edges.filter(edge=>edge.operator_type!=='egf-convolution'&&relationInputs(edge).length===1).flatMap(edge=>[{...edge,reversed:false},...(edge.reversible?[{...edge,key:edge.key+'-reverse',source:edge.target,target:edge.source,reversed:true,statement:'Inverse direction of the cited reversible relation. '+edge.statement}]:[])]);}
 export function relationPath(edges,source,target,maximum=6){
   if(!Number.isInteger(maximum)||maximum<1||maximum>8)throw Error('Choose a path bound from 1 to 8 relations.');if(source===target)return[];const outgoing=new Map();for(const edge of directedRelations(edges)){if(!outgoing.has(edge.source))outgoing.set(edge.source,[]);outgoing.get(edge.source).push(edge);}const queue=[{id:source,path:[]}],seen=new Set([source]);
   for(let i=0;i<queue.length;i++){const node=queue[i];if(node.path.length>=maximum)continue;for(const edge of outgoing.get(node.id)||[]){const path=[...node.path,edge];if(edge.target===target)return path;if(!seen.has(edge.target)){seen.add(edge.target);queue.push({id:edge.target,path});}}}return null;

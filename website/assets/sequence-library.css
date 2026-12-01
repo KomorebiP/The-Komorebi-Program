@@ -1085,3 +1085,15 @@
 
 /* Small worked sums retain the target column on narrow readers. */
 .uws-worked-table{table-layout:fixed;width:100%!important;min-width:0!important}.uws-worked-table caption{white-space:normal;overflow-wrap:anywhere}.uws-worked-table th,.uws-worked-table td{padding:.45rem .35rem;white-space:normal;overflow-wrap:anywhere;min-width:0}.uws-worked-table th:first-child{width:2rem}.uws-worked-table th:last-child{width:2.75rem}.uws-worked-table .uws-example-calculation{min-width:0;white-space:normal;overflow-wrap:anywhere}.uws-example-calculation p{margin:.25rem 0}
+.uws-worked-table.uws-product-table th:last-child{width:25%}
+.uws-product-output-label{display:none}
+.uws-product-table .uws-example-calculation details{margin-top:.4rem}
+@media(max-width:40rem){
+ .uws-worked-table.uws-product-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .uws-product-table tbody,.uws-product-table tbody tr{display:block;width:100%}
+ .uws-product-table tbody tr{border-top:1px solid var(--sq-edge,#63756c);padding:.5rem 0}
+ .uws-product-table tbody th,.uws-product-table tbody td{display:block;width:auto;border:0;padding:.35rem .5rem}
+ .uws-product-table tbody th:first-child{width:auto}
+ .uws-product-table tbody th::before{content:'n = '}
+ .uws-product-table .uws-product-output-label{display:inline;font-weight:600}
+}

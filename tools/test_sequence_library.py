@@ -163,7 +163,7 @@ class SequenceLibraryTests(unittest.TestCase):
 
     def test_unified_records_preserve_old_ids_offsets_and_formula_types(self):
         entries=library_entries(catalogue());self.assertEqual(len(entries),2358);self.assertEqual(len({x['id'] for x in entries}),2358)
-        self.assertEqual(sum(len(x['formulas']) for x in entries),7262)
+        self.assertEqual(sum(len(x['formulas']) for x in entries),7367)
         self.assertTrue(all(len(x['terms'])==(sum(x['triangle']['row_lengths']) if x.get('triangle') else 48 if x['id'].startswith('KFOR-KB-') else 24) for x in expanded_catalogue()))
         self.assertTrue(any(x['offset']==2 for x in entries))
         for kind in ['reciprocal','catalan','central-binomial']:
