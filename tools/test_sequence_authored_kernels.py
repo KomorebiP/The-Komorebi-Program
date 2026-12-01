@@ -58,9 +58,9 @@ class AuthoredKernelTests(unittest.TestCase):
             self.assertEqual(row['offset'],0)
             self.assertIsNone(row['oeis'])
             self.assertFalse(row.get('source_claimed_oeis'))
-            self.assertEqual(len(row['formulas']),{3:6,4:7,5:4,6:7,12:6,13:6,22:6,24:6,15:3,16:3,20:3,29:4,31:3,32:5}.get(row['source_example'],5))
+            self.assertEqual(len(row['formulas']),{3:6,4:7,5:7,6:7,12:6,13:6,22:6,24:6,15:5,16:5,20:5,29:4,31:4,32:7}.get(row['source_example'],5))
             self.assertEqual([f['kind'] for f in row['formulas'][:3]],['finite sum','coefficient formula','generating function'])
-            self.assertTrue(all(f['latex'] and f['note'] and f['source'].endswith(('AUTHORED_KERNEL_CATALOGUE.md','AUTHORED_KERNEL_RESIDUES.md','AUTHORED_KERNEL_READING.md')) for f in row['formulas']))
+            self.assertTrue(all(f['latex'] and f['note'] and f['source'].endswith(('AUTHORED_KERNEL_CATALOGUE.md','AUTHORED_KERNEL_RESIDUES.md','AUTHORED_KERNEL_READING.md','AUTHORED_SHIFTED_CONSTRUCTIONS.md')) for f in row['formulas']))
             self.assertTrue(all(str(int(v))==v for v in row['terms']))
         by_id={r['id']:r for r in rows}
         self.assertEqual(by_id['KFOR-AK-23']['terms'][:4],['0','0','0','3'])
@@ -75,7 +75,7 @@ class AuthoredKernelTests(unittest.TestCase):
         family=next(f for f in data['families'] if f['id']==FAMILY_ID)
         self.assertEqual(set(family['record_ids']),{r['id'] for r in authored_kernel_catalogue()})
         self.assertEqual(len(rows),2358)
-        self.assertEqual(sum(len(r['formulas']) for r in rows),7250)
+        self.assertEqual(sum(len(r['formulas']) for r in rows),7262)
         self.assertEqual(len(authored_kernel_families()),1)
 
     def test_existing_oeis_receipt_keeps_new_records_pending(self):

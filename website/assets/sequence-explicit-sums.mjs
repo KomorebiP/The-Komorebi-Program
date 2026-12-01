@@ -11,10 +11,16 @@ export function finiteSumReading(model){
 
 export function formulaKind(title='',kind=''){
   const text=(title+' '+kind).toLowerCase();
+  if(/differential equation/.test(text))return 'Differential equations';
   if(/recurr/.test(text))return 'Recurrences';
   if(/generating|\bogf\b|\begf\b/.test(text))return 'Generating functions';
   if(/sum|binomial|multinomial/.test(text))return 'Finite sums';
   if(/binet|closed|explicit/.test(text))return 'Closed forms';
   if(/coefficient/.test(text))return 'Coefficient formulas';
   return 'Other formulas and definitions';
+}
+
+export function formulaGroupOrder(kinds){
+  const present=new Set(kinds),priority=['Closed forms','Other formulas and definitions','Finite sums','Recurrences','Differential equations','Generating functions','Coefficient formulas'];
+  return [...priority.filter(k=>present.has(k)),...present].filter((k,i,all)=>all.indexOf(k)===i);
 }
