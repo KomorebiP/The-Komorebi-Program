@@ -28,6 +28,12 @@ def line_role(text):
     if re.match(r'^\s*(?:Here\b|Note\b|Proof\b|Example\b|\||-{4})',text,re.I):return 'context'
     return 'expression' if EXPRESSION.search(s['masked']) else 'context'
 
+def condition_header(text):
+    # A complete conditional statement or an attributed entry is not a header
+    # for the next independent formula. Ambiguous unclosed context is retained.
+    return bool(CONDITION.search(text) and (text.rstrip().endswith(':') or not (
+        re.search(r'\s+-\s+_[^_]+_,',text) or re.search(r'\bthen\b\s+\S',scan_source(text)['masked'],re.I))))
+
 def advance(stack,brackets,diagnostics):
     pairs={')':'(',']':'[','}':'{'}
     for c in brackets:
@@ -49,7 +55,7 @@ def formula_blocks(lines):
         continued=adjacent and not current['stop'] and (explicit>0 or not starts and (
             current['stack'] or re.search(r'[=+*/^,\\]\s*$',previous['body']) or re.search(r'^\s{2,}\S',body)
             or re.search(r'^\s*From\s+_[^_]+_.*:\s*$',previous['body'],re.I)
-            or CONDITION.search(previous['body']) and (not current['math'] or previous['body'].rstrip().endswith(':'))
+            or condition_header(previous['body']) and (not current['math'] or previous['body'].rstrip().endswith(':'))
             or re.search(r'^\s*-\s+_[^_]+_,\s+[A-Z][a-z]{2}\s+\d{1,2}\s+\d{4}',body)
             or operator and current['math'] and not re.search(r'[.;]\s*$',previous['body'])
             or tail_condition and current['math']

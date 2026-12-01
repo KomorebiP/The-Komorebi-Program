@@ -23,6 +23,7 @@ function advance(stack,brackets,diagnostics){
  const pairs={')':'(',']':'[','}':'{'};
  for(const c of brackets){if('([{'.includes(c))stack.push(c);else if(!stack.length||stack.pop()!==pairs[c])diagnostics.add('mismatched_delimiter');}
 }
+function conditionHeader(text){return condition.test(text)&&(text.trimEnd().endsWith(':')||!(/\s+-\s+_[^_]+_,/.test(text)||/\bthen\b\s+\S/i.test(scanSource(text).masked)));}
 export function formulaBlocks(formulas){
  if(!Array.isArray(formulas))throw Error('Missing archived formula lines.');
  const blocks=[];let current=null,explicit=0;
@@ -31,7 +32,7 @@ export function formulaBlocks(formulas){
   if(index&&f.line<=formulas[index-1].line)throw Error('Source lines must be in strictly increasing physical order');
   const scan=scanSource(f.body),starts=scan.markers.includes('start'),previous=current?.lines.at(-1),adjacent=previous&&f.line===previous.line+1;
   const tailCondition=condition.test(f.body)&&!f.body.trimEnd().endsWith(':'),operator=/^\s*[+*/^\-]/.test(f.body)&&!attribution.test(f.body);
-  const continued=adjacent&&!current.stop&&(explicit>0||!starts&&(current.stack.length||/[=+*/^,\\]\s*$/.test(previous.body)||/^\s{2,}\S/.test(f.body)||/^\s*From\s+_[^_]+_.*:\s*$/i.test(previous.body)||condition.test(previous.body)&&(!current.math||previous.body.trimEnd().endsWith(':'))||/^\s*-\s+_[^_]+_,\s+[A-Z][a-z]{2}\s+\d{1,2}\s+\d{4}/.test(f.body)||operator&&current.math&&!/[.;]\s*$/.test(previous.body)||tailCondition&&current.math||/^\s*a\(\s*-?\d+\s*\)\s*=/.test(f.body)&&current.recurrence));
+  const continued=adjacent&&!current.stop&&(explicit>0||!starts&&(current.stack.length||/[=+*/^,\\]\s*$/.test(previous.body)||/^\s{2,}\S/.test(f.body)||/^\s*From\s+_[^_]+_.*:\s*$/i.test(previous.body)||conditionHeader(previous.body)&&(!current.math||previous.body.trimEnd().endsWith(':'))||/^\s*-\s+_[^_]+_,\s+[A-Z][a-z]{2}\s+\d{1,2}\s+\d{4}/.test(f.body)||operator&&current.math&&!/[.;]\s*$/.test(previous.body)||tailCondition&&current.math||/^\s*a\(\s*-?\d+\s*\)\s*=/.test(f.body)&&current.recurrence));
   if(!continued){current={id:'SRD-01:block:'+f.line,lines:[],reason:starts?'explicit OEIS block':'source entry',closed:true,stack:[],diagnostics:new Set(),stop:false,math:false,recurrence:false,profile:PARSER_PROFILE};blocks.push(current);}
   for(const marker of scan.markers){if(marker==='start'){explicit++;current.reason='explicit OEIS block';current.closed=false;}else if(explicit){explicit--;current.closed=explicit===0;}else current.diagnostics.add('orphan_end');}
   current.lines.push({...f});advance(current.stack,scan.brackets,current.diagnostics);if(scan.quote_open)current.diagnostics.add('unclosed_quote');
