@@ -5,6 +5,7 @@ import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {COMPARISON_CERTIFICATE_SCHEMA,createComparisonCertificate,verifyComparisonCertificate,assessCertificateCatalogue} from '../website/assets/sequence-comparison-certificate.mjs';
 import {localSource,customSource,familySource,referenceSource,WORKBENCH_DEFAULTS} from '../website/assets/sequence-workbench-core.mjs';
 import {certificateInspectionWindow,certificateInspectionCSV,CERTIFICATE_INSPECTION_PAGE_SIZE} from '../website/assets/sequence-certificate-inspection.mjs';
@@ -350,7 +351,7 @@ test('offline Node checker verifies a downloaded file and exits nonzero on corru
   try{
     writeFileSync(filename,JSON.stringify(certificate,null,2)+'\n','utf8');
     const run=()=>spawnSync(process.execPath,
-      [new URL('./verify_sequence_comparison_certificate.mjs',import.meta.url).pathname,filename],
+      [fileURLToPath(new URL('./verify_sequence_comparison_certificate.mjs',import.meta.url)),filename],
       {encoding:'utf8'});
     const accepted=run();
     assert.equal(accepted.status,0,accepted.stderr);
