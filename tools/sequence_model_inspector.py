@@ -74,7 +74,7 @@ def build_discovery(site,entries,generalized):
         aid='A%06d'%rid;add('rational',aid,aid+' · '+archived_names[rid],'sequence-library.html?model='+aid+'#sh-model-panel','offset '+str(offset)+' valuation '+('infinity zero' if v is None else str(v)))
     if len({(r['collection'],r['id']) for r in rows})!=len(rows):raise ValueError('Duplicate namespaced discovery record')
     counts=dict(collections.Counter(r['collection'] for r in rows))
-    assert counts==dict(interactive=2333,generalized=46,graph=537,coverage=coverage_status['admission_records'],rational=41013)
+    assert counts==dict(interactive=2358,generalized=47,graph=537,coverage=coverage_status['admission_records'],rational=41013)
     site.write('sequence-models/discovery.json',dump(dict(schema=1,counts=counts,metadata_source=workspace_pins['metadata_source'],records=rows)))
     return counts
 

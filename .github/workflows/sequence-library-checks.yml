@@ -111,6 +111,7 @@ jobs:
           python -B -m unittest discover -s tools -p 'test_sequence_closed_forms_extended.py' -v 2>&1 | tee .sequence-checks/reports/closed-forms-extended-tests.log
           python -B -m unittest discover -s tools -p 'test_sequence_closed_forms_central.py' -v 2>&1 | tee .sequence-checks/reports/closed-forms-central-tests.log
           python -B -m unittest discover -s tools -p 'test_sequence_algebraic_kernel_examples.py' -v 2>&1 | tee .sequence-checks/reports/algebraic-kernel-tests.log
+          python -B -m unittest discover -s tools -p 'test_sequence_authored_kernels.py' -v 2>&1 | tee .sequence-checks/reports/authored-kernel-tests.log
           python -B -m unittest discover -s tools -p 'test_sequence_polynomial_hankel.py' -v 2>&1 | tee .sequence-checks/reports/polynomial-hankel-tests.log
           python -B -m unittest discover -s tools -p 'test_sequence_differential_hankel.py' -v 2>&1 | tee .sequence-checks/reports/differential-hankel-tests.log
           python -B -m unittest discover -s tools -p 'test_sequence_differential_hankel_bridge.py' -v 2>&1 | tee .sequence-checks/reports/differential-hankel-bridge.log
@@ -156,6 +157,7 @@ jobs:
           node tools/test_sequence_workspace_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/workspace-browser 2>&1 | tee .sequence-checks/reports/workspace-browser.log
           node tools/test_sequence_access_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/access-browser 2>&1 | tee .sequence-checks/reports/access-browser.log
           node tools/test_sequence_formula_integration_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/formula-integration
+          node tools/test_sequence_authored_kernels_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/authored-kernels
           node tools/test_sequence_complete_interface_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/complete-interface
           node tools/test_sequence_record_reading_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/record-reading
           node tools/test_sequence_reading_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/sequence-reading 2>&1 | tee .sequence-checks/reports/sequence-reading.log
