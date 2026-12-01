@@ -28,5 +28,14 @@ export function modelReading(model){
 export function recordRelations(record,library,network){
   const own=library.find(r=>r.record_id===record.record_id),labels=associatedLabels({...record,oeis:own?.oeis??record.oeis}),wanted=new Set(labels);
   const edges=(network?.edges||[]).filter(e=>wanted.has(e.target)||(e.inputs||[]).some(id=>wanted.has(id)));
-  return {labels,records:library.filter(r=>r.record_id===record.record_id||r.oeis.some(id=>wanted.has(id))),edges};
+  const byId=new Map(library.filter(r=>r.collection==='interactive').map(r=>[r.id,r])),declared=new Map();
+  for(const owner of library)for(const edge of owner.library_relations||[]){
+    const source=byId.get(edge.source_id),target=byId.get(edge.target_id);
+    if(!source||!target||owner.id!==edge.target_id||edge.evidence!=='EXACT'||typeof edge.key!=='string'||typeof edge.expression!=='string'||typeof edge.latex!=='string'||typeof edge.index_map?.source!=='string'||typeof edge.index_map?.target!=='string')continue;
+    if(source.record_id!==record.record_id&&target.record_id!==record.record_id)continue;
+    // Only explicit typed endpoints participate. A-number overlap never
+    // promotes a library identity to an archived rational-model identity.
+    if(!declared.has(edge.key))declared.set(edge.key,{...edge,source_record:source,target_record:target});
+  }
+  return {labels,records:library.filter(r=>r.record_id===record.record_id||r.oeis.some(id=>wanted.has(id))),edges,declared:[...declared.values()]};
 }
