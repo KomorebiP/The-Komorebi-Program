@@ -12,7 +12,7 @@ export function formulaLibrary(entries,records){
     const entry=r.collection==='interactive'?interactive.get(r.id):r.reading;
     if(!entry)return [];
     const formulas=storedFormulas(entry);if(!formulas.length)return [];
-    return [{...r,formulas,oeis:associatedLabels({...r,oeis:r.oeis??entry.oeis}),status:entry.status||'See the maintained record for assumptions and evidence.'}];
+    return [{...r,formulas,library_relations:Array.isArray(entry.library_relations)?entry.library_relations.map(edge=>({...edge})):[],oeis:associatedLabels({...r,oeis:r.oeis??entry.oeis}),status:entry.status||'See the maintained record for assumptions and evidence.'}];
   });
 }
 export function relatedFormulas(library,labels,exclude){

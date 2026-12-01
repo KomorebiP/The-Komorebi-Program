@@ -24,7 +24,7 @@ class ExactCalculatorHandoffTests(unittest.TestCase):
         self.assertEqual(len(authored),25)
         for row in authored:
             self.assertNotIn('calculator',row,row['id'])
-            self.assertEqual(len(row['formulas']),3)
+            self.assertEqual(len(row['formulas']),{3:4,4:5,5:4,6:5,15:3,16:3,20:3,29:4,31:3,32:5}.get(row['source_example'],5))
             self.assertEqual(len(row['terms']),24)
         records=[row for row in closed if not row.get('authored_kernel_addition')]
         self.assertEqual(len(records),41)

@@ -48,7 +48,7 @@ class GeneralizedFamiliesTests(unittest.TestCase):
         data = family_catalogue(entries)
         self.assertEqual(entries,before)
         ids = {e['id'] for e in entries}
-        self.assertEqual(len(data['relations']), 1231)
+        self.assertEqual(len(data['relations']), 1246)
         for family in data['families']:
             self.assertLessEqual(set(family['record_ids']), ids)
         for edge in data['relations']:

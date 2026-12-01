@@ -112,6 +112,8 @@ jobs:
           python -B -m unittest discover -s tools -p 'test_sequence_closed_forms_central.py' -v 2>&1 | tee .sequence-checks/reports/closed-forms-central-tests.log
           python -B -m unittest discover -s tools -p 'test_sequence_algebraic_kernel_examples.py' -v 2>&1 | tee .sequence-checks/reports/algebraic-kernel-tests.log
           python -B -m unittest discover -s tools -p 'test_sequence_authored_kernels.py' -v 2>&1 | tee .sequence-checks/reports/authored-kernel-tests.log
+          python -B -m unittest discover -s tools -p 'test_sequence_authored_residues.py' -v 2>&1 | tee .sequence-checks/reports/authored-residue-tests.log
+          node --test tools/test_sequence_declared_relations.mjs
           python -B -m unittest discover -s tools -p 'test_sequence_polynomial_hankel.py' -v 2>&1 | tee .sequence-checks/reports/polynomial-hankel-tests.log
           python -B -m unittest discover -s tools -p 'test_sequence_differential_hankel.py' -v 2>&1 | tee .sequence-checks/reports/differential-hankel-tests.log
           python -B -m unittest discover -s tools -p 'test_sequence_differential_hankel_bridge.py' -v 2>&1 | tee .sequence-checks/reports/differential-hankel-bridge.log
@@ -144,7 +146,9 @@ jobs:
         run: |
           python -m http.server 8846 --bind 127.0.0.1 --directory .sequence-checks/site > .sequence-checks/reports/server.log 2>&1 &
           sequence_server_pid=$!
-          trap 'kill "$sequence_server_pid"' EXIT
+          python -B tools/sequence_delivery_preview.py --root .sequence-checks/site --port 8847 --packaged > .sequence-checks/reports/packaged-server.log 2>&1 &
+          sequence_packaged_pid=$!
+          trap 'kill "$sequence_server_pid" "$sequence_packaged_pid"' EXIT
           node tools/test_sequence_binomial_reading_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/binomial-reading 2>&1 | tee .sequence-checks/reports/binomial-reading.log
           node tools/test_sequence_search_accessibility_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/search-accessibility-browser 2>&1 | tee .sequence-checks/reports/search-accessibility-browser.log
           node tools/test_sequence_network_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/network-browser 2>&1 | tee .sequence-checks/reports/network-browser.log
@@ -158,6 +162,7 @@ jobs:
           node tools/test_sequence_access_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/access-browser 2>&1 | tee .sequence-checks/reports/access-browser.log
           node tools/test_sequence_formula_integration_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/formula-integration
           node tools/test_sequence_authored_kernels_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/authored-kernels
+          node tools/test_sequence_authored_residues_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/authored-residues-packaged
           node tools/test_sequence_complete_interface_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/complete-interface
           node tools/test_sequence_record_reading_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/record-reading
           node tools/test_sequence_reading_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/sequence-reading 2>&1 | tee .sequence-checks/reports/sequence-reading.log
