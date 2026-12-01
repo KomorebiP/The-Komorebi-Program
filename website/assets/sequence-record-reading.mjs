@@ -1,7 +1,9 @@
 /* Presentation of fixed models and declared relationships. Komorebi P. */
 import {associatedLabels} from './sequence-formula-library.mjs';
+import {productExamples} from './sequence-product-examples.mjs';
 const integer=/^-?(?:0|[1-9][0-9]*)$/;
 export function relationExamples(relation){
+ if(relation.operator_type==='egf-convolution')return productExamples(relation);
  const source=relation.source_record?.example_window,target=relation.target_record?.example_window;
  if(!Array.isArray(relation.examples)||relation.examples.length>8||source?.offset!==0||target?.offset!==0||!Array.isArray(source.terms)||!Array.isArray(target.terms))return [];
  const valid=v=>typeof v==='string'&&integer.test(v)&&v.length<=1024;
@@ -45,12 +47,15 @@ export function recordRelations(record,library,network){
   const edges=(network?.edges||[]).filter(e=>wanted.has(e.target)||(e.inputs||[]).some(id=>wanted.has(id)));
   const byId=new Map(library.filter(r=>r.collection==='interactive').map(r=>[r.id,r])),declared=new Map();
   for(const owner of library)for(const edge of owner.library_relations||[]){
-    const source=byId.get(edge.source_id),target=byId.get(edge.target_id);
-    if(!source||!target||owner.id!==edge.target_id||edge.evidence!=='EXACT'||typeof edge.key!=='string'||typeof edge.expression!=='string'||typeof edge.latex!=='string'||typeof edge.index_map?.source!=='string'||typeof edge.index_map?.target!=='string')continue;
-    if(source.record_id!==record.record_id&&target.record_id!==record.record_id)continue;
+    const product=edge.operator_type==='egf-convolution',ids=product?edge.input_ids:[edge.source_id];
+    if(edge.operator_type&&!product||!Array.isArray(ids)||ids.length!==(product?2:1)||ids.some(id=>typeof id!=='string'))continue;
+    const inputs=ids.map(id=>byId.get(id)),source=inputs[0],target=byId.get(edge.target_id);
+    if(inputs.some(r=>!r)||!target||owner.id!==edge.target_id||edge.evidence!=='EXACT'||typeof edge.key!=='string'||typeof edge.expression!=='string'||typeof edge.latex!=='string'||typeof edge.index_map?.target!=='string')continue;
+    if(product?(!Number.isSafeInteger(edge.degree_multiplier)||edge.degree_multiplier<2||edge.degree_multiplier>16||!Array.isArray(edge.index_map.inputs)||edge.index_map.inputs.length!==2||edge.index_map.inputs.some(x=>typeof x!=='string')):typeof edge.index_map.source!=='string')continue;
+    if(!inputs.some(r=>r.record_id===record.record_id)&&target.record_id!==record.record_id)continue;
     // Only explicit typed endpoints participate. A-number overlap never
     // promotes a library identity to an archived rational-model identity.
-    if(!declared.has(edge.key))declared.set(edge.key,{...edge,source_record:source,target_record:target});
+    if(!declared.has(edge.key))declared.set(edge.key,{...edge,source_record:source,...(product?{input_records:inputs}:{}),target_record:target});
   }
   return {labels,records:library.filter(r=>r.record_id===record.record_id||r.oeis.some(id=>wanted.has(id))),edges,declared:[...declared.values()]};
 }

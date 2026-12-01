@@ -107,13 +107,13 @@ class ShiftedConstructionTests(unittest.TestCase):
  def test_complete_predecessor_preservation_and_resource_caps(self):
   from sequence_atlas import catalogue
   from sequence_library import library_entries
-  rows=library_entries(catalogue());self.assertEqual(len(rows),2358);self.assertEqual(sum(len(r['formulas']) for r in rows),7262)
+  rows=library_entries(catalogue());self.assertEqual(len(rows),2358);self.assertEqual(sum(len(r['formulas']) for r in rows),7367)
   forms=[f for r in rows for f in r['formulas'] if f.get('id','').startswith('SFA-06:')];self.assertEqual(len(forms),12);self.assertEqual(len(shifted_relations()),3)
   original=deepcopy(rows)
   for row in original:
-   row['formulas']=[f for f in row['formulas'] if not f.get('id','').startswith('SFA-06:')]
+   row['formulas']=[f for f in row['formulas'] if not f.get('id','').startswith(('SFA-06:','SFA-07:'))]
    if 'library_relations' in row:
-    row['library_relations']=[e for e in row['library_relations'] if not e['key'].startswith('SFA-06:')]
+    row['library_relations']=[e for e in row['library_relations'] if not e['key'].startswith(('SFA-06:','SFA-07:'))]
     if not row['library_relations']:row.pop('library_relations')
   pin=json.loads((Path(__file__).parent/'fixtures/sequence-authored-shifted-predecessor.json').read_bytes());self.assertEqual(hashlib.sha256(json.dumps(original,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest(),pin['sha256'])
   for bad in (0,129,True,1.5):
