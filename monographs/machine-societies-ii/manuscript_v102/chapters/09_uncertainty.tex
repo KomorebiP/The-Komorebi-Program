@@ -1,0 +1,251 @@
+\paperpart{X}{Validation risk and contingent rewards}
+
+\section{A result that must be learned before acting on it}
+\label{sec:riskmodel}
+The next model charges unsuccessful work to the same resource account.
+It retains the capacity law and the costs of candidate generation,
+validation, and installation. Validation now reveals whether the
+candidate can support the improved method. The model also makes retained
+old-method access explicit, including after successful installation.
+
+With known probability \(\theta\in[0,1]\), validation succeeds and reaches
+stage \(j=2\). Otherwise it reaches an observed failure state \(j=F\).
+The two-unit validation cost is paid before the result is observed, on both
+branches. The failure state permits maintenance and old-method service but
+no retry or second candidate. Installation still requires a later period.
+This is uncertainty about a candidate's usable outcome, with a correctly
+observed result; errors in the test or strategic misrepresentation are not
+introduced by this transition.
+
+The old method remains available throughout, including after installation.
+After installation, bounty settlement can accompany service by either method.
+Under the capped-use rule, only
+new-method service earns \(p=\min(q,d)\); old-method service has \(p=0\)
+and leaves the remaining cap unchanged. Each choice pays its own physical
+service cost. Ordinary service and delivered beneficiary compute remain
+different outcome coordinates.
+
+A policy is \emph{nonanticipating}: its actions before the result cannot
+depend on which result will later occur. After observation, the policy may
+respond differently on success and failure. This condition matters when
+comparing branch schedules. Choosing an optimal success history and an optimal
+failure history separately does not generally exhibit a policy that can
+implement both. Their actions before the observation must agree.
+
+For the committed comparison, the institution attempts validation once,
+installs on success, and completely delivers the agreed award \(B\) on that
+branch. Failure creates no project award. Each branch must end with capacity
+four and no remaining project reward. Thus the success endpoint is
+\((c,j,d)=(4,3,0)\), and the failure endpoint is \((4,F,0)\).
+Both endpoints support continuing old-method service. The contingency policy
+is certified on both branches even when \(\theta=0\) or \(1\); those
+boundary probabilities change the weights assigned to already feasible
+branches.
+
+The modeled payment is a discovery award. A zero project award on failure
+does not decide whether the work counts as labor or whether its executing
+workers should be paid. Ordinary compensation for those roles would require
+its own contractual allocation. Nor does the failure state assert that failed
+research never produces useful information: this one-candidate model provides
+no subsequent research opportunity on which that information could act.
+
+\section{Jointly attainable success and failure outcomes}
+\label{sec:riskfrontier}
+Let \(H,B\) be nonnegative integers and let \(Q_s\) and \(Q_f\) be
+ordinary-service totals on success and failure.
+Define the two deterministic success maxima on their feasible domains:
+\begin{align}
+M_{\mathrm b}(H,B)&=2H-L(B),
+& L(B)&=\max\!\left\{6,\left\lceil\frac{14+2B}{3}\right\rceil\right\},
+\\
+M_{\mathrm c}(H,B)&=2H-6-B.
+\end{align}
+The bounty domain is \(H\ge3\), \(B\le3H-7\). The completed capped-use
+domain is \(H\ge B+3\). An empty installed branch remains empty; it is
+not assigned a negative output.
+
+Appendix~\ref{app:uncertainty} establishes the complete branch sets:
+\begin{align}
+\mathcal R_{\mathrm b}(H,B)
+&=\{0,\ldots,M_{\mathrm b}(H,B)\}
+\times\{0,\ldots,H-2\},
+\label{eq:risk-main-bounty-rectangle}\\
+\mathcal R_{\mathrm c}(H,B)
+&=\{B,\ldots,M_{\mathrm c}(H,B)\}
+\times\{0,\ldots,H-2\}.
+\label{eq:risk-main-cap-rectangle}
+\end{align}
+These are sets of integer pairs \((Q_s,Q_f)\). They include every jointly
+attainable pair, not just a maximum on each branch.
+
+The failure bound \(Q_f\le H-2\) records two ordinary-service opportunities
+lost when the project is attempted. Validation cannot share its period with
+old-method service. Candidate generation either takes another zero-service
+period, or supplies a service while omitting maintenance and consequently
+requires a later zero-service repair period. Retaining full terminal capacity
+prevents that repair from being omitted at the endpoint.
+
+The rectangular form is justified by a common construction. Maintain and
+generate a candidate in the first period, then maintain and validate in the
+second. These actions are identical before the result. On success, the third
+period installs the method and the earlier frontier construction supplies any
+allowed \(Q_s\). On failure, maintained old-method service in selected
+remaining periods supplies any \(Q_f\) between zero and \(H-2\).
+Both schedules preserve their capacity and settlement conditions.
+
+Retaining the old method does not enlarge the relevant success bounds. In
+the bounty branch, the new method can replace an old-method service at weakly
+lower cost with the same payment. In the capped branch, old-method service
+still obeys the local bound on service plus payment, and exhausting the cap
+still requires at least \(B\) ordinary services. The enlarged action domain
+is checked explicitly in the proofs.
+
+For a fixed probability, reward rule \(r\in\{\mathrm b,\mathrm c\}\),
+and \((Q_s,Q_f)\in\mathcal R_r(H,B)\), the
+deterministic expected outcomes are therefore
+\begin{align}
+\E Q&=\theta Q_s+(1-\theta)Q_f,\\
+\E P&=\theta B,
+\qquad \Pr\{\text{installation}\}=\theta.
+\label{eq:risk-main-outcome-image}
+\end{align}
+This is a finite weighted image of integer pairs. It need not fill every real
+value between its endpoints. Allowing an independent lottery over policies
+would convexify the set, but no such randomization is required to attain its
+maximum ordinary output.
+
+\section{Success probability changes the adoption threshold}
+\label{sec:riskadoption}
+Because the branch maxima can be attained by one policy, the committed
+ordinary-output maximum for either rule \(r\in\{\mathrm b,\mathrm c\}\) is
+\begin{equation}
+A_r(H,B,\theta)
+=\theta M_r(H,B)+(1-\theta)(H-2).
+\label{eq:risk-main-expected-max}
+\end{equation}
+On the common feasible domain \(H\ge B+3\), the difference is
+\begin{equation}
+A_{\mathrm b}-A_{\mathrm c}
+=\theta\bigl(B+6-L(B)\bigr)
+=\theta\min\!\left\{B,\left\lfloor\frac{B+4}{3}\right\rfloor\right\}.
+\label{eq:risk-main-timing-advantage}
+\end{equation}
+It is nonnegative, and is positive when \(B>0\) and \(\theta>0\).
+The two policies can match the entire random award---\(B\) on success and
+zero on failure---and their branchwise terminal capacity and claim states.
+Payment timing still differs. This is a conditional comparison of ordinary
+service, without adding a valuation of when the beneficiary receives compute.
+
+The institution could instead avoid the project and supply \(H\) ordinary
+services. Under an objective that counts only ordinary service, the optional
+development maximum is
+\begin{equation}
+V_r(H,B,\theta)=\max\{H,A_r(H,B,\theta)\},
+\label{eq:risk-main-optional-max}
+\end{equation}
+when the corresponding committed branch is feasible, and \(V_r=H\)
+otherwise. The proof also accounts for attempts that stop without installation:
+such a history does not improve on maintained old-method service. This is an
+ordinary-output objective, not a preference attributed to every participant.
+
+Write \(\kappa_{\mathrm b}=L(B)\) and
+\(\kappa_{\mathrm c}=6+B\). Subtracting the no-project total gives
+\begin{equation}
+A_r-H=\theta(H-\kappa_r+2)-2.
+\label{eq:risk-main-adoption-gain}
+\end{equation}
+The final two units are the minimum loss of ordinary service forced by an
+attempted validation ending in failure. The attaining common prefix incurs
+both losses before observation; other policies can postpone one loss to a
+repair period. They are not the raw compute bill: candidate generation and
+validation use one and two compute units, respectively, in addition to
+maintenance.
+
+If \(H-\kappa_r+2>0\), the project strictly improves this objective exactly
+when
+\begin{equation}
+\theta>\frac{2}{H-\kappa_r+2},
+\label{eq:risk-main-prob-threshold}
+\end{equation}
+subject to branch feasibility and \(0\le\theta\le1\). Equality gives a
+tie. A threshold at or above one leaves no strict improvement for the allowed
+probabilities. If the denominator is nonpositive, the project cannot improve
+ordinary output. These qualifications prevent a formal threshold from being
+treated as an admissible decision when its branch cannot be funded.
+
+\subsection*{A comparison with the same conditional award}
+At \(H=12\) and \(B=4\), both reward rules have maximum failure output ten.
+The success maxima are sixteen under the bounty and fourteen under capped use.
+Consequently,
+\begin{equation}
+A_{\mathrm b}=10+6\theta,
+\qquad
+A_{\mathrm c}=10+4\theta.
+\end{equation}
+Both committed policies deliver expected compensation \(4\theta\), install
+with probability \(\theta\), and preserve the same branchwise terminal
+productive and claim states. Their maximum expected ordinary outputs differ
+by \(2\theta\).
+
+The bounty first exceeds the no-project total twelve when \(\theta>1/3\);
+the capped-use rule needs \(\theta>1/2\). At \(\theta=1/2\), the bounty
+supplies expected ordinary output thirteen, while capped use and avoiding the
+project each supply twelve. The payment-timing mechanism therefore survives
+this specified failure risk. It changes the probability at which development
+improves the declared objective.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/uncertainty_frontiers.pdf}
+\caption{Validation risk in the declared capacity economy. Left: maximum
+expected ordinary service for a committed attempt at \(H=12,B=4\), with
+the no-project total for comparison. Right: equality thresholds at \(B=4\)
+as the integer horizon changes; ordinary service strictly favors development
+above a boundary, within its feasible domain. Connecting lines in the right
+panel are guides between integer horizons. The comparisons do not aggregate
+beneficiary compute into ordinary service or select welfare weights.}
+\label{fig:uncertaintyfrontiers}
+\end{figure}
+
+The matched comparison concerns committed policies. Once development is
+optional, one rule may select an attempt while another selects no project.
+Those selected policies then have different expected compensation and
+installation probabilities. Their ordinary-output maxima should not be
+described as a comparison that still holds all those other outcomes fixed.
+
+\section{Averages do not settle a branch's promise}
+\label{sec:riskfunding}
+Expected compensation \(\theta B\) is an outcome statistic. The successful
+branch must still deliver \(B\). Reducing the amount in a pathwise funding
+constraint by its probability would permit payment with resources that are
+available only in another possible outcome.
+
+For example, take \(H=3\), \(B=3\), and \(\theta=1/2\). The successful
+branch would need three stage advances in three periods and full terminal
+capacity. Its bounty frontier allows at most
+\(3H-7=2\) payment units, so the promised bounty cannot be settled.
+Substituting the expected payment \(\theta B=3/2\) into that conditional
+bound would incorrectly pass it. A low chance of success does not supply the
+missing compute on the branch where the promise becomes payable.
+
+The rectangular result depends on a common prefix supporting every allowed
+pair of continuations. Part XI proves that this construction survives a
+finite ordered sequence of attempts with the same costs and specified
+conditional chances. It also isolates the compatibility condition and gives
+a different preparation technology under which branch maxima conflict.
+Further search and commitment before observation therefore require separate
+analysis; retries alone do not imply incompatible continuations.
+
+The present extension resolves one stochastic scheduling problem with stated
+information and settlement rules. The observation is reliable, the probability
+is known, and the controller can implement the policy. Strategic reporting,
+worker acceptance, legitimate beneficiaries, and protected human or environmental
+interests still need the additional specifications described in the earlier
+framework. Exact checks and their finite ranges are recorded separately from
+the all-horizon arguments in Appendix~\ref{app:uncertainty} and source [S8].
+
+\begin{thesisbox}
+Uncertainty changes how feasible outcomes are weighted. A promise must also
+remain feasible on the branch where it is due. The policy connecting those
+branches must use only information available when each decision is made.
+\end{thesisbox}

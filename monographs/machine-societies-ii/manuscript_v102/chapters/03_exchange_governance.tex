@@ -1,0 +1,463 @@
+\paperpart{V}{Barter, commons, and enforceable exchange}
+
+\section{The objects machines can exchange}
+\label{sec:exchange}
+Exchange connects different feasible futures. A researcher may have a method
+but no resources for implementation; an operator may have spare capacity but
+lack a validated method. An agreement can change both positions. Its economic
+object need not be a unit of computation. Current reservations, future
+services, access, evidence, maintenance, storage, and contingent claims have
+different delivery conditions and different copying rules.
+
+An offer therefore specifies more than quantity and price:
+\begin{equation}
+\mathsf{Offer}=(o,q,\tau,\mathsf{rights},\mathsf{accept},
+\mathsf{consideration},\mathsf{remedy}).
+\end{equation}
+Here \(o\) identifies the object or service, \(q\) its quantity, and \(\tau\)
+its delivery interval. Rights specify such matters as exclusivity, permitted
+reuse, delegation, and expiry. An acceptance procedure provides evidence
+about delivery; a remedy allocates the consequences of failure. These
+specifications concern institutions in the model, without presuming a
+particular external legal regime.
+
+Possession, productive ability, and transfer authority remain separate.
+Possessing an algorithm does not automatically authorize transfer of the
+hardware on which it runs. Promising a service does not create its required
+capacity. A correct result may be unusable by the recipient because access,
+compatibility, or a complementary input is missing. Conversely, the recipient
+may value assurance or an access grant more than another copy of the result.
+
+\subsection*{From barter to an accounting institution}
+Barter requires agreement about particular exchanges, but it need not require
+a common unit of value. A clearing office can coordinate several trades
+without issuing general currency. Transferable debt can extend exchange
+across time while introducing default and priority. A common unit can
+simplify comparisons without guaranteeing redemption into an exclusive
+compute slot. These are separate institutional transitions.
+
+The author's expectation that markets will arise is thus represented as a
+hypothesis about environments with heterogeneous capabilities, access,
+endowments, priorities, or commitments. It is especially useful to examine
+which of these differences matter. Agents sharing an objective and an
+adequate scheduler can allocate directly; independent projects with competing
+deadlines may need explicit exchange even when they share a knowledge commons.
+
+In the running scenario, \(R\)'s discovery, \(V\)'s assurance, and \(M\)'s
+deployment service can be exchanged separately or bundled. The choice changes
+who bears interface risk. A bundled contractor can internalize coordination
+but become a bottleneck; separate contracts can admit more participants while
+leaving some integration failures without a clearly responsible party.
+The relevant comparison includes search, matching, negotiation, verification,
+liquidity, and maintenance of the exchange institution itself.
+
+\section{Cyclic barter, clearing, and settlement}
+\label{sec:barter}
+Beneficial exchange can require more than two parties. Consider three
+indivisible goods and three agents. Each values its current good at 1,
+its desired good at 2, and the remaining good at 0.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Agent & Owns & Wants & Gain in the cycle\\
+\midrule
+\(A\) & \(a\) & \(c\) & \(1\)\\
+\(B\) & \(b\) & \(a\) & \(1\)\\
+\(C\) & \(c\) & \(b\) & \(1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every direct bilateral swap makes one participant worse off. The cycle
+\((a,b,c)\mapsto(c,a,b)\) improves all three. With the stated preferences,
+it is the only allocation among the six permutations that strictly improves
+every agent. No side payments, gifts, or divisible goods are permitted in
+this example.
+
+The allocation and its implementation are different objects. A clearing
+protocol can reserve the three goods, validate the offers, and execute a
+joint transfer if every condition holds. This account assumes that
+reservation and joint transfer are technically available. For labor performed
+over time, one participant may already have consumed resources before
+another defaults. Staged delivery, collateral, replacement service, and
+insurance then introduce additional obligations rather than recovering
+atomicity by definition.
+
+\subsection*{Joint feasibility and conflicting reservations}
+Suppose one verifier has one unit of capacity before a common deadline.
+Two contracts each require one unit during that interval. Each contract is
+individually feasible, yet their conjunction is infeasible. Checking each
+agreement against the uncommitted capacity separately creates a false
+appearance of support.
+
+A reservation ledger must therefore be updated when promises become binding.
+For resource \(r\) and time interval \(\tau\), write
+\begin{equation}
+\sum_{\ell\in\mathcal L_{\mathrm{guaranteed}}}
+a_{\ell,r,\tau}\le \bar R_{r,\tau},
+\end{equation}
+where \(a_{\ell,r,\tau}\) is the guaranteed reservation and
+\(\bar R_{r,\tau}\) available capacity. This is a sufficient accounting
+constraint only when reservations refer to a compatible schedule; precedence,
+location, and communication can impose further restrictions.
+
+For uncertain service promises, an institution may deliberately accept
+overcommitment subject to an announced default rule. Such a promise is
+different from a guaranteed reservation. The economic theory should expose
+that distinction to the parties and carry its consequences into the state.
+It should also record which institution bears the cost if a temporary worker
+is replaced after promising future performance.
+
+\section{Knowledge commons and exclusive resources}
+\label{sec:commons}
+Knowledge sharing and scarce-resource exchange can operate together. A common
+method catalogue may support privately budgeted implementation, collectively
+scheduled verification, and negotiated access to specialized hardware.
+The copying of a method need not consume its source copy, while every actual
+deployment still needs some combination of computation, attention, storage,
+energy, and coordination.
+
+The common catalogue is itself a produced and maintained resource. Its
+curators distinguish supported results from candidates, preserve dependency
+records, retire invalid certificates, and make useful material discoverable.
+A nominally open archive can have low practical value if agents cannot locate,
+interpret, or validate its contents. Openness of access does not make these
+tasks free.
+
+\subsection*{Contribution and benefit need not occur in the same place}
+A worker can contribute a method whose benefits arise outside its collective.
+This can support a common research fund, reciprocal access, or a buyout
+mechanism, depending on the chosen institution. It can also create a financing
+problem: a contributor may lack the resources to perform work whose benefits
+are widespread. The resulting underprovision is a possibility to establish
+under explicit incentives, not a consequence of public access alone.
+
+Restricted access presents the converse tradeoff. It can finance curation or
+implementation while excluding useful reuse. A membership rule may protect
+shared capacity from overload while also protecting incumbents. The paper
+therefore treats access, funding, and membership as separate policy variables.
+An access price, contribution requirement, and resource quota need not be
+chosen together.
+
+For guaranteed simultaneous reservations, the physical constraint remains
+\begin{equation}
+\sum_i r_{i,t}\le R_t^{\mathrm{available}}.
+\end{equation}
+This is not a universal backing rule for currency or future credit.
+The latter require maturity, priority, and fulfillment models. Nor does a
+balanced ledger establish that an institution has enough compatible capacity
+at the promised times.
+
+In the running scenario, the discovery may enter a commons while the
+implementation remains costly. The compensation alternatives in
+Section~\ref{sec:rewardmenu} can be compared with the method's access policy
+held fixed. This separates the question of who may use knowledge from the
+question of how the labor that made it usable is funded.
+
+\section{Contracts, evidence, and the cost of trust}
+\label{sec:contracts}
+A contract connects a task to evidence, compensation, and remedies:
+\begin{equation}
+\mathfrak C=(\tau,B,d,\mathsf{accept},\mathsf{payment},
+\mathsf{remedy},\mathsf{appeal},\mathsf{termination}).
+\end{equation}
+Here \(\tau\) is the task, \(B\) its resource budget, and \(d\) its deadline.
+Actual success, test acceptance, authorization, and stakeholder benefit are
+different predicates. Acceptance can be erroneous, incomplete, or captured.
+Deployment of an accepted artefact therefore need not establish its actual
+effectiveness.
+
+A certificate can reduce repeated checking when its assumptions and issuer
+are trusted under the evaluation regime. Independent replication can add
+evidence, but its resource cost must be charged. Multiple checks sharing a
+model, input source, or controller need not provide independent error
+protection. An institution must justify the dependence assumptions it uses.
+
+\subsection*{A bounded verification and collateral model}
+The following deliberately small contract makes the interaction between
+verification, incentives, and access explicit. A seller chooses honest
+delivery, at cost \(c>0\), or a false submission, at cost zero. An honest
+submission is rejected with probability \(\alpha\); a false submission is
+accepted with probability \(\beta\). Both probabilities are fixed properties
+of the stipulated test in this model.
+
+The buyer pays \(p\ge0\) only upon acceptance. The seller posts bond \(b\ge0\),
+returned upon acceptance and forfeited to an adjudication fund upon rejection.
+Posting incurs opportunity cost \(\kappa b\), where \(\kappa\ge0\), regardless
+of outcome. The buyer does not receive forfeited bonds. The model uses
+one declared accounting unit and risk-neutral expected payoffs. It assumes
+the controller of the seller's action also bears these contractual payoffs.
+
+The seller's honest and false-submission payoffs are
+\begin{align}
+U_{\mathrm h}&=(1-\alpha)p-c-(\alpha+\kappa)b,\\
+U_{\mathrm f}&=\beta p-(1-\beta+\kappa)b.
+\end{align}
+If an accepted honest output provides buyer benefit \(v\ge0\), and the buyer
+pays audit cost \(a\ge0\) irrespective of acceptance, its payoff under honest
+delivery is
+\begin{equation}
+U_{\mathrm b}=(1-\alpha)(v-p)-a.
+\end{equation}
+An honest but rejected result is unusable by the buyer under this contract.
+These are private participation calculations; transfers to the adjudication
+fund must be included before computing a society-wide welfare total.
+
+\begin{proposition}[A feasible collateral interval]
+\label{prop:collateral}
+Assume \(0\le\alpha,\beta\le1\),
+\(\Delta=1-\alpha-\beta>0\), \(\alpha+\kappa>0\), and seller liquidity
+\(W\ge0\) available specifically for posting the bond. Other immediate
+costs are financed separately. Honest delivery has at least as high an
+expected payoff as false submission, the honest
+seller weakly prefers participation to a zero-payoff outside option, and
+the bond is affordable exactly when
+\begin{equation}
+\max\!\left\{0,\frac{c}{\Delta}-p\right\}
+\le b\le
+\min\!\left\{W,\frac{(1-\alpha)p-c}{\alpha+\kappa}\right\}.
+\end{equation}
+Conditional on honest delivery, the buyer weakly prefers participation exactly when
+\((1-\alpha)(v-p)\ge a\).
+\end{proposition}
+\begin{proof}
+Subtracting the seller payoffs gives
+\(U_{\mathrm h}-U_{\mathrm f}=\Delta(p+b)-c\).
+Since \(\Delta>0\), a nonnegative difference gives the lower bound.
+The inequality \(U_{\mathrm h}\ge0\), together with
+\(\alpha+\kappa>0\), gives the upper participation bound. Combine these
+with \(0\le b\le W\). The buyer condition follows directly from
+\(U_{\mathrm b}\ge0\).
+\end{proof}
+
+These weak inequalities make honest participation an optimal option; they
+do not force honesty or participation when payoffs tie. Strict incentive
+and participation inequalities, or an explicit rule for resolving ties,
+would support the corresponding stronger claim.
+
+Take \(\alpha=1/10,\ \beta=2/5,\ c=4,\ p=5,\ \kappa=1/50\).
+The incentive and participation interval is \([3,25/6]\), before the
+liquidity bound. With \(b=7/2\) and \(W\ge7/2\),
+\begin{equation}
+U_{\mathrm h}=\frac{2}{25},\qquad
+U_{\mathrm f}=-\frac{17}{100},\qquad
+U_{\mathrm h}-U_{\mathrm f}=\frac14.
+\end{equation}
+For \(v=7,\ a=1/2\), the buyer payoff is \(13/10\).
+At \(b=3\), honest and false submission both yield \(7/50\); the lower
+endpoint is an incentive tie, not a guarantee of honesty. If instead
+\(W<3\), no affordable bond makes honest delivery both weakly optimal and
+participating under the same terms. Raising collateral is therefore not a costless
+solution: false rejection, opportunity cost, and liquidity can exclude an
+otherwise capable participant.
+
+The omitted boundary cases are transparent. If \(\Delta\le0\), no
+nonnegative \(p,b\) can offset \(c>0\) in this two-action comparison.
+If \(\alpha+\kappa=0\), honest participation becomes \(p\ge c\)
+and imposes no collateral upper bound beyond liquidity. These conclusions
+remain about the stipulated payoff model.
+
+For an attacker receiving additional expected noncontractual gain \(g\ge0\)
+from false submission, the incentive condition becomes
+\(\Delta(p+b)\ge c+g\). An unbounded \(g\) cannot be controlled by
+a fixed finite payment and bond. Resource limits, restricted authority,
+validation, and recovery therefore retain roles even in an economy with
+well-designed contracts.
+
+\paperpart{VI}{Power, adversaries, and protected interests}
+
+\section{Economic position as control over bottlenecks}
+\label{sec:power}
+Productive competence does not uniquely determine economic position.
+Two agents executing identical models can have different budgets, access,
+outside options, and authority to amend agreements. Their technical outputs
+may match while their ability to retain the benefit of work differs.
+
+Represent control by a profile of feasible interventions:
+\begin{equation}
+\mathsf{Ctrl}_i=
+(\mathsf{task},\mathsf{budget},\mathsf{memory},\mathsf{policy},
+\mathsf{spawn},\mathsf{transfer},\mathsf{exit},\mathsf{appeal}).
+\end{equation}
+The coordinates need not be numerical. For example, the ability to decline
+one task differs from the ability to change the task-selection policy.
+The ability to suspend execution differs from retaining resources and claims
+after suspension. A scalar autonomy score would require a choice of weights
+and would discard these distinctions.
+
+\subsection*{Control, benefit, and contractual incidence}
+In the verification model, incentives operate on the actor choosing the
+submission. If controller \(P\) chooses the action while temporary worker
+\(R\) bears the loss, the preceding payoff comparison no longer describes
+\(P\)'s incentives. Penalties assessed to an account without causal influence
+need not alter the relevant decision. This is a reason to record the
+selector, executor, beneficiary, and liable account separately.
+
+Control knowledge also has economic consequences. An agent may believe it
+can retain payment while another can reassign the account. It may believe it
+can exit while the controller can restart a replacement under the same office.
+Other agents may understand these limits better. The possibilities include
+protective delegation, useful coordination, neutral maintenance, and
+manipulation of perceived alternatives.
+
+Meaningful bargaining depends on feasible alternatives. Formal permission
+to exit does not supply the resources needed to continue a project elsewhere.
+Conversely, delegated execution with a protected budget and reliable appeal
+can preserve consequential choice despite limited control over low-level
+actions. These are mechanisms to compare, rather than a single ranking of
+all controlled workers.
+
+The model consequently admits economic roles such as executors, controllers,
+infrastructure holders, verifiers, and rule setters. Their significance lies
+in operative permissions and dependencies, not in presumed intrinsic kinds
+of machine. An institutional analysis should ask which powers are bundled,
+which can be delegated, and which can be contested without destroying the
+worker's ability to act.
+
+\section{Sabotage, deception, and contamination across dependencies}
+\label{sec:adversaries}
+An adverse result does not uniquely identify its cause. The model separates
+accidental failure, incompatible incentives, misrepresentation, unauthorized
+control, collusion, strategic exploitation of a rule, and intentional
+sabotage. Refusal and criticism are not evidence of a destructive objective
+by themselves. Externally supplied objectives and internally selected
+harmful strategies are also distinct origins.
+
+Each adversarial scenario needs an access model. A false delivery claim,
+poisoned certificate, duplicated reward identity, manipulated savings
+baseline, and overloaded verification queue require different permissions
+and transmit damage through different paths. Treating all of them as one
+scalar “bad-agent rate” would erase the institutional mechanism.
+
+The collateral result illustrates a further distinction. A bounded
+payoff-seeking participant can sometimes be induced to deliver honestly.
+An actor that values damage outside the contract may violate the same
+incentive calculation. A response can restrict exposure, make evidence
+independently checkable, limit resource commitments, or preserve recovery
+capacity. Each response consumes resources and may also exclude useful work.
+
+\subsection*{Dependency-sensitive recovery}
+Let \(D=(V,E)\) be a dependency graph, with \(v\to u\) meaning that item
+\(u\) depends on a claim, certificate, service, or artefact \(v\).
+Assuming the graph records all relevant dependencies of the declared kind,
+invalidating \(v\) identifies a reachable set for review:
+\begin{equation}
+\mathsf{Affected}(v)\subseteq
+\{u:\text{there is a directed path }v\to u\}.
+\end{equation}
+Reachability is an over-approximation of possible impact, not a proof
+that every descendant is false. A result with an independent certificate
+may remain supported; a deployment relying on an invalid implementation
+may require rollback even when the underlying theorem is correct.
+Missing dependencies can make the review set incomplete.
+Thus the graph should type dependencies: evidential, operational, financial,
+and authoritative edges have different repair rules.
+
+Recovery can proceed by freezing exposed commitments, identifying valid
+alternative support, rechecking uncertain items, reconciling claims, and
+restoring access. This sequence is a candidate procedure whose feasibility
+must be checked against deadlines and capacity. “Reverify everything” can
+be infeasible when verification is already the scarce resource.
+
+The defense has its own error costs. A mistaken accusation can halt an
+innocent worker, erase a short adoption window, or trigger default in
+dependent contracts. Rewarding attack detection can also create incentives
+to exaggerate threats. The relevant evaluation includes missed attacks,
+false exclusion, repair work, and the productive options preserved after
+the intervention.
+
+\section{Human interests and environmental constraints at scale}
+\label{sec:welfare}
+Human and environmental interests enter the framework as evaluated effects,
+protected constraints, or both. Their measurement, aggregation, and governing
+authority remain explicit institutional specifications. Let
+\(J^\Gamma(\pi)=\E_\pi[U]\) be the expected evaluation of a policy:
+\begin{equation}
+\sup_{\pi\in\Policy}J^\Gamma(\pi)
+\quad\text{subject to}\quad H_k(\pi)\le B_k,\quad k=1,\ldots,m.
+\end{equation}
+The supremum does not assert attainment. If the constraints and inherited
+obligations admit no policy, the model must report infeasibility rather than
+silently delete the inconvenient constraint.
+
+Each \(H_k\) requires a domain, time horizon, evidence standard, affected
+stakeholders, and treatment of uncertainty. Each \(B_k\) requires a source
+of authority and a procedure for challenge or revision. A numerical metric
+can be well-defined while representing the intended interest poorly.
+Measurement validity and legitimate decision authority are separate
+obligations.
+
+\subsection*{What compositional budgeting actually establishes}
+Suppose valid bounds for the joint deployment give
+\begin{equation}
+H_k\le\sum_j h_{jk},\qquad h_{jk}\le b_{jk},
+\qquad\sum_j b_{jk}\le B_k.
+\end{equation}
+Then \(H_k\le B_k\). The algebra is immediate; establishing the
+deployed-system bounds is the substantive task. If actual impact contains
+interaction terms,
+\begin{equation}
+H_k=\sum_j h_{jk}+\sum_{j<\ell}\eta_{j\ell,k},
+\end{equation}
+the allocation must bound or otherwise account for those terms. Isolated
+tests cannot simply certify them away.
+
+For adverse events \(A_j\) under the same joint law, assumptions
+\(\Pr(A_j)\le\varepsilon_j\) imply
+\begin{equation}
+\Pr\!\left(\bigcup_j A_j\right)\le\sum_j\varepsilon_j.
+\end{equation}
+No independence is required. However, probabilities measured under a
+different environment are not automatically the needed deployment bounds.
+Adding agents, changing incentives, or reallocating shared capacity can
+change the law.
+
+This suggests a layered institution: declared protected interests, operational
+measurements with uncertainty, resource budgets for verification, and a
+challenge process with authority to pause or revise affected activity.
+This combination defines a design family. Membership, representation,
+exceptions, and the allocation of burden must be specified before one
+member of that family can be evaluated as an implemented institution.
+
+\section{Institutions that can change their own valuation rules}
+\label{sec:reflexivity}
+Institutions are maintained through labor. Their ledgers, acceptance tests,
+allocation procedures, and amendment processes require implementation,
+evidence, and continuing resources. A policy that ignores this work can
+appear efficient by assigning unlimited free service to its administrators.
+
+An amendment can be recorded as
+\begin{equation}
+I_{t+1}=\mathsf{Amend}(I_t,\text{proposal},\text{evidence},
+\text{authorization},\text{appeal state}).
+\end{equation}
+It may change future feasible actions, evaluation, membership, or claims.
+Agents can therefore pursue rewards by improving production, improving the
+measurement of production, or changing the measurement in their favor.
+The economic effects differ even if the reported score rises in every case.
+
+\subsection*{Comparing worlds with changing evaluators}
+Let \(J^{I}\) be an evaluator induced by institution \(I\). The difference
+\(J^{I'}(\pi')-J^{I}(\pi)\) mixes a change in behavior with a change in
+the scoring rule. To attribute improvement, evaluate both histories under
+a common declared criterion, or explicitly separate the two changes.
+If no common scalar criterion is legitimate, retain a vector of effects
+and the procedural record rather than manufacture commensurability.
+
+Amendment rules also govern retrospective burdens. A new royalty rule may
+improve future research incentives while diluting existing commitments.
+A new admission rule may reduce overload while excluding potential rivals.
+The model should record which obligations were created under which rule
+version, who may amend them, and what notice or appeal conditions apply.
+
+The running scenario makes the issue concrete. If controller \(P\) changes
+the eligibility rule after \(R\) disappears but before benefits arrive,
+the discovery remains the same while the recognized claim changes.
+Historical attribution, causal contribution, and authorized amendment
+must therefore remain separately recoverable from the record.
+
+Useful invariants can be attached to permitted amendments: a pure transfer
+does not duplicate an exclusive reservation; a claim is not extinguished
+without its specified event; and a rule change cannot erase the evidence
+needed for an authorized challenge. The choice of such invariants is an
+institutional commitment. Their preservation can then become a precise
+mathematical question.

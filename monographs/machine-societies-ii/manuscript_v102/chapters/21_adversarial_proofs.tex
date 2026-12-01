@@ -1,0 +1,214 @@
+% Author: Komorebi P. — complete proofs for the adversarial increment.
+\section{Strategic verification, compatible audits, and recovery}
+\label{app:adversarial}
+This appendix uses the local symbols and timing of
+Sections~\ref{sec:adv-institution}--\ref{sec:adv-recovery}. In particular,
+\(c_i^{\mathrm h}>c_i^{\mathrm f}\ge0\),
+\(0\le\alpha_i<\kappa_i\le1\), \(\nu>0\),
+\(v_i\ge r_i\ge0\), \(\lambda_i,o_i,W_i\ge0\), and \(d_i\ge0\).
+Reward resource, audit resource, and the actor's deposited stock are
+reserved before any audit outcome. The actor selecting the submission
+bears its contractual payoff; an actor without this authority cannot be
+assigned its incentive comparison merely because it executes the task.
+
+\subsection{The feasible audit interval}
+\begin{proposition}[Audit, participation, and liquidity]
+\label{prop:adv-interval}
+At fixed project terms, some audit probability \(\eta_i\in[0,1]\)
+simultaneously satisfies
+\(U_i^{\mathrm h}\ge U_i^{\mathrm f}\),
+\(U_i^{\mathrm h}\ge o_i\), and \(U_i^{\mathrm b}\ge0\), with an
+affordable deposit, exactly when
+\begin{equation}
+d_i\le W_i,\quad r_i+d_i>0,\quad A_i\ge0,
+\quad\ell_i\le\bar\eta_i,
+\label{eq:adv-interval-conditions}
+\end{equation}
+where \(A_i,\ell_i,\bar\eta_i\) are defined in
+\eqref{eq:adv-audit-lower}--\eqref{eq:adv-audit-upper} and the preceding
+text. Under these conditions the complete feasible set of audit
+probabilities is the closed interval \([\ell_i,\bar\eta_i]\).
+\end{proposition}
+\begin{proof}
+Subtracting \eqref{eq:adv-false} from \eqref{eq:adv-honest} gives
+\begin{equation}
+U_i^{\mathrm h}-U_i^{\mathrm f}
+ =-\Delta_i+\eta_i\delta_i(r_i+d_i).
+\end{equation}
+Since \(\Delta_i>0\), \(r_i+d_i=0\) makes the incentive condition
+impossible. Otherwise \(\delta_i(r_i+d_i)>0\), and the condition is
+exactly \(\eta_i\ge\ell_i\). Honest participation is
+\(\eta_i\alpha_i(r_i+d_i)\le A_i\). It requires \(A_i\ge0\);
+when \(\alpha_i>0\) it supplies the last upper bound in
+\eqref{eq:adv-audit-upper}, and when \(\alpha_i=0\) it supplies no
+additional frequency bound. Writing \(b_i=v_i-r_i\ge0\), buyer
+participation is
+\(\eta_i[\nu+\alpha_i b_i]\le b_i\). The coefficient in brackets is
+strictly positive, so this is the second upper bound. Intersect with
+\([0,1]\), and add \(0\le d_i\le W_i\). Every rearrangement is
+equivalent on the stated domain, proving both directions and the interval.
+\end{proof}
+
+At \(\alpha_i=0\) the participation bound must be omitted, not evaluated
+as a quotient with zero denominator. At \(v_i=r_i\), the buyer upper
+bound is zero; positive \(\Delta_i\) then precludes a feasible audit
+frequency. The weak inequalities permit ties and do not imply unique
+honesty or compulsory participation.
+
+\subsection{From marginals to one funded audit lottery}
+\begin{proposition}[The shared audit-capacity criterion]
+\label{prop:adv-coupled}
+Let \(n\ge1\) and \(m\in\{0,\ldots,n\}\). A vector
+\(\eta\in\mathbb R^n\) is the vector of marginal selection
+probabilities of a lottery over subsets of \(\{1,\ldots,n\}\) of size
+at most \(m\) exactly when
+\(0\le\eta_i\le1\) and \(\sum_i\eta_i\le m\).
+
+Under the separate award-reservation and uniform audit-cost convention,
+assume \(C\ge\sum_i r_i\) and define \(m\) by
+\eqref{eq:adv-slots}. An affordable contract system satisfying all three
+individual weak payoff conditions exists exactly when each project obeys
+\eqref{eq:adv-interval-conditions} and
+\begin{equation}
+\sum_{i=1}^n\ell_i\le m.
+\end{equation}
+No branch requires more enforcement resource than \(C\).
+\end{proposition}
+\begin{proof}
+Necessity of the marginal conditions follows from indicator expectations:
+each indicator is between zero and one, and the size of every selected
+subset is at most \(m\).
+
+For sufficiency, we construct a finite mixture of binary vectors without
+changing the proposed marginals. If a feasible vector \(x\) has two
+fractional coordinates \(x_i,x_j\), set
+\begin{align}
+\varepsilon_+&=\min\{1-x_i,x_j\}>0,&
+\varepsilon_-&=\min\{x_i,1-x_j\}>0,\\
+x^+&=x+\varepsilon_+(e_i-e_j),&
+x^-&=x-\varepsilon_-(e_i-e_j).
+\end{align}
+Both vectors remain in \([0,1]^n\), have the same coordinate sum as
+\(x\), and have fewer fractional coordinates. Moreover,
+\begin{equation}
+x=\frac{\varepsilon_-}{\varepsilon_++\varepsilon_-}x^+
+ +\frac{\varepsilon_+}{\varepsilon_++\varepsilon_-}x^-.
+\end{equation}
+Repeat on each resulting vector. Every branch of the construction reduces
+the number of fractional coordinates, so it terminates. If exactly one
+fractional coordinate \(u\) remains, let \(k\) be the integer sum of the
+others. The inequality \(k+u\le m\), with integer \(m\) and
+\(0<u<1\), implies \(k+1\le m\). Rounding that coordinate to one
+with probability \(u\), and to zero otherwise, preserves its expectation
+and the size bound. A binary vector already represents an admissible
+subset. The resulting finite mixture has expectation \(\eta\), proving
+sufficiency for real as well as rational marginals.
+
+Any simultaneous contract must use
+\(\eta_i\in[\ell_i,\bar\eta_i]\), so
+\(\sum_i\ell_i\le\sum_i\eta_i\le m\). Conversely, if the stated
+conditions hold, select the marginal vector \(\eta_i=\ell_i\) and use
+the constructed lottery. Every individual payoff condition follows from
+Proposition~\ref{prop:adv-interval}. On a branch with \(k\le m\)
+audits, the fully reserved awards and audits cost at most
+\(\sum_i r_i+\nu k\le\sum_i r_i+\nu m\le C\).
+Flagged deposits and withheld awards are not needed for this bound.
+\end{proof}
+
+The proof does not establish that the same probabilities are feasible under
+independent audit draws. It also does not optimize over timing rules that
+reuse a withheld award before the remaining audit choices; those belong to
+a different reservation mechanism.
+
+\subsection{Coalition gains and identity conservation}
+\begin{proposition}[A coalition condition and a capture obstruction]
+\label{prop:adv-coalitions}
+Fix admitted projects and a funded audit lottery. For any nonempty subset
+\(S\), suppose its controlling coalition bears all those projects'
+contractual payoffs, can make internal transfers, and obtains additional
+external gain \(G(S)\ge0\) from changing precisely their submissions
+from honest to false. Costs otherwise add and the audit law remains fixed.
+Then the coordinated deviation has expected gain
+\(G(S)-\sum_{i\in S}\sigma_i\). No such deviation is strictly profitable
+exactly when \eqref{eq:adv-coalition-condition} holds for every admitted
+nonempty \(S\).
+
+When \(G\equiv0\), individual weak incentive compatibility suffices.
+Redistributing the same projects' payoffs, costs, deposits, and liabilities
+among any number of labels, with every aggregate and the audit law fixed,
+leaves this combined-payoff condition unchanged. If instead a deviation
+can change a project's detection law to \(\kappa_i\le\alpha_i\) while
+\(\Delta_i>0\), no nonnegative audit frequency, reward, or finite deposit
+makes honesty weakly optimal for that project's payoff bearer under the
+resulting law.
+\end{proposition}
+\begin{proof}
+For each changed project,
+\(U_i^{\mathrm f}-U_i^{\mathrm h}=-\sigma_i\). Sum over \(S\)
+and add \(G(S)\). Internal transfers sum to zero; correlations among
+audit indicators do not change the expectation of this sum. The stated
+inequality is therefore necessary and sufficient for each such deviation.
+Checking all nonempty subsets checks every deviation in the specified
+family. For \(G\equiv0\), nonnegative individual slacks imply all these
+inequalities. Conversely, their singleton cases imply individual weak
+incentive compatibility.
+
+Under a label split that conserves each admitted project's aggregate
+payoff, the total honest and false payoffs are unchanged. Their difference
+and the external gain indexed by the same project subset are unchanged as
+well. This proves the stated invariance and nothing about the ability to
+detect common control or to conserve voting rights.
+
+For the final assertion, after the stipulated change in detection law the
+honest-minus-false payoff difference is
+\(-\Delta_i+\eta_i(\kappa_i-\alpha_i)(r_i+d_i)\). Its second term is
+nonpositive and its first term is strictly negative. Thus the difference
+is negative for every allowed frequency, reward, and finite deposit.
+\end{proof}
+
+The coalition family does not include changing the audit lottery, lying
+about costs, altering output damage, or forcing another actor to absorb a
+loss unless those actions have explicitly been included in \(G\) or the
+changed observation law. In particular, an exogenous credible detector
+is a model premise, not a proof that verifier capture cannot occur.
+
+\subsection{The repair reserve}
+\begin{proposition}[Funding every bounded loss path]
+\label{prop:adv-reserve}
+Let \(T\ge1\) be an integer, \(s_t,L_t\ge0\), and let the recovery
+resource obey \eqref{eq:adv-reserve-law}, with refill arriving before loss
+expenditure in each period. For every sequence
+\(z\in\prod_{t=1}^T[0,L_t]\), all prefix reserves are nonnegative exactly
+when \eqref{eq:adv-reserve-threshold} holds.
+
+For an infinite sequence of such bounds, the exact condition is
+\begin{equation}
+E_0\ge\sup_{k\ge0}\sum_{t=1}^k(L_t-s_t),
+\end{equation}
+where the empty sum is zero. If this supremum is infinite, no finite
+initial reserve suffices. For constant \(s_t=s\), \(L_t=L\), a finite
+initial reserve supports every infinite path exactly when \(s\ge L\).
+If \(s<L\), a fixed stock \(E_0\) can support no more than
+\(\lfloor E_0/(L-s)\rfloor\) complete periods of the maximum-loss path.
+\end{proposition}
+\begin{proof}
+Iterating the state equation gives
+\begin{equation}
+E_k=E_0+\sum_{t=1}^k s_t-\sum_{t=1}^k z_t
+\ge E_0-\sum_{t=1}^k(L_t-s_t).
+\end{equation}
+The displayed reserve threshold makes this nonnegative at every prefix.
+Conversely, the simultaneous choice \(z_t=L_t\) is permitted by the
+rectangular loss domain and attains equality at every prefix. If the
+threshold fails, that path makes a reserve negative. This proves the
+finite statement. Requiring the same inequalities for every finite prefix
+gives the infinite statement. For constant parameters the prefix deficit
+is \(k(L-s)\). It is at most zero when \(s\ge L\), and grows without
+bound otherwise. In the latter case its largest fundable integer prefix
+length is precisely the stated floor.
+\end{proof}
+
+Reserve solvency supplies the specified fungible repair resource. It does
+not prove that a real repair is technically possible, undo irreversible
+harm, or supply a normative authorization to expose others to the bounded
+loss. Those are separate hypotheses and institutional decisions.

@@ -1,0 +1,2849 @@
+{
+  "claim_id": "MSII_V03_TERMINAL_CONTINUATION",
+  "status": "all_finite_assertions_passed",
+  "arithmetic": "exact Python integers and fractions.Fraction",
+  "action_catalogue_checks": 16,
+  "full_states": [
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "reachable_states": [
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "service_viability_kernel": [
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "kernel_deletion_sequence": [
+    [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ]
+    ]
+  ],
+  "cycle_states": [
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "potential_certificate": [
+    {
+      "state": [
+        1,
+        1
+      ],
+      "action": [
+        0,
+        0,
+        0
+      ],
+      "next_state": [
+        1,
+        1
+      ],
+      "slack": 2
+    },
+    {
+      "state": [
+        1,
+        1
+      ],
+      "action": [
+        1,
+        0,
+        0
+      ],
+      "next_state": [
+        4,
+        1
+      ],
+      "slack": 1
+    },
+    {
+      "state": [
+        2,
+        1
+      ],
+      "action": [
+        0,
+        0,
+        0
+      ],
+      "next_state": [
+        1,
+        1
+      ],
+      "slack": 2
+    },
+    {
+      "state": [
+        2,
+        1
+      ],
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "next_state": [
+        1,
+        1
+      ],
+      "slack": 1
+    },
+    {
+      "state": [
+        2,
+        1
+      ],
+      "action": [
+        1,
+        0,
+        0
+      ],
+      "next_state": [
+        4,
+        1
+      ],
+      "slack": 1
+    },
+    {
+      "state": [
+        4,
+        1
+      ],
+      "action": [
+        0,
+        0,
+        0
+      ],
+      "next_state": [
+        2,
+        1
+      ],
+      "slack": 3
+    },
+    {
+      "state": [
+        4,
+        1
+      ],
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "next_state": [
+        2,
+        1
+      ],
+      "slack": 2
+    },
+    {
+      "state": [
+        4,
+        1
+      ],
+      "action": [
+        0,
+        0,
+        2
+      ],
+      "next_state": [
+        2,
+        1
+      ],
+      "slack": 1
+    },
+    {
+      "state": [
+        4,
+        1
+      ],
+      "action": [
+        0,
+        0,
+        3
+      ],
+      "next_state": [
+        2,
+        1
+      ],
+      "slack": 0
+    },
+    {
+      "state": [
+        4,
+        1
+      ],
+      "action": [
+        1,
+        0,
+        0
+      ],
+      "next_state": [
+        4,
+        1
+      ],
+      "slack": 2
+    },
+    {
+      "state": [
+        4,
+        1
+      ],
+      "action": [
+        1,
+        0,
+        1
+      ],
+      "next_state": [
+        4,
+        1
+      ],
+      "slack": 1
+    },
+    {
+      "state": [
+        4,
+        1
+      ],
+      "action": [
+        1,
+        0,
+        2
+      ],
+      "next_state": [
+        4,
+        1
+      ],
+      "slack": 0
+    }
+  ],
+  "dynamic_programming_horizons": [
+    0,
+    12
+  ],
+  "forward_backward_comparisons": 52,
+  "full_history_crosschecks_H_le_4": 20,
+  "rows": [
+    {
+      "H": 0,
+      "free": {
+        "histories": 1,
+        "maximum": 0,
+        "witness": [],
+        "terminal_state": [
+          4,
+          0
+        ]
+      },
+      "terminal": {
+        "histories": 1,
+        "maximum": 0,
+        "witness": [],
+        "terminal_state": [
+          4,
+          0
+        ]
+      },
+      "mandatory": {
+        "histories": 1,
+        "maximum": 0,
+        "witness": [],
+        "terminal_state": [
+          4,
+          0
+        ]
+      },
+      "mandatory_terminal": {
+        "histories": 1,
+        "maximum": 0,
+        "witness": [],
+        "terminal_state": [
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "H": 1,
+      "free": {
+        "histories": 6,
+        "maximum": 1,
+        "witness": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          2,
+          0
+        ]
+      },
+      "terminal": {
+        "histories": 3,
+        "maximum": 1,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          4,
+          0
+        ]
+      },
+      "mandatory": {
+        "histories": 2,
+        "maximum": 1,
+        "witness": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          2,
+          0
+        ]
+      },
+      "mandatory_terminal": {
+        "histories": 1,
+        "maximum": 1,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "H": 2,
+      "free": {
+        "histories": 28,
+        "maximum": 3,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "terminal_state": [
+          2,
+          1
+        ]
+      },
+      "terminal": {
+        "histories": 12,
+        "maximum": 2,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          4,
+          0
+        ]
+      },
+      "mandatory": {
+        "histories": 2,
+        "maximum": 2,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          2,
+          0
+        ]
+      },
+      "mandatory_terminal": {
+        "histories": 1,
+        "maximum": 2,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "H": 3,
+      "free": {
+        "histories": 120,
+        "maximum": 5,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "terminal_state": [
+          2,
+          1
+        ]
+      },
+      "terminal": {
+        "histories": 52,
+        "maximum": 4,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "terminal_state": [
+          4,
+          1
+        ]
+      },
+      "mandatory": {
+        "histories": 2,
+        "maximum": 3,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          2,
+          0
+        ]
+      },
+      "mandatory_terminal": {
+        "histories": 1,
+        "maximum": 3,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "H": 4,
+      "free": {
+        "histories": 524,
+        "maximum": 7,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "terminal_state": [
+          2,
+          1
+        ]
+      },
+      "terminal": {
+        "histories": 224,
+        "maximum": 6,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "terminal_state": [
+          4,
+          1
+        ]
+      },
+      "mandatory": {
+        "histories": 2,
+        "maximum": 4,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          2,
+          0
+        ]
+      },
+      "mandatory_terminal": {
+        "histories": 1,
+        "maximum": 4,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "H": 5,
+      "free": {
+        "histories": 2304,
+        "maximum": 9,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "terminal_state": [
+          2,
+          1
+        ]
+      },
+      "terminal": {
+        "histories": 972,
+        "maximum": 8,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "terminal_state": [
+          4,
+          1
+        ]
+      },
+      "mandatory": {
+        "histories": 2,
+        "maximum": 5,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          2,
+          0
+        ]
+      },
+      "mandatory_terminal": {
+        "histories": 1,
+        "maximum": 5,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "H": 6,
+      "free": {
+        "histories": 10148,
+        "maximum": 11,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "terminal_state": [
+          2,
+          1
+        ]
+      },
+      "terminal": {
+        "histories": 4248,
+        "maximum": 10,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "terminal_state": [
+          4,
+          1
+        ]
+      },
+      "mandatory": {
+        "histories": 2,
+        "maximum": 6,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          2,
+          0
+        ]
+      },
+      "mandatory_terminal": {
+        "histories": 1,
+        "maximum": 6,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "H": 7,
+      "free": {
+        "histories": 44776,
+        "maximum": 13,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "terminal_state": [
+          2,
+          1
+        ]
+      },
+      "terminal": {
+        "histories": 18644,
+        "maximum": 12,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "terminal_state": [
+          4,
+          1
+        ]
+      },
+      "mandatory": {
+        "histories": 2,
+        "maximum": 7,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          2,
+          0
+        ]
+      },
+      "mandatory_terminal": {
+        "histories": 1,
+        "maximum": 7,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "H": 8,
+      "free": {
+        "histories": 197820,
+        "maximum": 15,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "terminal_state": [
+          2,
+          1
+        ]
+      },
+      "terminal": {
+        "histories": 82064,
+        "maximum": 14,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "terminal_state": [
+          4,
+          1
+        ]
+      },
+      "mandatory": {
+        "histories": 2,
+        "maximum": 8,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          2,
+          0
+        ]
+      },
+      "mandatory_terminal": {
+        "histories": 1,
+        "maximum": 8,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "H": 9,
+      "free": {
+        "histories": 874704,
+        "maximum": 17,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "terminal_state": [
+          2,
+          1
+        ]
+      },
+      "terminal": {
+        "histories": 361948,
+        "maximum": 16,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "terminal_state": [
+          4,
+          1
+        ]
+      },
+      "mandatory": {
+        "histories": 2,
+        "maximum": 9,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          2,
+          0
+        ]
+      },
+      "mandatory_terminal": {
+        "histories": 1,
+        "maximum": 9,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "H": 10,
+      "free": {
+        "histories": 3869908,
+        "maximum": 19,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "terminal_state": [
+          2,
+          1
+        ]
+      },
+      "terminal": {
+        "histories": 1598600,
+        "maximum": 18,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "terminal_state": [
+          4,
+          1
+        ]
+      },
+      "mandatory": {
+        "histories": 2,
+        "maximum": 10,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          2,
+          0
+        ]
+      },
+      "mandatory_terminal": {
+        "histories": 1,
+        "maximum": 10,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "H": 11,
+      "free": {
+        "histories": 17128120,
+        "maximum": 21,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "terminal_state": [
+          2,
+          1
+        ]
+      },
+      "terminal": {
+        "histories": 7067108,
+        "maximum": 20,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "terminal_state": [
+          4,
+          1
+        ]
+      },
+      "mandatory": {
+        "histories": 2,
+        "maximum": 11,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          2,
+          0
+        ]
+      },
+      "mandatory_terminal": {
+        "histories": 1,
+        "maximum": 11,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "H": 12,
+      "free": {
+        "histories": 75828716,
+        "maximum": 23,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "terminal_state": [
+          2,
+          1
+        ]
+      },
+      "terminal": {
+        "histories": 31262336,
+        "maximum": 22,
+        "witness": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "terminal_state": [
+          4,
+          1
+        ]
+      },
+      "mandatory": {
+        "histories": 2,
+        "maximum": 12,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          2,
+          0
+        ]
+      },
+      "mandatory_terminal": {
+        "histories": 1,
+        "maximum": 12,
+        "witness": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "terminal_state": [
+          4,
+          0
+        ]
+      }
+    }
+  ],
+  "terminal_two_period_output_pairs": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "discount_rows": [
+    {
+      "delta": "0",
+      "terminal": "1",
+      "free": "1"
+    },
+    {
+      "delta": "1/4",
+      "terminal": "5/4",
+      "free": "5/4"
+    },
+    {
+      "delta": "1/3",
+      "terminal": "4/3",
+      "free": "4/3"
+    },
+    {
+      "delta": "1/2",
+      "terminal": "3/2",
+      "free": "3/2"
+    },
+    {
+      "delta": "51/100",
+      "terminal": "151/100",
+      "free": "153/100"
+    },
+    {
+      "delta": "3/4",
+      "terminal": "7/4",
+      "free": "9/4"
+    },
+    {
+      "delta": "1",
+      "terminal": "2",
+      "free": "3"
+    }
+  ],
+  "pipeline_rows": [
+    {
+      "budget": 0,
+      "feasible_triples": 1,
+      "max_implemented": 0,
+      "candidate_maximizing_triple": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 1,
+      "feasible_triples": 2,
+      "max_implemented": 0,
+      "candidate_maximizing_triple": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 2,
+      "feasible_triples": 3,
+      "max_implemented": 0,
+      "candidate_maximizing_triple": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 3,
+      "feasible_triples": 5,
+      "max_implemented": 0,
+      "candidate_maximizing_triple": [
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 4,
+      "feasible_triples": 8,
+      "max_implemented": 1,
+      "candidate_maximizing_triple": [
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 5,
+      "feasible_triples": 11,
+      "max_implemented": 1,
+      "candidate_maximizing_triple": [
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 6,
+      "feasible_triples": 15,
+      "max_implemented": 1,
+      "candidate_maximizing_triple": [
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 7,
+      "feasible_triples": 20,
+      "max_implemented": 1,
+      "candidate_maximizing_triple": [
+        7,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 8,
+      "feasible_triples": 26,
+      "max_implemented": 2,
+      "candidate_maximizing_triple": [
+        8,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 9,
+      "feasible_triples": 33,
+      "max_implemented": 2,
+      "candidate_maximizing_triple": [
+        9,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 10,
+      "feasible_triples": 41,
+      "max_implemented": 2,
+      "candidate_maximizing_triple": [
+        10,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 11,
+      "feasible_triples": 50,
+      "max_implemented": 2,
+      "candidate_maximizing_triple": [
+        11,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 12,
+      "feasible_triples": 61,
+      "max_implemented": 3,
+      "candidate_maximizing_triple": [
+        12,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 13,
+      "feasible_triples": 73,
+      "max_implemented": 3,
+      "candidate_maximizing_triple": [
+        13,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 14,
+      "feasible_triples": 86,
+      "max_implemented": 3,
+      "candidate_maximizing_triple": [
+        14,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 15,
+      "feasible_triples": 101,
+      "max_implemented": 3,
+      "candidate_maximizing_triple": [
+        15,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 16,
+      "feasible_triples": 118,
+      "max_implemented": 4,
+      "candidate_maximizing_triple": [
+        16,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 17,
+      "feasible_triples": 136,
+      "max_implemented": 4,
+      "candidate_maximizing_triple": [
+        17,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 18,
+      "feasible_triples": 156,
+      "max_implemented": 4,
+      "candidate_maximizing_triple": [
+        18,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 19,
+      "feasible_triples": 178,
+      "max_implemented": 4,
+      "candidate_maximizing_triple": [
+        19,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 20,
+      "feasible_triples": 202,
+      "max_implemented": 5,
+      "candidate_maximizing_triple": [
+        20,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 21,
+      "feasible_triples": 228,
+      "max_implemented": 5,
+      "candidate_maximizing_triple": [
+        21,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 22,
+      "feasible_triples": 256,
+      "max_implemented": 5,
+      "candidate_maximizing_triple": [
+        22,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 23,
+      "feasible_triples": 286,
+      "max_implemented": 5,
+      "candidate_maximizing_triple": [
+        23,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 24,
+      "feasible_triples": 319,
+      "max_implemented": 6,
+      "candidate_maximizing_triple": [
+        24,
+        0,
+        0
+      ]
+    }
+  ],
+  "claim_split": {
+    "initial_shares": [
+      "3/5",
+      "2/5"
+    ],
+    "conservative_split": [
+      "3/10",
+      "3/10",
+      "2/5"
+    ],
+    "conservative_total": "1",
+    "duplicate_output": [
+      "3/5",
+      "3/5",
+      "2/5"
+    ],
+    "duplicate_total": "8/5"
+  },
+  "verification_example": {
+    "inputs": {
+      "alpha": "1/10",
+      "beta": "2/5",
+      "cost": "4",
+      "price": "5",
+      "value": "7",
+      "audit_cost": "1/2",
+      "holding_rate": "1/50",
+      "bond": "7/2"
+    },
+    "honest_payoff": "2/25",
+    "fraud_payoff": "-17/100",
+    "honest_advantage": "1/4",
+    "buyer_payoff": "13/10",
+    "weak_truthful_incentive_lower": "3",
+    "participation_upper": "25/6",
+    "fraud_nonpositive_lower": "100/31",
+    "liquidity_requirement": "bond <= available liquidity W",
+    "boundary_note": "At b=3, honest and fraud both give 7/50. Weak truthful incentive is not strict deterrence relative to abstention."
+  },
+  "nonclaims": [
+    "Finite DP does not establish all-horizon formulas; the separate manuscript proof does.",
+    "The terminal promise concerns uninterrupted q>=1 service in this deterministic model only.",
+    "No stochastic reliability, decentralization, claim funding, welfare, or empirical society claim is tested.",
+    "H=0 is checked as a recurrence base case; the stated free formula 2H-1 applies only for H>=1."
+  ]
+}

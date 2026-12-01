@@ -204,6 +204,12 @@ class Browser:
                     'docs/PAPER_III_JET_NORM_BLOCK02.md',page))
             if title=='Read' and c['id']=='monographs-special-functions':
                 links.insert(0,'[Read online: chapters, proof appendices, figures, and glossary](https://KomorebiP.github.io/The-Komorebi-Program/read/monographs-special-functions/index.html)')
+            if title=='Read' and c['id']=='monographs-machine-societies-ii':
+                links[:0] = [
+                    '[Read online](https://KomorebiP.github.io/The-Komorebi-Program/read/monographs-machine-societies-ii/index.html)',
+                    '[Find any of the 49 propositions and its proof](https://KomorebiP.github.io/The-Komorebi-Program/read/monographs-machine-societies-ii/statements.html)',
+                    '[Download the verified release ZIP](https://raw.githubusercontent.com/KomorebiP/The-Komorebi-Program/main/publication/machine-societies-ii/Machine_Societies_II_v1.0.2_GitHub_Release_Candidate.zip)',
+                ]
             if title=='Read' and c['id']=='monographs-large-signal-model':
                 links.insert(0,'[Read online: all 100 sections, 87 propositions, and written proofs](https://KomorebiP.github.io/The-Komorebi-Program/read/monographs-large-signal-model/index.html)')
                 links.insert(1,'[Start here: mathematics, formal scope, and software](https://KomorebiP.github.io/The-Komorebi-Program/read/monographs-large-signal-model/start.html)')

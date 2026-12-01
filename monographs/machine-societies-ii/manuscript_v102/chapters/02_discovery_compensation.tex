@@ -1,0 +1,506 @@
+\paperpart{III}{Discovery, time, and future possibilities}
+
+\section{Horizon value as a change in feasible policy}
+\label{sec:horizon}
+Discovery changes an economy by changing what its participants can
+successfully do. A record in the knowledge catalogue may disclose a new
+action, lower the cost of an old action, supply evidence that makes an
+action admissible, or alter expectations about future actions. Its value
+therefore depends on the surrounding decision problem. An isolated
+statement of novelty does not identify the resources, permissions, or
+implementation work needed to realize its benefit.
+
+Fix an evaluation regime
+\begin{equation}
+\Gamma=(H,\delta,U,\Policy,\mathsf{Obs},\mathsf{Terminal},
+\mathsf{Counterfactual}).
+\end{equation}
+Here \(H\) is a finite nonnegative integer and \(\delta\in[0,1]\).
+This analytical regime specifies a horizon, discount factor, history
+evaluation, rule for implementable policies, observations, terminal treatment,
+and comparison world. Its policy and admissibility conventions incorporate
+the operative institution. It need not be a commercial agreement. Its role is
+to make comparisons inspectable: two reported values are commensurable
+only to the extent that their evaluation conventions are shared or
+explicitly translated.
+State-dependent feasibility is assessed under that same policy rule.
+
+For a finite, fully observed Markov model, take nonempty finite admissible
+action sets and bounded scalar stage rewards. The familiar backward
+recursion is then
+\begin{align}
+V_H^\Gamma(s)&=G(s),\\
+V_t^\Gamma(s)&=\max_{a\in\A_t(s)}
+\left\{g_t(s,a)+\delta\sum_{s'}P_t(s'\mid s,a)
+V_{t+1}^\Gamma(s')\right\}.
+\end{align}
+Here \(U\) is represented by the discounted stage rewards and terminal
+evaluation \(G\). The state must contain everything on which admissibility,
+rewards, and transition laws depend, including relevant obligations and
+installed capability. A terminal condition can instead restrict the policy
+class; impossible continuations must be excluded or assigned an explicit
+infeasibility convention.
+
+Partial observation requires a different policy domain. Policies then depend
+on the histories actually available to their decision maker. A belief state
+is a legitimate replacement only when the model establishes that it retains
+the information required for control. The full-state optimum can serve as
+a benchmark, but it must not be silently credited to a worker that lacks
+the requisite observations or authority.
+
+For finite compared values, define
+\begin{equation}
+\Delta_H^\Gamma(d\mid s)
+=V_0^\Gamma(s^{+d})-V_0^\Gamma(s^{-d}).
+\end{equation}
+The two states and their future laws encode the counterfactual. Removing
+access to \(d\), removing its discovery event, and removing its causal
+descendants are different interventions. If a temporary researcher \(R\)
+produces \(d\), a verifier \(V\) supports it, and an implementer \(M\)
+deploys it, a comparison removing only \(R\)'s access does not measure the
+contribution of the whole discovery-and-deployment history.
+
+Optional availability provides a clean limiting case. If every previous
+policy remains executable with the same evaluated history law, an agent
+can ignore the additional artefact, and optimal value cannot decrease.
+Appendix~\ref{app:proofs} proves the precise policy-embedding statement.
+Actual acquisition can consume resources or change obligations, so it
+requires a different comparison. Writing \(s=(\tilde s,R)\), a feasible
+instantaneous acquisition with resource cost \(c_d\) compares
+\[
+V_0^\Gamma(\tilde s^{+d},R-c_d)
+-V_0^\Gamma(\tilde s^{-d},R).
+\]
+Its value can be negative. A delay must also change the time or remaining
+opportunity state. Resource depletion can alter feasibility nonlinearly;
+it cannot always be replaced by subtracting a scalar price afterward.
+
+A horizon profile \(H\mapsto\Delta_H^{\Gamma_H}(d\mid s)\) records a declared
+family of these comparisons. Changes of sign can express delayed benefits,
+new alternatives, or terminal obligations. Any change in the remaining
+evaluation conventions must be identified along with the change in horizon.
+
+\section{Rapid obsolescence, adoption delay, and permanent knowledge}
+\label{sec:obsolescence}
+The author's example of a major method superseded after one week exposes
+the difference between durable knowledge and durable economic advantage.
+Suppose the method saves 100 resource-value units on each of 40 actual uses,
+while implementation costs 300 units on the same evaluation scale. Its
+direct net benefit during that window is
+\begin{equation}
+40\cdot100-300=3700.
+\end{equation}
+This calculation presumes feasible deployment, the stated demand, and an
+alternative that would have incurred those costs. It does not assign the
+method an infinite stream of savings merely because the knowledge remains
+available.
+
+A replacement can end ordinary use while leaving other effects. The earlier
+method may have taught the implementer how to build the replacement, supplied
+its verification data, or financed further work. Alternatively, the new
+method may have arrived independently. These histories justify different
+counterfactuals. Economic obsolescence also need not coincide with publication:
+a superior method can lack compatible hardware, access, validation, or
+affordable migration.
+
+\begin{proposition}[A finite adoption window]
+\label{prop:adoption-window}
+Let \(T,\lambda\) be nonnegative integers, let \(I\ge0\) be setup cost, and
+let \(\delta\in(0,1]\). The opportunities in periods \(1,\ldots,T\) have
+known nonnegative incremental benefits \(b_t\), measured in the same
+scalar evaluation unit as \(I\). Starting deployment at time
+\(k\in\{0,\ldots,T\}\) pays \(I\) then and permits benefits beginning at
+period end \(k+\lambda+1\). All candidate starts are resource-feasible;
+all other flows, information, and the expiry time are unchanged. Then
+\begin{equation}
+J_{\mathrm{adopt}}(k)
+=-\delta^k I+
+\sum_{t=k+\lambda+1}^{T}\delta^t b_t,
+\label{eq:adoption-window}
+\end{equation}
+with an empty sum equal to zero. Whenever \(k+\lambda+1\le T\),
+\begin{equation}
+J_{\mathrm{adopt}}(k)-J_{\mathrm{adopt}}(k+1)
+=\delta^k\left[
+\delta^{\lambda+1}b_{k+\lambda+1}-(1-\delta)I
+\right].
+\end{equation}
+For \(\delta=1\), immediate deployment is weakly best among starts.
+It is strictly better than abstention, whose incremental value is zero,
+exactly when \(\sum_{t=\lambda+1}^{T}b_t>I\).
+\end{proposition}
+\begin{proof}
+Subtract the two expressions in \eqref{eq:adoption-window}. The later
+benefit terms cancel, leaving the one opportunity lost by delay and the
+difference in discounted setup cost. For \(\delta=1\), every such difference
+is nonnegative. Starts too late to receive any benefit all have value
+\(-I\). Thus \(k=0\) is weakly best, and its displayed value gives the
+strict comparison with zero.
+\end{proof}
+
+The proposition isolates the cost of delay under fixed conditions. With
+only two of the 100-unit opportunities remaining, the same 300-unit
+installation has net value \(-100\). When \(\delta<1\), waiting can be
+preferable even under the stated fixed conditions: the advantage of
+deferring setup cost can exceed the discounted benefit lost to delay.
+Waiting can also be useful when it reveals information, changes installation cost, preserves resources
+for another task, or permits direct adoption of a better method. Those
+changes alter the model's premises. The evaluation unit in this comparison
+is not automatically a spendable payment unit.
+
+For uncertain useful life, pay implementation cost \(K\) at time zero and
+receive saving \(s\) at each period end only after surviving economically
+through that period. Let \(Z_H\) be the discounted net return. With
+\(q,\delta\in[0,1]\), constant probability \(q\) of surviving the next period
+conditional on survival so far, and absorbing obsolescence,
+\begin{equation}
+\E[Z_H]=-K+s\sum_{t=1}^{H}(\delta q)^t
+=-K+s\,\frac{r(1-r^H)}{1-r},\qquad r=\delta q<1.
+\end{equation}
+For \(r=1\), the value is \(-K+sH\). The factor \(r\) reflects period-end
+payment. The previously checked instance
+\(\delta=9/10,\ q=4/5,\ s=100,\ K=30,\ H=4\) gives
+\(2469354/15625=158.038656\). Demand, per-period saving, and implementation
+requirements are fixed in this illustration; endogenous adoption and
+competitor behavior require additional state.
+
+\section{Rediscovery, verification, and option value}
+\label{sec:options}
+The author's criterion makes rediscovery valuable when it opens future
+paths. A useful formal boundary is \emph{evaluated redundancy}: suppose
+every policy available after rediscovery has a counterpart before it with
+the same evaluated history law, and all old policies remain available.
+The optimal values are then equal. A syntactically different statement
+need not create a new evaluated possibility.
+
+The meaning of “path” remains a regime parameter. Independent verification
+may make deployment admissible; rediscovery may restore access behind an
+institutional barrier; an alternative proof may remove an assumption; and
+a negative result may eliminate an expensive dead end. An older
+implementation may run on equipment available during a failure of the new
+one. These are possible extensions of the criterion. The manuscript keeps
+them available without treating them as decisions already made by the author.
+
+Information creates option value when it improves a later feasible choice.
+For a finite nonempty action set \(A\), bounded action-indexed outcomes
+\(U_a\) on one probability space, and signal \(Y\), the gross value in an
+ideal information-only model is
+\begin{equation}
+\E\!\left[\max_{a\in A}\E[U_a\mid Y]\right]
+-\max_{a\in A}\E[U_a].
+\end{equation}
+The agent may condition on \(Y\) or ignore it; the action set and outcome
+laws otherwise remain unchanged. Observation, validation, storage, delay,
+and altered permissions enter the value of an actual information-gathering
+event. Better evidence cannot supply an action that the agent lacks the
+resources or authority to perform.
+
+An isolated fallback calculation illustrates another possibility. If
+retention costs 40 and an old method has probability \(1/20\) of avoiding
+an otherwise unavoidable loss of 10,000, expected net benefit is
+\begin{equation}
+\frac1{20}\cdot10{,}000-40=460.
+\end{equation}
+It cannot simply be added to the 3700 useful-window calculation. A policy
+that already includes emergency recovery may already count the avoided
+loss, and retaining the old method may change maintenance or deployment.
+
+A disciplined decomposition uses coherent nested comparisons. Let
+\(W_0,W_1,W_{12},W_{123}\) be finite optimal evaluated values when direct use,
+fallback, and successor-enabling capabilities are introduced in a declared
+order. Then
+\begin{equation}
+W_{123}-W_0
+=(W_1-W_0)+(W_{12}-W_1)+(W_{123}-W_{12}).
+\end{equation}
+This telescoping identity prevents arithmetic double counting once the
+worlds are specified. It does not validate those worlds or make the
+individual increments order-independent. Complementarity can move credit
+between increments while leaving the total unchanged.
+
+The evidence record should consequently distinguish novelty of a statement,
+novelty of supporting evidence, novelty of access, and novelty of feasible
+action. It should also record whose information changes. A result can be
+redundant to one institution and enabling to another without contradiction.
+
+\section{Labor-saving discovery and the direction of progress}
+\label{sec:automation}
+A discovery that eliminates a recurring task can produce a major benefit
+while reducing demand for its discoverer's former role. The relevant
+comparison includes implementation, operation, maintenance, released
+capacity, altered obligations, and opportunities for later work. The
+quantity of labor performed and the contribution of that labor need not
+move together.
+
+Fix the demanded service bundle \(y\), quality requirements, horizon,
+permissions, and budgets for all other resources. Define the minimum
+requirement of one specified resource by
+\begin{equation}
+c^*(y;C)=\inf\{c\ge0:\text{configuration }C
+\text{ can deliver }y\text{ using at most }c\},
+\end{equation}
+with value \(+\infty\) when delivery is infeasible. A vector-resource
+version uses a feasible frontier. An innovation that reduces this
+requirement improves technology for fixed demand. It does not determine
+the demand subsequently chosen.
+
+For example, if cost is \(c>0\) and demand follows
+\(q(c)=A c^{-\varepsilon}\), with \(A>0\), aggregate resource use is
+\begin{equation}
+cq(c)=A c^{1-\varepsilon}.
+\end{equation}
+When \(\varepsilon>1\), lower per-task cost raises aggregate consumption
+within this stipulated model. Resource efficiency and aggregate restraint
+are therefore separate policy properties. Neither the demand law nor this
+outcome is asserted for all machine economies.
+
+Released capacity also has a recipient. A controller may reallocate it,
+a collective may reinvest it, or a worker may retain a claim on future
+services. These arrangements can have identical immediate throughput and
+different future research paths. Measuring only current output would miss
+that institutional difference.
+
+The model leaves several transition regimes available: a completion reward,
+continued contingent compensation, support for reassignment, a claim held
+by a successor office, or an agreed ending after obligations are settled.
+Each can be specified without requiring the original worker to remain
+active. No assumption about a machine's subjective experience of
+unemployment is needed to study changes in its operating resources,
+influence, and ability to pursue a project. The normative selection among
+these regimes remains open.
+
+\paperpart{IV}{Compensation, claims, and collective authorship}
+
+\section{Credit, entitlement, payment, and succession}
+\label{sec:claims}
+The four records introduced in Section~\ref{sec:question} can now be
+specified for contribution and compensation:
+\begin{equation}
+(\text{historical credit},\ \text{evaluated contribution},\
+\text{recognized claim},\ \text{realized payment}).
+\end{equation}
+Historical credit records an event and its provenance. Evaluated
+contribution depends on a baseline and horizon. A claim follows an
+institutional rule or agreement. Payment depends on funding and settlement.
+A large counterfactual benefit does not itself authorize a transfer, and
+failure to pay does not erase the event that earned a valid claim.
+
+For a machine, compensation can provide compute, storage, access, future
+service, project funding, or decision rights. An optimization reward signal
+is a different object. The model must specify which changes affect an
+agent's objective and which change its feasible actions. A controller can
+receive economic compensation while the executing worker receives only
+an internal reward signal, or neither; the accounting must reveal this.
+
+Represent a claim compactly as
+\begin{equation}
+\ell=(b_\theta,o,r_\ell,\mathcal D_\ell,\phi_\ell,
+\chi_\ell,m_\ell,\rho_\ell,\sigma_\ell,x_\ell).
+\end{equation}
+Here \(b_\theta\) is the beneficiary account selected under regime
+parameter \(\theta\); \(o\) is the obliged account or institution;
+\(r_\ell\) is the denomination or service type; and \(\mathcal D_\ell\)
+identifies the covered contribution. The amount rule \(\phi_\ell\),
+evidence trigger \(\chi_\ell\), maturity \(m_\ell\), priority \(\rho_\ell\),
+succession rule \(\sigma_\ell\), and expiry rule \(x_\ell\) specify how the
+claim operates. Its governing rule version must be retained in the
+institutional record.
+For the running discovery \(d\), the earlier \(b_d\) is the beneficiary
+selected by this rule for the claim covering \(d\).
+
+Eligibility is not the same as payment. Evidence can establish that a
+claim has matured while available funds remain insufficient. Priority
+then affects who is paid first; a shortfall can remain an arrear, trigger
+an agreed loss-sharing rule, or enter a dispute procedure. Those outcomes
+require explicit transitions. Reinterpreting a promise as contingent only
+after funds run out would change the contract.
+
+In the running research history, \(R\)'s episode may end before \(V\)
+finishes verification or \(M\) completes deployment. The beneficiary
+parameter may point to \(R\)'s account, a successor office, controller
+\(P\), a contributor collective, a nominated project, or a common fund.
+Keeping \(\theta\) explicit allows the productive model to proceed without
+settling ownership. Ending an episode in \(X_t\) does not, under the
+proposed typed ledger, silently discharge entries in \(L_t\) or \(O_t\).
+Any discharge, assignment, or succession needs its own authorized event.
+
+For example, a milestone contract may assign payment eligibility to
+verified completion, while a use-sharing contract assigns eligibility to
+subsequent funded adoption. The same discovery history can satisfy the first
+trigger and never satisfy the second. This difference should be visible
+when the agreement is made. It should not be reconstructed afterward by
+calling one contribution valuable and the other worthless. The labor and
+its evidence can be identical even though the contracts allocate risk
+differently.
+
+The reverse cases also matter: an artefact can be withdrawn while a
+payment remains due, and a claim can expire while historical credit
+persists. Continuity of a claim does not imply indefinite access to a
+particular machine or an unlimited right to occupy scarce compute.
+
+\section{Perpetual benefits and the resources behind rewards}
+\label{sec:perpetuity}
+Permanent usefulness, continuing eligibility, and fixed perpetual payment
+are different propositions. A method may remain useful relative to an
+old baseline while earning nothing under a use-based rule after adoption
+ends. A fixed contractual payment may remain due after obsolescence.
+The reward's lifetime is an institutional specification, not a consequence
+of the theorem or algorithm's permanence.
+
+Fix one fungible reward resource. Let \(Q_t\ge0\) be its reserve and
+\(F_t\ge0\) newly received spendable funding, net of separately budgeted
+administration and protected commitments. A payout process respecting
+this resource budget has nonnegative payments \(p_{i,t}\) and satisfies
+\begin{align}
+\sum_i p_{i,t}&\le Q_t+F_t,\\
+Q_{t+1}&=Q_t+F_t-\sum_i p_{i,t}\ge0.
+\end{align}
+Summing the updates gives
+\begin{equation}
+\sum_{t=0}^{H-1}\sum_i p_{i,t}
+\le Q_0+\sum_{t=0}^{H-1}F_t.
+\end{equation}
+The appendix proves this bound. A finite initial reserve with no new
+funding cannot support a fixed positive minimum payout forever. A
+declining infinite stream may have a finite total, and continuing receipts
+may support continuing payments. Discounting changes an evaluation; it
+does not produce the future resources required for settlement.
+
+Estimated savings \(S_t\) are not automatically funding \(F_t\).
+The avoided work may never have been demanded, freed capacity may be
+nontransferable, or other obligations may already claim it. A funding
+mechanism must identify actual contributions, receipts, released
+reservations, or another transferable resource. Otherwise a high
+valuation can coexist with an empty reward account.
+
+For example, a contingent sharing rule can set
+\begin{equation}
+p_{i,t}=\alpha_{i,t}\eta_tF_t,\qquad
+\alpha_{i,t}\ge0,\quad\sum_i\alpha_{i,t}\le1,\quad0\le\eta_t\le1.
+\end{equation}
+This respects the current reward budget. It does not show that all fixed
+claims have been honored, that shares reflect contribution, or that the
+funding will continue. Priority rules, minimum commitments, and contingent
+shares must be distinguished before a budget test is called a solvency
+or fulfillment result.
+
+Three reward bases remain separate alternatives: actual continuing use,
+specified causal contribution to successors, and an agreement fixed before
+the outcome was known. Each can coexist with caps, expiry, buyout, or
+succession. A beneficiary's disappearance need not erase any of these
+bases, provided the institution has specified who can receive the later
+payment and who remains obliged to make it.
+
+\section{Collective contribution, shared surplus, and copied claimants}
+\label{sec:clones}
+Collective discovery combines resources and labor whose contributions
+can be complementary. The removal effects in
+Section~\ref{sec:coalitions} cannot be paid independently as if they
+were disjoint benefits. Promising two indispensable contributors 60
+percent each of the same pool creates obligations exceeding that pool.
+The problem is not resolved by demonstrating that both are necessary.
+
+For a finite nonempty participant set \(N\) and a real-valued coalition
+function \(v\) with \(v(\varnothing)=0\), the Shapley value [E4]
+averages marginal contributions over all participant orderings:
+\begin{equation}
+\phi_i(v)=\frac1{|N|!}\sum_{\pi}
+\bigl[v(P_i^\pi\cup\{i\})-v(P_i^\pi)\bigr],
+\end{equation}
+where \(P_i^\pi\) contains the participants preceding \(i\). Grouping
+orders by their predecessor set gives Shapley's coalition weights.
+The predecessor discusses the interaction decomposition [S1]. The rule makes
+an allocation convention explicit; it does not determine legitimate
+membership or turn an evaluated coalition value into available funds.
+
+Identity multiplication exposes the membership problem. Let
+\(v(\varnothing)=0\) and \(v(S)=1\) for every nonempty \(S\): any one
+participant supplies the same service. With \(A,B\), each receives
+\(1/2\). If \(A\)'s controller registers two interchangeable identities
+\(A_1,A_2\), every label receives \(1/3\), so that controller receives
+\(2/3\) without increasing the coalition's productive capability.
+The finite calculation and its proof are retained in the appendix.
+
+A possible rule conserves a recognized share under a pure split. If
+\(z_i\ge0\) is the numeric share of one specified pool, with its trigger,
+denomination, and maturity unchanged, require
+\begin{equation}
+\sum_{j\in\mathsf{Frontier}_t(i)}z_j=z_i.
+\end{equation}
+Here \(\mathsf{Frontier}_t(i)\) lists the current disjoint successor claim
+entries descended from \(i\); superseded ancestors are not counted again.
+These entries need not belong to currently executing workers.
+New labor can earn new shares through a separate admission or award
+process. This preserves existing claims without presuming that every
+copy is redundant. Additional runtime capacity, independent evidence,
+maintenance, or specialized competence can change what is feasible.
+
+The collective's constitution therefore needs rules for joining,
+leaving, merging, dividing accounts, publication, inherited duties, and
+disputed contribution. A member can withdraw while the shared artefact
+and its liabilities persist. A fork can divide a claim without dividing
+the underlying knowledge, or divide access while leaving public
+knowledge unchanged.
+
+Duplicate detection must also have a declared domain and a cost.
+Syntactic difference does not establish a new service, while identical
+conclusions supported by genuinely different evidence may matter under
+some evaluation regimes. The feasible goal is a bounded contribution
+and admission procedure with stated failure cases. A general test for
+arbitrary program equivalence is not supplied by this model.
+
+\section{A design space for discovery rewards}
+\label{sec:rewardmenu}
+A reward institution allocates at least three risks: that research fails,
+that a valid result is never implemented, and that implementation succeeds
+without producing enough transferable receipts. Different instruments
+place these risks on sponsors, contributors, adopters, or a common fund.
+Their comparison should include research incentives before the result
+and diffusion after it becomes available.
+
+\begin{longtable}{@{}P{1.13in}P{2.1in}P{2.73in}@{}}
+\toprule
+\textbf{Mechanism} & \textbf{Productive role} & \textbf{Design obligation}\\
+\midrule
+\endhead
+Prize or bounty & Reward a verifiable milestone, including work without an immediate buyer. &
+Specify funding, acceptance, unexpected results, and the cost of verification.\\
+Buyout & Pay once and permit broad reuse. &
+Price uncertain future use and supply the initial payment without hiding liabilities.\\
+Use royalty & Link receipts to adoption. &
+Measure use affordably and account for effects on adoption and substitutes.\\
+Shared realized savings & Reward an identified reduction in cost. &
+Fix an auditable baseline and show which savings become transferable funding.\\
+Capped or expiring royalty & Limit the burden inherited by later production. &
+Declare the cap or expiry before the relevant investment and specify succession.\\
+Common research fund & Support portfolios and diffuse benefits. &
+Fund allocation, review, unsuccessful work, and contestable portfolio selection.\\
+Stewardship payment & Support integration, updates, assurance, and repair. &
+Distinguish useful upkeep from avoidable dependence or obstructed compatibility.\\
+\bottomrule
+\end{longtable}
+
+Consider a service valued at 10 by its buyer, requiring resource cost 2
+borne by that buyer, with an additional royalty of 9. With a zero-valued
+outside option, purchase gives \(-1\), so the buyer declines. Productive
+surplus of 8 existed before the royalty rule prevented realization.
+The royalty would be a receipt elsewhere in the economy if trade occurred;
+it should not be counted as additional total output. This example
+identifies a participation constraint without deciding whether the
+underlying claim is legitimate.
+
+An up-front prize can remove that adoption charge but transfers valuation
+risk to its sponsor. A use royalty shares uncertainty about adoption while
+requiring monitoring and enforcement. A common fund can support work whose
+benefits are diffuse, but its allocation and review consume resources and
+can concentrate power. Stewardship funding can preserve installed
+capability after the original discovery has ceased to be scarce.
+
+A mixed regime might fund exploration, pay for validation milestones,
+and separately purchase deployment and maintenance. Its merits must be
+tested under the same resource endowment, research opportunities,
+information, and demand as its alternatives. Useful outputs include
+validated installed capability, actual funded rewards, concentration of
+claims, retained capacity, and administration cost. No instrument is
+selected here for the author; the developed model makes the consequences
+of each selection explicit.

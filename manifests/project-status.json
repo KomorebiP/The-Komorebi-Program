@@ -6,7 +6,7 @@
   "new_lean_execution": false,
   "new_mathematical_proof_audit": false,
   "confidence_is_probability": false,
-  "coverage": "All 161 selected imported components: 90 primary and 71 supporting records. Prior scientific assessments are retained for the remaining components; the current inventory excludes the ARC-AGI-2 experiment and its four supporting collections, removed on 30 October 2026.",
+  "coverage": "All 162 selected imported components: 91 primary and 71 supporting records. Prior scientific assessments are retained for the remaining components; the current inventory excludes the ARC-AGI-2 experiment and its four supporting collections, removed on 30 October 2026.",
   "labels": {
     "stage": {
       "scoped_release": [
@@ -4721,6 +4721,27 @@
           "kind": "Source-import identity only; scientific evidence unassessed"
         }
       ]
+    },
+    {
+      "id": "monographs-machine-societies-ii",
+      "title": "Machine Societies II",
+      "destination": "monographs/machine-societies-ii",
+      "import_role": "primary",
+      "stage": "reading_release",
+      "lean": "none",
+      "confidence": "reviewed",
+      "scope": "Audited monograph revision 1.0.2. Written review covers 49 propositions and their proofs. Eight exact experiment families reproduced on their declared finite inputs. The written proofs concern specified models. The exact replays cover finite declared inputs.",
+      "next_step": "The open research docket covers joint institutions, learning, private types, heterogeneous populations, and verification design.",
+      "evidence": [
+        {
+          "path": "monographs/machine-societies-ii/FINAL_AUDIT.md",
+          "git_blob_sha1": "0deea547ace0a852e143f23ce0d95645e89865e5",
+          "sha256": "8811ae5e88a7e2eeb95fd18a24cf3d7f71bb4458dd180027fa2db6b0cb0132e3",
+          "kind": "written audit record",
+          "source_receipt": "manifests/source-imports/monographs-machine-societies-ii.json"
+        }
+      ],
+      "reader_summary": "Audited monograph revision 1.0.2. Written review covers 49 propositions and their proofs. Eight exact experiment families reproduced on their declared finite inputs."
     }
   ],
   "finalization_queue": [

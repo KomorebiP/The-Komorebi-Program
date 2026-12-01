@@ -1,0 +1,44 @@
+{
+  "claim_id": "MSII_V10_AGENCY_EXCHANGE",
+  "mathematics": {
+    "assertion_tested": "Compare affordable-participation criterion with direct enumeration of nonnegative final balances conserving the initial stock; compare the clipped weighted-product transfer with direct exact scoring of every affordable participating quarter-unit transfer; check outside-option changes, acceptance-error bounds and concealed-retention examples; enumerate desired-cycle allocations and all initial bilateral swaps, compare the coordination-cost threshold with direct complete resource allocations, and compare symmetric-core existence with direct enumeration of all nonnegative gain allocations on the declared rational grids.",
+    "coefficient_domain": "Z and Q, exact arbitrary-precision integers and fractions.Fraction",
+    "conventions": "Full model and proofs are chapters/17_agency_proofs.tex. Settlement balances are conserved and distinct from physical computation; an authorized settlement mechanism can execute the stated transfer domain. Every signatory subset is included. Weighted-product scoring uses beta=r/4 with r=1,2,3 and raises the product to power four, preserving its order without floating roots. The direct transfer grid contains all stationary points and endpoints for the tested integer inputs. Pure barter permits goods swaps only and leaves service fixed. Resource-allocation and core oracles enumerate all allocations, without filtering by the proposed criterion. Core gain vectors are nonnegative; coalition values are declared alternatives, not simultaneous resource withdrawals.",
+    "inputs": [
+      "Liquidity: n=1,2,3; v_i in {-1,0,2}, d_i in {0,1}, e_i in {0,1}; every signatory subset; complete integer final balances with conserved total. Named v=(-3,5), d=(0,0), e=(0,2) and (0,3).",
+      "Bargaining: v_W,v_B in {-1,0,2}, d_W,d_B in {0,1}, e_W,e_B=0..3, beta in {1/4,1/2,3/4}; score every feasible quarter-unit transfer. Outside-option extension d_W=0..3, d_B in {0,1} over the same other parameters. Named v=(-2,10), d_B=2,e=(0,8),beta=1/2,d_W in {0,2}.",
+      "Awareness: perceived u,d in {-1,0,2}; epsilon_u,epsilon_d in {0,1/2,2}; actual errors at negative bound, zero, positive bound; nine tightness witnesses. Retention rho in {0,1/4,1/2,1}, payment w=0..8, task cost2, payer wealth8; additional named rho=1/3,w=3 example is hand-specified and checked algebraically in the proof.",
+      "Cycle preferences: n=3..7, enumerate every permutation and every initial two-good swap, desired gain1, own value0, other value-1. Funded coordination: n=3,4, all e_i=0..2, all g_i in {1,2}, cost=0..sum(e)+1; enumerate all nonnegative integer allocations of every remaining service unit. Named scale example n=3..12,e=2,g=3, clearing cost6+n, pooled cost1+3n/2.",
+      "Symmetric core: n=2,3,4; every proper f(k)=0..2, grand V=0..8; enumerate all nonnegative allocations in units1/n summing to V and test every proper coalition. Additional n3,f=(0,4),V=5 and6."
+    ],
+    "bounds": {
+      "liquidity_cases": 14424,
+      "bargaining_base_cases": 1728,
+      "awareness_error_cases": 729,
+      "good_permutations": 5910,
+      "initial_bilateral_swaps": 55,
+      "coordination_overhead_cases": 8856,
+      "core_base_cases": 351,
+      "core_grid_denominator": "n",
+      "bargaining_grid_denominator": 4
+    },
+    "non_claims": [
+      "Finite checks do not prove the propositions for arbitrary actor counts or real parameters.",
+      "The weighted-product division is a chosen allocation rule, not a derived noncooperative equilibrium.",
+      "Pure-barter obstruction does not cover side payments, credit, gifts, or every bilateral protocol.",
+      "Coalition values require independent physical and institutional feasibility; the core result is symmetric and transferable-surplus only.",
+      "Counts are parameterized checks and candidate allocations, not empirical populations or independent replications."
+    ]
+  },
+  "execution_artifacts": [
+    "manuscript_v10/notes/TARGET.md",
+    "manuscript_v10/notes/BASE_CHECKPOINT.json",
+    "manuscript_v10/chapters/17_agency_proofs.tex",
+    "manuscript_v10/checks/agency_verify.py"
+  ],
+  "software": [
+    {"name": "Python", "version": "3.12.14"},
+    {"name": "fractions.Fraction", "version": "Python standard library"}
+  ],
+  "randomness": {"used": false, "generator": "", "seed": null}
+}

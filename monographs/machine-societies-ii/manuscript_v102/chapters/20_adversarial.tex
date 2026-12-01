@@ -1,0 +1,280 @@
+% Author: Komorebi P. — adversarial institutions, first-edition increment.
+\section{Verification as a funded strategic institution}
+\label{sec:adv-institution}
+An institution can possess a technically useful acceptance test and still be
+unable to fund the amount of checking needed to support its contracts.
+Conversely, a funded test can punish honest work often enough to deter
+participation. This section puts these difficulties in one explicit model.
+It extends the earlier collateral calculation by making the audit frequency
+a choice and by placing several contracts under a common hard audit budget.
+
+There are \(n\) admitted projects. Admission identifies a resource reservation
+and a task, rather than awarding a new reservation to every presented identity.
+For project \(i\), the actor choosing the submission also bears the contractual
+payoff. The executor can be a different temporary worker. This assumption
+is essential: a penalty imposed only on an executor does not automatically
+change an unpenalized controller's decision.
+
+The actor chooses honest work \(\mathrm h\), with private cost
+\(c_i^{\mathrm h}\), or a false submission \(\mathrm f\), with cost
+\(c_i^{\mathrm f}<c_i^{\mathrm h}\). These are utility costs in a declared
+resource numeraire. Physical task execution and protected routine service
+have already been reserved before the enforcement budget below is assigned.
+The available enforcement resource is \(C\). A delivered award \(r_i\ge0\)
+and an audit both consume this resource. An audit costs \(\nu>0\), the same
+amount for each project. The buyer values an accepted honest output at
+\(v_i\ge r_i\), in the same numeraire. These are risk-neutral private
+valuations, not a social welfare measure.
+
+Before acting, the submitter places \(d_i\le W_i\) in escrow from its own
+available resource stock; the promised award cannot finance this deposit.
+The opportunity cost of tying up that stock is \(\lambda_i d_i\), with
+\(\lambda_i\ge0\). Auditing occurs with marginal probability
+\(\eta_i\), selected by a committed lottery independent of the submission
+choices and concealed until they are made. Conditional on an audit, an
+honest submission is flagged with probability \(\alpha_i\), and a false
+submission is flagged with probability \(\kappa_i\), where
+\(0\le\alpha_i<\kappa_i\le1\).
+
+An unflagged submission receives \(r_i\) and its deposit back. A flagged
+submission receives no award and forfeits its deposit to a separate recovery
+fund. Unused award reservations return to the institution. Neither forfeited
+deposits nor withheld awards finance the current audit in advance. Under
+this contract an honest but flagged output is not used by the buyer.
+The submitter's outside option is \(o_i\ge0\); the buyer's is zero.
+Expected payoffs are
+\begin{align}
+U_i^{\mathrm h}
+ &=r_i-c_i^{\mathrm h}-\lambda_i d_i
+   -\eta_i\alpha_i(r_i+d_i),\label{eq:adv-honest}\\
+U_i^{\mathrm f}
+ &=r_i-c_i^{\mathrm f}-\lambda_i d_i
+   -\eta_i\kappa_i(r_i+d_i),\label{eq:adv-false}\\
+U_i^{\mathrm b}
+ &=(1-\eta_i\alpha_i)(v_i-r_i)-\eta_i\nu.
+\label{eq:adv-buyer}
+\end{align}
+The buyer's audit charge is the actual cost when selected, hence has
+expectation \(\eta_i\nu\). Its expected payoff is distinct from the
+institution's obligation to reserve enough capacity on every audit branch.
+False acceptance can generate external harm; the buyer participation
+calculation here is conditional on honest submission. Such harm enters the
+separate containment and recovery account below.
+
+\subsection*{An interval, not an unlimited penalty}
+Put \(\Delta_i=c_i^{\mathrm h}-c_i^{\mathrm f}>0\),
+\(\delta_i=\kappa_i-\alpha_i>0\), and
+\(A_i=r_i-c_i^{\mathrm h}-\lambda_i d_i-o_i\).
+When \(r_i+d_i>0\), the lower audit frequency required for weak honesty is
+\begin{equation}
+\ell_i=\frac{\Delta_i}{\delta_i(r_i+d_i)}.
+\label{eq:adv-audit-lower}
+\end{equation}
+For \(A_i\ge0\), the upper admissible frequency is
+\begin{equation}
+\bar\eta_i=\min\left\{1,
+ \frac{v_i-r_i}{\nu+\alpha_i(v_i-r_i)},
+ \frac{A_i}{\alpha_i(r_i+d_i)}\right\},
+\label{eq:adv-audit-upper}
+\end{equation}
+where the final entry is omitted when \(\alpha_i=0\).
+Proposition~\ref{prop:adv-interval} proves that an affordable deposit and
+\(A_i\ge0\), \(r_i+d_i>0\), \(\ell_i\le\bar\eta_i\) are exactly the
+conditions for some audit frequency to support weak honesty and both
+parties' participation at the fixed terms. Every such frequency belongs
+to \([\ell_i,\bar\eta_i]\).
+
+More checking improves the honest-versus-false payoff difference, but it
+also increases honest false-flag losses and consumes audit resources.
+Increasing the deposit can lower \(\ell_i\) while making liquidity or
+participation fail. An honest worker's expected flag loss is
+\(\eta_i\alpha_i(r_i+d_i)\). A funded appeal or reimbursement mechanism
+would change both this expression and the incentive constraint; it cannot
+be added as a free correction after using the present formulas.
+
+These are weak inequalities. At an incentive tie, honest work is an optimal
+choice, but false submission is also an optimal choice. Strict inequalities
+or an explicitly authorized tie rule are needed to claim a uniquely preferred
+honest action. Participation similarly requires an actual usable outside
+option and control over the decision to accept.
+
+\section{Coupled audits under a hard resource limit}
+\label{sec:adv-shared-audits}
+Reserve all awards separately, then assign the residual enforcement capacity
+to audits. If \(C\ge\sum_i r_i\), the number of audit slots is
+\begin{equation}
+m=\min\left\{n,\left\lfloor
+       \frac{C-\sum_i r_i}{\nu}\right\rfloor\right\}.
+\label{eq:adv-slots}
+\end{equation}
+The institution may select any subset of at most \(m\) projects, but it
+must never select more. Audit outcomes do not release reservations soon
+enough to enlarge that subset. This is a deliberately conservative timing
+convention whose exact feasible set can be derived.
+
+Proposition~\ref{prop:adv-coupled} shows that an audit-marginal vector
+\(\eta\) can be implemented by such a lottery exactly when
+\begin{equation}
+0\le\eta_i\le1\quad\hbox{for all }i,
+\qquad \sum_i\eta_i\le m.
+\label{eq:adv-marginal-polytope}
+\end{equation}
+Together with the individual intervals, the exact contract-feasibility
+criterion is
+\begin{equation}
+\ell_i\le\bar\eta_i\quad\hbox{for every }i,
+\qquad \sum_i\ell_i\le m,
+\label{eq:adv-joint-test}
+\end{equation}
+in addition to the stated deposit, participation, and award-reservation
+conditions. A lottery implementing \(\eta_i=\ell_i\) suffices for weak
+incentives. The proof constructs a distribution over admissible subsets by
+finite pairwise rounding, so separate projected audit probabilities become
+one implementable institution.
+
+\begin{example}[Correlation can fund the promised audit frequencies]
+\label{ex:adv-coupling}
+Take two projects with
+\(r=5,d=W=5,c^{\mathrm h}=4,c^{\mathrm f}=0,\lambda=o=0\),
+\(\alpha=1/10,\kappa=9/10,v=8,\nu=1\), and \(C=11\).
+Each admissible interval is \([1/2,1]\), and there is one audit slot.
+Audit exactly one project, choosing either with probability \(1/2\).
+Each submitter then has honest payoff \(1/2\), false-submission payoff
+\(1/2\), and its buyer has payoff \(47/20\). The contract supports weak
+honest participation, with an incentive tie.
+
+Independent audit coins with the same marginals select both projects with
+probability \(1/4\), requiring twelve units if both pass. That violates
+the eleven-unit reservation budget. Their expected audit count is still
+one. Expected expenditure alone therefore does not fund the promise on
+every branch. Under the coupled rule, strict honesty for both projects
+would require both frequencies to exceed \(1/2\), which the one-slot
+budget excludes at these terms. Improving detection to \(\kappa=1\)
+lowers each bound to \(4/9\); frequencies \(1/2\) then make honesty
+strictly preferable without adding an audit slot.
+\end{example}
+
+The result does not require independent audit flags across projects:
+linearity of expectation uses each project's stated conditional marginal
+law. It does require that submission choices and coalition membership
+cannot alter the committed audit marginals or their detection properties.
+Different audit costs, shared tests, or reusable certificates would change
+the subset family and its feasible marginal set.
+
+\section{Collusion, identities, and the limits of deterrence}
+\label{sec:adv-coalitions}
+For each admitted project, define the incentive slack
+\begin{equation}
+\sigma_i=\eta_i\delta_i(r_i+d_i)-\Delta_i.
+\label{eq:adv-slack}
+\end{equation}
+Consider a coalition controlling the actions and bearing the payoffs of
+a subset \(S\) of projects. Its members can transfer utility among
+themselves. Suppose joint false submission gives an additional external
+gain \(G(S)\ge0\), with \(G(\varnothing)=0\). Project costs and payoffs
+otherwise add, and the audit law is unchanged. The coalition's gain from
+switching precisely those projects from honesty to false submission is
+\begin{equation}
+G(S)-\sum_{i\in S}\sigma_i.
+\label{eq:adv-coalition-gain}
+\end{equation}
+Consequently, Proposition~\ref{prop:adv-coalitions} gives the exact condition
+\begin{equation}
+G(S)\le\sum_{i\in S}\sigma_i
+\quad\hbox{for every admitted nonempty }S.
+\label{eq:adv-coalition-condition}
+\end{equation}
+When \(G\equiv0\), individual incentive compatibility suffices for these
+additive coalitions, even with correlated audit selection. A joint external
+gain can invalidate that conclusion.
+
+For example, use the preceding two contracts but provide two audit slots
+and set both marginal frequencies to \(3/5\). Each has positive slack
+\(4/5\), honest payoff \(2/5\), and buyer payoff \(111/50\).
+If joint fraud yields an extra gain of two while each singleton has no
+extra gain, the coordinated deviation gains \(2-8/5=2/5\). Each actor
+passes the individual incentive test, yet the coalition does not.
+
+The scope of an ``identity'' matters. If renaming or splitting an actor
+only reallocates the shares of the same admitted projects' rewards,
+deposits, costs, and liabilities, while keeping their sums and audit law
+fixed, the combined payoff and condition~\eqref{eq:adv-coalition-condition}
+are unchanged. The institution has obtained invariance under that specified
+split, not a method for identifying controllers. If every fresh identity
+instead acquires a fresh unfunded grant \(g>0\), \(k\) identities create
+\(kg\) of claims. A finite reserve cannot support unlimited duplication
+of that admission rule. Recognizing genuine new work, common control,
+and distinct claims remains an institutional and evidentiary task.
+
+Capture of the verification process is more severe. Suppose a coalition can
+bring about a detector law with \(\kappa_i\le\alpha_i\) for a project with
+\(\Delta_i>0\). When both submissions are compared under that law, honesty
+pays less for every nonnegative audit frequency, reward, and finite deposit.
+The preceding contract cannot restore deterrence by raising the penalty.
+It needs a different observation channel, a restriction on what the actor
+can damage, a different task, or a recovery provision. This is an exact
+obstruction within the stated payoff law, not an assertion that every
+captured institution is beyond repair.
+
+\section{Containment and recovery require their own reserve}
+\label{sec:adv-recovery}
+An incentive condition is a preference comparison. It does not guarantee
+that no malicious, mistaken, externally directed, or differently motivated
+actor will deviate. Resource protection therefore needs a second account.
+
+Let \(E_0\ge0\) be an available stock of a specified fungible recovery
+resource. Unused units can be carried forward, and one unit can supply one
+unit of the declared repair service without an additional bottleneck.
+This is an explicit inventory assumption; unused processor time does not
+automatically become such a stock. During period \(t\), a guaranteed net
+refill \(s_t\ge0\) arrives before repair expenditure \(z_t\), where
+\(0\le z_t\le L_t\). Refills are measured after protected service,
+maintenance, awards, and audit costs have been funded. Potential future
+forfeitures cannot be counted as guaranteed refills. The reserve evolves as
+\begin{equation}
+E_t=E_{t-1}+s_t-z_t.
+\label{eq:adv-reserve-law}
+\end{equation}
+The loss bounds concern replacement-resource expenditure. They must be
+justified by containment, exposure limits, and a declared repair model;
+they do not bound every possible human, environmental, or informational harm.
+
+If every sequence in the rectangular loss set
+\(\prod_{t=1}^T[0,L_t]\) is allowed, Proposition~\ref{prop:adv-reserve}
+proves that all repairs can be funded through \(T\) exactly when
+\begin{equation}
+E_0\ge
+\max\left\{0,\max_{1\le k\le T}
+          \sum_{t=1}^{k}(L_t-s_t)\right\}.
+\label{eq:adv-reserve-threshold}
+\end{equation}
+The corresponding infinite-horizon condition uses the supremum of these
+prefix deficits. With constant refill \(s\) and maximum expenditure \(L\),
+a finite stock supports every infinite loss path exactly when \(s\ge L\).
+For \(s<L\), it can cover at most
+\(\lfloor E_0/(L-s)\rfloor\) complete periods of the maximum-loss path.
+
+For \(s=(0,0,3)\) and \(L=(2,1,0)\), total refill equals total possible
+loss, but the minimum initial reserve is three. With that stock the
+maximum-loss reserve path is \((3,1,0,3)\). A late refill cannot repair
+an earlier missing resource. If the exposure law rules out simultaneous
+maximum losses, formula~\eqref{eq:adv-reserve-threshold} remains sufficient
+for the larger rectangular set but need not be necessary for the actual one.
+
+The exact finite verification checks 8,640 individual contract instances,
+3,710 audit-marginal cases against exhaustive four-ticket schedules,
+1,752 directly enumerated coalition-payoff comparisons, and 806,390
+recovery-path replays. These counts describe overlapping parameterized
+checks. The research package records the frozen domains, source, limits,
+and successful first run. The universal conclusions follow from the
+proofs in Appendix~\ref{app:adversarial}, including the constructive
+real-marginal audit lottery and the infinite-horizon reserve argument.
+
+\begin{thesisbox}
+Verification quality, accountable control, honest participation, compatible
+audit schedules, and funded recovery are different requirements. The
+institution can satisfy one while failing another. Their joint specification
+makes adversarial comparison possible without assuming that an accepted
+claim is true, a solvent contract is fair, or a feasible institution is
+legitimately governed.
+\end{thesisbox}

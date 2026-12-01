@@ -440,6 +440,13 @@ def validate(root, data, git):
             assert row['confidence'] not in ('formal', 'historical'), row['id']
         for e in row['evidence']:
             assert not e['path'].startswith('/') and '..' not in e['path'].split('/'), e['path']
+            if receipt := e.get('source_receipt'):
+                assert receipt == c['receipt'], 'Evidence points to the wrong source receipt: '+e['path']
+                record = json.loads((root/receipt).read_bytes())
+                relative = e['path'].removeprefix(c['destination']+'/')
+                assert relative != e['path'], 'Evidence is outside its source component: '+e['path']
+                assert any(f['path'] == relative and f['git_blob_sha1'] == e['git_blob_sha1']
+                           and f['sha256'] == e['sha256'] for f in record['files']), 'Evidence receipt mismatch: '+e['path']
             assert e['path'] not in evidence or evidence[e['path']] == e, e['path']
             evidence[e['path']] = e
     for task in data['finalization_queue']:
@@ -462,7 +469,8 @@ def validate(root, data, git):
     offset = 0
     for path in paths:
         e = evidence[path]
-        assert pinned.get(path) == e['git_blob_sha1'], 'Evidence differs from assessed source: '+path
+        if 'source_receipt' not in e:
+            assert pinned.get(path) == e['git_blob_sha1'], 'Evidence differs from assessed source: '+path
         assert current.get(path) == e['git_blob_sha1'], 'Evidence changed; reassess status: '+path
         end = raw.index(b'\n', offset)
         size = int(raw[offset:end].split()[2]); offset = end+1

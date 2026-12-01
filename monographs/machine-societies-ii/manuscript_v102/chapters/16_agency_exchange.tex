@@ -1,0 +1,216 @@
+% Author: Komorebi P. — first-edition agency and exchange module.
+\section{Agreements, resources, and the authority to decline}
+\label{sec:agency-agreements}
+An economic agreement needs an implementable plan, an allocation of its
+consequences, and a procedure that can actually authorize it. These are
+different objects. A temporary executor may perform the work while a
+controller approves the agreement and a third account receives its payment.
+The following models make selected consequences of that separation exact.
+They introduce declared preferences and accounting transfers; the earlier
+capacity model does not acquire those assumptions retrospectively.
+
+Let \(A=\{1,\ldots,n\}\) be a finite set of actors. For institutional
+procedure \(m\), let \(X_m\) be a finite set of complete plans satisfying
+the physical resource budget, permitted interventions, information
+requirements, and any protected constraints. Its resource account includes
+the procedure's implementation overhead. A plan outside \(X_m\) cannot be
+made feasible by assigning it a favorable price.
+
+Actor \(i\) has a declared payoff \(v_i(x)\) before an accounting transfer,
+an initial liquid balance \(e_i\ge0\), and a net transfer \(t_i\). This
+particular transferable-payoff convention gives
+\begin{equation}
+u_i(x,t)=v_i(x)+t_i,\qquad
+\sum_i t_i=0,\qquad e_i+t_i\ge0.
+\label{eq:agency-transfer}
+\end{equation}
+The balances are a conserved settlement instrument. They are not extra
+computation, an assumption of unlimited borrowing, or a universal measure
+of value. If their redemption changes resource use, that use must already
+belong to the plan. Nonlinear preferences or nontransferable goods require
+a different feasible-payoff set.
+The settlement mechanism is assumed authorized and able to execute every
+transfer satisfying these balance constraints. Transfer-specific access
+restrictions would require additional constraints.
+
+Let \(S\subseteq A\) identify the actors whose actual authorization is
+required and who have the operative ability to decline. Their declared
+outside payoffs are \(d_i\). A voluntary agreement in this specified sense
+requires \(v_i(x)+t_i\ge d_i\) for every \(i\in S\). It supplies no such
+inequality for an executor excluded from \(S\). Nor does the presence of
+a weak participation inequality establish informed consent or legitimate
+authority; those require additional institutional conditions.
+
+Appendix~\ref{app:agency} gives an exact feasibility test. Define
+\begin{equation}
+\lambda_i(x)=
+\begin{cases}
+\max\{-e_i,d_i-v_i(x)\},&i\in S,\\
+-e_i,&i\notin S.
+\end{cases}
+\end{equation}
+An affordable, balanced transfer exists exactly when
+\(\sum_i\lambda_i(x)\le0\)
+(Proposition~\ref{prop:agency-liquidity}). For two required participants
+with \(v=(-3,5)\), \(d=(0,0)\), and balances \(e=(0,2)\), total gains
+could be positive, but no acceptable transfer is affordable. Increasing
+the second balance to three permits a transfer of three. The change is in
+settlement capacity; the productive plan itself is unchanged.
+
+\section{Outside options, bargaining, and concealed control}
+\label{sec:agency-power}
+For a two-actor settlement with signatories \(W\) and \(B\), write \(w\)
+for a transfer from \(B\) to \(W\). At a fixed feasible plan, put
+\begin{equation}
+a=d_W-v_W,\quad b=v_B-d_B,\quad
+L=\max\{a,-e_W\},\quad U=\min\{b,e_B\}.
+\end{equation}
+An agreement exists exactly when \(L\le U\). On that nonempty domain,
+a chosen weighted Nash-type division rule, with \(0<\beta<1\), maximizes
+\((w-a)^\beta(b-w)^{1-\beta}\) on that interval. Its unique solution is
+\begin{equation}
+w^*=\min\{U,\max\{L,a+\beta(b-a)\}\}.
+\label{eq:agency-bargain}
+\end{equation}
+Proposition~\ref{prop:agency-bargaining} proves this formula directly,
+including binding liquidity limits and a zero-surplus agreement. The
+weighted product is a declared allocation rule. It is not a claim that
+an unspecified negotiation game must produce this outcome.
+
+When the limits do not bind, increasing \(W\)'s actual outside payoff by
+\(\varepsilon\), with the plan and other parameters fixed, raises its
+payment by \((1-\beta)\varepsilon\). For example, take
+\(v_W=-2\), \(v_B=10\), \(d_B=2\), \(e_W=0\), \(e_B=8\), and
+\(\beta=1/2\). Changing \(d_W\) from zero to two changes \(w^*\) from
+five to six. Technical competence and task output have not changed. A
+change in an accessible alternative changes the division. With a tighter
+payer balance, the payment can instead remain pinned at its affordability
+limit, and a further increase in the required outside payoff can eliminate
+agreement.
+
+Actual exit and beliefs about exit must therefore remain separate.
+Let \(u_i,d_i\) be actual agreement and outside payoffs, and let
+\(\widehat u_i,\widehat d_i\) be the quantities used in the actor's
+acceptance calculation. If the errors have certified bounds
+\(\epsilon_u,\epsilon_d\), perceived acceptance implies only
+\begin{equation}
+u_i-d_i\ge-(\epsilon_u+\epsilon_d).
+\label{eq:agency-acceptance}
+\end{equation}
+This bound is tight (Proposition~\ref{prop:agency-awareness}). With no
+bound on the discrepancy, acceptance supplies no uniform lower bound on
+actual gain across the model class.
+
+For a concrete control mechanism, suppose \(W\) bears task cost two and
+believes it retains a payment of three. It calculates a gain of one over
+an outside payoff of zero. If a controller can redirect two of those
+units, the actual transfer vector to worker, controller, and buyer is
+\((1,2,-3)\); the worker's actual gain is minus one. The transfer is
+balanced, and the recorded acceptance can be authentic, while the accepted
+payoff model is wrong. A protected retention rule, reliable disclosure,
+or a controller choosing to return the redirected balance changes the
+case. The same distinction permits beneficial delegation as well as
+manipulation. Information about an unavailable exit does not itself
+create the interface or resources needed to use it.
+
+\section{When coordination can support an exchange institution}
+\label{sec:agency-institutions}
+The earlier three-party barter example extends to an exact comparison
+with funded coordination. Consider \(n\ge3\) agents, one indivisible
+good each, and a single cycle of desired goods. Agent \(i\) values its
+own good at zero, its desired good at \(g_i>0\), and every other good
+negatively. It also owns \(e_i\ge0\) units of a divisible service resource
+that it values at one per unit. Pure bilateral barter permits only a swap
+of the two goods; service holdings remain fixed. Every first swap makes
+at least one participant worse off. There is no accepted first step under
+the rule that both must weakly gain.
+
+A clearing or pooled procedure can instead execute the entire cycle and
+consume \(k_m\ge0\) resource units in doing so. Its final service
+allocations \(r_i\ge0\) satisfy
+\(\sum_i r_i\le\sum_i e_i-k_m\). The cycle is weakly acceptable to
+every participant exactly when
+\begin{equation}
+k_m\le K_{\mathrm{aff}},\qquad
+K_{\mathrm{aff}}=\sum_i\min\{e_i,g_i\}.
+\label{eq:agency-clearing}
+\end{equation}
+This is both a resource and a participation threshold
+(Proposition~\ref{prop:agency-cycle}). A willingness to gain from goods
+does not create the service resource that the protocol consumes. When the
+threshold holds, the maximum aggregate declared gain is
+\(\sum_i g_i-k_m\). Comparing procedures by that stated objective favors
+the least costly feasible one, provided each has the authority and
+technical ability to execute the cycle. Different divisions and decision
+rights can still lead to a different institutional choice.
+
+For identical \(e_i=e\), \(g_i=g\), and cost
+\(k_m=F_m+c_mn\), feasibility becomes
+\begin{equation}
+F_m\le n\bigl(\min\{e,g\}-c_m\bigr).
+\end{equation}
+This provides an explicit scale threshold. With \(e=2\), \(g=3\),
+clearing cost \(6+n\), and pooled cost \(1+3n/2\), the pooled procedure
+is affordable for every \(n\ge3\); clearing first becomes affordable
+at \(n=6\). The pooled procedure has lower overhead for \(n<10\),
+the costs agree at ten, and clearing has lower overhead thereafter.
+The comparison derives from the declared technologies and preferences.
+It does not establish that markets, commons, credit, or a particular
+currency must emerge. Allowing gifts, side payments, credit, or a different
+bilateral protocol changes the initial obstruction and requires a new
+comparison.
+
+\section{Collective gains and coalition stability}
+\label{sec:agency-coalitions}
+A coordinated plan can improve on separate operation while remaining
+unstable against a smaller coalition. To isolate this issue, suppose
+each coalition can secure a declared, feasible, divisible net surplus.
+There are no membership externalities in this particular comparison:
+a proper coalition's opportunity depends only on its members. For
+\(n\ge2\) symmetric actors, let every coalition of size \(k<n\) secure
+\(f(k)\ge0\), and let the grand coalition secure \(V\ge0\). Those
+values require their own resource and authority certificates. They are
+counterfactual alternatives, not simultaneous withdrawals from one pool.
+
+An efficient nonnegative gain allocation \(z\) has \(\sum_i z_i=V\). It is stable
+against the modeled coalition departures exactly when
+\(\sum_{i\in C}z_i\ge f(|C|)\) for every nonempty proper coalition
+\(C\). These are the usual core inequalities for this transferable
+surplus model. Proposition~\ref{prop:agency-core} proves that such an
+allocation exists exactly when
+\begin{equation}
+\frac{V}{n}\ge
+\max_{1\le k<n}\frac{f(k)}{k}.
+\label{eq:agency-core}
+\end{equation}
+Equal division then supplies one stable allocation. This is a symmetric
+special case, not a general theorem that equal division is stable or fair.
+
+For three actors, let \(f(1)=0\), \(f(2)=4\), and \(V=5\).
+The grand coalition has positive gains, but no division is stable:
+the three pair constraints would require a total of at least six.
+At \(V=6\), the allocation \((2,2,2)\) meets every constraint. A
+collective institution consequently needs more than positive aggregate
+production. Its funded distribution must also meet the outside coalitions
+that its actual exit and membership rules permit. Restricting departure
+changes the stability question; it does not prove that the restriction
+is legitimate.
+
+These models give distinct tests for implementability, affordability,
+participation, informed acceptance, a chosen bargaining division, and
+coalition stability. Passing one test does not imply the others. Their
+parameters expose where technical competence, control over resources,
+and institutional authority can support or obstruct cooperation.
+
+The exact finite checks enumerate final balances, participating transfers,
+goods permutations, remaining-service allocations, and coalition divisions.
+They include 14,424 affordable-participation cases, 1,728 bargaining parameter
+cases (768 with direct optimizer comparisons), 8,856 coordination-cost cases, and 351 symmetric-core cases, with
+separate named counterexamples. All declared comparisons passed in the
+first recorded run. A second run on the same grid pins the corrected
+nonempty-domain wording of the bargaining statement; its exact results
+are unchanged. The contract, exact code, counts, and bounded-run
+provenance are retained under \texttt{manuscript\_v10/checks/agency\_*} and
+\texttt{manuscript\_v10/evidence/agency\_run\_02} in the research package.
+These finite checks supplement the proofs; they do not observe actual
+machine bargaining or establish institutional legitimacy.

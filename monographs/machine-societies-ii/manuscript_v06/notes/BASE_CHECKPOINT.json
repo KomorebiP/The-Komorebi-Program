@@ -1,0 +1,16 @@
+{
+  "phase": "MSII-V06-FINAL-DRAFT",
+  "author": "Komorebi P.",
+  "base": "v0.5",
+  "pdf_sha256": "901f30d88cca85148c8f8f4df074504f6cb93dc831590c4c932ee2d0ffb80021",
+  "archive_sha256": "085a751e57d434c281dfbdc0c421bb429de5a0c3bbca73583a3f72a76eedb9af",
+  "archive_bytes": 2794556,
+  "retained_library_version": 3,
+  "source_sha256": {
+    "manuscript_v05/manuscript.tex": "1ab403fe786926657bf33b80e7c5e0c18820b23ad9be118157ac52749615083c",
+    "manuscript_v05/notes/TARGET.md": "2219bfbc25732d9f8e94bde289d5cd2b51470a57a401af4ba5591ea0dc3ec8d0",
+    "manuscript_v05/chapters/10_uncertainty_proofs.tex": "f6a006588c7dcec1d9a9932d5848deb3442d854e71bdcadc5b2abd7e317d92b0",
+    "manuscript_v05/reviews/uncertainty_fresh_audit.md": "b45da3cf560758c7341b31a8bdc5f35bbaaa184e09ad64d7ac1aa9858416a8e3",
+    "manuscript_v05/evidence/run_01/manifest.json": "b3f32973e133d70d96a21213c118ea889f42ae72ae421f57ee474135e7f2d1fa"
+  }
+}

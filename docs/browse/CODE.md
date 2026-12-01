@@ -184,6 +184,7 @@ Jump to a work:
 - [Grounded Abstraction](#monographs-grounded-abstraction)
 - [Machine Theory Compendium](#machine-theory-compendium)
 - [Realization Calculus: twin edition](#realization-calculus-twin-edition)
+- [Machine Societies II](#monographs-machine-societies-ii)
 
 <a id="realization-calculus-book"></a>
 
@@ -395,6 +396,17 @@ Jump to a work:
 - [Return to this work’s code section](../works/realization-calculus-twin-edition.md#code)
 - [Work overview](../works/realization-calculus-twin-edition.md)
 - [Status and evidence](../STATUS_CATALOG.md#realization-calculus-twin-edition)
+
+[Back to collection menu](#collections)
+
+<a id="monographs-machine-societies-ii"></a>
+
+### [Machine Societies II](../works/monographs-machine-societies-ii.md#code)
+
+- [Replay the exact computations](../../monographs/machine-societies-ii/tools/replay_exact.py)
+- [Return to this work’s code section](../works/monographs-machine-societies-ii.md#code)
+- [Work overview](../works/monographs-machine-societies-ii.md)
+- [Status and evidence](../STATUS_CATALOG.md#monographs-machine-societies-ii)
 
 [Back to collection menu](#collections)
 

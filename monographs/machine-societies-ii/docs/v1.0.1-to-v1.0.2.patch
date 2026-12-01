@@ -1,0 +1,392 @@
+--- a/chapters/05_appendices.tex
++++ b/chapters/05_appendices.tex
+@@ -11,13 +11,13 @@
+ \hypertarget{result:foundation-1}{}\label{nav:foundation-1}
+ \begin{proposition}[An indistinguishable pair]
+ Let \(u,a\in\{0,1\}\). Mechanism \(M_1\) executes \(a=u\), while \(M_0\)
+-executes \(a=0\). If every observed trial proposes \(u=0\), their observed
+-records \((u,a)\) are identical. Under equal prior probabilities on the two
+-mechanisms, no classifier based only on these records has success probability
+-greater than \(1/2\).
+-\end{proposition}
+-\begin{proof}
+-Both mechanisms produce only \((0,0)\), so the observation has the same law
++executes \(a=0\). Fix a common number \(n\ge1\) of trials with input
++\(u=0\) and record only the ordered pairs \((u,a)\). The two mechanisms
++give the same record. Under equal prior probabilities, a classifier using
++only that record has success probability at most \(1/2\).
++\end{proposition}
++\begin{proof}
++Both records consist of \(n\) copies of \((0,0)\), so the law is the same
+ under each. A classifier therefore has the same output distribution under
+ each mechanism. If its probability of choosing \(M_1\) is \(p\), average
+ success is \(\tfrac12p+\tfrac12(1-p)=\tfrac12\).
+@@ -108,8 +108,8 @@
+ \ \ge\
+ V^-:=\sup_{\pi\in\Policy^-}\E_{L^-_\pi}[U].
+ \]
+-If there is also a law-preserving map in the reverse direction, the values
+-are equal.
++The suprema are taken in the extended reals. A law-preserving map in
++the reverse direction gives equality.
+ \end{proposition}
+ \begin{proof}
+ Every attainable expected value in the minus system is attained in the
+@@ -201,7 +201,7 @@
+ In the double sum \(\sum_{T\subseteq A}\sum_{S\subseteq T}
+ (-1)^{|T|-|S|}v(S)\), the coefficient of \(v(S)\) is
+ \(\sum_{T:S\subseteq T\subseteq A}(-1)^{|T|-|S|}
+-=(1-1)^{|A\setminus S|}\).
++=(1-1)^{|A\smallsetminus S|}\).
+ It is one for \(S=A\) and zero otherwise. This proves inversion.
+ If higher terms vanish, only singleton terms remain, with
+ \(\mu(\{i\})=v(\{i\})\). Conversely, substitute additive \(v\) into
+@@ -241,8 +241,9 @@
+ Let \(Q:S\to\bar S\) be surjective. Suppose states in each fiber have
+ the same nonempty finite action set, equal stage rewards for each action,
+ equal terminal reward, and equal transition probability into each fiber,
+-for every time and action. Construct the quotient process from these
+-common quantities. Then
++for every time and action. Use the same additive objective and discount
++factor in both processes. Construct the quotient from these common
++quantities. Then
+ \[
+ V_t(s)=\bar V_t(Q(s)),\qquad t=0,\ldots,H.
+ \]
+@@ -270,18 +271,19 @@
+ \begin{proposition}[Backward continuation sets]
+ In the finite fully observed deterministic system of
+ Section~\ref{sec:continuation}, a state belongs to \(\mathcal V_h\) if and
+-only if some state-feedback policy keeps the state in \(S_{\mathrm{safe}}\)
+-for \(h\) transitions against every admissible disturbance sequence.
++only if some time-dependent state-feedback policy keeps the state in
++\(S_{\mathrm{safe}}\), from the initial state through \(h\) transitions,
++against every admissible disturbance sequence.
+ \end{proposition}
+ \begin{proof}
+ For \(h=0\), the assertion is membership in \(S_{\mathrm{safe}}\).
+-If \(s\in\mathcal V_{h+1}\), choose the action witnessing its definition.
+-Every possible successor lies in \(\mathcal V_h\), where an appropriate
+-continuing policy exists by induction. Full observation permits selecting
+-that continuation from the actual successor. Conversely, any successful
+-\((h+1)\)-step policy has a first action whose every possible successor
+-admits an \(h\)-step successful continuation, and hence lies in
+-\(\mathcal V_h\). This is exactly the recursion.
++For each \(j\ge1\) up to the horizon and each \(s\in\mathcal V_j\), fix
++an action witnessing membership. At state \(s\) with \(j\) steps left,
++use that action. Each possible successor lies in \(\mathcal V_{j-1}\),
++and all these sets lie in \(S_{\mathrm{safe}}\). Conversely, a successful
++\((h+1)\)-step policy starts in \(S_{\mathrm{safe}}\) and gives every
++possible successor an \(h\)-step successful continuation. By induction
++those successors lie in \(\mathcal V_h\), as the recursion requires.
+ \end{proof}
+ The quantified disturbance set must match the claim. Checking a few
+ disturbance samples does not prove the universal statement. The result
+@@ -604,8 +606,8 @@
+ Reproduction of Computational Institutions}.
+ Version 0.1, 30 November 2026; package and handoff working label:
+ \emph{Machine Labor Theory}. Recovered PDF, editable manuscript,
+-handoff, gaps, and verifier supplied in the conversation.
+-\item[S2] Author's answers in the present conversation concerning temporary
++handoff, gaps, and verifier preserved in the research archive.
++\item[S2] The author's working design premises concerning temporary
+ workers, refusal, autonomy, compute/discovery/implementation, discovery
+ rewards, horizon value, human interests, barter, adversarial agents, and
+ reproduction. These are working commitments rather than external evidence.
+@@ -682,12 +684,12 @@
+ \href{https://www.nber.org/system/files/chapters/c2144/c2144.pdf}{NBER chapter}.
+ \item[E3] Ostrom, Elinor. 2009. ``Beyond Markets and States: Polycentric
+ Governance of Complex Economic Systems.'' Nobel Prize Lecture, 8 December.
+-\href{https://www.nobelprize.org/uploads/2018/06/ostrom_lecture.pdf}{Lecture text}.
++\href{https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/lecture/}{Prize lecture}.
+ \item[E4] Shapley, Lloyd S. 1953. ``A Value for n-Person Games.''
+ In H. W. Kuhn and A. W. Tucker, eds., \emph{Contributions to the Theory
+ of Games}, vol. II, 307--318. Princeton University Press.
+ \href{https://doi.org/10.1515/9781400881970-018}{Publisher record};
+-\href{https://app.crb.gov/document/download/24930}{inspected author-text reprint},
++\href{https://app.crb.gov/document/download/24930}{1988 reprint of the author's text},
+ pp. 32--36, especially equations (12)--(13).
+ \item[E5] Douceur, John R. 2002. ``The Sybil Attack.''
+ First International Workshop on Peer-to-Peer Systems (IPTPS).
+@@ -709,7 +711,7 @@
+ \item[E9] Coase, R. H. 1937. ``The Nature of the Firm.''
+ \emph{Economica} 4(16): 386--405.
+ \href{https://doi.org/10.1111/j.1468-0335.1937.tb00002.x}{Publisher text}.
+-\item[E10] Nash, John F. 1950. ``The Bargaining Problem.''
++\item[E10] Nash, John F., Jr. 1950. ``The Bargaining Problem.''
+ \emph{Econometrica} 18(2): 155--162.
+ \href{https://jmvidal.cse.sc.edu/library/nash50a.pdf}{Article copy}.
+ The product construction appears on p.~159; the weighted constrained
+@@ -717,7 +719,7 @@
+ \item[E11] Rubinstein, Ariel. 1982. ``Perfect Equilibrium in a Bargaining
+ Model.'' \emph{Econometrica} 50(1): 97--109.
+ \href{https://arielrubinstein.tau.ac.il/papers/11.pdf}{Author's copy}.
+-\item[E12] McDonald, Robert L., and Daniel R. Siegel. 1982.
++\item[E12] McDonald, Robert L., and Daniel Siegel. 1982.
+ ``The Value of Waiting to Invest.'' NBER Working Paper 1019, November.
+ \href{https://doi.org/10.3386/w1019}{Working-paper record}.
+ The abstract supplies the limited real-options comparison; no theorem
+--- a/chapters/08_integrated_proofs.tex
++++ b/chapters/08_integrated_proofs.tex
+@@ -72,9 +72,9 @@
+ Both inequalities can be checked directly from the budget. Before
+ installation, \(q\) is zero or one; afterward it is at most three.
+ For the second inequality, before the installation period \(p=0\), so
+-its left side is zero or two. During installation its maximum over
+-affordable \(p,q\) is \(c-m-1\), attained with \(q=0\).
+-After installation the maximum is \(c-m\), except at \(c=4,m=0\),
++its left side is zero or two. With the debt limit relaxed, its maximum
++during installation is \(c-m-1\), attained with \(q=0\).
++After installation that maximum is \(c-m\), except at \(c=4,m=0\),
+ where \(q=3\) gives five. Substitution in the table proves the displayed
+ bounds, as does direct substitution of the largest feasible \(q\) for
+ the first inequality.
+--- a/chapters/10_uncertainty_proofs.tex
++++ b/chapters/10_uncertainty_proofs.tex
+@@ -232,8 +232,8 @@
+ \end{cases}
+ \label{eq:risk-optional-max}
+ \end{equation}
+-On a feasible committed branch, its gain over maintained old-method
+-service is
++On the feasible committed domain, the gain in maximum expected ordinary
++service over maintained old-method service is
+ \begin{align}
+ A_{\mathrm b}-H&=\theta\bigl(H-L(B)+2\bigr)-2,
+ \label{eq:risk-bounty-gain}\\
+--- a/chapters/11_sequential_discovery.tex
++++ b/chapters/11_sequential_discovery.tex
+@@ -105,8 +105,7 @@
+ \label{eq:seq-main-increment}
+ \end{equation}
+ The loss of two ordinary services reflects the opportunity cost of another
+-generation and validation sequence in the optimal construction. The possible gain shrinks
+-with the remaining horizon. If the conditional chances are nonincreasing,
++generation and validation sequence in the optimal construction. Later attempts leave fewer periods for the service gain conditional on success. If the conditional chances are nonincreasing,
+ another attempt cannot rescue a first attempt that fails the strict
+ ordinary-service adoption criterion
+ (Proposition~\ref{prop:seq-nonincreasing}). A later opportunity with a better
+--- a/chapters/14_conclusion.tex
++++ b/chapters/14_conclusion.tex
+@@ -24,8 +24,8 @@
+ branches need not be compatible with one earlier commitment.
+ 
+ Agency adds a distributional constraint. Positive total gains need not admit
+-an affordable agreement. An accessible outside option changes the bargaining division without changing
+-output. Perceived assent
++an affordable agreement. For a fixed plan, an accessible outside option
++can change the bargaining division while leaving output unchanged. Perceived assent
+ can coexist with an actual loss when control or payment retention is
+ misunderstood. Funded coordination can enable a cycle that the specified
+ bilateral barter protocol cannot initiate, yet a productive collective can
+--- a/chapters/16_agency_exchange.tex
++++ b/chapters/16_agency_exchange.tex
+@@ -59,8 +59,8 @@
+ 
+ \section{Outside options, bargaining, and concealed control}
+ \label{sec:agency-power}
+-For two actual signatories \(W\) and \(B\), write \(w\) for a transfer
+-from \(B\) to \(W\). At a fixed feasible plan, put
++For a two-actor settlement with signatories \(W\) and \(B\), write \(w\)
++for a transfer from \(B\) to \(W\). At a fixed feasible plan, put
+ \begin{equation}
+ a=d_W-v_W,\quad b=v_B-d_B,\quad
+ L=\max\{a,-e_W\},\quad U=\min\{b,e_B\}.
+--- a/chapters/17_agency_proofs.tex
++++ b/chapters/17_agency_proofs.tex
+@@ -60,7 +60,7 @@
+ actor's consent follows from agreement by the listed signatories.
+ 
+ \subsection{A chosen bargaining rule under limited balances}
+-Take two required signatories \(W,B\) and a fixed feasible plan. Write
++Fix a feasible plan with a two-actor settlement and signatories \(W,B\). Write
+ the balanced transfer as \((w,-w)\). Define
+ \(a=d_W-v_W\), \(b=v_B-d_B\),
+ \(L=\max\{a,-e_W\}\), and \(U=\min\{b,e_B\}\).
+--- a/chapters/18_reproduction_time.tex
++++ b/chapters/18_reproduction_time.tex
+@@ -24,8 +24,7 @@
+ The first term in \eqref{eq:rep-main-output} is a processing limit and the
+ second is a resource limit. Additional agents raise the first while reducing
+ the second. Let \(n_c\) be the largest integer satisfying
+-\(an+M(n)\le R\). Proposition~\ref{prop:rep-population} proves that a
+-service-maximizing viable population is either \(n_c\) or \(n_c+1\).
++\(an+M(n)\le R\). Proposition~\ref{prop:rep-population} proves that it suffices to compare \(n_c\) with \(n_c+1\) when the latter is viable.
+ The comparison is exact, including a possible tie, rather than a continuous
+ approximation rounded to the nearest integer.
+ 
+@@ -152,9 +151,10 @@
+ One explicit convention uses the finite average-marginal allocation [E4].
+ Let \(C_t\) be recognized contribution classes and let \(v_t(S)\) be
+ the resource surplus available when the classes in \(S\) are available
+-for optional use. Assume \(v_t(\varnothing)=0\) and monotonicity. These
+-assumptions require the previous feasible methods to remain available;
+-compulsory deployment or unavoidable membership costs can violate them.
++for optional use. Assume \(v_t(\varnothing)=0\) and monotonicity. Keeping
++previously feasible methods available at their original surplus ensures
++monotonicity. Compulsory deployment or unavoidable membership costs can
++violate it.
+ Average each class's marginal increase over all orders of arrival and
+ call it \(\phi_{i,t}\). Proposition~\ref{prop:tail-attribution} gives
+ \begin{equation}
+@@ -163,8 +163,8 @@
+  \label{eq:tail-main-shares}
+ \end{equation}
+ Therefore the project payments \(p_{i,t}=\rho_t\phi_{i,t}\), with
+-\(0\le\rho_t\le1\), respect the currently available surplus. A common
+-joint value prevents duplicate accounting for overlapping benefits.
++\(0\le\rho_t\le1\), respect the currently available surplus. The rule
++allocates the declared joint surplus exactly once.
+ The choice of \(\rho_t\), the counterfactual, and the contribution classes
+ remains institutional.
+ 
+--- a/chapters/19_reproduction_time_proofs.tex
++++ b/chapters/19_reproduction_time_proofs.tex
+@@ -156,7 +156,7 @@
+  \label{eq:tail-class-allocation}
+ \end{equation}
+ 
+-\begin{proposition}[Budget conservation requires a declared attribution unit]
++\begin{proposition}[Budget conservation and attribution units]
+ \label{prop:tail-attribution}
+ The shares in \eqref{eq:tail-class-allocation} are nonnegative and sum to
+ \(v(C)\). Thus, for \(0\le\rho\le1\), payments
+@@ -164,7 +164,7 @@
+ among any finite number of successors with nonnegative weights summing to
+ one, its aggregate payment is unchanged.
+ 
+-That invariance fails if duplicated account names are treated as new
++That invariance need not hold if duplicated account names are treated as new
+ contribution classes. In the game \(v(S)=s\ind_{\{S\ne\varnothing\}}\),
+ \(s>0\), two original substitute contributors each receive \(s/2\).
+ Replacing the first contributor by \(k\ge1\) identical claimant names,
+--- a/chapters/20_adversarial.tex
++++ b/chapters/20_adversarial.tex
+@@ -206,10 +206,10 @@
+ of that admission rule. Recognizing genuine new work, common control,
+ and distinct claims remains an institutional and evidentiary task.
+ 
+-Capture of the verification process is more severe. If a deviating coalition
+-can make \(\kappa_i\le\alpha_i\) for a project with
+-\(\Delta_i>0\), that project's honest-versus-false payoff difference is
+-negative for every nonnegative audit frequency, reward, and finite deposit.
++Capture of the verification process is more severe. Suppose a coalition can
++bring about a detector law with \(\kappa_i\le\alpha_i\) for a project with
++\(\Delta_i>0\). When both submissions are compared under that law, honesty
++pays less for every nonnegative audit frequency, reward, and finite deposit.
+ The preceding contract cannot restore deterrence by raising the penalty.
+ It needs a different observation channel, a restriction on what the actor
+ can damage, a different task, or a recovery provision. This is an exact
+--- a/chapters/23_glossary_index.tex
++++ b/chapters/23_glossary_index.tex
+@@ -120,7 +120,7 @@
+ \ref{prop:rep-population} & The productive population optimum is at the bottleneck & \pageref{prop:rep-population}\\
+ \ref{prop:rep-copy} & Exact marginal value of one productive copy & \pageref{prop:rep-copy}\\
+ \ref{prop:tail-funding} & Prefix funding and the limit of a perpetual fixed award & \pageref{prop:tail-funding}\\
+-\ref{prop:tail-attribution} & Budget conservation requires a declared attribution unit & \pageref{prop:tail-attribution}\\
++\ref{prop:tail-attribution} & Budget conservation and attribution units & \pageref{prop:tail-attribution}\\
+ \ref{prop:tail-terminal} & Terminal values compose, with an explicit approximation loss & \pageref{prop:tail-terminal}\\
+ \ref{prop:adv-interval} & Audit, participation, and liquidity & \pageref{prop:adv-interval}\\
+ \ref{prop:adv-coupled} & The shared audit-capacity criterion & \pageref{prop:adv-coupled}\\
+--- a/frontmatter/title.tex
++++ b/frontmatter/title.tex
+@@ -1,4 +1,4 @@
+-% Author: Komorebi P. — monograph presentation, revision 1.0.1.
++% Author: Komorebi P. — monograph presentation, revision 1.0.2.
+ \hypersetup{pageanchor=false}
+ \begin{titlepage}
+ \thispagestyle{empty}
+@@ -38,14 +38,14 @@
+ {\displayface\fontsize{18}{22}\selectfont Komorebi P.\par}
+ \vspace{.20in}
+ {\small\color{Muted}First edition 1.0\quad /\quad 30 November 2026\par}
+-{\small\color{Muted}Monograph revision 1.0.1\par}
++{\small\color{Muted}Monograph revision 1.0.2\par}
+ \vspace{.22in}
+ \begin{minipage}{.88\textwidth}
+ \small\color{Muted}\raggedright
+-This revision incorporates a final proofreading pass and the Komorebi
+-monograph presentation. The first edition's models, results, and statement
+-numbering are retained. Editable source and the full evidence and review
+-record accompany the volume.
++This revision incorporates the final audit corrections and retains the
++Komorebi monograph presentation. The first edition's models and
++proposition numbering are retained. Editable source, exact checks and
++the audit report accompany the volume.
+ \end{minipage}
+ \vspace*{.28in}
+ \clearpage
+--- a/layout.tex
++++ b/layout.tex
+@@ -1,13 +1,29 @@
+-% Author: Komorebi P. — monograph presentation, revision 1.0.1.
++% Author: Komorebi P. — monograph presentation, revision 1.0.2.
+ \documentclass[11pt,oneside,parskip=half]{scrartcl}
+ \usepackage[letterpaper,top=0.90in,bottom=0.88in,left=0.90in,right=0.90in,headsep=0.24in,footskip=0.34in]{geometry}
+ \usepackage{fontspec}
+-\setmainfont{P052}[Ligatures=TeX]
+-\setsansfont{Nimbus Sans}[Scale=0.92,Ligatures=TeX]
+-\setmonofont{DejaVu Sans Mono}[Scale=0.78]
++\IfFileExists{fonts/P052-Roman.otf}{%
++  \setmainfont{P052}[Path=fonts/,Extension=.otf,UprightFont=*-Roman,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
++}{%
++  \setmainfont{P052}[Ligatures=TeX]
++}
++\IfFileExists{fonts/P052-Roman.otf}{%
++  \setsansfont{NimbusSans}[Path=fonts/,Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Scale=0.92,Ligatures=TeX]
++}{%
++  \setsansfont{Nimbus Sans}[Scale=0.92,Ligatures=TeX]
++}
++\IfFileExists{fonts/P052-Roman.otf}{%
++  \setmonofont{DejaVuSansMono}[Path=fonts/,Extension=.ttf,UprightFont=*,ItalicFont=*-Oblique,BoldFont=*-Bold,BoldItalicFont=*-BoldOblique,Scale=0.78]
++}{%
++  \setmonofont{DejaVu Sans Mono}[Scale=0.78]
++}
+ \usepackage{amsmath,amsthm}
+ \usepackage{unicode-math}
+-\setmathfont{Latin Modern Math}
++\IfFileExists{fonts/P052-Roman.otf}{%
++  \setmathfont[Path=fonts/]{latinmodern-math.otf}
++}{%
++  \setmathfont{Latin Modern Math}
++}
+ \usepackage[table]{xcolor}
+ \usepackage{graphicx,booktabs,tabularx,longtable,array,enumitem,tikz}
+ \usepackage{needspace,etoolbox}
+@@ -25,12 +41,16 @@
+ \definecolor{Gold}{HTML}{A98D5E}
+ \definecolor{Cover}{HTML}{3D2943}
+ \definecolor{BodyInk}{HTML}{24282A}
+-\newfontfamily\displayface{P052}[Ligatures=TeX]
++\IfFileExists{fonts/P052-Roman.otf}{%
++  \newfontfamily\displayface{P052-Roman.otf}[Path=fonts/,Ligatures=TeX]
++}{%
++  \newfontfamily\displayface{P052}[Ligatures=TeX]
++}
+ \newcommand{\booklabel}[1]{{\sffamily\fontsize{8}{11}\selectfont\addfontfeatures{LetterSpace=9}\MakeUppercase{#1}}}
+ \AtBeginDocument{\color{BodyInk}}
+ \hypersetup{colorlinks=true,linkcolor=Ink,urlcolor=Accent,citecolor=Accent,
+  pdftitle={Machine Societies II: Labor, Control, Discovery, and Exchange},
+- pdfauthor={Komorebi P.},pdfsubject={Machine labor, agency, discovery, productive reproduction, and adversarial institutions, monograph revision 1.0.1},
++ pdfauthor={Komorebi P.},pdfsubject={Machine labor, agency, discovery, productive reproduction, and adversarial institutions, monograph revision 1.0.2},
+  bookmarksopen=true,bookmarksopenlevel=1,pdfdisplaydoctitle=true}
+ 
+ % The established monograph hierarchy: Palatino-style text and headings, quiet sans-serif navigation.
+--- a/manuscript.tex
++++ b/manuscript.tex
+@@ -19,12 +19,12 @@
+ frontiers show how payment eligibility changes production even when
+ completed awards and terminal claim states agree.
+ 
+-Observed validation risk requires compatible decisions before observation
++Validation risk requires shared decisions before the result is observed
+ and funded continuations afterward. Ordered attempts admit exact joint
+ outcome sets and an optional stopping rule. Under the specified costs,
+ nonincreasing conditional success chances cannot rescue a non-improving
+-first attempt; a better continuation can. A finite compatibility criterion
+-identifies when branch optima share one policy.
++first attempt; a better continuation can. A finite criterion identifies when one policy attains all positively
++weighted branch maxima.
+ 
+ Further models characterize affordable voluntary agreement, a constrained
+ bargaining allocation, mistaken beliefs about control, funded coordination,

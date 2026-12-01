@@ -1,0 +1,364 @@
+\paperpart{IX}{A coupled economy of work, claims, and continuation}
+
+\section{One capacity budget for production and compensation}
+\label{sec:coupledmodel}
+The production, reward, and maintenance mechanisms can now be placed
+within one declared operational economy. Discovery, validation, installation, maintenance, ordinary service,
+and delivered compensation compete for the same capacity. A recognized reward
+therefore changes which productive schedules are feasible. The model also
+retains a distinction between an executing worker and the beneficiary of its
+work: a project can pass through several temporary episodes while its method,
+account, and obligations remain in the institutional state.
+
+Fix a nonnegative integer horizon \(H\), with periods
+\(t=0,\ldots,H-1\). The initial state is \((c,j)=(4,0)\). Available capacity is
+\(c\in\{1,2,4\}\), the capacities reachable under the earlier maintenance
+rule. The project stage is
+\begin{equation}
+j\in\{0,1,2,3\}
+\quad\text{for no candidate, candidate, validated, and installed.}
+\end{equation}
+There is one candidate, which is valid. Verification and installation succeed
+deterministically. These assumptions isolate scheduling and funding; the
+adversarial certificate problem remains a separate extension.
+
+Each period chooses maintenance \(m\in\{0,1\}\), at most one stage advance
+\(a\in\{0,1\}\), ordinary service quantity \(q\in\mathbb Z_{\ge0}\), and
+beneficiary compute \(p\ge0\). No advance is allowed at \(j=3\). The advance
+costs are \((g_0,g_1,g_2)=(1,2,1)\), and the common budget is
+\begin{equation}
+m+g_j a+\ind_{\{q>0\}}+(2-\ind_{\{j=3\}})q+p\le c.
+\label{eq:integratedbudget}
+\end{equation}
+Here \(g_3=0\). Maintenance and project progress update as
+\begin{equation}
+c'=\begin{cases}4,&m=1,\\\max(1,c-2),&m=0,\end{cases}
+\qquad j'=j+a.
+\label{eq:integratedupdate}
+\end{equation}
+Ordinary service uses the method available at the beginning of the period.
+Installation lowers its cost in subsequent periods. A positive service batch
+has a one-unit setup cost. Endpoints retain capacity four.
+
+The term \(p\) is an actual allocation of compute to tasks charged to a
+beneficiary account. Those tasks may be executed by other workers; the
+beneficiary need not be a continuing individual episode. This allocation is
+charged once against the common budget. It is neither a newly issued token
+nor a second charge for the same physical service. If compensation instead
+transfers a bank balance or a claim on later work, that alternative requires
+its own stock, maturity, and settlement transitions.
+
+The measured outcome is the pair
+\begin{equation}
+Q=\sum_{t=0}^{H-1}q_t,\qquad P=\sum_{t=0}^{H-1}p_t,
+\end{equation}
+together with project stage, terminal capacity, and the remaining claim.
+Ordinary service and beneficiary compute have different roles. A larger
+\(Q\) at fixed \(P\) is a service comparison under the declared model;
+it does not specify the beneficiary's preferences or a complete welfare
+evaluation.
+
+Capacity is restored by the stipulated maintenance transition. This is a
+model of usable per-period capacity, not an energy-closed economy. Its
+physical sustaining inputs and the possibility of adding hardware remain
+outside this laboratory. The point is to couple previously separate
+allocations without treating any of them as costless administrative work.
+
+\section{Three reward rules with explicit settlement}
+\label{sec:coupledclaims}
+A fixed bounty, a capped use royalty, and a perpetual use royalty can reward
+the same installed method while creating different schedules and future
+commitments. In each case the recipient is a declared account, with a
+succession rule that preserves the aggregate award. Beneficiary selection
+is an institutional parameter shared by the comparisons below.
+
+\subsection*{A fixed installation bounty}
+Let \(B\in\mathbb Z_{\ge0}\) be the agreed award and \(d\) its outstanding
+amount, initially zero. With \(e=\ind_{\{j=2,a=1\}}\), impose
+\begin{equation}
+0\le p\le d+Be,\qquad d'=d+Be-p,
+\end{equation}
+where aggregate \(p\) is integer. A successful installation earns the award.
+Its payment may use spare capacity in that installation period or in later
+periods. This same-period settlement is explicit: successful stage work and
+the payment fit within the period's aggregate resource budget. Subperiod
+latency is not modeled.
+
+Require \(d_H=0\). For an installed history, summing the balance updates gives
+\(P=B\). If installation never occurs, no bounty is earned and \(P=0\).
+Ending the researcher's episode does not remove the institution's balance.
+Changing the recipient also does not create another copy of the award.
+
+\subsection*{A capped payment on use}
+Installation instead opens a remaining contingent cap \(d=B\). There is
+no payment in the installation period because the installed method is not
+yet used for ordinary service. In a period beginning at \(j=3\), set
+\begin{equation}
+p=\min\{q,d\},\qquad d'=d-p.
+\end{equation}
+Once the cap reaches zero, installed service is uncharged. A remaining cap
+is unused eligibility for future payments, not an already matured debt.
+
+For a matched completed-compensation comparison, require an installed
+endpoint with \(d_H=0\). Then \(P=B\), and neither this rule nor a settled
+bounty leaves a further reward commitment. This endpoint restriction permits
+a clean comparison; it does not declare every unexhausted contingent claim
+to be a default. The two agreements still allocate risk differently before
+installation and use are known.
+
+\subsection*{A continuing payment on every use}
+For a perpetual royalty \(\rho\ge0\), require
+\begin{equation}
+p=\rho q\quad\text{when }j=3,
+\qquad p=0\quad\text{before installation}.
+\end{equation}
+The payment is delivered within the same period and no arrears are allowed.
+For real \(\rho\), compensation is divisible; exact rational rates use
+rational payments in the computation. The bounty's integer action convention
+is not imposed on this branch.
+
+The base royalty institution charges every service after installation and
+provides no uncharged old-method action at that stage. A separate comparison
+below retains that action. This distinction determines whether the old
+continuation remains available. A perpetual royalty also survives the
+measurement horizon, so equality of payments up to \(H\) does not by itself
+match the future claim states.
+
+\section{The exact frontier and the timing of funded rewards}
+\label{sec:coupledfrontier}
+For every integer \(H\ge3\), the installed outcomes of the fixed-bounty
+model, with the corresponding bounty paid in full, are exactly the
+nonnegative integer pairs satisfying
+\begin{equation}
+Q\le2H-6,
+\qquad
+P+Q+\left\lceil\frac Q2\right\rceil\le3H-7.
+\label{eq:integratedfrontier}
+\end{equation}
+For \(H<3\), installation is impossible because it needs three distinct
+stage advances. Appendix~\ref{app:integratedcase} proves necessity with two
+state potentials and attains every allowed pair by an explicit schedule.
+For a given bounty \(B\), its contract uses the slice \(P=B\).
+The result characterizes the full projected set of aggregate totals
+\((Q,P)\), not every individual history or recipient allocation.
+
+The attaining schedule first maintains through candidate generation,
+verification, and installation. Up to two payment units fit in the
+installation period. Later periods deliver two ordinary services when their
+capacity is devoted to service, one service alongside one payment unit, or
+up to three payment units when there is no ordinary service batch.
+Concentrating ordinary service reduces the number of setup costs. The
+ceiling in \eqref{eq:integratedfrontier} records that discrete scheduling
+effect.
+
+For a fixed bounty \(B\), the installed branch is feasible precisely when
+\(H\ge3\) and \(B\le3H-7\). Its maximum ordinary output is
+\begin{equation}
+Q_{\mathrm{bounty}}(H,B)
+=\min\!\left\{2H-6,
+\left\lfloor\frac{2(3H-7-B)}3\right\rfloor\right\}.
+\end{equation}
+An infeasible branch has no output value; a negative substitution into a
+formula is not a negative feasible quantity. Without completing installation,
+the maximum is \(H\), attained by maintained old-method service.
+
+Define
+\begin{equation}
+L(B)=\max\!\left\{6,\left\lceil\frac{14+2B}{3}\right\rceil\right\}.
+\end{equation}
+On its feasible domain, the installed maximum is \(2H-L(B)\). Under the
+declared objective of maximizing \(Q\), installation first strictly improves
+on the no-installation schedule at \(H=L(B)+1\). For \(B=0,1,2\), this is
+\(H=7\); for \(B=4\), it is \(H=9\). The first two bounty units consume
+real compute but fit otherwise unused installation capacity in the attaining
+schedule. Their zero ordinary-service opportunity cost is specific to this
+limited set of opportunities.
+
+\subsection*{A comparison with matched compensation and final claims}
+The capped use rule has a different exact set. An installed history that
+exhausts its cap exists precisely when \(H\ge B+3\), and its attainable
+ordinary totals are
+\begin{equation}
+B\le Q\le2H-6-B.
+\label{eq:cappedfrontier}
+\end{equation}
+The lower bound reflects the uses needed to earn all \(B\) payment units.
+The upper bound charges those units alongside service. It is attained by
+three maintained stage advances, \(B\) maintained paid uses, and then
+uncharged installed service. The appendix proves the full interval.
+
+At \(H=7\) and \(B=4\), the fixed bounty attains \((Q,P)=(6,4)\), while
+the exhausted capped royalty attains \((4,4)\). Both end installed, with
+capacity four and no remaining reward commitment. The bounty can pay two
+units during installation; the use rule waits for later ordinary services.
+This difference prevents it from exploiting the same spare capacity.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Period & 0&1&2&3&4&5&6\\
+\midrule
+Stage work & Candidate&Verify&Install&--&--&--&--\\
+Bounty service \(q\)&0&0&0&1&1&2&2\\
+Bounty payment \(p\)&0&0&2&1&1&0&0\\
+Capped service \(q\)&0&0&0&1&1&1&1\\
+Capped payment \(p\)&0&0&0&1&1&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+All periods maintain capacity. Each column respects the same four-unit
+budget. These are attaining histories; the universal proofs establish their
+optimality under the corresponding endpoint conditions.
+
+The comparison holds total delivered compensation and final productive and
+claim states fixed. It still changes payment timing and the agreement's
+earlier contingencies. Different preferences over timing, uncertain success,
+or alternative productive uses for the spare capacity can change the ranking.
+The result identifies a resource mechanism, not a general priority for one
+reward instrument.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/integrated_frontiers.pdf}
+\caption{Exact conditional results in the coupled model. Left: the fixed-bounty
+capacity frontier at \(H=7\), with the matched \(P=4\) bounty and capped-use
+outcomes marked. Right: maximum ordinary service among installed histories
+at \(B=4\); curves begin only where the corresponding installed branch is
+feasible. The no-installation line has \(P=0\). Markers are integer cases; connecting lines are visual guides. These
+quantities are distinct outcomes, not a common welfare scale.}
+\label{fig:integratedfrontiers}
+\end{figure}
+
+\section{Continuing claims can change the continuation set}
+\label{sec:coupledcontinuation}
+With a unit perpetual royalty, the maximum ordinary output among installed
+terminal-capable histories is \(H-3\) for \(H\ge3\). Three maintained stage
+advances followed by \(q=p=1\) in each remaining period attain the bound.
+The beneficiary also receives compute; the smaller ordinary-service total
+does not establish that the released capacity has no useful recipient.
+
+The continuing contract must also fit the future service promise. Starting
+installed, let \(\mathscr K_\rho\) contain the capacities from which ordinary
+service \(q\ge1\) can continue every period while honoring the same royalty.
+Under compulsory post-installation charging,
+\begin{equation}
+\mathscr K_\rho=
+\begin{cases}
+\{4\},&0\le\rho\le1,\\
+\varnothing,&\rho>1.
+\end{cases}
+\end{equation}
+Maintenance, one service, its setup, and its royalty use \(3+\rho\) units.
+When \(\rho>1\), they do not fit. Any feasible immediate service must omit
+maintenance, leaving capacity two; the next service is then impossible.
+A certificate for physical capacity alone therefore does not certify this
+combined contract.
+
+This conclusion depends on the action domain. If an uncharged old-method
+action remains available after installation, maintenance plus one old-method
+service costs four and can continue forever for every \(\rho\ge0\).
+Retaining optional knowledge preserves that earlier policy. The adverse
+case instead commits the institution to a rule under which the earlier
+continuation is no longer available. This is precisely the distinction
+between adding an option and changing obligations in Section~\ref{sec:horizon}.
+
+A separate service mandate can prevent the project from being completed
+at all. Requiring \(q\ge1\) in every measured period and retaining terminal
+capacity four leaves the unique history of maintained old-method service
+without a stage advance. The first advance could share a service only by
+omitting maintenance, after which the next service or the terminal condition
+fails. A contract that reserves every period for existing service can thus
+exclude the initial research interval. Other institutions, extra hardware,
+or a permitted interruption could change this result; they are explicit
+extensions rather than resources silently supplied to the model.
+
+\section{Copying, claim conservation, and future reproduction}
+\label{sec:coupledcopy}
+An additional worker can be created without automatically increasing hardware
+capacity. Consider one optional copy costing \(\gamma\in\mathbb Z_{>0}\) units in its
+period. It adds a task-capable episode but no extra stage advance,
+independent evidence, hardware, or authority in this specified variant.
+The budget acquires the term \(\gamma u\), where \(u\in\{0,1\}\) and
+at most one copy is allowed.
+
+The stipulated succession rule divides a beneficiary share into two halves.
+Individual allocations are divisible even when the aggregate bounty and
+aggregate payment actions are integer. The total award and the liable
+institution remain unchanged. This is one admission and succession regime;
+it does not decide which rights every copy should receive.
+
+Allowing such an optional copy leaves the projected aggregate outcome set
+unchanged. Removing a copy action preserves \(Q,P,c,j,d\) and weakly reduces
+resource requirements; conversely, every no-copy history is still permitted.
+The projection deliberately omits the additional worker's existence and
+individual recipient identities. It does not claim that a copy is socially
+irrelevant or that all copying lacks productive benefit.
+
+If a copy is required and \(\gamma=1\) or \(2\), it fits the spare capacity of
+the maintained candidate period in every frontier construction. The installed
+aggregate frontier is again unchanged. At \(H=3\), however, a required
+cost-three copy makes an installed capacity-four endpoint impossible. It
+cannot fit beside verification, and combining it with either of the other
+advances forces a capacity loss that cannot be repaired before the endpoint.
+The cost is positive in both examples; its consequence depends on timing
+and which capacity is already committed.
+
+\subsection*{Service and reproduction as a joint future promise}
+Starting installed at capacity four, suppose positive ordinary service must
+continue forever and one future copy must also occur. With compulsory
+royalty \(\rho\), this joint commitment is feasible exactly when
+\begin{equation}
+\gamma+\rho\le1.
+\end{equation}
+Every period of an uninterrupted continuation must maintain capacity.
+The copy period therefore costs at least \(3+\rho+\gamma\). The same
+inequality is sufficient by maintaining one service each period and placing
+the copy in any selected period. For positive integer copy cost, the only
+case is \(\gamma=1,\rho=0\).
+
+This result separates maintaining current service from preserving the ability
+to reproduce while doing so. A continuation set is meaningful only after
+its protected roles and commitments have been named. Persistent eligibility
+for compensation, continuing service, and future worker creation can compete
+for the same remaining unit of capacity.
+
+\section{What the coupled model establishes}
+\label{sec:coupledinterpretation}
+The joint model makes several interactions explicit. Staged research delays
+the first use of an improved method. Compensation occupies actual capacity.
+Payment triggers determine which periods can supply it. Continuing claims
+alter future service feasibility. Copying can consume slack or displace
+required work, while claim conservation prevents a pure division from
+multiplying the underlying award.
+
+The exact frontier closes a specified integration problem: it gives every
+attainable pair of installed aggregate totals under the fixed-bounty contract and, separately,
+every completed-compensation service total under the capped use rule. It
+also distinguishes physical continuation from continuation under an ongoing
+contract. These statements hold for all horizons in their stated domains.
+Finite exact checks and reproducible records are described in
+Appendix~\ref{app:integratedcase} and source [S6].
+
+This is a schedule-feasibility result. The selecting controller has access
+to the modeled state and may implement the declared allocation. Worker
+preferences, outside options, strategic reports, and bargaining have not
+been specified, so a feasible history is not thereby a decentralized
+equilibrium or a freely accepted agreement. The compensation recipient is
+also a parameter: numerical feasibility does not settle legitimate ownership.
+
+Part X varies one of the assumptions that carries these results: validation
+can fail, and both outcomes must satisfy their own resource and continuation
+requirements. It preserves the old method and compares policies that use
+only observations already available. Further extensions include installation
+latency within a period, multiple reusable methods, transfer of a claim before
+it is consumed, unequal observations, productive copying, and new physical
+capacity. Each changes a particular action or state component. A combined
+model of human and environmental effects will additionally need the
+measurements and authority identified in Section~\ref{sec:welfare}.
+
+\begin{thesisbox}
+A reward rule is part of the production system when its delivery uses scarce
+resources. Its amount, trigger, timing, and continuation terms can change
+which useful histories remain feasible. Temporary workers and lasting
+claims fit within one account when succession and funding are explicit.
+\end{thesisbox}

@@ -1,0 +1,72 @@
+{
+  "terminal_observation": {
+    "observed_optimum": "1",
+    "hidden_optimum": "1/2"
+  },
+  "terminal_tree_counts_by_horizon_and_start": {
+    "state_history": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        6,
+        6,
+        4
+      ],
+      [
+        42,
+        30,
+        10
+      ]
+    ],
+    "unobservable_event_history": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        6,
+        6,
+        6
+      ],
+      [
+        42,
+        42,
+        42
+      ]
+    ],
+    "state_history_total": 46224,
+    "unobservable_event_history_total": 66096
+  },
+  "quarter_grid_joint_audit_cases": 1954,
+  "scope_checks": {
+    "bilateral_settlement_lower": 1,
+    "bilateral_settlement_upper": 0,
+    "feasible_multilateral_transfer": [
+      1,
+      0,
+      -1
+    ],
+    "outside_option_increase_with_no_transfer_change": [
+      1,
+      1
+    ],
+    "null_class_before_and_after_duplication": [
+      "0",
+      "0"
+    ]
+  }
+}

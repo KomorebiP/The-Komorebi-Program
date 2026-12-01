@@ -1,0 +1,38 @@
+{
+  "claim_id": "MSII_V06_SEQUENTIAL_DISCOVERY",
+  "mathematics": {
+    "assertion_tested": "Compare all bounded physical action catalogues from residual-budget construction and direct rectangular enumeration; compare complete committed first-success/all-failure output vectors from backward branching and independent forward observation-event decomposition with proposed product intervals; optimize the full optional policy class, including abandonment and declined installation, by exact Bellman recursion and compare its optimum with the proposed committed-prefix reduction; compare committed Bellman values with maxima over every enumerated branch vector; explicitly expand and replay selected short policy trees; check altered reset-edge potential certificates; verify a declared retry-option example.",
+    "coefficient_domain": "Z and Q; arbitrary-precision Python integers and fractions.Fraction",
+    "conventions": "The exact target is manuscript_v06/notes/TARGET.md. State=(capacity,stage,remaining award,failed attempt count). Capacity starts at four and belongs to1,2,4. Ordered generation/validation/installation costs are1,2,1. Validation costs are paid before observing success/failure; failure resets the candidate stage and increments its count. No attempt follows success. All attempted branches are certified, even at probability0 or1. Old-method service remains available after installation. A bounty can settle during installation; capped use pays only for later new-method service. Every branch ends at full capacity; installed branches exhaust the award. Noninstalled successful validation and incomplete attempts are admitted by optional Bellman endpoints. The same action precedes both observed successors at every validation node.",
+    "inputs": [
+      "Both bounty and cap; all valid state catalogues for B=0..5,N=0..3",
+      "Complete committed vectors at H=0..10,B=0..5,K=N=1..3; additional H12,B4,N2",
+      "Full optional expected-value optimization at H=0..10,B=0..5,N=0..3; additional H12,B4,N2",
+      "Five probability-vector families, truncated toN: all0,all1,all1/2,(1/4,3/4,1/3),(3/4,1/4,2/3); N0 uses the empty vector once",
+      "Explicit policy trees at H=0..4,B=0or4,N=0..2,both schemes; additional H5,B0,N2,both schemes",
+      "Local U,V reset-edge certificate tables with increments4 and6 per failure; old-service R including declined success with increment2",
+      "Named option example H12,B4,theta=(1/4,3/4)"
+    ],
+    "bounds": {
+      "H": [0,10], "B": [0,5], "N": [0,3],
+      "additional_case": {"H":12,"B":4,"N":2},
+      "rectangular_q": [0,3], "rectangular_p": [0,4],
+      "capacities": [1,2,4],
+      "explicit_H": [0,4], "explicit_B": [0,4], "explicit_N": [0,2],
+      "additional_explicit_case": {"H":5,"B":0,"N":2},
+      "probability_vectors_length3": [["0","0","0"],["1","1","1"],["1/2","1/2","1/2"],["1/4","3/4","1/3"],["3/4","1/4","2/3"]],
+      "local_certificate_N": [1,3], "local_cap_remaining": [0,3]
+    },
+    "non_claims": [
+      "Finite agreement does not prove arbitrary horizons, attempt counts, or real probabilities.",
+      "The sequence specifies conditional transition probabilities; it does not learn them or choose candidate order.",
+      "No adversarial test, extra hardware, productive copying, bargaining, or welfare aggregation is introduced.",
+      "Expected outputs form a weighted image of discrete branch vectors, not an assumed continuous interval.",
+      "Explicit policy counts, action-shape counts, and leaf visits refer to their stated parameterized cases and are not globally distinct objects across parameters.",
+      "A project award of zero on failure does not decide whether workers performed labor or deserve remuneration."
+    ]
+  },
+  "execution_artifacts": ["manuscript_v06/notes/TARGET.md","manuscript_v06/notes/BASE_CHECKPOINT.json","manuscript_v06/checks/verify_sequential.py"],
+  "software": [{"name":"Python","version":"3.12.14"},{"name":"fractions.Fraction","version":"Python standard library"}],
+  "randomness": {"used":false,"generator":"","seed":null}
+}

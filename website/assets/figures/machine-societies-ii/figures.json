@@ -1,0 +1,36 @@
+{
+  "figures": [
+    {
+      "source": "monographs/machine-societies-ii/manuscript_v102/figures/integrated_frontiers.pdf",
+      "source_sha256": "10699a9435c1731fa00fe4801b9369b287eb3f2d3fb4b428a45ea2083ab59de6",
+      "image": "assets/figures/machine-societies-ii/integrated_frontiers.png",
+      "image_sha256": "4fd9c030ebb4622feb3c1cb0b8f639f8af4a730c584887e2996e5e286c760332",
+      "width": 1160,
+      "height": 602
+    },
+    {
+      "source": "monographs/machine-societies-ii/manuscript_v102/figures/productive_reproduction.pdf",
+      "source_sha256": "abffad7135c2c41b25ce30f06318eec18bb39fc760f0bbc9a12f3b4e9569e2e5",
+      "image": "assets/figures/machine-societies-ii/productive_reproduction.png",
+      "image_sha256": "e324bb6f0e5cd5aded6586b73435ab99c9252c3a38580af2a657e06777b008c1",
+      "width": 1218,
+      "height": 704
+    },
+    {
+      "source": "monographs/machine-societies-ii/manuscript_v102/figures/sequential_options.pdf",
+      "source_sha256": "267ce7591ae34e619e3920dcdd9a49f379173d4ebe09a4f01f7ad3d868cf0700",
+      "image": "assets/figures/machine-societies-ii/sequential_options.png",
+      "image_sha256": "402a2711b8a22918d77ff965653170e0f4d61e7e58aeae1b601011174a3c7686",
+      "width": 1218,
+      "height": 718
+    },
+    {
+      "source": "monographs/machine-societies-ii/manuscript_v102/figures/uncertainty_frontiers.pdf",
+      "source_sha256": "772501967d013a8832ef39ba3cac5e0724f7393bf2482b209aa02048bce6b6aa",
+      "image": "assets/figures/machine-societies-ii/uncertainty_frontiers.png",
+      "image_sha256": "63780f9ba8db71c111047f2940635d6531ea749cf1d356cc59ba402fe9809f5e",
+      "width": 1189,
+      "height": 580
+    }
+  ]
+}

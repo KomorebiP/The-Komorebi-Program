@@ -452,6 +452,13 @@
     {
       "id": "realization-calculus-twin-edition",
       "primary": "math"
+    },
+    {
+      "id": "monographs-machine-societies-ii",
+      "primary": "cs",
+      "related": [
+        "other"
+      ]
     }
   ]
 }

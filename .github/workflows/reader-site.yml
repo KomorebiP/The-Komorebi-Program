@@ -137,6 +137,7 @@ jobs:
           python -B -m unittest discover -s tools -p 'test_physics_companions.py' -v
           python -B -m unittest discover -s tools -p 'test_physics_discovery.py' -v
           python -B -m unittest discover -s tools -p 'test_methodology_reading.py' -v
+          python -B -m unittest discover -s tools -p 'test_machine_societies_ii_reading.py' -v
           python -B -m unittest discover -s tools -p 'test_large_signal_reading.py' -v
           python -B -m unittest discover -s tools -p 'test_large_signal_atlas.py' -v
           node --test tools/test_large_signal_atlas.cjs

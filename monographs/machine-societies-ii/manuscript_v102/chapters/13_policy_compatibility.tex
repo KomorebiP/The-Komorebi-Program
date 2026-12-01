@@ -1,0 +1,86 @@
+% Author: Komorebi P.
+\subsection{When separate branch optima can be combined}
+\label{sec:compatibilityproof}
+The sequential construction works because its branch maximizers can share
+one information-respecting history. The following finite criterion isolates
+that property without assuming the capacity model.
+
+Let \(\Omega\) be a nonempty finite outcome set, and let \(\Policy\) be
+a nonempty finite set of deterministic policies that already satisfy all
+declared information and branchwise feasibility requirements. For each
+\(\omega\in\Omega\), let \(Q_\omega:\Policy\to\mathbb R\) be its
+ordinary-output coordinate. Define
+\begin{equation}
+M_\omega=\max_{\pi\in\Policy}Q_\omega(\pi),
+\qquad
+\mathcal O_\omega=\{\pi\in\Policy:Q_\omega(\pi)=M_\omega\}.
+\label{eq:compatible-maximizers}
+\end{equation}
+These maxima use projections of the same feasible policy class. They are
+not computed by discarding another branch's resource certificate. Let
+\(w_\omega\ge0\) with \(\sum_{\omega\in\Omega}w_\omega=1\), and put
+\begin{align}
+U(w)&=\sum_{\omega\in\Omega}w_\omega M_\omega,\label{eq:compatible-upper}\\
+V(w)&=\max_{\pi\in\Policy}\sum_{\omega\in\Omega}w_\omega Q_\omega(\pi),
+\qquad G(w)=U(w)-V(w).
+\label{eq:compatible-gap}
+\end{align}
+The quantity \(U\) is a bound obtained by optimizing the coordinates
+separately; it need not be the output of an implementable policy.
+
+\begin{proposition}[Compatibility of branch maximizers]
+\label{prop:compatible-maximizers}
+Under the finite assumptions above, \(G(w)\ge0\), with equality exactly when
+\begin{equation}
+\bigcap_{\omega:\,w_\omega>0}\mathcal O_\omega\ne\varnothing.
+\label{eq:compatible-intersection}
+\end{equation}
+In particular, one policy attaining every branch maximum makes the bound
+exact for every probability vector. If every weight is positive and the
+intersection of all branch-maximizing sets is empty, then \(G(w)>0\).
+\end{proposition}
+\begin{proof}
+For each feasible policy,
+\begin{equation}
+U(w)-\sum_\omega w_\omega Q_\omega(\pi)
+=\sum_\omega w_\omega\bigl(M_\omega-Q_\omega(\pi)\bigr)\ge0.
+\end{equation}
+The policy set is finite and nonempty, so a policy attaining \(V(w)\)
+exists. Its displayed sum is zero precisely when every term with positive
+weight is zero. This is exactly membership in the stated intersection.
+The remaining conclusions follow by including all branches or requiring
+all their weights to be positive. Zero-weight branches retain their
+feasibility requirements through \(\Policy\); equality does not require
+their output to be maximal.
+\end{proof}
+
+\begin{example}[Specialization before observation creates a positive gap]
+\label{ex:incompatible-specialization}
+Consider a separate two-stage institution with one indivisible preparation
+unit. Before observing \(\omega\in\{a,b\}\), it must either prepare
+method \(a\), prepare method \(b\), or remain idle. A preparation consumes
+the unit and cannot be changed after observation. A prepared method supplies
+one ordinary service exactly in its matching outcome; a mismatch and
+idleness supply zero. There is no reward obligation or additional capacity.
+All three policies are feasible on both branches. Their output pairs are
+\begin{equation}
+\{(1,0),(0,1),(0,0)\}.
+\end{equation}
+Each branch projection has maximum one, but no policy attains \((1,1)\).
+For weights \((\theta,1-\theta)\),
+\begin{equation}
+U=1,\qquad V=\max\{\theta,1-\theta\},
+\qquad G=\min\{\theta,1-\theta\}.
+\end{equation}
+Thus the gap is positive for \(0<\theta<1\) and zero at the two
+boundary probabilities. The example changes the preparation technology;
+it is not a counterexample to the sequential capacity economy.
+\end{example}
+
+The criterion is a finite optimization identity. Its economic role is to
+identify what an institution must preserve when it presents several
+contingent plans as one agreement: those plans must be compatible before
+their distinguishing observations. The sequential model supplies an
+explicit compatible history. The specialization example shows that this
+property must be proved, rather than inferred from separate feasible or
+optimal continuations.

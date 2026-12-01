@@ -1,0 +1,280 @@
+% Author: Komorebi P. — exact agency and institutional-choice results.
+\section{Agreements, control, and conditional institutional choice}
+\label{app:agency}
+
+\subsection{Physical plans precede settlement}
+Fix a finite nonempty actor set \(A=\{1,\ldots,n\}\) and a finite
+catalogue of complete plans. For a procedure \(m\), a plan \(x\) belongs
+to \(X_m\) only if its full resource vector, including institutional
+overhead, is bounded by available resources; all necessary permissions
+and information conditions hold; and its protected constraints are met.
+Thus \(X_m\) may be empty. These are predicates on an implementable plan,
+not predicates supplied by its utility. Where outcomes are contingent,
+the plan must already respect the branchwise and common-history conditions
+appropriate to that model.
+
+For a fixed \(x\in X_m\), let \(v_i(x)\in\R\), \(e_i\ge0\), and
+\(d_i\in\R\) be declared actual payoff, initial settlement balance, and
+outside payoff. A net transfer \(t\in\R^n\) changes payoff linearly to
+\(v_i(x)+t_i\), conserves balances, and permits no negative final
+balance. There is no upper bound on an incoming transfer other than the
+common finite stock. Let \(S\subseteq A\) be the required signatories
+with an actual option to decline. All quantities refer to the same plan,
+settlement date, actor decomposition, and institutional rules.
+The settlement mechanism is assumed authorized and able to execute every
+balanced transfer with nonnegative final balances, subject to the listed
+signatories' assent. Its resource overhead is already charged. A more
+restrictive transfer-authorization or redemption rule changes this domain
+and is not characterized by the next proposition alone.
+
+\begin{proposition}[Affordable participation]
+\label{prop:agency-liquidity}
+Define \(\lambda_i=\max\{-e_i,d_i-v_i(x)\}\) for \(i\in S\), and
+\(\lambda_i=-e_i\) otherwise. A vector \(t\) satisfying
+\begin{equation}
+\sum_i t_i=0,\qquad t_i\ge-e_i\ (i\in A),\qquad
+v_i(x)+t_i\ge d_i\ (i\in S)
+\label{eq:agency-liquidity-constraints}
+\end{equation}
+exists if and only if \(\sum_i\lambda_i\le0\). Consequently an
+affordable plan exists under procedure \(m\) exactly when this inequality
+holds for at least one \(x\in X_m\).
+\end{proposition}
+\begin{proof}
+Every admissible transfer satisfies \(t_i\ge\lambda_i\), so summing
+gives necessity. Conversely, begin with \(t_i=\lambda_i\). If their sum
+is negative, add its absolute value to one coordinate. The resulting
+vector sums to zero and satisfies all lower bounds. Its final balances
+are nonnegative and sum to \(\sum_i e_i\), so no incoming balance exceeds
+the total stock. The construction uses no new settlement instrument.
+Apply the same argument separately to each finite candidate plan.
+\end{proof}
+
+For \(S=A\), summing participation gives the familiar necessary total
+gain condition \(\sum_i(v_i-d_i)\ge0\). It is insufficient with the
+specified balance constraints. At \(v=(-3,5)\), \(d=(0,0)\), and
+\(e=(0,2)\), the lower bounds are \((3,-2)\), whose sum is positive.
+Changing only \(e_2\) to three produces \((3,-3)\) and an affordable
+agreement. If an executor is absent from \(S\), the construction imposes
+no participation protection on its payoff. No conclusion about that
+actor's consent follows from agreement by the listed signatories.
+
+\subsection{A chosen bargaining rule under limited balances}
+Fix a feasible plan with a two-actor settlement and signatories \(W,B\). Write
+the balanced transfer as \((w,-w)\). Define
+\(a=d_W-v_W\), \(b=v_B-d_B\),
+\(L=\max\{a,-e_W\}\), and \(U=\min\{b,e_B\}\).
+
+\begin{proposition}[Liquidity-clipped weighted division]
+\label{prop:agency-bargaining}
+An affordable participating agreement exists exactly when \(L\le U\).
+When \(L\le U\), for \(0<\beta<1\), the function
+\begin{equation}
+\Psi(w)=(w-a)^\beta(b-w)^{1-\beta},\qquad L\le w\le U,
+\end{equation}
+has the unique maximizer
+\begin{equation}
+w^*=\min\{U,\max\{L,a+\beta(b-a)\}\}.
+\label{eq:agency-bargain-proof}
+\end{equation}
+This includes a singleton feasible interval and zero total gain. Holding
+the plan, other outside payoff, balances, and \(\beta\) fixed, \(w^*\)
+is nondecreasing in \(d_W\) over values for which agreement remains
+feasible. If two compared optima are both unconstrained, an increment
+\(\varepsilon\) in \(d_W\) increases \(w^*\) by
+\((1-\beta)\varepsilon\).
+\end{proposition}
+\begin{proof}
+The two participation inequalities and two balance inequalities are
+precisely \(L\le w\le U\). If \(L=U\), that point is the unique feasible
+choice and equals the displayed clipped value. This also covers
+\(a=b\), since feasibility then forces \(L=U=a\).
+
+If \(L<U\), then \(a<b\), and the interval contains a point in
+\((a,b)\) with positive product. On \((a,b)\), the logarithm has
+derivative
+\begin{equation}
+\frac{\beta}{w-a}-\frac{1-\beta}{b-w}
+=\frac{a+\beta(b-a)-w}{(w-a)(b-w)}.
+\end{equation}
+Its denominator is positive. The product is therefore strictly increasing
+up to \(a+\beta(b-a)\) and strictly decreasing afterward. It vanishes
+at any endpoint \(a\) or \(b\). Restriction to \([L,U]\) gives the
+unique clipped maximizer.
+
+An increase in \(d_W\) increases \(a\) by the same amount. The lower
+bound \(L\) is nondecreasing, the upper bound \(U\) is unchanged, and
+\(a+\beta(b-a)=(1-\beta)a+\beta b\) is nondecreasing. Maximum with
+\(L\), followed by minimum with fixed \(U\), preserves that order.
+When neither optimum is clipped, subtraction gives the stated increment.
+\end{proof}
+
+This proposition analyzes a weighted Nash-type objective selected as an
+allocation convention. It supplies neither a noncooperative bargaining
+protocol nor an equilibrium result for an unspecified protocol. The proof
+also does not identify which actor can commit an executing worker, retain
+its transfer, or change its outside option. Those are prior model inputs.
+
+\subsection{Perceived participation and actual control}
+For one actor, let \(u,d\) be the actual agreement and outside payoffs.
+Let \(\widehat u,\widehat d\) be the perceived values used in accepting.
+The outside payoff concerns a genuinely available alternative under the
+specified information and control; a desired but inaccessible alternative
+is a separate normative benchmark.
+
+\begin{proposition}[A tight acceptance-error bound]
+\label{prop:agency-awareness}
+Suppose \(\epsilon_u,\epsilon_d\ge0\),
+\(\lvert u-\widehat u\rvert\le\epsilon_u\), and
+\(\lvert d-\widehat d\rvert\le\epsilon_d\). If
+\(\widehat u\ge\widehat d\), then
+\begin{equation}
+u-d\ge-(\epsilon_u+\epsilon_d).
+\end{equation}
+The bound is attained for every choice of the two error bounds. Across
+models with no such error restriction, perceived acceptance gives no
+uniform finite lower bound on actual gain. More generally, if the actual
+model \(\vartheta\) belongs to a declared uncertainty set \(\Theta\),
+then the robust acceptance rule
+\begin{equation}
+\inf_{\theta\in\Theta}\bigl(u(\theta)-d(\theta)\bigr)\ge0
+\end{equation}
+is sufficient for actual participation. This implication requires
+\(\vartheta\in\Theta\); confidence in an incomplete model set does not
+replace that condition.
+\end{proposition}
+\begin{proof}
+Write
+\(u-d=(u-\widehat u)+(\widehat u-\widehat d)+(\widehat d-d)\).
+The three terms are bounded below by \(-\epsilon_u\), zero, and
+\(-\epsilon_d\). Equality is obtained with
+\(\widehat u=\widehat d=0\), \(u=-\epsilon_u\), and
+\(d=\epsilon_d\). Taking \(u=-M\), \(d=0\), and both perceived
+values zero allows arbitrarily large \(M\) across unrestricted models.
+Finally every member's difference is at least the infimum; apply this to
+the actual member of \(\Theta\).
+\end{proof}
+
+One realizable discrepancy is a transfer-retention mechanism. If a buyer
+pays \(w\ge0\), the worker actually retains \(\rho w\), and a controller
+retains \((1-\rho)w\), with \(0\le\rho\le1\), then the three net
+transfers sum to zero. A worker believing \(\widehat\rho=1\), bearing
+cost two, and facing actual outside payoff zero perceives a gain at
+\(w=3\). At \(\rho=1/3\), its actual gain is minus one. Paying for
+work, accepting a message, and allowing the executor to retain that payment
+are therefore different recorded events. A protective controller can
+instead preserve retention and refusal while selecting low-level actions.
+
+\subsection{Pure barter, coordination costs, and scale}
+Fix \(n\ge3\) agents and \(n\) indivisible goods \(1,\ldots,n\).
+Agent \(i\) initially owns good \(i\), values it at zero, values its
+cyclic predecessor good at \(g_i>0\), and values every other good
+strictly negatively. The predecessor of agent one is good \(n\).
+Each agent also owns \(e_i\ge0\) units of a divisible service resource;
+its payoff is good value plus service quantity. Pure bilateral barter
+can swap only the two goods, holding service allocations fixed, and needs
+both agents to weakly prefer the swap.
+
+A coordinating procedure \(m\), if technically available and authorized,
+can move every good to its cyclic successor owner. It consumes
+\(k_m\ge0\) units of the service resource. It may allocate the remaining
+resource as \(r_i\ge0\), with
+\(\sum_i r_i\le\sum_i e_i-k_m\). Here the resource allocations are
+real service quantities, not the independent settlement balances of the
+previous subsections. Participation compares \(g_i+r_i\) with \(e_i\).
+
+\begin{proposition}[A funded coordination threshold]
+\label{prop:agency-cycle}
+No first pure bilateral barter swap is acceptable. A coordinating
+procedure can implement the desired cycle with weak participation by
+every agent if and only if
+\begin{equation}
+k_m\le \sum_{i=1}^n\min\{e_i,g_i\}.
+\label{eq:agency-cycle-proof}
+\end{equation}
+On this feasible domain, its maximum total declared gain over the initial
+allocation is \(\sum_i g_i-k_m\). Among procedures that can implement
+the same cycle and permit the same allocations, minimizing \(k_m\)
+maximizes this total. With identical \(e_i=e\), \(g_i=g\), and
+\(k_m=F_m+c_mn\), \(F_m,c_m\ge0\), feasibility is exactly
+\(F_m\le n(\min\{e,g\}-c_m)\).
+\end{proposition}
+\begin{proof}
+Two agents cannot both receive their cyclic predecessor good in a
+single swap when \(n\ge3\); a cycle of length at least three has no
+two-cycle. At least one receives a good that is neither its own nor its
+desired good, and thus strictly loses. Its service quantity is fixed, so
+the loss cannot be offset under the pure-barter protocol.
+
+After coordinated exchange, participation and nonnegativity require
+\(r_i\ge\max\{0,e_i-g_i\}\). Such allocations exist exactly when
+\begin{equation}
+\sum_i\max\{0,e_i-g_i\}\le\sum_i e_i-k_m.
+\end{equation}
+Use \(e_i-\max\{0,e_i-g_i\}=\min\{e_i,g_i\}\) to obtain the stated
+criterion. It also implies \(k_m\le\sum_i e_i\), so the procedure
+itself is physically funded. Sufficiency is constructive: give each agent
+its minimum required quantity and distribute any remaining resource.
+Allocating all remaining resource yields total gain
+\(\sum_i(g_i+r_i-e_i)=\sum_i g_i-k_m\), and no allocation can exceed
+it. The institutional comparison and identical-agent formula follow by
+substitution.
+\end{proof}
+
+The initial obstruction relies on the restricted swap protocol. Side
+payments, gifts, transferable claims, credit, or a procedure allowing
+temporarily adverse holdings are additional actions; this proposition
+does not exclude their success. The coordinating procedure is assumed
+available rather than inferred from agents' preferences. In the scale
+formula, a positive \(\min\{e,g\}-c_m\) gives the integer threshold
+\(n\ge\lceil F_m/(\min\{e,g\}-c_m)\rceil\), in addition to \(n\ge3\).
+If the difference is zero, feasibility requires \(F_m=0\); if it is
+negative, no positive \(n\) is feasible.
+
+\subsection{Stability against declared coalition departures}
+Consider a different, explicitly transferable net-surplus model with
+\(n\ge2\) actors. Every nonempty proper coalition of size \(k\) has
+an independently certified feasible divisible surplus \(f(k)\ge0\);
+the grand coalition has \(V\ge0\). A coalition can withdraw and divide
+that surplus among its members. There are no externalities from how the
+remaining actors organize. An efficient proposed allocation \(z\in\R_+^n\)
+has \(\sum_i z_i=V\). A coalition blocks it when its feasible surplus
+can make every member strictly better off.
+
+\begin{proposition}[Symmetric coalition stability]
+\label{prop:agency-core}
+An efficient allocation unblocked by every nonempty proper coalition
+exists if and only if
+\begin{equation}
+\frac{V}{n}\ge \max_{1\le k<n}\frac{f(k)}{k}.
+\label{eq:agency-core-proof}
+\end{equation}
+When this holds, \(z_i=V/n\) is one such allocation. When it fails,
+every efficient allocation has a blocking proper coalition.
+\end{proposition}
+\begin{proof}
+For a coalition \(C\), if \(f(|C|)>\sum_{i\in C}z_i\), distribute
+the positive difference equally among its members to improve them all.
+If the reverse weak inequality holds, strictly improving every member
+would require more total surplus than the coalition can secure. Hence
+absence of blocking is exactly the family of inequalities
+\(\sum_{i\in C}z_i\ge f(|C|)\).
+
+Fix \(1\le k<n\) and sum those inequalities over all \(k\)-element
+coalitions. Each actor occurs in \(\binom{n-1}{k-1}\) of them, giving
+\begin{equation}
+\binom{n-1}{k-1}V\ge\binom nk f(k).
+\end{equation}
+Since \(\binom nk/\binom{n-1}{k-1}=n/k\), necessity follows for each
+\(k\). Conversely, at equal division a \(k\)-element coalition receives
+\(kV/n\ge f(k)\). Thus none can block.
+\end{proof}
+
+These are the core inequalities in a symmetric transferable-surplus game.
+No characterization of general asymmetric coalition games is used. For
+\(n=3\), \(f(1)=0\), \(f(2)=4\), and \(V=5\), summing the pair
+inequalities would give \(10\ge12\), a contradiction. Positive aggregate
+gains therefore do not establish stability. At \(V=6\), equal division
+does. The result is conditional on feasible coalition opportunities and
+operative departure rights. It supplies no judgment about the legitimacy
+of changing those rights.

@@ -2,7 +2,7 @@
 
 [Filter works](https://KomorebiP.github.io/The-Komorebi-Program/works.html) · [Browse the collection](BROWSE.md) · [Status guide](COMPLETION_STATUS.md) · [Finalization queue](FINALIZATION_QUEUE.md)
 
-Status, scope, and evidence for **90 primary works** and **[71 supporting collections](#supporting-and-historical-collections)**. Completion, Lean coverage, and evidence basis describe separate aspects of each work. The [status guide](COMPLETION_STATUS.md) defines the labels.
+Status, scope, and evidence for **91 primary works** and **[71 supporting collections](#supporting-and-historical-collections)**. Completion, Lean coverage, and evidence basis describe separate aspects of each work. The [status guide](COMPLETION_STATUS.md) defines the labels.
 
 **Base assessment: 2026-10-27.** Later companion checks retain their own dates and scope in the linked records. This catalogue summarizes those records and does not represent a new Lean run or proof review. The [assessment record](../manifests/project-status.json) includes the source revision and file hashes.
 
@@ -1483,6 +1483,22 @@ Source import identity and receipt verified. No new assessment of mathematical s
 [Paper, proofs, Lean, and code](works/realization-calculus-twin-edition.md) · [Source directory](../monographs/realization-calculus-twin-edition)
 
 **Evidence records:** [File receipt (availability only)](../manifests/source-imports/realization-calculus-twin-edition.json)
+
+<a id="monographs-machine-societies-ii"></a>
+
+## Machine Societies II
+
+**Completion:** Reading edition complete<br>
+**Lean coverage:** No Lean claim<br>
+**Evidence basis:** Recorded written review
+
+Audited monograph revision 1.0.2. Written review covers 49 propositions and their proofs. Eight exact experiment families reproduced on their declared finite inputs. The written proofs concern specified models. The exact replays cover finite declared inputs.
+
+**Next step:** The open research docket covers joint institutions, learning, private types, heterogeneous populations, and verification design.
+
+[Paper, proofs, Lean, and code](works/monographs-machine-societies-ii.md) · [Source directory](../monographs/machine-societies-ii)
+
+**Evidence records:** [FINAL_AUDIT.md](../monographs/machine-societies-ii/FINAL_AUDIT.md)
 
 ## Supporting and historical collections
 
