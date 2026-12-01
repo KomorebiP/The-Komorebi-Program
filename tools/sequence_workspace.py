@@ -2,7 +2,7 @@
 import hashlib,html
 from sequence_hub import SECTIONS
 
-def render(site,*,header,overview,finder,advanced,census,inspector,transfers,generalized,calculator,sources,about,research,network=''):
+def render(site,*,header,overview,finder,advanced,census,inspector,transfers,generalized,calculator,sources,about,research,network='',catalogue_counts=None):
     from sequence_authored_tools import calculator_html
     calculator=calculator_html()+calculator
     prefix='<section id="library-search">';assert advanced.startswith(prefix) and advanced.endswith('</section>')
@@ -51,7 +51,7 @@ def render(site,*,header,overview,finder,advanced,census,inspector,transfers,gen
     from sequence_formula_integration import build as formula_integration_audit
     evidence=evidence.removesuffix('</div>')+formula_integration_audit(site)+'</div>'
     from sequence_access import render_access
-    evidence=evidence.replace(marker,render_access()+marker,1)
+    evidence=evidence.replace(marker,render_access(catalogue_counts)+marker,1)
     toolbar='''<details class="uws-workspace-options"><summary>Save, share or restore this workspace</summary><div class="uws-toolbar"><span id="uws-context-status" role="status" aria-live="polite">Links and selection JSON save the query, chosen record, window and connection scope. Use Tools → Save a notebook for all tool settings.</span><div><button type="button" id="uws-share">Copy selection &amp; scope link</button><button type="button" id="uws-export">Export selection JSON</button><label class="uws-import" for="uws-import">Import<input id="uws-import" type="file" accept="application/json,.json"></label></div><label id="uws-link-wrap" hidden for="uws-link">Copy this link<input id="uws-link" readonly></label></div></details>'''
     nav='<nav class="uws-tabs" data-sequence-hub-nav aria-label="Sequence workspace">'+''.join('<a href="#'+anchor+'" data-uws-tab="'+key+'">'+label+'</a>' for key,label,anchor in [('find','Sequence','library-search'),('formulas','Formulas','sequence-formulas'),('connections','Connections','transfer-census'),('congruences','Congruences','sequence-congruences'),('tools','Tools','sequence-tools'),('evidence','Sources','sequence-sources')])+'</nav><div class="uws-reading-options" hidden><label for="uws-tools-toggle"><input type="checkbox" id="uws-tools-toggle" hidden> Enable tools</label><details class="uws-display-settings"><summary>Math display</summary><div class="uws-display-fields"><label for="uws-formula-display">Formula display<select id="uws-formula-display"><option value="source">Plain math</option><option value="typeset">Math preview</option><option value="both">Math + plain text</option></select></label><label for="uws-formula-size">Formula size<select id="uws-formula-size"><option value="normal">Standard</option><option value="large">Large</option></select></label><label for="uws-formula-wrap">Long formulas<select id="uws-formula-wrap"><option value="wrap">Wrap lines</option><option value="scroll">Horizontal scroll</option></select></label></div></details><p id="uws-display-status" role="status" aria-live="polite"></p></div>'
     # One pair form is moved between the rational and congruence views on demand.

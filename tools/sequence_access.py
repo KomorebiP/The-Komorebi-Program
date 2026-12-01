@@ -10,11 +10,11 @@ def _link(label, href, download=False):
     return '<a' + (' download' if download else '') + ' href="' + escape(href, quote=True) + '">' + escape(label) + '</a>'
 
 
-def render_access():
+def render_access(catalogue_counts=None):
     """Return a no-JavaScript access section, capped at 8 KiB of UTF-8 HTML."""
     rows = [
         ('Interactive catalogue',
-         '2,358 records with 7,240 formula representations. Stored prefixes and representations are separate units.',
+         ((f'{catalogue_counts[0]:,} records with {catalogue_counts[1]:,} formula representations. ' if catalogue_counts is not None else 'Maintained records and formula representations; current totals are in the index. ')+'Stored prefixes and representations are separate units.'),
          _link('Static record index', 'sequence-library/index.html') + ' · ' +
          _link('Index CSV', 'assets/sequence-library-index.csv', True) + ' · ' +
          _link('Representations JSON', 'assets/sequence-formulas.json', True)),
