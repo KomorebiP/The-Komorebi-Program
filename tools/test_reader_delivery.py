@@ -41,10 +41,13 @@ class DeliveryTests(unittest.TestCase):
         search = 'search/'+'a'*40+'/'
         for path in ('metadata.json', 'terms.json', 'postings/0.json', 'entries/0.json'):
             files[search+path] = data
+        for stage in range(15, 19):
+            files[f'assets/chemistry/stage{stage}-replay.zip'] = b'exact chemistry replay'
         page = ('<!doctype html><html><head><title>Reader</title></head><body><main><h1>Book</h1>'
                 '<a href="../downloads/book.zip">Download</a><a href=data/book.json download>JSON</a>'
                 '<a href="../assets/weighted-central-binomial-hankel.pdf">Paper PDF</a>'
                 '<a href="../assets/weighted-central-binomial-hankel.html">Offline HTML</a>'
+                '<a href="../assets/chemistry/stage18-replay.zip" download>Exact replay</a>'
                 '<form data-source="data/book.json"></form><p>Exact \\Phi and \u03b1</p></main></body></html>')
         files['notation/book.html'] = page.encode()
         files['404.html'] = b'<html><head><title>Missing page</title></head><body><main>Find a page</main></body></html>'
@@ -84,6 +87,10 @@ class DeliveryTests(unittest.TestCase):
             self.assertIn('notation--data--book.json', page)
             self.assertIn('assets--weighted-central-binomial-hankel.pdf', page)
             self.assertIn('assets--weighted-central-binomial-hankel.html', page)
+            for stage in range(15, 19):
+                path = f'assets/chemistry/stage{stage}-replay.zip'
+                self.assertEqual(manifest['files'][path]['asset'], f'stage{stage}-replay.zip')
+            self.assertIn(manifest['files']['assets/chemistry/stage18-replay.zip']['export_url'], page)
             self.assertIn('retained-downloads', (root/'404.html').read_text())
             bundle = json.loads((root/'downloads/index.json').read_bytes())[0]
             self.assertEqual(bundle['local_url'], 'downloads/book.zip')
