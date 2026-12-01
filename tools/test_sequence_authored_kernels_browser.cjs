@@ -1,0 +1,24 @@
+/* Authored constructions in the same accessible reader. Komorebi P. */
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const base=process.argv[2],out=process.argv[3];
+(async()=>{assert(base&&out);fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'msedge'}:{})});let page;const checks=[],errors=[];
+try{
+ page=await browser.newPage({viewport:{width:1280,height:1000}});page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(new URL('sequence-library.html',base).href);await page.locator('[data-workspace-ready=true]').waitFor({timeout:90000});
+ await page.locator('.uws-library-search').evaluate(e=>e.open=true);await page.fill('#lf-query','KFOR-AK');await page.locator('#lf-form button').click();await page.waitForFunction(()=>document.querySelector('#lf-status').textContent.startsWith('25 maintained'));
+ assert.equal(await page.locator('#lf-results [data-formula-record]').count(),25);checks.push('all 25 authored constructions are searchable in the maintained formula index');
+ const entries=(await (await page.request.get(new URL('assets/sequence-library-data.json',base).href)).json()).entries;
+ assert.equal(entries.length,2358);assert.equal(entries.reduce((n,r)=>n+r.formulas.length,0),7201);checks.push('complete delivered catalogue has 2358 records and 7201 representations');
+ for(const suffix of ['03','04','05','06',...Array.from({length:21},(_,i)=>String(i+12))]){
+  const id='KFOR-AK-'+suffix,row=entries.find(r=>r.id===id);assert(row);
+  await page.getByRole('button',{name:'Select '+id,exact:true}).click();
+  await page.waitForFunction(id=>document.querySelector('[data-library]').sequenceWorkspace.snapshot().selected?.id===id&&document.querySelector('[data-record-reader-ready=true]')&&document.querySelector('#uws-selected-formulas [data-stored-formula]'),id);
+  assert.equal(await page.locator('#uws-selected-formulas [data-stored-formula]').count(),3);assert.match(await page.locator('#uws-reading-terms').textContent(),new RegExp(row.terms.slice(0,6).join(', ')));
+  await page.waitForFunction(()=>document.querySelectorAll('#uws-selected-formulas mjx-container').length===3,{},{timeout:60000});assert.equal(await page.locator('#uws-selected-formulas [data-mjx-error],#uws-selected-formulas mjx-merror').count(),0);
+  assert.equal(await page.locator('#af-form').count(),0);checks.push(id+' exposes its three formulas, exact terms and rendered mathematics together');
+ }
+ const snapshot=await page.evaluate(()=>document.querySelector('[data-library]').sequenceWorkspace.snapshot());await page.evaluate(async value=>document.querySelector('[data-library]').sequenceWorkspace.restore(value),snapshot);await page.locator('[data-record-reader-ready=true]').waitFor();assert.equal(await page.evaluate(()=>document.querySelector('[data-library]').sequenceWorkspace.snapshot().selected.id),'KFOR-AK-32');checks.push('new namespaced record survives workspace restoration');
+ for(const width of [1280,390,320]){await page.setViewportSize({width,height:1000});await page.locator('#uws-selected-formulas [data-stored-formula]').last().scrollIntoViewIfNeeded();await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await page.screenshot({path:path.join(out,'authored-'+width+'.png')});if(width===320)await page.locator('#uws-selected-formulas').screenshot({path:path.join(out,'all-formulas-320.png')});checks.push('authored reader fits '+width+'px');}
+ const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:1000}}),p=await nojs.newPage();await p.goto(new URL('sequence-families/KFOR-AK-30.html',base).href);assert.equal(await p.locator('#exact-data tbody tr').count(),24);assert.equal(await p.locator('#formulas details').count(),3);assert.match(await p.locator('#oeis-matches').textContent(),/comparison pending/);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));checks.push('complete static formula record retains all values, source links and pending OEIS status without JavaScript');await nojs.close();
+ assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({status:'PASS',checks,pageErrors:errors},null,2)+'\n');console.log(JSON.stringify({status:'PASS',checks:checks.length}));
+}catch(error){fs.writeFileSync(path.join(out,'failure.json'),JSON.stringify({error:error.stack,checks,pageErrors:errors},null,2)+'\n');if(page)await page.screenshot({path:path.join(out,'failure.png')}).catch(()=>{});throw error;}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -93,7 +93,8 @@ def family_definitions():
     from sequence_closed_forms import closed_form_families
     from sequence_closed_forms_extended import extended_families
     from sequence_central_binomial import central_binomial_families
-    return result+closed_form_families()+extended_families()+central_binomial_families()
+    from sequence_authored_kernels import authored_kernel_families
+    return result+closed_form_families()+extended_families()+central_binomial_families()+authored_kernel_families()
 
 
 def catalogue(entries):
