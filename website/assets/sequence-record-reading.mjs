@@ -1,6 +1,21 @@
 /* Presentation of fixed models and declared relationships. Komorebi P. */
 import {associatedLabels} from './sequence-formula-library.mjs';
 const integer=/^-?(?:0|[1-9][0-9]*)$/;
+export function relationExamples(relation){
+ const source=relation.source_record?.example_window,target=relation.target_record?.example_window;
+ if(!Array.isArray(relation.examples)||relation.examples.length>8||source?.offset!==0||target?.offset!==0||!Array.isArray(source.terms)||!Array.isArray(target.terms))return [];
+ const valid=v=>typeof v==='string'&&integer.test(v)&&v.length<=1024;
+ const targets=new Set();
+ try{return relation.examples.map(row=>{
+  const n=row.target_index;if(!Number.isSafeInteger(n)||n<0||n>=24||targets.has(n)||!valid(target.terms[n])||!Array.isArray(row.summands)||row.summands.length>16)throw Error('Invalid example');
+  targets.add(n);const seen=new Set(),terms=row.summands.map(term=>{
+   const i=term.source_index,c=term.coefficient;if(!Number.isSafeInteger(i)||i<0||i>n||seen.has(i)||!valid(c)||c.length>32||!valid(source.terms[i]))throw Error('Invalid summand');seen.add(i);
+   return {index:i,coefficient:c,value:source.terms[i]};
+  });
+  const value=terms.reduce((sum,t)=>sum+BigInt(t.coefficient)*BigInt(t.value),0n);if(String(value)!==target.terms[n])throw Error('Example mismatch');
+  return {index:n,value:String(value),terms};
+ });}catch{return [];}
+}
 export function modelReading(model){
   const valid=p=>Array.isArray(p)&&p.length>0&&p.length<=25000&&p.every(c=>typeof c==='string'&&integer.test(c)&&c.replace('-','').length<=1024);
   if(!model||!valid(model.p)||!valid(model.q)||BigInt(model.q[0])===0n||!Number.isSafeInteger(model.offset))throw Error('Invalid archived rational model.');

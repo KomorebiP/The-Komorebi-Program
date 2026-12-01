@@ -11,7 +11,7 @@ import {workspaceState,readWorkspaceLink,workspaceLink,rationalDescriptor,descri
 import {polynomial} from './sequence-rational-core.mjs';
 import {mathLine} from './sequence-math.mjs';
 import {enhanceMath} from './math-display.mjs';
-import {finiteSumReading,formulaKind} from './sequence-explicit-sums.mjs';
+import {finiteSumReading,formulaKind,formulaGroupOrder} from './sequence-explicit-sums.mjs';
 import {UNION_SCOPES,UNION_COUNTS,prepareUnionIndex,classifyUnionPair,unionTargets} from './sequence-union-query-core.mjs';
 
 const names={interactive:'Interactive record',generalized:'Generalized family',graph:'Graph / array formula',coverage:'Coverage admission',rational:'Archived rational model',archive:'Archived formula text'};
@@ -85,7 +85,7 @@ export async function mountSequenceWorkspace({root,entries,workbench,transfers,s
       formula.classList.add('uws-formula');groups.get(kind).append(formula);
     }
     const origins=[...host.querySelectorAll('.uws-model-origin')],retry=[...host.querySelectorAll('[data-model-retry]')];const provenance=[...host.children].filter(el=>!el.matches('.sfl-related')&&el.querySelector('summary')?.textContent==='Exact numerator, denominator and model source');
-    host.replaceChildren(...origins);for(const kind of ['Closed forms','Other formulas and definitions','Finite sums','Recurrences','Generating functions','Coefficient formulas'])if(groups.has(kind))host.append(groups.get(kind));
+    host.replaceChildren(...origins);for(const kind of formulaGroupOrder(groups.keys()))host.append(groups.get(kind));
     if(groups.size>1){
       const controls=node('div');controls.className='uws-formula-filter';
       const label=node('label','Show formulas ',controls),select=node('select',undefined,label);select.id='uws-formula-type';

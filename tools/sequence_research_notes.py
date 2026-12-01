@@ -87,10 +87,31 @@ def research_connections():
     add(source['id'],target['id'],'ordinary convolution','H(z)A(z)=sum F(n+1)z^n, H=1/((1-z-z^2)A). The Fibonacci shift and transported shift boundary are part of the construction.',EULER,reversible=True)
     from sequence_authored_residues import declared_relations
     from sequence_authored_reading import reading_relations
-    for relation in declared_relations()+reading_relations():
+    from sequence_authored_shifted import shifted_relations
+    for relation in declared_relations()+reading_relations()+shifted_relations():
         assert relation['source_id'] in lookup and relation['target_id'] in lookup
-        edges.append(dict(key=relation['key'],source=relation['source_id'],target=relation['target_id'],kind=relation['kind'],statement=relation['domain']+' '+relation['note'],source_url=relation['proof_url'],reversible=False,checked_overlaps=0,rows=[],math_plain=relation['expression'],math_tex=relation['latex'],evidence='EXACT',index_map=relation['index_map']))
+        worked=[]
+        for example in relation.get('examples',[]):
+            a=lookup[relation['source_id']];b=lookup[relation['target_id']];n=example['target_index'];assert a['offset']==b['offset']==0
+            terms=[dict(**term,value=a['terms'][term['source_index']]) for term in example['summands']]
+            assert sum(int(t['coefficient'])*int(t['value']) for t in terms)==int(b['terms'][n])
+            worked.append(dict(index=n,value=b['terms'][n],terms=terms))
+        edges.append(dict(**({'worked_examples':worked} if worked else {}),key=relation['key'],source=relation['source_id'],target=relation['target_id'],kind=relation['kind'],statement=relation['domain']+' '+relation['note'],source_url=relation['proof_url'],reversible=False,checked_overlaps=0,rows=[],math_plain=relation['expression'],math_tex=relation['latex'],evidence='EXACT',index_map=relation['index_map']))
     return dict(schema=1,scope='Definition relations and source-derived formal identities, with exact checks of available overlaps. Sampling/extraction/evaluation need not be invertible. Generic finite transfers are calculated separately.',edges=edges,urls={item['id']:item['url'] for item in entries})
+
+
+def worked_example_block(edge):
+    rows=edge.get('worked_examples',[])
+    if not rows:return ''
+    def expression(terms,values=False):
+        parts=[]
+        for term in terms:
+            c=int(term['coefficient']);value=term['value'] if values else 'a('+str(term['index'] if 'index' in term else term['source_index'])+')'
+            if values and int(value)<0:value='('+value+')'
+            parts.append((' - ' if c<0 else ' + ')+(str(abs(c))+' × ' if abs(c)!=1 else '')+value)
+        return ''.join(parts).lstrip(' +') or '0'
+    body=''.join('<tr><th scope="row">'+str(row['index'])+'</th><td class="uws-example-calculation"><p>'+e(expression(row['terms']))+'</p><p>'+e(expression(row['terms'],True))+'</p></td><td>'+e(row['value'])+'</td></tr>' for row in rows)
+    return '<details><summary>Worked values from the linked records</summary><p>a is the source and b the target. Exact stored values illustrate the separate all-index proof.</p><div class="sar-scroll" tabindex="0" role="region" aria-label="Worked relationship values"><table class="uws-worked-table"><caption>Source indices, weights and target values</caption><thead><tr><th scope="col">n</th><th scope="col">Source calculation</th><th scope="col">b(n)</th></tr></thead><tbody>'+body+'</tbody></table></div></details>'
 
 
 def entry_details(entry):
@@ -108,7 +129,7 @@ def entry_details(entry):
     cards=[]
     for edge in related[:12]:
         other=edge['target'] if entry['id']==edge['source'] else edge['source'];direction='To ' if entry['id']==edge['source'] else 'From '
-        cards.append('<li><a href="../'+e(pairs['urls'][other])+'">'+direction+e(other)+'</a> · '+e(edge['kind'])+(('<p class="sar-formula sr-connection-equation" data-math-latex="'+e(edge['math_tex'],quote=True)+'">'+e(edge['math_plain'])+'</p>') if edge.get('math_tex') else '')+'<p>'+e(edge['statement'])+'</p><p><a href="'+e(edge['source_url'])+'">Definition and derivation</a>'+(' · '+str(edge['checked_overlaps'])+' stored overlaps checked' if edge['checked_overlaps'] else '')+'</p></li>')
+        cards.append('<li><a href="../'+e(pairs['urls'][other])+'">'+direction+e(other)+'</a> · '+e(edge['kind'])+(('<p class="sar-formula sr-connection-equation" data-math-latex="'+e(edge['math_tex'],quote=True)+'">'+e(edge['math_plain'])+'</p>') if edge.get('math_tex') else '')+'<p>'+e(edge['statement'])+'</p><p><a href="'+e(edge['source_url'])+'">Definition and derivation</a>'+(' · '+str(edge['checked_overlaps'])+' stored overlaps checked' if edge['checked_overlaps'] else '')+'</p>'+worked_example_block(edge)+'</li>')
     connection='<details><summary>Research connections ('+str(len(related))+')</summary>'+('<ol>'+''.join(cards)+'</ol>' if cards else '<p>A finite ordinary convolution transfer to another scalar record can be constructed in the transfer tool.</p>')
     if len(related)>12:connection+='<p><a href="../sequence-library.html?'+e(urlencode({'q':' | '.join('id:'+identifier for identifier in neighbors)}))+'#library-search">Browse all connected records</a></p>'
     connection+='<p>Each connection retains its map type and direction. Reversibility is stated only where supported.</p></details>'
