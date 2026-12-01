@@ -1,6 +1,6 @@
 """Lossless source-line grouping, not semantic normalization. Komorebi P."""
 import re
-PARSER_PROFILE='SFA-04:connected-context-v1'
+PARSER_PROFILE='SFA-04:connected-context-v2'
 ATTRIBUTION=re.compile(r'^\s*-\s+_[^_]+_,')
 CONDITION=re.compile(r'^\s*(?:For|where|with|if|when|provided|assuming|unless)\b',re.I)
 EXPRESSION=re.compile(r'=|\bg\.?f\.?\b|\bSum\b|\bProduct\b',re.I)
