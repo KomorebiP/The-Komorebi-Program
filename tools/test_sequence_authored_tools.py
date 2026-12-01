@@ -40,10 +40,16 @@ class AuthoredToolsTests(unittest.TestCase):
     def test_all_presets_and_independent_custom_and_extended_windows(self):
         data=fixture();p=replay(data);self.assertEqual(p.returncode,0,p.stderr);report=json.loads(p.stdout)
         self.assertEqual(report['records'],25);self.assertEqual(report['custom_cases'],23);self.assertEqual(report['coefficient_comparisons'],1720)
-    def test_the_complete_catalogue_payload_is_unchanged(self):
+    def test_predecessor_catalogue_survives_appended_reading_representations(self):
         from sequence_atlas import catalogue
         from sequence_library import library_entries
-        rows=library_entries(catalogue());self.assertEqual(len(rows),2358);self.assertEqual(sum(len(r['formulas']) for r in rows),7240)
+        rows=library_entries(catalogue());self.assertEqual(len(rows),2358);self.assertEqual(sum(len(r['formulas']) for r in rows),7250)
+        rows=deepcopy(rows)
+        for row in rows:
+            row['formulas']=[f for f in row['formulas'] if not f.get('id','').startswith('SFA-05:')]
+            if 'library_relations' in row:
+                row['library_relations']=[r for r in row['library_relations'] if not r['key'].startswith('SFA-05:')]
+                if not row['library_relations']:row.pop('library_relations')
         raw=json.dumps(rows,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')
         pin=json.loads((ROOT/'tools/fixtures/sequence-authored-tools-predecessor.json').read_bytes());self.assertEqual(hashlib.sha256(raw).hexdigest(),pin['sha256'])
 

@@ -100,7 +100,7 @@ class ResidueFormulaTests(unittest.TestCase):
     def test_exact_addition_scope_and_seed_and_resource_guards(self):
         records=authored_kernel_catalogue()
         self.assertEqual(sum(len(additional_forms(r['source_example'])) for r in records),39)
-        self.assertEqual(sum(len(r['formulas']) for r in records),114)
+        self.assertEqual(sum(len(r['formulas']) for r in records),124)
         self.assertEqual(recurrence_spec(25),((1,-3,3),(0,0,2)))
         self.assertEqual(residue_recurrence_values(25,9),[0,0,0,0,0,0,30,0,0])
         for count in [0,257,True,1.5]:
