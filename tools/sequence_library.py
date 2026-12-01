@@ -261,6 +261,10 @@ def build(site,atlas):
     source_files+=list(dict.fromkeys(name for name in quadratic_sources+['tools/sequence_quadratic_reading.py'] if name not in source_files))
     source_files+=['tools/sequence_hankel_reading.py','tools/verify_sequence_hankel.py']
     source_files+=['research/sequence-closed-forms/reading/'+name for name in ['FRONT_MATTER.md','END_MATTER.md','PAPER.md','PAPER.html','PAPER.pdf','ASSEMBLY.json','ARTIFACTS.json','render.json']]
+    source_files += ['tools/'+name for name in ['sequence_context_parser.py','sequence_context_catalogue.py','sequence_context_models.py','check_sequence_context_models.py','check_sequence_context_catalogue.py','sequence_contextual_reading.py','sequence_formula_blocks.py','test_sequence_context_parser.py','test_sequence_context_models.py','test_sequence_context_catalogue.py']]
+    source_files += ['research/sequence-contextual-formulas-2026-12-01/'+name for name in ['README.md','PROOFS.md','GAPS.md','DATA_SHA256.json','data/candidates.jsonl','data/sources.jsonl']]
+    source_files += ['tools/test_sequence_contextual_formulas.mjs','website/assets/sequence-contextual-formulas.mjs','website/assets/sequence-math.mjs','website/assets/sequence-rational-core.mjs']
+    source_files=list(dict.fromkeys(source_files))
     with ZipFile(site.output/'assets/sequence-formula-source.zip','w',ZIP_DEFLATED) as bundle:
         for name in source_files:
             info=ZipInfo(name,date_time=(2026,11,15,0,0,0));info.create_system=3;info.compress_type=ZIP_DEFLATED;info.external_attr=0o100644<<16
@@ -281,6 +285,8 @@ def build(site,atlas):
     constructor_build(site)
     from sequence_reuse_benchmark import build as reuse_build,panel as reuse_panel
     reuse_results,reuse_archive=reuse_build(site)
+    from sequence_contextual_reading import build as contextual_build
+    contextual_build(site)
     from sequence_model_inspector import build_discovery
     build_discovery(site,entries,generalized)
     site.write('assets/sequence-generalized-data.json',json.dumps(generalized,ensure_ascii=False,separators=(',',':'))+'\n')
@@ -289,7 +295,7 @@ def build(site,atlas):
     scripts.append('sequence-network-math.mjs')
     workspace_modules=['sequence-workspace-core.mjs','sequence-rational-core.mjs','sequence-modular-transfer-core.mjs','sequence-four-lane-core.mjs','sequence-connection-worker.mjs','sequence-workspace-ui.mjs']
     scripts+=workspace_modules
-    access_modules=['sequence-formula-library.mjs','sequence-formula-library-ui.mjs','sequence-reading-options.mjs','sequence-formula-blocks.mjs','sequence-access-core.mjs','sequence-access-ui.mjs','sequence-archive-text-core.mjs','sequence-archive-text-worker.mjs','sequence-archive-text-ui.mjs','sequence-archive-search-core.mjs','sequence-archive-inspector.mjs','sequence-union-query-core.mjs','sequence-union-certificate.mjs','sequence-union-query-worker.mjs']
+    access_modules=['sequence-contextual-formulas.mjs','sequence-formula-library.mjs','sequence-formula-library-ui.mjs','sequence-reading-options.mjs','sequence-formula-blocks.mjs','sequence-access-core.mjs','sequence-access-ui.mjs','sequence-archive-text-core.mjs','sequence-archive-text-worker.mjs','sequence-archive-text-ui.mjs','sequence-archive-search-core.mjs','sequence-archive-inspector.mjs','sequence-union-query-core.mjs','sequence-union-certificate.mjs','sequence-union-query-worker.mjs']
     scripts+=access_modules
     scripts+=['sequence-overlap-ui.mjs']
     scripts+=['sequence-union-tail-ui.mjs']

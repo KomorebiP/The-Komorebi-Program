@@ -3,6 +3,7 @@ import {storedFormulas} from './sequence-formula-blocks.mjs';
 import {modelReading} from './sequence-record-reading.mjs';
 import {associatedLabels} from './sequence-formula-library.mjs';
 import {mountRecordReading} from './sequence-record-reading-ui.mjs';
+import {contextualRows,appendContextualFormulas,sourceWindow} from './sequence-contextual-formulas.mjs';
 import {mountReadingOptions} from './sequence-reading-options.mjs';
 import {mountAuthoredCalculator} from './sequence-authored-ui.mjs';
 import {authoredPreset,authoredCSV} from './sequence-authored-core.mjs';
@@ -36,7 +37,20 @@ export async function mountSequenceWorkspace({root,entries,workbench,transfers,s
   const lookup=new Map(entries.map(r=>[r.id,r])),windowWorker=workerClient(),pairWorker=workerClient(),unionWorker=workerClient(new URL('./sequence-union-query-worker.mjs',import.meta.url)),authoredWindowWorker=workerClient(new URL('./sequence-authored-worker.mjs',import.meta.url)),authoredToolWorker=workerClient(new URL('./sequence-authored-worker.mjs',import.meta.url));let unionIndexPromise;
   const discoveryData=()=>discovery??=(hub.discovery().then(data=>({data,byKey:new Map(data.records.map(r=>[r.record_id,r])),rational:new Map(data.records.filter(r=>r.collection==='rational').map(r=>[number(r.id),r]))}))).catch(error=>{discovery=undefined;throw error;});
   const formulaLibrary=mountFormulaLibrary(root,{entries,records:async()=>(await discoveryData()).data.records,onSelect:async r=>{const request=selectionTicket+1;await choose(r,false);if(request===selectionTicket&&selected?.record_id===r.record_id)show('formulas',true);}});
-  let readingNetwork;
+  let readingNetwork,contextualPromise,selectedContextual=[];
+  const contextualData=()=>contextualPromise??=json('assets/sequence-contextual-formulas.json').catch(error=>{contextualPromise=undefined;throw error;});
+  async function appendSourceLeads(record,ticket,open=false){
+    const host=$('uws-selected-formulas');
+    try{
+      const data=await contextualData();if(ticket!==selectionTicket)return [];
+      const rows=contextualRows(data,[record.id,...associatedLabels({...record,oeis:selectedEntry?.oeis??record.oeis})]);
+      selectedContextual=rows;appendContextualFormulas(host,rows,{open});return rows;
+    }catch(error){
+      if(ticket!==selectionTicket)return [];
+      const status=node('div',undefined,host);status.dataset.contextualGroup='true';node('p','Checked source leads could not load. The maintained formulas remain available.',status);
+      const retry=node('button','Retry checked source leads',status);retry.type='button';retry.onclick=async()=>{if(ticket!==selectionTicket)return;await choose(record,false);};return [];
+    }
+  }
   const reading=mountRecordReading(root,{library:formulaLibrary.library,selectLibrary:item=>choose(descriptor(item)),network:()=>readingNetwork??=json('assets/sequence-network-data.json').then(data=>{if(data.schema!==1||!Array.isArray(data.records)||!Array.isArray(data.edges)||data.edges.some(e=>typeof e.key!=='string'||!/^A\d{6}$/.test(e.target)||!Array.isArray(e.inputs)||e.inputs.some(id=>!/^A\d{6}$/.test(id))||typeof e.expression!=='string'||typeof e.domain!=='string'))throw Error('Invalid relationship index.');return data;}).catch(error=>{readingNetwork=undefined;throw error;}),select:async id=>{const data=await discoveryData(),item=data.byKey.get('SINS-01:rational:'+id)||data.data.records.find(r=>r.id===id||associatedLabels(r).includes(id));await choose(item||{collection:'archive',id,record_id:'SUI-01:archive:'+id});},openRelations:id=>{state.networkQuery=id;tools.network?.restore(id,'all').then(()=>{$('sequence-network').scrollIntoView({block:'start'});}).catch(error=>setStatus(error.message));}});
   const authored=mountAuthoredCalculator(root,{initial:state.authored,run:data=>authoredToolWorker.run('authored',data),cancel:()=>authoredToolWorker.cancel(),onChange:value=>{state.authored=value;},onPlot:report=>{const accepted=workbench.addCustom(report.terms,'Authored parameter instance · '+JSON.stringify(report.config).slice(0,70),report.start);tool('comparison');setStatus(accepted?'Generated values were added as a custom instance with their exact indices.':'Remove a comparison series before adding another instance.');}});
   const laneData=()=>lanePromise??=json('sequence-workspace/lane-index.json').then(data=>({...data,positions:new Map(data.labels.map((r,i)=>[r[0],i]))})).catch(error=>{lanePromise=undefined;throw error;});
@@ -84,7 +98,7 @@ export async function mountSequenceWorkspace({root,entries,workbench,transfers,s
       const heading=formula.querySelector('h3,h5');if(heading){const h=node('h5',heading.textContent);heading.replaceWith(h);}
       formula.classList.add('uws-formula');groups.get(kind).append(formula);
     }
-    const origins=[...host.querySelectorAll('.uws-model-origin')],retry=[...host.querySelectorAll('[data-model-retry]')];const provenance=[...host.children].filter(el=>!el.matches('.sfl-related')&&el.querySelector('summary')?.textContent==='Exact numerator, denominator and model source');
+    const origins=[...host.querySelectorAll('.uws-model-origin')],retry=[...host.querySelectorAll('[data-model-retry]')],contextual=[...host.querySelectorAll('[data-contextual-group]')];const provenance=[...host.children].filter(el=>!el.matches('.sfl-related')&&el.querySelector('summary')?.textContent==='Exact numerator, denominator and model source');
     host.replaceChildren(...origins);for(const kind of formulaGroupOrder(groups.keys()))host.append(groups.get(kind));
     if(groups.size>1){
       const controls=node('div');controls.className='uws-formula-filter';
@@ -97,7 +111,7 @@ export async function mountSequenceWorkspace({root,entries,workbench,transfers,s
       const filter=()=>{formulaType=select.value;let visible=0;for(const [kind,section] of groups){section.hidden=formulaType!=='all'&&kind!==formulaType;if(!section.hidden)visible+=section.querySelectorAll('[data-stored-formula],[data-derived-formula],[data-related-expression]').length;}status.textContent='Showing '+visible+' of '+forms.length+' representations.';};
       select.onchange=filter;host.prepend(controls);filter();
     }
-    for(const el of [...provenance,...retry])host.append(el);
+    for(const el of [...provenance,...retry,...contextual])host.append(el);
   }
   function setTools(enabled){state.toolsEnabled=enabled;host.dataset.toolsEnabled=String(enabled);host.querySelector('.uws-record-actions').open=enabled;$('uws-record-detail').open=enabled;$('uws-tools-toggle').checked=enabled;for(const el of host.querySelectorAll('[data-uws-action=compare],[data-uws-action=identify],.uws-working-set,#uws-save-notebook'))el.hidden=!enabled;$('uws-authored-open').hidden=!enabled||!authoredContext();if(!enabled&&state.panel==='tools')show('find');}
   function tool(name,focus=true,activate=true){state.tool=name;$('uws-tool').value=name;for(const part of host.querySelectorAll('[data-uws-tool-panel]')){part.hidden=part.dataset.uwsToolPanel!==name;if(!part.hidden&&!['comparison','finite'].includes(name))revealDetails(part);}if(activate)show('tools',focus);}
@@ -111,7 +125,7 @@ export async function mountSequenceWorkspace({root,entries,workbench,transfers,s
   function apply(){authored?.restore(state.authored);if(state.reading)readingOptions.restore(state.reading);$('sn-query').value=state.networkQuery;$('sn-filter').value=state.networkKind;if(state.panel==='connections'&&['modular','modular-any'].includes(state.grammar))state.panel='congruences';if(state.panel==='congruences'&&!['modular','modular-any'].includes(state.grammar))state.grammar='modular';setTools(state.toolsEnabled);searchMode(state.searchMode);$('sh-find-query').value=state.sequenceQuery;$('sh-find-scope').value=state.collection;$('sl-query').value=state.sequenceQuery;formulaLibrary.restore(state.formulaQuery);$('uws-target-filter').value=state.targetFilter;$('uws-start').value=String(state.start);$('uws-count').value=String(state.count);$('uws-grammar').value=state.grammar;$('uws-modulus').value=String(state.modulus);if(state.source)$('sh-source').value=state.source.id;if(state.target)$('sh-target').value=state.target.id;updateScope();tool(state.tool,false,false);show(state.panel);}
   async function choose(value,move=true,context={}){
     if(context.signal?.aborted||context.isCurrent?.()===false)return false;
-    lookupIntent=null;reading.clear();
+    lookupIntent=null;reading.clear();selectedContextual=[];
     formulaType='all';$('uws-selection').hidden=false;const ticket=++selectionTicket;windowWorker.cancel();authoredWindowWorker.cancel();state.selected=descriptor(value);currentWindow=null;selected=null;selectedEntry=null;selectedModel=null;$('uws-selected-values').replaceChildren();$('uws-selected-detail').replaceChildren();$('uws-selected-formulas').replaceChildren();$('uws-formula-context').textContent='Formulas for '+state.selected.id+'.';$('uws-window-form').hidden=true;updateActions();
     $('uws-selected-label').textContent='Loading selected record…';setStatus('');
     const cancelled=()=>{if(ticket===selectionTicket){selectionTicket++;windowWorker.cancel();authoredWindowWorker.cancel();currentWindow=null;selected=null;selectedModel=null;selectedEntry=null;$('uws-selected-values').replaceChildren();$('uws-selected-label').textContent='Selection loading cancelled';updateActions();}};
@@ -123,6 +137,13 @@ export async function mountSequenceWorkspace({root,entries,workbench,transfers,s
         if(replacement)state.selected=descriptor(replacement);
         else{
           selected={id,collection:'archive',record_id:state.selected.record_id,title:id};
+          const leads=await appendSourceLeads(selected,ticket,true);if(ticket!==selectionTicket)return;
+          if(leads.length){
+            selectedEntry={id,title:id,...sourceWindow(leads[0]),contextual_source:true};
+            $('uws-selected-label').textContent=id;$('uws-selected-note').textContent='Checked source leads · finite source agreement; sequence identity CONDITIONAL.';
+            $('uws-window-form').hidden=false;await renderWindow(ticket);if(ticket!==selectionTicket)return;
+            enhanceMath($('uws-selected-formulas'));await reading.render(selected,currentWindow,()=>ticket===selectionTicket);updateActions();if(move)show('formulas',true);return;
+          }
           $('uws-selected-label').textContent=id;$('uws-selected-note').textContent='No maintained formula record is available for this reference yet.';
           link('OEIS reference for '+id,'https://oeis.org/'+id,$('uws-selected-formulas'));
           node('p','This reference has no maintained formula in the current library. Original source files remain in the research archive.',$('uws-selected-formulas'));
@@ -146,6 +167,7 @@ export async function mountSequenceWorkspace({root,entries,workbench,transfers,s
       if(!selectedEntry&&!selectedModel)node('p',record.text.length>1800?record.text.slice(0,1800)+'…':record.text,detail);
       $('uws-window-form').hidden=!selectedEntry?.terms?.length&&!selectedModel;
       await appendAssociatedModel(record,ticket);if(ticket!==selectionTicket)return;
+      await appendSourceLeads(record,ticket);if(ticket!==selectionTicket)return;
       groupFormulas();await renderWindow(ticket);if(ticket!==selectionTicket)return;updateActions();enhanceMath($('uws-selected-formulas'));if(!$('uws-selected-formulas').hasChildNodes())node('p','No formula is stored for this selected record. Open its complete record and sources for context.',$('uws-selected-formulas'));await reading.render(record,currentWindow,()=>ticket===selectionTicket);if(move&&ticket===selectionTicket)show('formulas',true);
     }catch(error){if(ticket===selectionTicket){selected=null;selectedEntry=null;selectedModel=null;currentWindow=null;updateActions();$('uws-selected-label').textContent='Selection unavailable';setStatus(error.message);}return false;}finally{context.signal?.removeEventListener('abort',cancelled);}
   }
@@ -240,7 +262,7 @@ export async function mountSequenceWorkspace({root,entries,workbench,transfers,s
     }catch(error){if(ticket===browseTicket)$('uws-browse-status').textContent=error.message;}
   }
   async function showTargets(known){const ticket=browseTicket,metadata=known|| (await discoveryData()).rational;if(ticket!==browseTicket)return;for(const id of currentTargets.slice(shown,shown+50)){const row=node('div',undefined,$('uws-target-results'));row.className='uws-target-row';row.dataset.targetId=label(id);node('span',metadata.get(id)?.title||label(id),row);const button=node('button','Use target',row);button.type='button';button.onclick=()=>useRole('target',rationalDescriptor(label(id)));}shown=Math.min(shown+50,currentTargets.length);$('uws-target-more').hidden=shown>=currentTargets.length;$('uws-target-more').textContent='Show 50 more ('+shown+' of '+currentTargets.length+')';}
-  function action(name){if(name==='inspect'){show('find',true);return;}if(!state.selected)return setStatus('Select a result first.');if(name==='keep'){const kept=state.records.findIndex(r=>r.record_id===state.selected.record_id);if(kept>=0){state.records[kept]={...state.selected};renderWorkingSet();}else{if(state.records.length>=12)return setStatus('The working set holds 12 records. Remove a record before adding another.');state.records.push({...state.selected});renderWorkingSet();}setStatus('Record kept in this working set. Selection links, JSON and notebooks include it.');return;}if(name==='permalink'){copyRecordLink().catch(e=>setStatus(e.message));return;}if(name==='record'){save({schema:1,record_id:state.selected.record_id,collection:state.selected.collection,selected_line:state.selected.line??null,record:selectedEntry||selectedModel||selected,models_sha256:selectedModel?meta.models_sha256:null,source_identity:selectedModel||['archive','coverage'].includes(state.selected.collection)?'CONDITIONAL':null,window:currentWindow},'SUI-01-'+state.selected.id+'-record.json');return;}if(name==='sources'){show('evidence',true);return;}if(name==='source'||name==='target'){useRole(name);return;}if(name==='compare'){try{if(!currentWindow?.integer)throw Error('Plotting this selection needs an available exact integer window. Its rational values remain in the inspector.');
+  function action(name){if(name==='inspect'){show('find',true);return;}if(!state.selected)return setStatus('Select a result first.');if(name==='keep'){const kept=state.records.findIndex(r=>r.record_id===state.selected.record_id);if(kept>=0){state.records[kept]={...state.selected};renderWorkingSet();}else{if(state.records.length>=12)return setStatus('The working set holds 12 records. Remove a record before adding another.');state.records.push({...state.selected});renderWorkingSet();}setStatus('Record kept in this working set. Selection links, JSON and notebooks include it.');return;}if(name==='permalink'){copyRecordLink().catch(e=>setStatus(e.message));return;}if(name==='record'){save({schema:1,record_id:state.selected.record_id,collection:state.selected.collection,selected_line:state.selected.line??null,record:selectedEntry||selectedModel||selected,contextual_source_leads:selectedContextual,models_sha256:selectedModel?meta.models_sha256:null,source_identity:selectedModel||['archive','coverage'].includes(state.selected.collection)?'CONDITIONAL':null,window:currentWindow},'SUI-01-'+state.selected.id+'-record.json');return;}if(name==='sources'){show('evidence',true);return;}if(name==='source'||name==='target'){useRole(name);return;}if(name==='compare'){try{if(!currentWindow?.integer)throw Error('Plotting this selection needs an available exact integer window. Its rational values remain in the inspector.');
 const hash=selectedModel?meta.models_sha256:state.selected.record_sha256,title=((selectedModel?'Model ':authoredPreset(selectedEntry)?'Authored ':'Stored ')+state.selected.id+' · selected exact window').slice(0,120);
 const accepted=hash?workbench.addWindow(currentWindow.terms,title,currentWindow.offset,{...state.selected,input_sha256:hash,scope:currentWindow.scope}):workbench.addCustom(currentWindow.terms,title,currentWindow.offset);
 tool('comparison');setStatus(accepted?'The selected window was added with its exact indices and available source citation.':'The comparison already contains this window or has four series. Remove a series before adding another.');}catch(error){setStatus(error.message);}}if(name==='identify'){try{if(!currentWindow?.integer||currentWindow.terms.length<6)throw Error('Identification needs 6–64 exact integer terms. Increase the inspected window first.');if(!tools.identification)throw Error('Identification is still loading. Retry shortly.');tools.identification.restore({text:currentWindow.terms.join(','),scope:'local',both:false});tool('identify');setStatus('Exact terms are loaded. Run identification to compare finite patterns.');}catch(error){setStatus(error.message);}}}
