@@ -68,7 +68,7 @@ async function nativeJSON(page,link,name,metadata){
     assert.equal(await card.evaluate(element=>element.tagName),'DETAILS');
     assert.equal(await card.evaluate(element=>element.open),true);
     assert.equal(await page.locator('[data-uws-panel=connections]').isVisible(),true);
-    assert.equal(await page.locator('[data-uws-panel]:visible').count(),1);
+    assert.deepEqual(await page.locator('[data-uws-panel]:visible').evaluateAll(nodes=>nodes.map(n=>n.dataset.uwsPanel)),['find','formulas','connections','congruences']);assert.equal(await page.locator('[data-uws-panel=tools]').isVisible(),false);
     assert.equal(await card.locator('.srb-context').count(),2);
     assert.equal(await card.locator('.srb-cost-details[open]').count(),0);
     checks.push('deep link reveals Connections and opens the native benchmark disclosure after full bootstrap readiness');
@@ -187,6 +187,7 @@ async function nativeJSON(page,link,name,metadata){
 
     const plainContext=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:1000}}),plain=await plainContext.newPage();observe(plain);
     await plain.goto(new URL('sequence-library.html',base).href);
+    await plain.locator('#uws-calculate-connection>summary').focus();await plain.keyboard.press('Enter');assert.equal(await plain.locator('#uws-calculate-connection').evaluate(e=>e.open),true);
     const nativeCard=plain.locator('#srb01-benchmark');assert.equal(await nativeCard.evaluate(element=>element.open),false);
     await nativeCard.locator(':scope>summary').focus();await plain.keyboard.press('Enter');assert.equal(await nativeCard.evaluate(element=>element.open),true);
     assert.equal(await nativeCard.locator('.srb-context').count(),2);
