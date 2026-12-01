@@ -5,6 +5,15 @@ function glossaryWords(value) {
   return value.normalize("NFKC").toLocaleLowerCase("en").replace(/[-\u2010-\u2015\u2212]/g, " ").replace(/\s+/g, " ").trim();
 }
 
+function glossaryRank(entry, phrase, words) {
+  if (!phrase) return 0;
+  if (entry.term === phrase) return 0;
+  if (entry.aliases.includes(phrase)) return 1;
+  if (entry.term.startsWith(phrase)) return 2;
+  if ([entry.term, ...entry.aliases].some(name => words.every(word => name.includes(word)))) return 3;
+  return entry.text.includes(phrase) ? 4 : 5;
+}
+
 const glossary = document.querySelector("#glossary-lookup");
 if (glossary) {
   const form = document.querySelector("#glossary-form");
@@ -14,38 +23,80 @@ if (glossary) {
   const matches = document.querySelector("#glossary-matches");
   const title = document.querySelector("#glossary-results-title");
   const list = document.querySelector("#glossary-results");
+  const pager = document.querySelector("#glossary-result-pages");
+  const previous = document.querySelector("#glossary-result-previous");
+  const next = document.querySelector("#glossary-result-next");
+  const pageLabel = document.querySelector("#glossary-result-page");
+  const pageSize = 10;
   const entries = Array.from(list.children, node => ({node,
     term: glossaryWords(node.dataset.term), text: glossaryWords(node.dataset.search),
     aliases: (node.dataset.aliases || '').split('\n').filter(Boolean).map(glossaryWords),
     subject: node.dataset.subject}));
   let announcement;
+  let results = [], page = 1;
 
-  function lookup(announce = true) {
+  function renderResults(announce) {
     clearTimeout(announcement);
-    const text = glossaryWords(query.value.trim());
-    const words = text.split(/\s+/).filter(Boolean);
-    const active = !!(text || subject.value);
-    const ranked = entries.map(entry => ({...entry,
-      visible: active && (!subject.value || entry.subject === subject.value) && words.every(word => entry.text.includes(word)),
-      rank: entry.term === text ? 0 : entry.aliases.includes(text) ? 1 : entry.term.startsWith(text) ? 2 : 3}));
-    ranked.sort((a, b) => a.rank - b.rank); // Preserve alphabetical order within each rank.
-    let count = 0;
-    for (const entry of ranked) {
-      entry.node.hidden = !entry.visible;
-      if (entry.visible) { count++; list.append(entry.node); }
+    const count = results.length;
+    const lastPage = Math.max(1, Math.ceil(count / pageSize));
+    page = Math.max(1, Math.min(page, lastPage));
+    const start = (page - 1) * pageSize;
+    const items = results.slice(start, start + pageSize);
+    for (const {node} of entries) node.hidden = true;
+    for (const {node} of items) {
+      node.hidden = false;
+      list.append(node);
     }
     matches.hidden = count === 0;
-    const message = !active ? "Search all " + entries.length + " terms, or browse below." : count
+    pager.hidden = lastPage === 1;
+    previous.disabled = page === 1;
+    next.disabled = page === lastPage;
+    pageLabel.textContent = "Page " + page + " of " + lastPage;
+    const active = glossaryWords(query.value) || subject.value;
+    let message = !active ? "Search all " + entries.length + " terms, or browse below." : count
       ? count + (count === 1 ? " matching term." : " matching terms.")
       : "No matching terms. Try fewer words or choose All subjects.";
+    if (lastPage > 1) message += " Showing " + (start + 1) + "–" + (start + items.length) + ".";
     if (announce) announcement = setTimeout(() => { status.textContent = message; }, 180);
     else status.textContent = message;
+  }
+
+  function updateAddress(push = false, showResults = false) {
     const url = new URL(location.href);
-    for (const [key, value] of [["q", query.value.trim()], ["subject", subject.value]]) {
+    for (const [key, value] of [["q", query.value.trim()], ["subject", subject.value], ["lookup_page", page > 1 ? page : ""]]) {
       if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
     }
-    history.replaceState(null, "", url);
-    return count;
+    if (showResults) url.hash = title.id;
+    else if (!results.length && url.hash === "#" + title.id) url.hash = glossary.id;
+    if (url.href === location.href) return;
+    if (push) history.pushState(history.state, "", url);
+    else history.replaceState(history.state, "", url);
+  }
+
+  function lookup(announce = true, requestedPage = 1) {
+    const phrase = glossaryWords(query.value);
+    const words = phrase.split(/\s+/).filter(Boolean);
+    results = phrase || subject.value ? entries
+      .filter(entry => (!subject.value || entry.subject === subject.value) && words.every(word => entry.text.includes(word)))
+      .map(entry => ({node: entry.node, rank: glossaryRank(entry, phrase, words)}))
+      .sort((a, b) => a.rank - b.rank) : []; // Ties preserve alphabetical order.
+    page = requestedPage;
+    renderResults(announce);
+    updateAddress();
+    return results.length;
+  }
+  function focusResults() {
+    title.focus({preventScroll: true});
+    status.scrollIntoView();
+  }
+  function changePage(direction) {
+    const target = page + direction;
+    if (target < 1 || target > Math.ceil(results.length / pageSize)) return;
+    updateAddress(false, true);
+    page = target;
+    renderResults(false);
+    updateAddress(true, true);
+    focusResults();
   }
 
   function restoreLookup() {
@@ -53,14 +104,25 @@ if (glossary) {
     query.value = params.get("q") || "";
     const selected = params.get("subject") || "";
     subject.value = Array.from(subject.options).some(option => option.value === selected) ? selected : "";
-    lookup(false);
+    const requested = params.get("lookup_page");
+    lookup(false, /^\d+$/.test(requested || "") && Number.isSafeInteger(Number(requested)) ? Number(requested) : 1);
   }
   window.addEventListener("popstate", restoreLookup);
   query.addEventListener("input", () => lookup());
   subject.addEventListener("change", () => lookup(false));
   form.addEventListener("submit", event => {
     event.preventDefault();
-    if (lookup(false)) { title.focus({preventScroll: true}); title.scrollIntoView(); }
+    if (lookup(false)) {
+      updateAddress(false, true);
+      focusResults();
+    }
+  });
+  previous.addEventListener("click", () => changePage(-1));
+  next.addEventListener("click", () => changePage(1));
+  // Keep the query and page as the Back destination when a reader opens a term.
+  list.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (event.target.closest("h4 a")) updateAddress(false, true);
   });
   form.addEventListener("reset", event => {
     event.preventDefault();
