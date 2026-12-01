@@ -26,8 +26,8 @@ def glossary_lookup(config):
     terms = sorted(config['glossary'], key=lambda t: t['term'].casefold())
     body = ('<section id="glossary-lookup" class="glossary-lookup" aria-labelledby="glossary-lookup-title">'
             '<h2 id="glossary-lookup-title">Find a glossary term</h2>'
-            '<p id="glossary-help">Search for a name, abbreviation, or words in a definition or example. Try “nullspace”, “projection”, or “CRT”. Matches link to the full entry, '
-            'with fuller explanations, examples, and related terms. Select a term name to read its complete entry. You can also browse the subjects and alphabetical index below.</p>'
+            '<p id="glossary-help">Search by name, abbreviation, or words from an explanation or example. '
+            'Try “nullspace”, “projection”, or “CRT”. Open a term to read its full entry.</p>'
             '<noscript><p>Quick lookup needs JavaScript. Use the subject links and alphabetical index below, or your browser’s Find command.</p></noscript>'
             '<form id="glossary-form" role="search" aria-label="Glossary" aria-describedby="glossary-help" hidden>'
             '<label for="glossary-query">Term, abbreviation, or words to find</label>'
@@ -49,18 +49,24 @@ def glossary_lookup(config):
                  'data-term="'+e(term['term'], quote=True)+'" data-search="'+e(search, quote=True)+'">'
                  '<h4><a href="#'+e(term['id'], quote=True)+'">'+e(term['term'])+'</a></h4>'
                  '<p class="glossary-subject">'+e(subject)+'</p><p>'+e(term['definition'])+'</p>')
-        if term.get('explanation'):
-            body += '<p>'+e(term['explanation'][0])+'</p>'
         if aliases:
             body += '<p class="glossary-aliases"><strong>Also called:</strong> '+e(', '.join(aliases))+'.</p>'
+        preview = ''
+        if term.get('explanation'):
+            preview += '<p>'+e(term['explanation'][0])+'</p>'
         if term.get('quick_example'):
-            body += '<p class="glossary-example"><strong>Quick example:</strong> '+e(term['quick_example'])+'</p>'
+            preview += '<p class="glossary-example"><strong>Quick example:</strong> '+e(term['quick_example'])+'</p>'
         if term.get('example_text'):
-            body += '<p class="glossary-example"><strong>In the worked example:</strong> '+e(term['example_text'])+'</p>'
+            preview += '<p class="glossary-example"><strong>In the worked example:</strong> '+e(term['example_text'])+'</p>'
         if term.get('note'):
-            body += '<p><strong>Keep in mind:</strong> '+e(term['note'])+'</p>'
+            preview += '<p><strong>Keep in mind:</strong> '+e(term['note'])+'</p>'
+        if preview:
+            body += '<details class="glossary-result-preview"><summary>More from this entry</summary>'+preview+'</details>'
         body += '</li>'
-    return body+'</ul></div></section>'
+    return (body+'</ul><nav id="glossary-result-pages" aria-label="Glossary result pages" hidden>'
+            '<button type="button" id="glossary-result-previous">Previous page</button>'
+            '<span id="glossary-result-page"></span>'
+            '<button type="button" id="glossary-result-next">Next page</button></nav></div></section>')
 
 
 def glossary_search_text(term):
