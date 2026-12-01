@@ -48,7 +48,8 @@ def formula_blocks(lines):
         operator=re.search(r'^\s*[+*/^\-]',body) and not ATTRIBUTION.search(body)
         continued=adjacent and not current['stop'] and (explicit>0 or not starts and (
             current['stack'] or re.search(r'[=+*/^,\\]\s*$',previous['body']) or re.search(r'^\s{2,}\S',body)
-            or re.search(r'^\s*(?:From\s+_[^_]+_.*:|For\s+[^:]+:|where\s+[^:]+:)\s*$',previous['body'],re.I)
+            or re.search(r'^\s*From\s+_[^_]+_.*:\s*$',previous['body'],re.I)
+            or CONDITION.search(previous['body']) and (not current['math'] or previous['body'].rstrip().endswith(':'))
             or re.search(r'^\s*-\s+_[^_]+_,\s+[A-Z][a-z]{2}\s+\d{1,2}\s+\d{4}',body)
             or operator and current['math'] and not re.search(r'[.;]\s*$',previous['body'])
             or tail_condition and current['math']
