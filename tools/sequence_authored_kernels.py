@@ -177,6 +177,10 @@ def authored_kernel_catalogue():
                     status='Exact authored construction · historical novelty unassessed',
                     explanation='The finite sum, coefficient extraction and generating function describe this same fixed construction for every n>=0. The stored 24-term window is finite implementation evidence. No OEIS identity or distinctness claim is inferred.')
         item['tags'] += ['algebraic kernels', 'weighted blocks', 'authored constructions']
+        from sequence_authored_residues import additional_forms, declared_relations
+        item['formulas'].extend(additional_forms(number))
+        relations=[r for r in declared_relations() if r['target_id']==item['id']]
+        if relations:item['library_relations']=relations
         result.append(item)
     assert len(result) == 25
     return result

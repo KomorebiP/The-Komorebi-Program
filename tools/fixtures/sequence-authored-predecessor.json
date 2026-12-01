@@ -1,0 +1,107 @@
+{
+  "record_id": "SFA-02:predecessor-record-pins",
+  "revision": "edee391afbe618d1b4d542252a7b8730bae78d8a",
+  "snapshot_sha256": "eb07df4dc14db7b611bc87548363e974468f0db37448eaa64cf8c508ee847c31",
+  "records": [
+    {
+      "id": "KFOR-AK-03",
+      "sha256": "07abdae3871c9e8b0fb5bcdc86eb67b9728dbc1ba40651adfe58c5367ec2dd41"
+    },
+    {
+      "id": "KFOR-AK-04",
+      "sha256": "2f32473e24ff4c57f171bdc9a7b97839fb784fd30dab1bb1b6fbe2a15229bb0d"
+    },
+    {
+      "id": "KFOR-AK-05",
+      "sha256": "7091d821c8993f56353d78615d8c4fde8a804026227e87266fa93656fa4154f6"
+    },
+    {
+      "id": "KFOR-AK-06",
+      "sha256": "d38e8c5d09fff42f5eaa2999d7c8b68e7ec4827f9fa417e74a4b9ab52a88ac2d"
+    },
+    {
+      "id": "KFOR-AK-12",
+      "sha256": "bcaa680bc6903b777946d0364a0b0c5343fbaf4b566001b88120c5a0c6b353e0"
+    },
+    {
+      "id": "KFOR-AK-13",
+      "sha256": "3f0b89108294365555c8845e97fde5fa3695e67d0d864e244718863c8c040183"
+    },
+    {
+      "id": "KFOR-AK-14",
+      "sha256": "9eb7b1db554263896f4ee11843463c61f19fba3e54087f89ec5548f55a9622c4"
+    },
+    {
+      "id": "KFOR-AK-15",
+      "sha256": "98a34091f21ed8ca796a7386be40fe8cdef67b8ca51141f89286b33d7adc7419"
+    },
+    {
+      "id": "KFOR-AK-16",
+      "sha256": "be7ed025a12bfa2d6caad8099c007be698c267ae9ac2d30551eb82d9b08258bd"
+    },
+    {
+      "id": "KFOR-AK-17",
+      "sha256": "ca2bbcaaabb11a4b889b19871100025af8e717a43be719389e15d57b034f8b81"
+    },
+    {
+      "id": "KFOR-AK-18",
+      "sha256": "2570d8f3b1e46a02f97537aa0df06178b477fa743d14028e02ded2ffd08fe991"
+    },
+    {
+      "id": "KFOR-AK-19",
+      "sha256": "1d4d1d84f6e61c94b1d1e1b045ac13b5aee487c79e1cfa34b01cec898d031619"
+    },
+    {
+      "id": "KFOR-AK-20",
+      "sha256": "7aa98b60193254cb8134b458158f82f0e5f259c480434b5b6e913ef6cb02208c"
+    },
+    {
+      "id": "KFOR-AK-21",
+      "sha256": "07db76c3266b4048c4671da43255dcf7418d293a1095e44e2d01e50bfbdbe3f5"
+    },
+    {
+      "id": "KFOR-AK-22",
+      "sha256": "f66602cbde8f3120f2572cd16148ae06c1b6e6e78a006aae5a3db6ea0eee153c"
+    },
+    {
+      "id": "KFOR-AK-23",
+      "sha256": "e2ae02f1bcb76167247eeac4a3221a2d5fb12754898c5f46807a01f77f6ae1ac"
+    },
+    {
+      "id": "KFOR-AK-24",
+      "sha256": "3556e9f4fb29c66b5f2afe8a66c64728d4a812b8d4b7a9aa81841a30b1a0d971"
+    },
+    {
+      "id": "KFOR-AK-25",
+      "sha256": "7be05f94fe115b1bddff10367e20d98500ab53dc83f80271699b6342c0880f92"
+    },
+    {
+      "id": "KFOR-AK-26",
+      "sha256": "d2a842efa017b2cbdc3530dfe8cfad44bb5095142c2cce46860bc67651655bcf"
+    },
+    {
+      "id": "KFOR-AK-27",
+      "sha256": "30ab51382360f6a047b26007f80d04aa9785797fd700ff26cbfb80d11012b041"
+    },
+    {
+      "id": "KFOR-AK-28",
+      "sha256": "15b0ff72bf065afc98a29aea011c8c69f63fe3555359cf81675b71fa0c0f227a"
+    },
+    {
+      "id": "KFOR-AK-29",
+      "sha256": "21d9c5c8a9c2957913601c79ed0ef651a4be669f81f18921348ad32b40bcb181"
+    },
+    {
+      "id": "KFOR-AK-30",
+      "sha256": "6c019000d5b0e1bb777818f56b25ee8bcd1c2c8ba9ab0c109497afba4b3412cd"
+    },
+    {
+      "id": "KFOR-AK-31",
+      "sha256": "a759b431743434509d524bbbc205c9f784821872c0d1e0ee4d5d8339ff223b1d"
+    },
+    {
+      "id": "KFOR-AK-32",
+      "sha256": "af008d451c8a79c8057ad4fe07db4af5a993d232921ec739dde83679cc190f66"
+    }
+  ]
+}

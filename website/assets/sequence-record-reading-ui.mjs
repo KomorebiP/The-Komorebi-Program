@@ -5,7 +5,7 @@ import {formatNetworkMath} from './sequence-network-format.mjs';
 const node=(tag,text,parent)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;parent?.append(el);return el;};
 const kinds={riordan:'Generating-function transform',gauge:'Termwise relation',hyperedge:'Formula identity',quadratic:'Quadratic-channel relation'};
 const grades={conditional_exact_ogf_identity:'Formal identity conditional on the recorded generating functions.',all_index_formula_identity:'Algebraic identity of extracted formula expressions.',all_index_formula_identity_on_tail:'Algebraic identity on the stated nonsingular tail.',exact_quadratic_algebra:'Exact algebra for the stated quadratic-channel definitions.'};
-export function mountRecordReading(root,{library,network,select,openRelations}){
+export function mountRecordReading(root,{library,network,select,selectLibrary,openRelations}){
  const $=id=>root.querySelector('#'+id);let request=0;
  function windowText(window){$('uws-reading-terms').textContent=window?'Exact values from index '+window.offset+': '+window.terms.slice(0,12).join(', ')+(window.terms.length>12?' …':''):'Exact values are available in the record or its source when no stored window is supplied.';}
  return {clear(){request++;$('uws-sequence-reader').hidden=true;$('uws-reader-relations-list').replaceChildren();$('uws-reader-summary').textContent='';root.dataset.recordReaderReady='false';},window:windowText,async render(record,window,isCurrent=()=>true){
@@ -14,8 +14,20 @@ export function mountRecordReading(root,{library,network,select,openRelations}){
   let data,error;try{data=await network();}catch(e){error=e;}
   if(ticket!==request||!isCurrent())return;
   const profile=recordRelations(record,rows,data),available=root.querySelectorAll('#uws-selected-formulas :is([data-stored-formula],[data-derived-formula],[data-related-expression])').length,names=new Map((data?.records||[]).map(r=>[r.id,r.name]));
-  $('uws-reader-summary').textContent=available+' displayed representations · '+(error?'relationship index unavailable':profile.edges.length+' recorded relationships')+'.';
+  $('uws-reader-summary').textContent=available+' displayed representations · '+(error?profile.declared.length+' library relationships; relationship index unavailable':(profile.edges.length+profile.declared.length)+' recorded relationships')+'.';
   out.replaceChildren();let shown=0;
+  for(const relation of profile.declared){
+    const article=node('article',undefined,out);article.className='uws-relation';article.dataset.libraryRelation=relation.key;
+    node('h4',relation.title,article);const route=node('p',undefined,article);
+    for(const [i,item] of [relation.source_record,relation.target_record].entries()){
+      if(i)node('span',' → ',route);const a=node('a',item.title,route);a.href=item.url;a.title=item.id;
+      if(selectLibrary)a.onclick=event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();if(isCurrent())selectLibrary(item);};
+    }
+    article.append(mathLine(relation.expression,relation.latex,'uws-relation-expression'));
+    node('p','Exact identity of the linked library definitions; a is the source and b the target.',article);
+    const details=node('details',undefined,article);node('summary','Index map, assumptions and proof',details);node('p',relation.domain+' '+relation.note,details);node('p','Source index: '+relation.index_map.source+'; target index: '+relation.index_map.target+'.',details);
+    const proof=node('a','Proof and construction source',details);proof.href=relation.proof_url;
+  }
   function next(){
    for(const edge of profile.edges.slice(shown,shown+6)){
     const article=node('article');out.insertBefore(article,more);article.className='uws-relation';article.dataset.recordedRelation=edge.key;
@@ -33,7 +45,7 @@ export function mountRecordReading(root,{library,network,select,openRelations}){
   }
   const more=node('button','',out);more.type='button';more.onclick=next;
   if(error){node('p','The relationship index could not load. Retry to read the recorded connections.',out);const retry=node('button','Retry relationships',out);retry.type='button';retry.onclick=()=>this.render(record,window,isCurrent);}
-  else if(!profile.edges.length)node('p','No direct relationship is recorded for this selection in the curated network. Its formulas and source records above remain available; the model-connection explorer covers additional constructions.',out);
+  else if(!profile.edges.length&&!profile.declared.length)node('p','No direct relationship is recorded for this selection in the curated network. Its formulas and source records above remain available; the model-connection explorer covers additional constructions.',out);
   next();out.append(more);
   if(profile.labels.length){const b=node('button','Explore further connections for '+profile.labels[0],out);b.type='button';b.onclick=()=>{if(isCurrent())openRelations(profile.labels[0]);};}
   root.dataset.recordReaderReady='true';

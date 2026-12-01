@@ -14,7 +14,7 @@ def render_access():
     """Return a no-JavaScript access section, capped at 8 KiB of UTF-8 HTML."""
     rows = [
         ('Interactive catalogue',
-         '2,358 records with 7,201 formula representations. Stored prefixes and representations are separate units.',
+         '2,358 records with 7,240 formula representations. Stored prefixes and representations are separate units.',
          _link('Static record index', 'sequence-library/index.html') + ' · ' +
          _link('Index CSV', 'assets/sequence-library-index.csv', True) + ' · ' +
          _link('Representations JSON', 'assets/sequence-formulas.json', True)),
