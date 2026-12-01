@@ -97,7 +97,7 @@ jobs:
           node --test tools/test_sequence_workspace_core.mjs tools/test_sequence_modular_transfer_core.mjs tools/test_sequence_four_lane_core.mjs
           node --test tools/test_sequence_formula_blocks.mjs tools/test_sequence_formula_integration.mjs
           node --test tools/test_sequence_workspace_routes.mjs
-          node --test tools/test_sequence_record_reading.mjs
+          node --test tools/test_sequence_record_reading.mjs tools/test_sequence_streamlined.mjs
           python -B -m unittest discover -s tools -p test_sequence_workspace_routes.py -v
           python -B tools/audit_sequence_formula_blocks.py --output .sequence-checks/reports/formula-blocks-census.json
           python -B -m unittest discover -s tools -p test_sequence_formula_ingestion.py -v
