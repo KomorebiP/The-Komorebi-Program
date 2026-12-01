@@ -132,7 +132,7 @@ export async function mountSequenceWorkspace({root,entries,workbench,transfers,s
       if(!selectedEntry&&!selectedModel)node('p',record.text.length>1800?record.text.slice(0,1800)+'…':record.text,detail);
       $('uws-window-form').hidden=!selectedEntry?.terms?.length&&!selectedModel;
       await appendAssociatedModel(record,ticket);if(ticket!==selectionTicket)return;
-      groupFormulas();if(move)show('formulas',true);await renderWindow(ticket);if(ticket!==selectionTicket)return;updateActions();enhanceMath($('uws-selected-formulas'));if(!$('uws-selected-formulas').hasChildNodes())node('p','No formula is stored for this selected record. Open its complete record and sources for context.',$('uws-selected-formulas'));await reading.render(record,currentWindow,()=>ticket===selectionTicket);
+      groupFormulas();await renderWindow(ticket);if(ticket!==selectionTicket)return;updateActions();enhanceMath($('uws-selected-formulas'));if(!$('uws-selected-formulas').hasChildNodes())node('p','No formula is stored for this selected record. Open its complete record and sources for context.',$('uws-selected-formulas'));await reading.render(record,currentWindow,()=>ticket===selectionTicket);if(move&&ticket===selectionTicket)show('formulas',true);
     }catch(error){if(ticket===selectionTicket){selected=null;selectedEntry=null;selectedModel=null;currentWindow=null;updateActions();$('uws-selected-label').textContent='Selection unavailable';setStatus(error.message);}return false;}finally{context.signal?.removeEventListener('abort',cancelled);}
   }
   async function renderWindow(ticket=selectionTicket){
