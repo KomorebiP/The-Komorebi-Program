@@ -19,6 +19,13 @@ class Context(unittest.TestCase):
  def test_invalid_physical_order(self):
   for lines in [[dict(line=1,body='x'),dict(line=1,body='y')],[dict(line=-1,body='x')],[dict(line=True,body='x')]]:
    with self.assertRaises(ValueError):formula_blocks(lines)
+ def test_all_recognized_condition_headers_are_bound_before_normalization(self):
+  for word in ['For','where','with','if','when','provided','assuming','unless']:
+   for end in ['',':']:
+    raw=RAW.replace('%F A999990 a(n)',f'%F A999990 {word} n >= 5{end}\n%F A999990 a(n)')
+    with self.subTest(header=word+end),tempfile.TemporaryDirectory() as temp:
+     db=connect(Path(temp)/'test.sqlite');store_seq(db,parse_seq(raw),raw);report=normalize_oeis(db);db.close()
+     self.assertEqual(report['parsed_candidates'],0);self.assertEqual(report['contextual_blocks_retained'],1)
  def test_conditions_checked_before_sentence_or_citation_truncation(self):
   for text in ['a(n)=n^2. for n>=5','a(n)=n^2; with n>=5','For n>=5: a(n)=n^2.','Formula for n>=5: a(n)=n^2.','a(n)=n^2. - _Example_, Jan 01 2000 for n>=5','a(n)=n^2. a(0)=1.','a(n)=n^2. n>=5.','a(n)=n^2. Except n=0.']:
    with self.subTest(text=text):self.assertEqual(extract_simple_terms(text),[])
