@@ -17,8 +17,16 @@ from sequence_formula_catalogue import expanded_catalogue
 
 class ExactCalculatorHandoffTests(unittest.TestCase):
     def test_all_closed_form_parameter_presets_match_retained_integer_windows(self):
-        records=[row for row in expanded_catalogue()
-                 if row.get('closed_form_collection')]
+        closed=[row for row in expanded_catalogue()
+                if row.get('closed_form_collection')]
+        self.assertEqual(len(closed),66)
+        authored=[row for row in closed if row.get('authored_kernel_addition')]
+        self.assertEqual(len(authored),25)
+        for row in authored:
+            self.assertNotIn('calculator',row,row['id'])
+            self.assertEqual(len(row['formulas']),3)
+            self.assertEqual(len(row['terms']),24)
+        records=[row for row in closed if not row.get('authored_kernel_addition')]
         self.assertEqual(len(records),41)
         cases=[]
         for row in records:
