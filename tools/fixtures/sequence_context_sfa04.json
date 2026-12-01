@@ -290,5 +290,31 @@
       [],
       []
     ]
+  },
+  {
+    "id": "SFA-04:conditional-header",
+    "lines": [
+      {
+        "line": 1,
+        "body": "Assuming n >= 5:"
+      },
+      {
+        "line": 2,
+        "body": "a(n)=n^2."
+      }
+    ],
+    "groups": [
+      [
+        1,
+        2
+      ]
+    ],
+    "roles": [
+      "condition",
+      "expression"
+    ],
+    "diagnostics": [
+      []
+    ]
   }
 ]
