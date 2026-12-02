@@ -230,6 +230,8 @@ def expanded_catalogue():
     entries+=central_binomial_catalogue()
     from sequence_authored_kernels import authored_kernel_catalogue
     entries+=authored_kernel_catalogue()
+    from sequence_recurrence_channels import channel_catalogue
+    entries+=channel_catalogue()
     append_proved_representations(entries)
     assert len({x['id'] for x in entries})==len(entries)
     return entries
