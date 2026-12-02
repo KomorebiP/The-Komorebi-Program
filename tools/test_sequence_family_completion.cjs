@@ -9,7 +9,7 @@ const out=process.argv[3]||'sequence-family-completion';
 fs.mkdirSync(out,{recursive:true});
 const report={widths:[],errors:[],status:'running'};
 const url=relative=>new URL(relative,base).href;
-async function ready(page){await page.locator('[data-library-ready=true]').waitFor({timeout:60000});}
+async function ready(page){await page.locator('[data-library-ready=true]').waitFor({timeout:60000});if(await page.locator('#sl-search').count())await page.locator('#sl-search details').first().evaluate(e=>e.open=true);}
 async function math(page){
   for(let i=0;i<2;i++)await page.evaluate(async()=>{
     await window.MathJax?.startup?.promise;
@@ -246,7 +246,7 @@ async function explorerRefinements(page,width){
       assert.match(await page.locator('#sl-count').textContent(),/4 matching records/);
       assert.deepEqual((await page.locator('#sl-results>li').evaluateAll(items=>items.map(item=>item.dataset.resultId))).sort(),
         ['KOM043','KOM044','KOM045','KOM046']);
-      assert.equal(await page.inputValue('#sl-scope'),'records');
+      assert.equal(await page.inputValue('#sl-scope'),'all');
       await fits(page);
 
       for(const family of ['GF-RECIPROCAL','GF-THETA','GF-APPELL'])await factorialEquality(page,family);

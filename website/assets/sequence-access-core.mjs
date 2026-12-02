@@ -32,6 +32,7 @@ export function workspaceState(value={}){
   result.networkQuery=value.networkQuery??'';result.networkKind=value.networkKind??'all';
   if(typeof result.networkQuery!=='string'||result.networkQuery.length>200||!['all','hyperedge','gauge','riordan','quadratic'].includes(result.networkKind))throw Error('Choose supported formula network settings.');
   result.reading=value.reading==null?null:readingPreferences(value.reading);
+  if(value.searchSettings!=null){if(typeof value.searchSettings!=='object'||Array.isArray(value.searchSettings)||JSON.stringify(value.searchSettings).length>24000)throw Error('Invalid saved search settings.');result.searchSettings=structuredClone(value.searchSettings);}
   if(value.authored!=null)result.authored=authoredToolState(value.authored);
   if(value.formulaCalculator!=null)result.formulaCalculator=formulaCalculatorState(value.formulaCalculator);
   if(result.records.some(r=>!r)||new Set(result.records.map(r=>r.record_id)).size!==result.records.length)throw Error('Working-set records must have distinct typed identifiers.');
