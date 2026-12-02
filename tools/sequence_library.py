@@ -16,7 +16,7 @@ from sequence_generalized import catalogue as generalized_catalogue, build_pages
 
 
 def source_degree(entry,n):
-    if entry.get('linear_addition') or entry.get('recurrence_channel_addition'):return n
+    if entry.get('linear_addition') or entry.get('recurrence_channel_addition') or entry.get('prefix_sum_addition'):return n
     if entry.get('triangle'):
         row,_=cell_coordinates(entry,n);return row*entry['triangle']['degree_multiplier']
     if 'source_shift' in entry:return entry['N']*n+entry['source_shift']
@@ -73,6 +73,8 @@ def library_entries(atlas):
             entries.append(entry)
     from sequence_reciprocal_products import attach_products
     attach_products(entries)
+    from sequence_prefix_sums import attach_prefix_inverses
+    attach_prefix_inverses(entries)
     return entries
 
 
@@ -180,6 +182,7 @@ def build(site,atlas):
     site.write('assets/sequence-library-index.csv',out.getvalue())
     source_files=['tools/'+name+'.py' for name in ['sequence_formula_catalogue','sequence_library','sequence_archive','sequence_closed_forms','sequence_closed_forms_extended','sequence_polynomial_hankel','sequence_differential_hankel','sequence_math_reading','sequence_research_tables','sequence_linear_research','sequence_research_notes','sequence_generalized','sequence_archive_families','sequence_atlas','sequence_atlas_reference','sequence_atlas_reading','sequence_atlas_study','sequence_atlas_index']]+[REGISTRY_PATH,'manifests/sequence-generalized-sources.json','research/sequence-connections/IDENTITIES.md','research/sequence-connections/sources/komorebi-math-families.py','research/sequence-closed-forms/IDENTITIES.md','research/sequence-closed-forms/COLLECTION_II_ADDITIONS.md','research/sequence-closed-forms/POLYNOMIAL_HANKEL_STRUCTURE.md','research/sequence-closed-forms/FINITE_DIFFERENTIAL_HANKEL.md','tools/test_sequence_closed_forms.py','tools/test_sequence_closed_forms_extended.py','tools/test_sequence_polynomial_hankel.py','tools/test_sequence_differential_hankel.py','tools/test_sequence_differential_hankel_bridge.py','tools/test_sequence_differential_hankel_bridge.mjs','tools/test_sequence_math_reading.py','tools/test_sequence_closed_forms_core.mjs','website/assets/sequence-closed-forms-core.mjs','website/assets/sequence-differential-hankel.mjs','website/assets/sequence-closed-forms-worker.mjs']
     source_files+=['tools/update_sequence_library_oeis.py','manifests/sequence-library-oeis.json','research/oeis-snapshot/snapshot.json','research/sequence-archive/candidate_registry.json']
+    source_files+=['tools/sequence_prefix_sums.py', 'tools/check_sequence_prefix_sums.py', 'tools/sequence_prefix_sums_bridge.mjs', 'tools/test_sequence_prefix_sums.mjs', 'tools/test_sequence_prefix_sums_browser.cjs', 'tools/test_sequence_rational_reduction.mjs', 'website/assets/sequence-prefix-sums-core.mjs', 'website/assets/sequence-rational-reduction.mjs', 'website/assets/sequence-rational-reduction-ui.mjs', 'research/sequence-closed-forms/PREFIX_SUMS.md']
     source_files+=['tools/sequence_recurrence_channels.py','tools/check_sequence_recurrence_channels.py','tools/sequence_recurrence_channels_bridge.mjs','tools/test_sequence_recurrence_channels.mjs','tools/test_sequence_recurrence_channels_browser.cjs','website/assets/sequence-recurrence-channels-core.mjs','research/sequence-closed-forms/RECURRENCE_CHANNELS.md']
     source_files+=['tools/sequence_authored_kernels.py','tools/test_sequence_authored_kernels.py','research/sequence-closed-forms/AUTHORED_KERNEL_CATALOGUE.md']
     source_files+=['tools/sequence_reciprocal_products.py','tools/test_sequence_reciprocal_products.py','tools/fixtures/sequence-reciprocal-products-predecessor.json','research/sequence-closed-forms/RECIPROCAL_PRODUCTS.md']
@@ -311,7 +314,7 @@ def build(site,atlas):
     scripts.append('sequence-network-math.mjs')
     workspace_modules=['sequence-workspace-core.mjs','sequence-rational-core.mjs','sequence-modular-transfer-core.mjs','sequence-four-lane-core.mjs','sequence-connection-worker.mjs','sequence-workspace-ui.mjs']
     scripts+=workspace_modules
-    access_modules=['sequence-recurrence-channels-core.mjs','sequence-formula-calculator-core.mjs','sequence-formula-calculator-ui.mjs','sequence-formula-calculator-worker.mjs','sequence-formula-search.mjs','sequence-contextual-formulas.mjs','sequence-formula-library.mjs','sequence-formula-library-ui.mjs','sequence-reading-options.mjs','sequence-formula-blocks.mjs','sequence-access-core.mjs','sequence-access-ui.mjs','sequence-archive-text-core.mjs','sequence-archive-text-worker.mjs','sequence-archive-text-ui.mjs','sequence-archive-search-core.mjs','sequence-archive-inspector.mjs','sequence-union-query-core.mjs','sequence-union-certificate.mjs','sequence-union-query-worker.mjs']
+    access_modules=['sequence-prefix-sums-core.mjs','sequence-rational-reduction.mjs','sequence-rational-reduction-ui.mjs','sequence-recurrence-channels-core.mjs','sequence-formula-calculator-core.mjs','sequence-formula-calculator-ui.mjs','sequence-formula-calculator-worker.mjs','sequence-formula-search.mjs','sequence-contextual-formulas.mjs','sequence-formula-library.mjs','sequence-formula-library-ui.mjs','sequence-reading-options.mjs','sequence-formula-blocks.mjs','sequence-access-core.mjs','sequence-access-ui.mjs','sequence-archive-text-core.mjs','sequence-archive-text-worker.mjs','sequence-archive-text-ui.mjs','sequence-archive-search-core.mjs','sequence-archive-inspector.mjs','sequence-union-query-core.mjs','sequence-union-certificate.mjs','sequence-union-query-worker.mjs']
     access_modules+=['sequence-authored-core.mjs','sequence-authored-ui.mjs','sequence-authored-worker.mjs','sequence-record-reading.mjs','sequence-record-reading-ui.mjs','sequence-explicit-sums.mjs']
     scripts+=access_modules
     scripts+=['sequence-overlap-ui.mjs']

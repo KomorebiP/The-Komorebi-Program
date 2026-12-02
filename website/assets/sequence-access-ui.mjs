@@ -1,5 +1,7 @@
 import {mountFormulaLibrary} from './sequence-formula-library-ui.mjs';
 import {storedFormulas} from './sequence-formula-blocks.mjs';
+import {PREFIX_DEFAULT,PREFIX_FAMILY} from './sequence-prefix-sums-core.mjs';
+import {appendReductionDetails} from './sequence-rational-reduction-ui.mjs';
 import {modelReading} from './sequence-record-reading.mjs';
 import {associatedLabels} from './sequence-formula-library.mjs';
 import {mountRecordReading} from './sequence-record-reading-ui.mjs';
@@ -70,6 +72,7 @@ export async function mountSequenceWorkspace({root,entries,workbench,transfers,s
     const view=modelReading(model),formulas=$('uws-selected-formulas');if(associated)node('h3','Associated archived model · '+model.id,formulas);
     const origin=node('p','Archived rational model '+model.id+' · b(k) = a('+model.offset+'+k), k ≥ 0 · OEIS identification CONDITIONAL.',formulas);origin.className='uws-model-origin';
     for(const f of [...view.formulas,finiteSumReading(model)]){const article=node('article',undefined,formulas);article.dataset.derivedFormula=f.id;article.dataset.formulaKind=f.kind||formulaKind(f.title);article.dataset.modelId=model.id;node('h3',f.title,article);article.append(mathLine(f.expression,f.latex,'srd-model-formula'));const note=node('details',undefined,article);node('summary','Definition and index assumptions',note);node('p',f.note,note);}
+    appendReductionDetails(formulas,view.reduction);
     if(!view.explicit_polynomials)node('p','Long coefficient polynomials are denoted P(x) and Q(x). Their full exact coefficients are available in the complete model record.',formulas);
     const coefficients=node('details',undefined,formulas);node('summary','Exact numerator, denominator and model source',coefficients);node('pre','P(x) = '+polynomial(model.p,model.p.length)+'\nQ(x) = '+polynomial(model.q,model.q.length),coefficients);link('Static model record and provenance','sequence-models/'+String(Math.floor(number(model.id)/10000)).padStart(2,'0')+'.html#'+model.id,coefficients);
   }
@@ -173,7 +176,7 @@ export async function mountSequenceWorkspace({root,entries,workbench,transfers,s
         appendModelReading(selectedModel);
 
       }
-      if(selectedEntry){node('p',selectedEntry.status||'Stored catalogue record; use its source and review notes.',detail);for(const f of storedFormulas(selectedEntry)){const formula=node('article',undefined,$('uws-selected-formulas'));formula.dataset.storedFormula=f.id;formula.dataset.formulaKind=formulaKind(f.title,f.kind);node('h3',f.title+(f.kind?' · '+f.kind:''),formula);formula.append(mathLine(f.expression,f.latex,'uws-selected-formula'));if(f.note)node('p',f.note,formula);if(f.source)link('Formula source',f.source,formula);}const association=selectedEntry.oeis;if(/^A\d{6}$/.test(association||'')&&cohort.has(number(association))){node('p','Catalogue A-number association: '+association+'. This association does not supply an independent identity proof.',detail);const b=node('button','Inspect the archived '+association+' model',detail);b.type='button';b.onclick=()=>choose(rationalDescriptor(association));}}
+      if(selectedEntry){node('p',selectedEntry.status||'Stored catalogue record; use its source and review notes.',detail);for(const f of storedFormulas(selectedEntry)){const formula=node('article',undefined,$('uws-selected-formulas'));formula.dataset.storedFormula=f.id;formula.dataset.formulaKind=formulaKind(f.title,f.kind);node('h3',f.title+(f.kind?' · '+f.kind:''),formula);const rational=f.kind==='generating function'&&selectedEntry.construction_model?modelReading({...selectedEntry.construction_model,id:selectedEntry.id,offset:selectedEntry.offset}):null;const display=rational?.reduction.changed?{...rational.formulas[0],expression:rational.formulas[0].expression.replace('B(x)',selectedEntry.prefix_sum_addition?'B(x)':'A(x)'),latex:rational.formulas[0].latex.replace('B(x)',selectedEntry.prefix_sum_addition?'B(x)':'A(x)')}:f;formula.append(mathLine(display.expression,display.latex,'uws-selected-formula'));if(rational?.reduction.changed){node('p','Simplified fraction for the same declared construction; the original formula and coefficients are retained below.',formula);const original=node('details',undefined,formula);node('summary','Original generating-function formula',original);original.append(mathLine(f.expression,f.latex));appendReductionDetails(formula,rational.reduction);}if(f.note)node('p',f.note,formula);if(f.source)link('Formula source',f.source,formula);}const association=selectedEntry.oeis;if(/^A\d{6}$/.test(association||'')&&cohort.has(number(association))){node('p','Catalogue A-number association: '+association+'. This association does not supply an independent identity proof.',detail);const b=node('button','Inspect the archived '+association+' model',detail);b.type='button';b.onclick=()=>choose(rationalDescriptor(association));}}
       await formulaLibrary.related(record,$('uws-selected-formulas'),()=>ticket===selectionTicket);if(ticket!==selectionTicket)return;
       if(record.collection==='coverage'){coveragePromise??=json('sequence-coverage/records.json');const source=(await coveragePromise).find(r=>r.id===record.id);if(ticket!==selectionTicket)return;selectedEntry=source?{id:source.id,title:source.name,offset:Number(source.offset),terms:source.terms,formula:source.formula,status:'Source identity CONDITIONAL; stored archived terms.'}:null;if(source){const formula=mathLine(source.formula,'','srd-coverage-formula');formula.dataset.storedFormula='SRO-01:coverage';$('uws-selected-formulas').append(formula);}}
       if(record.collection==='generalized'&&Array.from(root.querySelectorAll('#gf-family option')).some(o=>o.value===record.id)){const b=node('button','Generate members of this family',detail);b.type='button';b.onclick=()=>{tool('families');const choice=$('gf-family');choice.value=record.id;choice.dispatchEvent(new Event('change'));};}
@@ -197,7 +200,7 @@ export async function mountSequenceWorkspace({root,entries,workbench,transfers,s
       const button=node('button','Export this exact window CSV',out);button.type='button';button.onclick=()=>save(window.engine==='SFA-03:authored-exact'?authoredCSV(window):'record_id,collection,model_input_sha256,stored_record_sha256,index,value\r\n'+window.terms.map((v,i)=>[item.record_id,item.collection,modelHash,item.record_sha256||'',window.offset+i,v].join(',')).join('\r\n')+'\r\n','UWS-01-'+item.id+'-window.csv','text/csv');
     }catch(error){if(ticket===selectionTicket&&request===windowTicket){out.replaceChildren();node('p',error.message,out);updateActions();}}
   }
-  function authoredContext(){return !!authoredPreset(selectedEntry)||['GF-CF-AUTHORED-KERNELS',CHANNEL_FAMILY].includes(selected?.id);}
+  function authoredContext(){return !!authoredPreset(selectedEntry)||['GF-CF-AUTHORED-KERNELS',CHANNEL_FAMILY,PREFIX_FAMILY].includes(selected?.id);}
   function updateActions(){
     authored?.select(selectedEntry);$('uws-authored-open').hidden=!state.toolsEnabled||!authoredContext();
     const ready=!!selected,association=selectedEntry?.oeis,associated=ready&&cohort.has(number(association)),model=ready&&(cohort.has(number(selected.id))||associated),integer=ready&&currentWindow?.integer;
@@ -221,8 +224,9 @@ export async function mountSequenceWorkspace({root,entries,workbench,transfers,s
     parent.append(mathLine('b(n) '+(modular?'≡':'=')+' sum(j=0..n) h(j) a(n-j)'+(modular?' modulo '+modulus:''),'b(n)'+(modular?'\\equiv':'=')+'\\sum_{j=0}^{n}h(j)a(n-j)'+(modular?'\\pmod{'+modulus+'}':'')));
     node('p','Here a(n) is '+source.id+' at archived index '+source.offset+'+n, b(n) is '+target.id+' at '+target.offset+'+n, and H(x)=sum h(n)x^n. The direction is from '+source.id+' to '+target.id+'.',parent);
     try{
-      const f=modelReading({id:'SLN-01:multiplier',offset:0,p:cert.numerator,q:cert.denominator}).formulas[0];
+      const view=modelReading({id:'SFA-12:multiplier:'+source.id+':'+target.id,offset:0,p:cert.numerator,q:cert.denominator},{simplify:!modular}),f=view.formulas[0];
       parent.append(mathLine(f.expression.replace('B(x)','H(x)'),f.latex.replace('B(x)','H(x)')));
+      if(!modular)appendReductionDetails(parent,view.reduction);
     }catch{parent.append(mathLine('H(x)=N(x)/D(x)','H(x)=\\frac{N(x)}{D(x)}'));}
     const coefficients=node('details',undefined,parent);node('summary','Exact multiplier coefficients',coefficients);
     node('pre','N(x) = '+polynomial(cert.numerator,cert.numerator.length)+'\nD(x) = '+polynomial(cert.denominator,cert.denominator.length),coefficients);
@@ -299,7 +303,7 @@ tool('comparison');setStatus(accepted?'The selected window was added with its ex
   $('uws-save-notebook').onclick=()=>tool('notebook');
   for(const id of ['sh-find-query','sl-query'])$(id).addEventListener('input',()=>{state.query=state.sequenceQuery=$(id).value;});
   $('uws-open-congruences').onclick=()=>{$('uws-grammar').value='modular';updateScope();show('congruences',true);calculatePair();};
-  $('uws-authored-open').onclick=()=>{try{if(authoredPreset(selectedEntry))authored.load(selectedEntry);else authored.restore(selected?.id===CHANNEL_FAMILY?{config:CHANNEL_DEFAULT,start:0,count:24}:null);tool('calculator');$('authored-calculator').scrollIntoView({block:'start'});$('ak-kind').focus({preventScroll:true});}catch(e){setStatus(e.message);}};
+  $('uws-authored-open').onclick=()=>{try{if(authoredPreset(selectedEntry))authored.load(selectedEntry);else authored.restore(selected?.id===PREFIX_FAMILY?{config:PREFIX_DEFAULT,start:0,count:24}:selected?.id===CHANNEL_FAMILY?{config:CHANNEL_DEFAULT,start:0,count:24}:null);tool('calculator');$('authored-calculator').scrollIntoView({block:'start'});$('ak-kind').focus({preventScroll:true});}catch(e){setStatus(e.message);}};
     $('uws-window-form').onsubmit=event=>{event.preventDefault();renderWindow();};$('uws-tool').onchange=()=>tool($('uws-tool').value,false);
   $('uws-grammar').onchange=()=>{show(['modular','modular-any'].includes($('uws-grammar').value)?'congruences':'connections');invalidateBrowse();calculatePair();};$('uws-modulus').onchange=()=>{invalidateBrowse();calculatePair();};for(const button of host.querySelectorAll('[data-suq-scope]')){button.hidden=false;button.onclick=()=>{$('uws-grammar').value=button.dataset.suqScope;show(button.dataset.suqScope==='modular-any'?'congruences':'connections');invalidateBrowse();calculatePair();};}
   $('sh-pair-form').addEventListener('submit',event=>{event.preventDefault();calculatePair();});

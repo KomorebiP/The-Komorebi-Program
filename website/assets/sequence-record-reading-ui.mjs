@@ -19,7 +19,7 @@ export function mountRecordReading(root,{library,network,select,selectLibrary,op
   $('uws-reader-summary').textContent=(available===0&&sourceLeads?'Checked source formulas':available+' available representations')+(sourceLeads?' · '+sourceLeads+' checked source leads':'')+' · '+(error?profile.declared.length+' library relationships; relationship index unavailable':(profile.edges.length+profile.declared.length)+' recorded relationships')+(libraryError?' · maintained relationships unavailable':'')+'.';
   out.replaceChildren();let shown=0;
   for(const relation of profile.declared){
-    const binomial=relation.operator_type==='binomial-transform',product=relation.operator_type==='egf-convolution',inputs=product?relation.input_records:[relation.source_record],targetSymbol=product?'c':'b';
+    const prefix=['weighted-prefix','prefix-difference'].includes(relation.operator_type),binomial=relation.operator_type==='binomial-transform',product=relation.operator_type==='egf-convolution',inputs=product?relation.input_records:[relation.source_record],targetSymbol=product?'c':'b';
     const article=node('article',undefined,out);article.className='uws-relation';article.dataset.libraryRelation=relation.key;
     node('h4',relation.title,article);const route=node('p',undefined,article);
     for(const [i,item] of [...inputs,relation.target_record].entries()){
@@ -34,7 +34,7 @@ export function mountRecordReading(root,{library,network,select,selectLibrary,op
     if(relation.examples?.length&&!examples.length)node('p','Worked values could not be checked against the stored records.',article);
     if(examples.length){
       const worked=node('details',undefined,article);worked.dataset.relationExamples=relation.key;node('summary','Worked values from the linked records',worked);
-      node('p',(product?'a and b are the two inputs and c is the output. Each weight is binomial('+relation.degree_multiplier+'n, '+relation.degree_multiplier+'k).':'a is the source and b the target.')+(binomial?' Each row evaluates the displayed binomial transform with exact stored values.':' Each row expands the displayed generating-function product using exact stored values.')+' These finite examples illustrate the separate all-index proof.',worked);
+      node('p',(product?'a and b are the two inputs and c is the output. Each weight is binomial('+relation.degree_multiplier+'n, '+relation.degree_multiplier+'k).':'a is the source and b the target.')+(prefix?' Each row evaluates the displayed weighted sum or inverse difference, including the zero boundary.':binomial?' Each row evaluates the displayed binomial transform with exact stored values.':' Each row expands the displayed generating-function product using exact stored values.')+' These finite examples illustrate the separate all-index proof.',worked);
       const region=node('div',undefined,worked);region.className='sh-scroll';region.tabIndex=0;region.setAttribute('role','region');region.setAttribute('aria-label','Worked relationship values');
       const table=node('table',undefined,region);table.className='uws-worked-table'+(product?' uws-product-table':'');node('caption','Source indices, weights and target values',table);const head=node('tr',undefined,node('thead',undefined,table));for(const label of ['n',product?'Input calculation':'Source calculation',targetSymbol+'(n)'])node('th',label,head).scope='col';
       const body=node('tbody',undefined,table);
