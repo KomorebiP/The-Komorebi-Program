@@ -19,7 +19,7 @@ class ExactCalculatorHandoffTests(unittest.TestCase):
     def test_all_closed_form_parameter_presets_match_retained_integer_windows(self):
         closed=[row for row in expanded_catalogue()
                 if row.get('closed_form_collection')]
-        self.assertEqual(len(closed),78)
+        self.assertEqual(len(closed),90)
         authored=[row for row in closed if row.get('authored_kernel_addition')]
         self.assertEqual(len(authored),25)
         for row in authored:
@@ -33,7 +33,13 @@ class ExactCalculatorHandoffTests(unittest.TestCase):
             self.assertEqual(row['construction_parameters']['kind'],'recurrence')
             self.assertEqual(len(row['formulas']),4)
             self.assertEqual(len(row['terms']),24)
-        records=[row for row in closed if not row.get('authored_kernel_addition') and not row.get('recurrence_channel_addition')]
+        prefixes=[row for row in closed if row.get('prefix_sum_addition')]
+        self.assertEqual(len(prefixes),12)
+        for row in prefixes:
+            self.assertEqual(row['construction_parameters']['kind'],'prefix')
+            self.assertEqual(len(row['formulas']),4)
+            self.assertEqual(len(row['terms']),24)
+        records=[row for row in closed if not row.get('authored_kernel_addition') and not row.get('recurrence_channel_addition') and not row.get('prefix_sum_addition')]
         self.assertEqual(len(records),41)
         cases=[]
         for row in records:
