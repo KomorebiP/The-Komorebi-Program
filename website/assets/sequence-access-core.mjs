@@ -3,6 +3,7 @@ import {workspaceState as legacyState,descriptor as legacyDescriptor,readWorkspa
 import {archiveFilters} from './sequence-archive-search-core.mjs';
 import {UNION_SCOPES} from './sequence-union-query-core.mjs';
 import {readingPreferences} from './sequence-reading-options.mjs';
+import {evidenceFilter} from './sequence-formula-search.mjs';
 import {authoredToolState} from './sequence-authored-core.mjs';
 export {rationalDescriptor,causalTargets} from './sequence-workspace-core.mjs';
 export function descriptor(value){
@@ -25,6 +26,7 @@ export function workspaceState(value={}){
   result.sequenceQuery=value.sequenceQuery??(mode==='archive'?'':result.query);result.archiveQuery=value.archiveQuery??(mode==='archive'?result.query:'');result.sequenceSearchMode=value.sequenceSearchMode??(mode==='advanced'?'advanced':'all');
   if(typeof result.sequenceQuery!=='string'||result.sequenceQuery.length>20000||typeof result.archiveQuery!=='string'||result.archiveQuery.length>200||!['all','advanced'].includes(result.sequenceSearchMode))throw Error('Invalid saved Sequence or Formulas search.');
   result.targetFilter=value.targetFilter??'';if(typeof result.targetFilter!=='string'||result.targetFilter.length>200)throw Error('Use up to 200 characters for the saved target filter.');
+  result.formulaEvidence=evidenceFilter(value.formulaEvidence??'all');
   result.formulaQuery=value.formulaQuery??'';if(typeof result.formulaQuery!=='string'||result.formulaQuery.length>200)throw Error('Use up to 200 characters for the saved library formula query.');
   result.networkQuery=value.networkQuery??'';result.networkKind=value.networkKind??'all';
   if(typeof result.networkQuery!=='string'||result.networkQuery.length>200||!['all','hyperedge','gauge','riordan','quadratic'].includes(result.networkKind))throw Error('Choose supported formula network settings.');
@@ -40,6 +42,7 @@ export function readWorkspaceLink(href){
   if(url.searchParams.has('union')){const scope=url.searchParams.get('union');if(!UNION_SCOPES.includes(scope))throw Error('Choose a declared union query scope.');result.grammar=scope;result.panel='connections';}
   if(url.searchParams.has('archive')){result.searchMode='archive';result.query=url.searchParams.get('archive');result.archiveQuery=result.query;result.panel='find';}
   if(url.hash.split('?')[0]==='#archived-formulas'){result.searchMode='archive';if(!result.archiveQuery)result.archiveQuery=result.query;result.panel='find';}
+  if(url.searchParams.has('source-formula')){const id=url.searchParams.get('source-formula');if(!/^A\d{6}$/.test(id))throw Error('Choose a checked source A-number.');result.selected=descriptor({collection:'archive',id,record_id:'SUI-01:archive:'+id});result.formulaQuery=id;result.formulaEvidence='checked';result.panel='formulas';}
   const hash=url.hash.split('?')[0];if(['#sequence-formulas','#archived-formulas'].includes(hash)||url.searchParams.has('archive'))result.panel='formulas';if(hash==='#sequence-congruences'||result.panel==='connections'&&['modular','modular-any'].includes(result.grammar))result.panel='congruences';
   if(hash==='#sequence-network'||url.searchParams.has('network')){result.panel='connections';result.networkQuery=url.searchParams.get('network')||'';}
   if(hash==='#research-families'){result.panel='tools';result.tool='families';}
