@@ -18,9 +18,17 @@ export function formulaLibrary(entries,records){
 export function relatedFormulas(library,labels,exclude){
   const wanted=new Set(labels);return library.filter(r=>r.record_id!==exclude&&r.oeis.some(id=>wanted.has(id)));
 }
-export function searchFormulas(library,query){
+const normalizeFormulaText=value=>String(value).toLowerCase().replaceAll('−','-').replaceAll('×','*').replaceAll('≥','>=').replaceAll('≤','<=').replaceAll('⌊','floor(').replaceAll('⌋',')').replaceAll('⌈','ceil(').replaceAll('⌉',')').replace(/\bceiling(?=\s*\()/g,'ceil').replace(/\bbinom(?=\s*\()/g,'binomial').replace(/\bfib(?=\s*\()/g,'fibonacci');
+export function formulaSearchQuery(query){
   if(typeof query!=='string'||query.length>200)throw Error('Use up to 200 characters.');
   const value=query.trim(),label=/^[Aa]?\d{1,6}$/.test(value)?'A'+String(Number(value.replace(/^a/i,''))).padStart(6,'0'):null;
-  const words=value.toLowerCase().split(/\s+/).filter(Boolean);
-  return library.filter(r=>label?r.oeis.includes(label):words.every(w=>[r.id,r.title,...r.formulas.flatMap(f=>[f.title,f.expression,f.note,f.kind])].join(' ').toLowerCase().includes(w)));
+  const expression=/^(?:[A-Za-z][A-Za-z0-9_]*\s*(?:\(|[=^*/+\-])|[⌊⌈(]|\d.*[=^*/()+\-])/.test(value)?normalizeFormulaText(value).replace(/\s+/g,''):null;
+  return {label,expression,words:normalizeFormulaText(value).split(/\s+/).filter(Boolean)};
+}
+export function matchesFormulaText(text,plan){
+  const normal=normalizeFormulaText(text),compact=normal.replace(/\s+/g,'');return plan.expression?compact.includes(plan.expression):plan.words.every(w=>normal.includes(w)||compact.includes(w.replace(/\s+/g,'')));
+}
+export function searchFormulas(library,query){
+  const plan=formulaSearchQuery(query),{label}=plan;
+  return library.filter(r=>label?r.oeis.includes(label):matchesFormulaText([r.id,r.title,...r.formulas.flatMap(f=>[f.title,f.expression,f.note,f.kind])].join(' '),plan));
 }

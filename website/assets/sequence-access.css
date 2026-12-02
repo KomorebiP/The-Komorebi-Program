@@ -7,3 +7,5 @@
 .uws-contextual-domain { font-weight: 600; }
 
 @media(max-width:600px){.uws-root .uws-tabs[data-sequence-hub-nav] a{flex:1 0 auto;white-space:nowrap;overflow-wrap:normal;word-break:normal}}
+
+#lf-form{display:flex;flex-wrap:wrap;align-items:end;gap:.7rem}#lf-form label:first-child{flex:2 1 18rem}#lf-form label{flex:1 1 14rem}#lf-form input,#lf-form select{box-sizing:border-box;width:100%;max-width:100%;min-width:0;font:inherit;min-height:44px;margin-top:.3rem}#lf-form select{padding:.4rem}#lf-load-status:empty{display:none}.sfl-record .uws-contextual-group{border:0;padding:0;margin:0}.uws-formula[data-source-match]{border-left:3px solid var(--uws-accent);padding-left:.7rem;scroll-margin-top:1rem}

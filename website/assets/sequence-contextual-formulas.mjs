@@ -33,10 +33,10 @@ export function sourceWindow(row){
  const exact=BigInt(first);if(exact < -4096n||exact>4096n)throw Error('Source index is outside the supported reader range.');
  return {offset:Number(exact),terms:[...terms],status:'Stored source window; finite agreement only. External sequence identity CONDITIONAL.'};
 }
-export function appendContextualFormulas(host,rows,{open=false}={}){
+export function appendContextualFormulas(host,rows,{open=false,embedded=false}={}){
  if(!rows.length)return null;
- const group=node('details',undefined,host);group.dataset.contextualGroup='true';group.className='uws-contextual-group';group.open=open;
- node('summary',rows.length+' checked source '+(rows.length===1?'lead':'leads')+' · definitions and starting indices retained',group);
+ const group=node(embedded?'section':'details',undefined,host);group.dataset.contextualGroup='true';group.className='uws-contextual-group';if(!embedded)group.open=open;
+ if(!embedded)node('summary',rows.length+' checked source '+(rows.length===1?'lead':'leads')+' · definitions and starting indices retained',group);
  node('p','These expressions agree with the retained finite source values. Their identification with an entire OEIS sequence remains conditional.',group);
  for(const r of rows){
   const article=node('article',undefined,group);article.dataset.contextualFormula=r.record_id;article.className='uws-formula';
