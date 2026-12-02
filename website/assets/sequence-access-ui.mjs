@@ -6,6 +6,7 @@ import {mountRecordReading} from './sequence-record-reading-ui.mjs';
 import {contextualRows,appendContextualFormulas,sourceWindow} from './sequence-contextual-formulas.mjs';
 import {mountReadingOptions} from './sequence-reading-options.mjs';
 import {mountAuthoredCalculator} from './sequence-authored-ui.mjs';
+import {CHANNEL_DEFAULT,CHANNEL_FAMILY} from './sequence-recurrence-channels-core.mjs';
 import {mountFormulaCalculator} from './sequence-formula-calculator-ui.mjs';
 import {authoredPreset,authoredCSV} from './sequence-authored-core.mjs';
 /* One selected record across discovery, exact connections and existing tools. */
@@ -196,7 +197,7 @@ export async function mountSequenceWorkspace({root,entries,workbench,transfers,s
       const button=node('button','Export this exact window CSV',out);button.type='button';button.onclick=()=>save(window.engine==='SFA-03:authored-exact'?authoredCSV(window):'record_id,collection,model_input_sha256,stored_record_sha256,index,value\r\n'+window.terms.map((v,i)=>[item.record_id,item.collection,modelHash,item.record_sha256||'',window.offset+i,v].join(',')).join('\r\n')+'\r\n','UWS-01-'+item.id+'-window.csv','text/csv');
     }catch(error){if(ticket===selectionTicket&&request===windowTicket){out.replaceChildren();node('p',error.message,out);updateActions();}}
   }
-  function authoredContext(){return !!authoredPreset(selectedEntry)||selected?.id==='GF-CF-AUTHORED-KERNELS';}
+  function authoredContext(){return !!authoredPreset(selectedEntry)||['GF-CF-AUTHORED-KERNELS',CHANNEL_FAMILY].includes(selected?.id);}
   function updateActions(){
     authored?.select(selectedEntry);$('uws-authored-open').hidden=!state.toolsEnabled||!authoredContext();
     const ready=!!selected,association=selectedEntry?.oeis,associated=ready&&cohort.has(number(association)),model=ready&&(cohort.has(number(selected.id))||associated),integer=ready&&currentWindow?.integer;
@@ -298,7 +299,7 @@ tool('comparison');setStatus(accepted?'The selected window was added with its ex
   $('uws-save-notebook').onclick=()=>tool('notebook');
   for(const id of ['sh-find-query','sl-query'])$(id).addEventListener('input',()=>{state.query=state.sequenceQuery=$(id).value;});
   $('uws-open-congruences').onclick=()=>{$('uws-grammar').value='modular';updateScope();show('congruences',true);calculatePair();};
-  $('uws-authored-open').onclick=()=>{try{if(authoredPreset(selectedEntry))authored.load(selectedEntry);else authored.restore(null);tool('calculator');$('authored-calculator').scrollIntoView({block:'start'});$('ak-kind').focus({preventScroll:true});}catch(e){setStatus(e.message);}};
+  $('uws-authored-open').onclick=()=>{try{if(authoredPreset(selectedEntry))authored.load(selectedEntry);else authored.restore(selected?.id===CHANNEL_FAMILY?{config:CHANNEL_DEFAULT,start:0,count:24}:null);tool('calculator');$('authored-calculator').scrollIntoView({block:'start'});$('ak-kind').focus({preventScroll:true});}catch(e){setStatus(e.message);}};
     $('uws-window-form').onsubmit=event=>{event.preventDefault();renderWindow();};$('uws-tool').onchange=()=>tool($('uws-tool').value,false);
   $('uws-grammar').onchange=()=>{show(['modular','modular-any'].includes($('uws-grammar').value)?'congruences':'connections');invalidateBrowse();calculatePair();};$('uws-modulus').onchange=()=>{invalidateBrowse();calculatePair();};for(const button of host.querySelectorAll('[data-suq-scope]')){button.hidden=false;button.onclick=()=>{$('uws-grammar').value=button.dataset.suqScope;show(button.dataset.suqScope==='modular-any'?'congruences':'connections');invalidateBrowse();calculatePair();};}
   $('sh-pair-form').addEventListener('submit',event=>{event.preventDefault();calculatePair();});

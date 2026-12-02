@@ -94,7 +94,8 @@ def family_definitions():
     from sequence_closed_forms_extended import extended_families
     from sequence_central_binomial import central_binomial_families
     from sequence_authored_kernels import authored_kernel_families
-    return result+closed_form_families()+extended_families()+central_binomial_families()+authored_kernel_families()
+    from sequence_recurrence_channels import channel_families
+    return result+closed_form_families()+extended_families()+central_binomial_families()+authored_kernel_families()+channel_families()
 
 
 def catalogue(entries):
@@ -232,6 +233,8 @@ def build_pages(site,data,wrap):
             archived=family['archive_record_ids']
             body+='<section id="archive-records"><h2>Recovered archive records</h2><p>'+str(len(archived))+' original records mapped to this construction.</p><ul>'+''.join('<li><a href="../sequence-archive/'+identifier+'.html">'+identifier+' · '+e(archive_records[identifier]['name'])+'</a> · first index '+str(archive_records[identifier]['offset'])+'</li>' for identifier in archived)+'</ul></section>'
         if family['engine']:body+='<section id="family-explorer"><h2>Explore parameters and exact values</h2><noscript><p>Enable JavaScript to calculate values and compare constructions. The definitions, examples, and source links remain available above.</p></noscript><div id="family-explorer-controls"></div></section>'
+        elif family['paper']=='SFA-11':
+            body+='<section id="reproduce"><h2>Explore recurrence channels</h2><p><a href="../sequence-library.html?scope=families&amp;q=GF-SFA11-RECURRENCE-CHANNELS#library-search">Open this family in the unified reader</a> to read its formulas and enable the exact calculator. The twelve member records use the same tools.</p><p><a download href="../assets/sequence-formula-source.zip">Download the proofs and exact checks</a>. Replay with <code>python -B tools/check_sequence_recurrence_channels.py --output channels-audit.json</code>.</p></section>'
         elif family['paper']=='CLOSED-FORMS-II-III':
             body+='<section id="reproduce"><h2>'+('Reproduce the indexed terms' if ids else 'Source notes and checks')+'</h2><p>Download and extract the source bundle. From its root directory, run <code>python -B -m unittest discover -s tools -p &quot;test_sequence_closed_forms*.py&quot; -v</code> for the collection’s exact arithmetic checks.</p>'
             if ids:
