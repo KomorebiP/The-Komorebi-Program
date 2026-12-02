@@ -5,6 +5,7 @@ import {UNION_SCOPES} from './sequence-union-query-core.mjs';
 import {readingPreferences} from './sequence-reading-options.mjs';
 import {evidenceFilter} from './sequence-formula-search.mjs';
 import {authoredToolState} from './sequence-authored-core.mjs';
+import {formulaCalculatorState} from './sequence-formula-calculator-core.mjs';
 export {rationalDescriptor,causalTargets} from './sequence-workspace-core.mjs';
 export function descriptor(value){
   if(value?.collection!=='archive')return legacyDescriptor(value);
@@ -32,6 +33,7 @@ export function workspaceState(value={}){
   if(typeof result.networkQuery!=='string'||result.networkQuery.length>200||!['all','hyperedge','gauge','riordan','quadratic'].includes(result.networkKind))throw Error('Choose supported formula network settings.');
   result.reading=value.reading==null?null:readingPreferences(value.reading);
   if(value.authored!=null)result.authored=authoredToolState(value.authored);
+  if(value.formulaCalculator!=null)result.formulaCalculator=formulaCalculatorState(value.formulaCalculator);
   if(result.records.some(r=>!r)||new Set(result.records.map(r=>r.record_id)).size!==result.records.length)throw Error('Working-set records must have distinct typed identifiers.');
   return result;
 }

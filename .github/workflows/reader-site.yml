@@ -93,6 +93,8 @@ jobs:
           python -B -m unittest discover -s tools -p 'test_sequence_context*.py' -v
           node --test tools/test_sequence_contextual_formulas.mjs
           node --test tools/test_sequence_formula_search.mjs
+          node --test tools/test_sequence_formula_calculator.mjs
+          python -B tools/check_sequence_formula_calculator.py --output .reader-build/formula-calculator-arithmetic.json
           python -B -m unittest discover -s tools -p 'test_sequence_formula_search.py' -v
           python -B -m unittest discover -s tools -p 'test_sequence_polynomial_hankel.py' -v
           python -B -m unittest discover -s tools -p 'test_sequence_differential_hankel.py' -v
