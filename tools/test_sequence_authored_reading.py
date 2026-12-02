@@ -94,8 +94,8 @@ class AuthoredReadingTests(unittest.TestCase):
         from sequence_library import library_entries
         import hashlib,json
         from pathlib import Path
-        records=library_entries(catalogue());self.assertEqual(len(records),2370);self.assertEqual(sum(len(r['formulas']) for r in records),7415)
-        original=deepcopy([r for r in records if not r.get('recurrence_channel_addition')])
+        records=library_entries(catalogue());self.assertEqual(len(records),2382);self.assertEqual(sum(len(r['formulas']) for r in records),7463)
+        original=deepcopy([r for r in records if not r.get('recurrence_channel_addition') and not r.get('prefix_sum_addition')])
         for row in original:
             row['formulas']=[f for f in row['formulas'] if not f.get('id','').startswith(('SFA-05:','SFA-06:','SFA-07:'))]
             if 'library_relations' in row:
