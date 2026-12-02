@@ -2,6 +2,7 @@ import './sequence-reading-theme.mjs';
 import {enhanceMath,clearMath} from './math-display.mjs';
 import {searchEntries} from './sequence-atlas-search.mjs';
 import {SEARCH_KEYS,RECORD_FILTERS,FAMILY_FILTERS,emptySearch,normalizeSearch,librarySearch,librarySearchCSV} from './sequence-library-search.mjs';
+import {unifiedSearch,collectionNames} from './sequence-unified-search.mjs';
 import {createInspectionLink,readInspectionLink} from './sequence-inspection-links.mjs';
 import {sourceFormulaLatex} from './sequence-network-math.mjs';
 import {previewInput} from './sequence-formula-blocks.mjs';
@@ -358,6 +359,15 @@ function render(){
   const expandFormulas=results.length<=3;
   for(const hit of results.slice(page*24,(page+1)*24)){
     const entry=hit.entry;
+    if(entry.discoveryRecord){
+      const record=entry.discoveryRecord,li=make('li'),overview=make('div'),heading=make('h3'),title=make('a',record.title),actions=make('div');
+      li.dataset.resultId=entry.id;li.dataset.recordId=record.record_id;overview.className='sl-result-main';actions.className='sp-actions';title.href=record.url;
+      const select=()=>root.dispatchEvent(new CustomEvent('sequence:select',{detail:record}));
+      title.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();select();});
+      heading.append(title);overview.append(make('p',entry.id+' / '+collectionNames[entry.collection]),heading,make('p',entry.collection==='rational'?'Exact archived P/Q model; external sequence identity remains CONDITIONAL.':'Indexed source record; open it to see its definitions and available formulas.'));
+      for(const [text,view]of [['Select sequence','find'],['Read formulas','formulas']]){const button=make('button',text);button.type='button';button.onclick=()=>root.dispatchEvent(new CustomEvent('sequence:select',{detail:{...record,view}}));actions.append(button);}
+      li.append(overview,actions);$('results').append(li);continue;
+    }
     if(entry.collection==='generalized'){
       const li=make('li'),heading=make('h3'),link=make('a',entry.title),formula=make('p',entry.formula),actions=make('div');
       li.dataset.resultId=entry.id;li.className='sl-family-result';link.href=entry.url;bindWorkspaceSelection(link,entry);heading.append(link);formula.className='sar-formula';actions.className='sp-actions';
@@ -431,6 +441,9 @@ function render(){
   updateSaveButtons($('results'),saved);$('results').start=page*24+1;$('count').textContent=`${results.length.toLocaleString()} matching ${familyScope?'famil'+(results.length===1?'y':'ies'):'record'+(results.length===1?'':'s')}. ${results.length?`Showing ${page*24+1}–${Math.min(results.length,(page+1)*24)}.`:applied.saved?'Save records from any collection to view them here.':familyScope?'Try a different construction or source, or remove a filter.':'Try fewer words or another formula type.'}`;$('page').textContent=`Page ${page+1} of ${Math.max(1,Math.ceil(results.length/24))}`;$('previous').disabled=page===0;$('next').disabled=(page+1)*24>=results.length;$('pages').hidden=results.length<=24;
 }
 function setupSearch(entries,families,sources=[]){
+  const unified=Boolean(root.querySelector('[data-sequence-workspace]'));let discoveryPromise,runTicket=0;
+  const loadDiscovery=()=>discoveryPromise??=(globalThis.KomorebiReaderData?.fetch??fetch)('sequence-models/discovery.json').then(r=>{if(!r.ok)throw Error('Collection indexes could not load. Retry the search.');return r.json();}).then(d=>d.records).catch(e=>{discoveryPromise=undefined;throw e;});
+  const perform=(state,records=[])=>unified?unifiedSearch(entries,families,records,state,saved):librarySearch(entries,families,state,saved);
   const storage={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)},allowed=new Set(entries.map(e=>e.id)),loaded=readSaved(storage,allowed);saved=new Set(loaded.ids);
   const label=make('label','Saved entries'),select=make('select');select.id='sl-saved';label.htmlFor=select.id;for(const [value,text]of [['','All entries'],['only','Saved in this browser']]){const option=make('option',text);option.value=value;select.append(option);}label.append(select);$('search').querySelector('.sar-controls').append(label);
   const modes=[...new Set(families.map(f=>f.mode))],papers=new Map(sources.map(source=>[source.id,source.title]));
@@ -442,17 +455,29 @@ function setupSearch(entries,families,sources=[]){
   }
   const modeCounts=modes.map(mode=>{const count=families.filter(f=>f.mode===mode).length,label=mode.toLowerCase();return `${count} ${count===1?label:label.endsWith('family')?label.slice(0,-1)+'ies':label+'s'}`;});
   $('family-summary').textContent=`${families.length} indexed constructions: ${modeCounts.join(' · ')}. Select a construction to read its definition, examples, and sources.`;
-  const note=make('p',loaded.available?'Save up to 500 records from any collection in this browser.':'Saved entries could not be loaded from this browser. You can still save records for this session.');note.id='sl-saved-status';note.setAttribute('role','status');$('search').append(note);
-  const params=new URL(location.href).searchParams;for(const key of keys){const control=$(key==='q'?'query':key);if(params.has(key))control.value=params.get(key);}page=Math.max(0,(Number(params.get('page'))||1)-1);
+  const note=make('p',loaded.available?'Save up to 500 records from any collection in this browser.':'Saved entries could not be loaded from this browser. You can still save records for this session.');note.id='sl-saved-status';note.setAttribute('role','status');(unified?$('search').querySelector('details'):$('search')).append(note);
+  const params=new URL(location.href).searchParams;if(unified)$('scope').value='all';for(const key of keys){const control=$(key==='q'?'query':key);if(params.has(key))control.value=params.get(key);}if(unified&&params.has('find'))$('query').value=params.get('find');page=Math.max(0,(Number(params.get('page'))||1)-1);
   let hasSuccessfulSearch=false;
   const resultState=make('p');resultState.id='sl-result-state';resultState.className='sl-result-state';
   resultState.hidden=true;resultState.setAttribute('role','status');resultState.setAttribute('aria-live','polite');resultState.setAttribute('aria-atomic','true');
   $('count').after(resultState);
-  function run(update=false,focusError=false){
+  function run(...args){return root.sequenceSearchReady=executeRun(...args);}
+  async function executeRun(update=false,focusError=false){
+    const ticket=++runTicket;
     const state=normalizeSearch(Object.fromEntries(keys.map(key=>[key,$(key==='q'?'query':key).value])));
-    let nextResults;
-    try{nextResults=librarySearch(entries,families,state,saved);}
+    let nextResults,collectionFailure='';
+    try{
+      nextResults=perform(state);
+      if(unified&&state.scope==='all'){
+        $('count').textContent='Searching collections…';$('results').setAttribute('aria-busy','true');
+        try{nextResults=perform(state,await loadDiscovery());}
+        catch{collectionFailure='Collection indexes could not load. Showing maintained sequence records and families only. Search again to retry.';}
+      }
+      if(ticket!==runTicket)return false;
+    }
     catch(error){
+      if(ticket!==runTicket)return false;
+      $('results').removeAttribute('aria-busy');
       invalidateSearchShare();
       if(!hasSuccessfulSearch)applied=emptySearch(state.scope);
       for(const key of keys.filter(key=>key!=='q'))$(key).value=applied[key];
@@ -468,9 +493,10 @@ function setupSearch(entries,families,sources=[]){
       return false;
     }
     for(const key of keys)$(key==='q'?'query':key).value=state[key];
+    $('results').removeAttribute('aria-busy');
     results=nextResults;applied=state;hasSuccessfulSearch=true;if(update)page=0;
     render();$('error').hidden=true;$('query').removeAttribute('aria-invalid');$('query').removeAttribute('aria-errormessage');
-    resultState.hidden=true;resultState.textContent='';$('share').disabled=false;
+    resultState.hidden=!collectionFailure;resultState.textContent=collectionFailure;$('share').disabled=false;
     if(update)history.replaceState(null,'',share());
     return true;
   }
@@ -478,7 +504,7 @@ function setupSearch(entries,families,sources=[]){
   function refreshSavedResults(){
     if(hasSuccessfulSearch&&applied.saved){
       const hadResultFocus=$('results').contains(document.activeElement);
-      results=librarySearch(entries,families,applied,saved);render();
+      run();
       if(hadResultFocus)$('count').focus({preventScroll:true});
     }else updateSaveButtons($('results'),saved);
   }
@@ -497,7 +523,7 @@ function setupSearch(entries,families,sources=[]){
     });
     layoutControls.hidden=false;
   }
-  $('query').addEventListener('input',invalidateSearchShare);
+  $('query').addEventListener('input',()=>{if($('results').hasAttribute('aria-busy')){runTicket++;$('results').removeAttribute('aria-busy');$('count').textContent='Query changed. Select Search to update the results.';}invalidateSearchShare();});
   $('search').hidden=false;$('search').addEventListener('submit',event=>{event.preventDefault();run(true,true);});
   function clear(){reset();run(true);$('query').focus();}
   $('clear').addEventListener('click',clear);$('reset').addEventListener('click',clear);
@@ -521,8 +547,8 @@ function setupSearch(entries,families,sources=[]){
   });
   $('export').addEventListener('click',()=>save(librarySearchCSV(results,applied.scope,location.href),'text/csv;charset=utf-8',applied.scope==='families'?'family-definitions.csv':'sequence-search-results.csv'));
   run();
-  function validate(value){if(!value||typeof value.q!=='string'||!['records','families'].includes(value.scope||'records'))throw Error('Choose valid saved search settings.');searchEntries(value.scope==='families'?families:entries,value.q);for(const key of keys.filter(k=>k!=='q'))if(value[key]!==undefined&&!Array.from($(key).options).some(o=>o.value===value[key]))throw Error('A saved search filter is unavailable: '+key);if(value.page!==undefined&&(!Number.isSafeInteger(value.page)||value.page<0||value.page>10000))throw Error('The saved search page is invalid.');return value;}
-  return {snapshot:()=>({...applied,page}),validate,restore(value){validate(value);for(const key of keys)$(key==='q'?'query':key).value=value[key]??(key==='scope'?'records':key==='sort'?'relevance':key==='match'?'any':'');page=value.page||0;run();}};
+  function validate(value){if(!value||typeof value.q!=='string'||!['all','records','families'].includes(value.scope||'records'))throw Error('Choose valid saved search settings.');searchEntries(value.scope==='families'?families:entries,value.q);for(const key of keys.filter(k=>k!=='q'))if(value[key]!==undefined&&!Array.from($(key).options).some(o=>o.value===value[key]))throw Error('A saved search filter is unavailable: '+key);if(value.page!==undefined&&(!Number.isSafeInteger(value.page)||value.page<0||value.page>10000))throw Error('The saved search page is invalid.');return value;}
+  return {snapshot:()=>({...applied,page}),validate,refresh:()=>run(),restore(value){validate(value);for(const key of keys)$(key==='q'?'query':key).value=value[key]??(key==='scope'?'records':key==='sort'?'relevance':key==='match'?'any':'');page=value.page||0;return run();}};
 }
 function setupTriangleNavigation(){
   const table=root.querySelector('#triangle table');if(!table)return;
@@ -638,6 +664,7 @@ if(!legacyRoute)try{
     }
     if(root.querySelector('#family-explorer-controls')||['research','workspace','connections','identify','modular'].includes(root.dataset.page)){
       const {mountStudio}=await import('./sequence-research-studio.mjs');const tools=mountStudio({root,entries,data:generalized,referenceClient:client,workbench:workbench||handoff,transfers,search,workspace});workspace?.connect(tools);
+      await root.sequenceSearchReady;
       if(workspace)root.dataset.workspaceReady='true';
     }
   }

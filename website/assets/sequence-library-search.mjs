@@ -5,12 +5,12 @@ export const RECORD_FILTERS=['collection','kind','representation','status','hits
 export const FAMILY_FILTERS=['mode','paper'];
 
 export function emptySearch(scope='records'){
-  return Object.fromEntries(SEARCH_KEYS.map(key=>[key,key==='scope'?(scope==='families'?'families':'records'):key==='sort'?'relevance':key==='match'?'any':'']));
+  return Object.fromEntries(SEARCH_KEYS.map(key=>[key,key==='scope'?(['all','families'].includes(scope)?scope:'records'):key==='sort'?'relevance':key==='match'?'any':'']));
 }
 
 export function normalizeSearch(value){
   const state={...emptySearch(value.scope),...value};
-  state.scope=state.scope==='families'?'families':'records';
+  state.scope=['all','families'].includes(state.scope)?state.scope:'records';
   for(const key of state.scope==='families'?RECORD_FILTERS:FAMILY_FILTERS)state[key]=key==='match'?'any':'';
   return state;
 }
@@ -34,6 +34,6 @@ export function librarySearchCSV(hits,scope,base){
     ?[['id','title','construction_type','parameter_domain','definition','notes','source_id','source_title','source','indexed_records','url'],
       ...hits.map(({entry:e})=>[e.id,e.title,e.mode,e.domain,e.formula,e.note,e.paper,e.paper_title,e.source,e.record_ids.length,new URL(e.url,base).href])]
     :[['id','title','family','collection','offset','formulas','construction_type','source','indexed_records','url'],
-      ...hits.map(({entry:e})=>[e.id,e.title,e.kind,e.collection,e.offset,e.formulas.length,e.mode||'',e.source||'',e.record_ids?.length??'',new URL(e.url,base).href])];
+      ...hits.map(({entry:e})=>[e.id,e.title,e.kind,e.collection,e.offset,e.discoveryRecord?'':e.formulas?.length??0,e.mode||'',e.source||'',e.record_ids?.length??'',new URL(e.url,base).href])];
   return rows.map(row=>row.map(value=>'"'+String(value??'').replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
 }

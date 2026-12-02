@@ -6,8 +6,8 @@ const base=process.argv[2]||'http://127.0.0.1:8852/',out=process.argv[3]||'works
  await page.goto(new URL('sequence-library.html',base).href);await page.locator('[data-workspace-ready=true]').waitFor({timeout:90000});
  const duplicates=await page.locator('[id]').evaluateAll(nodes=>nodes.map(n=>n.id).filter((id,i,all)=>all.indexOf(id)!==i));assert.deepEqual(duplicates,[]);
  assert.equal(await page.locator('[data-uws-panel]:visible').count(),4);await page.check('#uws-tools-toggle');assert.equal(await page.locator('[data-sequence-hub-nav]').count(),1);checks.push('one task and unique controls');
- await page.fill('#sh-find-query','Fibonacci');await page.selectOption('#sh-find-scope','rational');await page.locator('#sh-find-form button').first().click();await page.waitForFunction(()=>document.querySelector('#sh-find-status').textContent.startsWith('Matching'));
- assert.match(await page.locator('#sh-find-results').textContent(),/A000045/);await page.locator('[data-record-id="SINS-01:rational:A000045"]').getByRole('button',{name:'Use in workspace'}).click();
+ await page.fill('#sl-query','Fibonacci');await page.locator('#sl-search details').first().evaluate(e=>e.open=true);await page.selectOption('#sl-collection','rational');await page.locator('#sl-search button[type=submit]').first().click();await page.waitForFunction(()=>document.querySelector('#sl-count').textContent.includes('matching'));
+ assert.match(await page.locator('#sl-results').textContent(),/A000045/);await page.locator('[data-record-id="SINS-01:rational:A000045"]').getByRole('button',{name:'Select sequence',exact:true}).click();
  await page.waitForFunction(()=>document.querySelector('#uws-selected-values').textContent.includes('0, 1, 1, 2, 3, 5'));
  assert.equal(await page.locator('[data-uws-panel=inspect]').isVisible(),true);checks.push('archived-name search selects exact model');
  await page.locator('[data-uws-action=compare]').click();await page.waitForFunction(()=>document.querySelector('#sw-sources').textContent.includes('A000045'));assert.equal(await page.locator('[data-uws-tool-panel=comparison]').isVisible(),true);checks.push('selected model plots in same workspace');

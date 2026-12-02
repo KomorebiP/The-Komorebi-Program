@@ -18,7 +18,7 @@ async function fit(page){
 async function ready(page){
   await page.locator('[data-library-ready=true]').waitFor({timeout:90000});
   await page.check('#uws-tools-toggle');
-  if(await page.locator('[data-uws-tab=find][aria-current=page]').count())await page.locator('#uws-search-advanced').click();
+
 }
 async function visit(page,name,kind){
   await page.goto(href(name));await ready(page);
@@ -249,7 +249,7 @@ async function visit(page,name,kind){
       await page.locator('#tr-matrices .math-pair[data-math-pair-ready=true]').first().waitFor({timeout:30000});
       await fit(page);
       await visit(page,'sequence-compare.html','compare');
-      assert.equal(await page.locator('#sl-search:visible,#tr-form:visible,#sl-oeis-form:visible').count(),0);
+      assert.equal(await page.locator('#tr-form:visible,#sl-oeis-form:visible').count(),0);assert.equal(await page.locator('#sl-search').isVisible(),true,'The shared search remains available while comparing records');
       assert.equal(await page.locator('#sw-add-form').isVisible(),true);
       await page.fill('#sw-record','KSEQ-000025');
       await page.getByRole('button',{name:'Add record',exact:true}).click();
@@ -562,7 +562,7 @@ async function visit(page,name,kind){
       await restored.close();
       await fit(page);
       await visit(page,'sequence-research.html','research');
-      assert.equal(await page.locator('#sl-search:visible,#tr-form:visible,#sw-form:visible,#sl-oeis-form:visible').count(),0);
+      assert.equal(await page.locator('#tr-form:visible,#sw-form:visible,#sl-oeis-form:visible').count(),0);assert.equal(await page.locator('#sl-search').isVisible(),true);
       assert.equal(await page.locator('#research-families .sl-topic-disclosure').evaluate(el=>el.open),true,
         'The dedicated research directory must show its family groups on arrival');
       assert.equal(await page.locator('#research-families .sl-research-group ul a:visible').count(),9);
@@ -588,7 +588,7 @@ async function visit(page,name,kind){
       await page.locator('#cg-chart svg').first().waitFor({state:'detached',timeout:30000});
 
       assert.equal(await page.locator('#research-graph>details').evaluate(el=>el.open),true);
-      assert.equal(await page.locator('#modular-explorer:visible,#sequence-identification:visible,#sl-search:visible').count(),0);
+      assert.equal(await page.locator('#modular-explorer:visible,#sequence-identification:visible').count(),0);assert.equal(await page.locator('#sl-search').isVisible(),true);
       await fit(page);
       await visit(page,'sequence-identify.html','identify');
       await page.locator('#di-form').waitFor({timeout:30000});
@@ -642,7 +642,7 @@ async function visit(page,name,kind){
       await page.goto(href('sequence-research.html#modular-dynamics'));await ready(page);
       assert.ok(page.url().includes('sequence-library.html'),'Old Research modular link must redirect');
       await visit(page,'sequence-oeis.html#oeis','oeis');
-      assert.equal(await page.locator('#sl-search:visible,#tr-form:visible,#sw-form:visible').count(),0);
+      assert.equal(await page.locator('#tr-form:visible,#sw-form:visible').count(),0);assert.equal(await page.locator('#sl-search').isVisible(),true);
       assert.equal(await page.locator('[data-uws-tool-panel=reference]').isVisible(),true);
       assert.match(await page.locator('[data-library]').getAttribute('data-oeis-snapshot'),/^[0-9a-f]{64}$/);
       assert.equal(await page.locator('#sl-oeis-query').isVisible(),true);

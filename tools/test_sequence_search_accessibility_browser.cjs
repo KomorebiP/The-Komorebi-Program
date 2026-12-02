@@ -14,7 +14,7 @@ let browser,activePage;
 
 async function ready(page){
   await page.locator('[data-library-ready=true]').waitFor({timeout:90000});
-  if(await page.locator('[data-uws-panel=find]:visible').count())await page.locator('#uws-search-advanced').click();
+  if(await page.locator('#sl-search').count())await page.locator('#sl-search details').first().evaluate(e=>e.open=true);
 }
 async function settle(page){
   await page.evaluate(async()=>{
@@ -219,8 +219,8 @@ async function contrast(page){
       assert.match(await page.locator('#sl-result-state').textContent(),/previous successful search/i);
       // A scope/filter action with the invalid draft must retain the successful view.
       await page.locator('[data-scope=families]').click();
-      assert.equal(await page.locator('#sl-scope').inputValue(),'records');
-      assert.equal(await page.locator('[data-scope=records]').getAttribute('aria-pressed'),'true');
+      assert.equal(await page.locator('#sl-scope').inputValue(),'all');
+      assert.equal(await page.locator('[data-scope=all]').getAttribute('aria-pressed'),'true');
       assert.equal(await page.locator('[data-scope=families]').getAttribute('aria-pressed'),'false');
       assert.deepEqual(await resultIds(page),oldIds);
       assert.equal(await page.locator('#sl-count').textContent(),oldCount);
@@ -233,7 +233,7 @@ async function contrast(page){
       assert.deepEqual(await resultIds(page),oldIds);
       await page.locator('#sl-query').screenshot({path:path.join(output,'invalid-query-'+width+'.png')});
       await page.locator('#sl-clear').click();
-      assert.equal(await page.locator('#sl-scope').inputValue(),'records');
+      assert.equal(await page.locator('#sl-scope').inputValue(),'all');
       assert.equal(await page.locator('#sl-result-state').isVisible(),false);
       assert.equal(await page.locator('#sl-error').isVisible(),false);
       assert.equal(await page.locator('#sl-query').getAttribute('aria-invalid'),null);
