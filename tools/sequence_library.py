@@ -269,7 +269,7 @@ def build(site,atlas):
     source_files += ['research/sequence-formula-calculator-2026-12-01/'+name for name in ['README.md','PROOFS.md','GAPS.md']]
     # Include the exact static module closure needed by the calculator tests.
     from re import finditer
-    root=site.root.resolve();pending=[root/name for name in ['tools/test_sequence_formula_calculator.mjs','website/assets/sequence-formula-calculator-ui.mjs','website/assets/sequence-formula-calculator-worker.mjs']];closure=set()
+    root=site.root.resolve();pending=[root/name for name in ['tools/test_sequence_relation_examples.mjs','tools/test_sequence_formula_calculator.mjs','website/assets/sequence-formula-calculator-ui.mjs','website/assets/sequence-formula-calculator-worker.mjs']];closure=set()
     while pending:
         path=pending.pop().resolve()
         if path in closure:continue
@@ -312,6 +312,7 @@ def build(site,atlas):
     workspace_modules=['sequence-workspace-core.mjs','sequence-rational-core.mjs','sequence-modular-transfer-core.mjs','sequence-four-lane-core.mjs','sequence-connection-worker.mjs','sequence-workspace-ui.mjs']
     scripts+=workspace_modules
     access_modules=['sequence-recurrence-channels-core.mjs','sequence-formula-calculator-core.mjs','sequence-formula-calculator-ui.mjs','sequence-formula-calculator-worker.mjs','sequence-formula-search.mjs','sequence-contextual-formulas.mjs','sequence-formula-library.mjs','sequence-formula-library-ui.mjs','sequence-reading-options.mjs','sequence-formula-blocks.mjs','sequence-access-core.mjs','sequence-access-ui.mjs','sequence-archive-text-core.mjs','sequence-archive-text-worker.mjs','sequence-archive-text-ui.mjs','sequence-archive-search-core.mjs','sequence-archive-inspector.mjs','sequence-union-query-core.mjs','sequence-union-certificate.mjs','sequence-union-query-worker.mjs']
+    access_modules+=['sequence-authored-core.mjs','sequence-authored-ui.mjs','sequence-authored-worker.mjs','sequence-record-reading.mjs','sequence-record-reading-ui.mjs','sequence-explicit-sums.mjs']
     scripts+=access_modules
     scripts+=['sequence-overlap-ui.mjs']
     scripts+=['sequence-union-tail-ui.mjs']
