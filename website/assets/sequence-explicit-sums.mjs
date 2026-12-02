@@ -10,6 +10,8 @@ export function finiteSumReading(model){
 }
 
 export function formulaKind(title='',kind=''){
+  const declared={'finite sum':'Finite sums','coefficient formula':'Coefficient formulas','generating function':'Generating functions','recurrence':'Recurrences','differential equation':'Differential equations','closed form':'Closed forms'};
+  if(Object.hasOwn(declared,String(kind).trim().toLowerCase()))return declared[String(kind).trim().toLowerCase()];
   const text=(title+' '+kind).toLowerCase();
   if(/differential equation/.test(text))return 'Differential equations';
   if(/recurr/.test(text))return 'Recurrences';
