@@ -11,12 +11,12 @@ export function mountRecordReading(root,{library,network,select,selectLibrary,op
  function windowText(window){$('uws-reading-terms').textContent=window?'Exact values from index '+window.offset+': '+window.terms.slice(0,12).join(', ')+(window.terms.length>12?' …':''):'Exact values are available in the record or its source when no stored window is supplied.';}
  return {clear(){request++;$('uws-sequence-reader').hidden=true;$('uws-reader-relations-list').replaceChildren();$('uws-reader-summary').textContent='';root.dataset.recordReaderReady='false';},window:windowText,async render(record,window,isCurrent=()=>true){
   const ticket=++request;$('uws-sequence-reader').hidden=false;windowText(window);const out=$('uws-reader-relations-list');out.replaceChildren();node('p','Loading recorded relationships…',out);
-  const rows=await library();if(ticket!==request||!isCurrent())return;
+  let rows=[],libraryError;try{rows=await library();}catch(e){libraryError=e;}if(ticket!==request||!isCurrent())return;
   let data,error;try{data=await network();}catch(e){error=e;}
   if(ticket!==request||!isCurrent())return;
   const profile=recordRelations(record,rows,data),available=root.querySelectorAll('#uws-selected-formulas :is([data-stored-formula],[data-derived-formula],[data-related-expression])').length,names=new Map((data?.records||[]).map(r=>[r.id,r.name]));
   const sourceLeads=root.querySelectorAll('#uws-selected-formulas [data-contextual-formula]').length;
-  $('uws-reader-summary').textContent=available+' available representations'+(sourceLeads?' · '+sourceLeads+' checked source leads':'')+' · '+(error?profile.declared.length+' library relationships; relationship index unavailable':(profile.edges.length+profile.declared.length)+' recorded relationships')+'.';
+  $('uws-reader-summary').textContent=(available===0&&sourceLeads?'Checked source formulas':available+' available representations')+(sourceLeads?' · '+sourceLeads+' checked source leads':'')+' · '+(error?profile.declared.length+' library relationships; relationship index unavailable':(profile.edges.length+profile.declared.length)+' recorded relationships')+(libraryError?' · maintained relationships unavailable':'')+'.';
   out.replaceChildren();let shown=0;
   for(const relation of profile.declared){
     const product=relation.operator_type==='egf-convolution',inputs=product?relation.input_records:[relation.source_record],targetSymbol=product?'c':'b';
@@ -62,8 +62,9 @@ export function mountRecordReading(root,{library,network,select,selectLibrary,op
    shown=Math.min(shown+6,profile.edges.length);more.hidden=shown>=profile.edges.length;more.textContent='Show 6 more relationships ('+shown+' of '+profile.edges.length+')';enhanceMath(out);
   }
   const more=node('button','',out);more.type='button';more.onclick=next;
+  if(libraryError){node('p','Maintained relationships could not load. The selected source formulas and stored values remain available.',out);const retry=node('button','Retry library relationships',out);retry.type='button';retry.onclick=()=>this.render(record,window,isCurrent);}
   if(error){node('p','The relationship index could not load. Retry to read the recorded connections.',out);const retry=node('button','Retry relationships',out);retry.type='button';retry.onclick=()=>this.render(record,window,isCurrent);}
-  else if(!profile.edges.length&&!profile.declared.length)node('p','No direct relationship is recorded for this selection in the curated network. Its formulas and source records above remain available; the model-connection explorer covers additional constructions.',out);
+  else if(!libraryError&&!profile.edges.length&&!profile.declared.length)node('p','No direct relationship is recorded for this selection in the curated network. Its formulas and source records above remain available; the model-connection explorer covers additional constructions.',out);
   next();out.append(more);
   if(profile.labels.length){const b=node('button','Explore further connections for '+profile.labels[0],out);b.type='button';b.onclick=()=>{if(isCurrent())openRelations(profile.labels[0]);};}
   root.dataset.recordReaderReady='true';

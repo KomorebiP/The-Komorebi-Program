@@ -13,7 +13,8 @@ def load(root):
 
 def build(site):
     rows=load(site.root)
-    dataset=dict(schema=1,edition='SFA-08',records=rows,source_identity='CONDITIONAL',new_oeis_admissions=0,license='OEIS source material: CC BY-SA 4.0, OEIS Foundation Inc. and contributors. Derived implementation: Komorebi P.')
+    owners=[json.loads(line) for line in (Path(site.root)/EDITION/'data/sources.jsonl').read_text(encoding='utf-8').splitlines()]
+    dataset=dict(source_names={r['id']:r['name'] for r in owners},schema=1,edition='SFA-08',records=rows,source_identity='CONDITIONAL',new_oeis_admissions=0,license='OEIS source material: CC BY-SA 4.0, OEIS Foundation Inc. and contributors. Derived implementation: Komorebi P.')
     site.write('assets/sequence-contextual-formulas.json',json.dumps(dataset,ensure_ascii=False,separators=(',',':'))+'\n')
     parts=['<h1>Checked contextual formulas</h1><p><a href="sequence-library.html">Open the unified Sequence Library</a>. These source leads also appear within each selected sequence. This static index supports reading without JavaScript.</p><p>839 declarations on 826 labels; 666 generating-function certificates for parsed expressions. Finite source agreement does not establish an infinite OEIS identity. All external identifications remain CONDITIONAL.</p><p>Source material: OEIS Foundation Inc. and contributors, <a href="https://oeis.org/wiki/The_OEIS_End-User_License_Agreement">CC BY-SA 4.0</a>. Parsing and derived certificates: Komorebi P.</p>']
     for r in rows:
