@@ -34,12 +34,12 @@ class GeneralizedFamiliesTests(unittest.TestCase):
             for heading in source['headings']:
                 self.assertLessEqual(heading['line'], len(text.splitlines()))
         definitions = family_definitions()
-        self.assertEqual(len(definitions), 47)
+        self.assertEqual(len(definitions), 48)
         self.assertEqual(sum(bool(f['engine']) for f in definitions), 10)
         self.assertEqual(sum(f['family_type']=='analytic family' for f in definitions),13)
-        self.assertEqual(sum(f['family_type']=='discrete construction' for f in definitions),23)
+        self.assertEqual(sum(f['family_type']=='discrete construction' for f in definitions),24)
         self.assertEqual(sum(f['family_type']=='reference collection' for f in definitions),1)
-        self.assertTrue(all(f['source'].startswith('https://github.com/') and '#L' in f['source'] for f in definitions))
+        self.assertTrue(all(f['source'].startswith('https://github.com/') and ('#L' in f['source'] or f['id']=='GF-SFA11-RECURRENCE-CHANNELS') for f in definitions))
         self.assertTrue(all('record_ids' not in family for family in definitions))
 
     def test_family_memberships_do_not_change_integer_records(self):
@@ -48,7 +48,7 @@ class GeneralizedFamiliesTests(unittest.TestCase):
         data = family_catalogue(entries)
         self.assertEqual(entries,before)
         ids = {e['id'] for e in entries}
-        self.assertEqual(len(data['relations']), 1359)
+        self.assertEqual(len(data['relations']), 1371)
         from sequence_authored_reading import reading_relations
         self.assertEqual({e['key'] for e in data['relations'] if e['key'].startswith('SFA-05:')},
                          {e['key'] for e in reading_relations()})
@@ -79,9 +79,9 @@ class GeneralizedFamiliesTests(unittest.TestCase):
         self.assertIsNone(reference['engine'])
 
     def test_complete_record_coverage_does_not_offer_unsupported_section_parents(self):
-        self.assertEqual(len(self.entries),2358)
+        self.assertEqual(len(self.entries),2370)
         self.assertTrue(all(membership(entry) for entry in self.entries))
-        self.assertEqual(self.data['record_coverage'],dict(records=2358,assigned=2358))
+        self.assertEqual(self.data['record_coverage'],dict(records=2370,assigned=2370))
         expected={
             'KSEQ-000027':('naturals',['0','1','2','3','4','5','6','7']),
             'KSEQ-000028':('odd',['1','3','5','7','9','11','13','15']),
@@ -150,10 +150,10 @@ class GeneralizedFamiliesTests(unittest.TestCase):
             def page(self,path,title,body):self.pages[path]=body
         site=Site()
         build_pages(site,self.data,lambda body,*args,**kwargs:body)
-        self.assertEqual(len(site.pages),48)
+        self.assertEqual(len(site.pages),49)
         exported=json.loads(site.files['assets/sequence-generalized-data.json'])
         index=list(csv.DictReader(io.StringIO(site.files['assets/sequence-generalized-index.csv'])))
-        self.assertEqual(len(index),47)
+        self.assertEqual(len(index),48)
         self.assertEqual({row['id'] for row in index},{family['id'] for family in exported['families']})
         for family in exported['families']:
             body=site.pages[family['url']]
