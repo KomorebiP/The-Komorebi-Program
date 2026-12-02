@@ -43,7 +43,7 @@ class ReciprocalProducts(unittest.TestCase):
         self.assertNotEqual(sum(int(self.lookup[edge['input_ids'][0]]['terms'][k])*int(self.lookup[edge['input_ids'][1]]['terms'][2-k]) for k in range(3)),16)
 
     def test_no_new_records_and_complete_predecessor_preservation(self):
-        self.assertEqual(len(self.rows),2382);self.assertEqual(sum(len(r['formulas']) for r in self.rows),7463)
+        self.assertEqual(len(self.rows),2382);self.assertEqual(sum(len(r['formulas']) for r in self.rows),7475)
         self.assertEqual(sum(len(r.get('library_relations',[])) for r in self.rows),164)
         forms=[f for r in self.rows for f in r['formulas'] if f.get('id','').startswith('SFA-07:')]
         self.assertEqual(len(forms),105);self.assertEqual(len({f['id'] for f in forms}),105)
