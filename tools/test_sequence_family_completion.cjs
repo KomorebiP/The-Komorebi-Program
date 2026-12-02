@@ -149,7 +149,7 @@ async function explorerRefinements(page,width){
       page.on('pageerror',error=>report.errors.push({width,message:error.message}));
       await page.goto(url('sequence-library.html?scope=families#library-search'));
       await ready(page);await math(page);
-      assert.match(await page.locator('#sl-count').textContent(),/47 matching families/);
+      assert.match(await page.locator('#sl-count').textContent(),/48 matching families/);
       assert.equal(await page.locator('#sl-results>li').count(),24);
       assert.equal(await page.locator('[data-scope=families]').getAttribute('aria-pressed'),'true');
       assert.equal(await page.locator('#sl-saved-status').isVisible(),false);
@@ -173,15 +173,15 @@ async function explorerRefinements(page,width){
       }
 
       await page.locator('#sl-next').click();
-      assert.match(await page.locator('#sl-count').textContent(),/25–47/);
+      assert.match(await page.locator('#sl-count').textContent(),/25–48/);
       assert.equal(await page.evaluate(()=>document.activeElement.id),'sl-count');
       await page.reload();await ready(page);
-      assert.match(await page.locator('#sl-count').textContent(),/25–47/);
+      assert.match(await page.locator('#sl-count').textContent(),/25–48/);
       await query(page,'Hankel');
       assert.equal(await page.locator('#sl-results>li[data-result-id="GF-BLOCK-HANKEL"]').count(),1);
       await page.locator('#sl-clear').click();
       assert.equal(await page.inputValue('#sl-scope'),'families');
-      assert.match(await page.locator('#sl-count').textContent(),/47 matching families/);
+      assert.match(await page.locator('#sl-count').textContent(),/48 matching families/);
 
       await page.locator('#sl-search details').evaluate(element=>{element.open=true;});
       for(const key of ['collection','kind','representation','status','hits','saved','match']){
@@ -221,7 +221,7 @@ async function explorerRefinements(page,width){
       assert.equal(await page.locator('#sl-export').isDisabled(),true);
       await page.locator('#sl-reset').click();
       assert.equal(await page.inputValue('#sl-scope'),'families');
-      assert.match(await page.locator('#sl-count').textContent(),/47 matching families/);
+      assert.match(await page.locator('#sl-count').textContent(),/48 matching families/);
 
       await query(page,'id:GF-BLOCK-HANKEL');
       await page.locator('#sl-results a').filter({hasText:'Read construction and examples'}).click();
@@ -275,7 +275,7 @@ async function explorerRefinements(page,width){
     const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:1000}});
     const page=active=await nojs.newPage();
     await page.goto(url('generalized-families/index.html'));
-    assert.equal(await page.locator('[data-library]>ol>li').count(),47);
+    assert.equal(await page.locator('[data-library]>ol>li').count(),48);
     assert.equal(await page.locator('#research-coverage article').count(),12);
     await fits(page,{staticOnly:true});
     await page.goto(url('generalized-families/GF-SMITH-POLYNOMIALS.html'));
