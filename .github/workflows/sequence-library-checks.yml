@@ -121,6 +121,8 @@ jobs:
           python -B -m unittest discover -s tools -p 'test_sequence_context*.py' -v
           node --test tools/test_sequence_contextual_formulas.mjs
           node --test tools/test_sequence_formula_search.mjs
+          node --test tools/test_sequence_formula_calculator.mjs
+          python -B tools/check_sequence_formula_calculator.py --output .sequence-checks/reports/formula-calculator-arithmetic.json
           python -B -m unittest discover -s tools -p 'test_sequence_formula_search.py' -v
           node --test tools/test_sequence_relation_examples.mjs
           node --test tools/test_sequence_declared_relations.mjs
@@ -183,6 +185,7 @@ jobs:
           node tools/test_sequence_reciprocal_products_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/reciprocal-products
           node tools/test_sequence_contextual_formulas_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/contextual-formulas
           node tools/test_sequence_formula_search_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/formula-search
+          node tools/test_sequence_formula_calculator_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/formula-calculator
           node tools/test_sequence_complete_interface_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/complete-interface
           node tools/test_sequence_record_reading_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/record-reading
           node tools/test_sequence_reading_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/sequence-reading 2>&1 | tee .sequence-checks/reports/sequence-reading.log
