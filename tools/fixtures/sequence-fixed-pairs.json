@@ -1,0 +1,3130 @@
+{
+  "record_id": "SFA-13:retained-fixture",
+  "models_sha256": "6ddf5cced9392db4fcda6f550727dff113cb94fbd7d84fdc926dce00319fd7a8",
+  "authored": [
+    {
+      "id": "SFA11-RC-01",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "1",
+        "3",
+        "3",
+        "5",
+        "5",
+        "11",
+        "11",
+        "21",
+        "21",
+        "43",
+        "43",
+        "85",
+        "85",
+        "171",
+        "171",
+        "341",
+        "341",
+        "683",
+        "683",
+        "1365"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "8ec658d81e850ed0239d22f3e0d79d3afacbd0bb0ddcef75e51e6f2797656388",
+      "construction_model": {
+        "p": [
+          "0",
+          "1",
+          "1"
+        ],
+        "q": [
+          "1",
+          "0",
+          "-1",
+          "0",
+          "-2"
+        ],
+        "homogeneous_start": 4,
+        "seeds": [
+          "0",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "recurrence",
+        "d": 2,
+        "r": 0,
+        "q": 1,
+        "u": 1,
+        "v": 2,
+        "weights": [
+          1,
+          1
+        ],
+        "alpha": [
+          0,
+          1
+        ],
+        "beta": [
+          1,
+          1
+        ]
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA11-RC-02",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "0",
+        "1",
+        "-1",
+        "1",
+        "-1",
+        "3",
+        "-11",
+        "33",
+        "-85",
+        "203",
+        "-475",
+        "1121",
+        "-2685",
+        "6491",
+        "-15731",
+        "38081",
+        "-92021",
+        "222123",
+        "-536011",
+        "1293633",
+        "-3122765",
+        "7539163",
+        "-18202115",
+        "43945441"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "d9f596d2d645e2229726ab8e6c2525d4d74737740fdfe965ceb6ff3f0a9782f4",
+      "construction_model": {
+        "p": [
+          "0",
+          "1",
+          "3",
+          "2"
+        ],
+        "q": [
+          "1",
+          "4",
+          "5",
+          "2",
+          "-2"
+        ],
+        "homogeneous_start": 4,
+        "seeds": [
+          "0",
+          "1",
+          "-1",
+          "1"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "recurrence",
+        "d": 2,
+        "r": 1,
+        "q": 1,
+        "u": 1,
+        "v": 2,
+        "weights": [
+          1,
+          1
+        ],
+        "alpha": [
+          0,
+          1
+        ],
+        "beta": [
+          1,
+          1
+        ]
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA11-RC-03",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "0",
+        "2",
+        "-1",
+        "1",
+        "2",
+        "-3",
+        "2",
+        "6",
+        "-7",
+        "5",
+        "14",
+        "-17",
+        "12",
+        "34",
+        "-41",
+        "29",
+        "82",
+        "-99",
+        "70",
+        "198",
+        "-239",
+        "169",
+        "478",
+        "-577"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "38c2446873ebad15287ceaa83e3e232db24f5e71db556c5391c0c2ad377fee1f",
+      "construction_model": {
+        "p": [
+          "0",
+          "2",
+          "-1",
+          "1",
+          "-2",
+          "-1"
+        ],
+        "q": [
+          "1",
+          "0",
+          "0",
+          "-2",
+          "0",
+          "0",
+          "-1"
+        ],
+        "homogeneous_start": 6,
+        "seeds": [
+          "0",
+          "2",
+          "-1",
+          "1",
+          "2",
+          "-3"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "recurrence",
+        "d": 3,
+        "r": 0,
+        "q": 1,
+        "u": 2,
+        "v": 1,
+        "weights": [
+          1,
+          1,
+          -1
+        ],
+        "alpha": [
+          0,
+          2,
+          1
+        ],
+        "beta": [
+          1,
+          2,
+          3
+        ]
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA11-RC-04",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "0",
+        "2",
+        "3",
+        "4",
+        "8",
+        "17",
+        "31",
+        "55",
+        "113",
+        "266",
+        "648",
+        "1567",
+        "3759",
+        "8965",
+        "21237",
+        "49982",
+        "117136",
+        "274009",
+        "640703",
+        "1498367",
+        "3505309",
+        "8203294",
+        "19203276",
+        "44961755"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "bd43758d32e7e9ef35f22502e56f78170025ff5d8c97b59ddb5758589427eacf",
+      "construction_model": {
+        "p": [
+          "0",
+          "2",
+          "-9",
+          "16",
+          "-15",
+          "5"
+        ],
+        "q": [
+          "1",
+          "-6",
+          "15",
+          "-22",
+          "21",
+          "-12",
+          "2"
+        ],
+        "homogeneous_start": 6,
+        "seeds": [
+          "0",
+          "2",
+          "3",
+          "4",
+          "8",
+          "17"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "recurrence",
+        "d": 3,
+        "r": -1,
+        "q": 1,
+        "u": 2,
+        "v": 1,
+        "weights": [
+          1,
+          1,
+          -1
+        ],
+        "alpha": [
+          0,
+          2,
+          1
+        ],
+        "beta": [
+          1,
+          2,
+          3
+        ]
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA11-RC-05",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "1",
+        "0",
+        "4",
+        "-1",
+        "0",
+        "-2",
+        "4",
+        "4",
+        "-4",
+        "-4",
+        "-8",
+        "12",
+        "-8",
+        "0",
+        "-32",
+        "8",
+        "0",
+        "16",
+        "-32",
+        "-32",
+        "32",
+        "32",
+        "64",
+        "-96"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "0d60f152b5d55b9d68d338fb2acee3cdf2bc6fc9c834bc423990ac372f9cea2a",
+      "construction_model": {
+        "p": [
+          "1",
+          "0",
+          "4",
+          "-1",
+          "-2",
+          "-2",
+          "-4",
+          "6"
+        ],
+        "q": [
+          "1",
+          "0",
+          "0",
+          "0",
+          "-2",
+          "0",
+          "0",
+          "0",
+          "4"
+        ],
+        "homogeneous_start": 8,
+        "seeds": [
+          "1",
+          "0",
+          "4",
+          "-1",
+          "0",
+          "-2",
+          "4",
+          "4"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "recurrence",
+        "d": 4,
+        "r": 0,
+        "q": 2,
+        "u": 1,
+        "v": -1,
+        "weights": [
+          1,
+          -1,
+          2,
+          1
+        ],
+        "alpha": [
+          1,
+          0,
+          2,
+          -1
+        ],
+        "beta": [
+          0,
+          1,
+          1,
+          2
+        ]
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA11-RC-06",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "1",
+        "-2",
+        "8",
+        "-33",
+        "120",
+        "-394",
+        "1212",
+        "-3596",
+        "10492",
+        "-30396",
+        "87544",
+        "-249492",
+        "697944",
+        "-1897040",
+        "4942208",
+        "-12073656",
+        "26432768",
+        "-45439728",
+        "21655968",
+        "317155680",
+        "-2209166304",
+        "10724832480",
+        "-45401714624",
+        "178535872928"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "d6e47b7f28fa6263e50aa02c866ce978acc2b1577eda201e8b9f356954046ae0",
+      "construction_model": {
+        "p": [
+          "1",
+          "14",
+          "88",
+          "319",
+          "710",
+          "954",
+          "700",
+          "214"
+        ],
+        "q": [
+          "1",
+          "16",
+          "112",
+          "448",
+          "1118",
+          "1776",
+          "1744",
+          "960",
+          "228"
+        ],
+        "homogeneous_start": 8,
+        "seeds": [
+          "1",
+          "-2",
+          "8",
+          "-33",
+          "120",
+          "-394",
+          "1212",
+          "-3596"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "recurrence",
+        "d": 4,
+        "r": 2,
+        "q": 2,
+        "u": 1,
+        "v": -1,
+        "weights": [
+          1,
+          -1,
+          2,
+          1
+        ],
+        "alpha": [
+          1,
+          0,
+          2,
+          -1
+        ],
+        "beta": [
+          0,
+          1,
+          1,
+          2
+        ]
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA11-RC-07",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "1",
+        "0",
+        "-2",
+        "-6",
+        "-4",
+        "2",
+        "20",
+        "16",
+        "0",
+        "-56",
+        "-48",
+        "-8",
+        "144",
+        "128",
+        "32",
+        "-352",
+        "-320",
+        "-96",
+        "832",
+        "768",
+        "256",
+        "-1920",
+        "-1792",
+        "-640"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "c3d1ba1fc145c29cc2227bf9b1df15b010a075bb9e6fc85c9575175bb5a4b621",
+      "construction_model": {
+        "p": [
+          "1",
+          "0",
+          "-2",
+          "-2",
+          "-4",
+          "-6"
+        ],
+        "q": [
+          "1",
+          "0",
+          "0",
+          "4",
+          "0",
+          "0",
+          "4"
+        ],
+        "homogeneous_start": 6,
+        "seeds": [
+          "1",
+          "0",
+          "-2",
+          "-6",
+          "-4",
+          "2"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "recurrence",
+        "d": 3,
+        "r": 0,
+        "q": -2,
+        "u": 2,
+        "v": -1,
+        "weights": [
+          1,
+          2,
+          -1
+        ],
+        "alpha": [
+          1,
+          0,
+          2
+        ],
+        "beta": [
+          3,
+          1,
+          1
+        ]
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA11-RC-08",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "1",
+        "-1",
+        "-1",
+        "-1",
+        "9",
+        "-19",
+        "39",
+        "-111",
+        "321",
+        "-837",
+        "2079",
+        "-5157",
+        "12825",
+        "-31671",
+        "77463",
+        "-188163",
+        "454977",
+        "-1095849",
+        "2629503",
+        "-6287625",
+        "14988969",
+        "-35635707",
+        "84516615",
+        "-200001879"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "7a58633ef0bffdc9bc46aa7dd27962b37333b0631d3ad53eb379e3e626d9c9d2",
+      "construction_model": {
+        "p": [
+          "1",
+          "5",
+          "8",
+          "2",
+          "-9",
+          "-13"
+        ],
+        "q": [
+          "1",
+          "6",
+          "15",
+          "24",
+          "27",
+          "18",
+          "9"
+        ],
+        "homogeneous_start": 6,
+        "seeds": [
+          "1",
+          "-1",
+          "-1",
+          "-1",
+          "9",
+          "-19"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "recurrence",
+        "d": 3,
+        "r": 1,
+        "q": -2,
+        "u": 2,
+        "v": -1,
+        "weights": [
+          1,
+          2,
+          -1
+        ],
+        "alpha": [
+          1,
+          0,
+          2
+        ],
+        "beta": [
+          3,
+          1,
+          1
+        ]
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA11-RC-09",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "2",
+        "2",
+        "-4",
+        "3",
+        "16",
+        "-5",
+        "-56",
+        "21",
+        "200",
+        "-73",
+        "-712",
+        "261",
+        "2536",
+        "-929",
+        "-9032",
+        "3309",
+        "32168",
+        "-11785",
+        "-114568",
+        "41973",
+        "408040",
+        "-149489",
+        "-1453256",
+        "532413"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "56c913b79721ec4f9791af57a9c7211977e05034f1e077d26b169701fac8dc00",
+      "construction_model": {
+        "p": [
+          "2",
+          "2",
+          "2",
+          "9"
+        ],
+        "q": [
+          "1",
+          "0",
+          "3",
+          "0",
+          "-2"
+        ],
+        "homogeneous_start": 4,
+        "seeds": [
+          "2",
+          "2",
+          "-4",
+          "3"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "recurrence",
+        "d": 2,
+        "r": 0,
+        "q": -1,
+        "u": 3,
+        "v": 2,
+        "weights": [
+          2,
+          -1
+        ],
+        "alpha": [
+          1,
+          -2
+        ],
+        "beta": [
+          2,
+          3
+        ]
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA11-RC-10",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "2",
+        "6",
+        "12",
+        "19",
+        "40",
+        "179",
+        "876",
+        "3441",
+        "10712",
+        "26679",
+        "52836",
+        "84217",
+        "142528",
+        "497495",
+        "2463516",
+        "10357353",
+        "34527944",
+        "92034855",
+        "195696468",
+        "330569017",
+        "512554576",
+        "1392811511",
+        "6760447116",
+        "30435273033"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "4f08093aa7ee77fc53659cbe7093d0f737312815a7ff031e59c607d239b7b712",
+      "construction_model": {
+        "p": [
+          "2",
+          "-10",
+          "18",
+          "-3"
+        ],
+        "q": [
+          "1",
+          "-8",
+          "27",
+          "-44",
+          "26"
+        ],
+        "homogeneous_start": 4,
+        "seeds": [
+          "2",
+          "6",
+          "12",
+          "19"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "recurrence",
+        "d": 2,
+        "r": -2,
+        "q": -1,
+        "u": 3,
+        "v": 2,
+        "weights": [
+          2,
+          -1
+        ],
+        "alpha": [
+          1,
+          -2
+        ],
+        "beta": [
+          2,
+          3
+        ]
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA11-RC-11",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "1",
+        "-2",
+        "0",
+        "-1",
+        "6",
+        "-3",
+        "18",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "0d795fda2acdc4db4d62119c0dfdd05d9f925294a4e7205437c92475af9fee4e",
+      "construction_model": {
+        "p": [
+          "1",
+          "-2",
+          "0",
+          "-1",
+          "6",
+          "-3",
+          "18",
+          "3"
+        ],
+        "q": [
+          "1"
+        ],
+        "homogeneous_start": 8,
+        "seeds": [
+          "1",
+          "-2",
+          "0",
+          "-1",
+          "6",
+          "-3",
+          "18",
+          "3"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "recurrence",
+        "d": 4,
+        "r": 0,
+        "q": 3,
+        "u": 0,
+        "v": 0,
+        "weights": [
+          1,
+          -1,
+          2,
+          1
+        ],
+        "alpha": [
+          1,
+          2,
+          0,
+          -1
+        ],
+        "beta": [
+          2,
+          1,
+          3,
+          1
+        ]
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA11-RC-12",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "1",
+        "-4",
+        "12",
+        "-33",
+        "94",
+        "-295",
+        "1022",
+        "-3765",
+        "14128",
+        "-52400",
+        "189056",
+        "-659232",
+        "2218752",
+        "-7216640",
+        "22736384",
+        "-69570304",
+        "207298560",
+        "-603004928",
+        "1716256768",
+        "-4789190656",
+        "13126336512",
+        "-35393175552",
+        "94016241664",
+        "-246340452352"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "14c6b71c72fd24037b62c26bb0e6cfae05b2739e7ddb8e7503620b62b4f2c2a3",
+      "construction_model": {
+        "p": [
+          "1",
+          "12",
+          "60",
+          "159",
+          "238",
+          "201",
+          "110",
+          "59"
+        ],
+        "q": [
+          "1",
+          "16",
+          "112",
+          "448",
+          "1120",
+          "1792",
+          "1792",
+          "1024",
+          "256"
+        ],
+        "homogeneous_start": 8,
+        "seeds": [
+          "1",
+          "-4",
+          "12",
+          "-33",
+          "94",
+          "-295",
+          "1022",
+          "-3765"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "recurrence",
+        "d": 4,
+        "r": 2,
+        "q": 3,
+        "u": 0,
+        "v": 0,
+        "weights": [
+          1,
+          -1,
+          2,
+          1
+        ],
+        "alpha": [
+          1,
+          2,
+          0,
+          -1
+        ],
+        "beta": [
+          2,
+          1,
+          3,
+          1
+        ]
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/RECURRENCE_CHANNELS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA12-PS-01",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "7",
+        "10",
+        "15",
+        "20",
+        "31",
+        "42",
+        "63",
+        "84",
+        "127",
+        "170",
+        "255",
+        "340",
+        "511",
+        "682",
+        "1023",
+        "1364",
+        "2047",
+        "2730",
+        "4095"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "2986c3eb463a12fb902ce0b8e3bd0ef7270ce051fc04a648f88c3d5bf1d7a7be",
+      "construction_model": {
+        "p": [
+          "0",
+          "1",
+          "1"
+        ],
+        "q": [
+          "1",
+          "-1",
+          "-1",
+          "1",
+          "-2",
+          "2"
+        ],
+        "homogeneous_start": 5,
+        "seeds": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "prefix",
+        "d": 2,
+        "r": 0,
+        "q": 1,
+        "u": 1,
+        "v": 2,
+        "weights": [
+          1,
+          1
+        ],
+        "alpha": [
+          0,
+          1
+        ],
+        "beta": [
+          1,
+          1
+        ],
+        "t": 1
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA12-PS-02",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "0",
+        "1",
+        "0",
+        "1",
+        "0",
+        "3",
+        "-8",
+        "25",
+        "-60",
+        "143",
+        "-332",
+        "789",
+        "-1896",
+        "4595",
+        "-11136",
+        "26945",
+        "-65076",
+        "157047",
+        "-378964",
+        "914669",
+        "-2208096",
+        "5331067",
+        "-12871048",
+        "31074393"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "b584e346703a19a89f7d63771d936cc95f55c0c56f575f8732649f74ccdcc1d0",
+      "construction_model": {
+        "p": [
+          "0",
+          "1",
+          "3",
+          "2"
+        ],
+        "q": [
+          "1",
+          "3",
+          "1",
+          "-3",
+          "-4",
+          "2"
+        ],
+        "homogeneous_start": 5,
+        "seeds": [
+          "0",
+          "1",
+          "0",
+          "1",
+          "0"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "prefix",
+        "d": 2,
+        "r": 1,
+        "q": 1,
+        "u": 1,
+        "v": 2,
+        "weights": [
+          1,
+          1
+        ],
+        "alpha": [
+          0,
+          1
+        ],
+        "beta": [
+          1,
+          1
+        ],
+        "t": 1
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA12-PS-03",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "0",
+        "2",
+        "-3",
+        "4",
+        "-2",
+        "-1",
+        "3",
+        "3",
+        "-10",
+        "15",
+        "-1",
+        "-16",
+        "28",
+        "6",
+        "-47",
+        "76",
+        "6",
+        "-105",
+        "175",
+        "23",
+        "-262",
+        "431",
+        "47",
+        "-624"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "1b0f963a084d25216cf5de049f241ec15d8953d830b7ca4e47adeb7c35551243",
+      "construction_model": {
+        "p": [
+          "0",
+          "2",
+          "-1",
+          "1",
+          "-2",
+          "-1"
+        ],
+        "q": [
+          "1",
+          "1",
+          "0",
+          "-2",
+          "-2",
+          "0",
+          "-1",
+          "-1"
+        ],
+        "homogeneous_start": 7,
+        "seeds": [
+          "0",
+          "2",
+          "-3",
+          "4",
+          "-2",
+          "-1",
+          "3"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "prefix",
+        "d": 3,
+        "r": 0,
+        "q": 1,
+        "u": 2,
+        "v": 1,
+        "weights": [
+          1,
+          1,
+          -1
+        ],
+        "alpha": [
+          0,
+          2,
+          1
+        ],
+        "beta": [
+          1,
+          2,
+          3
+        ],
+        "t": -1
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA12-PS-04",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "0",
+        "2",
+        "1",
+        "3",
+        "5",
+        "12",
+        "19",
+        "36",
+        "77",
+        "189",
+        "459",
+        "1108",
+        "2651",
+        "6314",
+        "14923",
+        "35059",
+        "82077",
+        "191932",
+        "448771",
+        "1049596",
+        "2455713",
+        "5747581",
+        "13455695",
+        "31506060"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "75941207f4c3309c2b126ae03d3e76e5e16dee3a00597fc801ebdf65a72945ac",
+      "construction_model": {
+        "p": [
+          "0",
+          "2",
+          "-9",
+          "16",
+          "-15",
+          "5"
+        ],
+        "q": [
+          "1",
+          "-5",
+          "9",
+          "-7",
+          "-1",
+          "9",
+          "-10",
+          "2"
+        ],
+        "homogeneous_start": 7,
+        "seeds": [
+          "0",
+          "2",
+          "1",
+          "3",
+          "5",
+          "12",
+          "19"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "prefix",
+        "d": 3,
+        "r": -1,
+        "q": 1,
+        "u": 2,
+        "v": 1,
+        "weights": [
+          1,
+          1,
+          -1
+        ],
+        "alpha": [
+          0,
+          2,
+          1
+        ],
+        "beta": [
+          1,
+          2,
+          3
+        ],
+        "t": -1
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA12-PS-05",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "1",
+        "2",
+        "8",
+        "15",
+        "30",
+        "58",
+        "120",
+        "244",
+        "484",
+        "964",
+        "1920",
+        "3852",
+        "7696",
+        "15392",
+        "30752",
+        "61512",
+        "123024",
+        "246064",
+        "492096",
+        "984160",
+        "1968352",
+        "3936736",
+        "7873536",
+        "15746976"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "9f384d9800a205a688c640c2053f078d943d3c50763d1a95578e7ac40177748b",
+      "construction_model": {
+        "p": [
+          "1",
+          "0",
+          "4",
+          "-1",
+          "-2",
+          "-2",
+          "-4",
+          "6"
+        ],
+        "q": [
+          "1",
+          "-2",
+          "0",
+          "0",
+          "-2",
+          "4",
+          "0",
+          "0",
+          "4",
+          "-8"
+        ],
+        "homogeneous_start": 9,
+        "seeds": [
+          "1",
+          "2",
+          "8",
+          "15",
+          "30",
+          "58",
+          "120",
+          "244",
+          "484"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "prefix",
+        "d": 4,
+        "r": 0,
+        "q": 2,
+        "u": 1,
+        "v": -1,
+        "weights": [
+          1,
+          -1,
+          2,
+          1
+        ],
+        "alpha": [
+          1,
+          0,
+          2,
+          -1
+        ],
+        "beta": [
+          0,
+          1,
+          1,
+          2
+        ],
+        "t": 2
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA12-PS-06",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "1",
+        "0",
+        "8",
+        "-17",
+        "86",
+        "-222",
+        "768",
+        "-2060",
+        "6372",
+        "-17652",
+        "52240",
+        "-145012",
+        "407920",
+        "-1081200",
+        "2779808",
+        "-6514040",
+        "13404688",
+        "-18630352",
+        "-15604736",
+        "285946208",
+        "-1637273888",
+        "7450284704",
+        "-30501145216",
+        "117533582496"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "963cd52df41e2a60da7724303a7e1c8b8361bdbd007b09fe0dd10f80c4d02256",
+      "construction_model": {
+        "p": [
+          "1",
+          "14",
+          "88",
+          "319",
+          "710",
+          "954",
+          "700",
+          "214"
+        ],
+        "q": [
+          "1",
+          "14",
+          "80",
+          "224",
+          "222",
+          "-460",
+          "-1808",
+          "-2528",
+          "-1692",
+          "-456"
+        ],
+        "homogeneous_start": 9,
+        "seeds": [
+          "1",
+          "0",
+          "8",
+          "-17",
+          "86",
+          "-222",
+          "768",
+          "-2060",
+          "6372"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "prefix",
+        "d": 4,
+        "r": 2,
+        "q": 2,
+        "u": 1,
+        "v": -1,
+        "weights": [
+          1,
+          -1,
+          2,
+          1
+        ],
+        "alpha": [
+          1,
+          0,
+          2,
+          -1
+        ],
+        "beta": [
+          0,
+          1,
+          1,
+          2
+        ],
+        "t": 2
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA12-PS-07",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "1",
+        "1",
+        "-1",
+        "-7",
+        "-11",
+        "-9",
+        "11",
+        "27",
+        "27",
+        "-29",
+        "-77",
+        "-85",
+        "59",
+        "187",
+        "219",
+        "-133",
+        "-453",
+        "-549",
+        "283",
+        "1051",
+        "1307",
+        "-613",
+        "-2405",
+        "-3045"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "c2e3457d8dae84ed9e3b785a09b89777958064c7d181085e8fc89716c4c23d1c",
+      "construction_model": {
+        "p": [
+          "1",
+          "0",
+          "-2",
+          "-2",
+          "-4",
+          "-6"
+        ],
+        "q": [
+          "1",
+          "-1",
+          "0",
+          "4",
+          "-4",
+          "0",
+          "4",
+          "-4"
+        ],
+        "homogeneous_start": 7,
+        "seeds": [
+          "1",
+          "1",
+          "-1",
+          "-7",
+          "-11",
+          "-9",
+          "11"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "prefix",
+        "d": 3,
+        "r": 0,
+        "q": -2,
+        "u": 2,
+        "v": -1,
+        "weights": [
+          1,
+          2,
+          -1
+        ],
+        "alpha": [
+          1,
+          0,
+          2
+        ],
+        "beta": [
+          3,
+          1,
+          1
+        ],
+        "t": 1
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA12-PS-08",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "1",
+        "0",
+        "-1",
+        "-2",
+        "7",
+        "-12",
+        "27",
+        "-84",
+        "237",
+        "-600",
+        "1479",
+        "-3678",
+        "9147",
+        "-22524",
+        "54939",
+        "-133224",
+        "321753",
+        "-774096",
+        "1855407",
+        "-4432218",
+        "10556751",
+        "-25078956",
+        "59437659",
+        "-140564220"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "d214b4e1cfa24da39cec4b4f7f8e4ae58a00a1a4f38b1dda23014547f116f2d8",
+      "construction_model": {
+        "p": [
+          "1",
+          "5",
+          "8",
+          "2",
+          "-9",
+          "-13"
+        ],
+        "q": [
+          "1",
+          "5",
+          "9",
+          "9",
+          "3",
+          "-9",
+          "-9",
+          "-9"
+        ],
+        "homogeneous_start": 7,
+        "seeds": [
+          "1",
+          "0",
+          "-1",
+          "-2",
+          "7",
+          "-12",
+          "27"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "prefix",
+        "d": 3,
+        "r": 1,
+        "q": -2,
+        "u": 2,
+        "v": -1,
+        "weights": [
+          1,
+          2,
+          -1
+        ],
+        "alpha": [
+          1,
+          0,
+          2
+        ],
+        "beta": [
+          3,
+          1,
+          1
+        ],
+        "t": 1
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA12-PS-09",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "2",
+        "-2",
+        "0",
+        "3",
+        "10",
+        "-25",
+        "-6",
+        "33",
+        "134",
+        "-341",
+        "-30",
+        "321",
+        "1894",
+        "-4717",
+        "402",
+        "2505",
+        "27158",
+        "-66101",
+        "17634",
+        "6705",
+        "394630",
+        "-938749",
+        "424242",
+        "-316071"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "a9485c11956dca47540940880865007870c8989e5fe00fa38778fa0625a6e717",
+      "construction_model": {
+        "p": [
+          "2",
+          "2",
+          "2",
+          "9"
+        ],
+        "q": [
+          "1",
+          "2",
+          "3",
+          "6",
+          "-2",
+          "-4"
+        ],
+        "homogeneous_start": 5,
+        "seeds": [
+          "2",
+          "-2",
+          "0",
+          "3",
+          "10"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "prefix",
+        "d": 2,
+        "r": 0,
+        "q": -1,
+        "u": 3,
+        "v": 2,
+        "weights": [
+          2,
+          -1
+        ],
+        "alpha": [
+          1,
+          -2
+        ],
+        "beta": [
+          2,
+          3
+        ],
+        "t": -2
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA12-PS-10",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "2",
+        "2",
+        "8",
+        "3",
+        "34",
+        "111",
+        "654",
+        "2133",
+        "6446",
+        "13787",
+        "25262",
+        "33693",
+        "75142",
+        "347211",
+        "1769094",
+        "6819165",
+        "20889614",
+        "50255627",
+        "95185214",
+        "140198589",
+        "232157398",
+        "928496715",
+        "4903453686",
+        "20628365661"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "5356bcc3fa869365a7288acc4804f5ecd3655b360e46038621b0f34f251385f5",
+      "construction_model": {
+        "p": [
+          "2",
+          "-10",
+          "18",
+          "-3"
+        ],
+        "q": [
+          "1",
+          "-6",
+          "11",
+          "10",
+          "-62",
+          "52"
+        ],
+        "homogeneous_start": 5,
+        "seeds": [
+          "2",
+          "2",
+          "8",
+          "3",
+          "34"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "prefix",
+        "d": 2,
+        "r": -2,
+        "q": -1,
+        "u": 3,
+        "v": 2,
+        "weights": [
+          2,
+          -1
+        ],
+        "alpha": [
+          1,
+          -2
+        ],
+        "beta": [
+          2,
+          3
+        ],
+        "t": -2
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA12-PS-11",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "1",
+        "-1",
+        "-1",
+        "-2",
+        "4",
+        "1",
+        "19",
+        "22",
+        "22",
+        "22",
+        "22",
+        "22",
+        "22",
+        "22",
+        "22",
+        "22",
+        "22",
+        "22",
+        "22",
+        "22",
+        "22",
+        "22",
+        "22",
+        "22"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "06a556ae913b506bf2172274a2633c62234f147e849a389149aed8ff571ec82f",
+      "construction_model": {
+        "p": [
+          "1",
+          "-2",
+          "0",
+          "-1",
+          "6",
+          "-3",
+          "18",
+          "3"
+        ],
+        "q": [
+          "1",
+          "-1"
+        ],
+        "homogeneous_start": 9,
+        "seeds": [
+          "1",
+          "-1",
+          "-1",
+          "-2",
+          "4",
+          "1",
+          "19",
+          "22",
+          "22"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "prefix",
+        "d": 4,
+        "r": 0,
+        "q": 3,
+        "u": 0,
+        "v": 0,
+        "weights": [
+          1,
+          -1,
+          2,
+          1
+        ],
+        "alpha": [
+          1,
+          2,
+          0,
+          -1
+        ],
+        "beta": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "t": 1
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        }
+      ]
+    },
+    {
+      "id": "SFA12-PS-12",
+      "offset": 0,
+      "collection": "formulas",
+      "terms": [
+        "1",
+        "-3",
+        "9",
+        "-24",
+        "70",
+        "-225",
+        "797",
+        "-2968",
+        "11160",
+        "-41240",
+        "147816",
+        "-511416",
+        "1707336",
+        "-5509304",
+        "17227080",
+        "-52343224",
+        "154955336",
+        "-448049592",
+        "1268207176",
+        "-3520983480",
+        "9605353032",
+        "-25787822520",
+        "68228419144",
+        "-178112033208"
+      ],
+      "index_symbol": "n",
+      "source_degrees": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "record_sha256": "cbe0d002fa75acdb4a7ddffcdb14cb6f96172642a1a7947500eefb93c462bbc0",
+      "construction_model": {
+        "p": [
+          "1",
+          "12",
+          "60",
+          "159",
+          "238",
+          "201",
+          "110",
+          "59"
+        ],
+        "q": [
+          "1",
+          "15",
+          "96",
+          "336",
+          "672",
+          "672",
+          "0",
+          "-768",
+          "-768",
+          "-256"
+        ],
+        "homogeneous_start": 9,
+        "seeds": [
+          "1",
+          "-3",
+          "9",
+          "-24",
+          "70",
+          "-225",
+          "797",
+          "-2968",
+          "11160"
+        ]
+      },
+      "construction_parameters": {
+        "kind": "prefix",
+        "d": 4,
+        "r": 2,
+        "q": 3,
+        "u": 0,
+        "v": 0,
+        "weights": [
+          1,
+          -1,
+          2,
+          1
+        ],
+        "alpha": [
+          1,
+          2,
+          0,
+          -1
+        ],
+        "beta": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "t": 1
+      },
+      "formulas": [
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        },
+        {
+          "source": "https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/PREFIX_SUMS.md"
+        }
+      ]
+    }
+  ],
+  "archived": [
+    {
+      "id": "A000004",
+      "record_id": "SINS-01:model:A000004",
+      "offset": 0,
+      "valuation": null,
+      "p": [
+        "0"
+      ],
+      "q": [
+        "1"
+      ],
+      "canonical_object_id": "local-ogf-3350b43ee06956b8eaee51f34ce31b73ae28ca7a50f2b721d2dd04fd9b1facd9",
+      "source_identity": "CONDITIONAL"
+    },
+    {
+      "id": "A000007",
+      "record_id": "SINS-01:model:A000007",
+      "offset": 0,
+      "valuation": 0,
+      "p": [
+        "1"
+      ],
+      "q": [
+        "1"
+      ],
+      "canonical_object_id": "local-ogf-e167245bdb1a0858bcc7b004a1e9b1a7b500b4abdf06cbb20e9ecf960416404d",
+      "source_identity": "CONDITIONAL"
+    },
+    {
+      "id": "A000012",
+      "record_id": "SINS-01:model:A000012",
+      "offset": 0,
+      "valuation": 0,
+      "p": [
+        "1"
+      ],
+      "q": [
+        "1",
+        "-1"
+      ],
+      "canonical_object_id": "local-ogf-9c849fdbb14209e436b28e55fda629e1cfe4058e0e3cce7429168c409c37689e",
+      "source_identity": "CONDITIONAL"
+    },
+    {
+      "id": "A000035",
+      "record_id": "SINS-01:model:A000035",
+      "offset": 0,
+      "valuation": 1,
+      "p": [
+        "0",
+        "1"
+      ],
+      "q": [
+        "1",
+        "0",
+        "-1"
+      ],
+      "canonical_object_id": "local-ogf-fbb3231188a2968722c0f14e6007400f975eab9e36ff97a18cce6e9d0438329b",
+      "source_identity": "CONDITIONAL"
+    },
+    {
+      "id": "A000045",
+      "record_id": "SINS-01:model:A000045",
+      "offset": 0,
+      "valuation": 1,
+      "p": [
+        "0",
+        "1"
+      ],
+      "q": [
+        "1",
+        "-1",
+        "-1"
+      ],
+      "canonical_object_id": "local-ogf-bab4b33bbfd23f3224639e20a240e8f5335355e29927619717f367aa0b93787f",
+      "source_identity": "CONDITIONAL"
+    },
+    {
+      "id": "A000079",
+      "record_id": "SINS-01:model:A000079",
+      "offset": 0,
+      "valuation": 0,
+      "p": [
+        "1"
+      ],
+      "q": [
+        "1",
+        "-2"
+      ],
+      "canonical_object_id": "local-ogf-aeae81c03c2253744a1cfcc876534f5fb6f89f60bdeec1fe60db37e00a049dcb",
+      "source_identity": "CONDITIONAL"
+    }
+  ]
+}

@@ -103,7 +103,8 @@ jobs:
           python -B -m unittest discover -s tools -p test_sequence_formula_ingestion.py -v
           python -B -m unittest discover -s tools -p test_sequence_context.py -v
           python -B -m unittest discover -s tools -p test_sequence_formula_integration.py -v
-          node --test tools/test_sequence_access_core.mjs tools/test_sequence_access_comparison.mjs tools/test_sequence_archive_search.mjs tools/test_sequence_union_query.mjs tools/test_sequence_unified_search.mjs
+          node --test tools/test_sequence_access_core.mjs tools/test_sequence_access_comparison.mjs tools/test_sequence_archive_search.mjs tools/test_sequence_union_query.mjs tools/test_sequence_unified_search.mjs tools/test_sequence_fixed_pairs.mjs
+          python -B tools/check_sequence_fixed_pairs.py --output .sequence-checks/reports/fixed-pairs-audit.json
           node --test tools/test_sequence_hankel_orders.mjs 2>&1 | tee .sequence-checks/reports/interior-order-core.log
           python -B -m unittest discover -s tools -p 'test_sequence_families.py' -v 2>&1 | tee .sequence-checks/reports/family-tests.log
           python -B -m unittest discover -s tools -p 'test_sequence_library.py' -v
@@ -193,6 +194,7 @@ jobs:
           node tools/test_sequence_formula_search_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/formula-search
           node tools/test_sequence_formula_calculator_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/formula-calculator
           node tools/test_sequence_unified_search_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/unified-search
+          node tools/test_sequence_fixed_pairs_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/fixed-pairs
           node tools/test_sequence_complete_interface_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/complete-interface
           node tools/test_sequence_record_reading_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/record-reading
           node tools/test_sequence_reading_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/sequence-reading 2>&1 | tee .sequence-checks/reports/sequence-reading.log

@@ -6,7 +6,7 @@ import {productCalculation} from './sequence-product-examples.mjs';
 const node=(tag,text,parent)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;parent?.append(el);return el;};
 const kinds={riordan:'Generating-function transform',gauge:'Termwise relation',hyperedge:'Formula identity',quadratic:'Quadratic-channel relation'};
 const grades={conditional_exact_ogf_identity:'Formal identity conditional on the recorded generating functions.',all_index_formula_identity:'Algebraic identity of extracted formula expressions.',all_index_formula_identity_on_tail:'Algebraic identity on the stated nonsingular tail.',exact_quadratic_algebra:'Exact algebra for the stated quadratic-channel definitions.'};
-export function mountRecordReading(root,{library,network,select,selectLibrary,openRelations}){
+export function mountRecordReading(root,{library,network,select,selectLibrary,openRelations,connect}){
  const $=id=>root.querySelector('#'+id);let request=0;
  function windowText(window){$('uws-reading-terms').textContent=window?'Exact values from index '+window.offset+': '+window.terms.slice(0,12).join(', ')+(window.terms.length>12?' …':''):'Exact values are available in the record or its source when no stored window is supplied.';}
  return {clear(){request++;$('uws-sequence-reader').hidden=true;$('uws-reader-relations-list').replaceChildren();$('uws-reader-summary').textContent='';root.dataset.recordReaderReady='false';},window:windowText,async render(record,window,isCurrent=()=>true){
@@ -28,6 +28,7 @@ export function mountRecordReading(root,{library,network,select,selectLibrary,op
     }
     article.append(mathLine(relation.expression,relation.latex,'uws-relation-expression'));
     node('p',product?'Exact identity of the linked definitions; a and b are the two inputs and c is the output.':'Exact identity of the linked library definitions; a is the source and b the target.',article);
+    const action=!product&&connect?.(relation);if(action){const button=node('button','Calculate a causal connection',article);button.type='button';button.dataset.sequenceToolAction='connection';button.dataset.fixedSource=relation.source_record.id;button.dataset.fixedTarget=relation.target_record.id;button.onclick=()=>{if(isCurrent())action();};}
     const details=node('details',undefined,article);node('summary','Index map, assumptions and proof',details);node('p',relation.domain+' '+relation.note,details);node('p',(product?'Input a: '+relation.index_map.inputs[0]+'; input b: '+relation.index_map.inputs[1]:'Source index: '+relation.index_map.source)+'; target index: '+relation.index_map.target+'.',details);
     const proof=node('a','Proof and construction source',details);proof.href=relation.proof_url;
     const examples=relationExamples(relation);

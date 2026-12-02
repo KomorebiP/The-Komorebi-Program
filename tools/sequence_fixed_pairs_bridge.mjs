@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import {bindAuthoredModel,bindArchivedModel,inspectFixedPair} from '../website/assets/sequence-fixed-pairs.mjs';
+const fixture=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+const authored=await Promise.all(fixture.authored.map(bindAuthoredModel));
+const archived=fixture.archived.map(m=>bindArchivedModel(m,fixture.models_sha256));
+const pairs=authored.flatMap(a=>authored.map(b=>[a,b]));
+for(const a of authored)for(const b of archived)pairs.push([a,b],[b,a]);
+const rows=[];for(const [source,target]of pairs)rows.push(await inspectFixedPair(source,target));
+fs.writeFileSync(process.argv[3],JSON.stringify(rows)+'\n');
+console.log(JSON.stringify({status:'PASS',pairs:rows.length}));
