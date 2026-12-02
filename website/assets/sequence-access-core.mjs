@@ -6,6 +6,7 @@ import {readingPreferences} from './sequence-reading-options.mjs';
 import {evidenceFilter} from './sequence-formula-search.mjs';
 import {authoredToolState} from './sequence-authored-core.mjs';
 import {formulaCalculatorState} from './sequence-formula-calculator-core.mjs';
+import {fixedEndpoint} from './sequence-fixed-pairs.mjs';
 export {rationalDescriptor,causalTargets} from './sequence-workspace-core.mjs';
 export function descriptor(value){
   if(value?.collection!=='archive')return legacyDescriptor(value);
@@ -19,7 +20,9 @@ export function workspaceState(value={}){
   const mode=value.searchMode??'all';if(!['all','advanced','archive'].includes(mode))throw Error('Choose a supported search mode.');
   const union=UNION_SCOPES.includes(value.grammar),extended=['formulas','congruences'].includes(value.panel);
   if(value.toolsEnabled!==undefined&&typeof value.toolsEnabled!=='boolean')throw Error('Invalid tools toggle.');
-  const result=legacyState({...value,panel:extended?'find':value.panel,grammar:union?'causal':value.grammar,selected:selected?.collection==='archive'?null:selected,searchMode:mode==='archive'?'all':mode});
+  const authored={};for(const role of ['source','target'])if(value[role]?.collection==='interactive')authored[role]=fixedEndpoint(value[role]);
+  const result=legacyState({...value,source:authored.source?null:value.source,target:authored.target?null:value.target,panel:extended?'find':value.panel,grammar:union?'causal':value.grammar,selected:selected?.collection==='archive'?null:selected,searchMode:mode==='archive'?'all':mode});
+  for(const role of ['source','target'])if(authored[role])result[role]=authored[role];
   if(union)result.grammar=value.grammar;if(extended)result.panel=value.panel;result.toolsEnabled=value.toolsEnabled??(result.panel==='tools');
   if(selected?.collection==='archive'&&result.panel==='inspect')result.panel='formulas';
   if(result.panel==='find'&&mode==='archive')result.panel='formulas';
