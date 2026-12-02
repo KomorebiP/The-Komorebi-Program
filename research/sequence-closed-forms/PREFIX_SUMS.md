@@ -18,6 +18,8 @@ Proof. The coefficient of x^n in A(x) sum(j>=0)t^j x^j is exactly
 the defining finite sum. Multiplying by 1-t*x gives the difference identity,
 including n=0. Both operations are mutually inverse because 1-t*x has constant
 term one. No convergence, nonzero sequence value, or inverse of t is required.
+Rearranging also gives the readable update b_n=t*b_(n-1)+a_n for n>=0,
+with b_(-1)=0; equivalently seed b_0=a_0 and update for n>=1.
 Thus t=0 and the zero sequence are included. These are identities of declared
 fixed sequences; no assertion about every solution of a separate recurrence
 space is needed.
@@ -69,7 +71,7 @@ still come from full P/Q (or the equal U/V), including all polynomial transients
 
 The finite catalogue SFA12-PS-01 through SFA12-PS-12 takes the twelve retained
 SFA-11 inputs and the declared weights (1,1,-1,-1,2,2,1,1,-2,-2,1,1).
-It supplies four representations per record and two directed relationships per
+It supplies five representations per record and two directed relationships per
 source/partial-sum pair. These are record/representation counts, not a global
 count of distinct rational functions or newly identified OEIS sequences.
 

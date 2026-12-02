@@ -43,7 +43,7 @@ class AuthoredToolsTests(unittest.TestCase):
     def test_predecessor_catalogue_survives_appended_reading_representations(self):
         from sequence_atlas import catalogue
         from sequence_library import library_entries
-        rows=library_entries(catalogue());self.assertEqual(len(rows),2382);self.assertEqual(sum(len(r['formulas']) for r in rows),7463)
+        rows=library_entries(catalogue());self.assertEqual(len(rows),2382);self.assertEqual(sum(len(r['formulas']) for r in rows),7475)
         rows=deepcopy([r for r in rows if not r.get('recurrence_channel_addition') and not r.get('prefix_sum_addition')])
         for row in rows:
             row['formulas']=[f for f in row['formulas'] if not f.get('id','').startswith(('SFA-05:','SFA-06:','SFA-07:'))]

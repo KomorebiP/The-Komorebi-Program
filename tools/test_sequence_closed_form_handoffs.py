@@ -37,7 +37,7 @@ class ExactCalculatorHandoffTests(unittest.TestCase):
         self.assertEqual(len(prefixes),12)
         for row in prefixes:
             self.assertEqual(row['construction_parameters']['kind'],'prefix')
-            self.assertEqual(len(row['formulas']),4)
+            self.assertEqual(len(row['formulas']),5)
             self.assertEqual(len(row['terms']),24)
         records=[row for row in closed if not row.get('authored_kernel_addition') and not row.get('recurrence_channel_addition') and not row.get('prefix_sum_addition')]
         self.assertEqual(len(records),41)
