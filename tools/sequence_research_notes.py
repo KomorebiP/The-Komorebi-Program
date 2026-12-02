@@ -97,6 +97,15 @@ def research_connections():
             assert sum(int(t['coefficient'])*int(t['value']) for t in terms)==int(b['terms'][n])
             worked.append(dict(index=n,value=b['terms'][n],terms=terms))
         edges.append(dict(**({'worked_examples':worked} if worked else {}),key=relation['key'],source=relation['source_id'],target=relation['target_id'],kind=relation['kind'],statement=relation['domain']+' '+relation['note'],source_url=relation['proof_url'],reversible=False,checked_overlaps=0,rows=[],math_plain=relation['expression'],math_tex=relation['latex'],evidence='EXACT',index_map=relation['index_map']))
+    for owner in entries:
+        for relation in owner.get('library_relations',[]):
+            if relation.get('operator_type')!='binomial-transform':continue
+            a=lookup[relation['source_id']];b=lookup[relation['target_id']];worked=[]
+            for sample in relation['examples']:
+                n=sample['target_index'];terms=[dict(**t,value=a['terms'][t['source_index']]) for t in sample['summands']]
+                assert sum(int(t['coefficient'])*int(t['value']) for t in terms)==int(b['terms'][n])
+                worked.append(dict(index=n,value=b['terms'][n],terms=terms))
+            edges.append(dict(key=relation['key'],source=relation['source_id'],target=relation['target_id'],kind=relation['kind'],operator_type='binomial-transform',shift=relation['shift'],statement=relation['domain']+' '+relation['note'],source_url=relation['proof_url'],reversible=False,checked_overlaps=0,rows=[],math_plain=relation['expression'],math_tex=relation['latex'],evidence='EXACT',index_map=relation['index_map'],worked_examples=worked))
     from sequence_reciprocal_products import worked_rows
     for owner in entries:
         for relation in owner.get('library_relations',[]):

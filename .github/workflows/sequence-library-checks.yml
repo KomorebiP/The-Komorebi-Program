@@ -126,6 +126,8 @@ jobs:
           python -B -m unittest discover -s tools -p 'test_sequence_formula_search.py' -v
           node --test tools/test_sequence_relation_examples.mjs
           node --test tools/test_sequence_declared_relations.mjs
+          node --test tools/test_sequence_recurrence_channels.mjs
+          python -B tools/check_sequence_recurrence_channels.py --output .sequence-checks/reports/recurrence-channels.json
           node --test tools/test_sequence_authored_core.mjs
           python -B -m unittest discover -s tools -p 'test_sequence_authored_tools.py' -v
           python -B tools/test_sequence_authored_tools.py --fixture .sequence-checks/reports/authored-tools-fixture.json
@@ -181,6 +183,7 @@ jobs:
           node tools/test_sequence_authored_reading_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/authored-reading
           node tools/test_sequence_authored_kernels_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/authored-kernels
           node tools/test_sequence_authored_residues_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/authored-residues-packaged
+          node tools/test_sequence_recurrence_channels_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/recurrence-channels
           node tools/test_sequence_authored_tools_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/authored-tools .sequence-checks/reports/authored-tools-fixture.json
           node tools/test_sequence_reciprocal_products_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/reciprocal-products
           node tools/test_sequence_contextual_formulas_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/contextual-formulas
