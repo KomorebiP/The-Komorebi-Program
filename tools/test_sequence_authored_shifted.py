@@ -107,9 +107,9 @@ class ShiftedConstructionTests(unittest.TestCase):
  def test_complete_predecessor_preservation_and_resource_caps(self):
   from sequence_atlas import catalogue
   from sequence_library import library_entries
-  rows=library_entries(catalogue());self.assertEqual(len(rows),2370);self.assertEqual(sum(len(r['formulas']) for r in rows),7415)
+  rows=library_entries(catalogue());self.assertEqual(len(rows),2382);self.assertEqual(sum(len(r['formulas']) for r in rows),7463)
   forms=[f for r in rows for f in r['formulas'] if f.get('id','').startswith('SFA-06:')];self.assertEqual(len(forms),12);self.assertEqual(len(shifted_relations()),3)
-  original=deepcopy([r for r in rows if not r.get('recurrence_channel_addition')])
+  original=deepcopy([r for r in rows if not r.get('recurrence_channel_addition') and not r.get('prefix_sum_addition')])
   for row in original:
    row['formulas']=[f for f in row['formulas'] if not f.get('id','').startswith(('SFA-06:','SFA-07:'))]
    if 'library_relations' in row:

@@ -232,6 +232,8 @@ def expanded_catalogue():
     entries+=authored_kernel_catalogue()
     from sequence_recurrence_channels import channel_catalogue
     entries+=channel_catalogue()
+    from sequence_prefix_sums import prefix_catalogue
+    entries+=prefix_catalogue()
     append_proved_representations(entries)
     assert len({x['id'] for x in entries})==len(entries)
     return entries

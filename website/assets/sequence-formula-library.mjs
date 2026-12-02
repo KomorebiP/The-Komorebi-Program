@@ -12,7 +12,7 @@ export function formulaLibrary(entries,records){
     const entry=r.collection==='interactive'?interactive.get(r.id):r.reading;
     if(!entry)return [];
     const formulas=storedFormulas(entry);if(!formulas.length)return [];
-    return [{...r,...(entry.recurrence_channel_addition?{channel_parameters:structuredClone(entry.construction_parameters)}:{}),formulas,example_window:{offset:entry.offset,terms:Array.isArray(entry.terms)?entry.terms.slice(0,24):[]},library_relations:Array.isArray(entry.library_relations)?entry.library_relations.map(edge=>({...edge})):[],oeis:associatedLabels({...r,oeis:r.oeis??entry.oeis}),status:entry.status||'See the maintained record for assumptions and evidence.'}];
+    return [{...r,...(entry.construction_parameters?{construction_parameters:structuredClone(entry.construction_parameters)}:{}),...(entry.recurrence_channel_addition?{channel_parameters:structuredClone(entry.construction_parameters)}:{}),formulas,example_window:{offset:entry.offset,terms:Array.isArray(entry.terms)?entry.terms.slice(0,24):[]},library_relations:Array.isArray(entry.library_relations)?entry.library_relations.map(edge=>({...edge})):[],oeis:associatedLabels({...r,oeis:r.oeis??entry.oeis}),status:entry.status||'See the maintained record for assumptions and evidence.'}];
   });
 }
 export function relatedFormulas(library,labels,exclude){
