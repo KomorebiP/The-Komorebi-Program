@@ -234,6 +234,8 @@ def expanded_catalogue():
     entries+=channel_catalogue()
     from sequence_prefix_sums import prefix_catalogue
     entries+=prefix_catalogue()
+    from sequence_interleaved import interleave_catalogue
+    entries+=interleave_catalogue()
     append_proved_representations(entries)
     assert len({x['id'] for x in entries})==len(entries)
     return entries

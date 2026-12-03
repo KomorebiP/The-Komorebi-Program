@@ -43,11 +43,11 @@ class ReciprocalProducts(unittest.TestCase):
         self.assertNotEqual(sum(int(self.lookup[edge['input_ids'][0]]['terms'][k])*int(self.lookup[edge['input_ids'][1]]['terms'][2-k]) for k in range(3)),16)
 
     def test_no_new_records_and_complete_predecessor_preservation(self):
-        self.assertEqual(len(self.rows),2382);self.assertEqual(sum(len(r['formulas']) for r in self.rows),7475)
-        self.assertEqual(sum(len(r.get('library_relations',[])) for r in self.rows),164)
+        self.assertEqual(len(self.rows),2394);self.assertEqual(sum(len(r['formulas']) for r in self.rows),7535)
+        self.assertEqual(sum(len(r.get('library_relations',[])) for r in self.rows),200)
         forms=[f for r in self.rows for f in r['formulas'] if f.get('id','').startswith('SFA-07:')]
         self.assertEqual(len(forms),105);self.assertEqual(len({f['id'] for f in forms}),105)
-        raw=json.dumps(strip_products([r for r in self.rows if not r.get('recurrence_channel_addition') and not r.get('prefix_sum_addition')]),ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()
+        raw=json.dumps(strip_products([r for r in self.rows if not r.get('recurrence_channel_addition') and not r.get('prefix_sum_addition') and not r.get('interleave_addition')]),ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()
         pin=json.loads((Path(__file__).parent/'fixtures/sequence-reciprocal-products-predecessor.json').read_bytes())
         self.assertEqual(hashlib.sha256(raw).hexdigest(),pin['sha256'])
 

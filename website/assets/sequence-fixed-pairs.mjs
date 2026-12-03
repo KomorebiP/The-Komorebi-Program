@@ -4,7 +4,7 @@ const integer=/^-?(0|[1-9]\d*)$/,hash=/^[a-f0-9]{64}$/;
 const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])):value;
 const same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));
 const SCOPE='Fixed aligned-local declared P/Q models. Origins are retained metadata; no absolute-index shift, external OEIS identity or universal recurrence transfer is asserted.';
-export const authoredId=id=>/^SFA(?:11-RC|12-PS)-\d{2}$/.test(id||'');
+export const authoredId=id=>/^SFA(?:11-RC|12-PS|14-IL)-\d{2}$/.test(id||'');
 export function fixedEndpoint(value){
  if(!value||!authoredId(value.id)||value.collection!=='interactive'||value.record_id!=='SINS-01:interactive:'+value.id||!hash.test(value.record_sha256||'')||!hash.test(value.model_sha256||''))throw Error('Choose a retained authored construction with its record and model receipts.');
  return {collection:'interactive',id:value.id,record_id:value.record_id,record_sha256:value.record_sha256,model_sha256:value.model_sha256};
