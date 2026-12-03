@@ -181,6 +181,7 @@ jobs:
           python -B tools/sequence_delivery_preview.py --root .sequence-checks/site --port 8847 --packaged > .sequence-checks/reports/packaged-server.log 2>&1 &
           sequence_packaged_pid=$!
           trap 'kill "$sequence_server_pid" "$sequence_packaged_pid"' EXIT
+          node tools/test_sequence_classical_sections_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/classical-sections
           node tools/test_sequence_binomial_reading_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/binomial-reading 2>&1 | tee .sequence-checks/reports/binomial-reading.log
           node tools/test_sequence_search_accessibility_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/search-accessibility-browser 2>&1 | tee .sequence-checks/reports/search-accessibility-browser.log
           node tools/test_sequence_network_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/network-browser 2>&1 | tee .sequence-checks/reports/network-browser.log
@@ -207,7 +208,6 @@ jobs:
           node tools/test_sequence_formula_calculator_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/formula-calculator
           node tools/test_sequence_unified_search_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/unified-search
           node tools/test_sequence_section_models_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/section-models
-          node tools/test_sequence_classical_sections_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/classical-sections
           node tools/test_sequence_kstep_models_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/kstep-models
           node tools/test_sequence_interleaved_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/interleaved
           node tools/test_sequence_fixed_pairs_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/fixed-pairs
