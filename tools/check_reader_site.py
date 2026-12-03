@@ -560,6 +560,9 @@ def inspect_site(root, *, compact_html=False, delivery_artifacts=None):
         from reader_delivery import package
         delivery=package(root,delivery_artifacts)
         print('Reader delivery: '+json.dumps(delivery),flush=True)
+    from reader_space import publish as publish_space_report
+    space=publish_space_report(root)
+    print('Hosted byte inventory: '+json.dumps(space),flush=True)
     site_bytes=sum(p.stat().st_size for p in root.rglob('*') if p.is_file())
     print('Published site bytes:',site_bytes,flush=True)
     assert site_bytes < 1024**3, 'Published reader site exceeds GitHub Pages size limit: '+str(site_bytes)

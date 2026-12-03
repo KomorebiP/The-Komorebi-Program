@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import unittest
 
 from PIL import Image
-from encode_reader_figures import GROUPS, check
+from encode_reader_figures import GROUPS, check, apply
 from reader_figure_assets import digest, dimensions, validate_encoding, prepare, image
 from check_reader_site import check_image_sources
 
@@ -18,7 +18,8 @@ class ReaderFigureEncodingTests(unittest.TestCase):
     def test_all_selected_originals_and_browser_images_have_identical_pixels(self):
         results=check(ROOT)
         self.assertEqual([r['group'] for r in results],list(GROUPS))
-        self.assertEqual(sum(r['figures'] for r in results),233)
+        self.assertEqual(sum(r['figures'] for r in results),322)
+        self.assertEqual(sum(r['retained_source_pngs'] for r in results),36)
         self.assertGreater(sum(r['saved_bytes'] for r in results),10*1024*1024)
         for name in GROUPS:
             receipt=json.loads((ROOT/'website/assets/figures'/name/'figures.json').read_bytes())
@@ -47,6 +48,22 @@ class ReaderFigureEncodingTests(unittest.TestCase):
                 dimensions(png,'test.webp')
             with self.assertRaisesRegex(ValueError,'Unsupported'):
                 dimensions(webp,'test.jpg')
+
+    def test_mixed_group_keeps_source_png_identity_and_rejects_a_forged_receipt(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);record,png,_=self.fixture(root)
+            source=dict(source='book/original.png',source_sha256=digest(png),
+                image='assets/figures/example/original.png',image_sha256=digest(png),width=4,height=3)
+            (root/'website'/source['image']).write_bytes(png)
+            path=root/'website/assets/figures/example/figures.json'
+            path.write_text(json.dumps(dict(figures=[record,source])))
+            result=apply(root,groups=['example'])
+            self.assertEqual((result[0]['figures'],result[0]['retained_source_pngs']),(1,1))
+            self.assertEqual((root/'website'/source['image']).read_bytes(),png)
+            source['source_sha256']='0'*64
+            path.write_text(json.dumps(dict(figures=[record,source])))
+            with self.assertRaisesRegex(ValueError,'source PNG bytes differ'):
+                check(root,groups=['example'])
 
     def test_changed_pixels_fail_even_with_updated_encoded_hash(self):
         with tempfile.TemporaryDirectory() as temporary:

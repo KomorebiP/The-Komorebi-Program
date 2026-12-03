@@ -18,5 +18,12 @@
       "height": 836,
       "caption": "Difference quotient against $-iHf$ on the regular test field. The displayed bound is $|t|\\pp{H^2f}/2$, the ordinary finite mode Taylor estimate."
     }
-  ]
+  ],
+  "browser_encoding": {
+    "format": "lossless WebP for PDF-derived previews; source PNGs unchanged",
+    "pillow": "12.3.0",
+    "pixel_contract": "Each original PNG and WebP decode to identical RGBA bytes.",
+    "original_location": "verification/reader-figure-encoding/original/physics-generator",
+    "command": "python -B tools/encode_reader_figures.py --check"
+  }
 }

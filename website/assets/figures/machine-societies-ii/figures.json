@@ -3,34 +3,53 @@
     {
       "source": "monographs/machine-societies-ii/manuscript_v102/figures/integrated_frontiers.pdf",
       "source_sha256": "10699a9435c1731fa00fe4801b9369b287eb3f2d3fb4b428a45ea2083ab59de6",
-      "image": "assets/figures/machine-societies-ii/integrated_frontiers.png",
-      "image_sha256": "4fd9c030ebb4622feb3c1cb0b8f639f8af4a730c584887e2996e5e286c760332",
+      "image": "assets/figures/machine-societies-ii/integrated_frontiers.webp",
+      "image_sha256": "adad0c44b963ba2878dfe8483c960c2992433f06bcc57e17e577de0a4d9a19fc",
       "width": 1160,
-      "height": 602
+      "height": 602,
+      "original_png": "verification/reader-figure-encoding/original/machine-societies-ii/integrated_frontiers.png",
+      "original_png_sha256": "4fd9c030ebb4622feb3c1cb0b8f639f8af4a730c584887e2996e5e286c760332",
+      "source_rgba_sha256": "afa2356c841cf2485f78791911e3a37999fb0464aef0ea6e216a014d1b820f28"
     },
     {
       "source": "monographs/machine-societies-ii/manuscript_v102/figures/productive_reproduction.pdf",
       "source_sha256": "abffad7135c2c41b25ce30f06318eec18bb39fc760f0bbc9a12f3b4e9569e2e5",
-      "image": "assets/figures/machine-societies-ii/productive_reproduction.png",
-      "image_sha256": "e324bb6f0e5cd5aded6586b73435ab99c9252c3a38580af2a657e06777b008c1",
+      "image": "assets/figures/machine-societies-ii/productive_reproduction.webp",
+      "image_sha256": "c79a6ebfc74579d532d9d35e662263a85c3a81ab50dd6204998e234fb41a5bb7",
       "width": 1218,
-      "height": 704
+      "height": 704,
+      "original_png": "verification/reader-figure-encoding/original/machine-societies-ii/productive_reproduction.png",
+      "original_png_sha256": "e324bb6f0e5cd5aded6586b73435ab99c9252c3a38580af2a657e06777b008c1",
+      "source_rgba_sha256": "0340d08ac8840d1f74b19ea42909a940804e4fb1a6905220947ebffb380bc994"
     },
     {
       "source": "monographs/machine-societies-ii/manuscript_v102/figures/sequential_options.pdf",
       "source_sha256": "267ce7591ae34e619e3920dcdd9a49f379173d4ebe09a4f01f7ad3d868cf0700",
-      "image": "assets/figures/machine-societies-ii/sequential_options.png",
-      "image_sha256": "402a2711b8a22918d77ff965653170e0f4d61e7e58aeae1b601011174a3c7686",
+      "image": "assets/figures/machine-societies-ii/sequential_options.webp",
+      "image_sha256": "ef644b1ea0db1a782dc86b5e88ff8e2180d304a4e5da8d327b6e5940bf342d3c",
       "width": 1218,
-      "height": 718
+      "height": 718,
+      "original_png": "verification/reader-figure-encoding/original/machine-societies-ii/sequential_options.png",
+      "original_png_sha256": "402a2711b8a22918d77ff965653170e0f4d61e7e58aeae1b601011174a3c7686",
+      "source_rgba_sha256": "e64cf9be78080c2be3a3b551d867d8e8e1fd30499257386e3f5c0ab8a25ffeae"
     },
     {
       "source": "monographs/machine-societies-ii/manuscript_v102/figures/uncertainty_frontiers.pdf",
       "source_sha256": "772501967d013a8832ef39ba3cac5e0724f7393bf2482b209aa02048bce6b6aa",
-      "image": "assets/figures/machine-societies-ii/uncertainty_frontiers.png",
-      "image_sha256": "63780f9ba8db71c111047f2940635d6531ea749cf1d356cc59ba402fe9809f5e",
+      "image": "assets/figures/machine-societies-ii/uncertainty_frontiers.webp",
+      "image_sha256": "bb59d8452b0e7312da50b4fb83576fe569f5c2b10db2819210b955de40ef7cf4",
       "width": 1189,
-      "height": 580
+      "height": 580,
+      "original_png": "verification/reader-figure-encoding/original/machine-societies-ii/uncertainty_frontiers.png",
+      "original_png_sha256": "63780f9ba8db71c111047f2940635d6531ea749cf1d356cc59ba402fe9809f5e",
+      "source_rgba_sha256": "51a74c42bf21f5f78f867e65f5d52bb1982a72e812a9f407758890eb3a618c88"
     }
-  ]
+  ],
+  "browser_encoding": {
+    "format": "lossless WebP for PDF-derived previews; source PNGs unchanged",
+    "pillow": "12.3.0",
+    "pixel_contract": "Each original PNG and WebP decode to identical RGBA bytes.",
+    "original_location": "verification/reader-figure-encoding/original/machine-societies-ii",
+    "command": "python -B tools/encode_reader_figures.py --check"
+  }
 }
