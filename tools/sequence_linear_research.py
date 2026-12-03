@@ -91,7 +91,8 @@ def linear_catalogue():
         item['tags']+=['research-derived','linear recurrence calculus','k-bonacci']
         item['related_records']=[dict(id=f'KFOR-LR-{k:02d}-01-01',note=f'The normalized nonzero tail begins at source index {k-1}.')]
         result.append(item)
-    return result
+    from sequence_kstep_models import enrich
+    return enrich(result)
 
 
 def legacy_representations(entry):

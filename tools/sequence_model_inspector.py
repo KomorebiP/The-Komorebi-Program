@@ -58,7 +58,7 @@ def build_discovery(site,entries,generalized):
     rows=[]
     def add(kind,rid,title,url,text,reading=None,oeis=None):rows.append(dict(collection=kind,id=rid,record_id='SINS-01:'+kind+':'+rid,title=title,url=url,text=text,**({'reading':reading} if reading else {}),**({'oeis':oeis} if oeis else {})))
     for r in entries:add('interactive',r['id'],r['title'],r['url'],' '.join([r.get('kind',''),str(r.get('formula','')),str(r.get('formulas','')),str(r.get('tags',''))]),oeis=r.get('oeis'))
-    for r in generalized['families']:add('generalized',r['id'],r['name'] if 'name' in r else r['title'],'generalized-families/'+r['id']+'.html',dump(r),dict(formulas=r['formulas'] if r['id'] in ('GF-SFA11-RECURRENCE-CHANNELS','GF-SFA12-PREFIX-SUMS','GF-SFA14-INTERLEAVED') else [dict(expression=r['formula'],title=r['title'],kind=r['mode'],note='Parameters and domain: '+r['domain']+'. '+r['note'],source=r['source'])]))
+    for r in generalized['families']:add('generalized',r['id'],r['name'] if 'name' in r else r['title'],'generalized-families/'+r['id']+'.html',dump(r),dict(formulas=r['formulas'] if r['id'] in ('GF-SFA11-RECURRENCE-CHANNELS','GF-SFA12-PREFIX-SUMS','GF-SFA14-INTERLEAVED','GF-LINEAR') else [dict(expression=r['formula'],title=r['title'],kind=r['mode'],note='Parameters and domain: '+r['domain']+'. '+r['note'],source=r['source'])]))
     for r in graphs:add('graph',r['id'],r['title'],family_url(r['family'])+'#'+r['id'],r['family']+' '+' '.join(r['oeis'])+' '+r['body'],dict(formulas=[dict(expression=r['body'],title=r['title'],kind=r['family'],source=family_url(r['family'])+'#'+r['id'])]),oeis=r['oeis'])
     from sequence_coverage_extension import load as load_coverage
     _,coverage_status,coverage_models,sources,_,_,_=load_coverage(site.root)

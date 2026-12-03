@@ -23,7 +23,9 @@ def independent_power(N,r,count=24):
     return tuple(int(v) for v in values)
 
 def strip_products(rows):
-    rows=deepcopy(rows)
+    # Historical replay also removes the later, separately audited SFA-15 metadata.
+    from sequence_kstep_models import strip_models
+    rows=strip_models(rows)
     for row in rows:
         row['formulas']=[f for f in row['formulas'] if not f.get('id','').startswith('SFA-07:')]
         if 'library_relations' in row:

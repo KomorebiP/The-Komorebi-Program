@@ -90,6 +90,9 @@ def family_definitions():
         if item['id']=='GF-BLOCK-LOGARITHMIC':
             item['formulas'].append(dict(title='Transfer-tangent normalization',kind='index and scaling identity',
                 expression='L_N(n)=Nn T_N(n-1), n>=1; L_N(0)=0',source=item['source']))
+    from sequence_kstep_models import SOURCE as kstep_model_source
+    linear=next(f for f in result if f['id']=='GF-LINEAR')
+    linear['formulas'].append(dict(id='SFA-15:family:constant-recurrence',title='Constant-coefficient recurrence',kind='recurrence',expression='a(n)=-sum(j=1..k*r) Q_j*a(n-j), n>=k*r; Q(x)=(1-c*(x+...+x^k))^r',latex=r'a_n=-\sum_{j=1}^{kr}Q_j a_{n-j},\quad n\ge kr',note='Q_0=1. Use the first kr defining coefficient values as seeds. This is a safe recurrence, without a minimality claim.',source=kstep_model_source))
     from sequence_closed_forms import closed_form_families
     from sequence_closed_forms_extended import extended_families
     from sequence_central_binomial import central_binomial_families
