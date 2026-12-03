@@ -76,7 +76,7 @@ class AuthoredKernelTests(unittest.TestCase):
         family=next(f for f in data['families'] if f['id']==FAMILY_ID)
         self.assertEqual(set(family['record_ids']),{r['id'] for r in authored_kernel_catalogue()})
         self.assertEqual(len(rows),2394)
-        self.assertEqual(sum(len(r['formulas']) for r in rows),7535)
+        self.assertEqual(sum(len(r['formulas']) for r in rows),7625)
         self.assertEqual(len(authored_kernel_families()),1)
 
     def test_existing_oeis_receipt_keeps_new_records_pending(self):
