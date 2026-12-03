@@ -30,7 +30,7 @@ def formula(kind,N,j):
     numerator='prod(h=1..'+str(N if kind=='factorial' else 2*N)+') '+('(m+h)' if kind=='factorial' else '(2m+h)')
     dt='1' if kind=='factorial' else rf'\prod_{{h=1}}^{{{N}}}'+(r'\bigl[(m+h)(m+h+1)\bigr]' if kind=='catalan' else '(m+h)^2')
     ut=rf'\prod_{{h=1}}^{{{N if kind=="factorial" else 2*N}}}'+('(m+h)' if kind=='factorial' else '(2m+h)')
-    return dict(id=f'SFA-19:formula:{kind}:{N}:{j}:recurrence',title='Exact recurrence in the local index',kind='recurrence',expression=f'D(m) a(n+1)=U(m) a(n); m={m}; a(0)={seed}; D(m)={denominator}; U(m)={numerator}',latex=rf'\begin{{gathered}}D(m)a_{{n+1}}=U(m)a_n,\quad m={m},\\a_0={seed},\quad n\ge0,\\D(m)={dt},\\U(m)={ut}.\end{{gathered}}',note='All denominator factors are positive for m>=0. This recurrence and its stated initial value determine every term. Coefficients depend on the local index; no constant-coefficient or rational P/Q model is asserted.',source=SOURCE)
+    return dict(id=f'SFA-19:formula:{kind}:{N}:{j}:recurrence',title='Exact recurrence in the local index',kind='recurrence',expression=f'D(m) a(n+1)=U(m) a(n); m={m}; a(0)={seed}; D(m)={denominator}; U(m)={numerator}',latex=rf'\begin{{gathered}}D(m)a_{{n+1}}=U(m)a_n,\\m={m},\\a_0={seed},\quad n\ge0,\\D(m)={dt},\\U(m)={ut}.\end{{gathered}}',note='All denominator factors are positive for m>=0. This recurrence and its stated initial value determine every term. Coefficients depend on the local index; no constant-coefficient or rational P/Q model is asserted.',source=SOURCE)
 
 def enrich(records):
     result=[];count=0;cached={kind:source_values(kind,288) for kind in PARENTS}
