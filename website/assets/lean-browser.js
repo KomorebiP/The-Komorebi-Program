@@ -315,6 +315,7 @@ async function start() {
     choose(id);return true;
   }
   el('catalog').addEventListener('toggle',()=>{if(el('catalog').open)getCatalog().catch(e=>{el('catalog-status').textContent=e.message;});});
+  if(el('catalog').open)getCatalog().catch(e=>{el('catalog-status').textContent=e.message;});
   el('catalog-search').addEventListener('input',renderCatalog);
   el('catalog-ready').addEventListener('change',renderCatalog);
   el('catalog-open').addEventListener('click',()=>openSource(el('catalog-choice').value));
