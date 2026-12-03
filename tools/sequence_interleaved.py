@@ -28,12 +28,13 @@ def interleave_model(c):
     return dict(p=list(map(str,p)),q=list(map(str,q)),homogeneous_start=start,seeds=list(map(str,interleave_values(c,start))))
 
 def forms(c,m,suffix):
-    note='All local indices start at zero. a is SFA11-RC-'+suffix+'; b is SFA12-PS-'+suffix+'. Parameters: '+json.dumps(c,separators=(',',':'))+'. Use 0^0=1.'
+    note='All local indices start at zero. a is SFA11-RC-'+suffix+'; b is SFA12-PS-'+suffix+'. Use 0^0=1.'
+    parameters=' Retained parameters: '+ '; '.join(k+'='+str(c[k]) for k in ('d','r','q','u','v','weights','alpha','beta','t'))+'.'
     start=m['homogeneous_start'];t=c['t']
     rows=[
-      ('parity','Alternating source values','coefficient formula','c(2n)=a(n); c(2n+1)=b(n); b(n)=sum(k=0..n) t^(n-k)*a(k)',r'\begin{gathered}c_{2n}=a_n,\quad c_{2n+1}=b_n,\\b_n=\sum_{k=0}^n t^{n-k}a_k,\quad n\ge0.\end{gathered}',note),
-      ('gf','Rational generating function','generating function','C(x)=A(x^2)+x*B(x^2)=P(x^2)*(1+x-t*x^2)/((1-t*x^2)*Q(x^2)); t='+str(t)+'; numerator='+poly(m['p'])+'; denominator='+poly(m['q']),r'\begin{gathered}C(x)=A(x^2)+x B(x^2),\\C(x)=\frac{P(x^2)(1+x-tx^2)}{(1-tx^2)Q(x^2)},\quad t='+str(t)+r'.\end{gathered}',note+' A=P/Q is the original recurrence source; B=A/(1-tx). The original unreduced integer P/Q arrays are retained.'),
-      ('coefficient','Coefficient extraction','coefficient formula','c(n)=[x^n] ('+poly(m['p'])+')/('+poly(m['q'])+')',r'c_n=[x^n]\frac{'+poly(m['p'],True)+'}{'+poly(m['q'],True)+'}',note),
+      ('parity','Alternating source values','coefficient formula','c(2n)=a(n); c(2n+1)=b(n); b(n)=sum(k=0..n) t^(n-k)*a(k)',r'\begin{gathered}c_{2n}=a_n,\quad c_{2n+1}=b_n,\\b_n=\sum_{k=0}^n t^{n-k}a_k,\quad n\ge0.\end{gathered}',note+parameters),
+      ('gf','Rational generating function','generating function','C(x)=A(x^2)+x*B(x^2)=P(x^2)*(1+x-t*x^2)/((1-t*x^2)*Q(x^2)); t='+str(t)+'; numerator='+poly(m['p'])+'; denominator='+poly(m['q']),r'\begin{gathered}C(x)=A(x^2)+x B(x^2),\\C(x)=\frac{P(x^2)(1+x-tx^2)}{(1-tx^2)Q(x^2)},\\t='+str(t)+r'.\end{gathered}',note+' A=P/Q is the original recurrence source; B=A/(1-tx). The original unreduced integer P/Q arrays are retained.'),
+      ('coefficient','Coefficient extraction','coefficient formula','c(n)=[x^n] (A(x^2)+x*B(x^2))',r'c_n=[x^n]\bigl(A(x^2)+x B(x^2)\bigr)',note+' A=P/Q is the linked recurrence source, and B=A/(1-t*x). Original expanded polynomials are retained in the generating-function expression and record JSON.'),
       ('recurrence','Full-index recurrence with initial values','recurrence','c(n)=-sum(j=1..'+str(start)+') D_j*c(n-j), n>='+str(start)+'; D='+str(m['q'])+'; seeds='+str(m['seeds']),r'c_n=-\sum_{j=1}^{'+str(start)+r'}D_j c_{n-j},\quad n\ge '+str(start),note+' D=(1-t*x^2)Q(x^2), D_0=1; ascending coefficients are extended by zero. Seeds c(0..'+str(start-1)+')='+', '.join(m['seeds'])+'. This is a safe order and start, with no minimality claim.'),
       ('sections','Recover both source sequences','index relation','a(n)=c(2n); b(n)=c(2n+1)',r'a_n=c_{2n},\qquad b_n=c_{2n+1},\qquad n\ge0',note+' These are even and odd coefficient sections, not multiplication by a fixed series on every possible input.')]
     return [dict(id='SFA-14:formula:'+suffix+':'+tag,title=title,kind=kind,expression=plain,latex=tex,note=n,source=SOURCE) for tag,title,kind,plain,tex,n in rows]
