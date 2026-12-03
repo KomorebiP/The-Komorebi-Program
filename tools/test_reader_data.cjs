@@ -64,8 +64,8 @@ test('pinned fallback restores exact bytes without DecompressionStream', async (
   assert.equal(f.requests.filter(r => r.url.endsWith('/delivery.json')).length, 1);
 });
 
-test('both sequence connection indexes authenticate through native and fallback delivery', async () => {
-  for(const logical of ['sequence-workspace/lane-index.json','sequence-workspace/modular-membership-index.json']){
+test('sequence and Lean indexes authenticate through native and fallback delivery', async () => {
+  for(const logical of ['sequence-workspace/lane-index.json','sequence-workspace/modular-membership-index.json','lean/browser/catalog.json']){
     for(const native of [true,false]){
       const f=fixture({logical,native});
       const response=await f.read(base+logical+'?v=workspace');

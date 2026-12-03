@@ -34,7 +34,10 @@ class DeliveryTests(unittest.TestCase):
                  'assets/weighted-central-binomial-hankel.html': b'<!doctype html><html><head><title>Paper</title></head><body>Exact paper</body></html>',
                  'sequence-workspace/lane-index.json': data, 'sequence-workspace/modular-membership-index.json': data,
                  'downloads/komorebi-sequence-workspace-uws01.zip': b'exact workspace archive',
-                 'downloads/book.zip': b'byte-identical archive'}
+                 'downloads/book.zip': b'byte-identical archive',
+                 'downloads/komorebi-lean-runner.zip': b'complete native runner bytes',
+                 'lean/browser/catalog.json': data,
+                 'lean/browser/sources.zip': b'small same-origin browser payload'}
         bundle = dict(work='book', url='downloads/book.zip', archive_bytes=len(files['downloads/book.zip']),
                       archive_sha256=hashlib.sha256(files['downloads/book.zip']).hexdigest(), files=[{'path': 'book.pdf'}])
         files['downloads/index.json'] = json.dumps([bundle]).encode()
@@ -48,6 +51,7 @@ class DeliveryTests(unittest.TestCase):
                 '<a href="../assets/weighted-central-binomial-hankel.pdf">Paper PDF</a>'
                 '<a href="../assets/weighted-central-binomial-hankel.html">Offline HTML</a>'
                 '<a href="../assets/chemistry/stage18-replay.zip" download>Exact replay</a>'
+                '<a href="../downloads/komorebi-lean-runner.zip" download>Native Lean runner</a>'
                 '<form data-source="data/book.json"></form><p>Exact \\Phi and \u03b1</p></main></body></html>')
         files['notation/book.html'] = page.encode()
         files['404.html'] = b'<html><head><title>Missing page</title></head><body><main>Find a page</main></body></html>'
@@ -65,6 +69,9 @@ class DeliveryTests(unittest.TestCase):
             self.assertTrue(report['byte_identity_verified'])
             self.assertIn('sequence-models/data/00.json',manifest['files'])
             self.assertIn('assets/sequence-formula-source.zip',manifest['files'])
+            self.assertEqual(manifest['files']['lean/browser/catalog.json']['gzip'],'lean/browser/catalog.json.gz')
+            self.assertEqual((root/'lean/browser/sources.zip').read_bytes(),original['lean/browser/sources.zip'])
+            self.assertEqual((assets/'komorebi-lean-runner.zip').read_bytes(),original['downloads/komorebi-lean-runner.zip'])
             search = 'search/'+'a'*40+'/'
             for path in ('metadata.json', 'terms.json', 'postings/0.json'):
                 self.assertEqual(manifest['files'][search+path]['gzip'], search+path+'.gz')
@@ -92,6 +99,7 @@ class DeliveryTests(unittest.TestCase):
                 self.assertEqual(manifest['files'][path]['asset'], f'stage{stage}-replay.zip')
             self.assertIn(manifest['files']['assets/chemistry/stage18-replay.zip']['export_url'], page)
             self.assertIn('retained-downloads', (root/'404.html').read_text())
+            self.assertIn(manifest['files']['downloads/komorebi-lean-runner.zip']['export_url'],page)
             bundle = json.loads((root/'downloads/index.json').read_bytes())[0]
             self.assertEqual(bundle['local_url'], 'downloads/book.zip')
             self.assertEqual(bundle['files'], [{'path': 'book.pdf'}])

@@ -148,7 +148,7 @@ def build(reader,runtime):
 <p data-local-direct hidden>This compiler needs its own browser page. <a data-local-direct-link target="_blank" rel="noopener">Open the workspace in a new tab</a>.</p>
 <details data-local-catalog><summary>Open another retained Lean file</summary>
 <p>Explore any of the {collection['sources']:,} files already included in the reading collection. The browser opens its retained local dependencies too. {collection['available_import_routes']:,} files have import routes using the available libraries. These routes still need an actual Lean check; version differences, missing tactics, and runtime limits can cause errors.</p>
-<p class="lean-local-meta">Opening a retained file downloads a {(site.output/'downloads/komorebi-lean-runner.zip').stat().st_size/1048576:.0f} MiB source bundle.</p>
+<p class="lean-local-meta">Opening a retained file downloads a {collection['bundle_bytes']/1048576:.1f} MiB source bundle. Complete offline project setup is available from <a href="{site.rel('lean/run.html',PAGE)}">Run on your computer</a>.</p>
 <div class="lean-local-catalog-controls"><label for="local-catalog-search">Find a retained Lean file</label><input id="local-catalog-search" data-local-catalog-search type="search" placeholder="Paper, module, or filename">
 <label for="local-catalog-ready" class="lean-local-catalog-filter"><input id="local-catalog-ready" type="checkbox" data-local-catalog-ready checked> Only show files with available imports</label>
 <label for="local-catalog-choice">Retained source file</label><select id="local-catalog-choice" data-local-catalog-choice disabled></select>

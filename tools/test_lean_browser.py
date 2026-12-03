@@ -47,11 +47,12 @@ class LeanBrowserTests(unittest.TestCase):
             files[name]=dict(size=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest())
         (runtime/'SOURCE.json').write_text(json.dumps(dict(upstream=UPSTREAM,lean=LEAN,mathlib=MATHLIB,files=files,bytes=sum(f['size'] for f in files.values()),mathlib_modules=sorted(set(mathlib_seeds(root))|set(PAPER_I_IMPORTS)),workspace_modules=groups)))
         from lean_execution import identity
-        catalog=dict(sources=[dict(id=identity(p),path=p,work=r['work'],label=r['work'],url=r['url']) for p,r in records.items()],
+        catalog=dict(source_revision='a'*40,sources=[dict(id=identity(p),path=p,work=r['work'],label=r['work'],url=r['url']) for p,r in records.items()],
                      inputs={p:dict(sha256=r['sha256'],size=(root/p).stat().st_size,work=r['work']) for p,r in records.items()})
         bundle=out/'downloads/komorebi-lean-runner.zip';bundle.parent.mkdir()
         with zipfile.ZipFile(bundle,'w',compression=zipfile.ZIP_DEFLATED) as archive:
             archive.writestr('CATALOG.json',json.dumps(catalog))
+            archive.writestr('LICENSE.md',b'Fixture repository license')
             for p in records:archive.writestr('inputs/'+p,(root/p).read_bytes())
         (out/'lean').mkdir(exist_ok=True)
         (out/'lean/run.json').write_text(json.dumps(dict(bundle_sha256=hashlib.sha256(bundle.read_bytes()).hexdigest(),bundle_bytes=bundle.stat().st_size)))
