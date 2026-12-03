@@ -239,7 +239,8 @@ def expanded_catalogue():
     append_proved_representations(entries)
     assert len({x['id'] for x in entries})==len(entries)
     from sequence_section_models import enrich
-    return enrich(entries)
+    from sequence_classical_sections import enrich as enrich_classical
+    return enrich_classical(enrich(entries))
 
 
 if __name__=='__main__':
