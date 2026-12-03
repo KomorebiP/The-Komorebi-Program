@@ -127,6 +127,8 @@ jobs:
           python -B -m unittest discover -s tools -p 'test_sequence_formula_search.py' -v
           node --test tools/test_sequence_relation_examples.mjs
           node --test tools/test_sequence_declared_relations.mjs
+          node --test tools/test_sequence_interleaved.mjs
+          python -B tools/check_sequence_interleaved.py --output .sequence-checks/reports/interleaved-audit.json
           node --test tools/test_sequence_prefix_sums.mjs tools/test_sequence_rational_reduction.mjs
           python -B tools/check_sequence_prefix_sums.py --output .sequence-checks/reports/prefix-sums.json
           node --test tools/test_sequence_recurrence_channels.mjs
@@ -194,6 +196,7 @@ jobs:
           node tools/test_sequence_formula_search_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/formula-search
           node tools/test_sequence_formula_calculator_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/formula-calculator
           node tools/test_sequence_unified_search_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/unified-search
+          node tools/test_sequence_interleaved_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/interleaved
           node tools/test_sequence_fixed_pairs_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/fixed-pairs
           node tools/test_sequence_complete_interface_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/complete-interface
           node tools/test_sequence_record_reading_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/record-reading

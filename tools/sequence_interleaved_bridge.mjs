@@ -1,0 +1,11 @@
+import {authoredWindow,authoredRecordWindow,authoredToolState} from '../website/assets/sequence-authored-core.mjs';
+import {recordRelations,relationExamples} from '../website/assets/sequence-record-reading.mjs';
+import {bindAuthoredModel,inspectFixedPair,verifyFixedPair} from '../website/assets/sequence-fixed-pairs.mjs';
+let raw='';for await(const s of process.stdin)raw+=s;const data=JSON.parse(raw);let values=0,examples=0,pairs=0,mutations=0;
+for(const c of data.cases){const state=authoredToolState({config:c.config,start:64,count:64});const a=[...authoredWindow(c.config,0,64).terms,...authoredWindow(state.config,64,64).terms];if(JSON.stringify(a)!==JSON.stringify(c.expected))throw Error('Independent values disagree: '+c.name);values+=a.length;}
+for(const r of data.records.filter(r=>r.interleave_addition)){const a=authoredRecordWindow(r,64,64);const expected=data.cases.find(c=>JSON.stringify(c.config)===JSON.stringify(r.construction_parameters));if(JSON.stringify(a.terms)!==JSON.stringify(expected.expected.slice(64)))throw Error('Record extension disagrees');}
+const library=data.records.map(r=>({...r,collection:'interactive',record_id:'SINS-01:interactive:'+r.id,oeis:[],example_window:{offset:0,terms:r.terms}}));
+const seen=new Set();for(const r of library)for(const edge of recordRelations(r,library,null).declared){if(seen.has(edge.key)||!edge.key.startsWith('SFA-14:'))continue;seen.add(edge.key);const rows=relationExamples(edge);if(rows.length!==edge.examples.length)throw Error('Parity examples rejected');examples+=rows.length;const bad=structuredClone(edge);bad.examples[0].source_index++;if(relationExamples(bad).length)throw Error('Changed index accepted');mutations++;}
+const models=await Promise.all(data.records.map(r=>bindAuthoredModel(r)));
+for(let i=0;i<36;i++)for(let j=0;j<36;j++){if(i<24&&j<24)continue;const source=models[i],target=models[j],{certificate}=await inspectFixedPair(source,target);if(!await verifyFixedPair(certificate,{source,target}))throw Error('Bound causal certificate rejected');pairs++;const bad=structuredClone(certificate);bad.source.binding.model_sha256='0'.repeat(64);if(await verifyFixedPair(bad,{source,target}))throw Error('Changed model binding accepted');mutations++;}
+process.stdout.write(JSON.stringify({values,relationships:seen.size,examples,fixed_pair_checks:pairs,rejected_mutations:mutations}));

@@ -160,16 +160,16 @@ async function explorerRefinements(page,width){
         const response=await page.request.get(url('assets/sequence-generalized-data.json'));
         assert.equal(response.ok(),true);
         const data=await response.json();
-        assert.equal(data.families.length,49);
+        assert.equal(data.families.length,50);
         assert.equal(data.sources.length,12);
         assert.deepEqual(data.archive_coverage,{records:90,assigned:90});
-        assert.deepEqual(data.record_coverage,{records:2382,assigned:2382});
+        assert.deepEqual(data.record_coverage,{records:2394,assigned:2394});
         const assignments=data.families.flatMap(family=>family.archive_record_ids);
         const expected=Array.from({length:90},(_,i)=>`KOM${String(i+1).padStart(3,'0')}`);
         assert.deepEqual(assignments.slice().sort(),expected);
         assert.equal(new Set(assignments).size,90);
         assert.equal(data.families.filter(family=>family.engine).length,10);
-        report.catalogue={families:49,sources:12,records:2382,assignedRecords:2382,archiveRecords:90,exactEngines:10};
+        report.catalogue={families:50,sources:12,records:2394,assignedRecords:2394,archiveRecords:90,exactEngines:10};
       }
 
       await page.locator('#sl-next').click();

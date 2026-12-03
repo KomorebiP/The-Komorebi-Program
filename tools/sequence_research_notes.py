@@ -111,13 +111,24 @@ def research_connections():
         for relation in owner.get('library_relations',[]):
             if relation.get('operator_type')!='egf-convolution':continue
             edges.append(dict(key=relation['key'],source=relation['input_ids'][0],inputs=relation['input_ids'],target=relation['target_id'],kind=relation['kind'],operator_type=relation['operator_type'],degree_multiplier=relation['degree_multiplier'],statement=relation['domain']+' '+relation['note'],source_url=relation['proof_url'],reversible=False,checked_overlaps=8,rows=[],math_plain=relation['expression'],math_tex=relation['latex'],evidence='EXACT',index_map=relation['index_map'],worked_examples=worked_rows(relation,lookup)))
+    for owner in entries:
+        for relation in owner.get('library_relations',[]):
+            weave=relation.get('operator_type')=='interleave'
+            if not weave and relation.get('operator_type')!='parity-section':continue
+            ids=relation['input_ids'] if weave else [relation['source_id']];worked=[]
+            for row in relation['examples']:
+                n=row['target_index'];slot=n%2 if weave else 0;index=n//2 if weave else 2*n+relation['residue']
+                assert row['source_index']==index and (not weave or row['input_slot']==slot)
+                value=lookup[ids[slot]]['terms'][index];assert value==owner['terms'][n]
+                worked.append(dict(index=n,value=value,terms=[dict(index=index,coefficient='1',value=value,input_slot=slot)]))
+            edges.append(dict(key=relation['key'],source=ids[0],**({'inputs':ids} if weave else {}),target=relation['target_id'],kind=relation['kind'],operator_type=relation['operator_type'],statement=relation['domain']+' '+relation['note'],source_url=relation['proof_url'],reversible=False,checked_overlaps=len(worked),rows=[],math_plain=relation['expression'],math_tex=relation['latex'],evidence='EXACT',index_map=relation['index_map'],worked_examples=worked))
     return dict(schema=1,scope='Definition relations and source-derived formal identities, with exact checks of available overlaps. Sampling/extraction/evaluation need not be invertible. Products retain both input roles and are not one-input directed paths. Generic finite transfers are calculated separately.',edges=edges,urls={item['id']:item['url'] for item in entries})
 
 
 def worked_example_block(edge):
     rows=edge.get('worked_examples',[])
     if not rows:return ''
-    product=edge.get('operator_type')=='egf-convolution'
+    product=edge.get('operator_type')=='egf-convolution';weave=edge.get('operator_type')=='interleave';multiple=product or weave
     def expression(terms,values=False):
         if product:
             def value(x):return '('+x+')' if int(x)<0 else x
@@ -125,12 +136,12 @@ def worked_example_block(edge):
             return ' + '.join(('' if t['coefficient']=='1' else (t['coefficient'] if values else 'binomial('+str(N*(t['left_index']+t['right_index']))+','+str(N*t['left_index'])+')')+' × ')+(value(t['left_value']) if values else 'a('+str(t['left_index'])+')')+' × '+(value(t['right_value']) if values else 'b('+str(t['right_index'])+')') for t in terms)
         parts=[]
         for term in terms:
-            c=int(term['coefficient']);value=term['value'] if values else 'a('+str(term['index'] if 'index' in term else term['source_index'])+')'
+            c=int(term['coefficient']);value=term['value'] if values else ('b' if weave and term.get('input_slot')==1 else 'a')+'('+str(term['index'] if 'index' in term else term['source_index'])+')'
             if values and int(value)<0:value='('+value+')'
             parts.append((' - ' if c<0 else ' + ')+(str(abs(c))+' × ' if abs(c)!=1 else '')+value)
         return ''.join(parts).lstrip(' +') or '0'
-    body=''.join('<tr><th scope="row">'+str(row['index'])+'</th><td class="uws-example-calculation"><p>'+e(expression(row['terms']))+'</p>'+('<details><summary>Expand exact calculation</summary>' if product else '')+'<p>'+e(expression(row['terms'],True))+'</p>'+('</details>' if product else '')+'</td><td>'+('<span class="uws-product-output-label">c('+str(row['index'])+') = </span><span>'+e(row['value'])+'</span>' if product else e(row['value']))+'</td></tr>' for row in rows)
-    return '<details><summary>Worked values from the linked records</summary><p>'+('a and b are the two inputs and c is the output.' if product else 'a is the source and b the target.')+' Exact stored values illustrate the separate all-index proof.</p><div class="sar-scroll" tabindex="0" role="region" aria-label="Worked relationship values"><table class="uws-worked-table'+(' uws-product-table' if product else '')+'"><caption>Source indices, weights and target values</caption><thead><tr><th scope="col">n</th><th scope="col">'+('Input' if product else 'Source')+' calculation</th><th scope="col">'+('c' if product else 'b')+'(n)</th></tr></thead><tbody>'+body+'</tbody></table></div></details>'
+    body=''.join('<tr><th scope="row">'+str(row['index'])+'</th><td class="uws-example-calculation"><p>'+e(expression(row['terms']))+'</p>'+('<details><summary>Expand exact calculation</summary>' if product else '')+'<p>'+e(expression(row['terms'],True))+'</p>'+('</details>' if product else '')+'</td><td>'+('<span class="uws-product-output-label">c('+str(row['index'])+') = </span><span>'+e(row['value'])+'</span>' if multiple else e(row['value']))+'</td></tr>' for row in rows)
+    return '<details><summary>Worked values from the linked records</summary><p>'+('a and b are the two inputs and c is the output.' if multiple else 'a is the source and b the target.')+' Exact stored values illustrate the separate all-index proof.</p><div class="sar-scroll" tabindex="0" role="region" aria-label="Worked relationship values"><table class="uws-worked-table'+(' uws-product-table' if product else '')+'"><caption>Source indices, weights and target values</caption><thead><tr><th scope="col">n</th><th scope="col">'+('Input' if multiple else 'Source')+' calculation</th><th scope="col">'+('c' if multiple else 'b')+'(n)</th></tr></thead><tbody>'+body+'</tbody></table></div></details>'
 
 
 def entry_details(entry):
@@ -147,7 +158,7 @@ def entry_details(entry):
     pairs=research_connections();endpoints=lambda edge:[*edge.get('inputs',[edge['source']]),edge['target']];related=[edge for edge in pairs['edges'] if entry['id'] in endpoints(edge)];neighbors=sorted({identifier for edge in related for identifier in endpoints(edge) if identifier!=entry['id']})
     cards=[]
     for edge in related[:12]:
-        if edge.get('operator_type')=='egf-convolution':
+        if edge.get('operator_type') in ('egf-convolution','interleave'):
             route='; '.join(symbol+': <a href="../'+e(pairs['urls'][identifier])+'">'+e(identifier)+'</a>' for symbol,identifier in zip(('a','b','c'),endpoints(edge)))
             cards.append('<li><p>Inputs a and b; output c. '+route+'</p><p class="sar-formula sr-connection-equation" data-math-latex="'+e(edge['math_tex'],quote=True)+'">'+e(edge['math_plain'])+'</p><p>'+e(edge['statement'])+'</p><p><a href="'+e(edge['source_url'])+'">Definition and derivation</a></p>'+worked_example_block(edge)+'</li>')
             continue

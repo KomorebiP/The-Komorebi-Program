@@ -16,7 +16,7 @@ from sequence_generalized import catalogue as generalized_catalogue, build_pages
 
 
 def source_degree(entry,n):
-    if entry.get('linear_addition') or entry.get('recurrence_channel_addition') or entry.get('prefix_sum_addition'):return n
+    if entry.get('linear_addition') or entry.get('recurrence_channel_addition') or entry.get('prefix_sum_addition') or entry.get('interleave_addition'):return n
     if entry.get('triangle'):
         row,_=cell_coordinates(entry,n);return row*entry['triangle']['degree_multiplier']
     if 'source_shift' in entry:return entry['N']*n+entry['source_shift']
@@ -75,6 +75,8 @@ def library_entries(atlas):
     attach_products(entries)
     from sequence_prefix_sums import attach_prefix_inverses
     attach_prefix_inverses(entries)
+    from sequence_interleaved import attach_interleave_sections
+    attach_interleave_sections(entries)
     return entries
 
 
@@ -184,6 +186,7 @@ def build(site,atlas):
     source_files+=['tools/update_sequence_library_oeis.py','manifests/sequence-library-oeis.json','research/oeis-snapshot/snapshot.json','research/sequence-archive/candidate_registry.json']
     source_files+=['tools/sequence_prefix_sums.py', 'tools/check_sequence_prefix_sums.py', 'tools/sequence_prefix_sums_bridge.mjs', 'tools/test_sequence_prefix_sums.mjs', 'tools/test_sequence_prefix_sums_browser.cjs', 'tools/test_sequence_rational_reduction.mjs', 'website/assets/sequence-prefix-sums-core.mjs', 'website/assets/sequence-rational-reduction.mjs', 'website/assets/sequence-rational-reduction-ui.mjs', 'research/sequence-closed-forms/PREFIX_SUMS.md']
     source_files+=['tools/check_sequence_fixed_pairs.py','tools/sequence_fixed_pairs_bridge.mjs','tools/fixtures/sequence-fixed-pairs.json','website/assets/sequence-fixed-pair-worker.mjs','research/sequence-closed-forms/FIXED_MODEL_CONNECTIONS.md']
+    source_files+=['tools/sequence_interleaved.py','tools/check_sequence_interleaved.py','tools/sequence_interleaved_bridge.mjs','tools/test_sequence_interleaved.mjs','tools/test_sequence_interleaved_browser.cjs','website/assets/sequence-interleaved-core.mjs','research/sequence-closed-forms/INTERLEAVED.md']
     source_files+=['tools/sequence_recurrence_channels.py','tools/check_sequence_recurrence_channels.py','tools/sequence_recurrence_channels_bridge.mjs','tools/test_sequence_recurrence_channels.mjs','tools/test_sequence_recurrence_channels_browser.cjs','website/assets/sequence-recurrence-channels-core.mjs','research/sequence-closed-forms/RECURRENCE_CHANNELS.md']
     source_files+=['tools/sequence_authored_kernels.py','tools/test_sequence_authored_kernels.py','research/sequence-closed-forms/AUTHORED_KERNEL_CATALOGUE.md']
     source_files+=['tools/sequence_reciprocal_products.py','tools/test_sequence_reciprocal_products.py','tools/fixtures/sequence-reciprocal-products-predecessor.json','research/sequence-closed-forms/RECIPROCAL_PRODUCTS.md']

@@ -1,6 +1,7 @@
 /* Exact finite evaluation of declared authored constructions. Komorebi P. */
 import {channelConfig,channelPreset,channelValues,CHANNEL_SOURCE} from './sequence-recurrence-channels-core.mjs';
 import {prefixConfig,prefixPreset,prefixValues,PREFIX_SOURCE} from './sequence-prefix-sums-core.mjs';
+import {interleaveConfig,interleavePreset,interleaveValues,INTERLEAVE_SOURCE} from './sequence-interleaved-core.mjs';
 export const AUTHORED_LIMITS=Object.freeze({last:127,count:64,degree:8,parameter:12,digits:1000,operations:2000000});
 export const AUTHORED_WEIGHTS=Object.freeze({one:'1',linear:'m+1',index:'m',square:'m²',falling:'m(m−1)',fibonacci:'Fibonacci Fₘ',lucas:'Lucas Lₘ',pell:'Pell Pₘ',period3:'1 when 3 divides m',finite2:'1, 2, then zero',mixed:'Fₘ + 2ᵐ',channels:'Fₘ on residue 0; Lₘ on residue 1'});
 export const AUTHORED_SOURCE='https://github.com/KomorebiP/The-Komorebi-Program/blob/main/research/sequence-closed-forms/AUTHORED_KERNEL_CATALOGUE.md';
@@ -8,6 +9,7 @@ const weightKeys={'1':'one','m+1':'linear','m':'index','m^2':'square','m(m-1)':'
 function integer(v,min,max,name){if(typeof v==='string'&&/^-?(0|[1-9]\d*)$/.test(v))v=Number(v);if(!Number.isSafeInteger(v)||v<min||v>max)throw Error(name+' must be an integer from '+min+' to '+max+'.');return v;}
 function coefficients(v,name,length){if(!Array.isArray(v)||v.length<1||v.length>(length||9)||length&&v.length!==length)throw Error(name+' needs '+(length?length:'1 to 9')+' integer coefficients.');return v.map(c=>integer(c,-12,12,name));}
 export function authoredConfig(raw){
+ if(raw?.kind==='interleave')return interleaveConfig(raw);
  if(raw?.kind==='prefix')return prefixConfig(raw);
  if(raw?.kind==='recurrence')return channelConfig(raw);
  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Choose an authored construction.');
@@ -23,6 +25,7 @@ export function authoredConfig(raw){
  return {kind:'block',d,r,q,weights,weight};
 }
 export function authoredPreset(record){
+ if(record?.interleave_addition)return interleavePreset(record);
  if(record?.prefix_sum_addition)return prefixPreset(record);
  if(record?.recurrence_channel_addition)return channelPreset(record);
  if(!record?.authored_kernel_addition||!/^KFOR-AK-(0[3-6]|1[2-9]|2[0-9]|3[0-2])$/.test(record.id||'')||Number(record.id.slice(-2))!==record.source_example)return null;
@@ -32,6 +35,7 @@ export function authoredPreset(record){
 function windowBounds(start,count){start=integer(start,0,127,'Starting index');count=integer(count,1,64,'Window size');if(start+count>128)throw Error('Use indices 0 through 127.');return {start,count};}
 export function authoredToolState(raw){if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).some(k=>!['config','start','count'].includes(k)))throw Error('Invalid saved authored calculator.');return {config:authoredConfig(raw.config),...windowBounds(raw.start,raw.count)};}
 function generate(config,total){
+ if(config.kind==='interleave')return interleaveValues(config,total);
  if(config.kind==='prefix')return prefixValues(config,total);
  if(config.kind==='recurrence')return channelValues(config,total);
  let operations=0;const check=v=>{if(++operations>AUTHORED_LIMITS.operations||v.toString().replace('-','').length>AUTHORED_LIMITS.digits)throw Error('Exact calculation resource limit.');return v;};
@@ -52,7 +56,7 @@ function generate(config,total){
  }
  return {values:out,operations};
 }
-function report(config,start,count,calculation){return {schema:1,engine:'SFA-03:authored-exact',config,start,count,offset:start,integer:true,terms:calculation.values.slice(start,start+count).map(String),operations:calculation.operations,scope:'Exact integer evaluation of the displayed construction over characteristic zero. Generated parameter instances are not new catalogue records or OEIS identifications.',source:config.kind==='prefix'?PREFIX_SOURCE:config.kind==='recurrence'?CHANNEL_SOURCE:AUTHORED_SOURCE};}
+function report(config,start,count,calculation){return {schema:1,engine:'SFA-03:authored-exact',config,start,count,offset:start,integer:true,terms:calculation.values.slice(start,start+count).map(String),operations:calculation.operations,scope:'Exact integer evaluation of the displayed construction over characteristic zero. Generated parameter instances are not new catalogue records or OEIS identifications.',source:config.kind==='interleave'?INTERLEAVE_SOURCE:config.kind==='prefix'?PREFIX_SOURCE:config.kind==='recurrence'?CHANNEL_SOURCE:AUTHORED_SOURCE};}
 export function authoredWindow(raw,start=0,count=24){const config=authoredConfig(raw);({start,count}=windowBounds(start,count));return report(config,start,count,generate(config,start+count));}
 export function authoredRecordWindow(record,start=0,count=24){
  const config=authoredPreset(record);if(!config||record.offset!==0||!Array.isArray(record.terms)||record.terms.length!==24)throw Error('A complete authored record is required.');

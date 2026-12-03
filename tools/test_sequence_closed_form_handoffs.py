@@ -19,7 +19,7 @@ class ExactCalculatorHandoffTests(unittest.TestCase):
     def test_all_closed_form_parameter_presets_match_retained_integer_windows(self):
         closed=[row for row in expanded_catalogue()
                 if row.get('closed_form_collection')]
-        self.assertEqual(len(closed),90)
+        self.assertEqual(len(closed),102)
         authored=[row for row in closed if row.get('authored_kernel_addition')]
         self.assertEqual(len(authored),25)
         for row in authored:
@@ -39,7 +39,13 @@ class ExactCalculatorHandoffTests(unittest.TestCase):
             self.assertEqual(row['construction_parameters']['kind'],'prefix')
             self.assertEqual(len(row['formulas']),5)
             self.assertEqual(len(row['terms']),24)
-        records=[row for row in closed if not row.get('authored_kernel_addition') and not row.get('recurrence_channel_addition') and not row.get('prefix_sum_addition')]
+        alternating=[row for row in closed if row.get('interleave_addition')]
+        self.assertEqual(len(alternating),12)
+        for row in alternating:
+            self.assertEqual(row['construction_parameters']['kind'],'interleave')
+            self.assertEqual(len(row['formulas']),5)
+            self.assertEqual(len(row['terms']),24)
+        records=[row for row in closed if not row.get('authored_kernel_addition') and not row.get('recurrence_channel_addition') and not row.get('prefix_sum_addition') and not row.get('interleave_addition')]
         self.assertEqual(len(records),41)
         cases=[]
         for row in records:
