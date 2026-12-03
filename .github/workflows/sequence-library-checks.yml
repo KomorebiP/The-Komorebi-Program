@@ -4,6 +4,8 @@ on:
     paths:
       - 'tools/*sequence*'
       - 'website/assets/sequence-*'
+      - 'website/assets/reader-data.js'
+      - 'tools/reader_delivery.py'
       - 'website/assets/math-display*'
       - 'manifests/sequence-*.json'
       - 'research/sequence-*/**'
@@ -14,6 +16,8 @@ on:
     paths:
       - 'tools/*sequence*'
       - 'website/assets/sequence-*'
+      - 'website/assets/reader-data.js'
+      - 'tools/reader_delivery.py'
       - 'website/assets/math-display*'
       - 'manifests/sequence-*.json'
       - 'research/sequence-*/**'

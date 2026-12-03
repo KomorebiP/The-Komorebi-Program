@@ -17,7 +17,7 @@ from urllib.parse import unquote, urlsplit
 
 REPOSITORY = 'KomorebiP/The-Komorebi-Program'
 BASE_PATH = '/The-Komorebi-Program/'
-JSON_FILES = {'assets/sequence-contextual-formulas.json', 'notation/index.json', 'notation/search.json', 'side-reader-index.json',
+JSON_FILES = {'lean/browser/catalog.json', 'assets/sequence-contextual-formulas.json', 'notation/index.json', 'notation/search.json', 'side-reader-index.json',
               'downloads/selection.json', 'search-index.json',
               'assets/sequence-library-data.json', 'assets/sequence-generalized-data.json',
               'assets/sequence-formulas.json', 'sequence-models/discovery.json','sequence-workspace/lane-index.json','sequence-workspace/modular-membership-index.json'}
@@ -26,7 +26,8 @@ SOURCE_ZIPS = {'downloads/komorebi-sequence-formula-integration-srd02.zip', 'dow
                'downloads/komorebi-restored-source-coverage-kce02.zip',
                'downloads/komorebi-sequence-inspector-sins01.zip',
                'assets/chemistry/stage15-replay.zip', 'assets/chemistry/stage16-replay.zip',
-               'assets/chemistry/stage17-replay.zip', 'assets/chemistry/stage18-replay.zip'}
+               'assets/chemistry/stage17-replay.zip', 'assets/chemistry/stage18-replay.zip',
+               'downloads/komorebi-lean-runner.zip'}
 PAPER_DOWNLOADS = {'assets/weighted-central-binomial-hankel.pdf',
                    'assets/weighted-central-binomial-hankel.html'}
 

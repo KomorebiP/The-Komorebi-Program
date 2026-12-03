@@ -7,6 +7,7 @@ import json
 import re
 from pathlib import PurePosixPath
 import zipfile
+from lean_browser_sources import BROWSER_BUNDLE, OFFLINE_BUNDLE, build as build_source_bundle, verify as verify_source_bundle
 
 from lean_runner import Collection, EXTERNAL_ROOTS, safe_path
 from lean_workspaces import COMPAT_SOURCE
@@ -125,6 +126,8 @@ def build(site,runtime):
     with zipfile.ZipFile(bundle) as archive:
         catalog=json.loads(archive.read('CATALOG.json'))
         entries,inputs=plans(catalog,lambda p:archive.read('inputs/'+safe_path(p)),available,library_sources)
+        browser_raw,_=build_source_bundle(archive,catalog,inputs,dict(size=len(raw),sha256=record['bundle_sha256']),site.revision)
+    (site.output/BROWSER_BUNDLE).write_bytes(browser_raw)
     page='lean/browser/index.html'
     paths=list(inputs);indices={p:i for i,p in enumerate(paths)}
     for entry in entries:
@@ -135,8 +138,8 @@ def build(site,runtime):
     legacy='import Std\n'+COMPAT_SOURCE
     data=dict(schema=1,revision=site.revision,entries=entries,mathlibRevision=runtime['mathlib'],librarySources=library_sources,
               inputs=[dict(path=p,**inputs[p]) for p in paths],
-              bundle=dict(url=site.rel('downloads/komorebi-lean-runner.zip',page),
-                          size=len(raw),sha256=record['bundle_sha256']),
+              bundle=dict(url=site.rel(BROWSER_BUNDLE,page),size=len(browser_raw),sha256=hashlib.sha256(browser_raw).hexdigest()),
+              offline_bundle=dict(url=site.rel(OFFLINE_BUNDLE,page),size=len(raw),sha256=record['bundle_sha256']),
               compatibility=dict(module='Mathlib.Tactic',source=compatibility,
                                  sha256=hashlib.sha256(compatibility.encode()).hexdigest()),
               legacy=dict(module='KomorebiBrowser.Compatibility',source=legacy,
@@ -144,7 +147,7 @@ def build(site,runtime):
     site.write('lean/browser/catalog.json',json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n')
     site.write('lean/browser/tactic-compatibility.lean',compatibility)
     site.write('lean/browser/version-compatibility.lean',legacy)
-    return dict(sources=len(entries),available_import_routes=sum(not e['issues'] for e in entries))
+    return dict(sources=len(entries),available_import_routes=sum(not e['issues'] for e in entries),bundle_bytes=len(browser_raw))
 
 
 def verify(root,documents):
@@ -154,10 +157,15 @@ def verify(root,documents):
     assert data['mathlibRevision']==runtime['mathlib'] and data['librarySources']==library_sources
     owned={r['repository_path']:r for r in documents['files']}
     bundle=root/'downloads/komorebi-lean-runner.zip';raw=bundle.read_bytes()
-    assert len(raw)==data['bundle']['size'] and hashlib.sha256(raw).hexdigest()==data['bundle']['sha256']
+    assert len(raw)==data['offline_bundle']['size'] and hashlib.sha256(raw).hexdigest()==data['offline_bundle']['sha256']
+    assert data['offline_bundle']['url']=='../../'+OFFLINE_BUNDLE
+    browser_raw=(root/BROWSER_BUNDLE).read_bytes();assert data['bundle']['url']=='sources.zip'
+    assert len(browser_raw)==data['bundle']['size'] and hashlib.sha256(browser_raw).hexdigest()==data['bundle']['sha256']
     with zipfile.ZipFile(bundle) as archive:
         source=json.loads(archive.read('CATALOG.json'))
-        expected,_=plans(source,lambda p:archive.read('inputs/'+safe_path(p)),available,library_sources)
+        expected,expected_inputs=plans(source,lambda p:archive.read('inputs/'+safe_path(p)),available,library_sources)
+        assert data['inputs']==[dict(path=p,**r) for p,r in expected_inputs.items()]
+        verify_source_bundle(archive,browser_raw,source,expected_inputs,data['offline_bundle'],data['revision'])
         expected={entry['path']:entry for entry in expected}
         assert {e['path'] for e in data['entries']}=={s['path'] for s in source['sources']}
         for entry in data['entries']:
@@ -178,4 +186,4 @@ def verify(root,documents):
                 assert hashlib.sha256(archive.read('inputs/'+path)).hexdigest()==record['sha256']
     assert (root/'lean/browser/tactic-compatibility.lean').read_text(encoding='utf8')==data['compatibility']['source']
     assert (root/'lean/browser/version-compatibility.lean').read_text(encoding='utf8')==data['legacy']['source']
-    return dict(sources=len(data['entries']),available_import_routes=sum(not e['issues'] for e in data['entries']))
+    return dict(sources=len(data['entries']),available_import_routes=sum(not e['issues'] for e in data['entries']),bundle_bytes=len(browser_raw))
