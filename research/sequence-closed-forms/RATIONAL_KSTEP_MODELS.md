@@ -63,11 +63,33 @@ existing family calculator. Calculation receipts retain both hashes, the
 original model, all parameters, proof URLs, index origin and receipt payload.
 Hashes alone are not proofs of external source identity.
 
-The existing series engine bounds start to 0..4096, count to 1..64, and
-coefficient numerators/denominators to 10,000 digits. The prefix and requested
-expansions together are capped at 1,000,000 coefficient products. Constructor
+The exact window bounds start to 0..4096, count to 1..64, and integer
+coefficients to 10,000 digits. The prefix and requested expansions together
+are capped at 1,000,000 coefficient products. Constructor
 validation is separately bounded by k<=16, r<=4, c<=2 and degree<=64. An
 unavailable bounded computation is not a negative mathematical result.
+
+The stored prefix is also checked using the unchanged rational series engine.
+The requested extension uses integer coefficient comparison from T1: start
+with P_n and subtract Q_j*a_(n-j), then retain the resulting integer. Induction
+in n proves that this computes the same unique expansion as the rational
+engine. It counts every nonzero coefficient product and checks the size of
+each completed coefficient, without reducing rational fractions after every
+integer product. Only the checked retained constructors use this path.
+
+For these constructors intermediate integers are bounded as well. The base
+inverse of D has b_0=1 and 0<=b_n<=3^n when c<=2. Indeed b_n is c times a
+partial sum of preceding b_j, and comparison with the full sum gives the
+bound by induction. Its r-fold product therefore has
+0<=a_n<=binomial(n+r-1,r-1)*3^n <= (n+r)^(r-1)*3^n.
+For n<=4159 and r<=4 this is less than 10^2092: use 3^2<10,
+3^4159<10^2080 and 4163^3<10^12. The conventional zero prefix
+only shifts a base coefficient to a smaller index. Also sum_j |Q_j| <=
+(1+kc)^r <= 33^4 < 10^7, so every partial coefficient-comparison sum has
+absolute value at most 1+33^4*10^2092 < 10^2100. Thus neither a completed coefficient
+nor an intermediate integer can reach the 10,000-digit bound within this
+retained population. This is a constructor-specific bound, not a new bound
+for arbitrary archived rational models.
 
 Reproduction in the maintained repository:
 
