@@ -3,82 +3,113 @@
     {
       "source": "monographs/physics/source/monographs/gravity_figures/01_local_energy_work.pdf",
       "source_sha256": "c91d3e79530cb718d563794539b7efd47d4d20aae4626efe3c3aa007bd5a1b19",
-      "image": "assets/figures/physics-gravity/01_local_energy_work.png",
-      "image_sha256": "5d3488cd00ad6364d7b8f3c705d97e7f53b5baf9ea7c7a8e9b96ab484f1ed689",
+      "image": "assets/figures/physics-gravity/01_local_energy_work.webp",
+      "image_sha256": "fe3ffb979992f705112acebf984ca677c4586af579891cc9e1dc5d5b3827df34",
       "width": 1670,
       "height": 860,
       "scale": 2.5,
-      "caption": "A six-cell example of prescribed\nmetric work. Each direct cell-energy derivative agrees with incoming\nflux minus outgoing flux plus the coefficient work term. The curves\nillustrate the exact finite identity for a prescribed background."
+      "caption": "A six-cell example of prescribed\nmetric work. Each direct cell-energy derivative agrees with incoming\nflux minus outgoing flux plus the coefficient work term. The curves\nillustrate the exact finite identity for a prescribed background.",
+      "original_png": "verification/reader-figure-encoding/original/physics-gravity/01_local_energy_work.png",
+      "original_png_sha256": "5d3488cd00ad6364d7b8f3c705d97e7f53b5baf9ea7c7a8e9b96ab484f1ed689",
+      "source_rgba_sha256": "e8ba61c5920a1dc1e99ccef9e070b39b79c37e948d9990848ab32e1cc994e522"
     },
     {
       "source": "monographs/physics/source/monographs/gravity_figures/04_adm_dispersion.pdf",
       "source_sha256": "9ff0ed833ae0f772e12ac0a8a64adde44f7d32f671d0f63819de2d09bf4ce893",
-      "image": "assets/figures/physics-gravity/04_adm_dispersion.png",
-      "image_sha256": "ccd08dcea7c4ab6a0aa7d19bd3292e7049e9f4e7884a264f5aa2627649726a45",
+      "image": "assets/figures/physics-gravity/04_adm_dispersion.webp",
+      "image_sha256": "49c5085acc650f27275c946e8952bd11c4f6f9b77036b6a3f57ff3dd2bf026c2",
       "width": 1671,
       "height": 860,
       "scale": 2.5,
-      "caption": "The centered derivative has a Nyquist\nzero, while a fixed resolved mode approaches its continuum frequency\nwith second-order error. The left panel is the one-dimensional symbol;\nthe right panel tests a fixed mode under refinement."
+      "caption": "The centered derivative has a Nyquist\nzero, while a fixed resolved mode approaches its continuum frequency\nwith second-order error. The left panel is the one-dimensional symbol;\nthe right panel tests a fixed mode under refinement.",
+      "original_png": "verification/reader-figure-encoding/original/physics-gravity/04_adm_dispersion.png",
+      "original_png_sha256": "ccd08dcea7c4ab6a0aa7d19bd3292e7049e9f4e7884a264f5aa2627649726a45",
+      "source_rgba_sha256": "ed811c00dc266735f4a3d8eaedf1c4950fd3301a5117f8d902f752e1ea8c7f05"
     },
     {
       "source": "monographs/physics/source/monographs/gravity_figures/06_regular_patch.pdf",
       "source_sha256": "2af636eff02ccf4a343dff7627c721fce12149de89681931d7a88290a2ce6a10",
-      "image": "assets/figures/physics-gravity/06_regular_patch.png",
-      "image_sha256": "f5e063b01ac7fa79d6c43353e7644ddec9c3a8141444d790d95499ebaf31af4d",
+      "image": "assets/figures/physics-gravity/06_regular_patch.webp",
+      "image_sha256": "9722121a726b1465421cca3b72f68c06b5435ed54fe13eda6e049d7d2f27c169",
       "width": 1675,
       "height": 860,
       "scale": 2.5,
-      "caption": "The regular triad sector and a separate finite particle gauge patch. Invertibility is a hypothesis of each reduction, and a singular boundary changes the rank of its constraint matrix."
+      "caption": "The regular triad sector and a separate finite particle gauge patch. Invertibility is a hypothesis of each reduction, and a singular boundary changes the rank of its constraint matrix.",
+      "original_png": "verification/reader-figure-encoding/original/physics-gravity/06_regular_patch.png",
+      "original_png_sha256": "f5e063b01ac7fa79d6c43353e7644ddec9c3a8141444d790d95499ebaf31af4d",
+      "source_rgba_sha256": "999199cf7553f6b482e757a0bb0e82ab7912084ad34e280953ffc631d5988aa1"
     },
     {
       "source": "monographs/physics/source/monographs/gravity_figures/07_dirac_projection.pdf",
       "source_sha256": "771cc962208585ca1bfe5b5c8d687235de446b0403472ea637a4604887199679",
-      "image": "assets/figures/physics-gravity/07_dirac_projection.png",
-      "image_sha256": "709f0a863a6bdc7d332c42827c7ce3e5e4b39ba06f5367539697b90338687c23",
+      "image": "assets/figures/physics-gravity/07_dirac_projection.webp",
+      "image_sha256": "7bfe48a3078ff03092f0cbde684a0b2fac53a0177de0c16f435cf612a98e487e",
       "width": 1665,
       "height": 764,
       "scale": 2.5,
-      "caption": "A three-dimensional sphere and its tangent directions, together with the finite Dirac projection. The projection annihilates the specified constraint gradients while retaining physical tangent directions."
+      "caption": "A three-dimensional sphere and its tangent directions, together with the finite Dirac projection. The projection annihilates the specified constraint gradients while retaining physical tangent directions.",
+      "original_png": "verification/reader-figure-encoding/original/physics-gravity/07_dirac_projection.png",
+      "original_png_sha256": "709f0a863a6bdc7d332c42827c7ce3e5e4b39ba06f5367539697b90338687c23",
+      "source_rgba_sha256": "353a284a19bd7cb6415c8c012e6fe42a21625be968a9d9134e4f7e33a8d0d6b0"
     },
     {
       "source": "monographs/physics/source/monographs/gravity_figures/08_discrete_gradient.pdf",
       "source_sha256": "fe3d2e730feeecb5db9e8657558d732dcbcd95e4ab2124cae0be5bff5e6657ca",
-      "image": "assets/figures/physics-gravity/08_discrete_gradient.png",
-      "image_sha256": "f09dc9292020f8decbc92dfc91d99fe9a8fd9fc0c8d01b4a4226e9134af5acb0",
+      "image": "assets/figures/physics-gravity/08_discrete_gradient.webp",
+      "image_sha256": "0ebf70b7e30c229e8d3207d457af737d3266702ac32401f403f60ca469cbad2c",
       "width": 1670,
       "height": 860,
       "scale": 2.5,
-      "caption": "A fresh finite particle experiment contrasts resolved implicit steps with an incomplete-solve control. Its numerical residuals test the preservation mechanism within the specified model and range."
+      "caption": "A fresh finite particle experiment contrasts resolved implicit steps with an incomplete-solve control. Its numerical residuals test the preservation mechanism within the specified model and range.",
+      "original_png": "verification/reader-figure-encoding/original/physics-gravity/08_discrete_gradient.png",
+      "original_png_sha256": "f09dc9292020f8decbc92dfc91d99fe9a8fd9fc0c8d01b4a4226e9134af5acb0",
+      "source_rgba_sha256": "3321134e5805cebeafcfcb074d164d7dab0cd30dc44e25750b1fd7e31dc9a346"
     },
     {
       "source": "monographs/physics/source/monographs/gravity_figures/10_electrovac_horizons.pdf",
       "source_sha256": "203858a28c3eb009068eeac5f7616c15d40681dd7f0604be11f72cf9b6f1b1a0",
-      "image": "assets/figures/physics-gravity/10_electrovac_horizons.png",
-      "image_sha256": "1e5790b19a32f097e09b460ff22b922a3bbe9ff4849f444160ac2bd573a9a4a4",
+      "image": "assets/figures/physics-gravity/10_electrovac_horizons.webp",
+      "image_sha256": "e3a00c94090caeeeb47f653ec282ea936f544dacf0d688cc80ab981c6a9e2ed1",
       "width": 1670,
       "height": 860,
       "scale": 2.5,
-      "caption": "The horizon equation and the domain of the charged Painlev\\'e--Gullstrand chart are different conditions. The benchmark crosses the outer horizon while remaining above the turning surface. The extremal and superextremal curves illustrate the change in the number and multiplicity of horizon roots."
+      "caption": "The horizon equation and the domain of the charged Painlev\\'e--Gullstrand chart are different conditions. The benchmark crosses the outer horizon while remaining above the turning surface. The extremal and superextremal curves illustrate the change in the number and multiplicity of horizon roots.",
+      "original_png": "verification/reader-figure-encoding/original/physics-gravity/10_electrovac_horizons.png",
+      "original_png_sha256": "1e5790b19a32f097e09b460ff22b922a3bbe9ff4849f444160ac2bd573a9a4a4",
+      "source_rgba_sha256": "ab4479d9deffbe694eb1e4d5c353d8bb0f47300920f52ff5387c7f8658d8175e"
     },
     {
       "source": "monographs/physics/source/monographs/gravity_figures/11_scalar_flux.pdf",
       "source_sha256": "3d1a058e1557cb1f562611c504b97b2af17714e4513c1b0cb1fc1655e86bb551",
-      "image": "assets/figures/physics-gravity/11_scalar_flux.png",
-      "image_sha256": "4fc36d5a6fff81a6a8a051bc208a563b8faeb4d390f791501d76b7f2aa5771f0",
+      "image": "assets/figures/physics-gravity/11_scalar_flux.webp",
+      "image_sha256": "1409462cc4c9c2b9fba985629068d273559db2aac2794963023631c0ed2c754e",
       "width": 1681,
       "height": 860,
       "scale": 2.5,
-      "caption": "The mass density and mass flux resolve into the two scalar characteristic channels. The outgoing characteristic and its contribution to the coordinate mass density degenerate at $v=1$. These are exact algebraic profiles, not a newly evolved collapse solution."
+      "caption": "The mass density and mass flux resolve into the two scalar characteristic channels. The outgoing characteristic and its contribution to the coordinate mass density degenerate at $v=1$. These are exact algebraic profiles, not a newly evolved collapse solution.",
+      "original_png": "verification/reader-figure-encoding/original/physics-gravity/11_scalar_flux.png",
+      "original_png_sha256": "4fc36d5a6fff81a6a8a051bc208a563b8faeb4d390f791501d76b7f2aa5771f0",
+      "source_rgba_sha256": "60bdde1462f2892760701add9c56ee183e81edac7194ae933a098e2ea37f2f38"
     },
     {
       "source": "monographs/physics/source/monographs/gravity_figures/12_trapped_refinement.pdf",
       "source_sha256": "f3563e45df93a6428a6b60a6965c3b21f25a73a35ae4cc9eaac4758d8535f637",
-      "image": "assets/figures/physics-gravity/12_trapped_refinement.png",
-      "image_sha256": "28a527d2dd6aafbf2fe3cddea930eea5df9b16488feb68b1f1f8640fee667ce6",
+      "image": "assets/figures/physics-gravity/12_trapped_refinement.webp",
+      "image_sha256": "4a91145c9cee4efc074e0da3cc20b2e4126e2267009547010f06bc8aa4d2b390",
       "width": 1686,
       "height": 860,
       "scale": 2.5,
-      "caption": "Archived event coordinates under radial refinement, together with the exact expansion and characteristic sign change at $v=1$. The event table is replotted from retained data. No new scalar-collapse evolution was performed for this figure."
+      "caption": "Archived event coordinates under radial refinement, together with the exact expansion and characteristic sign change at $v=1$. The event table is replotted from retained data. No new scalar-collapse evolution was performed for this figure.",
+      "original_png": "verification/reader-figure-encoding/original/physics-gravity/12_trapped_refinement.png",
+      "original_png_sha256": "28a527d2dd6aafbf2fe3cddea930eea5df9b16488feb68b1f1f8640fee667ce6",
+      "source_rgba_sha256": "8403e15760f3b75560918d67e4e727b6e5d3903f9eb749bb6c909a00b49afa53"
     }
-  ]
+  ],
+  "browser_encoding": {
+    "format": "lossless WebP for PDF-derived previews; source PNGs unchanged",
+    "pillow": "12.3.0",
+    "pixel_contract": "Each original PNG and WebP decode to identical RGBA bytes.",
+    "original_location": "verification/reader-figure-encoding/original/physics-gravity",
+    "command": "python -B tools/encode_reader_figures.py --check"
+  }
 }

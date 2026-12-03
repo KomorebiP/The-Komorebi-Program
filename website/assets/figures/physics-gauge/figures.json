@@ -3,122 +3,165 @@
     {
       "source": "monographs/physics/source/monographs/gauge_figures/01_link_covariance.pdf",
       "source_sha256": "3944a8954f9ded280d675cfd464097a7f63560268b532133c98eb20ff5907446",
-      "image": "assets/figures/physics-gauge/01_link_covariance.png",
-      "image_sha256": "cffdd1cd6eeb1f783c40bd39105d527da4967176d59ba7a30e7fc60b9f3094fb",
+      "image": "assets/figures/physics-gauge/01_link_covariance.webp",
+      "image_sha256": "ab887936d8a36a0e678127081e0db8aaf35566e3f8db3c5e5797296568b83da3",
       "width": 1655,
       "height": 831,
       "scale": 2.5,
-      "caption": "A backward link $U$ and its forward inverse $u$ compare the same two fibers. Gauge factors cancel at the input and remain at the destination. The scalar example illustrates the exact transformation law."
+      "caption": "A backward link $U$ and its forward inverse $u$ compare the same two fibers. Gauge factors cancel at the input and remain at the destination. The scalar example illustrates the exact transformation law.",
+      "original_png": "verification/reader-figure-encoding/original/physics-gauge/01_link_covariance.png",
+      "original_png_sha256": "cffdd1cd6eeb1f783c40bd39105d527da4967176d59ba7a30e7fc60b9f3094fb",
+      "source_rgba_sha256": "b35b818bb6d7da2e12658a2b934cdcf3b1cae2ba136daec9a714884878b49ceb"
     },
     {
       "source": "monographs/physics/source/monographs/gauge_figures/06_walk_continuity.pdf",
       "source_sha256": "98b90482db8aa34b78cbd94a1397c786c3d3cd0272a0ebbda05201ef667120ea",
-      "image": "assets/figures/physics-gauge/06_walk_continuity.png",
-      "image_sha256": "2b43a603bb4433fb99b50414a685f6e96fc0e7bcba157c04f9bfd90754706c8e",
+      "image": "assets/figures/physics-gauge/06_walk_continuity.webp",
+      "image_sha256": "132479976ff910a8e251992ef4b9dc76e17bdfbde5fd4ed28b34bfe87107e53c",
       "width": 1623,
       "height": 975,
       "scale": 2.5,
-      "caption": "The explicit finite coined walk supplies a current before a continuum interpretation is attempted. The plotted computation checks one-step local balance and total population for its declared finite data."
+      "caption": "The explicit finite coined walk supplies a current before a continuum interpretation is attempted. The plotted computation checks one-step local balance and total population for its declared finite data.",
+      "original_png": "verification/reader-figure-encoding/original/physics-gauge/06_walk_continuity.png",
+      "original_png_sha256": "2b43a603bb4433fb99b50414a685f6e96fc0e7bcba157c04f9bfd90754706c8e",
+      "source_rgba_sha256": "5c18355cb1b22038669044fcb9a0da271f0e8e4d2a8c707c57b3058d79493301"
     },
     {
       "source": "monographs/physics/source/monographs/gauge_figures/02_abelian_plaquette.pdf",
       "source_sha256": "252acabca8560cce2e364663b0c90cf6f95113c8297d4c5ad05296dc536cd45a",
-      "image": "assets/figures/physics-gauge/02_abelian_plaquette.png",
-      "image_sha256": "c932c9c86b97e444216ae0614928ba007ef37e1d538c9f05dd6ec8af009bf6c7",
+      "image": "assets/figures/physics-gauge/02_abelian_plaquette.webp",
+      "image_sha256": "0bf9821b49dcc6c443b11fa9a07910a12071b8224fcbb668e886850dd14aee01",
       "width": 1693,
       "height": 831,
       "scale": 2.5,
-      "caption": "For Abelian links, the oriented edge phases cancel around adjacent faces. A holonomy is branch independent; a displayed real phase requires a branch choice."
+      "caption": "For Abelian links, the oriented edge phases cancel around adjacent faces. A holonomy is branch independent; a displayed real phase requires a branch choice.",
+      "original_png": "verification/reader-figure-encoding/original/physics-gauge/02_abelian_plaquette.png",
+      "original_png_sha256": "c932c9c86b97e444216ae0614928ba007ef37e1d538c9f05dd6ec8af009bf6c7",
+      "source_rgba_sha256": "4482a4525af9201dc93e8a90a53f79f2b0176a6714ddaf15ab53ee4eb4519f8f"
     },
     {
       "source": "monographs/physics/source/monographs/gauge_figures/03_nonabelian_order.pdf",
       "source_sha256": "19356933f2d3d9e5781d452f8899874282e7752d9c5a9c1ee773cb74eb32e692",
-      "image": "assets/figures/physics-gauge/03_nonabelian_order.png",
-      "image_sha256": "5a25c11f587a602d045bde3655b0b3c0b9b190c5ade024e11b612d8e90463efa",
+      "image": "assets/figures/physics-gauge/03_nonabelian_order.webp",
+      "image_sha256": "01310f8c4218b4f71fea7afabf412cd7465788aaf46e96f861e0eb73a86e274e",
       "width": 1659,
       "height": 804,
       "scale": 2.5,
-      "caption": "Noncommuting $SU(2)$ factors retain their order. A based holonomy changes by conjugation, while the normalized Wilson trace is unchanged. The color fiber here is separate from the four-component Clifford spinor."
+      "caption": "Noncommuting $SU(2)$ factors retain their order. A based holonomy changes by conjugation, while the normalized Wilson trace is unchanged. The color fiber here is separate from the four-component Clifford spinor.",
+      "original_png": "verification/reader-figure-encoding/original/physics-gauge/03_nonabelian_order.png",
+      "original_png_sha256": "5a25c11f587a602d045bde3655b0b3c0b9b190c5ade024e11b612d8e90463efa",
+      "source_rgba_sha256": "bd5b69e7f559611363a27f833aa26974b310d95b7fcab27f29f89bf287c4c1b4"
     },
     {
       "source": "monographs/physics/source/monographs/gauge_figures/04_ordered_refinement.pdf",
       "source_sha256": "f96a972040504f32084612f39544c91dfe7745a9813921733665ac36ec05400f",
-      "image": "assets/figures/physics-gauge/04_ordered_refinement.png",
-      "image_sha256": "8558473a1459e18a5f5aa4ce0d3429cd290c57c7ca531c32f1a7fd74ca279900",
+      "image": "assets/figures/physics-gauge/04_ordered_refinement.webp",
+      "image_sha256": "8316e5790f4c398188cbec7c596f87193b0e9f39e41ee568fa160eea131beccf",
       "width": 1618,
       "height": 849,
       "scale": 2.5,
-      "caption": "The four fine plaquettes are brought to common basepoints in a specified order. The exact cancellation leaves the eight outer links; a naive product omits the transport information."
+      "caption": "The four fine plaquettes are brought to common basepoints in a specified order. The exact cancellation leaves the eight outer links; a naive product omits the transport information.",
+      "original_png": "verification/reader-figure-encoding/original/physics-gauge/04_ordered_refinement.png",
+      "original_png_sha256": "8558473a1459e18a5f5aa4ce0d3429cd290c57c7ca531c32f1a7fd74ca279900",
+      "source_rgba_sha256": "f854a701adf39a4d0f1bd6decf326001d952c872ef93e76d4561b7de1aa633e0"
     },
     {
       "source": "monographs/physics/source/monographs/gauge_figures/05_curvature_richardson.pdf",
       "source_sha256": "5c323a6b79628dde41724ab0b7da8e2929bc898cbe9e0afae32f856dd3402c08",
-      "image": "assets/figures/physics-gauge/05_curvature_richardson.png",
-      "image_sha256": "23d702c74024cbf6365aaa18aabb36a2f457704914426838aa5d05ce386016e7",
+      "image": "assets/figures/physics-gauge/05_curvature_richardson.webp",
+      "image_sha256": "cbe7ffbfffcec909a1b4cf0af86f58364002a8225e862c7550d386d6378a5dfb",
       "width": 1623,
       "height": 840,
       "scale": 2.5,
-      "caption": "For the specified constant generators, the finite calculation illustrates first-order raw curvature error and cancellation of its leading term. The analytic statement is Proposition~\\ref{g:curvature-order}; a fitted slope over finitely many scales is a diagnostic of this example."
+      "caption": "For the specified constant generators, the finite calculation illustrates first-order raw curvature error and cancellation of its leading term. The analytic statement is Proposition~\\ref{g:curvature-order}; a fitted slope over finitely many scales is a diagnostic of this example.",
+      "original_png": "verification/reader-figure-encoding/original/physics-gauge/05_curvature_richardson.png",
+      "original_png_sha256": "23d702c74024cbf6365aaa18aabb36a2f457704914426838aa5d05ce386016e7",
+      "source_rgba_sha256": "5898cf28daf3d2576339f63c4c7a3212731715ee1056b82a5a21f0d90ed2c61e"
     },
     {
       "source": "monographs/physics/source/monographs/gauge_figures/07_edge_subdivision.pdf",
       "source_sha256": "6a56aed31ddf7deb829e4cca3a609cf2a39c85f6251fd0f9e4fd86bfba8a35d1",
-      "image": "assets/figures/physics-gauge/07_edge_subdivision.png",
-      "image_sha256": "d6eb1f8bc6c800779b2ee626164ce75e20796ebe04549578ccc9a4738c4aed02",
+      "image": "assets/figures/physics-gauge/07_edge_subdivision.webp",
+      "image_sha256": "f80dd7916999c533463e9c0e75f92e8fdb71ab216464fe2ca51265962821010f",
       "width": 1659,
       "height": 831,
       "scale": 2.5,
-      "caption": "Integrated abelian phases compose exactly under edge subdivision. For the displayed coefficient $a(s)=\\sin s$, the two subinterval integrals sum to the whole-edge integral. Independently sampled coarse and fine phases can disagree; that approximation error is separate from exact transport composition."
+      "caption": "Integrated abelian phases compose exactly under edge subdivision. For the displayed coefficient $a(s)=\\sin s$, the two subinterval integrals sum to the whole-edge integral. Independently sampled coarse and fine phases can disagree; that approximation error is separate from exact transport composition.",
+      "original_png": "verification/reader-figure-encoding/original/physics-gauge/07_edge_subdivision.png",
+      "original_png_sha256": "d6eb1f8bc6c800779b2ee626164ce75e20796ebe04549578ccc9a4738c4aed02",
+      "source_rgba_sha256": "3877b71b57473c6cf4c39745ff75d3f6941149d9347b15c63601a777c9bf88f3"
     },
     {
       "source": "monographs/physics/source/monographs/gauge_figures/08_five_face_budget.pdf",
       "source_sha256": "99646b6c808be8c967973a6f41b57e7440142a074e82d351505878de9e2e4e19",
-      "image": "assets/figures/physics-gauge/08_five_face_budget.png",
-      "image_sha256": "369984e872d098a1e3e845fba16ba2ae41ed8c5205250e79beda1b45ab79c6d8",
+      "image": "assets/figures/physics-gauge/08_five_face_budget.webp",
+      "image_sha256": "e1551af8a1a26b0cb27b8db5f241124c6184f345769a96455c44620611299ed3",
       "width": 1595,
       "height": 838,
       "scale": 2.5,
-      "caption": "The selected five faces correspond to five adjacent swaps among the six corner paths. The sixth face is linked to them by the abelian cube Bianchi identity; it is not an independently omitted physical boundary condition."
+      "caption": "The selected five faces correspond to five adjacent swaps among the six corner paths. The sixth face is linked to them by the abelian cube Bianchi identity; it is not an independently omitted physical boundary condition.",
+      "original_png": "verification/reader-figure-encoding/original/physics-gauge/08_five_face_budget.png",
+      "original_png_sha256": "369984e872d098a1e3e845fba16ba2ae41ed8c5205250e79beda1b45ab79c6d8",
+      "source_rgba_sha256": "de82aab553ff8a63d89ab14183f1abd5d30424dcfc1ec95ebcef29b7fde502e7"
     },
     {
       "source": "monographs/physics/source/monographs/gauge_figures/09_full_walk_defect.pdf",
       "source_sha256": "dae8d37268857a4688998c786c999da06ea37b43c509b5c1996e0689559ba334",
-      "image": "assets/figures/physics-gauge/09_full_walk_defect.png",
-      "image_sha256": "7475ef880be6c01c3953b2279d3571a98afec94edd857e2a3f31cb0a5679e2a7",
+      "image": "assets/figures/physics-gauge/09_full_walk_defect.webp",
+      "image_sha256": "57ae82991389c72322f6f5865c8bb323097ab13d5295f6cb65addd27e7b85244",
       "width": 1623,
       "height": 840,
       "scale": 2.5,
-      "caption": "A finite matrix illustration of the telescoping mechanism and the repeated-factor budget. The plotted common-space example tests the algebraic estimate; it is not an additional formal lattice-to-continuum theorem."
+      "caption": "A finite matrix illustration of the telescoping mechanism and the repeated-factor budget. The plotted common-space example tests the algebraic estimate; it is not an additional formal lattice-to-continuum theorem.",
+      "original_png": "verification/reader-figure-encoding/original/physics-gauge/09_full_walk_defect.png",
+      "original_png_sha256": "7475ef880be6c01c3953b2279d3571a98afec94edd857e2a3f31cb0a5679e2a7",
+      "source_rgba_sha256": "2857e31d3d6990fb9e800fb4099d0cb47e199a8b2c8bc679519bb6b556ccce34"
     },
     {
       "source": "monographs/physics/source/monographs/gauge_figures/10_regular_connection.pdf",
       "source_sha256": "9747dfbe23949cc9a84f0fb24419662b69c7574018ab2b889fb7cec9d6b28cc5",
-      "image": "assets/figures/physics-gauge/10_regular_connection.png",
-      "image_sha256": "30ad28ef26f764c13e7ef7ab4e11eed092bf7d89cd1eec9f15e8918720d0bc17",
+      "image": "assets/figures/physics-gauge/10_regular_connection.webp",
+      "image_sha256": "869d052da8fee8ec34d3881a576b03798d5f1d2eeb7ad0493b38b31db51e0041",
       "width": 1659,
       "height": 831,
       "scale": 2.5,
-      "caption": "The non-affine background $A_y=\\sin x$ has varying curvature and exact line-integral links. The quadratic envelope follows from $|\\partial_xA_y|\\leq1$; the computed phase amplitudes illustrate this bound over the plotted finite range."
+      "caption": "The non-affine background $A_y=\\sin x$ has varying curvature and exact line-integral links. The quadratic envelope follows from $|\\partial_xA_y|\\leq1$; the computed phase amplitudes illustrate this bound over the plotted finite range.",
+      "original_png": "verification/reader-figure-encoding/original/physics-gauge/10_regular_connection.png",
+      "original_png_sha256": "30ad28ef26f764c13e7ef7ab4e11eed092bf7d89cd1eec9f15e8918720d0bc17",
+      "source_rgba_sha256": "b8bbf7a4f4b239ccb0909f564172d83d4827e2151e3f1e594905424a4c5c5464"
     },
     {
       "source": "monographs/physics/source/monographs/gauge_figures/11_dyadic_budget.pdf",
       "source_sha256": "d2b0c2a294a00c76ff02360d94943144e6fe67e6e7946f4d45172b3d60d2a75e",
-      "image": "assets/figures/physics-gauge/11_dyadic_budget.png",
-      "image_sha256": "08b6be841b5c350380e6dd0f431d86757e7cd0296eb7f98d1d8003e8bf65e02b",
+      "image": "assets/figures/physics-gauge/11_dyadic_budget.webp",
+      "image_sha256": "226538a6e8c495a9f193d804143878558435850f80e3419c88016987e51f6f52",
       "width": 1659,
       "height": 831,
       "scale": 2.5,
-      "caption": "For the regular connection envelope, halving the mesh quarters the one-level budget. The remaining accumulated error is bounded by the geometric tail $\\frac43C4^{-n}$ once the adjacent-distance hypothesis has been established in a common complete space."
+      "caption": "For the regular connection envelope, halving the mesh quarters the one-level budget. The remaining accumulated error is bounded by the geometric tail $\\frac43C4^{-n}$ once the adjacent-distance hypothesis has been established in a common complete space.",
+      "original_png": "verification/reader-figure-encoding/original/physics-gauge/11_dyadic_budget.png",
+      "original_png_sha256": "08b6be841b5c350380e6dd0f431d86757e7cd0296eb7f98d1d8003e8bf65e02b",
+      "source_rgba_sha256": "1299b7f38e4e5c44321e49135253e95813e6f31db1ced82c918b2059bc182f09"
     },
     {
       "source": "monographs/physics/source/monographs/gauge_figures/12_weighted_cells.pdf",
       "source_sha256": "bcb0c0891896e906ccd9154547fc2cdff5fe9103eb6a43d50c27885a9d8e5b0c",
-      "image": "assets/figures/physics-gauge/12_weighted_cells.png",
-      "image_sha256": "c512ef0c8ce5c11c35ec0d0ab7f6c4e1045c787acc2be711abd056f91dd8624c",
+      "image": "assets/figures/physics-gauge/12_weighted_cells.webp",
+      "image_sha256": "ed4887a86dc1a3b11461030e361c8b8df5748af1f2e0793e3c9a2f9383166090",
       "width": 1606,
       "height": 838,
       "scale": 2.5,
-      "caption": "Eight equal children preserve a parent cell's total volume. Constant transported values use child volume weights; counting-normalized coefficients instead include the square root of the child volume. These are equivalent descriptions of the same Hilbert normalization."
+      "caption": "Eight equal children preserve a parent cell's total volume. Constant transported values use child volume weights; counting-normalized coefficients instead include the square root of the child volume. These are equivalent descriptions of the same Hilbert normalization.",
+      "original_png": "verification/reader-figure-encoding/original/physics-gauge/12_weighted_cells.png",
+      "original_png_sha256": "c512ef0c8ce5c11c35ec0d0ab7f6c4e1045c787acc2be711abd056f91dd8624c",
+      "source_rgba_sha256": "75d52057e9052f66cb90f4a791b9e85532cad9910b19c820b226e8e94c501877"
     }
-  ]
+  ],
+  "browser_encoding": {
+    "format": "lossless WebP for PDF-derived previews; source PNGs unchanged",
+    "pillow": "12.3.0",
+    "pixel_contract": "Each original PNG and WebP decode to identical RGBA bytes.",
+    "original_location": "verification/reader-figure-encoding/original/physics-gauge",
+    "command": "python -B tools/encode_reader_figures.py --check"
+  }
 }

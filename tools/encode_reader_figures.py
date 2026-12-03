@@ -17,16 +17,24 @@ from reader_figure_assets import digest, validate_encoding
 ROOT=Path(__file__).resolve().parents[1]
 GROUPS=('paper-v','komorebi-space','quantum-catalytic','quantum-arithmetic','quantum-symmetry',
         'paper-viii','paper-xi','paper-xii','quantum-circuits','realization-boundaries',
-        'machine-native-reasoning','komorebi-methodology','large-signal-model')
+        'machine-native-reasoning','komorebi-methodology','large-signal-model',
+        'machine-societies-ii','physics-adic','physics-cosmology','physics-dirac',
+        'physics-fiber','physics-foundations','physics-gauge','physics-generator',
+        'physics-gravity','physics-visual-extra')
 
 
-def apply(root=ROOT):
+def apply(root=ROOT, groups=GROUPS):
     results=[]
-    for name in GROUPS:
+    for name in groups:
         directory='assets/figures/'+name
         receipt_path=root/'website'/directory/'figures.json'
         receipt=json.loads(receipt_path.read_bytes())
         for row in receipt['figures']:
+            # Retained source PNGs also provide a byte-identical publication.
+            # Keep that original-source contract separate from PDF previews.
+            if PurePosixPath(row['source']).suffix.lower()=='.png':
+                validate_retained_png(root,row)
+                continue
             stem=PurePosixPath(row['source']).stem
             target_image=directory+'/'+stem+'.webp'
             png_image=directory+'/'+stem+'.png'
@@ -69,8 +77,8 @@ def apply(root=ROOT):
             # The verified original is archived byte-for-byte before removing the
             # published duplicate. Both paths have fixed, checked parent roots.
             png_path.unlink()
-        receipt['browser_encoding']=dict(format='lossless WebP',pillow=pillow_version,
-            pixel_contract='Each original PNG and WebP decode to identical RGBA bytes.',
+        receipt['browser_encoding']=dict(format='lossless WebP for PDF-derived previews; source PNGs unchanged',pillow=pillow_version,
+            pixel_contract='Each converted preview and archived original PNG decode to identical RGBA bytes; retained source PNGs remain byte-identical.',
             original_location='verification/reader-figure-encoding/original/'+name,
             command='python -B tools/encode_reader_figures.py --check')
         receipt_path.write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
@@ -79,18 +87,31 @@ def apply(root=ROOT):
 
 
 def summary(root,name,receipt):
-    original=sum((root/r['original_png']).stat().st_size for r in receipt['figures'])
-    encoded=sum((root/'website'/r['image']).stat().st_size for r in receipt['figures'])
-    return dict(group=name,figures=len(receipt['figures']),original_bytes=original,
+    converted=[r for r in receipt['figures'] if r['image'].endswith('.webp')]
+    original=sum((root/r['original_png']).stat().st_size for r in converted)
+    encoded=sum((root/'website'/r['image']).stat().st_size for r in converted)
+    return dict(group=name,figures=len(converted),retained_source_pngs=len(receipt['figures'])-len(converted),original_bytes=original,
                 encoded_bytes=encoded,saved_bytes=original-encoded)
 
 
-def check(root=ROOT):
+def validate_retained_png(root,row):
+    if not row['image'].endswith('.png'):
+        raise ValueError('Retained source PNG must keep its original browser encoding')
+    raw=(root/'website'/row['image']).read_bytes()
+    if digest(raw)!=row['image_sha256'] or row['image_sha256']!=row['source_sha256']:
+        raise ValueError('Retained source PNG bytes differ')
+    validate_encoding(root,row,str(PurePosixPath(row['image']).parent))
+
+
+def check(root=ROOT, groups=GROUPS):
     results=[]
-    for name in GROUPS:
+    for name in groups:
         directory='assets/figures/'+name
         receipt=json.loads((root/'website'/directory/'figures.json').read_bytes())
         for row in receipt['figures']:
+            if PurePosixPath(row['source']).suffix.lower()=='.png':
+                validate_retained_png(root,row)
+                continue
             if PurePosixPath(row['image']).suffix!='.webp':
                 raise ValueError('Selected figure still uses PNG')
             validate_encoding(root,row,directory)
@@ -104,8 +125,9 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     action=parser.add_mutually_exclusive_group(required=True)
     action.add_argument('--apply',action='store_true');action.add_argument('--check',action='store_true')
+    parser.add_argument('--groups',nargs='+',choices=GROUPS,default=GROUPS)
     args=parser.parse_args()
-    groups=apply() if args.apply else check()
+    groups=apply(groups=args.groups) if args.apply else check(groups=args.groups)
     print(json.dumps(dict(groups=groups,figures=sum(r['figures'] for r in groups),
         original_bytes=sum(r['original_bytes'] for r in groups),encoded_bytes=sum(r['encoded_bytes'] for r in groups),
         saved_bytes=sum(r['saved_bytes'] for r in groups),all_rgba_pixels_identical=True),indent=2))
