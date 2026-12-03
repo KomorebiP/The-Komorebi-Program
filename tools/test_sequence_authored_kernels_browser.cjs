@@ -8,7 +8,7 @@ try{
  await page.locator('.uws-library-search').evaluate(e=>e.open=true);await page.fill('#lf-query','KFOR-AK');await page.locator('#lf-form button').click();await page.waitForFunction(()=>document.querySelector('#lf-status').textContent.startsWith('25 maintained'));
  assert.equal(await page.locator('#lf-results [data-formula-record]').count(),25);checks.push('all 25 authored constructions are searchable in the maintained formula index');
  const entries=await page.evaluate(async href=>{const read=globalThis.KomorebiReaderData?.fetch||globalThis.fetch.bind(globalThis);const response=await read(href);if(!response.ok)throw Error('Catalogue fixture could not load');return (await response.json()).entries;},new URL('assets/sequence-library-data.json',base).href);
- assert.equal(entries.length,2394);assert.equal(entries.reduce((n,r)=>n+r.formulas.length,0),8857);checks.push('complete delivered catalogue has 2394 records and 8857 representations');
+ assert.equal(entries.length,2394);assert.equal(entries.reduce((n,r)=>n+r.formulas.length,0),9242);checks.push('complete delivered catalogue has 2394 records and 9242 representations');
  for(const suffix of ['03','04','05','06',...Array.from({length:21},(_,i)=>String(i+12))]){
   const id='KFOR-AK-'+suffix,row=entries.find(r=>r.id===id);assert(row);
   await page.getByRole('button',{name:'Select '+id,exact:true}).click();

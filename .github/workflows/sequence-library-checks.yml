@@ -132,6 +132,8 @@ jobs:
           node --test tools/test_sequence_relation_examples.mjs
           node --test tools/test_sequence_declared_relations.mjs
           node --test tools/test_sequence_section_models.mjs
+          node --test tools/test_sequence_classical_sections.mjs
+          python -B tools/check_sequence_classical_sections.py --output .sequence-checks/reports/classical-sections-audit.json
           python -B tools/check_sequence_section_models.py --output .sequence-checks/reports/section-models-audit.json
           node --test tools/test_sequence_kstep_models.mjs
           python -B tools/check_sequence_kstep_models.py --output .sequence-checks/reports/kstep-models-audit.json
@@ -205,6 +207,7 @@ jobs:
           node tools/test_sequence_formula_calculator_browser.cjs http://127.0.0.1:8847/ .sequence-checks/reports/formula-calculator
           node tools/test_sequence_unified_search_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/unified-search
           node tools/test_sequence_section_models_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/section-models
+          node tools/test_sequence_classical_sections_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/classical-sections
           node tools/test_sequence_kstep_models_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/kstep-models
           node tools/test_sequence_interleaved_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/interleaved
           node tools/test_sequence_fixed_pairs_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/fixed-pairs

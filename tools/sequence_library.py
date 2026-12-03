@@ -287,6 +287,7 @@ def build(site,atlas):
             pending.append((path.parent/match[1].split('?')[0]).resolve())
     source_files += [path.relative_to(root).as_posix() for path in sorted(closure)]
     source_files += ['tools/sequence_section_models.py', 'tools/check_sequence_section_models.py', 'tools/sequence_section_models_bridge.mjs', 'tools/test_sequence_section_models.mjs', 'tools/test_sequence_section_models_browser.cjs', 'website/assets/sequence-section-models.mjs', 'research/sequence-closed-forms/RATIONAL_SECTIONS.md']
+    source_files += ['tools/sequence_classical_sections.py', 'tools/check_sequence_classical_sections.py', 'tools/sequence_classical_sections_bridge.mjs', 'tools/test_sequence_classical_sections.mjs', 'tools/test_sequence_classical_sections_browser.cjs', 'website/assets/sequence-classical-sections.mjs', 'research/sequence-closed-forms/CLASSICAL_SECTIONS.md']
     source_files=list(dict.fromkeys(source_files))
     with ZipFile(site.output/'assets/sequence-formula-source.zip','w',ZIP_DEFLATED) as bundle:
         for name in source_files:
