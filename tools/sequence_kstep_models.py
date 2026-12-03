@@ -39,7 +39,9 @@ def enrich(records):
 
 def strip_models(records):
     """Remove only this namespaced delta for exact predecessor replay."""
-    result=deepcopy(records)
+    # Historical replay removes the later, separately namespaced section delta.
+    from sequence_section_models import strip_sections
+    result=strip_sections(records)
     for row in result:
         if not row.get('kstep_model_addition'):continue
         for field in FIELDS:row.pop(field)
