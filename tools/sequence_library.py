@@ -324,6 +324,7 @@ def build(site,atlas):
     access_modules=['sequence-prefix-sums-core.mjs','sequence-rational-reduction.mjs','sequence-rational-reduction-ui.mjs','sequence-recurrence-channels-core.mjs','sequence-formula-calculator-core.mjs','sequence-formula-calculator-ui.mjs','sequence-formula-calculator-worker.mjs','sequence-formula-search.mjs','sequence-contextual-formulas.mjs','sequence-formula-library.mjs','sequence-formula-library-ui.mjs','sequence-reading-options.mjs','sequence-formula-blocks.mjs','sequence-access-core.mjs','sequence-access-ui.mjs','sequence-archive-text-core.mjs','sequence-archive-text-worker.mjs','sequence-archive-text-ui.mjs','sequence-archive-search-core.mjs','sequence-archive-inspector.mjs','sequence-union-query-core.mjs','sequence-union-certificate.mjs','sequence-union-query-worker.mjs']
     access_modules+=['sequence-authored-core.mjs','sequence-authored-ui.mjs','sequence-authored-worker.mjs','sequence-record-reading.mjs','sequence-record-reading-ui.mjs','sequence-explicit-sums.mjs']
     access_modules+=['sequence-unified-search.mjs','sequence-fixed-pairs.mjs','sequence-fixed-pair-worker.mjs']
+    access_modules+=['sequence-kstep-models.mjs','sequence-section-models.mjs','sequence-declared-window.mjs','sequence-declared-window-worker.mjs','sequence-classical-sections.mjs']
     scripts+=access_modules
     scripts+=['sequence-overlap-ui.mjs']
     scripts+=['sequence-union-tail-ui.mjs']
