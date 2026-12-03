@@ -238,7 +238,8 @@ def expanded_catalogue():
     entries+=interleave_catalogue()
     append_proved_representations(entries)
     assert len({x['id'] for x in entries})==len(entries)
-    return entries
+    from sequence_section_models import enrich
+    return enrich(entries)
 
 
 if __name__=='__main__':

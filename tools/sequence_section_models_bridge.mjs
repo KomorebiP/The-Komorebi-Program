@@ -1,0 +1,11 @@
+import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
+import {declaredWindow} from '../website/assets/sequence-declared-window.mjs';
+import {bindAuthoredModel,inspectFixedPair,verifyFixedPair} from '../website/assets/sequence-fixed-pairs.mjs';
+let raw='';for await(const part of process.stdin)raw+=part;const d=JSON.parse(raw),models=new Map();let values=0,rejected_mutations=0;
+for(const r of d.records){for(let start=0;start<256;start+=64){const w=await declaredWindow(r,start,64);assert.deepEqual(w.terms,d.expected[r.id].slice(start,start+64));assert.deepEqual(w.source_indices,Array.from({length:64},(_,i)=>r.N*(start+i)+r.j));values+=64;}models.set(r.id,await bindAuthoredModel(r));const bad=structuredClone(r);bad.construction_model.q.at(-1);bad.construction_model.q[bad.construction_model.q.length-1]=String(BigInt(bad.construction_model.q.at(-1))+1n);await assert.rejects(()=>bindAuthoredModel(bad));rejected_mutations++;const index=structuredClone(r);index.source_degrees[0]++;await assert.rejects(()=>declaredWindow(index,0,1));rejected_mutations++;}
+models.set(d.anchor.id,await bindAuthoredModel(d.anchor));for(const b of d.boundaries)assert.deepEqual((await declaredWindow(d.records.find(r=>r.id===b.id),b.start,8)).terms,b.expected);
+await assert.rejects(()=>declaredWindow(d.records.find(r=>r.id==='KFOR-S-power-three-12-11'),4096,8),/coefficient-size limit/);
+const digest=createHash('sha256');let admitted=0;
+for(const [a,b]of d.pairs){const source=models.get(a),target=models.get(b),result=await inspectFixedPair(source,target);assert.equal(await verifyFixedPair(result.certificate,{source,target}),true);admitted+=result.allowed?1:0;digest.update(JSON.stringify([a,b,result.allowed])+'\n');}
+for(const r of d.records){const m=models.get(r.id),result=await inspectFixedPair(m,models.get(d.anchor.id)),bad=structuredClone(result.certificate);bad.source.binding.model_sha256='0'.repeat(64);assert.equal(await verifyFixedPair(bad,{source:m,target:models.get(d.anchor.id)}),false);rejected_mutations++;}
+console.log(JSON.stringify({values,boundary_values:24,pairs:d.pairs.length,admitted,excluded:d.pairs.length-admitted,prediction_sha256:digest.digest('hex'),rejected_mutations,digit_limit_refusals:1}));

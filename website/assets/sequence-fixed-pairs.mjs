@@ -1,11 +1,12 @@
 /* Bound fixed-model causal checks; separate from archived endpoint censuses. Komorebi P. */
 import {inspectPair,verifyCertificate,LIMITS} from './sequence-rational-core.mjs';
 import {kstepId,validateKstepRecord} from './sequence-kstep-models.mjs';
+import {sectionId,validateSectionRecord} from './sequence-section-models.mjs';
 const integer=/^-?(0|[1-9]\d*)$/,hash=/^[a-f0-9]{64}$/;
 const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])):value;
 const same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));
 const SCOPE='Fixed aligned-local declared P/Q models. Origins are retained metadata; no absolute-index shift, external OEIS identity or universal recurrence transfer is asserted.';
-export const authoredId=id=>/^SFA(?:11-RC|12-PS|14-IL)-\d{2}$/.test(id||'')||kstepId(id);
+export const authoredId=id=>/^SFA(?:11-RC|12-PS|14-IL)-\d{2}$/.test(id||'')||kstepId(id)||sectionId(id);
 export function fixedEndpoint(value){
  if(!value||!authoredId(value.id)||value.collection!=='interactive'||value.record_id!=='SINS-01:interactive:'+value.id||!hash.test(value.record_sha256||'')||!hash.test(value.model_sha256||''))throw Error('Choose a retained authored construction with its record and model receipts.');
  return {collection:'interactive',id:value.id,record_id:value.record_id,record_sha256:value.record_sha256,model_sha256:value.model_sha256};
@@ -20,6 +21,7 @@ function checked(model){
 async function digest(value){const raw=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)));return Array.from(new Uint8Array(raw),x=>x.toString(16).padStart(2,'0')).join('');}
 export async function bindAuthoredModel(entry){
  if(kstepId(entry?.id))validateKstepRecord(entry);
+ if(sectionId(entry?.id))validateSectionRecord(entry);
  if(!authoredId(entry?.id)||!entry.construction_model||!hash.test(entry.record_sha256||''))throw Error('This record has no supported retained construction model.');
  const m=checked({id:entry.id,offset:entry.offset,p:entry.construction_model.p,q:entry.construction_model.q});
  const model_sha256=await digest([m.id,m.offset,m.p,m.q]);
