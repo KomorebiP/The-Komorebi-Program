@@ -6,7 +6,7 @@ function expand(model,count){const p=model.p.map(BigInt),q=model.q.map(BigInt),a
 try{
  p=await browser.newPage({viewport:{width:1280,height:1000}});p.on('pageerror',e=>errors.push(e.message));await p.goto(new URL('sequence-library.html#sequence-formulas',base).href);await p.locator('[data-workspace-ready=true]').waitFor({timeout:90000});
  const data=await p.evaluate(async()=>{const get=globalThis.KomorebiReaderData?.fetch??fetch;return(await get('assets/sequence-library-data.json')).json();}),records=data.entries.filter(r=>r.recurrence_channel_addition);
- assert.equal(data.entries.length,2394);assert.equal(data.entries.reduce((s,r)=>s+r.formulas.length,0),9242);assert.equal(records.length,12);checks.push('complete delivered collection includes12 recurrence-channel constructions and48 new representations');
+ assert.equal(data.entries.length,2394);assert.equal(data.entries.reduce((s,r)=>s+r.formulas.length,0),9362);assert.equal(records.length,12);checks.push('complete delivered collection includes12 recurrence-channel constructions and48 new representations');
  await p.locator('.uws-library-search').evaluate(e=>e.open=true);await p.fill('#lf-query','SFA11-RC');await p.locator('#lf-form button').click();await p.waitForFunction(()=>document.querySelector('#lf-status').textContent.startsWith('36 maintained'));
  for(const record of records){
   await p.getByRole('button',{name:'Select '+record.id,exact:true}).click();await p.waitForFunction(id=>document.querySelector('[data-library]').sequenceWorkspace.snapshot().selected?.id===id&&document.querySelector('[data-record-reader-ready=true]'),record.id);

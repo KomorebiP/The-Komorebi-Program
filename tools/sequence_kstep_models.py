@@ -41,7 +41,8 @@ def strip_models(records):
     """Project to the predecessor, removing later namespaced section additions."""
     from sequence_section_models import strip_sections
     from sequence_classical_sections import strip_classical_sections
-    result=strip_sections(strip_classical_sections(records))
+    from sequence_reciprocal_windows import strip_reciprocal_windows
+    result=strip_sections(strip_classical_sections(strip_reciprocal_windows(records)))
     for row in result:
         if not row.get('kstep_model_addition'):continue
         for field in FIELDS:row.pop(field)

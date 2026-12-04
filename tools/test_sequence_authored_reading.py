@@ -94,7 +94,7 @@ class AuthoredReadingTests(unittest.TestCase):
         from sequence_library import library_entries
         import hashlib,json
         from pathlib import Path
-        records=library_entries(catalogue());self.assertEqual(len(records),2394);self.assertEqual(sum(len(r['formulas']) for r in records),9242)
+        records=library_entries(catalogue());self.assertEqual(len(records),2394);self.assertEqual(sum(len(r['formulas']) for r in records),9362)
         from sequence_kstep_models import strip_models
         original=strip_models(deepcopy([r for r in records if not r.get('recurrence_channel_addition') and not r.get('prefix_sum_addition') and not r.get('interleave_addition')]))
         for row in original:

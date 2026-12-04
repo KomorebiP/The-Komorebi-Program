@@ -134,6 +134,9 @@ jobs:
           node --test tools/test_sequence_section_models.mjs
           node --test tools/test_sequence_classical_sections.mjs
           python -B tools/check_sequence_classical_sections.py --output .sequence-checks/reports/classical-sections-audit.json
+          node --test tools/test_sequence_reciprocal_windows.mjs
+          python -B tools/check_sequence_reciprocal_windows.py --output .sequence-checks/reports/reciprocal-windows-audit.json
+          python -B -m unittest discover -s tools -p test_sequence_research_publication.py -v
           python -B tools/check_sequence_section_models.py --output .sequence-checks/reports/section-models-audit.json
           node --test tools/test_sequence_kstep_models.mjs
           python -B tools/check_sequence_kstep_models.py --output .sequence-checks/reports/kstep-models-audit.json
@@ -181,6 +184,7 @@ jobs:
           python -B tools/sequence_delivery_preview.py --root .sequence-checks/site --port 8847 --packaged > .sequence-checks/reports/packaged-server.log 2>&1 &
           sequence_packaged_pid=$!
           trap 'kill "$sequence_server_pid" "$sequence_packaged_pid"' EXIT
+          node tools/test_sequence_reciprocal_windows_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/reciprocal-windows
           node tools/test_sequence_classical_sections_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/classical-sections
           node tools/test_sequence_binomial_reading_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/binomial-reading 2>&1 | tee .sequence-checks/reports/binomial-reading.log
           node tools/test_sequence_search_accessibility_browser.cjs http://127.0.0.1:8846/ .sequence-checks/reports/search-accessibility-browser 2>&1 | tee .sequence-checks/reports/search-accessibility-browser.log
