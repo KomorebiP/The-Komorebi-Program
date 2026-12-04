@@ -1097,3 +1097,5 @@
  .uws-product-table tbody th::before{content:'n = '}
  .uws-product-table .uws-product-output-label{display:inline;font-weight:600}
 }
+
+.sl-development-status{padding:.75rem 1rem;margin:.75rem 0 1rem;border:1px solid var(--sar-line,var(--line));border-inline-start:3px solid currentColor;border-radius:4px;line-height:1.6;overflow-wrap:anywhere}
