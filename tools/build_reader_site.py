@@ -73,7 +73,7 @@ def site_navigation(page):
                   ('Read side by side', 'side-by-side.html'),
                   ('Worked examples', 'collection/HAND_WORKED_EXAMPLES.html')]),
         ('Look up', [('Claims', 'claims.html'),
-                     ('Sequence library', 'sequence-library.html'),
+                     ('Sequence library (experimental)', 'sequence-library.html'),
                      ('Inspect Lean', 'lean/index.html'),
                      ('Notation', 'notation.html')]),
         ('Use', [('Signal laboratory', 'signal-lab.html'),
@@ -88,7 +88,8 @@ def site_navigation(page):
                  ('Accessibility', 'collection/ACCESSIBILITY.html')]),
     ]
     panel = ''.join('<div><p class="site-nav-label">'+title+'</p><ul>'+''.join(
-        '<li>'+link(label, target)+'</li>' for label, target in links)+'</ul></div>'
+        '<li>'+link(label, target)+'</li>' for label, target in links
+        if page != 'index.html' or target != 'sequence-library.html')+'</ul></div>'
         for title, links in groups)
     return ('<nav class="site-navigation" aria-label="Main navigation">'
             '<div class="site-navigation-bar"><div class="site-nav-links">'+link('Read', 'read/index.html')+link('Visual guides', 'read/visual-guides.html')+link('Collection', 'works.html')+
