@@ -77,7 +77,8 @@ def library_entries(atlas):
     attach_prefix_inverses(entries)
     from sequence_interleaved import attach_interleave_sections
     attach_interleave_sections(entries)
-    return entries
+    from sequence_reciprocal_windows import enrich
+    return enrich(entries)
 
 
 def exact_record_receipt(entry):
@@ -288,6 +289,7 @@ def build(site,atlas):
     source_files += [path.relative_to(root).as_posix() for path in sorted(closure)]
     source_files += ['tools/sequence_section_models.py', 'tools/check_sequence_section_models.py', 'tools/sequence_section_models_bridge.mjs', 'tools/test_sequence_section_models.mjs', 'tools/test_sequence_section_models_browser.cjs', 'website/assets/sequence-section-models.mjs', 'research/sequence-closed-forms/RATIONAL_SECTIONS.md']
     source_files += ['tools/sequence_classical_sections.py', 'tools/check_sequence_classical_sections.py', 'tools/sequence_classical_sections_bridge.mjs', 'tools/test_sequence_classical_sections.mjs', 'tools/test_sequence_classical_sections_browser.cjs', 'website/assets/sequence-classical-sections.mjs', 'research/sequence-closed-forms/CLASSICAL_SECTIONS.md']
+    source_files += ['tools/sequence_reciprocal_windows.py', 'tools/check_sequence_reciprocal_windows.py', 'tools/sequence_reciprocal_windows_bridge.mjs', 'tools/test_sequence_reciprocal_windows.mjs', 'tools/test_sequence_reciprocal_windows_browser.cjs', 'website/assets/sequence-reciprocal-windows.mjs', 'research/sequence-closed-forms/RECIPROCAL_WINDOWS.md']
     source_files=list(dict.fromkeys(source_files))
     with ZipFile(site.output/'assets/sequence-formula-source.zip','w',ZIP_DEFLATED) as bundle:
         for name in source_files:
@@ -325,6 +327,7 @@ def build(site,atlas):
     access_modules+=['sequence-authored-core.mjs','sequence-authored-ui.mjs','sequence-authored-worker.mjs','sequence-record-reading.mjs','sequence-record-reading-ui.mjs','sequence-explicit-sums.mjs']
     access_modules+=['sequence-unified-search.mjs','sequence-fixed-pairs.mjs','sequence-fixed-pair-worker.mjs']
     access_modules+=['sequence-kstep-models.mjs','sequence-section-models.mjs','sequence-declared-window.mjs','sequence-declared-window-worker.mjs','sequence-classical-sections.mjs']
+    access_modules+=['sequence-reciprocal-windows.mjs']
     scripts+=access_modules
     scripts+=['sequence-overlap-ui.mjs']
     scripts+=['sequence-union-tail-ui.mjs']

@@ -43,7 +43,7 @@ class AuthoredToolsTests(unittest.TestCase):
     def test_predecessor_catalogue_survives_appended_reading_representations(self):
         from sequence_atlas import catalogue
         from sequence_library import library_entries
-        rows=library_entries(catalogue());self.assertEqual(len(rows),2394);self.assertEqual(sum(len(r['formulas']) for r in rows),9242)
+        rows=library_entries(catalogue());self.assertEqual(len(rows),2394);self.assertEqual(sum(len(r['formulas']) for r in rows),9362)
         from sequence_kstep_models import strip_models
         rows=strip_models(deepcopy([r for r in rows if not r.get('recurrence_channel_addition') and not r.get('prefix_sum_addition') and not r.get('interleave_addition')]))
         for row in rows:

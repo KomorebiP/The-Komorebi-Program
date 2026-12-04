@@ -105,7 +105,8 @@ def research_catalogue():
 
 def formula_variants(entry):
     if entry.get('formulas'):
-        return entry['formulas']
+        from sequence_reciprocal_windows import append_formula
+        return append_formula(entry,entry['formulas'])
     kind=entry['kind'];source=entry['source']
     if not source.startswith('https:'):
         source='https://komorebip.github.io/The-Komorebi-Program/'+source
@@ -138,7 +139,8 @@ def formula_variants(entry):
     if kind=='reciprocal' and entry['power']>=2:
         from sequence_reciprocal_products import product_formula
         result.append(product_formula(entry['N'],entry['power']))
-    return result
+    from sequence_reciprocal_windows import append_formula
+    return append_formula(entry,result)
 
 
 def display_note(formula):
@@ -240,7 +242,10 @@ def expanded_catalogue():
     assert len({x['id'] for x in entries})==len(entries)
     from sequence_section_models import enrich
     from sequence_classical_sections import enrich as enrich_classical
-    return enrich_classical(enrich(entries))
+    from sequence_reciprocal_windows import append_formula
+    result=enrich_classical(enrich(entries))
+    for row in result:row['formulas']=append_formula(row,row['formulas'])
+    return result
 
 
 if __name__=='__main__':

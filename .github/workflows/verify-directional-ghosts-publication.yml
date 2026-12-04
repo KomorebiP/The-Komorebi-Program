@@ -16,110 +16,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - name: Check publication validator regressions
+        run: python3 -B -m unittest discover -s tools -p test_sequence_research_publication.py -v
       - name: Verify live research pages, full-result navigator, and responsive assets
         env:
           BASE_URL: https://komorebip.github.io/The-Komorebi-Program/
-        run: |
-          python3 - <<'PY'
-          import os
-          import sys
-          import time
-          import urllib.error
-          import urllib.request
-          from urllib.parse import urlencode
-
-          base = os.environ['BASE_URL']
-          paths = (
-              'collection/DIRECTIONAL_GHOSTS.html',
-              'sequence-network.html',
-              'sequence-library.html',
-              'assets/sequence-network-ui.mjs',
-              'assets/sequence-network-format.mjs',
-              'assets/sequence-network.css',
-              'assets/reader.js',
-              'assets/reader.css',
-          )
-          expected = {
-              paths[0]: (
-                  'Directional ghosts',
-                  'Frobenius',
-                  '2026-11-23',
-                  'A small reconstruction example',
-                  'Notation for implementation',
-                  'Alternative minimal rescue coordinates',
-                  'mathjax/tex-svg-full.js',
-              ),
-              paths[1]: (
-                  'collection/DIRECTIONAL_GHOSTS.html',
-                  'precision-aware',
-              ),
-              paths[2]: (
-                  'collection/DIRECTIONAL_GHOSTS.html',
-                  'Precision-aware transfer research',
-              ),
-              paths[3]: (
-                  'data.edges.length',
-                  'focusAdded',
-                  'sn-specialized-gauge',
-                  'Gauge parameters and normalization',
-                  'sequence-network-format.mjs',
-              ),
-              paths[4]: (
-                  'formatNetworkMath',
-                  'algebraLatex',
-                  'specializedGauge',
-                  'gaugeFraction',
-              ),
-              paths[5]: (
-                  '.sn-fields',
-                  '.sn-more-wrap',
-                  '.sn-gauge-normalization',
-              ),
-              paths[6]: (
-                  'span.arithmatex, div.arithmatex',
-                  'Display equation. Scroll horizontally if needed.',
-              ),
-              paths[7]: (
-                  'div.arithmatex.math-overflow:focus-visible',
-              ),
-          }
-          latest_errors = []
-          for attempt in range(1, 19):
-              errors = []
-              for path in paths:
-                  url = base + path + '?' + urlencode({'check': 'directional-ghosts-2026-11-23'})
-                  request = urllib.request.Request(
-                      url,
-                      headers={'User-Agent': 'Komorebi-publication-check/1.0',
-                               'Cache-Control': 'no-cache'})
-                  try:
-                      with urllib.request.urlopen(request, timeout=18) as response:
-                          data = response.read(5_000_000).decode('utf-8', errors='replace')
-                          code = response.status
-                      if code != 200:
-                          errors.append(f'{path}: HTTP {code}')
-                      missing = [term for term in expected[path] if term.lower() not in data.lower()]
-                      if missing:
-                          errors.append(f'{path}: missing expected text {missing!r}')
-                  except (urllib.error.URLError, OSError) as exc:
-                      errors.append(f'{path}: {exc}')
-              if not errors:
-                  summary = os.environ.get('GITHUB_STEP_SUMMARY')
-                  report = (
-                      '## Live Komorebi publication verified\n\n'
-                      'The public GitHub Pages server responded with HTTP 200 and the '
-                      'expected research text, transfer navigation, and responsive assets:\n\n' +
-                      ''.join(f'- {base + path}\n' for path in paths)
-                  )
-                  print(report)
-                  if summary:
-                      with open(summary, 'a', encoding='utf-8') as stream:
-                          stream.write(report)
-                  sys.exit(0)
-              latest_errors = errors
-              print(f'Attempt {attempt}/18: {errors}', flush=True)
-              if attempt != 18:
-                  time.sleep(15)
-          print('Live publication NOT verified: ' + '; '.join(latest_errors), file=sys.stderr)
-          sys.exit(1)
-          PY
+          EXPECTED_REVISION: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: python3 -B tools/check_sequence_research_publication.py --base-url "$BASE_URL" --revision "$EXPECTED_REVISION"
