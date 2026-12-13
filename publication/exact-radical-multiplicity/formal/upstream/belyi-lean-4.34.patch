@@ -1,0 +1,85 @@
+diff --git a/Belyi/CurveDeriv/Local.lean b/Belyi/CurveDeriv/Local.lean
+index 4520d75..39f600c 100644
+--- a/Belyi/CurveDeriv/Local.lean
++++ b/Belyi/CurveDeriv/Local.lean
+@@ -271,6 +271,7 @@ theorem exists_eq_div (hπ1 : O.valuation π < 1) {x : K} (hx : x ∈ O) :
+   let Loc := Localization.AtPrime 𝔭
+   haveI : IsDiscreteValuationRing Loc :=
+     IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain 𝓑 h𝔭 Loc
++  letI : PreValuationRing Loc := (of_isDiscreteValuationRing Loc).toPreValuationRing
+   have hinj : Function.Injective (algebraMap 𝓑 Loc) :=
+     IsLocalization.injective Loc (Ideal.primeCompl_le_nonZeroDivisors 𝔭)
+   obtain ⟨b, c, hc, hbc⟩ := IsFractionRing.div_surjective (A := 𝓑) x
+diff --git a/Belyi/CurveField/Fundamental.lean b/Belyi/CurveField/Fundamental.lean
+index 589f9cc..b8f63dd 100644
+--- a/Belyi/CurveField/Fundamental.lean
++++ b/Belyi/CurveField/Fundamental.lean
+@@ -297,6 +297,9 @@ theorem sum_ramificationIdx_mul_inertiaDeg (P : Place K) :
+   set v := P.toChart t htP with hv
+   have hPv : ofChart t v = P := ofChart_toChart t P htP
+   haveI : v.asIdeal.IsMaximal := v.isMaximal
++  letI : FaithfulSMul (chartRing t) (chartRingExt K L t) :=
++    (faithfulSMul_iff_algebraMap_injective _ _).2 fun x y h =>
++      Subtype.ext ((algebraMap K L).injective (congrArg Subtype.val h))
+   have key := Ideal.sum_ramification_inertia (chartRingExt K L t) K L v.ne_bot
+   rw [← key]
+   symm
+diff --git a/Belyi/CurveField/Hurwitz.lean b/Belyi/CurveField/Hurwitz.lean
+index 0a4946c..bc62a12 100644
+--- a/Belyi/CurveField/Hurwitz.lean
++++ b/Belyi/CurveField/Hurwitz.lean
+@@ -48,7 +48,8 @@ theorem Place.residue_algebraMap (Q : Place L) {x : K} (hx : x ∈ (Q.restrict K
+ omit [IsCurveField K] [IsCurveField L] in
+ theorem Place.resMinpoly_algebraMap (Q : Place L) {x : K} (hx : x ∈ (Q.restrict K).1) :
+     Q.resMinpoly (x := algebraMap K L x) hx = (Q.restrict K).resMinpoly hx := by
+-  rw [Place.resMinpoly, Place.resMinpoly, Q.residue_algebraMap hx]
++  unfold Place.resMinpoly
++  rw [Q.residue_algebraMap hx]
+   exact minpoly.algHom_eq (Q.residueFieldMap K).toRatAlgHom (Q.residueFieldMap K).injective _
+ 
+ /-- **Multiplicativity of ramification indices**: `e_t(Q) = e(Q|P) · e_t(P)`. -/
+diff --git a/Belyi/CurveField/KummerStep.lean b/Belyi/CurveField/KummerStep.lean
+index f076a06..9ce0cd3 100644
+--- a/Belyi/CurveField/KummerStep.lean
++++ b/Belyi/CurveField/KummerStep.lean
+@@ -111,8 +111,8 @@ theorem QbarPoint.restrict_restrict (y : QbarPoint L) :
+     change algebraMap K L a.1 ∈ y.P.1
+     rw [IsScalarTower.algebraMap_apply K M L]; exact a.2)
+   change ((y.restrict M).restrict K).eval a.1 a.2 = (y.restrict K).eval a.1 _
+-  rw [h1, h2, (y.eval_restrict (K := M) _ _)]
+-  exact y.eval_congr (IsScalarTower.algebraMap_apply K M L a.1).symm _
++  refine h1.trans ((y.eval_restrict (K := M) (algebraMap K M a.1) a.2).trans ?_)
++  exact (y.eval_congr (IsScalarTower.algebraMap_apply K M L a.1).symm _).trans h2.symm
+ 
+ end Tower
+ 
+@@ -210,7 +210,7 @@ theorem exists_mem_conductor_notMem (x : chartRingExt K L t)
+   have hle : conductor (chartRing t) x * differentIdeal (chartRing t) (chartRingExt K L t) ≤
+       (heightOneBelow (R := chartRingExt K L t) Q.1 Q.ne_top
+         (algebraMap_chartRingExt_mem t Q htQ)).asIdeal :=
+-    Ideal.mul_le_right.trans fun c hc ↦ mem_heightOneBelow.mpr (h c hc)
++    Ideal.mul_le_left.trans fun c hc ↦ mem_heightOneBelow.mpr (h c hc)
+   rw [hcd] at hle
+   exact hunit (mem_heightOneBelow.mp (hle (Ideal.mem_span_singleton_self _)))
+ 
+diff --git a/Belyi/CurveField/Point.lean b/Belyi/CurveField/Point.lean
+index 2dc6d83..c964f88 100644
+--- a/Belyi/CurveField/Point.lean
++++ b/Belyi/CurveField/Point.lean
+@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Belyi project contributors
+ -/
+ import Belyi.CurveField.Residue
++import Mathlib.Algebra.Algebra.Hom.Rat
+ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+ import Mathlib.FieldTheory.Minpoly.Field
+ 
+@@ -169,7 +170,7 @@ theorem exists_P_eq (P : Place K) : ∃ x : QbarPoint K, x.P = P :=
+     rfl⟩
+ 
+ instance (P : Place K) : Finite (P.ResidueField →+* AlgebraicClosure ℚ) :=
+-  Finite.of_equiv _ RingHom.equivRatAlgHom.symm
++  Finite.of_equiv _ (RingHom.equivRatAlgHom _ _).symm
+ 
+ /-- Only finitely many points lie over a finite set of places. -/
+ theorem finite_setOf_mem {S : Set (Place K)} (hS : S.Finite) :
