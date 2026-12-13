@@ -1,0 +1,1238 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hmargin=1.13in,vmargin=1.02in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={An explicit uniform bound for exact radical multiplicity},
+  pdfauthor={Komorebi P.},pdfsubject={Effective bounds for primitive additions and marked rational lines}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\oaipin}{0a7d702ba75db81ba09de7600adeefcd637588c1}
+\newcommand{\vojsrc}{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex}
+\newcommand{\vojlines}[2]{\href{\vojsrc\#L#1-L#2}{lines #1--#2}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+\title[Exact radical multiplicity]{An explicit uniform bound for exact radical multiplicity}
+\author{Komorebi P.}
+\date{Version 4.2, December 2026}
+\subjclass[2020]{Primary 11D45; Secondary 11D57, 11G05, 11G50}
+\keywords{Primitive additions, radical fibers, \(S\)-unit equations, Belyi maps, truncated Vojta inequalities}
+
+\begin{abstract}
+Let \(N(R)\) count ordered coprime positive additions \(a+b=c\) with
+\(\rad(abc)=R\). Using the finite one-target obstruction and auxiliary
+Witt polynomial results of OpenAI's December 11, 2026 Vojta preprint,
+we obtain \(N(R)<T_6(407)\) for every \(R\), where \(T_0(b)=b\) and
+\(T_{j+1}(b)=2^{T_j(b)}\). The same ceiling holds for additions
+whose radicals contain a given squarefree core \(B\) and whose
+outside factor is at most \(B^{1/11}\).
+We bound the degrees of exceptional equations on products of marked
+lines by specializing auxiliary equations of bounded degree from
+finite fields. A Belyi pullback extends the degree estimate to
+nonsplit squarefree binary forms. This gives explicit numerical
+bounds for denominator-radical fibers on elliptic curves over
+\(\Q\) and for rational points on monic squarefree superelliptic
+curves of genus at least two. A reclassification of published
+\(S\)-unit tables gives a fiber of \(3{,}446\) ordered additions.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For \(n\geq 1\) write \(\rad(n)=\prod_{p\mid n}p\). Define
+\[
+ \mathcal F_R
+ =
+ \bigl\{a/c\in(0,1)\cap\Q:
+        a,c\in\Z,\ 0<a<c,\ \gcd(a,c)=1,\ \rad(ac(c-a))=R\bigr\}.
+\]
+Writing \(b=c-a\) identifies the elements of \(\mathcal F_R\) with the
+ordered primitive positive additions of exact radical \(R\). Put
+\(N(R)=|\mathcal F_R|\).
+
+For a finite set \(S\) of rational primes, put \(P_S=\prod_{p\in S}p\).
+The equation \(a/c+b/c=1\) is an \(S\)-unit equation when the prime
+support of \(abc\) is contained in \(S\). Classical upper bounds for
+this support-containment problem depend on \(|S|\) \cite{Evertse}.
+For example, allowing every prime up to \(L\) admits
+\(1+(j-1)=j\) for every integer \(2\leq j\leq L\).
+Here we count additions with exact or partial prime support and
+allow a controlled amount of prime weight outside the specified set.
+Define \(T_0(b)=b\) and \(T_{j+1}(b)=2^{T_j(b)}\).
+We use the finite obstruction and auxiliary results of \cite{OpenAIVojta}
+specified in Section~\ref{sec:source}.
+
+\begin{theorem}[Uniform radical multiplicity and partial support]\label{thm:main}
+For every \(R\geq1\), \(N(R)<T_6(407)\). The same bound holds for
+the number of ordered primitive positive additions supported on any
+one set \(S\) with \(\rad(abc)\geq P_S^{4/5}\).
+More generally, fix a squarefree integer \(B\geq1\), and put
+\(I=\gcd(B,\rad(abc))\) and \(J=\rad(abc)/I\). There are fewer
+than \(T_6(407)\) additions with \(B^4J^{11}\leq I^5\).
+
+For a general proportion \(0<\delta\leq1\), set
+\[
+ r=\lceil16/(5\delta)\rceil,\qquad
+ V_{\delta}=10^6(r+21)^4 .
+\]
+For every \(S\), the number of such additions supported on \(S\) with
+\(\rad(abc)\geq P_S^\delta\) is less than \(T_6(V_{\delta}^2+5)\).
+\end{theorem}
+
+\newpage
+The count follows from a degree bound for exceptional equations on
+products of marked lines. Fix \(r,d,w,M\in\Z\) with \(r\geq1\),
+\(d\geq3\), \(w\geq16\), and \(M\geq2\). Let \(F_0=\prod_{j=1}^d M_j\)
+for pairwise nonproportional primitive integral binary linear
+forms \(M_j\), with each coefficient bounded by \(M\) in absolute
+value. For \(P=[a:c]\) use a primitive integer representative and put
+\(h(P)=\log\max(|a|,|c|)\). The marks are the zeros of \(F_0\).
+Away from the marks put \(R(P)=\rad(|F_0(a,c)|)\).
+For \(r\) points outside the marks write
+\begin{gather*}
+ H=\sum_i h(P_i),\qquad
+ \calR=\rad\!\left(\prod_i |F_0(P_i)|\right),\\
+ \lambda=d-2-1/w,\qquad
+ V_0=10^6\bigl(r+d+w+\lceil\log_2(2M)\rceil\bigr)^4 .
+\end{gather*}
+Absolute values make the notation independent of the signs of the
+representatives.
+
+\begin{theorem}[Exceptional degree for split markings]\label{thm:exception}
+There exists a nonzero polynomial over \(\Q\), separately homogeneous in the \(r\)
+coordinate pairs, of total degree less than \(T_6(V_0^2+5)\), that
+vanishes on every tuple outside the marks satisfying
+\begin{equation}\label{eq:failure}
+                         \log\calR < \lambda H .
+\end{equation}
+For tuples of positive additions with \(r=4\), \(w=16\), and the three
+marked forms \(a,c,c-a\), the total degree is less than \(T_6(407)\).
+\end{theorem}
+
+The counting deductions and a computation from complete \(S\)-unit
+tables are in Sections~\ref{sec:count} and~\ref{sec:data}.
+Section~\ref{sec:belyi} gives a degree bound for nonsplit markings
+in terms of an explicitly constructed Belyi map. We apply it to
+elliptic denominator radicals and superelliptic rational points in
+Section~\ref{sec:curves}.
+
+The general truncated inequality in \cite[Theorem A]{OpenAIVojta}
+gives a proper exceptional set for products of marked lines.
+The quantitative step here is to bound the degree for rational
+failures. At a fixed certificate prime, all targets in a chart use
+the same auxiliary equations. The finite obstruction makes each
+high failure an eventual zero of those equations modulo primes.
+Finite-dimensional linear algebra then produces a common rational
+equation. A height cutoff accounts for the bounded-height tuples.
+
+\section{Specializing bounded-degree equations}\label{sec:specialize}
+
+\begin{lemma}\label{lem:rank}
+Let \(\Pi\) be an infinite set of primes and, for each \(p\in\Pi\), let
+\(B_p\in\overline{\F}_p[X_1,\ldots,X_m]\) be nonzero of total degree at
+most \(D\). Suppose \(\mathcal S\subset\Z^m\) has the property that for
+each \(x\in\mathcal S\), \(B_p(\bar x)=0\) for all but finitely many
+\(p\in\Pi\). There is a nonzero \(B_0\in\Q[X_1,\ldots,X_m]\) of degree at
+most \(D\) vanishing on \(\mathcal S\).
+\end{lemma}
+
+\begin{proof}
+Let \(v(x)\) be the row of all monomials of total degree at most \(D\)
+evaluated at \(x\). If the rows \(v(x)\), \(x\in\mathcal S\), spanned the
+full space over \(\Q\), finitely many of them would form a square matrix
+of nonzero integer determinant. Outside a finite subset of \(\Pi\), that
+matrix would remain invertible and all its rows would annihilate the
+coefficient vector of \(B_p\). This contradicts \(B_p\ne0\), even when its
+coefficients belong to \(\overline{\F}_p\). A nonzero rational vector in the
+annihilator of the row span gives \(B_0\).
+\end{proof}
+
+This is the eventual-vanishing case of the prime selection argument in
+\cite{OpenAIVojta}, \vojlines{8747}{8780}. The role of the degree bound is
+that one integer determinant suffices, even if each tuple has a
+different set of excluded primes.
+
+\begin{lemma}\label{lem:scale}
+Suppose \(m=2r\), and a nonzero \(B_0\) of total degree at most \(D\) vanishes
+on every point
+\[
+ (q_1u_1,q_1v_1,\ldots,q_ru_r,q_rv_r),
+ \qquad 1\leq q_i\leq D+1,\quad q_i\in\Z,
+\]
+for each tuple of nonzero integer pairs \(((u_i,v_i))_{i=1}^r\)
+in a specified collection. Then a nonzero separately homogeneous
+polynomial of total degree at most \(D\) vanishes on their projective
+tuples.
+\end{lemma}
+
+\begin{proof}
+Decompose \(B_0\) by its degrees in the separate pairs.
+Evaluation on the displayed points gives the corresponding polynomial
+in the \(q_i\), of degree at most \(D\) in each \(q_i\). Interpolation on
+\(\{1,\ldots,D+1\}^r\) shows that each separately homogeneous piece
+vanishes on the original integer pairs. Any nonzero piece gives
+the required projective equation.
+\end{proof}
+
+\section{Inputs from the Vojta preprint}\label{sec:source}
+
+The precise source is the December 11, 2026 edition at revision
+\texttt{0a7d702ba} of \cite{OpenAIVojta}. The argument takes the following
+results as inputs.
+
+\begin{enumerate}
+\item The finite obstruction for a single integer target and its
+explicit threshold lemma. The obstruction concerns two integral Taylor
+probes of disjoint row supports, a saving from the sum of local minimum
+log norms, and integral helpers that simulate the probe difference at
+many distinct primes. It excludes these data when Witt polynomial
+certificates of the specified degree and jet order exist at arbitrarily
+large primes \(p\equiv 1\pmod4\). The threshold and all four conditions
+are checked in Section~\ref{sec:probes}.
+\cite{OpenAIVojta}, \vojlines{1345}{1409} and \vojlines{2788}{2814}.
+\item Simultaneous divisibility on Witt spaces and elimination in the
+invariant derivative ideal. These give a bounded-degree ordinary
+polynomial in the base slots of the Witt variables and allow its
+nonvanishing to detect an invariant derivative. Section~\ref{sec:aux}
+specifies the versions used here.
+\cite{OpenAIVojta}, \vojlines{3188}{3415}.
+\item The algebraic construction that pairs a pair of congruent
+representatives with ordinary Taylor blocks to obtain a Witt
+certificate. This construction is applied in
+Section~\ref{sec:certificates}.
+\cite{OpenAIVojta}, \vojlines{3717}{3809} and \vojlines{4124}{4268}.
+\end{enumerate}
+
+The simultaneous divisibility construction is run for one fixed list of
+all admissible patterns. For each certificate prime the resulting
+auxiliary polynomial and its elimination polynomial can therefore be
+chosen for all tuples at once. This lets Lemma~\ref{lem:rank} quantify
+over all targets without a short-relation hypothesis on any tuple.
+
+\section{Uniform auxiliary degrees}\label{sec:aux}
+
+On each factor choose a minimizing marked form, whose absolute value
+at the primitive pair is least. Use the first such form in a fixed
+ordering if there is a tie. For each fixed list of minimizers,
+complete each chosen form to a determinant-one change of coordinates
+\(T_i\) by an integral row \(N_i\) with coefficients of absolute value
+at most \(M\). This is possible by the two-variable B\'ezout identity,
+choosing one coefficient as a least absolute residue when the other
+coefficient is nonzero. In these charts the marked forms are
+\(M_j\circ T_i^{-1}\). They are primitive, with coefficients bounded
+by \(2M^2\), and each has an integral unimodular complement. We work
+in one fixed chart until Section~\ref{sec:certificates}.
+
+Put \(m=2r\), and in the general case take
+\begin{gather*}
+ E=1000w(r+1)(d+1),\qquad \epsilon=(1000w(d+1))^{-1},\qquad
+ \tau=2^{-V_0},\\
+ N=\bigl(d(2E+1)\bigr)^r,\qquad s=T_2(V_0^2),\qquad A=2^{2V_0}s^4.
+\end{gather*}
+For the special case of Theorem~\ref{thm:exception} use \(r=4,d=3,w=16,M=2\)
+and instead take
+\begin{equation}\label{eq:specialparameters}
+\begin{gathered}
+ E=1000,\qquad \epsilon=10^{-3},\qquad \tau=2^{-40},\qquad
+ N=(3(2E+1))^4,\\
+ s=T_2(402),\qquad A=2^{1000}s^4 .
+\end{gathered}
+\end{equation}
+A pattern \(\nu\) selects a marked form \(M_{\nu i}\) and an exponent
+\(e_{\nu i}\in\{0,\ldots,2E\}\) on each pair in the chosen chart.
+Use every pattern with \(d_\nu^*=\sum_i e_{\nu i}\geq1\). There are at
+most \(N\) such patterns. Set
+\[
+ b_\nu=\max\{0,\lfloor (d_\nu^*-1-\epsilon)A\rfloor\},\qquad
+ U_b=2rEAN .
+\]
+In particular \(\sum_\nu b_\nu\leq U_b\).
+
+For the Witt space \(W_s^m\) over \(\overline{\F}_p\) put \(P=p^{s-1}\).
+Give slot \(j\) degree weight \(p^j\) and energy weight \(jp^j\).
+Invariant derivatives are the coefficients obtained by adding independent
+Witt increments. For each sufficiently large \(p\equiv1\pmod4\), the
+simultaneous divisibility construction of \cite{OpenAIVojta} gives a
+nonzero scalar polynomial \(f_p\) on this space, of weighted degree at
+most \((m+1)AP\) and at most \((1+\epsilon)AP\) in each Witt variable.
+For every derivative \(\partial^{[\alpha]}f_p\) with
+\(\operatorname{wt}(\alpha)\leq2msP\), its expression in the pair
+coordinates of any pattern has the following divisibility. Replace
+each marked coordinate by \(G^{e_{\nu i}}Y_i+\Delta_i\) in the Witt ring.
+The coefficients of increment monomials in \(\Delta\) of weight at most
+\(P\) are divisible by \(G_0^{b_\nu P}\).
+
+Here are the dimension checks in \cite{OpenAIVojta},
+\vojlines{3243}{3380}. Write \(s'=s-1\), \(u=\sum_{j=1}^{s'}1/j\),
+\(\Lambda=(ms'+1)/u\geq1\), and \(\Delta_{\rm mesh}=m(s')^2/A\).
+In both parameter choices
+\[
+ 2\Delta_{\rm mesh}<\tau/(8m),\qquad
+ (1+\Delta_{\rm mesh}/\Lambda)^{ms'}<2.
+\]
+In the general case \(u>2^{V_0^2-1}\), \(m\leq V_0/10\), and
+\(C_0+1<2^{V_0}\), \(1+2N<2^{V_0}\) for the source's
+\(C_0=(2E+1)(m+1)\). The latter bounds follow from
+\(E\leq1000(r+d+w+\lceil\log_2(2M)\rceil)^3\) and
+\(\log_2 N\leq r(d+2E+1)\). The bound on the atypical fraction is
+\(4m(8m/\tau)^2/u^2<2^{-V_0^2}\). After removing the common
+monomial count and the factor \((AP)^m\), the dimension lower
+bound \(\tfrac12(\tau/(2m))^m\) exceeds the cost bound
+\(2^{(m+1)V_0-V_0^2}\).
+
+For \eqref{eq:specialparameters}, \(u>2^{400}\),
+\(C_0+1<2^{15}\), and \(1+2N<2^{54}\). The fraction of atypical
+positive-slot monomials is less than \(2^{-700}\). The same
+dimension comparison is \(2^{-353}>2^{54+120-700}\).
+For both choices the translation and derivative losses are controlled by
+\[
+ m\tau\leq\epsilon,\qquad
+ 2rE\tau+\frac{\tau}{4m}<\frac{\epsilon}{2},\qquad
+ (2E+s)(2ms+1)\leq\frac{\epsilon A}{2}.
+\]
+The linear conditions use only the fixed list of patterns. The numerical
+saving for a tuple using these divisibilities is proved below.
+
+Set \(a_0=(m+1)A\), \(a_{j+1}=a_j(1+a_j)\), and \(D=a_{m(s-1)}\).
+The elimination identity in \cite{OpenAIVojta}, \vojlines{3394}{3415},
+gives a nonzero ordinary polynomial \(B_p\) of total degree at most \(D\)
+and scalar Witt polynomials \(R_\alpha\) such that
+\begin{equation}\label{eq:elimination}
+ B_p(X_0^P)=
+ \sum_{\operatorname{wt}(\alpha)\leq2msP} R_\alpha(X)
+                  \,\partial^{[\alpha]}f_p(X).
+\end{equation}
+Thus \(B_p\) and \(D\) can be fixed before any target is chosen.
+
+\section{Arithmetic inputs at a target}\label{sec:target}
+
+For the rest of the proof put
+\begin{gather*}
+ Z_c=10^6+s+A+N+r+d+M,\qquad C=Z_c^{20},\qquad C_*=C+4,\qquad
+ \rho=\zeta=(10^4 C)^{-1},\\
+ B=2^{Z_c^6},\qquad K=2^{2B^4},\qquad Q=K^2,\qquad n=K^6,\qquad
+ X=nB,\qquad H_*=2^{2X^2}.
+\end{gather*}
+The elimination degree controls the scale range.
+Indeed
+\[
+ \log_2 D\leq 2^{m(s-1)}\log_2(2(m+1)A)
+               \leq2^{2Z_c^2}<\log_2 K=2^{4Z_c^6+1}.
+\]
+Consequently \(H_*\) absorbs the logarithmic height of the scales.
+The choice of \(Z_c\) saves the two exponential levels of the
+elimination recurrence in the parameters of the finite obstruction.
+
+Suppose a tuple satisfies \eqref{eq:failure} with \(H\geq H_*\).
+Write \(V=\sum_i\log|M_{j_i}(P_i)|\) for the sum of the logarithms
+of the absolute minimizing values in the original coordinates.
+For each pair choose an integer scale \(1\leq q_i\leq D+1\).
+Let \(x\in\Z^m\) have pairs \(q_iT_i(a_i,c_i)\), using the chosen
+primitive representatives \(P_i=[a_i:c_i]\), and write
+\(W_x=\sum_{j=1}^m\log^+|x_j|\), where
+\(\log^+u=\log\max(1,u)\) for \(u\geq0\).
+
+\subsection{Rounding contact orders}
+For each prime \(\ell\mid\calR\) on each factor choose a marked
+form of maximal order \(v_i(\ell)\), allowing zero. Put
+\(\Sigma=\sum_{\ell,i}v_i(\ell)\log\ell\).
+If two forms both vanish modulo \(\ell^k\) on an original pair,
+their adjugate matrix shows that \(\ell^k\) divides their
+determinant because the pair is primitive. The discarded orders
+are thus bounded by the total determinant contribution, at most
+\(r\binom d2\log(2M^2)\). At the real place an original pair is
+recovered from any two marked values by a matrix with max-norm
+operator norm at most \(2M\). Thus each nonminimizing value is at
+least \(\exp(h(P_i))/(2M)\) in absolute value. It follows that
+\begin{equation}\label{eq:sigma}
+\begin{gathered}
+ (d-1)H+V-r(d-1)\log(2M)-r\binom d2\log(2M^2)\leq\Sigma,\\
+ \Sigma\leq dH+rd\log(2M).
+\end{gathered}
+\end{equation}
+\begin{equation}\label{eq:wx}
+ H-r\log(2M)
+ \leq W_x\leq H+V+r\log(2M)+2r\log(D+1).
+\end{equation}
+For the lower bound in \eqref{eq:wx}, the inverse of the unimodular
+change of coordinates has operator norm at most \(2M\).
+
+For \(\ell\mid\calR\) use the exponents
+\[
+ c_\ell=\max\{1,\lfloor\max_i v_i(\ell)/E\rfloor\},\qquad
+ e_{\nu i}=\lfloor v_i(\ell)/c_\ell\rfloor,
+\]
+choosing any fixed form on a pair with \(v_i(\ell)=0\). This gives a
+pattern in the prescribed list. Define \(g_\nu\) as the product of the
+\(\ell^{c_\ell}\) assigned to \(\nu\), with the empty product equal to
+\(1\). The \(g_\nu\) are pairwise coprime, \(g_\nu^{e_{\nu i}}\) divides
+\(M_{\nu i}(x)\), and \(\sum_\nu d_\nu^*\log g_\nu\leq\Sigma\).
+The divisibility is preserved by all the scales \(q_i\).
+
+At \(\ell\), passing from \(\sum_i v_i(\ell)-1\) to
+\(c_\ell(\sum_i e_{\nu i}-1)\) loses zero when \(c_\ell=1\) and at most
+\((r+1)c_\ell\) otherwise. Summing the losses gives
+\[
+ \sum_\nu(d_\nu^*-1)\log g_\nu
+ \ \geq\ \Sigma-\log\calR-(r+1)\Sigma/E.
+\]
+Put \(W=\prod_\nu g_\nu^{b_\nu}\) and \(D_0=\log W/H\).
+The coefficient loss from replacing \(d_\nu^*-1\) by \(b_\nu/A\)
+is at most \((\epsilon+1/A)\Sigma\). The size errors in
+\eqref{eq:sigma}--\eqref{eq:wx}, added together, are smaller than
+\(10Z_c^4 K\), using \(D<K\) and \(r,d,M\leq Z_c\).
+Since \(H\geq H_*\) and \(w\leq Z_c\), their sum is at most \(H/(1000w)\).
+In particular \(W_x\leq3H\) and \(\Sigma\leq(d+1)H\).
+By \eqref{eq:failure}, the initial margin
+\(\Sigma-\log\calR-W_x\) is at least \(H/w-H/(1000w)\).
+In the general case the rounding, coefficient loss, and extra
+\(\epsilon W_x\) cost at most \(6H/(1000w)\) altogether.
+For positive additions, each prime divides at most one of \(a_i,b_i,c_i\)
+on a pair, so \(\Sigma=\sum_i\log(a_i b_i c_i)\leq3H\). We use
+\((a_i,c_i)\) when \(a_i\leq b_i\) and \((b_i,-c_i)\) otherwise.
+Since \(\max(a_i,b_i)\geq c_i/2\), these charts give
+\[
+ \Sigma-W_x\geq H-4\log2-2\sum_i\log q_i .
+\]
+Above the cutoff, the last two terms cost at most \(H/1000\).
+The initial margin is at least \((1/16-1/1000)H\). Contact rounding,
+coefficient truncation, and the extra \(\epsilon W_x\) cost at most
+\(15H/1000\), \(6H/1000\), and \(3H/1000\), respectively.
+The resulting margin exceeds \(H/32\).
+Thus in both cases
+\begin{equation}\label{eq:saving}
+ A\leq D_0\leq(d+1)A,\qquad
+ D_0\geq (1+\epsilon)A\,W_x/H+A/(2w).
+\end{equation}
+For \(D_0\geq A\) use the lower bound in \eqref{eq:wx}; the upper
+estimate uses \(\sum_\nu d_\nu^*\log g_\nu\leq\Sigma\).
+
+\subsection{Digit labels and congruent representatives}
+Before choosing a certificate prime, take the target integers \(x_j\),
+\(g_\nu\), the quotients \(y'_{\nu i}=M_{\nu i}(x)/g_\nu^{e_{\nu i}}\),
+and integers \(h_\nu\) satisfying
+\begin{equation}\label{eq:bezout}
+        \sum_\nu h_\nu\prod_{\mu\ne\nu}g_\mu^{b_\mu}=1 .
+\end{equation}
+The complementary products have gcd one. Repeated two-term B\'ezout
+gives \(h_\nu\) with log-plus size at most \((d+1)ANH\), since each
+complementary product is at most \(W\leq\exp((d+1)AH)\).
+Each target integer has log-plus size at most \(Z_c^4H\).
+
+Encode each integer \(v\) with its own signed digits in base
+\(\theta=\lceil \exp(H/K)\rceil\), using at most
+\(1+K\log^+|v|/H\) digits. The label \(z_*\) consists of the base and the
+digits. Its length \(f\) satisfies \(f\leq F=KZ_c^8\leq Q\).
+Regarding the base and digits as indeterminates yields integer
+polynomials for \(x_j,g_\nu,y'_{\nu i},h_\nu\). The degree of each is
+at most \(KZ_c^5\). The polynomial
+\(m_0=\prod_\nu g_\nu^{b_\nu}\) satisfies
+\begin{equation}\label{eq:m0deg}
+ m_0(z_*)=W,\qquad
+ \deg m_0\leq KD_0+U_b\leq K(D_0+1),\qquad
+ \|m_0\|_1\leq F^{U_b}
+\end{equation}
+where \(\|\cdot\|_1\) is the sum of absolute coefficients.
+In the sequel a label is an integer vector of this same length
+satisfying the exact quotient and B\'ezout identities in the integer
+values of its digit polynomials.
+
+Use \(Z\) for the Witt variables of a label, \(Z_0\) for its base slots,
+and \(U=Z_0^P\), with powers taken coordinatewise.
+Let \(f_\alpha=(\partial^{[\alpha]}f_p)(x(Z))\). On all jets at labels
+through weight \(P/2\), the construction in \cite{OpenAIVojta},
+\vojlines{3717}{3809}, gives
+\begin{equation}\label{eq:jetdiv}
+                  f_\alpha\equiv m_0(U)L_\alpha .
+\end{equation}
+Indeed the quotient identities give the substitutions used in
+Section~\ref{sec:aux} with differences vanishing at the centers.
+The base-slot factor for each pattern gives a factor
+\(g_\nu(U)^{b_\nu}\) on the truncated jets. The B\'ezout identity
+\eqref{eq:bezout} and Frobenius on the base slots combine these factors
+to obtain \eqref{eq:jetdiv}.
+
+If \(B_p(\bar x)\ne0\), equation \eqref{eq:elimination} supplies
+an \(\alpha\) with \(f_\alpha(z_*)\ne0\). The center is the integer
+Witt lift, so the \(P\)-th powers of its base slots are \(\bar x\).
+Use the two representatives
+\[
+ F_a=f_\alpha,\qquad F_b=m_0(U)L_\alpha .
+\]
+Their common value is nonzero at the target and their jets agree at all
+labels through weight \(P/2\). The per-variable bound before substitution,
+preserved by invariant differentiation, and \eqref{eq:saving} give
+\begin{equation}\label{eq:repbounds}
+ \deg F_a\leq (1+\epsilon)AP(KW_x/H+m)\leq KP(D_0-1).
+\end{equation}
+Here \((1+\epsilon)m/K\leq1/(4w)\) and \(A/(4w)\geq1\).
+Both representatives have degree at most \(KCP\) and energy at most
+\(CP\). For the latter bounds, the retained expression for one pattern
+in the divisibility construction has degree at most
+\((m+1)A(2E+2)P\leq Z_c^4P\) before digit substitution.
+Dividing out its base-slot factor cannot increase degree or energy.
+The subsequent Witt substitution has ordinary degree at most
+\((2E+2)KZ_c^5\leq KZ_c^7\), so the resulting degree is at most
+\(KZ_c^{11}P\) and the energy is at most \(sZ_c^4P\) by the Witt
+ring substitution rule. The base-slot B\'ezout factors and \(m_0(U)\)
+add at most \(KZ_c^5(2U_b+1)P\) to the degree and carry zero energy.
+These bounds are within the stated \(C\).
+
+\section{Probes and finite thresholds}\label{sec:probes}
+
+Use
+\begin{gather*}
+ d_a=D_0-\tfrac12,\qquad d_b=C,\qquad H_o=(C+1)H,\qquad T=\lceil H_o\rceil,\\
+ J=\lfloor\rho T\rfloor,\qquad j_0=\lfloor J/2\rfloor,\qquad
+ b_{\rm sim}=\lfloor e^{-10X}T\rfloor .
+\end{gather*}
+The obstruction uses \(k=K\) and height parameter \(H_o\).
+The threshold lemma of \cite{OpenAIVojta} accepts \(M_{\rm thr}=2^{Z_c^5}\).
+For its numerical list, \(U_s=3s^3 2^s\leq2^{2s}\) and \(W_0\leq s^3\).
+The transport constants satisfy
+\[
+ \gamma^{-1}\leq Z_c^{22},\quad a^{-1}\leq Z_c^{44},\quad
+ \beta^{-1}\leq Z_c^{47},\quad
+ \lambda_{\rm tr}^{-1}\leq Z_c^6,\quad
+ C_{\rm mask}\leq \frac{2(\kappa+1)}{\lambda_{\rm tr}}\leq Z_c^{60}.
+\]
+Here \(a\) is the aperture in the source, \(L_0^{\rm tr}=4s^2\) its
+transport degree constant, and \(\lambda_{\rm tr}\) its transport
+parameter. The dimension bound satisfies
+\(\log_2 C_{\rm dim}=W_0\log_2(2L_0^{\rm tr}/a)<Z_c^5\).
+In particular \((2U_s)^s\leq 2^{3s^2}\) and the remaining factors in
+the threshold list are below \(M_{\rm thr}\).
+The defining parameters satisfy
+\[
+ B>M_{\rm thr}^{1000},\quad K>2^{B^4},\quad Q^2\mid n,\quad n>K,
+ \quad H_o>2^{X^2}.
+\]
+These are the finite thresholds in \cite{OpenAIVojta},
+\vojlines{1533}{1563} and \vojlines{2788}{2814}.
+For later estimates, \(C\leq K\), \(U_b\leq Z_c^3\), \(F\leq K^2\), and
+\(s\,2^N Z_c^{10}<K\) follow directly from the definitions of \(B,K,Z_c\).
+
+\subsection{Target probes}
+Use the two row blocks of Taylor coefficients from
+\cite{OpenAIVojta}, \vojlines{3915}{4019}. In ordinary label variables
+\(Z'\), put
+\[
+ h_a(Z')=1,\qquad h_b(Z')=m_0(Z')^{T-2J},\qquad
+ L_\bullet=\lceil Kd_\bullet T\rceil+J-\deg h_\bullet .
+\]
+Both \(L_\bullet\) are at least \(J\), by \eqref{eq:m0deg} and
+\(D_0+1<C\). At any label \(z\), the full block \(S_{z,\bullet}\) has
+entries
+\[
+ S_{z,\bullet}[(\bullet,I),R]=
+ [u^R]\big(h_\bullet(z+u)(z+u)^I\big),
+ \qquad |I|\leq L_\bullet,\quad |R|\leq J,
+\]
+and zero entries in the other block's rows. Restrict the target blocks
+to \(|R|\leq j_0\) to obtain \(S_1,S_2\). They have full column rank:
+translated monomials span the truncated Taylor space and multiplication
+by \(h_\bullet(z_*+u)\) is invertible there since \(W\ne0\).
+The common row and column counts of \(S_1,S_2\) are
+\[
+ r_{\rm mat}=\sum_\bullet\binom{f+L_\bullet}{f},\qquad
+ d_{\rm mat}=\binom{f+j_0}{f}.
+\]
+With \(T\ge f\), \(L_\bullet\leq2KCT\), and \(j_0\geq\rho T/3\),
+\begin{align*}
+ \log r_{\rm mat} &\leq \log2+F\log(3KCT)<H_o,\\
+ \log(r_{\rm mat}/d_{\rm mat}) &\leq \log2+F\log(9KC/\rho)<n .
+\end{align*}
+For example \(T\leq2H_o\), \(\log(6KC)\leq\sqrt{H_o}\), and
+\(1+2F\sqrt{H_o}<H_o\) prove the first strict bound. For the second,
+\(9KC/\rho\leq 9\cdot 10^4 K^3<K^4\), so
+\(\log(9KC/\rho)<4\log K<K\).
+
+Write \(\|\cdot\|_\infty\) for maximum-entry norm. The coefficient norm
+of a row polynomial before translation is at most
+\(\|m_0\|_1^T\). Its total degree is at most \(T(Kd_\bullet+1)\).
+Thus for a full block,
+\begin{equation}\label{eq:blocknorm}
+ \log^+\|S_{z,\bullet}\|_\infty\leq
+ T U_b\log F + T(Kd_\bullet+1)\log(1+\|z\|_\infty).
+\end{equation}
+The first term can be omitted for block \(a\). At \(z_*\),
+\(\log(1+\theta)\leq H/K+\log3\), so both blocks have log norm
+at most \(TH(C+1)\), while block \(a\) has log norm at most
+\(TH(d_a+1/50)\). In fact
+\[
+ 1/K+\bigl((KC+1)\log3+U_b\log F\bigr)/H<1/50 .
+\]
+Also \(\|z_*\|_\infty\leq\exp(2H_o/K)\).
+Every entry of \(S_2\) is divisible by \(W^{T-3J}\), since a coefficient
+of order at most \(j_0\) uses nonconstant terms from at most \(j_0\)
+of the factors \(m_0\). Bound the local minimum using \(S_1\) at
+infinity and \(S_2\) at finite primes. The resulting upper bound is
+\[
+ TH\bigl(d_a+1/50-(1-3\rho)D_0\bigr) < -TH/3\leq-\zeta TH_o.
+\]
+Here \(3\rho D_0<1/100\) and \((C+1)\zeta<1/100\).
+These are the size, rank and saving conditions at the target.
+
+\subsection{Helpers and simulation}
+Choose \(\lceil e^{901X}\rceil\) distinct primes \(\ell\) dividing
+none of the \(g_\nu\) with
+\[
+                e^{-400X}H_o\leq\log\ell\leq e^{-399X}H_o.
+\]
+There are at least \(\lfloor e^{950X}\rfloor\) primes in the interval
+before exclusions. To see this, apply Bertrand's postulate to consecutive
+doubling intervals beginning at
+\(\lceil\exp(e^{-400X}H_o)\rceil\). Their logarithmic length fits because
+\(e^{-400X}H_o\geq e^{1001X}\). At most \((d+1)e^{400X}\) primes
+are excluded, since \(\sum_\nu\log g_\nu\leq(d+1)H\).
+
+At each chosen prime \(\ell\), lift the integer value of \(g_\nu\)
+modulo \(\ell^s\) successively, imposing also the congruence \(1\) modulo
+the product of the earlier lifts. Choose the least positive representative.
+The lifted divisors are pairwise coprime and prime to \(\ell\), and their
+total logarithmic size is at most \(s2^N\log\ell\).
+Lift each coordinate \(x_j\) to be divisible by the \(2E\)-th power
+of their product, still matching the target modulo \(\ell^s\). The quotient
+equations now give integer values of \(y'_{\nu i}\) with the required
+residues. Correct least-residue lifts of \(h_\nu\) using a B\'ezout vector
+of the lifted complementary products: multiply that vector by one
+minus the current B\'ezout sum. This changes each residue by a multiple
+of \(\ell^s\).
+
+The log-plus sizes of the resulting \(h_\nu\) are bounded by
+\(((N+1)U_b s2^N+s+N+2)\log\ell\), using successive two-term
+B\'ezout. The corresponding bound for coordinates and quotients is
+\((s+2Es2^N)\log\ell+\log(4M^2)\), since the marked forms in the
+chosen chart have coefficients bounded by \(2M^2\).
+Lift the base and all higher digits to least residues and choose each
+units digit to give the chosen integer. This adds at most
+\((Fs+2)\log\ell\) to the log-plus bound. The resulting label \(z_\ell\)
+satisfies \(z_\ell\equiv z_*\bmod\ell^s\) and
+\[
+ \log^+\|z_\ell\|_\infty\leq K^4\log\ell\leq e^{-390X}H_o.
+\]
+\medskip
+
+Let \(M_\ell\) translate the degree-\(J\) Taylor coefficients at the
+helper to coefficients of order at most \(j_0\) at \(z_*\).
+Use least nonnegative residues for its entries modulo
+\(\ell^{b_{\rm sim}}\). The coefficient in this translation from
+\(u^R\) to \(u^\alpha\), when \(R\geq\alpha\) coordinatewise, is
+\(\binom R\alpha(z_*-z_\ell)^{R-\alpha}\). When \(|R|>J\) and
+\(|\alpha|\leq j_0\) it is divisible by \(\ell^{s(J+1-j_0)}\).
+The inequality \(s(J+1-j_0)>b_{\rm sim}\) follows from
+\(e^{-10X}<\rho/4\). Hence
+\[
+ D_\ell=(S_{z_\ell,a}-S_{z_\ell,b})M_\ell
+       \equiv S_1-S_2\pmod{\ell^{b_{\rm sim}}}.
+\]
+Using \eqref{eq:blocknorm}, the count of degree-\(J\) Taylor columns, and
+\(\|M_\ell\|_\infty\leq\ell^{b_{\rm sim}}\), we find
+\begin{align*}
+ \log^+\|D_\ell\|_\infty
+ &\leq \log2+f\log(f+J)+T U_b\log F\\
+ &\quad+T(KC+1)(K^4+1)\log\ell+b_{\rm sim}\log\ell\\
+ &\leq TK^8\log\ell\leq e^{-150X}TH_o .
+\end{align*}
+For the middle inequality \(F\leq K^2\) and \(\log(f+J)\leq2T\)
+suffice with the chosen parameters. The labels are indexed separately,
+with one singleton helper group per simulation prime. Their number is
+at most \(e^{999X}\) and the number of primes is at least \(e^{900X}\).
+This verifies the helper and simulation conditions of the obstruction.
+
+\section{Witt certificates and the rational equation}\label{sec:certificates}
+
+All the integer data in Section~\ref{sec:probes} are fixed for the target
+independently of the certificate prime \(p\). Suppose \(p\) is large
+enough for Section~\ref{sec:aux}, \(p\equiv1\pmod4\), and
+\(B_p(\bar x)\ne0\). The representatives of Section~\ref{sec:target}
+agree to weight \(P/2\) on the label jets. Use
+\[
+ \Phi_b=F_b^T,\qquad
+ \Phi_a=\sum_{j\leq\lfloor2\rho T\rfloor}
+                 \binom{T}{j}F_a^{T-j}(F_b-F_a)^j .
+\]
+They agree through weight \(\rho TP\) and share a nonzero target value.
+The energies are at most \(CTP\) and the degrees are at most
+\(Kd_\bullet TP\) since \(D_0-1+2\rho C<d_a\).
+The factor \(m_0(U)^T\) divides \(\Phi_b\).
+
+For the ordinary-variable separation in \cite{OpenAIVojta},
+\vojlines{4204}{4268}, pull out \(m_0(U)^T\) in block \(b\) and
+divide all remaining base exponents by \(P\) with remainder. The
+remainder terms in the Witt variables have degree at most
+\(CTP+f(P-1)\leq (C+1)TP\).
+Expand each term in \(U\) around \(Z'\) to ordinary order \(2J\).
+This preserves the product jets through Witt weight \(\rho TP\)
+and ordinary order \(J\), since \(U-Z'=\xi_0^P-u\) at each product jet.
+At most \(J\) factors from each increment survive. The Witt degree is
+at most \((C+2)TP\) and the ordinary degree is at most \(Kd_\bullet T\).
+In the second block the factor \(m_0(Z')^{T-2J}=h_b(Z')\) survives.
+The pairing lemma \cite{OpenAIVojta}, \vojlines{4149}{4202}, now gives
+a matrix over \(\F_p\) of Witt degree at most \((C+2+\rho)TP\leq C_*TP\).
+On the required jets it acts as the identity on \(S_1\) at the target
+and annihilates each \(D_\ell\) at its helper. This checks the
+certificate condition.
+
+If \(B_p(\bar x)\ne0\) at infinitely many of these primes, the fixed
+integer data would therefore contradict the finite one-target
+obstruction. Consequently \(B_p(\bar x)=0\) for all sufficiently large
+primes \(p\equiv1\pmod4\), for each high failing tuple and all the allowed
+scales. For every positive integer \(L\), a prime divisor of
+\((2\cdot L!)^2+1\) exceeds \(L\) and is \(1\bmod4\). Thus the
+progression supplies arbitrarily large certificate primes.
+
+In each chart apply Lemma~\ref{lem:rank} to the scaled integer
+targets from Section~\ref{sec:target}, then apply Lemma~\ref{lem:scale}
+to their pairs. The resulting separately homogeneous polynomial has
+total degree at most \(D\) and vanishes on the unscaled high failures
+in that chart. Pull back by the invertible \(T_i\) and take the product
+over the \(d^r\) charts, or the sixteen charts for the positive
+additions. This is a nonzero separately homogeneous
+equation over \(\Q\) of total degree at most \(d^rD\) vanishing on all
+high failures.
+
+For a failure with \(H<H_*\), the primitive coordinates of the first
+point have absolute value at most \(2^{2H_*}\). Multiply by a product
+of linear forms in the first pair, one for each such projective point.
+There are fewer than \(2^{4H_*+4}\) points in that box. The resulting
+polynomial vanishes on all failures and has total degree less than
+\begin{equation}\label{eq:sharperbound}
+                 d^rD+2^{4H_*+4}<2^{8H_*},
+\end{equation}
+since \(d^r\leq N<K\) and \(D<K\).
+
+To express \eqref{eq:sharperbound} as a tower, let
+\(b_*=V_0^2+5\) in the general case and \(b_*=407\) for
+\eqref{eq:specialparameters}. In both cases \(Z_c<2A\). In the general
+case \(\log_2 Z_c<1+2V_0+4\cdot2^{V_0^2}\). For the special
+parameters \(\log_2 Z_c<1001+2^{404}\). Thus
+\(3+6\log_2 Z_c<2^{b_*}\) and
+\[
+ 5+4Z_c^6<T_2(b_*),\qquad
+ 32B^4<T_3(b_*),\qquad K^{16}<T_4(b_*).
+\]
+Finally \(\log_2(8H_*)=3+2X^2<K^{16}\) since \(B<K\).
+Consequently \(2^{8H_*}<T_6(b_*)\), which proves
+Theorem~\ref{thm:exception}.
+
+\section{Counting with exact and partial support}\label{sec:count}
+
+A nonzero separately homogeneous polynomial \(G\) of maximum
+pair degree \(D'\) cannot vanish on the Cartesian power of
+\(D'+1\) distinct projective points. For one pair this is the
+root bound for a binary form, including the point at infinity.
+For several pairs, fix all but the first. If the polynomial in the
+first pair vanishes on those points, all its coefficients vanish
+on the remaining Cartesian power. Induction then gives \(G=0\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For \(a+b=c\) primitive and positive, \(c^3\geq4\rad(abc)\).
+If every row is supported on \(S\) and has radical at least
+\(P_S^\delta\), an \(r\)-tuple of rows satisfies
+\[
+ \frac{15}{16}\sum_i\log c_i
+ \ \geq\ \frac{5r}{16}(\delta\log P_S+\log4)
+ \ >\ \log\calR
+ \qquad\text{when }r=\left\lceil\frac{16}{5\delta}\right\rceil.
+\]
+Here \(\calR\leq P_S\) and the \(\log4\) term supplies strictness
+even at the endpoints. Apply the grid bound and
+Theorem~\ref{thm:exception} with \(F_0(a,c)=ac(c-a)\),
+\(d=3,w=16,M=2\). When \(\delta=4/5\), four factors suffice
+and the special parameters give the bound \(T_6(407)\). The same
+bound applies to the exact radical \(R\) by taking \(S\) to be
+the primes dividing \(R\).
+
+For the condition with extra primes take \(r=4\). Write \(I_*\)
+and \(J_*\) for the products of the inside and outside factors
+of the four additions. Their joint radical divides \(BJ_*\), and
+multiplying \(B^4J_i^{11}\leq I_i^5\) gives
+\(B^{16}J_*^{11}\leq I_*^5\). Thus
+\[
+ \calR^{16}\leq(BJ_*)^{16}\leq(I_*J_*)^5
+                   <\Bigl(\prod_i c_i\Bigr)^{15}.
+\]
+The last inequality uses \(I_iJ_i=\rad(a_i b_i c_i)<c_i^3\).
+This is again \eqref{eq:failure} with the special four-factor
+parameters, so the same interpolation bound applies.
+\end{proof}
+
+In particular, the condition holds if \(I=B\) and \(J\leq B^{1/11}\).
+It also holds if \(\log I\geq\delta\log B\) and
+\(\log J\leq\eta\log B\) with \(5\delta-11\eta\geq4\).
+
+For example \(1+55=56\) has radical \(770\) and \(1+384=385\)
+has radical \(2310\). With \(S=\{2,3,5,7,11\}\), both meet the
+four-fifths condition, since \(P_S=3\cdot770\) and \(770>3^4\).
+They belong to the same partially supported collection.
+
+\begin{corollary}[Split binary forms with partial support]\label{cor:split}
+Use the hypotheses and notation of Theorem~\ref{thm:exception}.
+For \(0<\delta\leq1\) take \(r=\lceil4d/(\lambda\delta)\rceil\)
+in \(V_0\). For every finite set \(S\) the number of rational points
+outside the marks whose radical \(R(P)\) is supported on \(S\)
+and satisfies \(R(P)\geq P_S^\delta\) is less than \(T_6(V_0^2+6)\).
+In particular this is an explicit bound for exact radical fibers
+of a split primitive squarefree form, with \(\delta=1\).
+\end{corollary}
+
+\begin{proof}
+For all points supported on \(S\) with
+\(h(P)>\log P_S/(r\lambda)\), the \(r\)-fold Cartesian power
+satisfies \eqref{eq:failure}. Hence there are fewer than
+\(T_6(V_0^2+5)\) such points. If \(R(P)\geq P_S^\delta\), then
+\[
+ h(P)\ \geq\ \frac{\delta\log P_S}{d}-\log(2M).
+\]
+This follows from \(\log R(P)\leq\log|F_0(P)|
+\leq d h(P)+d\log(2M)\). For \(\log P_S>2d\log(2M)/\delta\)
+this lower bound implies the strict height condition above.
+
+For the remaining \(S\) the same grid argument applies to points
+of height greater than
+\(\bigl(2d\log(2M)/\delta+1\bigr)/(r\lambda)\). Points of smaller or
+equal height have \(h(P)\leq\tfrac12\log(2M)+1\), so their number
+is at most \((2e\sqrt{2M}+1)^2\) by counting primitive coordinates.
+This count plus \(T_6(V_0^2+5)\) is below \(T_6(V_0^2+6)\).
+\end{proof}
+
+\section{A lower bound from complete tables}\label{sec:data}
+
+We regrouped the two complete tables of positive \(S\)-unit solutions
+from von K\"anel and Matschke \cite[Theorem B]{vonKaenelMatschke} by
+the exact radical \(R=\rad(abc)\). The table counts additions up
+to exchange of the two addends.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Range & Verified rows & Largest fiber & Radical attaining it \\
+\midrule
+\(R\leq10^7\)
+  & \(432{,}408\) & \(378\) & \(9{,}699{,}690\)\\
+Support in the first 16 primes
+  & \(1{,}663{,}449\) & \(1{,}723\) & \(32{,}589{,}158{,}477{,}190{,}044{,}730\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The replay checks \(0<a\leq b<c\), \(a+b=c\), and \(\gcd(a,b)=1\).
+It divides \(abc\) by all powers of each prime dividing the stated radical
+and checks that the remainder is \(1\) and each required prime occurs.
+It rejects repeated rows in each fiber. The two tables agree on all
+\(3{,}570\) shared radicals. Completeness in these ranges comes from
+\cite{vonKaenelMatschke}. The companion script
+\texttt{radical\_multiplicity.py} records the byte hashes of the
+\href{https://raw.githubusercontent.com/bmatschke/solving-classical-diophantine-equations/97034f286c52b8e64f82bf00816a561aa01e26cd/s-unit-equation/solutions_uptoRadical_10000000.txt}{bounded-radical table}
+and the
+\href{https://raw.githubusercontent.com/bmatschke/solving-classical-diophantine-equations/97034f286c52b8e64f82bf00816a561aa01e26cd/s-unit-equation/solutions_2_3_5_7_11_13_17_19_23_29_31_37_41_43_47_53.txt}{first-sixteen-primes table}.
+
+For \(R=\prod_{p\leq53}p\), all \(1{,}723\) rows have distinct addends,
+giving exactly \(3{,}446\) ordered additions for this \(R\).
+For the four-factor three-marked line with \(w=16\), every nonzero
+exceptional equation for \eqref{eq:failure} must have degree at
+least \(3{,}446\) in at least one coordinate pair, since its zero
+set contains the Cartesian fourth power of this fiber.
+
+For the full-core condition with \(B=3{,}233{,}230\), the
+possibilities are \(J=1,3\). Indeed \(3^{11}\leq B<4^{11}\),
+and \(J\) is coprime to the even core \(B\). The bounded-radical
+table gives \(64\) ordered additions with radical \(B\) and \(756\)
+with radical \(3B\), for \(820\) in this collection.
+
+\section{Exceptional degrees for nonsplit forms}\label{sec:belyi}
+
+Theorem A of \cite{OpenAIVojta} on the product of lines marked
+by a reduced divisor gives a computable exceptional set and hence,
+by interpolation, a computable fiber bound. We obtain a numerical
+degree estimate by pulling back the three-marked equation along a
+Belyi map. Murty and Pasten use the count of preimages of the three
+marks in their scalar \(abc\) transfer \cite[Section~4]{MurtyPasten}.
+Here we estimate the joint radical and the degree of the pulled-back
+equation.
+
+\begin{lemma}\label{lem:belyi}
+For a finite Galois-stable set \(Z\subset\PP^1(\overline{\Q})\),
+one can construct a nonconstant morphism
+\(\beta\colon\PP^1_\Q\to\PP^1_\Q\) whose branch values and the images
+of \(Z\) all lie in \(\{0,1,\infty\}\).
+\end{lemma}
+
+\begin{proof}
+We recall the classical constructive proof
+\cite{Khadjavi,MurtyPasten}. Track the images of \(Z\) and the
+branch values of the running map. If a finite tracked value has
+maximal degree \(k>1\), postcompose with its minimal polynomial.
+The whole conjugacy class maps to zero. Other images have degree
+at most their previous degree, and new finite branch values have
+degree at most \(k-1\) because they come from roots of the
+derivative. Iteration makes the tracked set rational.
+
+Include \(0,1,\infty\) in this set. For any other tracked rational
+value choose a M\"obius permutation of the three marks taking that
+value to \(t_0=a/b\in(0,1)\) in lowest terms. Postcompose with
+\[
+ t\longmapsto (t/t_0)^a\big((1-t)/(1-t_0)\big)^{b-a}.
+\]
+This polynomial sends \(t_0\) to \(1\), the two finite marks to
+\(0\), and \(\infty\) to \(\infty\). Its only possible finite
+critical points are \(0,1,t_0\), so all branch values are among
+the three marks. Each step decreases the number of tracked
+values outside that set.
+\end{proof}
+
+Let \(F\in\Z[X,Y]\) be a primitive squarefree binary form of degree
+\(d\geq3\). Choose \(\beta=[U:V]\) from Lemma~\ref{lem:belyi} for
+the geometric roots of \(F\), with integral forms \(U,V\) of the
+same degree \(n\) and without common geometric zeros. Let \(G\) be
+the product of the primitive irreducible factors of \(UV(U-V)\)
+that do not divide \(F\), each taken once, with \(G=1\) for the
+empty product. Let \(q\geq1\) be the absolute content of
+\(UV(U-V)\). Write \(\|\cdot\|_1\) for the sum of the absolute
+coefficients. Let \(K_\beta\geq1\) be an integer such that
+\begin{equation}\label{eq:belyiheight}
+ h(\beta(P))\geq n h(P)-\log K_\beta
+ \qquad\text{for all }P\in\PP^1(\Q).
+\end{equation}
+For a specific choice, put \(\Delta=|\operatorname{Res}(U,V)|\)
+and let \(A_j,B_j\) be integral forms of degree \(n-1\) with
+\(\Delta X^{2n-1}=A_1U+B_1V\) and
+\(\Delta Y^{2n-1}=A_2U+B_2V\), obtained by the adjugate of the
+Sylvester matrix. We can take
+\(K_\beta=\max\{1,\|A_1\|_1+\|B_1\|_1,\|A_2\|_1+\|B_2\|_1\}\).
+At a primitive pair these identities imply that the gcd of the
+image coordinates divides \(\Delta\). Applying the identity for the
+larger input coordinate bounds the maximum of the unnormalized
+image coordinates below by \(\Delta\exp(nh(P))/K_\beta\). Division
+by the gcd gives \eqref{eq:belyiheight}.
+
+\begin{theorem}[Numerical pullback bound]\label{thm:belyi}
+For integers \(r,s\geq1\),
+there exists a nonzero separately homogeneous polynomial over \(\Q\)
+vanishing on all tuples off the roots of \(F\) with
+\begin{equation}\label{eq:belyifailure}
+ \log\rad\!\left(\prod_i |F(P_i)|\right)
+   < \left(d-2-\frac{1}{16s}\right)\sum_i h(P_i).
+\end{equation}
+Its total degree is less than
+\begin{align}
+ D_{\beta,s}(r)
+ &=nT_6\!\left(10^{12}(r+32ns+5)^8+5\right)\nonumber\\
+ &\qquad +r(n+2-d)+\bigl(2 C_\beta^{32sr}+1\bigr)^2,
+ \qquad C_\beta=qK_\beta\|G\|_1 .\label{eq:belyidegree}
+\end{align}
+Here \(F(P_i)\) is evaluated in primitive integer coordinates.
+\end{theorem}
+
+\begin{proof}
+Riemann--Hurwitz gives \(n+2\) distinct geometric points above the
+three marks. The total ramification is \(2n-2\), and it is all
+above those values. Thus the squarefree primitive part of
+\(UV(U-V)\) is \(FG\) up to sign and \(\deg G=n+2-d\).
+
+Let \(H=\sum_i h(P_i)\) and \(\calR_F=\rad(\prod_i|F(P_i)|)\).
+If no image point is a mark, denote the joint radical of the
+image tuple by \(\calR_\beta\). Reduction to primitive image
+coordinates only removes prime divisors. The factors of the
+unnormalized image values therefore give
+\[
+ \log\calR_\beta\leq
+ \log\calR_F+(n+2-d)H+r\log\|G\|_1+\log q .
+\]
+Use Theorem~\ref{thm:exception} for \(0,1,\infty\) with
+\(w=32ns\) and \(M=2\). The height comparison and
+\eqref{eq:belyifailure} give
+\begin{align*}
+ \left(1-\frac{1}{32ns}\right)\sum_i h(\beta(P_i))
+      -\log\calR_\beta
+ &\geq
+ \left(d-2-\frac{1}{32s}\right)H-\log\calR_F-r\log C_\beta\\
+ &> \frac{H}{32s}-r\log C_\beta .
+\end{align*}
+For \(H\geq32sr\log C_\beta\), the target exceptional equation
+consequently vanishes. Its pullback multiplies the degree by \(n\)
+and is nonzero because the product map is surjective. Multiplying
+by \(\prod_iG(P_i)\) handles tuples whose image hits a mark.
+For the remaining tuples the first point has primitive coordinates
+of absolute value at most \(C_\beta^{32sr}\). A product of linear
+factors in the first pair, one for each point in this box, suffices
+to make the equation vanish there. The degree contributions are
+those of \eqref{eq:belyidegree}.
+\end{proof}
+
+\begin{corollary}[Nonsplit radical fibers]\label{cor:nonsplit}
+Under the same hypotheses, put \(A_F=\|F\|_1\),
+\(\lambda=d-2-1/16\), and \(r=\lceil 2d/(\lambda\delta)\rceil\)
+for \(0<\delta\leq1\).
+For every squarefree \(B\geq1\) the number of points off the marks
+with \(\rad|F(P)|\mid B\) and \(\rad|F(P)|\geq B^\delta\) is less
+than \(D_{\beta,1}(r)+(2A_F+1)^2\).
+\end{corollary}
+
+\begin{proof}
+Each point has \(dh(P)\geq\delta\log B-\log A_F\), and the joint
+radical divides \(B\). If \(\log B>2\log A_F/\delta\), all
+\(r\)-tuples satisfy \eqref{eq:belyifailure}. Otherwise the same
+holds for \(r\)-tuples of points all of height greater than
+\(\log A_F/d\). Interpolation bounds the former fiber or the
+high-height part of the latter fiber by \(D_{\beta,1}(r)\).
+Count the remaining points in the primitive coordinate box
+\(|a|,|c|\leq A_F\).
+\end{proof}
+
+\section{Elliptic and superelliptic curves}\label{sec:curves}
+
+\subsection{Elliptic denominator radicals}
+
+Fix a nonsingular integral model \(E:y^2=x^3+A x+B\). For a
+finite rational point write \(x=a/b^2\), \(y=v/b^3\), where
+\(b>0\) and \(\gcd(a,b)=1\). At a prime where \(x\) has negative
+valuation, the leading cubic term dominates, so
+\(2v_p(y)=3v_p(x)\); at the other primes \(y\) is integral.
+This gives the stated denominator shape. Set
+\[
+ M_E=1+|A|+|B|,\qquad F_E(X,Y)=Y(X^3+AXY^2+BY^3).
+\]
+
+\begin{theorem}[Denominator-radical bound]\label{thm:elliptic}
+Fix
+\(0<\delta\leq1\) and \(\eta\geq0\). For any squarefree integer
+\(S\geq1\), put \(I=\gcd(S,\rad(b))\) and \(J=\rad(b)/I\).
+The number of finite rational points satisfying
+\(I\geq S^\delta\) and \(J\leq S^\eta\) is at most
+\[
+ 2D_{\beta,s}(r)+2(2M_E^{2k}+1)M_E^k,
+ \qquad
+ r=\left\lceil\frac{2}{\delta}\right\rceil,\quad
+ s=\left\lceil\frac{1+\eta/\delta}{2}\right\rceil,\quad
+ k=\left\lceil2(1+\eta/\delta)\right\rceil,
+\]
+where \(\beta\) is chosen for \(F_E\) in Theorem~\ref{thm:belyi}.
+In particular, exact denominator radicals use
+\(\delta=1,\eta=0\) and \(r=2\).
+\end{theorem}
+
+\begin{proof}
+For \(h=h([a:b^2])\), the equation gives \(F_E(a,b^2)=b^2v^2\)
+and, for \(v\ne0\),
+\[
+ \log|v|\leq \tfrac32 h+\tfrac12\log M_E .
+\]
+Write \(L=\log S\), \(e_i=\log J_i\), \(H=\sum_i h_i\).
+The joint radical of the denominators has weight at most
+\(L+\sum_i e_i\), and \(h_i\geq 2(\delta L+e_i)\).
+Since \(r\delta\geq2\) and \(e_i\leq\eta L\),
+\[
+ \frac Lr+e_i
+ \leq \frac{\delta/2+\eta}{\delta+\eta}(\delta L+e_i)
+ \leq \left(\frac12-\frac{\delta}{4(\delta+\eta)}\right)h_i .
+\]
+After subtracting the denominator and numerator contributions
+from the height term of \eqref{eq:belyifailure}, the remaining
+lower bound is
+\[
+ \left(\frac{\delta}{4(\delta+\eta)}-\frac1{16s}\right)H
+      -\frac r2\log M_E
+ \ \geq\ \frac{\delta}{8(\delta+\eta)} H-\frac r2\log M_E .
+\]
+It is positive if every \(h_i>2k\log M_E\). Points with \(v=0\)
+have integral \(x\) of absolute value at most \(M_E\), by the
+monic root bound. Thus the equation of Theorem~\ref{thm:belyi}
+vanishes on the Cartesian power of the \(x\)-coordinates above
+the cutoff. Interpolation and the at most two points over each
+\(x\) give the first term. For the others,
+\(|a|\leq M_E^{2k}\) and \(1\leq b\leq M_E^k\), giving the
+second term.
+\end{proof}
+
+\subsection{A cover for each short Weierstrass model}
+
+For \(A=0\) use \(\beta=x^3/(-B)\), and for \(B=0\) use
+\(\beta=-x^2/A\). If \(AB\ne0\), the polynomial
+\[
+ \psi(x)=1+\frac{27}{4A^3}(x^3+Ax)^2
+\]
+has finite critical values among \(0,1\). Its derivative has
+zeros only where \(x^3+Ax=0\) or \(3x^2+A=0\), giving values
+\(1\) and \(0\), respectively. The three zeros of the cubic all
+map to \(1+27B^2/(4A^3)\), which is outside the three marks by
+nonsingularity and \(AB\ne0\). Normalize this rational into
+\((0,1)\) and apply one polynomial from Lemma~\ref{lem:belyi}.
+The resulting degree is \(6b_0\), with \(b_0\) the denominator
+of the normalized rational, so \(b_0\leq4|A|^3+27B^2\).
+
+For \(E:y^2=x^3-2\), the map \(x^3/2\) admits a sharper
+estimate by using Theorem~\ref{thm:exception} directly on the
+target, with \(r=2\) and \(w=48\). Take \(\delta=\eta=1\) in
+the notation of Theorem~\ref{thm:elliptic}. The product for
+the three target marks, before primitive normalization, is
+\(2a^3 b^6v^2\) up to sign. Thus the joint logarithmic radical
+of a pair of images is at most
+\(L+e_1+e_2+\tfrac52H+\log 6\). The normalized image heights
+sum to at least \(3H-2\log 2\), since
+\(\gcd(a^3,2b^6)\) divides \(2\). Subtracting gives
+\[
+ \frac{47}{48}\sum_i h(\beta(P_i))-\log\calR_\beta
+ \ \geq\ \frac{7}{16}H-L-e_1-e_2-\log24
+ \ \geq\ H/16-\log24.
+\]
+The last comparison uses \(L/2+e_i\leq 3h_i/8\), from
+\(e_i\leq L\) and \(h_i\geq2(L+e_i)\).
+Every finite rational point has image off the marks, since
+\(x=0\) would give \(y^2=-2\) and \(x^3=2\) has no rational
+solution. Cubing is injective over \(\Q\), so interpolation
+bounds the points with \(h>8\log24\) by
+\(2T_6(10^{12}\cdot55^8+5)\).
+The low heights give at most \(2(2\cdot24^8+1)24^4<2^{62}\)
+further points. For \(t\geq2\), the difference
+\(T_5(t+1)-T_5(t)\) is at least \(2^t\), so
+\(T_6(t+1)\geq16 T_6(t)\). Both terms together are less than
+\[
+ T_6(10^{12}\cdot55^8+6).
+\]
+This bounds all points with \(\rad(b)=SJ\), \(J\leq S\), for
+any fixed \(S\), including every exact denominator-radical fiber.
+
+\subsection{Superelliptic point counts}
+
+The implication from \(abc\) to Mordell via ramification is due
+to Elkies \cite{Elkies}. We use the exceptional degree to obtain
+a numerical count for the following class of equations.
+
+\begin{theorem}\label{thm:superelliptic}
+Let \(C\) be the
+smooth projective normalization of \(y^m=f(x)\), where
+\(m\geq2\) and \(f\in\Z[x]\) is monic and squarefree of
+degree \(d\geq2\). Suppose \(C\) has genus at least two.
+Put \(A_f=\|f\|_1\) and take \(\beta\) for
+\(F(X,Y)=Y^{d+1} f(X/Y)\). Then
+\[
+ \# C(\Q)\leq m\bigl[D_{\beta,m}(1)+(2A_f+1)A_f+1\bigr].
+\]
+\end{theorem}
+
+\begin{proof}
+Let \(g_0=\gcd(m,d)\) and \(\ell=m/g_0\). At primes where
+\(x\) has negative valuation, the leading term yields
+\(m v_p(y)=d v_p(x)\). Hence \(x=a/b^\ell\), \(y=v/b^{d/g_0}\)
+with \(b>0\) and \(a,b\) coprime. For \(v\ne0\) we obtain
+\(F(a,b^\ell)=b^\ell v^m\), and with \(h=h([a:b^\ell])\) this
+gives
+\[
+ \log\rad|F(a,b^\ell)|
+ \leq \log b+\log|v|
+ \leq (1/\ell+d/m)h+(\log A_f)/m .
+\]
+The projection to the \(x\)-line has degree \(m\). The \(d\)
+simple roots contribute \(m-1\) each to the ramification sum.
+At infinity put \(t=1/x\). After absorbing the unit in
+\(f(x)=t^{-d}(1+O(t))\) into an \(m\)th power over
+\(\overline{\Q}[[t]]\), the local equation has \(g_0\) branches
+of index \(\ell\), contributing \(m-g_0\) in total.
+Riemann--Hurwitz therefore gives
+\(2g(C)-2=m(d-1)-d-g_0\). In Theorem~\ref{thm:belyi} use
+\(r=1,s=m\), and the binary degree \(d+1\). The residual height
+coefficient is
+\[
+ d-1-\frac1{16m}-\frac d m-\frac1\ell
+   =\frac{2g(C)-2-1/16}{m}\geq\frac{31}{16m}.
+\]
+Thus above \(\log A_f\) every finite \(x\)-coordinate is a zero
+of the exceptional equation. Any rational root of \(f\) is
+integral with absolute value at most \(A_f\), so all such
+points are in the low-height box. This box contains at most
+\((2A_f+1)A_f\) rational \(x\)-coordinates. Each fiber of the
+projection contains at most \(m\) points, including the fiber
+over infinity.
+\end{proof}
+
+\section*{Verification scope}
+
+The numerical bounds use the finite inputs of the pinned Vojta
+preprint specified in Section~\ref{sec:source}. The exceptional
+polynomials enter by existence and degree.
+The companion \texttt{check\_belyi\_transfer.cjs}
+checks the normalized height and radical estimates for \(6{,}854\)
+primitive pairs in the \(x^3/2\) example. It also enumerates the
+finite rational points with \(h(x)\leq8\log3\) on \(y^2=x^3-2\),
+giving \((3,\pm5)\) and \((129/100,\pm383/1000)\).
+The contact and table replays also supply finite arithmetic checks
+within their tested ranges.
+
+In Lean 4.34.1 with mathlib revision
+\href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{\texttt{d13f23b7}},
+we prove the \(T_6(407)\) bounds for exact radical multiplicity, partial
+support at proportion \(4/5\), and the extra-prime budget in
+Theorem~\ref{thm:main}. For each scaled four-pair failure at high
+height we construct the digit target and helpers, check the fixed
+Taylor obstruction, and obtain eventual residue vanishing.
+Pullback across the sixteen normalized charts, specialization, and
+the degree comparison give the rational exceptional equation.
+For general split markings we prove the exceptional degree bound
+\(T_6(V_0^2+5)\) in Theorem~\ref{thm:exception}. We construct the auxiliary
+polynomial and the digit data of the actual scaled failures, then obtain
+eventual residue vanishing. The formal proof multiplies the chart
+pullbacks before removing the scales and includes the finite low-height
+box in the total degree. Both terminal theorems use only the standard
+Lean axioms. We also check the Belyi pullback and the normalized curve
+counts from the marked-radical cuts, using regular differentials for the
+genus link.
+
+\clearpage
+\begin{thebibliography}{9}
+
+\bibitem{Elkies}
+N.~D. Elkies,
+\href{https://doi.org/10.1155/S1073792891000144}{\emph{ABC implies Mordell}},
+Int. Math. Res. Not.
+\textbf{1991}, no.~7, 99--109.
+
+\bibitem{Evertse}
+J.-H. Evertse, \emph{On equations in \(S\)-units and the Thue--Mahler
+equation}, Invent. Math. \textbf{75} (1984), no.~3, 561--584.
+\href{https://doi.org/10.1007/BF01388644}{DOI 10.1007/BF01388644}.
+
+\bibitem{Khadjavi}
+L.~S. Khadjavi, \emph{An effective version of Belyi's theorem},
+J. Number Theory \textbf{96} (2002), no.~1, 22--47.
+\href{https://doi.org/10.1006/jnth.2001.2748}{DOI 10.1006/jnth.2001.2748}.
+
+\bibitem{MurtyPasten}
+M.~R. Murty and H. Pasten, \emph{Counting squarefree values of
+polynomials with error term}, Int. J. Number Theory \textbf{10}
+(2014), no.~7, 1743--1760.
+\href{https://doi.org/10.1142/S1793042114500535}{DOI 10.1142/S1793042114500535}.
+
+\bibitem{OpenAIVojta}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+preprint, December 11, 2026 edition, released December 12, 2026,
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1}{revision \texttt{0a7d702ba}}.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{PDF}.
+\href{\vojsrc}{LaTeX source}.
+
+\bibitem{vonKaenelMatschke}
+R. von K\"anel and B. Matschke, \emph{Solving \(S\)-unit, Mordell, Thue,
+Thue--Mahler and generalized Ramanujan--Nagell equations via
+Shimura--Taniyama conjecture}, \href{https://arxiv.org/abs/1605.06079v1}
+{arXiv:1605.06079v1}, 2016.
+\href{https://bmatschke.github.io/solving-classical-diophantine-equations/}{Data release}.
+
+\end{thebibliography}
+
+\end{document}
