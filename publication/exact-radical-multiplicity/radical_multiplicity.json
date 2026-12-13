@@ -1,0 +1,242 @@
+{
+  "radical_le_10000000": {
+    "validated_rows": 432408,
+    "fibers": 160602,
+    "radical_30": 12,
+    "overall": {
+      "maximum": 378,
+      "radicals": [
+        9699690
+      ],
+      "largest_c_in_each_witness_fiber": {
+        "9699690": 1375325568
+      }
+    },
+    "maxima": {
+      "10": {
+        "maximum": 3,
+        "radicals": [
+          6
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "6": 9
+        }
+      },
+      "100": {
+        "maximum": 12,
+        "radicals": [
+          30
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "30": 128
+        }
+      },
+      "1000": {
+        "maximum": 34,
+        "radicals": [
+          210
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "210": 4375
+        }
+      },
+      "10000": {
+        "maximum": 74,
+        "radicals": [
+          2310
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "2310": 18225
+        }
+      },
+      "100000": {
+        "maximum": 139,
+        "radicals": [
+          30030
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "30030": 1771561
+        }
+      },
+      "1000000": {
+        "maximum": 245,
+        "radicals": [
+          510510
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "510510": 18528125
+        }
+      },
+      "10000000": {
+        "maximum": 378,
+        "radicals": [
+          9699690
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "9699690": 1375325568
+        }
+      }
+    }
+  },
+  "first_16_prime_support": {
+    "validated_rows": 1663449,
+    "fibers": 30204,
+    "radical_30": 12,
+    "overall": {
+      "maximum": 1723,
+      "radicals": [
+        32589158477190044730
+      ],
+      "largest_c_in_each_witness_fiber": {
+        "32589158477190044730": 3442726977981035832
+      }
+    },
+    "maxima": {
+      "1": {
+        "maximum": 1,
+        "radicals": [
+          2
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "2": 2
+        }
+      },
+      "2": {
+        "maximum": 3,
+        "radicals": [
+          6
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "6": 9
+        }
+      },
+      "3": {
+        "maximum": 12,
+        "radicals": [
+          30
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "30": 128
+        }
+      },
+      "4": {
+        "maximum": 34,
+        "radicals": [
+          210
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "210": 4375
+        }
+      },
+      "5": {
+        "maximum": 74,
+        "radicals": [
+          2310
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "2310": 18225
+        }
+      },
+      "6": {
+        "maximum": 139,
+        "radicals": [
+          30030
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "30030": 1771561
+        }
+      },
+      "7": {
+        "maximum": 245,
+        "radicals": [
+          510510
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "510510": 18528125
+        }
+      },
+      "8": {
+        "maximum": 378,
+        "radicals": [
+          9699690
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "9699690": 1375325568
+        }
+      },
+      "9": {
+        "maximum": 607,
+        "radicals": [
+          223092870
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "223092870": 6313843404
+        }
+      },
+      "10": {
+        "maximum": 823,
+        "radicals": [
+          6469693230
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "6469693230": 289478389760
+        }
+      },
+      "11": {
+        "maximum": 1010,
+        "radicals": [
+          200560490130
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "200560490130": 162618817224501
+        }
+      },
+      "12": {
+        "maximum": 1196,
+        "radicals": [
+          7420738134810
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "7420738134810": 18129541015625
+        }
+      },
+      "13": {
+        "maximum": 1374,
+        "radicals": [
+          304250263527210
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "304250263527210": 5010984431193312
+        }
+      },
+      "14": {
+        "maximum": 1563,
+        "radicals": [
+          13082761331670030
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "13082761331670030": 3790826933059584
+        }
+      },
+      "15": {
+        "maximum": 1655,
+        "radicals": [
+          614889782588491410
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "614889782588491410": 192340974384705125
+        }
+      },
+      "16": {
+        "maximum": 1723,
+        "radicals": [
+          32589158477190044730
+        ],
+        "largest_c_in_each_witness_fiber": {
+          "32589158477190044730": 3442726977981035832
+        }
+      }
+    }
+  },
+  "overlap_fibers_with_matching_counts": 3570
+}
