@@ -1,20 +1,28 @@
-# Proof and verification notes
+# Proof status and open problems
 
-**Komorebi P. · Illustrated working paper 0.9 · 14 December 2026**
+**Komorebi P. · Working paper 0.10 · 14 December 2026**
 
-[Paper](Toward_an_Absolute_Shtuka_Illustrated.pdf) · [Contents and replay commands](README.md) · [Source archive fingerprints](paper/sources.json)
+[Paper](Toward_an_Absolute_Shtuka_Illustrated.pdf) · [Contents and replay commands](README.md) · [Source archive fingerprints](paper/sources.json) · [Earlier edition](https://github.com/KomorebiP/The-Komorebi-Program/tree/340fba7202b028625eff8c2a1ff3e379a9b84dad/publication/absolute-shtuka)
 
 ## Mathematical scope
 
-- The main descent theorem concerns the specified groupoid of Witt divisors with graded lattices fixed. It does not assert that arbitrary local systems are canonically identified.
-- The normal coefficient in Supplement 154, Theorem 5.1, uses a normalized generator at the identity. The measured determinant is relative to the stated cyclic frames. Proposition 16.2 exhibits different integral lattices with equal determinant.
-- Supplement 155 uses the ordered interval action on finite covers and the existence, convergence, factorial estimate and compatible squares of the cyclic comparison. Section 18.2 lists these inputs. The finite replay below does not prove them.
-- In Supplement 155, Proposition 14.3 and §17.1 supply 24 square certificates. On the kernel, doubling gives agreement for every index whose odd part is at most 23. For the full group, Theorem 17.2 with odd cutoff 23 gives consecutive shear indices through 22. The last odd weight is 45 and weight 46 adds no shear. Theorem 16.1 treats powers of two for every solution.
-- The identity in equation (18.1) for all odd indices remains open. The changes of frame and integral lattice in an independent realization also remain to be identified. See the discussion on pages 230–231 and 261–262. We do not infer an absolute shtuka or a uniform radical estimate from these finite comparisons.
+The following references are to Supplement 155 unless otherwise specified. These are written arguments in a working paper. They have not been independently refereed.
+
+| Result | Exact scope |
+|---|---|
+| Descent on the specified groupoid | The main text fixes the graded lattices. The theorem requires a common integral pair of adjacent residues. |
+| Normalization | Supplement 154 uses a normalized generator at the identity. Proposition 16.2 exhibits distinct integral lattices of equal determinant. |
+| Theorem 18.1 and Corollary 18.7 | Pairing opposite progressions before division by two gives the square-class identity for every positive odd index. Doubling and the lift of five give one choice of solutions for the full dyadic group modulo four in every finite length at the first tangent. |
+| Theorem 19.1 and Corollaries 19.2–19.3 | For odd m the reduced polynomial has degree 2m+3. The signs on the cyclotomic kernel realize every pattern on finite subsets of distinct odd indices. Plain diagonal restoration leaves poles at powers of two greater than one. |
+| Proposition 20.2 and Theorem 20.4 | With the conventions in §20, kernel equality suffices for the specified adjustment of constants at odd primes. The integral period comparison at two is proved at precision four. |
+| Theorem 21.2 and Proposition 21.3 | The path characters determine reduced equations and a regular first-tangent model over (ℤ/4)[[u]] up to the indicated isomorphism. Existence and the degree bound use §§18–19. Decoding itself takes only the finite path product and orientation. |
+| Theorem 22.1 | At an odd prime every continuous shear satisfying the crossed homomorphism law is allowed by the abstract ordered-inertia hypotheses on the alternating quotient. This concerns the axioms. The specified geometric interval gives additional data. |
+
+The application uses the ordered interval action on finite covers, the oriented cyclotomic system, the tangent and reversal conventions, and the cyclic endpoint and regular lattice results in the main text. The finite computation does not verify these geometric and analytic inputs. We make no claim of independent absolute recognition or a proof of the radical inequality.
 
 ## Finite calculations
 
-We replay the following suites against the stored JSON outputs. The numbers count grouped checks as defined by each script.
+The first six suites retain their original counts of grouped checks.
 
 | Material | Source | Stored output | Count |
 |---|---|---|---:|
@@ -26,11 +34,15 @@ We replay the following suites against the stored JSON outputs. The numbers coun
 | Supplement 155 | [Ordered paths](checks/155/checks.py) | [JSON](checks/155/finite.json) | 2,974 |
 | **Total** | | | **56,350** |
 
-The [Lean directory](lean/README.md) contains six files with selected statements and the corresponding saved axiom reports. The written proofs extend beyond those files. The 155 reported declarations are a count of formal statements, not a measure of the percentage of the paper verified.
+The new tests are reported separately because their units differ.
 
-## Revision priorities
+- [Uniform formula](checks/156/uniform.py) and [receipt](checks/156/uniform.json) compare the principal parts at two periods for 32 odd indices through 63. They match twelve earlier odd rows and repeat the shell and square-root tests at 25, 27, 29 and 31. The 62 individual factor controls range over periods 8 through 128. At period 8 dropping the second term changes the reduced constant for index one.
+- [Path recovery](checks/156/decode.py) and [receipt](checks/156/decode.json) compute all 31 reduced polynomials through index 31 at level 128 before loading the cyclic answers. Each root is checked by multiplication in the other polynomial basis. See the [finite test specification](checks/156/contract.json).
+- The [seven Lean files](lean/README.md) contain 185 selected declarations. These include 30 in [Uniform.lean](lean/Uniform.lean). The reports cover the indicated formal statements. The analytic and geometric arguments and the overall descent proof extend beyond this formalization.
 
-1. Extend the odd-index argument and seek a uniform proof of (18.1), including the first uncovered case at 25.
-2. Identify the integral comparison and the normalized real structure from an independent arithmetic construction.
-3. Add Lean support for the remaining arguments. Keep the formal hypotheses and imported results explicit.
-4. Complete mathematical review and final editing. Use the revision history and [file hashes](SHA256SUMS) to identify the version under review.
+## Remaining obligations
+
+1. Compare the actual path character on the cyclotomic kernel with the cyclic shear at odd primes and at higher dyadic precision. Section 22 explains why the inertia-class calculation cannot choose this character.
+2. Construct the identification on the moving charts with the actual mixed arrows and the witness action over arbitrary nonreduced tests. The first-tangent ring alone does not encode these arrows.
+3. Recover the primitive normal lattice, real normalization and measured degree from that independent identification. The prescribed real interval and the determinant calculation do not by themselves select the integral frame.
+4. Extend the formal coverage, audit the summation and path inputs independently, and review the manuscript. Preserve [the hashes](SHA256SUMS) and revision when reporting results.

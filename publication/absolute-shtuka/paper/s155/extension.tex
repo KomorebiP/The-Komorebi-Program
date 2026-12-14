@@ -12,6 +12,9 @@ For $j=2^e b$ with $b$ odd, the image of $z^j$ starts in degree
 with leading coefficient one. Indeed $\bar\Psi_5=z(1+z^2+z^4)$ and the coefficient of $z^2$ in $(1+z^2+z^4)^b$ is one. The indices $\lambda(j)$ are distinct and cover exactly the positive integers other than powers of two. The entire image has zero coefficients at powers of two by Lemma~\ref{s155:lem:forward}. If a series in the source is nonzero, the least $\lambda(j)$ of its supported indices survives. Conversely solve for the input coefficient indexed by $j$ at step $\lambda(j)$, cancelling the current discrepancy there. Each step changes only the current coefficient and possibly those of higher degree. This converges coefficientwise and proves the assertion.
 \end{proof}
 
+\paperfigure{11}{doubling}{The first exponent affected by adding a monomial of degree $j$. Each row fixes the power of two dividing $j$. The initial diamonds have no incoming arrow.}
+
+
 \begin{theorem}[Propagation with two spare indices]\label{s155:th:propagate}
 Suppose the kernel criterion of Theorem~\ref{s155:th:criterion} holds at every odd index $m\le M$, where $M\ge3$ is odd. There is a single choice of the Frobenius solutions for which the full comparison modulo four holds through index $M-1$, hence through word length $2M$. If the criterion holds at every positive odd index, there is a unique choice giving the full comparison in every length.
 \end{theorem}
@@ -29,6 +32,7 @@ Moreover $J_{2m}=J_m$ in every degree, by the same doubling assertions at $-1$. 
 We apply the same computation as in Proposition~\ref{s155:prop:31} with $n=128$, $\eta=\zeta_{256}$, for indices $16$ through $24$. The two tables use the same order of rows.
 \input{s155/extra}
 
+\Needspace{6\baselineskip}
 \begin{corollary}[Finite range for the full comparison]\label{s155:cor:range}
 On the kernel the two shear coefficients agree modulo four at every index whose odd part is at most $23$. For the full dyadic decomposition group, a common choice of solutions gives the first-tangent comparison modulo four through word length $46$.
 \end{corollary}
@@ -40,6 +44,9 @@ Use \eqref{s155:eq:general} and the two recurrences of \S\ref{s155:sec:cert} for
 with the listed even $d_m$. The same Newton correction now applies at $v(2)=128$. This checks the criterion through $24$ together with Proposition~\ref{s155:prop:31}. The two doubling identities on $H$ extend the result to all indices with the indicated odd part. Taking $M=23$ in Theorem~\ref{s155:th:propagate} proves the second conclusion. The last shear included is $z^{22}$, of weight $45$. Weight $46$ adds no further shear.
 \end{proof}
 
+\paperfigure{12}{certificates}{The finite calculation through length $46$. Each mark gives a nonzero bit of a root polynomial. The proof in \S\ref{s155:sec:status} works independently of this table.}
+
+
 \begin{example}[The first change of solution]
-For a lift of five the coefficient at $z^3$ can be toggled by adding $z$ to $A$ since $\bar\Psi_5+z=z^3+z^5$. The same change cannot toggle $z^4$. More generally a prescription at $z^{12}$ is first corrected using $z^4$. The order is determined by $\lambda$, and need not be the ordinary order of the input exponents. At finite length the part of the solution detected by this procedure is unique for the specified lift. Higher undetected terms remain free.
+For a lift of five the coefficient at $z^3$ can be toggled by adding $z$ to $A$ since $\bar\Psi_5+z=z^3+z^5$. The same change cannot toggle $z^4$. More generally a prescription at $z^{12}$ is first corrected using $z^4$. Only the detected coefficients are fixed at finite length.
 \end{example}

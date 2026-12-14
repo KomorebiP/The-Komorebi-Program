@@ -1,4 +1,4 @@
-"""Komorebi P. Twelve illustrated readings of Toward an Absolute Shtuka.
+"""Komorebi P. Integrated figures for Toward an Absolute Shtuka.
 All marks, paths, labels, equations and construction lines are drawn as vectors.
 """
 import os, sys, json, hashlib, math, re, io, itertools, collections
@@ -14,9 +14,6 @@ from matplotlib.mathtext import MathTextParser
 from matplotlib.font_manager import FontProperties
 
 ROOT=Path(__file__).resolve().parent
-BASE=ROOT.parent/'paper'/'build'/'Collected.pdf'
-OUT=ROOT/'build'
-OUT.mkdir(exist_ok=True)
 TITLE='Toward an Absolute Shtuka'
 AUTHOR='Komorebi P.'
 W,H=612,792
@@ -31,23 +28,6 @@ ink='#142F39';teal='#00695F';copper='#A34525';light='#E5F3F0';clay='#F9EBE0'
 sea='#45978D'; blue='#335C85'; slate='#506670'; linen='#F5F4EF'; gold='#D9A16B'
 muted='#81989B';white='#FFFFFF'; grey='#F0F4F4';grid='#C4D5D4';fig='#F9FBFA'
 nav='#0E464A'
-COVER='A visual guide'
-pages=[
- ('Three marks, one height','Arithmetic contact','Example 1.2',8),
- ('Why the order of the letters matters','Alternating flags','Section 2',10),
- ('A loop with a nonzero return','Divided transport','Section 2.1',11),
- ('Where the factorial comes from','Integral descent','Theorem 6.8',32),
- ('Ten pairs make a polynomial','Gaussian coefficients','Supplement 153, Proposition 2.1',193),
- ('Changing the marked chart','Mixed transport','Supplement 154, Theorem 6.2',213),
- ('Two orientations, one real length','The normal line','Supplement 154, Theorem 5.1',211),
- ('Equal determinants, different lattices','Integral comparison','Supplement 154, Proposition 16.2',230),
- ('Which factors have a partner?','Reduction modulo two','Supplement 155, Theorem 5.1',238),
- ('Two zeros reverse the sign','The dihedral cover','Supplement 155, Lemma 13.1',250),
- ('Which coefficients are fixed?','Frobenius solutions','Supplement 155, Lemma 17.1',260),
- ('What the certificates establish','Comparison modulo four','Supplement 155, Corollary 17.3',261)]
-# Source pages and optional extra return points are indexed in the original volume.
-boundaries={1:0,4:0,5:0,6:0,7:0,35:2,123:4,196:5,211:7,212:6,226:8,236:7,239:9,248:10,251:10,126:4,258:11,255:12,262:12}
-boundaries.update({p[3]:i for i,p in enumerate(pages,1)})
 evidence=json.loads((ROOT.parent/'checks/155/finite.json').read_text('utf8'))
 cert=evidence['level128']+evidence['level256']
 MANIFEST=[]
@@ -131,81 +111,7 @@ def sub(y,s,detail=''):
     txt(L,y,s,8.6,'heavy',teal,'l',1.15) if s.startswith('THE SEVEN') else cap(L,y,s)
     if detail:txt(R,y,detail,9.5,'sb',slate,'r')
     rule(y+9)
-def begin(n,lead):
-    global page
-    page=n
-    title,theme,src,p=pages[n-1]
-    MANIFEST.append(dict(number=n,title=title,subject=theme,intro=lead,source=src,folio=p))
-    cap(L,38,'Komorebi P.',ink)
-    cap(306,38,'Toward an absolute shtuka',slate,'m',8.1)
-    cap(R,38,'Visual guide',teal,'r')
-    rule(51,c=ink,lw=.8)
-    txt(L,96,f'{n:02}',30,'body',copper)
-    line(97,69,97,98,grid,1)
-    cap(111,77,theme)
-    sz=21.3
-    while fm.stringWidth(title,'body',sz)>451:sz-=.25
-    txt(110,102,title,sz,'body')
-    prose(L,129,lead,sz=11.65,leading=16.6,lines=3)
-def finish(heading,text):
-    MANIFEST[-1].update(result=heading,discussion=text)
-    rect(L,612,R-L,1.2,teal)
-    txt(L,637,heading,15.1,'bold',ink,limit=512)
-    prose(L,660,text,sz=11.6,leading=16.8,lines=4)
-    footer(page)
-    cv.showPage()
-def footer(i):
-    rule(735)
-    if i:
-        _,_,ref,p=pages[i-1]
-        txt(L,756,ref+'   /   p. '+str(p),9.6,'sb',teal,limit=296)
-    else:txt(L,756,AUTHOR,10.6,'bold',teal)
-    if i:
-        cap(393,756,'Index',teal,'m',8.1,.9)
-        if i>1:arrow(455,752,433,752,teal,1.15,6.2)
-        if i<12:arrow(478,752,500,752,teal,1.15,6.2)
-    txt(R,756,str(offset+i+1),11,'body',slate,'r')
-def index():
-    global page
-    page=0
-    rect(0,0,W,313,ink)
-    cap(L,44,'Komorebi P.    /    Realization calculus','#BFDDD7',size=8.7)
-    rule(60,c='#44646A')
-    txt(46,113,'Toward an',32,'body',white)
-    txt(46,153,'Absolute Shtuka',32,'body',white)
-    txt(48,187,'A visual guide in twelve plates',15.3,'ital','#EDBD91')
-    prose(L,241,'We follow one comparison from the three marked points of a line to a question about squares in a cyclotomic tower.',260,11.5,17,'body','#EBF5F3',3)
-    cx=449;cy=178
-    for r in (100,106):dot(cx,cy,r,None,'#44676A',.6)
-    for j in range(128):
-        a=2*pi*j/128;b=5*a
-        u=polar(cx,cy,100,a);v=polar(cx,cy,100,b)
-        line(*u,*v,'#68BAAD' if j%2 else '#398582',.58)
-    for j in range(128):
-        t=2*pi*j/128
-        dot(*polar(cx,cy,100,t),1.1,white if j%4 else '#FAC58D')
-        if j%4==0:line(*polar(cx,cy,103,t),*polar(cx,cy,108,t),'#F3BE92',1)
-    for i in [1,5,25,125]:
-        line(*polar(cx,cy,100,2*pi*i/128),*polar(cx,cy,100,2*pi*i*5/128),'#FACE9F',1.4)
-        dot(*polar(cx,cy,100,2*pi*i/128),2.5,'#FFDFBD')
-    txt(cx,300,'Each chord joins j to 5j modulo 128.',9.5,'ui','#D8EAE8','m')
-    cap(L,347,'Plate index')
-    txt(R,347,'Select a title to open the plate.',10,'ui',slate,'r')
-    rule(358)
-    for j,(title,subject,ref,p) in enumerate(pages):
-        row=j%6;x=L+(j//6)*268;y=386+row*49
-        txt(x,y,f'{j+1:02}',11.2,'bold',copper)
-        sz=11.5
-        while fm.stringWidth(title,'body',sz)>220:sz-=.15
-        txt(x+23,y,title,sz,'body',ink)
-        txt(x+23,y+16,subject,9.4,'ui',slate)
-        line(x,y+25,x+248,y+25,grid,.55)
-    text='The source at the foot of each plate links back to the corresponding proof. Select Index to return here.' if offset else 'The references on each plate give page numbers in the collected monograph. Select Index to return here.'
-    prose(L,688,text,511,10.6,15.8,'ui',slate,2)
-    footer(0);cv.showPage()
-
 def p1():
-    begin(1,'We take x = 1/73. Its complement is 72/73, so the numerator at the second mark is 72 = 2³ · 3². The reciprocal at the third mark is 73. Each block below has width proportional to the logarithm of its prime.')
     sub(185,'The three local equations','a + b = c')
     for i,(z,q,a) in enumerate([('0','x','D_0=0'),('1','1-x','D_1=\\log 72'),(r'\infty','1/x',r'D_\infty=\log 73')]):
         x=134+i*172
@@ -232,10 +138,8 @@ def p1():
             x+=b
     sub(524,'One contribution per prime','R = log (2 × 3 × 73) = log 438')
     eq(306,568,r'(D_0+D_1+D_\infty)-R=2\log 2+\log 3=\log 12',17)
-    finish('Why the third mark matters','The height is log 73, exactly the contact at the third mark. Counting each prime once removes a factor of 12 from the full product. This calculation identifies the loss for one point. A uniform bound for the height in terms of the radical is the separate ABC problem.')
 
 def p2():
-    begin(2,'We read XYXYX from left to right. On column vectors each matrix unit sends a basis vector to the preceding one. The arrows therefore point left. Five arrows require six grades.')
     sub(184,'A six-dimensional flag','Arrows lower the weight')
     for i in range(6):
         x=83+89*i
@@ -260,10 +164,8 @@ def p2():
             eq(x+(k%3-1)*42,466+(k//3)*33,a,17,c if k==2 else ink)
     line(306,417,306,560)
     eq(306,586,r'AB-BA=uv\,e_{02}',17)
-    finish('The first place where order is visible','The two products agree on each adjacent pair of grades. In AB the rightmost factor first moves the third vector toward the second, and A carries that contribution to the first. Reversing the factors removes the two-step contribution.')
 
 def p3():
-    begin(3,'Let a = z². One step multiplies z by q. After two steps the change in a, relative to its starting value, is q⁴ − 1. We divide by 1 + q while q is still a variable.')
     sub(183,'A two-step return','q = −1')
     x=184;y=327;r=91
     for i,c in enumerate([teal,copper]):
@@ -290,10 +192,8 @@ def p3():
     eq(511,531,'-4',22,copper)
     for x,s in [(131,'Formal quotient'),(329,'Polynomial'),(511,'Value at −1')]:
         txt(x,577,s,10.8,'sb',slate,'m')
-    finish('The endpoints agree, yet the divided change survives','Substitution before cancellation gives 0/0. In the polynomial ring the quotient has a unique value at −1. On two adjacent grades the matrix unit squares to zero, so the entries from the two steps add. Their sum is still visible modulo eight.')
 
 def p4():
-    begin(4,'A term of weight gap j and deformation order r belongs to layer k = j + r. Moving along a diagonal preserves k. In the inductive comparison, a single multiplier clears the entire layer.')
     sub(183,'THE SEVEN LAYERS FOR d = 5 AND L = 3','Each cell gives k')
     txt(340,224,'WEIGHT GAP   j',8.6,'heavy',slate,'m',1.15)
     for j in range(5):eq(165+87*j,250,str(j+1),14,slate)
@@ -314,10 +214,8 @@ def p4():
     for x,desc,a,c in [(177,'Equality at order three',r'C(5,3)=7!=5040',teal),(435,'Strict at order four',r'C(1,4)=12<4!',copper)]:
         txt(x,549,desc,10.8,'sb',c,'m')
         eq(x,578,a,18)
-    finish('What the factorial controls','With the graded map fixed and the adjacent residues matched, the successive layers give the factorial upper bound for the common denominator. Equality needs a lower bound. The example in weights zero and one shows why that distinction matters.')
 
 def p5():
-    begin(5,'The five weights of the representation for n = 3 are −2, −1, 0, 1 and 2. In the second exterior power we choose two distinct weights. Their sum gives the exponent of q, and the number of pairs gives its coefficient.')
     sub(183,'The ten basis vectors','Each rectangle contains one pair')
     pairs=list(itertools.combinations(range(-2,3),2))
     for j in range(-3,4):
@@ -335,10 +233,8 @@ def p5():
     sub(458,'Read the trace from left to right','Symmetry pairs opposite exponents')
     eq(306,513,r'-a_3(q)=q^{-3}+q^{-2}+2q^{-1}+2+2q+q^2+q^3',18)
     eq(306,567,r'-a_3(1)=1+1+2+2+2+1+1=10',17,teal)
-    finish('A Laurent polynomial from an integral basis','Each pair contributes one monomial. Negating both weights and reordering them gives the symmetry under inversion of q. The minus sign in the formula comes from the factor (−1)³ in the definition of the signed trace.')
 
 def p6():
-    begin(6,'On the punctured chart, a choice from y consists of a root x and a Witt witness z. The equation below records both. We compare two choices by going back along the second arrow and forward along the first.')
     eq(306,194,r'[x]^p+[y]^p-1=d\,z',21)
     rule(220)
     def node(x,y,s,c):
@@ -361,10 +257,8 @@ def p6():
     line(305,264,305,478)
     sub(505,'Project in the last variable','π extracts the coefficient of 1')
     eq(306,560,r'C_*=(1\otimes\pi)J_{12},\qquad C=C_*(\pi C_*)^{-1},\qquad \pi C=I',17)
-    finish('Where the normalization enters','We start with the given first-chart matrices J. Applying the linear retraction to the triple identity gives a compatible family. The final right factor fixes the projected value to be the identity. This determines the first mixed value before regularization of the y frame.')
 
 def p7():
-    begin(7,'Write Q = exp(v). Inversion sends v to −v. The trace z = Q + 1/Q − 2 forgets the sign of v. We measure length in the inversion-invariant frame, with the primitive generator normalized at the identity.')
     sub(183,'The positive trace ray','z = 2 cosh(v) − 2')
     X=lambda t:306+t*130
     Y=lambda z:441-57*z
@@ -391,10 +285,8 @@ def p7():
     eq(306,465,'0',13,slate)
     sub(501,'One lattice coefficient for both orientations','Continuous value at zero equal to 1')
     eq(306,560,r'\sqrt{A(z)}=\frac{2\,\mathrm{arsinh}(\sqrt{z}/2)}{\sqrt{z}},\qquad \sqrt{A(9/4)}=\frac{2\log 4}{3}',19)
-    finish('The frame matters for the metric','Returning to the cyclic frame gives the coefficient H(Q) = log(Q)/(Q − 1). The norm of that frame vector is its reciprocal. The measured determinant in these frames follows by taking tensor powers. The integral lattice still has to be identified in an independent realization.')
 
 def p8():
-    begin(8,'A shear can preserve every volume and still move a lattice. In the planar model we keep the horizontal vector fixed and shift each row to the left by one eighth of a unit. The two sets of points agree again at row eight.')
     sub(183,'An ordinary planar model','Unit spacing in both directions')
     x0=80;bottom=468;step=30
     for y in range(9):
@@ -425,10 +317,8 @@ def p8():
     sub(505,'The formal comparison in length two','Both lattices contain the first two basis vectors')
     eq(306,546,r'e_2\quad\longmapsto\quad e_2-\frac{u^2}{24}\,e_0',19)
     eq(306,585,r'B=\mathbb{Z}_p[[u]],\qquad \det\Lambda^\prime=\det\Lambda',16)
-    finish('The two quotient modules detect the difference','For either formal lattice, the quotient by the intersection is B/8B at two and B/3B at three. The factor u² is regular modulo these powers. The planar picture models divisibility at two only. The formal quotient still contains the variable u.')
 
 def p9():
-    begin(9,'We compare the products at N = 16 in characteristic two. A vertical chord joins the two indices exchanged by reflection. The first product uses every residue modulo 16. The second uses only odd residues modulo 32.')
     sub(183,'Reflection across the horizontal axis','Fixed indices are marked by diamonds')
     for i,cx in enumerate([177,435]):
         y=348;r=94;mod=16*(1+i)
@@ -447,10 +337,8 @@ def p9():
         txt(cx,524,['Seven pairs and two fixed indices','Eight pairs and no fixed indices'][i],10.8,'sb',slate,'m')
     rule(543)
     eq(306,577,r'd^2+d=\frac{1}{z}+\frac{1}{\overline{\Psi}_h(z)},\qquad \overline{d}_h=d,\qquad\overline{d}_F=0',17.5)
-    finish('What remains after passage to the limit','In the winding product the unpaired terms supply the correction in the equation for d, whose constant term is zero. For the prime product, pairing and the coefficient estimates force the reduced shear to vanish. Frobenius still acts on the coefficients.')
 
 def p10():
-    begin(10,'Set η = exp(iπ/16). We follow the extended arc from 1 to η⁵. The square root of the polynomial below picks up a half-turn in total from the two positive bypasses. This changes its sign relative to the transformed ratio.')
     eq(306,199,r'p(v)=(v^4+1)(v^4+i)(v^8+i)',19)
     sub(237,'Continued argument of the square-root ratio','Units of π')
     X=lambda j:90+j*87
@@ -482,10 +370,8 @@ def p10():
     txt(122,589,'Continuation along the arc',10.5,'sb',teal)
     line(316,585,344,585,blue,1.55,[4,3])
     txt(354,589,'Linear drift to the transformed value',10.5,'sb',blue)
-    finish('A difference of π determines the sheet','Between zeros the square-root argument grows as 4θ. Each positive bypass adds π/2. The endpoint arguments are 9π/4 and 5π/4, so the ratio has sign −1. In the slope-five calculation this sign cancels the initial difference of two modulo four.')
 
 def p11():
-    begin(11,'Over the field of two elements we change a solution by adding a series B with zero constant term. For a monomial of index j, the first degree affected by the resulting difference is λ(j). We group the indices by their power of two.')
     eq(306,197,r'B(z)\longmapsto B(z)+B(z+z^3+z^5)',19)
     sub(232,'The first affected degree','j = 2ᵉ b  with b odd')
     for i in range(4):
@@ -504,10 +390,8 @@ def p11():
     arrow(267,532,297,532,teal,1.35,6.5)
     txt(308,536,'Leading degree after cancellation',10.6,'sb',teal)
     eq(306,577,r'\lambda(2^e b)=2^e(b+2)',20)
-    finish('Why the powers of two require a separate proof','Every positive index other than a power of two occurs once as a leading degree. Lemma 15.2 excludes contributions at those indices even from higher terms. Theorem 16.1 proves agreement there for every solution, so the remaining coefficients can be adjusted successively.')
 
 def p12():
-    begin(12,'Each row gives an approximate square root in powers of π = η − 1. A bar at exponent k marks a coefficient of one. The right column gives the valuation before we remove the even power of π and test the remaining unit.')
     sub(180,'The twenty-four witnesses','Exponents of π in the root polynomial')
     x0=102;dx=3.14;sy=11.6
     eq(62,211,'m',13,slate)
@@ -533,89 +417,70 @@ def p12():
         eq(x,568,s,16)
         txt(x,594,t,10,'sb',slate,'m')
     for x in (215,397):arrow(x-14,571,x+14,571,copper,1.45,7)
-    finish('The next odd index is 25','Doubling extends the kernel result to every index with odd part at most 23. For the full group we obtain the first-tangent comparison modulo four through word length 46. A uniform proof of the square-class identity (18.1) remains open. Independent recognition of an absolute shtuka is a further open problem.')
 
-def draw(n):
-    global cv,offset
-    offset=n
-    MANIFEST.clear()
-    cv=pdf()
-    index()
-    for plate in [p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12]:plate()
-    return cv.getpdfdata()
+# The proof uses the same additive bit for both paths.
+def p13():
+    sub(184,'The eight odd exponents','m = 3, N = 16')
+    # j=0..7, e_j=[z]B_{-j}, e=00100010.
+    for j in range(8):
+        x=92+61*j
+        txt(x,227,str(2*j+1),13.5,'sb',ink,'m')
+        dot(x,266,18,teal if j in [2,6] else grey)
+        txt(x,271,'1' if j in [2,6] else '0',14.5,'heavy',white if j in [2,6] else slate,'m')
+    for j in range(4):
+        x=92+61*j;right=92+61*(7-j)
+        y=420-j*38
+        c=teal if j in (1,2) else muted
+        mid=(x+right)/2
+        a=(right-x)/2
+        poly([(mid-a*cos(pi*k/120),287+(y-287)*sin(pi*k/120)) for k in range(121)],None,c,1.45,False)
+        dot(mid,y,11,c,white,1)
+        txt(mid,y+3.8,'1' if j in [1,2] else '0',11,'heavy',white,'m')
+    sub(464,'One bit per opposite pair','The sum is taken modulo two')
+    for j in range(4):
+        x=111+130*j
+        c=teal if j in [1,2] else slate
+        eq(x,511,f'({2*j+1},{15-2*j})',17,c)
+        eq(x,549,['0+0=0','0+1=1','1+0=1','0+0=0'][j],16,c)
+    eq(306,590,r'(1-\rho^3)(1-\rho^5)\ \sim\ 1+4(\pi^{-3}+\pi^{-9})',17)
 
-def target(d,page,area,dest):
-    d[page].insert_link(dict(kind=fitz.LINK_GOTO,**{'from':fitz.Rect(area)},page=dest,to=fitz.Point(0,0),zoom=0))
-def outline(d,n):
-    if not n:
-        d.set_toc([[1,'A visual guide',1]]+[[2,f'{i:02}   {p[0]}',i+1] for i,p in enumerate(pages,1)])
-        return
-    # Append without rebuilding the 391 existing (including named) destinations.
-    def ref(z):return f'{z} 0 R'
-    def get(z,k):return int(d.xref_get_key(z,k)[1].split()[0])
-    root=get(d.pdf_catalog(),'Outlines')
-    last=get(root,'Last')
-    nodes=[d.get_new_xref() for _ in range(13)]
-    for i,node in enumerate(nodes):
-        title='A visual guide in twelve plates' if not i else f'{i:02}   {pages[i-1][0]}'
-        parts=[f'/Title {fitz.get_pdf_str(title)}',f'/Parent {ref(root if i==0 else nodes[0])}',f'/Dest [{ref(d.page_xref(n+i))} /Fit]']
-        if not i:
-            parts.extend([f'/Prev {ref(last)}',f'/First {ref(nodes[1])}',f'/Last {ref(nodes[-1])}','/Count -12'])
-        else:
-            if i>1:parts.append(f'/Prev {ref(nodes[i-1])}')
-            if i<12:parts.append(f'/Next {ref(nodes[i+1])}')
-        d.update_object(node,'<<'+' '.join(parts)+'>>')
-    d.xref_set_key(last,'Next',ref(nodes[0]))
-    d.xref_set_key(root,'Last',ref(nodes[0]))
-    d.xref_set_key(root,'Count',str(get(root,'Count')+1))
+def p14():
+    sub(185,'Order after diagonal restoration','Indices 1 to 16')
+    X=lambda i:74+(i-1)*31.3
+    Y=lambda t:377-11.2*t
+    for n in (-15,-10,-5,0,5,10,15):
+        y=Y(n)
+        rule(y,70,558,ink if n==0 else grid,.8 if n==0 else .45)
+        eq(55,y,str(n),10.5,slate)
+    for j in range(1,17):
+        k=j&-j;m=j//k
+        v=k*(m-2)+1
+        x=X(j)
+        c=teal if v>=0 else copper
+        if v:rect(x-7,min(Y(0),Y(v)),14,abs(Y(0)-Y(v)),c)
+        else:dot(x,Y(0),3,c)
+        eq(x,Y(v)+(-11 if v>=0 else 12),str(v),11.6,c)
+        eq(x,581,str(j),12.5,c if v<0 else ink)
+    cap(306,601,'Shear index',slate,'m')
 
-def backrefs(d,n):
-    global cv
-    cv=pdf()
-    for p,i in boundaries.items():
-        cap(81,754,'Visual guide',teal,'l',8,.85)
-        if i:
-            txt(169,754,f'{i:02}',9,'bold',copper)
-            txt(194,754,pages[i-1][0],9.4,'body',slate)
-        else:
-            txt(169,754,'Index to the twelve illustrated plates',9.4,'body',slate)
-        arrow(472,751,494,751,teal,1,6)
-        txt(528,754,str(n+i+1),9.6,'sb',teal,'r')
-        cv.showPage()
-    with fitz.open(stream=cv.getpdfdata(),filetype='pdf') as tabs:
-        for j,(p,i) in enumerate(boundaries.items()):
-            d[p-1].show_pdf_page(fitz.Rect(78,739,533,763),tabs,j,clip=fitz.Rect(78,739,533,763))
-            target(d,p-1,[78,739,533,763],n+i)
-
-def guide(n):
-    raw=fitz.open(stream=draw(n),filetype='pdf')
-    assert len(raw)==13
-    if n:
-        d=fitz.open(BASE)
-        assert len(d)==n
-        d.insert_pdf(raw)
-        backrefs(d,n)
-    else:d=raw
-    for j in range(12):
-        x=L+268*(j//6);y=386+49*(j%6)
-        target(d,n,[x,y-18,x+248,y+20],n+1+j)
-        k=n+1+j
-        if n:target(d,k,[46,740,345,768],pages[j][3]-1)
-        target(d,k,[365,739,417,767],n)
-        if j:target(d,k,[426,739,463,767],k-1)
-        if j<11:target(d,k,[470,739,511,767],k+1)
-    outline(d,n)
-    meta=d.metadata
-    meta.update(title=TITLE+(' — Illustrated edition' if n else ' — A visual guide'),author=AUTHOR,subject='Realization calculus, integral comparison and ordered paths')
-    d.set_metadata(meta)
-    output=OUT/('Toward_an_Absolute_Shtuka_Illustrated.pdf' if n else 'Komorebi_Visual_Guide.pdf')
-    d.save(output,deflate=True,no_new_id=True,garbage=0)
-    d.close()
-    return output
-
-if __name__=='__main__':
-    a=guide(0)
-    b=guide(262)
+def export():
+    global cv,page,begin,finish
+    def start(n,lead):
+        global page
+        page=n
+    begin=start
+    finish=lambda *args:None
+    out=ROOT.parent/'paper'/'figures'
+    out.mkdir(exist_ok=True)
+    for n,plate in enumerate([p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14],1):
+        page=n
+        cv=pdf()
+        plate()
+        with fitz.open(stream=cv.getpdfdata(),filetype='pdf') as d:
+            pg=d[0]
+            pg.set_cropbox(fitz.Rect(35,166,577,611))
+            pg.set_mediabox(fitz.Rect(35,181,577,626))
+            d.set_metadata({'author':AUTHOR,'title':'Figure '+str(n)})
+            d.save(out/f'plate-{n:02}.pdf',no_new_id=True,deflate=True)
     assert not flags,flags
-    (OUT/'plates.json').write_text(json.dumps(MANIFEST,ensure_ascii=False,indent=2),encoding='utf8')
-    print(a,b)
+if __name__=='__main__': export()

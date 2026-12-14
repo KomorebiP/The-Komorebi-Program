@@ -12,7 +12,7 @@ def compile_book():
     stage.mkdir(exist_ok=True,parents=True)
     for f in (MAIN+'.tex','publication.tex'):
         shutil.copyfile(ROOT/f,stage/f)
-    for d in ['chapters','s153','s154','s155']:
+    for d in ['chapters','s153','s154','s155','figures']:
         shutil.copytree(ROOT/d,stage/d,dirs_exist_ok=True)
     env=dict(os.environ,SOURCE_DATE_EPOCH='1797206400')
     cmd=[tool,'-C','-k','--keep-logs','--reruns','3','-o','..',MAIN+'.tex']

@@ -3,11 +3,11 @@
 \usepackage{amsmath,amssymb,booktabs}
 \usepackage[hmargin=1.13in,vmargin=1.02in]{geometry}
 \usepackage[dvipsnames]{xcolor}
-\usepackage{array,tabularx,enumitem,needspace,tikz}
+\usepackage{array,tabularx,enumitem,needspace,tikz,graphicx}
 \usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
 \usepackage{bookmark}
 \hypersetup{pdftitle={Toward an Absolute Shtuka \textemdash\space Witt Divisors and Integral Descent on the Three-Pointed Line},
-  pdfauthor={Komorebi P.},pdfsubject={Realization Calculus. Collected edition 0.9, including Supplements 153 to 155},
+  pdfauthor={Komorebi P.},pdfsubject={Realization Calculus. Collected edition 0.10, including Supplements 153 to 155},
   bookmarksdepth=2,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1,pdfdisplaydoctitle=true}
 \allowdisplaybreaks[2]
 \setlength{\emergencystretch}{2em}
@@ -44,3 +44,10 @@
 \newcommand{\chap}[2]{\par\Needspace{9\baselineskip}\section{#1}\label{ch:#2}}
 \newcommand{\involume}[2]{\hyperref[#1]{#2}}
 \newcommand{\suppcontents}{\renewcommand{\baselinestretch}{0.93}\selectfont}
+
+\newcommand{\paperfigure}[4][.98]{%
+  \begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=#1\linewidth]{figures/plate-#2.pdf}
+  \caption{#4}\label{fig:#3}
+  \end{figure}}

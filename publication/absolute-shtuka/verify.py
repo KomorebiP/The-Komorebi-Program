@@ -17,7 +17,7 @@ for line in lines:
 print('SHA-256 entries matched',len(lines),flush=True)
 if options.integrity_only:raise SystemExit
 lean=root/'lean'
-mapping={'Normal':'axioms','Forward':'forward-axioms','Periods':'period-axioms','Binomial':'binomial-axioms','Mixed':'mixed-axioms','Paths':'paths-axioms'}
+mapping={'Normal':'axioms','Forward':'forward-axioms','Periods':'period-axioms','Binomial':'binomial-axioms','Mixed':'mixed-axioms','Paths':'paths-axioms','Uniform':'uniform-axioms'}
 count=0
 for file,log in mapping.items():
     source=lean/(file+'.lean')
@@ -34,7 +34,7 @@ for file,log in mapping.items():
         actual=subprocess.check_output(['lean',source.name],cwd=lean,encoding='utf8')
         assert report(actual)==report(saved),file
 print('Compiled declarations' if options.lean else 'Recorded declarations (compiler not invoked)',count,flush=True)
-assert count==155
+assert count==185
 total=0
 for sub,test in [('main','normal'),('main','forward'),('main','periods'),('153','checks'),('154','checks'),('155','checks')]:
     directory=root/'checks'/sub
@@ -44,3 +44,11 @@ for sub,test in [('main','normal'),('main','forward'),('main','periods'),('153',
     print(sub,test,value['total'],flush=True)
     total+=value['total']
 print('Grouped finite checks',total)
+unif=root/'checks/156'
+results=json.loads(subprocess.check_output([sys.executable,'-B','uniform.py'],cwd=unif))
+assert results==json.loads(read(unif/'uniform.json'))
+print('Uniform formula controls at',len(results['pairs']),'odd indices and',sum(r['count'] for r in results['one_factor'].values()),'local factors')
+
+decoded=json.loads(subprocess.check_output([sys.executable,'-B','decode.py'],cwd=unif))
+assert decoded==json.loads(read(unif/'decode.json'))
+print('Independent path decodings with square witnesses',len(decoded))

@@ -1,0 +1,65 @@
+\section{Pole orders and the integral frame}\label{s155:sec:poles}
+The formula of \S\ref{s155:sec:status} has apparent poles of order $N+2$, with $N$ arbitrarily large. We compute their exact cancellation. This will distinguish a defect of the uncorrected frame from a defect of the comparison.
+
+\begin{theorem}[Exact pole orders]\label{s155:th:pole}
+For every odd $m\ge1$ we have
+\[
+ \beta_m=u^{-2m-4}+u^{-2m-3}+O(u^{-2m-2}),\qquad
+                      \deg P_m=2m+3.
+\]
+For $k$ a power of two, $\deg P_{km}=2m+3$ and any solution of
+$A_{km}^2+A_{km}=\beta_{km}$ has order $-k(m+2)$, normalizing $\ord(u)=1$.
+\end{theorem}
+\begin{proof}
+Put $L=N/4$, $m=2r+1$ and $Z=\Delta(q)=u^2/(1+u)$ over $\F_2$. Let $\sigma$ act on $\F_2((Z))$ by $Z\mapsto Z+Z^3+Z^5$. From Lemma~\ref{s155:lem:twoterm}, modulo terms of order at least $-4$ we may use
+\[
+        u^{-N}\sum_a w_a K(q^a)
+               =u^{-N}\sum_a w_a\,\frac1{\Delta(q^a)} .
+\]
+In this expression we may take the representatives $5^j$, $0\le j<L$. Indeed $v_2(5^{2^i}-1)=i+2$ by repeated squaring. The powers give the classes congruent to $1$ modulo four, and negation supplies the others. Inversion fixes $K$. Replacing $a$ by $a+Nb$ changes $q^a$ by a term of order at least $N$. In $K(x)=x/(x-1)^2$ the numerator error therefore costs at most two orders and the denominator difference has order at least $2N$ before division. Multiplying by $u^{-N}$ leaves an error of order at least $-2$.
+
+Let $F(Z)=1+Z+Z^2$ and let $T$ be the linear operator $f\mapsto F\,\sigma f$. We claim
+\[
+                        w_{5^j}=[Z^r]T^j1.
+\]
+Indeed with $a=2b+1$ the bit is $[Z^r](B_{-b}+B_{-b-1})$. By the power formula of \S\ref{s155:sec:dihedral}, this series is
+$q^{-b}(q^a+1)/(q+1)$ at $Z=\Delta(q)$. Its square is $\Psi_a(Z)/Z$. For $a=5$ the root is $F$, and the product formula for a composite gives $T^j1$.
+
+Now $(T-I)Z^s$ starts with $Z^{s+1}$ for every $s\ge0$. Thus
+$w_{5^j}=\sum_{b=0}^r c_b\binom jb$ in $\F_2$, with $c_r=1$. The polynomial
+$V(X)=\sum_{j=0}^{L-1}w_{5^j}X^j$ has order exactly $L-1-r$ at $X=1$. To see this, the coefficient of $Y^b$ in
+\[
+       \sum_{j=0}^{L-1}(X(1+Y))^j=(1+X+XY)^{L-1}
+\]
+is $X^b(1+X)^{L-1-b}$, since $L$ is a power of two. The last index $b=r$ alone gives the least order.
+
+Finally $(\sigma-I)Z^s$ starts with $Z^{s+2}$ when $s$ is odd, including $s=-1$, and never raises the order of a monomial by less than two unless it vanishes. Consequently
+\[
+ V(\sigma)Z^{-1}=Z^{2(L-1-r)-1}+\text{higher terms}.
+\]
+The exponent is odd. On substituting $Z=u^2/(1+u)$ and multiplying by $u^{-N}$ we obtain the two stated coefficients. The previously discarded orders cannot affect them. The even leading pole reduces by halving and no pole can cancel the odd one immediately below it. The doubling identity \eqref{s155:eq:betasq} gives the assertion for $km$. In the equation for $A_{km}$ its square must supply the leading pole.
+\end{proof}
+
+\begin{corollary}[Independent signs]\label{s155:cor:indep}
+On every finite set of distinct positive odd indices, the signs of the corresponding path square roots on $H$ attain all binary patterns.
+\end{corollary}
+\begin{proof}
+The reduced polynomials $P_m$ have distinct odd leading degrees. Every nonempty binary sum therefore has an odd pole and cannot be an Artin--Schreier difference in $\F_2((u))$. To justify detection on $H$, consider such a sum $P$ and the product of the corresponding $D_m$ at a common sufficiently high level. By Lemma~\ref{s155:lem:Dmap} this product has class $1+4P(1/\pi)$. We show directly that the latter has no square root in the tower.
+
+Take $v(2)=e$ and $d=\deg P$ odd with $d<e$. If $b^2=1+4P(1/\pi)$ in the level field, then $b\equiv1\bmod\pi$. Write $b=1+t$. For $v(t)\ge e$, $v(2t+t^2)\ge2e$. Otherwise $v(2t+t^2)=2v(t)$ is even. Neither is $2e-d$. Multiplication by the primitive root $\eta=1+\pi$ gives a unit differing from one to order one, which is impossible for the same reason. The unique quadratic step argument in Theorem~\ref{s155:th:criterion} rules out a root anywhere in the tower. By Theorem~\ref{s155:th:uniform} no nonzero linear combination of the signs is trivial. A proper binary subspace in finite dimension has a nonzero annihilator, proving surjectivity.
+\end{proof}
+
+\begin{corollary}[The uncorrected frame]\label{s155:cor:raw}
+In the plain diagonal restoration of the stripped additive change, the coefficient in weight $2km+1$ after removing its factor of two has order
+\[
+             \ord_u\big(u^{2km+1}A_{km}\big)=k(m-2)+1
+             \qquad(m\text{ odd},\ k\text{ a power of two}).
+\]
+Its negative orders occur exactly at indices $k=2,4,8,\ldots$, where the order is $1-k$.
+\end{corollary}
+\begin{proof}
+In row notation the matrix unit in the upper shear raises weight by $2km+1$. Conjugation by the diagonal of powers of $u$ gives the stated factor. Apply Theorem~\ref{s155:th:pole}. The sign of the order is immediate.
+\end{proof}
+
+\paperfigure[.87]{14}{poles}{Orders of the restored coefficients after removing the factor of two. Precisely the powers of two greater than one give poles. In \S\ref{s155:sec:restore} we compare the regular lattices directly.}
+
