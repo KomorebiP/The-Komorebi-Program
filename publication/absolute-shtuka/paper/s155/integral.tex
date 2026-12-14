@@ -1,0 +1,87 @@
+\section{An integral comparison over the period ring}\label{s155:sec:restore}
+
+A negative order in Corollary~\ref{s155:cor:raw} concerns the raw diagonal frame. We now prove integrality in the regular lattice. We also separate the cyclotomic kernel problem from the choice of a solution at every prime.
+
+\subsection{The coefficient extension}
+For this section let $p$ be any prime. Write $G$ for the local absolute Galois group, $H=\ker\chi$, and use the analogues $\mathcal R_p=\varprojlim_{\varphi}\mathcal O/p$ and $\mathcal F_p=\operatorname{Frac}(\mathcal R_p)$ of \S\ref{s155:sec:period}, with $\mathcal O$ the integral elements in an algebraic closure of $\Q_p$. Put
+\[
+ \epsilon=(\zeta_{p^n})_n,\quad Q=[\epsilon],\quad U=Q-1,\quad
+ R=W(\mathcal R_p),\quad E=W(\mathcal F_p),\qquad P=\varphi(U)/U .
+\]
+The brackets here denote the $p$-typical multiplicative lift. Thus $P=[p]_Q$ in binomial notation. For finite precision write $R_b=R/p^b$ and $E_b=E/p^b$. We use $u\mapsto U$, so $U\bmod p=\epsilon-1$. The coefficient change on $Q$ is $Q\mapsto Q^{\chi(g)}$.
+
+\begin{lemma}\label{s155:lem:valuationring}
+The ring $\mathcal R_p$ is a complete perfect valuation ring. Its fraction field admits solutions of $x^p-x=f$ for every $f\in\mathcal F_p$. Consequently
+\[
+ 0\longrightarrow\Z_p\longrightarrow E
+       \xrightarrow{\ \varphi-1\ }E\longrightarrow0
+\]
+is exact, with the corresponding exact sequence at each finite precision.
+\end{lemma}
+\begin{proof}
+Use the truncated valuation on each component as in \S\ref{s155:sec:period}. The valuation before normalization is the eventual value of $p^n$ times the component valuation. A zero at coordinate $n$ means valuation at least $p^n$. Hence a Cauchy sequence stabilizes in every coordinate and has a limit. The shift gives inverse Frobenius. Each component projection is onto by taking successive $p$th roots of lifts in $\mathcal O$. If $x,y$ are integral and $v(x)\ge v(y)$ with $y\ne0$, then at every sufficiently high component we can divide $x_n$ by $y_n$ in $\mathcal O/p$. Lift such a quotient to $z_n\in\mathcal R_p$. Now $v(x-yz_n)\ge p^n$, so the $z_n$ form a Cauchy sequence with limit $x/y$. This proves the valuation assertion.
+
+Choose nonzero integral $c$ with $c^p f$ integral. At coordinate $n$ lift the coefficients of $X^p-c^{p-1}X-c^p f$ to $\mathcal O$. A root exists and is integral by monicity. Lift its residue back to $\mathcal R_p$ using surjectivity at coordinate $n$. Dividing this element by $c$ gives $x_0$ with error $e=x_0^p-x_0-f$ of valuation at least $p^n-pv(c)$. Choose $n$ large enough to make this positive. Adding $\sum_{j\ge0}e^{p^j}$ to $x_0$ solves the equation. In Witt vectors over a perfect ring the multiplicative lifts give unique digits $\sum_{j\ge0}p^j[x_j]$, with Frobenius acting on the digits. This follows successively from reduction to the first coordinate and $p=V\varphi$ as operators. Solve the additive equation successively modulo $p$, correcting the $j$th error by $p^j$ times a lift. Fixed digits lie in $\F_p$, proving the kernel assertion.
+\end{proof}
+
+Evaluation of $\Z_p[[u]]$ in $R$ uses the valuation topology on finitely many Witt coordinates at a time. Indeed $U$ has topologically nilpotent first coordinate and is topologically nilpotent at each finite precision. To see the latter, write $U=[\epsilon-1]+pZ$ and expand its powers, retaining fewer than $b$ occurrences of $pZ$ at precision $b$. Thus $gQ=Q^{\chi(g)}$ by approximation with integer powers. In $E_b$ the element $U$ is invertible, so evaluation extends to the punctured coefficient ring by reduction at each precision. Reduction modulo $p$ gives the injective Laurent substitution in $\mathcal F_p$. Successive division by $p$ proves injectivity at every precision. The maps $R_b\to E_b$ are injective by the digit description.
+
+\subsection{The kernel at arbitrary precision}
+Take the first tangent. For $h=\chi(g)$ let $\rho_h T=h T(\Psi_h(z))$ on series without constant term. We use the two relations
+\begin{equation}\label{s155:eq:twoidentities}
+ d_{hj}=d_h+\rho_h\gamma_h d_j,\qquad
+ (\varphi-1)d_h=\rho_h\gamma_h d_F-d_F.
+\end{equation}
+They follow on the empty row from \eqref{eq:composite}. For positive integral unit labels the empty-row values are upper triangular with diagonal $(1,1/h)$ and $(1,1)$ and upper entries $d_h/h,d_F$. These relations extend to all units. Here are details of the continuity being used. In fixed degree $m$ of the logarithm of $L_h$, only powers $\Psi_h^j$ with $j\le m$ occur. The coefficients have bounded denominators independently of $h$ since $\Psi_h$ is integral. In the averaging argument for the restricted masses in \involume{ch:unitpowers}{\S14} of the main text, expressing the finitely many powers of $K$ by logarithmic derivatives therefore uses one bound for all unit labels. Each derivative has positive order of differentiation, giving at least the shell factor $p^\ell$ after averaging over $p^\ell$th roots. The poles cancel in the regular difference, and $[h]_V$ has unit constant at $V=1$. Thus the bound $p^{\ell-C_m}$ there is uniform in $h$. The shell multiplier $a/(q^a-1)$ for $v_p(a)=\ell$ contributes a further $p^\ell$ in the punctured ring. At fixed precision only finitely many shells remain. On each one the coefficientwise continuity argument of Remark~\ref{s155:rem:cont} applies with $p$ in place of two. This proves the extension.
+
+Choose $S\in zE[[z]]$ solving $(\varphi-1)S=d_F$ coefficient by coefficient. Put
+\[
+                 C_g=d_h+S-\rho_h(gS).
+\]
+The choice of $S$ is unique up to a series over $\Z_p$. At two we may start with $S\bmod4=2A$ from Corollary~\ref{s155:cor:all}, since this is a solution at precision four in $E_2$. Here $2A$ denotes two times any lift in Witt vectors. Subsequent errors are corrected in higher powers of two.
+
+\begin{proposition}[Unit descent]\label{s155:prop:unitdescent}
+The series $C_g$ has coefficients in $\Z_p$ and obeys \eqref{s155:eq:coc}. Its restriction to $H$ is independent of the solution. At odd $p$, at any precision $p^b$, equality of $C$ and $r$ on $H$ is necessary and sufficient for a unique change of constants at that precision giving equality on $G$. The same criterion holds integrally at every prime, using at two an initial choice with $C\equiv r\bmod2$.
+\end{proposition}
+\begin{proof}
+Apply $\varphi-1$ to $C_g$ and use \eqref{s155:eq:twoidentities}. The terms cancel. The fixed ring is $\Z_p$ by Lemma~\ref{s155:lem:valuationring}. The first identity gives the cocycle by substitution. Replacing $S$ by $S+B$ adds $B-\rho_h B$, zero on $H$.
+
+If $J=C-r$ vanishes on $H$, it factors through the unit group. The cyclotomic character is onto, as follows at finite levels from the Eisenstein cyclotomic polynomials translated by one. Since $\rho_{-1}=-I$, computing $J(-h)$ in the two orders gives
+\[
+                         2J(h)=(1-\rho_h)J(-1).
+\]
+At odd $p$ take $B=-J(-1)/2$, also at finite precision. At two the given parity makes this integral, and cancellation of two is valid at infinite precision. Any invariant difference would be its own negative, hence zero in the asserted cases. This proof does not cancel two at finite dyadic precision. That case at precision four used \S\ref{s155:sec:extend}.
+\end{proof}
+
+\subsection{Returning to the regular lattice}
+For a finite prefix let $D(V)$ denote the diagonal with entries $V^i$ in weight $i$. In the stripped frame take the path prime matrix to be the identity, with semilinear coefficient Frobenius. Take the inverse winding in the first normalization after reversal. Its row on $(v_0,v_1)$ is
+\[
+       \big(v_0(\psi_h),\
+          h^{-1}(r_g v_0+v_1)(\psi_h)\big).
+\]
+This sign follows by applying \eqref{s155:eq:coc} to $gg^{-1}$ and then reversing both letters. Restore a matrix $T_\tau$ by $D(U)^{-1}T_\tau D(\tau U)$ for $\tau=\varphi,g$. The path prime becomes $\operatorname{diag}(P^i)$. The restored winding is integral since it is upper triangular and $gU/U$ is a unit in $R$.
+
+\begin{lemma}[Extension of the intertwiner]\label{s155:lem:extendperiod}
+Let $G_1,G_2$ be upper triangular over $R_b$ with diagonal $P^i$ and with every entry on row $i$ divisible by $P^i$. Every upper unitriangular $K$ over $E_b$ satisfying $K G_2=G_1\varphi K$ belongs to $\mathrm{GL}(R_b)$. This holds also at infinite precision.
+\end{lemma}
+\begin{proof}
+First suppose $\varphi x-P^d x$ is integral for $x\in E_b$, $d\ge0$. A negative valuation $v$ of $\bar x$ would give valuation $pv<v$ in the first term and at least $v$ in the second, a contradiction. Subtract an integral lift of $\bar x$ and divide by $p$, reducing the precision by one. This is legitimate since $pE_b\cap R_b=pR_b$ by the digit description. Induction proves $x\in R_b$.
+
+Proceed by increasing positive gap $j-i$. In the $(i,j)$ entry divide the equation by $P^i$ in $E_b$, where $P$ is a unit. All intermediate terms are integral by the induction hypothesis and the row factors. We obtain $\varphi K_{ij}-P^{j-i}K_{ij}\in R_b$. The first assertion applies, and the triangular inverse is integral. Pass to the inverse limit for infinite precision.
+\end{proof}
+
+\begin{theorem}[Integral period comparison at two]\label{s155:th:integralperiod}
+At the first tangent the regular cyclic flag and the restored ordered-path flag are isomorphic over $W_2(\mathcal R_2)$ in every word length, compatibly with the prime operator and the semilinear winding actions of the dyadic decomposition group. Here $W_2$ denotes two Witt digits, hence precision four. We use the regular cyclic model of \involume{thm:regular}{Theorem~\ref{thm:regular}} in the main text and the first normalization after reversal. At other precisions and primes the same extension works whenever $C_g=r_g$ there.
+\end{theorem}
+\begin{proof}
+On the puncture use the upper shear with entry $S$ on the two rows. For matrix multiplication we use the row matrices of the main text, with products in the order of traversal. A change of frame $V$ sends a matrix $T_\tau$ to $V T_\tau(\tau V)^{-1}$. In the prime matrix the new shear is $d_F+S-\varphi S=0$. For winding the new upper entry is
+\[
+               h^{-1}d_h(\psi_h)+h^{-1}S(\psi_h)-gS
+                         =h^{-1} C_g(\psi_h).
+\]
+At precision four we use $S=2A$ and Corollary~\ref{s155:cor:all}. Thus the changed matrices are exactly the stripped path matrices. Restore both sides by $D(U)$, then compose the restored change with the inverse of the regularizing change on the cyclic side. This gives the intertwiner from the regular model to the path model on the puncture. Both graded changes are identities. The first-band hypothesis for regularization holds since the degree-zero shear vanishes, and restriction to the scalar base is allowed in the regular lattice theorem. The resulting prime matrices have the required row factors, so Lemma~\ref{s155:lem:extendperiod} makes the composite integral. In particular the poles in Corollary~\ref{s155:cor:raw} are not poles of this composite.
+
+For a lift $g$ the winding after regularization is evaluated by the same change and its transform by $g$. Its integral entries follow also by transporting the restored path action through the integral isomorphism. Equalities descend by $R_b\hookrightarrow E_b$. The calculation respects prefixes. One may choose the regularizing changes successively in the gap induction, or identify two choices by the unique extension with given punctured value. This proves the theorem.
+\end{proof}
+
+The extension is over the indicated period ring at the first tangent. It does not produce descent data on every integral test ring. In particular $R_2$ has a fixed residue valuation ring, and a comparison there does not identify the possible witnesses annihilated by a divisor on an arbitrary nonreduced base.

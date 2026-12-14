@@ -20,7 +20,7 @@
 \addtocontents{toc}{\protect\vspace{-2pt}}
 \part[Ordered paths and the integral comparison]{Ordered Paths and the Integral Absolute Shtuka Comparison}\label{volume:s155}
 \markboth{KOMOREBI P.}{\MakeUppercase{Supplement 155. Ordered paths and the integral comparison}}
-\noindent {\small\textsc{Abstract.} Two integral winding systems can have the same step and prime matrices and the same determinant. We distinguish their normalizations using the three ordered inertia classes of a punctured line. The third class determines the full scalar of the alternating path quotient. Regularized complex transport recovers the reciprocal of the measured real lattice coefficient. At two we determine the remaining shear modulo two, independently from the dihedral path image and from paired cyclic products. The formulas agree at every word length in the stripped first tangent. Modulo four a commutator is forced already in length three. A factorial cutoff identifies the first odd Frobenius-fixed entry modulo four with a fourth-root Kummer character. An explicit dihedral cover gives the higher path entries on the cyclotomic kernel. An exact doubling identity for the cyclic products and a sign calculation on the cover settle every power-of-two index. The remaining comparison modulo four reduces to square classes at odd indices on the cyclotomic kernel. Finite certificates and propagation give the full dyadic comparison through length 46 at the first tangent, with a common choice of Frobenius solutions.\par}
+\noindent {\small\textsc{Abstract.} Two integral winding systems can have the same step and prime matrices and the same determinant. We distinguish their normalizations using the three ordered inertia classes of a punctured line. The third class determines the full scalar of the alternating path quotient. Regularized complex transport recovers the reciprocal of the measured real lattice coefficient. At two we determine the remaining shear modulo two, independently from the dihedral path image and from paired cyclic products. The formulas agree at every word length in the stripped first tangent. Modulo four a commutator is forced already in length three. A factorial cutoff identifies the first odd Frobenius-fixed entry modulo four with a fourth-root Kummer character. An explicit dihedral cover gives the higher path entries on the cyclotomic kernel. An exact doubling identity for the cyclic products and a sign calculation on the cover settle every power-of-two index. Pairing opposite progressions before division by two yields a uniform square-class identity at every odd index. The dyadic comparison follows modulo four in all lengths with one choice of solutions. We compute the exact pole orders and descend the regular comparison to $(\Z/4)[[u]]$ at the first tangent.\par}
 \section{Introduction}
 Put $u=q-1$ and use $z$ to count pairs of alternating letters. In length two, the lattices of \cite[\involume{s154:prop:indices}{Proposition 16.2}]{s155:M} share two basis vectors. The choices for the last vector in the common rational space are
 \[
@@ -50,11 +50,11 @@ Under the ordered inertia hypotheses of \S\ref{s155:sec:path}, the following ass
 The apparent poles cancel. The stripped prime shear at the first tangent vanishes modulo two, and the stripped winding shear for odd $h$ equals this formula with $a=1/h$. The comparison holds in all word lengths.
 \item For two ordered actions of slopes $5$ and $-1$ at two, the two orders of composition differ in the coefficient of $z$ of the shear by $2\bmod4$. In particular the actions cannot factor through a commuting group of constant unit powers.
 \item With the interval and loop conventions of \S\ref{s155:sec:lift}, the Frobenius-fixed comparison at precision four agrees after loop reversal through length six for the full dyadic decomposition group at the first tangent. At every index $2^e$ of the shear the agreement holds for any choice of the Frobenius solutions.
-\item With one choice of the solutions the comparison holds modulo four through length $46$ for the full dyadic group. This assertion uses the finite certificates of \S\S\ref{s155:sec:cert} and \ref{s155:sec:extend}. Agreement in all lengths at this precision follows if the square-class test of Theorem~\ref{s155:th:criterion} holds for all odd indices.
+\item With one simultaneous choice of solutions the comparison holds modulo four for the full dyadic group in every word length. Theorem~\ref{s155:th:uniform} proves the square-class identity for all odd indices. Corollary~\ref{s155:cor:all} gives the comparison, and Theorem~\ref{s155:th:integralperiod} extends it to regular flags over the period ring at the first tangent. Theorem~\ref{s155:th:base} descends the path flag and its comparison to $(\Z/4)[[u]]$.
 \end{enumerate}
 \end{theorem}
 
-We separate the sources of these statements. The group calculation is conditional only on explicit properties of the ordered loops. Its application to Galois paths uses the path action specified in \cite[\S2]{s155:P}. For the cyclic side we use the two endpoint product formulas from \cite[\S\S\involume{ch:unitpowers}{14}--\involume{ch:compatibility}{16}]{s155:K}. The computations of their characteristic-two limits are given below. The result compares the first tangential operators after stripping, where $u$ is inverted. We do not infer an identification of integral objects on the entire marked site from that operation.
+We separate the sources of these statements. The group calculation is conditional only on explicit properties of the ordered loops. Its application to Galois paths uses the path action specified in \cite[\S2]{s155:P}. For the cyclic side we use the two endpoint product formulas from \cite[\S\S\involume{ch:unitpowers}{14}--\involume{ch:compatibility}{16}]{s155:K}. The computations of their characteristic-two limits are given below. The result compares the first tangential operators after stripping, where $u$ is inverted. The extension to regular flags in the last assertion uses the prime equation as well. Descent to the entire marked site requires additional data.
 \input{s155/inertia}
 \input{s155/complex}
 \input{s155/dihedral}
@@ -70,6 +70,10 @@ We separate the sources of these statements. The group calculation is conditiona
 \input{s155/doubling}
 \input{s155/powers}
 \input{s155/extension}
+\input{s155/uniform}
+\input{s155/poles}
+\input{s155/integral}
+\input{s155/base}
 \input{s155/status}
 \begin{thebibliography}{99}
 \bibitem{s155:K} Komorebi P., \hyperref[volume:start]{\emph{Toward an Absolute Shtuka}}, draft 0.8, 2026.

@@ -215,8 +215,8 @@ class Renderer:
                 if page == 'research/README.md' and category == 'arithmetic':
                     paper = (
                         '[Toward an Absolute Shtuka](../publication/absolute-shtuka/README.md)',
-                        'Working paper on integral descent and ordered paths. The full dyadic first-tangent comparison modulo four reaches word length 46. Independent absolute recognition remains open.',
-                        '[Paper](../publication/absolute-shtuka/Toward_an_Absolute_Shtuka_Illustrated.pdf) · [Guide](../publication/absolute-shtuka/Komorebi_Visual_Guide.pdf) · [Proof status](../publication/absolute-shtuka/STATUS.md)',
+                        'Working paper on integral descent and ordered paths. We prove the odd square-class identity and descend the dyadic first-tangent comparison modulo four in every word length. Independent absolute recognition remains open.',
+                        '[Illustrated paper](../publication/absolute-shtuka/Toward_an_Absolute_Shtuka_Illustrated.pdf) · [Proof status](../publication/absolute-shtuka/STATUS.md)',
                     )
                     entries.insert(0, paper if self.browser else paper[:2])
                 text += '\n## '+label+'\n\n'+table(['Work','Scope' if boundary else 'Focus']+(['Files'] if self.browser else []),entries)
@@ -251,7 +251,7 @@ and select any of the 41,013 archived rational models by name or identifier. Bro
 [Construction and independent checks](research/sequence-inspector-2026-11-28/README.md).
 
 **Working paper** · [Toward an Absolute Shtuka](publication/absolute-shtuka/README.md) by Komorebi P.
-[Illustrated PDF](publication/absolute-shtuka/Toward_an_Absolute_Shtuka_Illustrated.pdf) · [Visual guide](publication/absolute-shtuka/Komorebi_Visual_Guide.pdf) · [Proof status and finite checks](publication/absolute-shtuka/STATUS.md) · [Lean sources](publication/absolute-shtuka/lean/README.md)
+[Illustrated working paper 0.10](publication/absolute-shtuka/Toward_an_Absolute_Shtuka_Illustrated.pdf) · [Proof status and finite checks](publication/absolute-shtuka/STATUS.md) · [Lean sources](publication/absolute-shtuka/lean/README.md)
 
 ## Future Developments
 

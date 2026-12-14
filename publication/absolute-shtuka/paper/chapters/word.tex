@@ -4,18 +4,7 @@ Let $E$ have basis $e_0,\ldots,e_5$, and let the matrix unit $e_{ij}$ send $e_j$
  N=e_{01}+e_{23}+e_{45},\qquad M=e_{12}+e_{34}.
 \end{equation}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[x=2.38cm,y=1cm]
-\foreach \i in {0,...,5}{
- \node[draw=Accent!65,fill=Soft,minimum width=1.1cm,minimum height=.72cm] (v\i) at (\i,0) {$e_{\i}$};
- \node[font=\footnotesize,text=Quiet] at (\i,-.74) {$\i$};}
-\foreach \i/\j/\lab in {0/1/X,1/2/Y,2/3/X,3/4/Y,4/5/X}{
- \draw[->,>=stealth,thick,color=Accent] (v\j.west)--node[above,text=Ink] {$\lab$} (v\i.east);}
-\node[anchor=east,font=\footnotesize,text=Quiet] at (-.3,-.74) {weight};
-\end{tikzpicture}
-\caption{The word is read from left to right. The matrices act on columns, so each nonzero arrow lowers the weight. The five arrows require six basis vectors.}\label{fig:word}
-\end{figure}
+\paperfigure{02}{word}{The word $XYXYX$ on six grades. Arrows lower weight. On the first three grades the two orders of multiplication agree on the adjacent entries and differ by $uv$ at the upper right.}
 
 The sum $J=N+M$ has $J^5e_5=e_0$ and $J^6=0$. Its kernel filtration is
 \[
@@ -45,6 +34,9 @@ Consequently the two entries, after cancellation of their common nonzero factor 
 \]
 The sign in the second form accounts for the derivative of $1-a$. The general argument in \sref{20} recovers the same pair at every prime.
 
+
+
+\paperfigure{03}{return}{Two steps at $q=-1$. We perform the division before specialization, so the two contributions of $-2$ remain visible modulo eight.}
 \subsection{What the first band leaves out}
 For a three-grade example let $A=I+u e_{01}$ and $B=I+v e_{12}$. Then
 \[

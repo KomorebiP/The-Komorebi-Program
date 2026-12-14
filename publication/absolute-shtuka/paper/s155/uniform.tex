@@ -1,0 +1,205 @@
+\section{The square classes in every odd index}\label{s155:sec:status}
+
+\subsection{The comparison to be proved}
+Write $m=2r+1\ge1$. At a level as in \S\ref{s155:sec:cert}, put
+\[
+ I=\{0\le j<n:[z^r]B_{-j}=1\},\qquad
+ D_m=1+4P_m((\eta-1)^{-1}).
+\]
+We use $\sim$ for equality modulo squares in $\mathcal K$. The identity is
+\begin{equation}\label{s155:eq:last}
+       \prod_{j\in I}(1-\eta^{2j+1})\ \sim\ D_m .
+\end{equation}
+Indeed $Q_m$ contains only the second kind of puncture in odd degree. The omitted factors are roots of unity and the product of $1-\xi^j$ over $I$. This product pairs under $j\mapsto-j$ up to roots of unity. Index zero is absent, and $n/2$ is absent because $\bar P^{n/2}-I$ has order at least $n/2$ in word length, greater than $2r+1$. The roots of unity become squares in the tower.
+
+\begin{theorem}[Uniform square classes]\label{s155:th:uniform}
+Identity \eqref{s155:eq:last} holds for every positive odd $m$, at every level allowed in Theorem~\ref{s155:th:criterion}. In particular the kernel criterion holds in every degree.
+\end{theorem}
+
+We prove this without interpolation from the two tables. We first separate the odd modes into opposite residue classes. On the additive side the two sums in a pair agree \emph{before} division by two. On the multiplicative side inversion combines the two adjacent bits of a single row. A local square calculation will identify the resulting individual factors.
+
+\subsection{The common weights}
+Fix a power of two $N>4m$, $N\ge8$. In the proof we may use $n=2N$, so that $\eta$ has order $4N$. The required pole bound at this level will follow from the calculation. Write $\rho=\eta^4$ and, for $0<a<N/2$ odd, put
+\[
+ w_a=W_m(a)\bmod2,\quad x_a=q^a,\quad
+ f_a(u)=\frac{x_a}{(x_a-1)^2u^N}+\frac{x_a^3}{(x_a-1)^4}
+                  \quad\text{in }\F_2((u)).
+\]
+Here $W_m$ is the integer-valued polynomial of Lemma~\ref{s155:lem:arbitrary}. We always sum or multiply over these odd representatives unless a different range is indicated.
+
+\begin{lemma}\label{s155:lem:weights}
+The polynomial $W_m$ is even as a function of its argument, periodic modulo four with period $N$, and zero modulo four on the even integers. For $e_j=[z^r]B_{-j}$, the sequence $e$ is periodic with period $N/2$, satisfies $e_{-j}=e_j$, and
+\[
+                 w_{2j+1}=e_j+e_{j+1}\quad\text{in }\F_2 .
+\]
+Here we extend the notation for $w$ periodically to all odd arguments. Consequently
+\begin{equation}\label{s155:eq:pathfold}
+          \prod_{j\in I}(1-\eta^{2j+1})
+              \ \sim\ \prod_{a:w_a=1}(1-\rho^a).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The product formula for $W_m(v)$ has numerator $v^2\prod_{i=1}^{m-1}(v^2-i^2)$ and denominator $m(2m-1)!$. For $1\le k\le2m$ the identity
+$\binom Nk=(N/k)\binom{N-1}{k-1}$ gives divisibility by four since $k<N/2$. Apply Vandermonde's identity to the two binomials defining $W_m$. At even positive $v$ the top $v+m-1$ is even and the bottom $2m-1$ is odd, so the binomial is even. The factor $v/m$ supplies another two. Periodicity covers all integers.
+
+The recurrence for $B_{-j}$ has initial entries $0,1$ and next entry $zB_{-j}+B_{1-j}$ over $\F_2$. Reversal and the period assertion follow from $B_{-j}=B_j$ and $\bar P^{N/2}=I+(\bar P-I)^{N/2}$, using the word length $2r+1<N/2$. For $j\ge0$ the generating function
+\[
+              \sum_{j\ge0} B_{-j} v^j=\frac{v}{1+zv+v^2}
+\]
+gives $e_j=\binom{(j+r-1)/2}{r}$ if $j+r$ is odd and $e_j=0$ otherwise, with a binomial below range taken as zero. On the other hand, taking the odd coefficient in $(1+v)^{2(j+r)+1}$ gives
+\[
+ W_m(2j+1)\equiv\binom{2(j+r)+1}{4r+1}
+                  \equiv\binom{j+r}{2r}
+                  \equiv\binom{\lfloor(j+r)/2\rfloor}{r}\pmod2 .
+\]
+According to the parity of $j+r$, this is exactly the non-forced term of $e_j+e_{j+1}$.
+
+For a fixed $j$ modulo $N/2$, the four lifts to indices modulo $2N$ give a product $1-\rho^{2j+1}$ by the four linear factors of $1-X^4$. In the resulting product pair the exponents $a=2j+1$ and $N-a$. The second bit is $e_{-j-1}=e_{j+1}$. The factors differ by a root of unity, so the pair contributes precisely the asserted parity.
+\end{proof}
+
+\paperfigure{13}{fold}{Folding the path product at $m=3$. The top row gives $e_j$ at exponent $2j+1$. We add opposite bits modulo two. Only representatives $3,5$ survive. The final line gives their square class after the local calculation below.}
+
+
+\subsection{Summing one progression}
+We record the summation convention in detail. Work modulo four, with $t=1+T$ temporarily independent of $q$. For odd $a$, $0<a<N$, set
+\[
+ F_a(Q,t)=\sum_{k\ge0}\frac{Q^{a+Nk}}{1-t^{a+Nk}}.
+\]
+Expand first as a Laurent series in $T$ beginning in degree $-1$. Each coefficient in $k$ is summed as a rational generating function in $Q^N$, with the factor $Q^a$ retained. Only then do we set $Q=q$, $t=q^2$. In particular we give no ordinary convergence meaning to a geometric series on the unit circle.
+
+\begin{lemma}[Reflection before halving]\label{s155:lem:reflectsum}
+These specializations converge coefficientwise in $L_4$. They satisfy
+\begin{equation}\label{s155:eq:pairF}
+ F_{N-a}(q,q^2)=F_a(q,q^2),\qquad
+                 b_m=2\sum_a W_m(a) F_a(q,q^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Here is a convergent expansion that also justifies the substitutions in the reflection. Let $s=t^N-1$, $X=Q^N$, and
+\[
+ H_{d,j}(k)=[s^d]\big((1+s)^k-1\big)^j,\qquad
+ G_{d,j}(X)=\sum_{k\ge0} H_{d,j}(k)X^k .
+\]
+For $d\ge j$ the polynomial $H_{d,j}$ is integer-valued of degree at most $d$, by the product of binomials. Thus $(1-X)^{d+1}G_{d,j}$ is integral polynomial by the Newton formula. Expanding about $t^a$ gives
+\begin{equation}\label{s155:eq:prog}
+ F_a(Q,t)=Q^a\sum_{j\ge0}\frac{t^{aj}}{(1-t^a)^{j+1}}
+                          \sum_{d\ge j}s^dG_{d,j}(X).
+\end{equation}
+Indeed $1-t^{a+Nk}=(1-t^a)-t^a((1+s)^k-1)$. Modulo four,
+$s=T^N+2T^{N/2}$, so at each $T$-degree only finitely many pairs enter. This proves in particular that the coefficients used for rational summation are integer-valued polynomials in $k$ modulo four, valid also for negative $k$.
+
+For clarity, give $T$ weight two and $u$ weight one and expand coefficients in $u$ after $Q=q$ or $q^{-1}$. At $T=q^2-1=u^2+2u$ the weight of a term can fall by at most one from this substitution, even for a negative power. In all expansions at most one factor of two survives. The denominator $(1-Q^N)^{d+1}$ costs at most $N(d+1)+N/2$ orders since $q^N-1=u^N+2u^{N/2}$. The factor $s^d$ contributes at least $2Nd-N$, and $(1-t^a)^{-j-1}$ costs $2(j+1)$ since $a$ is odd. The lower bound therefore tends to infinity with $d$, uniformly for $j\le d$. These estimates also permit replacing $Q$ by $t/q$ before specialization. In that case expand the inverse powers of $1-q^{-N}(1+s)$ about $1-q^{-N}$. Each additional power $s^l$ costs $l$ extra denominator powers and gains at least $Nl-O(N)$ in weight. Equivalently the preceding bound applies with $d+l$ in place of $d$. Thus the diagonal evaluation commutes with this expansion.
+
+For a polynomial sequence $h(k)$ the rational sum over $k<0$ of $h(k)X^k$ equals the negative of the rational sum over $k\ge0$. For $h(k)=\binom{k}{d}$ this follows from $\binom{-j-1}{d}=(-1)^d\binom{j+d}{d}$ and the geometric generating function. The Newton basis proves it for all the sequences above. In $F_{N-a}$ change the exponent to $-(a+Nk)$ with $k<0$. Since $1/(1-t^{-v})=-t^v/(1-t^v)$, rational summation on the negative half gives
+\[
+                         F_{N-a}(Q,t)=F_a(t/Q,t).
+\]
+This is coefficientwise in $T$, so that expanding $t^v$ uses only finitely many further binomial polynomials at any given degree. The justified specialization proves the first assertion.
+
+Only shell zero remains in Lemma~\ref{s155:lem:arbitrary} because $W_m$ vanishes modulo four on even arguments. The prescribed expansion of $1/(1-t^v)$ there is $-\sum_j c_j(v)T^{j-1}$. Splitting its rational sums into residue classes is legitimate before specialization, by equality of their expansions at $Q=0$. Periodicity modulo four and reflection now give the second assertion.
+\end{proof}
+
+\subsection{Two terms of the additive class}
+\begin{lemma}\label{s155:lem:twoterm}
+For every odd representative $a$ one has
+\[
+      F_a(q,q^2)\bmod2 \ \in\ f_a(u)+u\F_2[[u]] .
+\]
+In particular $\beta_m$ has pole order at most $N+2$ and is represented modulo positive powers by $\sum_a w_a f_a(u)$.
+\end{lemma}
+\begin{proof}
+Set $x=q^a$, $X=q^N=1+w$, $w=u^N$ in characteristic two. In \eqref{s155:eq:prog} the inner sum is the rational sum of $X^k(X^{2k}-1)^j$. Expand the $j$th power first. This gives
+\[
+   \sum_{j\ge0}\frac{x^{2j+1}}{(1-x^2)^{j+1}}\,
+       \left.\nabla_l^j\frac{1}{1-X^{2l+1}}\right|_{l=0}.
+\]
+The two orders of expansion agree since the $j$th binomial expansion is finite and every denominator $1-X^{2l+1}$ is obtained by expanding about $1-X$ with relative error of positive order.
+
+The coefficient of $w^s$ in $[2l+1]_{1+w}$ is
+$\binom{2l+1}{s+1}\equiv\binom{l}{\lfloor(s+1)/2\rfloor}$. In degree zero this is one. In degree $s>0$ it has Newton degree at most $s$ in $l$. Products add the degree bounds, as witnessed by products of integer-valued polynomials before reduction. Recursive inversion therefore gives the same degree bound for the reciprocal. The difference in the display has $w$-order at least $j-1$. Since $x-1$ has $u$-order one, the terms with $j\ge2$ have order at least $N(j-1)-2(j+1)>0$.
+
+For $j=0$ the difference is $1/w$. For $j=1$ it is
+\[
+         \frac1{1-X^3}-\frac1{1-X}
+                      =\frac{X}{1+X+X^2}=1+O(w)
+              \quad\text{in characteristic two}.
+\]
+The error still has positive order after losing four powers of $u$. These are precisely the two terms of $f_a$. Dividing the even identity \eqref{s155:eq:pairF} by two and reducing gives the assertion for $\beta_m$.
+\end{proof}
+
+\subsection{From a Laurent class to a square class}
+Let $\pi=\eta-1$ and normalize $v(\pi)=1$, so that $v(2)=2N$. For any binary Laurent series $f$ of pole order at most $N+2$, define
+\[
+             \mathcal D(f)=[1+4\widetilde f(\pi)]
+                       \quad\text{in }K_{2N}^{\times}/K_{2N}^{\times2}
+\]
+using any integral coefficient lift of the indicated pole bound. Here $K_{2N}=\Q_2(\eta)$. A ratio congruent to one to order strictly greater than $4N$ is a square by Newton correction at one.
+
+\begin{lemma}\label{s155:lem:Dmap}
+On this bounded space $\mathcal D$ is additive with values written multiplicatively. It kills positive powers and the reductions $u^{-2b}+u^{-b}$ for $1\le2b\le N+2$.
+\end{lemma}
+\begin{proof}
+Two lifts change the representative by an error of order at least $6N-(N+2)>4N$. The product cross term has order at least $8N-2(N+2)>4N$. All representatives are units. This proves well-definedness and additivity. Series in $u\F_2[[u]]$ give the trivial class. The last claim follows from $(1+2\pi^{-b})^2=1+4(\pi^{-b}+\pi^{-2b})$. By linearity this also kills $g^2+g$ whenever $g$ has pole order at most $(N+2)/2$, since its constant cancels. In particular no constant term has been discarded.
+\end{proof}
+
+\begin{lemma}[A single cyclotomic factor]\label{s155:lem:factor}
+For every $a$ as above,
+\[
+                         \mathcal D(f_a)=[1-\rho^a] .
+\]
+\end{lemma}
+\begin{proof}
+In the rest of the calculation write
+\[
+ x=\eta^a,\quad y=x-1,\quad i=\eta^N,\quad c=i-1,\quad
+ H=1+c/y,\quad U=\frac{x^2+1}{x^2-1}.
+\]
+Thus $v(y)=1$, $c^2=-2i$, $v(c)=N$ and
+$1-\rho^a=-(x^2-1)^2 U$. The sign is a square. We compare $U$ to $H^2$ and use $\equiv$ in the next three displays for equality up to an error of \emph{strictly positive} valuation.
+
+The binomial expansion of $(1+\pi)^N$ gives
+$v(c-\pi^N)\ge 5N/2$. Indeed the sole intermediate coefficient of $2$-adic order one is at $N/2$ and every other one has order at least two. In particular $v(1/c-1/\pi^N)\ge N/2>2$. Expanding $1/(1+2/y)$ to its linear term gives
+\begin{align*}
+ \frac{U-H^2}{4}
+   &=\frac{1}{2y^2}\left(\frac{1}{1+2/y}+i-cy\right)\\
+   &\equiv\frac{1}{y^2}\left(1-\frac1y+\frac c2(1-y)\right).
+\end{align*}
+The discarded error has order $2N-4$. Use $c/2=-i/c=-1-1/c$. Substituting and then replacing $1/c$ by $1/\pi^N$ gives
+\[
+  \frac{U-H^2}{4}
+     \equiv\frac{x}{y^2\pi^N}+\frac1y+\frac1{y^3}.
+\]
+Here the sign changes cost at least $2N-(N+2)>0$ since every displayed term has pole order at most $N+2$. Also $v(H^2-1)\ge 2N-2$ and $2N-2>N+2$. Hence dividing the last expression by $H^2$ preserves the congruence. Finally, expand $(1+y)^3$ to obtain
+\[
+ \frac{U/H^2-1}{4}
+    \equiv \frac{x}{y^2\pi^N}+\frac{x^3}{y^4}
+                       +\left(\frac1{y^4}+\frac1{y^2}\right).
+\]
+The parenthesis contributes the square $(1+2/y^2)^2$ under $\mathcal D$, using the lift of $((1+u)^a-1)^{-2}$ for its linear term. More explicitly, after multiplying by four, the product cross term has order at least $8N-(N+2)-4>4N$. The quotient of $U$ by
+\[
+       H^2(1+2/y^2)^2
+             \left(1+4\left(\frac{x}{y^2\pi^N}+\frac{x^3}{y^4}\right)\right)
+\]
+is therefore a square. All denominators have been evaluated at units times the stated powers of $\pi$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{s155:th:uniform}]
+Lemma~\ref{s155:lem:twoterm} gives $\deg P_m\le N+2$. Thus $2\lceil\deg(P_m)/2\rceil<2N$ and $2N>2(2m+1)$, as required at the chosen level. Removing even negative exponents in descending order and using Lemma~\ref{s155:lem:Dmap} gives
+\[
+       [D_m]=\mathcal D(\beta_m)
+              =\prod_{a:w_a=1}\mathcal D(f_a)
+              =\prod_{a:w_a=1}[1-\rho^a].
+\]
+Pass to the tower and apply \eqref{s155:eq:pathfold}. This proves the asserted equality at $n=2N$. The criterion of Theorem~\ref{s155:th:criterion} identifies it with equality of the two characters on $H$, which has no level parameter. Reapplying the criterion and the initial pairing proves the assertion at every admissible level. Doubling gives the kernel comparison in even degrees.
+\end{proof}
+
+\begin{corollary}[The whole first tangent modulo four]\label{s155:cor:all}
+For the ordered interval and the cyclic comparison of this supplement there is a unique choice of the Frobenius solutions in \eqref{s155:eq:forward} for which $C_g=r_g$ modulo four for every element $g$ of the dyadic decomposition group in every word length.
+\end{corollary}
+\begin{proof}
+Apply the all-degree assertion of Theorem~\ref{s155:th:propagate}. The constants are chosen simultaneously, using a lift of five. No compatibility of separately chosen finite solutions is needed.
+\end{proof}
+
+\begin{example}[The two terms at the first index]
+Take $m=1$ and $N=8$. The two representatives $1,3$ both have weight one. At this period their first terms alone reduce to $1+t^5+t$ with $t=1/u$, whereas the two-term sum has principal part $t^6+t^5+t^4+t^3+t^2+t$ and reduces to $t^5+t$. This recovers Theorem~\ref{s155:th:principal} and shows why dropping the first difference without a bound on the period can change the constant.
+\end{example}

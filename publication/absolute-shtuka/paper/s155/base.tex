@@ -1,0 +1,76 @@
+\section{Descent from the path to the integral tangent}\label{s155:sec:base}
+
+We can remove the period extension in Theorem~\ref{s155:th:integralperiod}. The point is to change the additive equation \emph{before} restoring the diagonal. In degree $j=2^e m$ the unreduced equation has a solution of order $-2^e(m+2)$. The character seen by the path, however, is already represented by an equation of degree $2m+3$, regardless of $e$. We use this smaller equation to construct the descent.
+
+Put $B=(\Z/4)[[u]]$, $L=B[1/u]$, $k=\F_2((u))$, and retain the embeddings into $R_2,E_2,\mathcal F_2$ of \S\ref{s155:sec:restore}. The group $H$ fixes $k$ pointwise. In this section $2x$ for a residue-field element means twice any Witt lift. This notation is additive and independent of the lift.
+
+\begin{lemma}[Detection of quadratic differences]\label{s155:lem:detect}
+For $b\in k$ choose $\alpha\in\mathcal F_2$ with $\alpha^2+\alpha=b$. The rule
+\[
+     b\longmapsto \big(t\longmapsto t\alpha-\alpha\big),\qquad t\in H,
+\]
+induces an injection $k/(\varphi-1)k\to\operatorname{Hom}(H,\F_2)$. In particular an $H$-fixed solution in $\mathcal F_2$ belongs to $k$.
+\end{lemma}
+\begin{proof}
+Two solutions differ by a binary constant. Addition of a difference from $k$ changes neither the character nor its definition. Reduce $b$ to a polynomial $P(1/u)$ with possible constant and only odd positive exponents as in \S\ref{s155:sec:cert}. Each character is continuous by the finite-level interpretation below. For a nonconstant polynomial let $d$ be its odd degree and take a cyclotomic level $n>d+1$. The proof of Theorem~\ref{s155:th:criterion} on the additive side uses only the equation and $2\lceil d/2\rceil<n$. It identifies the character with the sign on the square root of $1+4P(1/\pi)$. The valuation argument of Corollary~\ref{s155:cor:indep} excludes a square both for this unit and for its product with $\eta$.
+
+For $P=1$ the unit is $5$. A root in the level field would have the form $1+s$ with $v(s)\ge v(2)$, since otherwise $v(2s+s^2)<2v(2)$. Then $s/2$ would solve $X^2+X=1$ in the residue field $\F_2$, an impossibility. The product $5\eta$ again differs from one to order one. The same quadratic step argument and the constant case of the lift show that this character is nonzero as well. Only $P=0$ remains. Then a solution lies in $k$, and its other translate does also.
+\end{proof}
+
+\begin{theorem}[Integral first tangent modulo four]\label{s155:th:base}
+Use the ordered interval on the covers, the first normalization, the loop reversal and the oriented parameter of this supplement. In every finite length the path determines, up to an integral isomorphism inducing identity on the grades, a regular first-tangent flag over $B$ with prime matrix and unit windings. It becomes the restored path flag over $R_2$. Already over $B$ it is isomorphic to the regular cyclic flag modulo four. These comparisons are compatible with prefixes.
+\end{theorem}
+\begin{proof}
+\emph{Recovering an equation from each path character.}
+Write $j=2^e m$ with $m$ odd. The restriction of $[z^j]r_t$ to $H$ is even, and division by two gives a binary character. It has a reduced polynomial of degree $2m+3$. Indeed Proposition~\ref{s155:prop:evenH}, Theorems~\ref{s155:th:uniform} and \ref{s155:th:pole} give exactly $P_m(1/u)$. Uniqueness follows from the lemma. Proposition~\ref{s155:prop:decoder} below recovers this polynomial using only the path cover and the orientation. Its proof uses the square-class criterion and the preceding degree bound.
+
+\emph{Changing the frame.}
+Choose $\alpha_j$ with $\alpha_j^2+\alpha_j=P_m(1/u)$ and put
+\[
+       S^0=2\sum_{j\ge1}\alpha_jz^j,\qquad
+       d_F^0=(\varphi-1)S^0,\qquad
+       d_h^0=r_g-S^0+\rho_h(g S^0),\qquad \chi(g)=h .
+\]
+Thus $d_F^0=2\sum_j P_{\mathrm{odd}(j)}(1/u)z^j$ with $\mathrm{odd}(j)$ the odd part of $j$. Invert the shear change of \S\ref{s155:sec:restore} using $S^0$. The stripped prime and winding entries are now $d_F^0$ and $h^{-1}d_h^0(\psi_h)$ respectively. The change itself is integral after restoration. With $v(u)=1$, we have
+\[
+             v(u^{2j+1}\alpha_j)=2j+1-(2m+3)/2\ge1/2 .
+\]
+Indeed the square supplies the leading pole. In Witt precision two the upper entries are twice lifts of these integral elements. The inverse simply subtracts the shear.
+
+\emph{Descending the coefficients.}
+The expression for $d_h^0$ is a cocycle on $G$ with the action $\rho_h g$. Its restriction to $H$ is zero by construction, since $[z^j]r_t=2(t\alpha_j-\alpha_j)$ and four vanishes. Evaluating it on $tg=g(g^{-1}tg)$ for $t\in H$ shows both independence of the lift of $h$ and invariance under $H$.
+
+To see why invariance suffices here, put $\alpha=\sum\alpha_j z^j$. The coefficients of
+\[
+                     \alpha+(g\alpha)(\bar\Psi_h)
+\]
+are fixed by $H$ because $r_g$ is constant in the period variables and multiplication by two identifies the residue field with $2E_2$. Applying coefficient Frobenius minus identity gives a series over $k$, since $g(u)=(1+u)^h-1$ and the polynomial equations have coefficients in $k$. Lemma~\ref{s155:lem:detect} puts each of the displayed coefficients in $k$. This proves $d_h^0\in L[[z]]$ without any assertion about arbitrary fixed periods.
+
+The restored matrices lie both in $L$ and in $R_2$ entrywise. Their intersection in $E_2$ is $B$. Indeed reduce first modulo two and use $k\cap\mathcal R_2=\F_2[[u]]$, subtract a common lift and apply the same argument to the second digit. The prime row factors also descend. Multiplying the diagonal prime matrix on the left by an integral upper triangular matrix and on the right by its Frobenius change retains the factor $P^i$ on row $i$. Divide in $E_2$ and use the intersection once more, since $P$ is a unit in $L$. The operator identities descend by injection. Changing the $\alpha_j$ only adds binary constants, giving an integral restored change already over $B$.
+
+\emph{Comparing with the cyclic flag.}
+Let $S=2A$ be the solution in Corollary~\ref{s155:cor:all}. The difference $S-S^0$ has coefficients in $2L$, since the two additive equations at each index differ by an Artin--Schreier difference from $k$. Thus the composite change from the cyclic matrices to the new ones is defined over $L$ before regularization. Compose with the inverse regularizing change of the cyclic model. The result is an upper unitriangular intertwiner over $L$ of two regular prime matrices. Lemma~\ref{s155:lem:extendperiod} puts it in $R_2$, hence in $B$ by the intersection. The inverse is integral by triangularity. Using one sequence of solutions gives compatibility in every finite length.
+\end{proof}
+
+\begin{proposition}[Reading the polynomial from the cover]\label{s155:prop:decoder}
+At any power of two $n>2(2j+1)$, the following calculation recovers the reduced polynomial of the character in index $j$ from $Q_j$ alone. At most $2n$ corrections are needed.
+\end{proposition}
+\begin{proof}
+In $K_n$ remove the power of $\pi$ from $Q_j$. Its valuation is even by the square-class criterion and Theorem~\ref{s155:th:uniform} with doubling. If the resulting unit differs from one to order one, multiply it by $\eta$. Call the result $V$. Indeed $D_j$ differs from one to order greater than $n$, and every unit square is one modulo $\pi^2$. Thus this is precisely the twist that makes $V D_j$ a square in $K_n$.
+
+Start with $R=1$ and a zero polynomial $T$. Write $D(T)=1+4T(1/\pi)$ and put $l=v(V D(T)-R^2)$. Stop at $l>2n$. Otherwise perform the following update.
+\begin{enumerate}
+\item If $l<2n$ is even, add $\pi^{l/2}$ to $R$.
+\item If $l$ is odd, add the monomial of degree $2n-l$ to $T$.
+\item If $l=2n$, add the constant one to $T$.
+\end{enumerate}
+Each step raises $l$ strictly. In the first case the mixed term has order $n+l/2>l$. In the other cases $4V\pi^{l-2n}$ has order $l$. The residue field has only one nonzero element. Thus each new monomial is distinct from all the earlier ones.
+
+No odd $l\le n$ can occur. Up to such a first occurrence $T=0$, and $V$ agrees with a unit square modulo $\pi^{n+1}$. The difference of two unit squares of order below $2n$ has even order, by factoring the difference or expanding about one of the roots. This excludes the occurrence. Consequently every nonconstant monomial added has odd degree less than $n$. At termination Newton correction gives an actual square. If $T$ differed from $P_j$, their binary difference would give a square class with odd pole of degree less than $n$, or the constant class of $5$. Both are excluded by the valuation proof of Lemma~\ref{s155:lem:detect}. Here multiplication of the two representatives gives the representative of the binary difference modulo errors of order greater than $2n$, by the same estimates as in Lemma~\ref{s155:lem:Dmap} with pole bound $n-1$. This proves the assertion.
+\end{proof}
+
+\begin{example}[A pole removed at index eight]
+In degree $j=8$ the original solution has order $-24$ and the weight is $17$. The diagonal alone leaves order $-7$. The path character is the one in degree one. We use $\alpha_8^2+\alpha_8=u^{-5}+u^{-1}$ and obtain order $17-5/2=29/2$ after restoration. The difference of the two stripped solutions comes from $k$. Its regularity in the final comparison uses the prime equation between regular flags.
+\end{example}
+
+The base ring $B$ allows arbitrary base change of the resulting flag and its operator matrices with their indicated source and target. This is a descent on the first tangent at precision four. A moving point and the mixed arrows of the marked site carry further data.

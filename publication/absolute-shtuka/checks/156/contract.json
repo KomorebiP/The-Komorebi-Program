@@ -1,0 +1,42 @@
+{
+  "claim_id": "WP156",
+  "mathematics": {
+    "assertion_tested": "Match the two-term principal part at two periods for 32 odd indices, compare old and new shell calculations, and check the cleared local congruence at 62 representatives.",
+    "coefficient_domain": "Exact integers, binary series and cyclotomic integer rings.",
+    "conventions": "q=1+u, E has order 4N, v(E-1)=1. Compare all nonpositive coefficients including constants.",
+    "inputs": [
+      "Odd m between 1 and 63; 12 old rows, four fresh shell calculations and independent witnesses",
+      "N=8,16,32,64,128; odd a below N/2"
+    ],
+    "bounds": {
+      "max_m": 63,
+      "max_N_for_clearing": 128,
+      "paired_periods": 2
+    },
+    "non_claims": [
+      "Does not prove the uniform theorem or independent recognition."
+    ]
+  },
+  "execution_artifacts": [
+    "checks/156/uniform.py",
+    "checks/155/checks.py",
+    "checks/155/finite.json"
+  ],
+  "software": [
+    {
+      "name": "CPython",
+      "version": "3.12.14"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "decoder": {
+    "input": "Path products Q_j in Z[eta] for eta of order 256 and 1 <= j <= 31. No cyclic data during reconstruction.",
+    "checks": "Verify all witnesses in Z[pi] before testing the recovered coefficients against uniform.json.",
+    "source": "checks/156/decode.py",
+    "receipt": "checks/156/decode.json"
+  }
+}
