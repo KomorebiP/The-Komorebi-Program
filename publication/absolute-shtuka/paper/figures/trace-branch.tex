@@ -1,0 +1,15 @@
+
+\draw[kg] (29,93)--(175,93);
+\draw[kt] (175,93) arc[start angle=0,end angle=180,radius=73pt];
+\draw[kc,dashed] (175,93) arc[start angle=0,end angle=-180,radius=73pt];
+\draw[ka,<->] (138.5,151)--(138.5,35);
+\KDot{138.5}{156.22}{Kpine}\KDia{138.5}{29.78}{Kclay}
+\node[right] at (145,157) {$T$};\node[right] at (145,30) {$T^{-1}$};
+\KDot{29}{93}{Kink}\KDot{175}{93}{Kink}
+\node[left,fill=white] at (24,93) {$-1$};\node[right,fill=white] at (180,93) {$1$};
+\draw[ka,->] (206,93)--(244,93) node[midway,above] {$z$};
+\draw[kt] (260,93)--(412,93);
+\foreach \x/\t in {260/{-4},374/{-1},412/0}{\KDot{\x}{93}{Kink}\node[below] at (\x,87) {$\t$};}
+\draw[ka,->] (374,139)--(374,100);
+\node at (344,155) {$2\cos(\pi/3)-2=-1$};
+\node at (336,36) {$\omega=\dfrac{(dz)^2}{z(z+4)}$};

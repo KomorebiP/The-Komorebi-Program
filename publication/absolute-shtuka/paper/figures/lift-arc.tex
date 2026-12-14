@@ -1,0 +1,20 @@
+
+\draw[kg] (12,95)--(175,95) (102,5)--(102,185);
+\draw[ka] (102,95) circle[radius=73pt];
+\draw[kt,line width=3pt] (175,95) arc[start angle=0,end angle=45,radius=73pt];
+\foreach \a in {0,90,180,270}{\KDot{102+73*cos(\a)}{95+73*sin(\a)}{Kpine}}
+\foreach \a in {45,135,225,315}{\KDia{102+73*cos(\a)}{95+73*sin(\a)}{Kclay}}
+\draw[ka] (102,95)--(153.62,146.62);
+\draw[ka,->] (139,95) arc[start angle=0,end angle=45,radius=37pt];
+\node[fill=white,km] at (126,104) {$\theta$};
+\node[anchor=west,fill=white] at (182,95) {$1$};
+\node at (164,157) {$\eta$};
+\draw[kg] (210,10)--(210,180);
+\draw[ka,->] (251,31)--(420,31) node[right] {$s$};
+\draw[ka,->] (251,31)--(251,175) node[above] {$x_{\rm sp}$};
+\draw[kg,dashed] (326,31)--(326,92)--(251,92);
+\draw[kg,dashed] (401,31)--(401,153)--(251,153);
+\draw[kt] plot[domain=0:1,samples=60,variable=\t] ({251+150*\t},{31+122*sin(90*\t)^2});
+\foreach \x/\lab in {251/0,326/{1/2},401/1}{\node[below,km] at (\x,27) {$\lab$};}
+\node[left,km] at (246,92) {$1/2$};\node[left,km] at (246,153) {$1$};
+\KDot{251}{31}{Kpine}\KDot{326}{92}{Kink}\KDia{401}{153}{Kclay}

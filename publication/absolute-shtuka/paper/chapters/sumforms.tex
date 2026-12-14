@@ -5,25 +5,25 @@ Fix a finite nonempty set $\mathcal W$ of distinct alternating words, with the e
 \[
              V=\bigoplus_{w\in\mathcal W} W_w^{\oplus m_w}.
 \]
-For a commutative ring $A$, let $\mathcal T(A)$ consist of block matrices $C=(C_{wv})$ with blocks of size $m_w$ by $m_v$ over $A$ and $C_{wv}=0$ unless $v\preceq w$. Write $\mathcal G(A)=\mathcal T(A)^\times$. Order the words by nondecreasing length. The matrices are lower block triangular and are invertible in this algebra exactly when each diagonal block is invertible. Indeed the strictly lower block ideal is nilpotent.
+For a commutative ring $A$, let $\mathcal T(A)$ consist of block matrices $C=(C_{wv})$ with blocks of size $m_w$ by $m_v$ over $A$ and $C_{wv}=0$ unless $v\preceq w$. Write $\mathcal G(A)=\mathcal T(A)^\times$. Order the words by nondecreasing length. The matrices are lower block triangular and are invertible in this algebra exactly when each diagonal block is invertible. Indeed the strictly lower block ideal is nilpotent. We read the allowed positions from the paths in Figure~\KLink{prefix}.
 
-\begin{figure}[htbp]
+\begin{figure}[htbp]\KAnchor{prefix}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
 \node (n) at (0,0) {$\varnothing$};
 \node (x) at (2,1) {$X$}; \node (y) at (2,-1) {$Y$};
 \node (xy) at (4,1) {$XY$}; \node (yx) at (4,-1) {$YX$};
 \node (xyx) at (6.1,1) {$XYX$};
-\draw[->] (n)--(x);\draw[->] (n)--(y);
-\draw[->] (x)--(xy);\draw[->] (y)--(yx);\draw[->] (xy)--(xyx);
-\node at (10.3,0) {$\left(\begin{smallmatrix}
+\draw[->] (n)--(x);\draw[kc,->,dashed] (n)--(y);
+\draw[->] (x)--(xy);\draw[kc,->,dashed] (y)--(yx);\draw[->] (xy)--(xyx);
+\node at (10.3,0) {\small\setlength{\arraycolsep}{3pt}\renewcommand{\arraystretch}{1.02}$\left(\begin{matrix}
  *&0&0&0&0&0\\
  *&*&0&0&0&0\\
  *&0&*&0&0&0\\
  *&*&0&*&0&0\\
  *&0&*&0&*&0\\
  *&*&0&*&0&*
- \end{smallmatrix}\right)$};
+ \end{matrix}\right)$};
 \end{tikzpicture}
 \caption{The six words are ordered as $\varnothing,X,Y,XY,YX,XYX$. A directed path from a column word to a row word permits a block. The diagonal uses paths of length zero.}\label{fig:prefix}
 \end{figure}
@@ -126,4 +126,4 @@ Evaluate $I$ and its inverse in integral fiber bases at this point. They are rat
 Equation \eqref{e:12} glues both maps in summand presentations on all charts and detects the arrow equations and the two inverse identities. The constructions commute with truncation by uniqueness. Each local correction is an integral combination of compatible prefix maps with coefficients in $\Z_p$, so it respects the local effective modifications whenever the given $J_p$ do. Every automorphism belongs to $\mathcal G(\Z)$ by the endomorphism calculation. All preserve the weight filtration, so the image filtration on $E$ is independent of the isomorphism.
 \end{proof}
 
-For a single word repeated $m$ times the group is $\operatorname{GL}_m(\Z)$. For pairwise incomparable words it is the product of these groups. Comparable words introduce precisely the additional triangular blocks shown in Figure~\ref{fig:prefix}. The proof concerns forms of a specified sum with those local types. It does not classify nonsplit extensions with different local types.
+For a single word repeated $m$ times the group is $\operatorname{GL}_m(\Z)$. For pairwise incomparable words it is the product of these groups. Comparable words introduce precisely the additional triangular blocks shown in Figure~\KLink{prefix}. The proof concerns forms of a specified sum with those local types. It does not classify nonsplit extensions with different local types.

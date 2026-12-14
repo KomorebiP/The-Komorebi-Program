@@ -23,14 +23,14 @@ The upper triangular differential system with identity initial condition reads
 $T'_{ij}(s)=\omega_{w_{i+1}}(s)T_{i+1,j}(s)$ above the diagonal. Integration from $a$ proves the formula by induction. In the simplex $b>s_1>\cdots>s_m>a$, separate the cases with exactly $r$ times exceeding $c$. The boundary has measure zero. The two sets of ordered times now vary independently, giving the product and the sum. For the bound, replace every density by $1/s+1/(1-s)$. The resulting product is symmetric, and the simplex is one of $m!$ equal regions in the cube. The integral of this positive density on the interval is $L_X-L_Y$.
 \end{proof}
 
-\begin{figure}[htbp]
+\begin{figure}[htbp]\KAnchor{simplex}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
-\fill[black!7] (0,0)--(4.3,0)--(4.3,4.3)--cycle;
-\fill[black!15] (1.85,0) rectangle (4.3,1.85);
+\fill[Kmist] (0,0)--(4.3,0)--(4.3,4.3)--cycle;
+\fill[Ksand] (1.85,0) rectangle (4.3,1.85);
 \draw (0,0) rectangle (4.3,4.3);
 \draw (0,0)--(4.3,4.3);
-\draw[dashed] (1.85,0)--(1.85,1.85)--(4.3,1.85);
+\draw[kc,dashed] (1.85,0)--(1.85,1.85)--(4.3,1.85);
 \foreach \x/\lbl in {0/a,1.85/c,4.3/b}{
  \node[below] at (\x,0) {$\lbl$}; \node[left] at (0,\x) {$\lbl$};}
 \node at (1.24,.50) {$1$}; \node at (3.06,.89) {$2$}; \node at (3.6,2.55) {$3$};
@@ -66,7 +66,7 @@ Take $a=1/3$ and $b=2/3$. Then $L_X=-L_Y=\log2$. The strict inequality $J_{XY}>J
  \omega_X(s_1)\omega_Y(s_2)-\omega_Y(s_1)\omega_X(s_2)
  =\frac{s_1-s_2}{s_1s_2(1-s_1)(1-s_2)}>0 .
 \]
-The sign agrees with the ordering of Figure~\ref{fig:simplex}.
+The sign agrees with the ordering of Figure~\KLink{simplex}.
 \end{example}
 
 \subsection{A rational enclosure for the full six by six matrix}\label{sec:enclose}

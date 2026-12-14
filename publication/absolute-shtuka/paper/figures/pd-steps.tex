@@ -1,0 +1,14 @@
+
+\foreach \x/\v in {0/1,1/s,2/{s^{[2]}},3/{s^{[3]}},4/{s^{[4]}},5/{s^{[5]}}}{
+\pgfmathtruncatemacro{\j}{\x+1}
+\begin{scope}[shift={({100+60*\x},0)}]
+\ifnum\j=3\fill[Ksand] (-23,2) rectangle (23,124);\fi
+\node (a) at (0,109) {$\v$};
+\node (b) at (0,51) {$s^{[\j]}$};
+\draw[->,kt] (a)--node[right,km] {$\times\j$} (b);
+\node at (0,14) {$\j\Z$};
+\end{scope}}
+\draw[kg] (0,32)--(424,32);
+\Khead{0}{109}{SOURCE}
+\Khead{0}{51}{TARGET}
+\Khead{0}{14}{IMAGE}

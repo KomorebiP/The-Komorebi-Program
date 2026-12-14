@@ -1,0 +1,11 @@
+
+\node (o) at (12,82) {$1$};
+\node (a) at (121,134) {$k$};\node (b) at (121,30) {$g$};
+\node (c) at (222,134) {$gk$};\node (d) at (222,30) {$kg$};
+\draw[kt,->] (o)--node[above,sloped] {$-1$} (a);\draw[kt,->] (a)--node[above] {$5$} (c);
+\draw[kc,dashed,->] (o)--node[below,sloped] {$5$} (b);\draw[kc,dashed,->] (b)--node[below] {$-1$} (d);
+\draw[kg] (253,14)--(253,150);
+\node[anchor=west] at (266,134) {$R(g)+125R(k)$};
+\node[anchor=west] at (266,30) {$R(k)-R(g)$};
+\draw[ka,<->] (278,117)--(278,47);
+\node[anchor=west,text=Kclay] at (291,82) {$2\pmod 4$};

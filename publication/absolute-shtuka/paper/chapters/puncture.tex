@@ -85,5 +85,8 @@ Use the shift $sT$ instead of $T$ in \eqref{eq:cyclic}. Multiplying its second-o
 The initial equation holds since $\Delta(s)=0$. The product in \eqref{eq:cmode} solves this recursion, and the second component is the backward difference. Now $Cv(s)=sv(s)$. Comparing the two coefficients proves the matrix equation. Both normalizations follow from the product.
 \end{proof}
 
+For the first four modes we can read the product in \eqref{eq:cmode} from left to right in Figure~\KLink{mode-factors}. Each increase in $n$ changes the role of one factor.
+\KDiagram{mode-factors}{Read each row as the product multiplying $\Delta(s)-z$ in $c_n$. Put $K_j=K(q^j s)$. The terminal $K_j$ becomes an interior factor $1-zK_j$ in the next row.}
+
 The fundamental matrix need not be a chart function. For example its lower left coefficient of $zx^k$ is $-1/(q^k-1)$. The comparison of two fundamental matrices must satisfy stronger bounds than the individual matrices.
 \concord{The chart, step and conventions follow \scite{147}{1} and \scite{149}{1--5}.}

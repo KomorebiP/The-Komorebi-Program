@@ -1,0 +1,17 @@
+
+\draw[kg,->] (10,68)--(185,68) node[right] {$Q$};
+\draw[kg] (87,6)--(87,130);
+\draw[ka] (87,68) circle[radius=55pt];
+\draw[kt,dashed] (87,68)--(182,68);
+\draw[kg] (142,68) \foreach \a in {72,144,216,288,360} {--({87+55*cos(\a)},{68+55*sin(\a)})};
+\foreach \a/\t in {72/1,144/2,216/3,288/4}{
+ \KDia{87+55*cos(\a)}{68+55*sin(\a)}{Kclay}
+ \node at ({87+70*cos(\a)},{68+66*sin(\a)}) {$\ifnum\t=1\zeta\else\zeta^{\t}\fi$};}
+\KDot{142}{68}{Kpine}
+\node[below,text=Kpine] at (148,65) {$1$};
+\draw[kg] (209,7)--(209,132);
+\Khead{230}{119}{THE IDENTITY}
+\node[anchor=west] at (228,95) {$q=1\qquad u=0,\quad t=5$};
+\Khead{230}{65}{THE FOUR PRIMITIVE ROOTS}
+\node[anchor=west] at (228,42) {$q=\zeta^j\qquad u\ne0,\quad t=0$};
+\node[anchor=west,km] at (228,18) {$t=1+q+q^2+q^3+q^4$};

@@ -12,6 +12,7 @@ For $j=2^e b$ with $b$ odd, the image of $z^j$ starts in degree
 with leading coefficient one. Indeed $\bar\Psi_5=z(1+z^2+z^4)$ and the coefficient of $z^2$ in $(1+z^2+z^4)^b$ is one. The indices $\lambda(j)$ are distinct and cover exactly the positive integers other than powers of two. The entire image has zero coefficients at powers of two by Lemma~\ref{s155:lem:forward}. If a series in the source is nonzero, the least $\lambda(j)$ of its supported indices survives. Conversely solve for the input coefficient indexed by $j$ at step $\lambda(j)$, cancelling the current discrepancy there. Each step changes only the current coefficient and possibly those of higher degree. This converges coefficientwise and proves the assertion.
 \end{proof}
 
+For instance $4$ first affects $12$, and $12$ first affects $20$. Both moves stay in the row $e=2$ of Figure~\KLink{doubling}.
 \paperfigure{11}{doubling}{The first exponent affected by adding a monomial of degree $j$. Each row fixes the power of two dividing $j$. The initial diamonds have no incoming arrow.}
 
 
@@ -44,6 +45,7 @@ Use \eqref{s155:eq:general} and the two recurrences of \S\ref{s155:sec:cert} for
 with the listed even $d_m$. The same Newton correction now applies at $v(2)=128$. This checks the criterion through $24$ together with Proposition~\ref{s155:prop:31}. The two doubling identities on $H$ extend the result to all indices with the indicated odd part. Taking $M=23$ in Theorem~\ref{s155:th:propagate} proves the second conclusion. The last shear included is $z^{22}$, of weight $45$. Weight $46$ adds no further shear.
 \end{proof}
 
+Figure~\KLink{certificates} displays the binary digits of the witnesses in both tables. Row $16$ is the first to use the larger field.
 \paperfigure{12}{certificates}{The finite calculation through length $46$. Each mark gives a nonzero bit of a root polynomial. The proof in \S\ref{s155:sec:status} works independently of this table.}
 
 

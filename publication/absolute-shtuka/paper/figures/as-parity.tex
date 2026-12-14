@@ -1,0 +1,14 @@
+
+\Khead{2}{143}{SUCCESSIVE HALVING}
+\Khead{235}{143}{MULTIPLICITY}
+\Khead{357}{143}{RESIDUE}
+\draw[kg] (0,130)--(422,130);
+\foreach \x/\y/\n in {20/108/4,98/108/2,176/108/1,98/66/6,176/66/3,176/24/5}{
+ \node (a\n) at (\x,\y) {$\ifnum\n=1\relax t\else t^{\n}\fi$};}
+\draw[kt,->] (a4)--(a2);\draw[kt,->] (a2)--(a1);\draw[kc,->] (a6)--(a3);
+\foreach \y/\n/\res/\co in {108/3/t/Kpine,66/2/0/Kclay,24/1/{t^5}/Kpine}{
+ \draw[kg] (201,\y)--(235,\y);
+ \node at (275,\y) {$\n\bmod 2$};
+ \draw[->,ka] (315,\y)--(353,\y);
+ \node[text=\co,font=\normalsize] at (386,\y) {$\res$};}
+\draw[kg] (2,87)--(420,87) (2,45)--(420,45);

@@ -26,8 +26,8 @@ where $w_1,\ldots,w_d$ are the letters of the word. Here the first factor is wri
 Distribute the product. A term using $r$ adjacent matrices can contribute only to gap $r$, by $e_{ab}e_{cd}=\delta_{bc}e_{ad}$. Starting in row $i$ there is only one chain of $j-i$ successive adjacent positions ending at column $j$. Its labels must be exactly the displayed letters. Each admissible choice has coefficient one before the scalar factors are inserted.
 \end{proof}
 
-Write $b=f(z)$ and $c=f(-z)$ in the remainder of this calculation. With the later step on the left the letters available in $S(c)S(b)$ are $X,Y,X,Y$, with coefficients $u,uc,u,ub$.
-\begin{figure}[htbp]
+Write $b=f(z)$ and $c=f(-z)$ in the remainder of this calculation. With the later step on the left the letters available in $S(c)S(b)$ are $X,Y,X,Y$, with coefficients $u,uc,u,ub$. Figure~\KLink{choices} separates the pairs contributing to the two quadratic entries.
+\begin{figure}[htbp]\KAnchor{choices}
 \centering
 \begin{tikzpicture}[x=2.1cm,y=1cm,>=stealth]
 \foreach \i/\v/\s in {0/X/u,1/Y/uc,2/X/u,3/Y/ub}{

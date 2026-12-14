@@ -1,0 +1,15 @@
+
+\node (a) at (37,74) {$Q$};
+\node (b) at (175,74) {$Q^p$};
+\draw[kc,dashed,->] (a) to[bend left=41] node[above=2pt] {$W_Q^{-1}$} (b);
+\draw[kt,->] (b) to[bend left=41] node[below=2pt] {$C_Q$} (a);
+\node[kl] at (107,8) {the return on the fiber at $Q$};
+\draw[kg] (217,4)--(217,139);
+\Khead{238}{130}{EIGENVALUES AT $p=2$}
+\foreach \i/\v in {0/1,1/2,2/4,3/8}{
+ \begin{scope}[shift={(0,{19+28*\i})}]
+ \node[anchor=east,km] at (264,0) {$i=\i$};
+ \draw[kg] (278,0)--({278+14*\v},0);
+ \draw[kt] (278,0)--({278+14*\v},0);
+ \KDot{278+14*\v}{0}{Kpine}\node[right] at ({284+14*\v},0) {$\v$};
+ \end{scope}}

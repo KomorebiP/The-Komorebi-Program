@@ -35,7 +35,7 @@ flags=[]
 mathfonts=set()
 
 def pdf():
-    return canvas.Canvas(io.BytesIO(),pagesize=(W,H),invariant=1,pageCompression=1)
+    return canvas.Canvas(io.BytesIO(),pagesize=(W,H),invariant=1,pageCompression=1,initialFontName='body')
 def fill(c):cv.setFillColor(color(c))
 def rect(x,y,w,h,c,stroke=None,lw=.7):
     if c:fill(c)

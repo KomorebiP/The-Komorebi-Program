@@ -1,0 +1,19 @@
+
+\draw[ka] (93,91) circle[radius=66pt];
+\draw[kg] (159,91) \foreach \i in {1,...,6} {--({93+66*cos(60*\i)},{91+66*sin(60*\i)})};
+\foreach \i in {0,...,5}{
+\node[km] at ({93+82*cos(60*\i)},{91+82*sin(60*\i)}) {$\i$};}
+\draw[kt] (126,148.16)--(126,33.84);
+\draw[kc,dashed] (60,148.16)--(60,33.84);
+\foreach \y in {148.16,33.84}{\KDot{126}{\y}{Kpine}\KDia{60}{\y}{Kclay}}
+\KDot{27}{91}{Kblue}
+\draw[fill=white,draw=Kmuted] (159,91) circle[radius=2.5pt];
+\Khead{201}{162}{PRIME}
+\Khead{283}{162}{EXPONENTS}
+\Khead{387}{162}{SUM}
+\draw[kg] (209,147)--(420,147);
+\foreach \p/\y/\v/\res/\col in {{=2}/124/{2,4}/{-1}/Kclay,{=3}/88/{3,3}/{-2}/Kblue,{\ge5}/52/{1,5}/1/Kpine}{
+ \node at (232,\y) {$p\p$};
+ \node[text=\col] at (307,\y) {$(\v)$};
+ \node at (397,\y) {$\res$};}
+\node[kl] at (307,17) {powers of $X$ modulo six};

@@ -1,0 +1,21 @@
+
+\foreach \x in {0,228}{
+\begin{scope}[shift={(\x,0)}]
+\foreach \i in {0,...,4}{
+ \node[km] at (7,{116-20*\i}) {$\i$};
+ \node[km] at ({27+20*\i},134) {$\i$};
+ \foreach \j in {0,...,4}{
+ \ifnum\j<\i\relax\else
+ \fill[Kink!7] ({18+20*\j},{107-20*\i}) rectangle ++(18,18);
+ \fi}}
+\KDot{87}{116}{Kpine}\KDot{107}{96}{Kpine}
+\end{scope}}
+\Khead{0}{158}{BOUNDED PRIME CLASSES}
+\Khead{228}{158}{REAL LOGARITHM}
+\draw[kg] (207,14)--(207,163);
+\draw[kc] (104,113)--(110,119) (104,119)--(110,113);
+\KDia{335}{116}{Kclay}
+\node[anchor=west] at (126,108) {$\lambda_{p,4}=0$};
+\node[anchor=west] at (352,108) {$3\zeta(4)$};
+\KDot{27}{10}{Kpine}\node[anchor=west] at (38,10) {$\lambda_{p,3}\ne0$};
+\KDot{255}{10}{Kpine}\node[anchor=west] at (267,10) {$-2\zeta(3)$};

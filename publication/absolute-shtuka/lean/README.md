@@ -1,6 +1,6 @@
 # Selected formal statements
 
-**Komorebi P. · Working paper 0.10.1**
+**Komorebi P. · Working paper 0.11**
 
 The seven source files are independent Lean units. Each states its own hypotheses. The linked reports record the compiler version and the output of the axiom queries. They cover selected steps of the [working paper](../README.md).
 
