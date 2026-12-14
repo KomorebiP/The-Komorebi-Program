@@ -1,0 +1,83 @@
+\subsection{Computing the transport before division}\label{sec:taylorarray}
+We make \eqref{e:11} effective at every finite order. In this calculation $i$ labels a chart and $j$ denotes a weight gap. To identify the logarithmic coefficients $F_i$, we substitute the three inverse coordinates into $\Omega$.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Mark & $x$ as a function of $a$ & $F_i(a)$ & $F_i(0)$\\
+\midrule
+$0$ & $a$ & $N+\dfrac{a}{a-1}M$ & $N$\\[4pt]
+$1$ & $1-a$ & $M+\dfrac{a}{a-1}N$ & $M$\\[4pt]
+$\infty$ & $1/a$ & $-N+\dfrac{1}{a-1}M$ & $-N-M$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance $1-x=(a-1)/a$ on the last row, so its log derivative in the frame $da/a$ is $a/(a-1)-1=1/(a-1)$. The three residues sum to zero.
+
+Let $R_i=F_i(0)$ and $Q_0=M,Q_1=N,Q_\infty=M$. Put $\rho=a/(a-1)$. Then the coefficient of the equation in the displacement variable is
+\begin{equation}\label{eq:Brec}
+ B(z)=\frac{R_i}{1+z}+\frac{\rho Q_i}{1+\rho z},\qquad
+ B_n=[z^n]B(z)=(-1)^n(R_i+\rho^{n+1}Q_i).
+\end{equation}
+It is enough to keep one matrix per displacement degree. With $T(z)=\sum T_n z^n$ put $T_0=I$. Comparison in $T'=BT$ gives
+\begin{equation}\label{eq:Trec}
+ (n+1)T_{n+1}=\sum_{k=0}^{n} B_k T_{n-k}.
+\end{equation}
+Thus for $F=B_0$ the first three coefficients are
+\[
+ T_1=F,\qquad 2T_2=F^2+B_1,\qquad
+ 6T_3=F^3+F B_1+2 B_1F+2B_2 .
+\]
+The different factors of $F B_1$ and $B_1 F$ are forced by the order of transport.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.55cm,y=.76cm,>=stealth,font=\small]
+\node[anchor=east] at (-.5,0) {gap $j$};
+\foreach \j in {1,2,3,4,5}{
+ \node at (0,-\j) {$\j$};
+ \foreach \r in {0,1,2}{
+ \pgfmathtruncatemacro{\n}{\j+\r}
+ \node[draw,minimum width=11mm,minimum height=5.5mm] (q\j\r) at (\n,-\j) {$T_{\n}$};
+ }}
+\foreach \n in {1,...,7}{\node at (\n,0) {$\n$};}
+\node at (4,.7) {displacement degree};
+\foreach \j/\k in {1/2,2/3,3/4,4/5}{
+ \foreach \r in {0,1,2}{\draw[->,thin] (q\j\r)--(q\k\r);}
+}
+\end{tikzpicture}
+\caption{The blocks needed for a six-grade word modulo $t^3$. The three diagonals correspond to residual orders $0,1,2$ after division by $t^j$. Each box denotes only the gap-$j$ block of the indicated coefficient.}\label{fig:taylorslice}
+\end{figure}
+
+\begin{proposition}[A denominator for the rational model]\label{prop:taylorcost}
+For integral adjacent matrices, largest weight gap $d\ge1$ and $t^L=0$, the single integer
+\[
+                          (L-1+d)!
+\]
+clears every entry of \eqref{e:11} on the indicated charts and mixed unit opens. It also clears the inverse transport. The bound concerns the rational model before any further comparison with the local lattices.
+\end{proposition}
+\begin{proof}
+Equation \eqref{eq:Trec} shows inductively that $n!T_n$ is integral in the localized spatial ring. Indeed multiply the right side by $n!$ and use $(n-k)!\mid n!$. Since each $B_k$ lowers weight by one, a gap-$j$ term requires degree $n\ge j$. On a mixed open the displacement is $t$ times an integral expression. For example in the ordinary $x$ coordinate its difference is $-t H_0/(S_i S_j)$ with the homogeneous scale factors of \sref{4}, and the starting spatial coordinate is a unit. The other coordinates change the multiplier by integral units. Here $S_i,S_j$ denote the scale factors of \sref{4} taken in first coordinates.
+
+For $g(d_{\rm src})^{-j}$ expand each factor of \sref{8} by the negative binomial formula. A monomial using exponents $a_{p,k}$ has explicit $t$-degree $b=\sum_{p,k}p^k a_{p,k}$. Its denominator divides $\prod_{p,k}p^{a_{p,k}}$, apart from the already inverted unit coefficients of the chart. For each prime $p$ the loss is at most $\lfloor b/p\rfloor$, so $b!$ clears that monomial. This argument uses the explicit powers only. Any additional dependence on $t$ in the unit coefficients is integral.
+
+Now a product of such a term with the Taylor coefficient of degree $n$ in gap $j$ has an explicit factor $t^{n+b-j}$. For a surviving product we have $n+b\le L-1+j$. Its denominator divides $n!b!$, which divides $(n+b)!$ and hence $(L-1+d)!$. The factors $U^i$ are integral units. For the inverse use the reverse arrow, with the same order because the two parameters differ by a unit. This proves the assertion.
+\end{proof}
+
+\begin{example}[The block from weight two to weight zero]\label{ex:atthird}
+Take the word $XY$, start on the first chart at $a=1/3$ and take displacement $z=th$ with $h$ scalar. Then $\rho=-1/2$, $N=e_{01}$ and $M=e_{12}$. The three relevant Taylor coefficients are
+\[
+ T_{01}(z)=z-\frac{z^2}{2}+O(z^3),\qquad
+ T_{12}(z)=-\frac z2-\frac{z^2}{8}+O(z^3),
+ \qquad T_{02}(z)=-\frac{z^2}{4}+\frac{z^3}{8}+O(z^4).
+\]
+For the last entry \eqref{eq:Trec} gives $\rho/2$ and $-(\rho^2+2\rho)/6$. Work over the rationals, with $v=1$ and the same divisor, so $U=1$. Since $g=1+O(t^2)$, the normalized matrix through first order is
+\[
+ A\equiv
+ \begin{pmatrix}
+ 1& h-th^2/2&-h^2/4+th^3/8\\
+ 0&1&-h/2-th^2/8\\
+ 0&0&1
+ \end{pmatrix}\pmod{t^2}.
+\]
+Specialization to $a=1/3$ has already evaluated a spatial unit at a rational number. In particular the denominator $8$ is compatible with the universal bound $3!$ in the localized spatial ring. Setting $t^2=0$ in the original Taylor matrix before dividing would instead erase the entire last entry.
+\end{example}

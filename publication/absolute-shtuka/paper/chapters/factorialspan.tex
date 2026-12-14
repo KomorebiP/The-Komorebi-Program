@@ -1,0 +1,74 @@
+\chap{A factorial lattice for every alternating word}{factorialspan}
+The preceding correspondence normalizes the step, prime modification and unit windings at infinity for one mixed word. For arbitrary length there is a uniform construction if we first normalize the step and retain the remaining two actions. It also identifies where the extra entries of those actions can lie.
+
+\subsection{A finite logarithm in a factorial basis}
+Take a regular cyclic system in weights $0,\ldots,d$ as in Theorem~\ref{thm:cyclic}. Evaluate its step at the fixed point $w=0$, denoting this matrix by $A_*$. By Theorem~\ref{thm:formalforward}, $A_*=I\bmod u$. By the prescribed adjacent entries its first upper band is $uJ$, with $J$ the single shift. Put
+\[
+   B=(A_*-I)/u,\qquad L=\log(I+u B)/u,\qquad
+   H_{i,\bullet}=e_0^{\mathsf t} L^i,\qquad
+   T=\operatorname{diag}(i!)_{i=0}^d .
+\]
+Here $B$ is strictly upper triangular and integral, and $H$ is upper unipotent. Both are independent of $w$. The logarithm is finite. As in \cross{twosectors}, $H L=JH$.
+
+\begin{lemma}\label{lem:factorialrows}
+For $i\le j$ the entries of $H$ and $H^{-1}$ become integral after multiplication by $j!/i!$. In particular $T^{-1}HT$ and its inverse are integral unipotent matrices.
+\end{lemma}
+\begin{proof}
+Define signed integers $s(r,i)$ by the coefficients of $X(X-1)\cdots(X-r+1)$. Comparing powers of $X$ in $(1+z)^X=\exp(X\log(1+z))$ gives
+\[
+           L^i=\sum_{r=i}^{d}
+                 \frac{i!}{r!}s(r,i)\, u^{r-i} B^r.
+\]
+For $i=0$ use the empty product. The entry in column $j$ of row zero of $B^r$ vanishes for $r>j$. Thus $j!/i!$ clears every contributing coefficient. The assertion on the inverse follows by taking the finite unipotent inverse of $T^{-1}HT$.
+\end{proof}
+
+\begin{theorem}[An integral forward correspondence]\label{thm:factorialspan}
+Set $P=H^{-1}T$ and $Q=d!\,T^{-1}H$ in this theorem. Then $P,Q$ are integral and $PQ=QP=d!I$. The systems given by
+\begin{equation}\label{eq:factorialsystem}
+  A^\#=P^{-1} A P,\qquad G^\#=P^{-1}G\varphi P,\qquad
+          W_h^\#=P^{-1} W_h\gamma_h P
+\end{equation}
+over the rationalized chart are integral over the original chart. They retain the Frobenius row factors and inverse numerators. At infinity,
+\begin{equation}\label{eq:pascal}
+    A_*^\#=T^{-1}\exp(uJ)T,\qquad
+          (A_*^\#)_{ij}=\binom ji u^{j-i}\quad(i\le j).
+\end{equation}
+The exponent-zero entry is one. For diagonal weights $c_j>0$ integral with $c_0=1$, integrality at all primes of the corresponding diagonally rescaled exponential requires $j!\mid c_j$. Thus the factorial diagonal is componentwise minimal for this exponential model.
+
+With the same marked extension input as in \cross{intersection}, the modified objects and the two maps descend to $\Y$, with the displayed scalar products and the local effective modifications. The construction on cyclic systems respects standard prefix inclusions in adapted frames.
+\end{theorem}
+\begin{proof}
+An entry of $P$ is $j!(H^{-1})_{ij}$, and an entry of $Q$ is $(d!/i!)H_{ij}$. Both are integral by Lemma~\ref{lem:factorialrows}. The product identities are exact. For any integral upper triangular $M$, the matrix $T^{-1}MT$ is integral, since $i!\mid j!$ for $i\le j$. Hence
+\[
+ P^{-1}M\theta P=(T^{-1}HT)(T^{-1}MT)
+                           \theta(T^{-1}H^{-1}T)
+\]
+is integral for each of the three substitutions $\theta$. The step fixes $H$ and $T$. For $M=G$, all entries in row $r$ have factor $[p]_q^r$. Left multiplication by an integral upper triangular matrix in row $i$ uses only $r\ge i$, and right multiplication does not mix rows. Thus the required row factors persist. The squares descend by torsion-freeness and the inverse numerators exist integrally by \cross{localapplication}. Direct conjugation gives \eqref{eq:pascal}. For the minimality assertion use the coefficient $c_j/j!$ of $u^j$ in entry $0j$ of the rescaled exponential.
+
+The two maps intertwine the systems by construction and the product identities, first after rationalization and then integrally. As in Theorem~\ref{thm:xyspan}, they respect the effective inverse numerators before passing to torsion tests. The adjacent entries of $A$ are unchanged by conjugation with $H$, since $A$ and $H$ are upper unipotent. Conjugation by $T$ then multiplies the entry in row $i$ by $i+1$. The marked test \eqref{eq:boundarytest} and the common integral residue conditions consequently hold, and the graded maps are the integer matrices $T$ and $d!T^{-1}$. Apply the extension result and Theorem~\ref{thm:glue} as in \cross{intersection}.
+
+For a standard prefix inclusion the initial square blocks of the original matrices are the prefix matrices. All powers, the finite logarithm, the rows $e_0^{\mathsf t} L^i$ and the inversion in the proof restrict to these same blocks. The diagonal $T$ also restricts. This proves compatibility for $P$ and the modified inclusions. The inverse numerator restricts with the ratio of the two factorials. A change of splitting with identity graded map need not preserve the displayed adjacent functions. The stated prefix calculation uses compatible representatives with those functions. It does not assert independence of the chosen cyclic row.
+\end{proof}
+
+\subsection{What remains after the factorial change}
+Write $J_T=T^{-1}JT$, with $(J_T)_{i,i+1}=i+1$. At infinity take either $C=G^\#_*$ and $b=[p]_q$, or $C=W^\#_{h,*}$ and $b=[h]_q/h$. Consider these matrices in the fraction field of $\Z_p[[u]]$.
+
+\begin{proposition}[The residual comparison at infinity]\label{prop:factorcentral}
+The matrix $C D(b)^{-1}$ is a polynomial in $J_T$ with constant term one and degree at most $d$. In particular any two such residual matrices commute. Equivalently $D(b)^{-1}C$ is a polynomial in the same shift. This latter matrix is integral, and its coefficient of $J_T^j$ lies in $(1/j!)\Z_p[[u]]$.
+\end{proposition}
+\begin{proof}
+At the fixed point the prime square reads $\exp(uJ_T)C=C\exp(u b J_T)$. The winding square reads $\exp(huJ_T)C=C\exp(hu b J_T)$. Take the finite logarithm after conjugating by $C$ and cancel the nonzero scalar in the fraction field. Both give $J_T C=b C J_T$. Since $J_T D(b)=b D(b)J_T$, either removal of the diagonal leaves a matrix commuting with $J_T$. A matrix commuting with this single shift is uniquely determined by its first row: each subsequent row is the previous row times $J_T$ divided by its next index. The powers $J_T^j$ have first rows $j!e_j^{\mathsf t}$, giving the assertion. The left removal is integral by the prime row factors or by invertibility of the winding factors. Read its first row to obtain the coefficient bound.
+\end{proof}
+
+The commutativity assertion applies to the residual matrices. The semilinear comparisons still act on the coefficients and conjugate by their diagonal weights. For example, if $C_i=D(b_i)U_i$ has substitution $\theta_i$, then the residual of $C_1\theta_1 C_2$ is
+\[
+        D(\theta_1 b_2)^{-1}U_1 D(\theta_1 b_2)\,\theta_1 U_2 .
+\]
+Conjugation multiplies the coefficient of $J_T^j$ by $(\theta_1 b_2)^j$. One must retain these weights when testing for a common change of frame.
+
+\begin{example}[Why the two denominators differ]
+For $XY$ the entries of $H^{-1}$ in positions $(1,2)$ and $(0,2)$ are $-u/2$ and zero. The additional $(0,2)$ entry $-u^2/12$ of Proposition~\ref{prop:costinfty} is a multiple of the square of the shift. It leaves the step normalization unchanged while correcting the winding. Thus the factorial $2!$ for the step and the denominator $12$ for the simultaneous graded-identity normalization answer different questions.
+\end{example}
+
+\subsection{Recognition after the forward construction}
+We now have integral forward correspondences for every finite alternating word, a simultaneous mixed comparison for $XY$, formal endpoint comparisons of all orders in characteristic zero and a real comparison recovered from two operations with the same target. In the factorial frame the remaining endpoint equations involve one commutative nilpotent algebra with the indicated weights. We have no general integral trivialization of these residual comparisons compatible with all the changes of marked chart. A proof using a different correspondence would have to compare the lattices, the given witnesses and the real normalizations directly. It would also have to identify the independent source with the stated arithmetic and real tests, or prove a characterization implying those identifications. We therefore retain the qualification in the title.

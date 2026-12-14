@@ -1,0 +1,59 @@
+\subsection{The two directions beyond square zero}
+There are two possible directions of comparison. In the direction of Frobenius we can pass all the way to the nonlinear equations. In the direction of Proposition~\ref{prop:powerwits} there is an obstruction to doing this, visible on a finite group at a mark.
+
+\begin{theorem}[Forward comparison]\label{thm:forwardpower}
+On the projected $p$-nilpotent presentation of \sref{4}, simultaneous application of Witt Frobenius $F_p^a$ to the Witt data and of the power $l=p^a$ to the marked coordinates and ordinary ratios defines a functor, including mixed changes of label. On the cyclic presentations it takes the source at $q$ to that at $q^k$ after an invertible divisor change. On their fixed-frame tangent equations the resulting forward map is
+\begin{equation}\label{eq:forwardrows}
+           b=l c,\qquad h_j=l V_j^{-1} g_{j+a}.
+\end{equation}
+Its composite with Proposition~\ref{prop:powerwits} in either order is multiplication by $lS$ on the entire tuple of tangent data. This identity holds over arbitrary test algebras for the displayed equations.
+\end{theorem}
+\begin{proof}
+Work first with one Frobenius. Its first coordinate on the divisor is $t^p+p d_{p,1}$, nilpotent when $t$ and $p$ are nilpotent. Its next Witt coordinate reduces to $d_{p,1}^p$ modulo $p$. Indeed over the universal integer polynomial ring subtract $(t^p+p d_{p,1})^p$ from $w_{p,2}(d)$ and divide by $p$ before reduction. Thus the next coordinate is a unit, as required in \sref{4}. The test ring is unchanged. If $1-x$ is a unit then $1-x^p$ is a unit since it agrees with $(1-x)^p$ modulo the nilpotent ideal $(p)$. Invertibility of the marked equation on a mixed overlap is also preserved.
+
+Witt Frobenius is a ring map with $F_p([x])=[x^p]$. It therefore takes every matrix $M_i([x])$ to $M_i([x^p])$, including the entry $1-[x]$. Applying it to the same-label and mixed equations and to the composition laws of \sref{3} proves functoriality on the projected presentation. This operation is on the label coordinates of the presentations. It does not require the generally false identity $1-x^p=(1-x)^p$ over the test ring. On a chosen $p$th root one takes its $p$th power, respecting the root equation and the power map on frame changes. Iterate $a$ times. All operations commute with base change.
+
+In the cyclic case write $d_q=P_p([q])$ with $P_p(T)=[p]_T$ as in \cross{primitive}. Then
+\[
+       d_{q^k}=F_p^a(d_q) W,\qquad
+       W=\frac{S_m([q]^{lp})}{S_m([q]^l)},\qquad w_j(W)=V_j .
+\]
+These are identities in the Witt ring, with a unit denominator by reduction at $(p,u)$. Reframing a divisor by $W$ divides its outgoing divisibility witness by $W$ and changes a divisor arrow $v$ between frames by $W_{\rm source}^{-1}v W_{\rm target}$. The composition laws respect these replacements by cancellation. Thus the construction also applies before linearization. On fixed-frame rooted ratios it reads
+\[
+       (y,h)\longmapsto (y^l,W^{-1}F_p^a h),\qquad
+       [y]^p=1+d_q h .
+\]
+Successive cyclic changes of this type compose. For a further exponent $p^{a'}m'$ the two frame units multiply as $F_p^{a'}(W)W'$ by $S_{mm'}(T)=S_m(T)S_{m'}(T^m)$.
+
+For a square-zero witness with coordinates $\epsilon g_i$, its $i$th ghost is $\epsilon p^i g_i$. A shift by $a$ ghosts therefore has coordinates $\epsilon p^a g_{j+a}$. This calculation is a polynomial identity by first using integer-torsion-free variables. It gives \eqref{eq:forwardrows} after the frame change. The map takes solutions to solutions by \eqref{eq:powerwitfacts}. Composing on a high row cancels $V_j$ with its inverse. In the opposite composite at a low row $i<a$ use
+\[
+           p(S/P_i)\,l c=l(S/P_i)P_i g_i=lSg_i .
+\]
+The ratio coordinate transforms by $lS$ as well. No witness is recovered by division on a torsion ring.
+\end{proof}
+
+\begin{theorem}[Nonlinear obstruction in the reverse direction]\label{thm:reversepower}
+For $a>0$ the map of Proposition~\ref{prop:powerwits} cannot be the differential of a natural composition-preserving reverse map on all the rooted fixed-frame stabilizers at the marked zero. Even its ratio coordinate fails to extend. On the subgroup of $p$th roots of unity with zero witness, the first failure of the multiplicative ratio law in total augmentation degree occurs exactly at degree $p$.
+\end{theorem}
+\begin{proof}
+Use the $A_n$-algebra $B=\mathbb F_p[u]/(u^{e_n})$ with $z_n=0$. At the marked zero on the $q'$ side, a ratio $y$ with $y^p=1$ and witness zero is an automorphism. Composition multiplies these ratios. Thus a proposed reverse map followed by projection to the ratio would give a homomorphism $\mu_{p,B}\to\mathbb G_{m,B}$, whose derivative is $S$ by Proposition~\ref{prop:powerwits}.
+
+Writing $y=1+w$ gives $w^p=0$. A natural ratio is a polynomial $f(w)$ of degree less than $p$, by evaluation at the universal element, with $f(0)=1$. Put $s=f'(0)$. The group law would imply
+\[
+             f(w+v+wv)=f(w)f(v)
+                        \quad\bmod (w^p,v^p).
+\]
+Comparing the coefficient of $v$ gives $(1+w)f'(w)=sf(w)$. For $f=\sum c_iw^i$ the recursion $(i+1)c_{i+1}=(s-i)c_i$ gives $c_i=\binom{s}{i}$ through $i=p-1$. The coefficient at $w^{p-1}v$ then requires
+\[
+                0=\prod_{i=0}^{p-1}(s-i)=s^p-s .
+\]
+Conversely the indicated binomial polynomial satisfies the ratio law through total degree $p-1$. The usual binomial identity in each such degree is a polynomial identity in $s$ with denominators prime to $p$, as is seen by checking every nonnegative integer before reduction.
+
+Here $s=S=u^{l-1}S_m(q^l)$ in $B$. It is a nonzero nilpotent since $0<l-1<e_n$ and the last factor is a unit. A nilpotent satisfying $s^p=s$ is zero by iteration. This contradiction proves both claims. The order statement is about this ratio law on the displayed subgroup. It asserts no extension through degree $p-1$ for the whole groupoid.
+\end{proof}
+
+\begin{example}
+At $p=k=2$ and $n=2$ we have $s=u$ and $u^2=0$ in $B$. The coefficient of $wv$ on the left for $f=1+uw$ is $u$. On the right it is zero. The forward map squares the ratio and has zero derivative in characteristic two, consistent with Theorem~\ref{thm:forwardpower}.
+\end{example}
+
+There is also a positive consequence for the direction that survives. For $k=l$ the forward map has linear factor $l$ on ratios, whereas the measured comparison has factor $l/S$. The factor $S$ is exactly the one used on tangent witnesses in the reverse direction. Cancelling it over the positive real locus is legitimate. At a marked integral fiber this division and the inverse group action are separate problems.

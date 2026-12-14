@@ -1,0 +1,91 @@
+\subsection{Determination by values at the prime roots}\label{sec:rootmetric}
+There is a second route to the real length which starts with the values of the arithmetic transitions. It does not require a choice of weights for two subintervals. The issue is how much control on denominators is needed before a family of values at different primes determines a Taylor series.
+
+Fix an integer $h>1$. On the weight-one cyclic line of Part 5 the winding from the frame at $q^h$ to the frame at $q$ is
+\[
+ R_h(q)=\frac{1+q+\cdots+q^{h-1}}h,\qquad p\nmid h .
+\]
+This is the direction of $W_h$ in \eqref{eq:squares}. At $q=\zeta_p$ both comparison factors $s$ of \eqref{e:5} are one, since $\zeta_p^h$ is primitive too. In particular this scalar has a meaning on the marked fibers with their specified frames. It is a unit there. The scalar in the reverse direction is its reciprocal.
+
+For a Taylor series with rational coefficients $A(u)=\sum_{n\ge0}a_n u^n$ define the following condition on a set $\mathcal P$ of primes. For some $0\le\theta<1$, outside a finite subset of $\mathcal P$,
+\begin{equation}\label{eq:margin}
+ v_p(a_n)\ \ge\ -\theta n/(p-1)\qquad(n\ge0).
+\end{equation}
+As usual $v_p(0)=+\infty$. An integral series away from finitely many primes satisfies this with $\theta=0$. A fixed integer clearing all coefficients also suffices. The estimate concerns a single series of transition factors. We do not impose it on the length itself.
+
+\begin{theorem}[Determination of a rational germ]\label{thm:germ}
+Let $\mathcal P$ be any infinite set of primes. Two series with rational coefficients satisfying \eqref{eq:margin} which agree at $u=\zeta_p-1$ for one primitive $p$th root at each sufficiently large $p\in\mathcal P$ coincide coefficient by coefficient. They may use different constants $\theta<1$.
+\end{theorem}
+\begin{proof}
+Normalize $v_p(p)=1$ in the cyclotomic field. The reduction of $\zeta_p$ in the residue field is one. All $1-\zeta_p^i$ for $1\le i<p$ have the same valuation since their ratios to $1-\zeta_p$ reduce to $i$. Their product is $p$ by evaluating the cyclotomic polynomial at one. Hence $v_p(\zeta_p-1)=1/(p-1)$, which also proves convergence under \eqref{eq:margin}.
+
+Take the difference and the larger constant. If its first nonzero term is $b_j u^j$, choose an integer $N$ with $(1-\theta)N>j$. Outside finitely many primes, $b_j$ is a unit and the coefficients through $N$ are integral, since each of these finitely many numbers is rational. At the indicated root the leading term has valuation $j/(p-1)$. All subsequent terms through $N$ have strictly greater valuation. Every term of index $n>N$ has valuation at least $(1-\theta)n/(p-1)$, again strictly greater. A convergent sum with one term of strictly least valuation cannot vanish. This contradicts the equality at any remaining prime of $\mathcal P$.
+\end{proof}
+
+\begin{remark}
+At a single prime there is a useful quantitative statement. For a difference with leading index $j$ and leading coefficient a unit, vanishing forces some $n>j$ with
+\[
+ -v_p(b_n)\ge \frac{n-j}{p-1}.
+\]
+Otherwise every term after the first has greater valuation and convergence gives the same contradiction. Across an infinite set of primes these indices escape every fixed finite range. This is the reason that a separate denominator for each finite Taylor order does not give the theorem.
+\end{remark}
+
+\begin{corollary}[Real length from a single winding label]\label{cor:germ}
+Let $m$ be a positive length on the positive frame ratios, continuous at one with $m(1)=1$. Assume for one integer $h>1$ that the transition
+\[
+ A_h(Q-1)=m(Q^h)/m(Q)
+\]
+is real analytic for $Q>0$ with rational Taylor coefficients at $Q=1$. Suppose this Taylor series satisfies \eqref{eq:margin} on an infinite set of primes not dividing $h$, and that its values at the primitive roots there are the marked scalars $R_h(\zeta_p)$. Then in the convention of \sref{30},
+\[
+ m(Q)=\frac{Q-1}{\log Q},\qquad
+ \deg_{\mathrm{meas}}(XYXYX)=15\log m(Q),
+\]
+using the continuous value at one. These conditions are simultaneously realizable.
+\end{corollary}
+\begin{proof}
+The polynomial $R_h(1+u)$ satisfies \eqref{eq:margin} away from $h$. Theorem~\ref{thm:germ} forces equality with the transition near one. Real analyticity propagates it along the positive interval, since an endpoint of an interval of equality in the interior has all difference derivatives zero. For $Q\ne1$ put $r=Q^{1/h^k}$. Iteration gives
+\[
+ m(Q)=m(r)\prod_{j=0}^{k-1}R_h(r^{h^j})
+      =m(r)\frac{Q-1}{h^k(r-1)} .
+\]
+The limit is the asserted length by continuity. The degree follows by the weight sum and the factorial cancellation in \sref{30}. Conversely this length is positive and satisfies the transition identity for every $h$ by the geometric sum. Its transitions have exactly the required rational polynomials.
+\end{proof}
+
+\subsection{Failure at the factorial bound}\label{sec:critical}
+The strict inequality in the bound has content even when every power comparison is available. Set $\ell=\log(1+u)$ and, on the real interval, put
+\begin{equation}\label{eq:badmetric}
+ m_*(Q)=\frac{Q-1}{\log Q}\bigl(1+(\log Q)^2\bigr),\qquad
+ A_{h,*}(u)= R_h(1+u)\frac{1+h^2\ell^2}{1+\ell^2}.
+\end{equation}
+The real transition is $m_*(Q^h)/m_*(Q)$. Its values are positive, the length has value one at confluence, and the transitions satisfy the full composition law
+\[
+ A_{hj,*}(u)=A_{h,*}(u)\, A_{j,*}((1+u)^h-1).
+\]
+Even the first derivative of the transition at zero is unchanged.
+
+\begin{proposition}[A sharp obstruction]\label{prop:sharpmetric}
+For every $p\nmid h$ the Taylor coefficients of $A_{h,*}$ satisfy
+\[
+ v_p([u^n]A_{h,*})\ge -v_p(n!)\ge -n/(p-1).
+\]
+The series converges at $\zeta_p-1$ and has value $R_h(\zeta_p)$. For every fixed $h>1$ and all sufficiently large primes,
+\begin{equation}\label{eq:obstructioncoefficient}
+ v_p\bigl([u^{p+1}](A_{h,*}-R_h(1+u))\bigr)=-1.
+\end{equation}
+Thus no constant $\theta<1$ works on an infinite set, and allowing $\theta=1$ would give a false conclusion even with the factorial bound and convergence at every tested root.
+\end{proposition}
+\begin{proof}
+Series of the form $\sum c_n u^n/n!$ with $c_n\in\Z_p$ form a ring by the binomial formula. They are closed under inversion of series with unit constant term by coefficient recursion. The coefficients of $\ell$ in this convention are signed factorials $(n-1)!$. This proves the first bound and the digit formula in Theorem~\ref{thm:factor} gives the second.
+
+For convergence, on the closed disk $v_p(u)\ge1/(p-1)$ every logarithm term of index $n$ has valuation at least
+\[
+ n/(p-1)-v_p(n)\ge 1/(p-1),
+\]
+since $n\ge p^{v_p(n)}\ge1+(p-1)v_p(n)$. The first lower bound tends to infinity with $n$. Consequently the geometric expansion in $-\ell^2$ converges uniformly in the coefficient norm weighted by the disk radius. Explicitly the infimum of $v_p(a_n)+n/(p-1)$ is superadditive under products, and the weighted valuations of the terms of each fixed power tend to infinity. This permits summing the powers before or after evaluation. The formal identity $\log((1+u)^p)=p\ell$, proved by differentiation and the constant term, holds on this disk by convergence. It gives $\ell(\zeta_p-1)=0$ and the required root value.
+
+Finally the difference is $(h^2-1)R_h(1+u)\ell^2/(1+\ell^2)$. Through degree $p+1$ at an odd prime, the only logarithm coefficient having a $p$ in its denominator is that in degree $p$. In $\ell^2$ it first contributes $2/p$ at degree $p+1$. Higher even powers require at least three other positive degrees, so they give only integral terms up to that order. The constant of $R_h$ is one. Excluding divisors of $2h(h^2-1)$ gives \eqref{eq:obstructioncoefficient}. The ratios $(p-1)/(p+1)$ tend to one.
+\end{proof}
+
+The same construction with $1+\ell^{2a}$ preserves any prescribed finite jet by taking $2a$ larger than its order. The ring and convergence arguments are unchanged. For \eqref{eq:badmetric} the determinant cost changes by $15\log(1+(\log Q)^2)$. This is a counterexample for the test on the primitive fibers. It does not preserve the full integral winding series, as \eqref{eq:obstructioncoefficient} shows. If a real comparison is already required to realize the full Taylor series over the common rational coordinate, equality with the polynomial follows directly even at one prime.
+
+The remaining issue is now quite specific for this route. The arithmetic polynomial exists in the cyclic frame. One must still explain from independent geometry why the real change of length is represented in the same coordinate and frames by a transition with this comparison property. A factorial denominator estimate alone leaves the deformation above.

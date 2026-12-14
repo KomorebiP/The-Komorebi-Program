@@ -1,0 +1,83 @@
+\section{Simultaneous integral rigidity}\label{s154:sec:rigid}
+The preceding argument used an algebraic trace map. We now allow a formal coordinate whose power maps have unknown higher coefficients. Write $[p](u)=(1+u)^p-1$ in this section. We use the bracket with a subscript, $[p]_T$, for the quotient by $T-1$ as before.
+
+\begin{theorem}[Simultaneous coordinate]\label{s154:th:formal}
+Suppose $f_p\in u\Q[[u]]$ commute under substitution, with $f_p'(0)=p$ for each prime. Assume only at the prime of the indicated map that
+\[
+       f_p\in\Z_p[[u]],\qquad f_p\equiv u^p\pmod p .
+\]
+There is a unique $h=u+O(u^2)$ in $\Z[[u]]$ with
+\begin{equation}\label{s154:eq:strict}
+                    h(f_p(u))=[p](h(u))\qquad\text{for every }p .
+\end{equation}
+In particular all the $f_p$ are integral at every prime.
+\end{theorem}
+\begin{proof}
+Over $\Q$ solve first at two. In degree $n\ge2$ the unknown coefficient has multiplier $2^n-2$, so there is a unique strict solution. In this coordinate conjugate every other map by $\log(1+u)$, whose inverse over $\Q$ is $\exp(u)-1$. The resulting series commute with multiplication by two, hence are linear by the same coefficient comparison. Their linear terms are $p$. This proves the simultaneous rational identity.
+
+Fix a prime $p$. Suppose that the truncation $h_{<n}$ has coefficients in $\Z_p$. The known residual at degree $n$ in \eqref{s154:eq:strict} is divisible by $p$ since
+\[
+ h_{<n}(f_p(u))\equiv h_{<n}(u^p)\equiv h_{<n}(u)^p
+                       \equiv[p](h_{<n}(u))\pmod p.
+\]
+The missing term has multiplier $p^n-p=p(p^{n-1}-1)$, of valuation exactly one. Thus $h_n$ is $p$-integral. Induction at every prime and $\bigcap_p(\Q\cap\Z_p)=\Z$ coefficientwise give the claim. The strict inverse is integral by successive substitution, and $f_p=h^{-1}\circ[p]\circ h$.
+\end{proof}
+
+An automorphism preserving the family is a linear scalar in the logarithm coordinate. For an integral automorphism its first coefficient is $\pm1$. Thus the only two possibilities on the multiplicative model are the identity and inversion. In particular the group law obtained by transporting multiplication back along $h$ is independent of a change of integral parameter. The primitive conormal and its identity endomorphism survive this ambiguity.
+
+\begin{theorem}[Unit factors]\label{s154:th:units}
+Let $b_p\in 1+u\Q[[u]]$ be integral at $p$ and satisfy
+\begin{equation}\label{s154:eq:coc}
+              b_p(b_l\circ f_p)=b_l(b_p\circ f_l)
+\end{equation}
+for every pair of primes, with juxtaposition denoting multiplication. There is a unique $g\in1+u\Z[[u]]$ such that $b_p=(g\circ f_p)/g$ for every $p$. In particular, if a compatible effective system differs from $f_p(u)/u$ by these units, one change of frame removes them all.
+\end{theorem}
+\begin{proof}
+Solve $g\circ f_2=b_2g$ rationally. In degree $n>0$ the coefficient is $2^n-1$. The transformed errors $b_p g/(g\circ f_p)$ still satisfy \eqref{s154:eq:coc}, and at two the error is one. Every other transformed error is fixed by $f_2$ and is constant by its lowest positive term. The constant is one. At $p$ the same recursion has multiplier $p^n-1$, a $p$-adic unit, and the known terms are integral by induction. This proves the assertion.
+
+For the geometric factor, $(f_p(u)/u)(f_l(f_p(u))/f_p(u))$ is symmetric in the two primes. Thus the quotient of a commuting system by these factors has exactly \eqref{s154:eq:coc}. The change of frame by $g^{-1}$ multiplies its coefficients by $g/(g\circ f_p)$.
+\end{proof}
+
+\begin{example}[What the prime tests contribute]
+Omit the test at one prime $l$. Put $h=u+u^2/l$ and conjugate the multiplicative family by $h$, so that $f_p=h^{-1}\circ[p]\circ h$. For $p\ne l$ this is integral with the required reduction. At $l$ the coefficient of $u^2$ in $f_l$ is $\binom l2+1-l$, differing from that of $[l]$ modulo $l$. Rational uniqueness precludes any other strict identification. Even for the standard lifts the analogous unit error $g=1+u/l$ gives compatible $b_p$ passing the other tests but no integral $g$. A single omitted prime matters for this problem.
+\end{example}
+
+\subsection{The real germ and its domain}
+Formal integrality alone gives no real radius of convergence. For example $h=u+\sum_{n\ge2}n!u^n$ gives a simultaneous integral family by conjugation, with divergent strict identification. The following criterion records exactly the analytic input we use for a more general source.
+
+\begin{proposition}\label{s154:prop:analytic}
+Suppose $f_2$ is the germ of an increasing real analytic diffeomorphism $F$ of an open interval about zero onto itself, with $F^{-j}(x)\to0$ throughout. Then $\log(1+h)$ extends to an increasing real analytic diffeomorphism $\ell$ onto $\R$. If $b_2$ extends to a positive real analytic function on the interval, the unit $g$ extends there as well. Any commuting real analytic lifts on the same interval act by $p$ in the $\ell$ coordinate.
+\end{proposition}
+\begin{proof}
+Let $r=F^{-1}$. On a sufficiently small complex disk $|r(x)|\le c|x|$ with $1/2<c<1/\sqrt2$, and $2r(x)-x=O(x^2)$. Consecutive members of $2^j r^j(x)$ differ by at most $C(2c^2)^j|x|^2$. The locally uniform limit is analytic of derivative one and satisfies $\ell\circ F=2\ell$ as germs. Formal uniqueness identifies it with $\log(1+h)$. Extend by $2^j\ell(r^j x)$ for sufficiently large $j$. The expressions agree and the derivative is positive everywhere. The image contains a neighborhood of zero and is stable under doubling, so is all of $\R$. The product
+\[
+                        \prod_{j\ge1} b_2(r^j x)
+\]
+converges locally analytically near zero by the geometric estimate on $r^j x$ and a local logarithm. It satisfies $g(Fx)=b_2(x)g(x)$ with $g(0)=1$. Continue by this identity, using positivity. The claims for the other maps follow by the analytic identity theorem from the germ equations.
+\end{proof}
+
+\input{s154/local}
+
+\section{The metric before choosing a sheet}\label{s154:sec:metric}
+For the trace line the real input can be taken directly from its polynomial dynamics. The ray $z\ge0$ has the unique nonnegative inverse $r(z)=\sqrt{4+z}-2$ for $D$. It tends to zero under iteration since $0\le r(z)\le z/4$. The integral conormal of the zero section in the scalar line has primitive generator the class of $z$. The line normalized by this conormal has identity element of length one at zero. In the generator induced by $z$, its normalized forward modification from $D(z)$ to $z$ is
+\[
+                       B(z)=D(z)/(4z)=1+z/4 .
+\]
+\begin{theorem}\label{s154:th:metric}
+The unique continuous positive lattice coefficient $A$ with $A(0)=1$ and $A(z)=B(z)A(D(z))$ is
+\[
+               A(z)=\frac{4\operatorname{arsinh}^2(\sqrt z/2)}{z}.
+\]
+The positive square root of $A$ is the lattice coefficient on the normalized orientation line in its inversion-invariant real frame. In its cyclic frame the coefficient and measured log determinant for weights $0,\ldots,d$ are
+\[
+          H(Q)=\frac{\log Q}{Q-1},\qquad
+          -\frac{d(d+1)}2\log H(Q).
+\]
+Both expressions extend continuously at one. The determinant is relative to the indicated cyclic frames.
+\end{theorem}
+\begin{proof}
+Iterating gives $A(z)=\lim 4^j r^j(z)/z$ for $z>0$ by telescoping and continuity. Write $z=4\sinh^2(s/2)$ with $s\ge0$. Doubling sends $s$ to $2s$. The limit is $s^2/z$, which also verifies the equation and normalization.
+
+On the positive cover write $Q=e^{\pm s}$ and let $e_Q$ be the frame induced by $T-1$ and its conormal. The scalar generator pulls back to $(T-1)^2/T$. The canonical identification of the scalar conormal with $J^{\otimes2}$ uses this same leading coefficient one. The normalized scalar frame therefore pulls back to $Q^{-1}e_Q^{\otimes2}$. Inversion preserves $Q^{-1/2}e_Q$ in the pullback convention of Corollary~\ref{s154:cor:divisor}. The positive square root of $A(z)$ in that frame gives $\sqrt{A(z)/Q}=H(Q)$ in $e_Q$. Equivalently $A(z)=QH(Q)^2$. Equation \eqref{s154:eq:square} verifies compatibility for every power including its conormal factor. The norm of $e_Q$ making the primitive generator unit is $1/H(Q)$. Multiplying the norms of the tensor powers gives the formula. Upper unipotent changes have determinant one.
+\end{proof}
+This argument uses no assertion that the invariant real frame descends as an integral frame over the whole algebraic quotient. For instance inversion acts by $-1$ on the normalized fiber at $T=-1$ in characteristic zero. On the positive real locus $Q=1$ is the only fixed point and the action there is trivial.

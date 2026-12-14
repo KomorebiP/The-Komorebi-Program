@@ -1,0 +1,158 @@
+\chap{Differentiating the marked arrows}{witnessderivative}
+We now identify the operator by following an actual family of arrows. This will permit comparison of all entries, including when the two coordinates on the overlap differ by a complement. The geometric input is the existence of the transport on the marked groupoid, as specified in Corollary~\ref{cor:local}. The differentiation argument below uses no mixed trace formula.
+
+\subsection{The tangent of a recorded divisibility equation}
+Over any ring of \sref{2}, write $t=d_0$. A tangent to the same-label arrows of $\Y$ with divisor frame fixed and ratio $1+\epsilon a$ is given exactly by
+\[
+       t h_0=a,\qquad w_{p,i}(d)h_{p,i}=a\quad(p\ \text{prime},\ i\ge1).
+\]
+The actual witness has coordinates $\epsilon h_0,\epsilon h_{p,i}$. The same calculation as in \eqref{eq:tanideal} gives this simultaneous description. On the $p$th root chart the right hand side in the surviving component is $p a$, where $a$ now describes the motion of the root. The map on tangent data sends $a$ to $p a$ and keeps the witness. At a zero of the section it is still the ratio, rather than just the motion of the value, that is recorded.
+
+On any such test the tangent arrows add at the identity. Products of two Witt elements with square-zero coordinates in the same ideal $(\epsilon)$ vanish, and their sum is componentwise addition. Both assertions follow on universal variables by ghosts and then by specialization. These facts give a module of directions before specifying a bundle. An arrow acts on columns by a matrix from source to target. Write its first variation at the identity as $I+\epsilon L(a,h)$. Thus the induced operator on rows is
+\begin{equation}\label{eq:actualderivative}
+             b\longmapsto a\theta b+b L(a,h).
+\end{equation}
+This expression is linear in the tangent data, by the linear terms of the coordinate functions of a matrix. A different splitting gives the usual connection change by the product rule. We compute the matrix in the cyclic frames.
+
+\subsection{Dividing a long step, including its witness}
+Work in $A_{n,w}$ for fixed $n$. Take $k\ge n$ and write $m=p^k$, $c_k=p^{k-n+1}u$. On the rooted chart the $m$-step arrow has ratio $q^m$ and the Witt witness
+\begin{equation}\label{eq:longwitness}
+           h^{(k)}=([q]-1)[m]_{[q]^p}.
+\end{equation}
+Indeed multiplication by $d=[p]_{[q]}$ gives $[q]^{pm}-1$. The formula also follows by composing the elementary arrow of ratio $q$ and witness $[q]-1$ using \sref{3}. In the universal ring all ghosts $P_i$ are regular, so this elementary witness is unique. We use the cyclic identification of the elementary transport with $A$ from \scite{147}{5}.
+
+\begin{lemma}\label{lem:witnesslimit}
+Every ordinary coordinate $h^{(k)}_i$ and $q^m-1$ belong to $c_k A_n$. With $h_i$ the solution of \eqref{eq:tanideal} for $a=\Delta_n$, one has
+\[
+ \frac{q^m-1}{c_k}\longrightarrow \Delta_n H_n,\qquad
+ \frac{h^{(k)}_i}{c_k}\longrightarrow h_i H_n
+ \quad\text{for each }i\ge0 .
+\]
+The divisibility bound is uniform in $i$.
+\end{lemma}
+\begin{proof}
+Put $T_j=P_j/p$ for $j\ge n$. These units satisfy
+\[
+        \prod_{j=n}^{b-1}T_j
+        =\frac{[p^{b-n}]_{q^{p^n}}}{p^{b-n}}
+        \longrightarrow H_n .
+\]
+For the limit expand $[N]_{1+v}/N$ with $v=pu\Delta_n$. Its coefficient of $v^{a-1}$ is $\binom{N-1}{a-1}/a$, tending to $(-1)^{a-1}/a$ for $N$ running through increasing $p$-powers. The terms tend uniformly to zero with $a$ since $v$ is a multiple of $p$. This proves the product limit and the ratio assertion by taking $b=k$.
+
+In the fraction field the divided ghost at index $i$ is
+\begin{equation}\label{eq:divghost}
+ \frac{w_i(h^{(k)})}{p^i c_k}
+ =\frac{\prod_{0\le j\le k+i,\ j\ne i} P_j}{p^{k-n+1+i}}
+ = h_i\prod_{j=n}^{k+i} T_j .
+\end{equation}
+Here $h_i=p\Delta_n/P_i$ is the integral expression from Theorem~\ref{thm:ideal}, also for $i\ge n$. Formula \eqref{eq:divghost} proves integrality for the divided ghosts. Passing successively to ordinary coordinates, each lower correction after division has the form
+\[
+           p^{-r}c_k^{p^r-1}
+                    \left(h^{(k)}_{i-r}/c_k\right)^{p^r},
+                     \qquad 1\le r\le i .
+\]
+By induction the last factor is integral. The preceding factor is divisible by $p^{k-n}$ because $(k-n+1)(p^r-1)-r\ge k-n$. Thus the divided coordinates are integral for all $i$, and these corrections tend to zero. This proves the lemma without cancelling ghost coordinates in a torsion ring.
+\end{proof}
+
+\begin{theorem}[Differentiation of the cyclic transport]\label{thm:derivative}
+For every integral solution $(a,h)$ on $A_{n,w}$ the operator \eqref{eq:actualderivative} equals $a\mathsf D$. In particular the direction $(\Delta_n,h)$ of Lemma~\ref{lem:witnesslimit} gives exactly $\mathsf K_n$.
+\end{theorem}
+\begin{proof}
+First take that direction. For a polynomial in any finite list of the arrow coordinates subtract its identity value and divide by $c_k$. By Lemma~\ref{lem:witnesslimit} the limit is its differential on $(\Delta_n,h)$ multiplied by $H_n$. Indeed the terms of degree at least two in the changes are multiples of $c_k$ after this division. The same holds for any inverted coordinate which is a unit at both arrows, by the difference formula for reciprocals.
+
+We specify the continuity used for a transport function. On the same-label affine of straight presentations its entries, in the chosen free frames, are compatible functions on the universal rings with $p$ and the deformation parameter nilpotent. We can restrict both endpoints to the cyclic chart, fixing $q$ and the divisor. Its ratio affine is given by $b$ a unit, $x'=bx$ and $[b]^p=1+d h$ with all ordinary witness coordinates. The unit denominators at the marked charts are retained. Equivalently one can use $w'=w/(b+(1-b)w)$ where this inverse exists. The elementary arrows and the tangent arrows lie there. On this restricted affine the entries are represented by limits of polynomials with the indicated inverses modulo $(p,u)^j$. To see this, evaluate on the universal quotient of the coordinate ring at each such order. Lift the first representative and lift each successive difference in $(p,u)^j$ by the same ideal of the polynomial presentation. This is possible by compatibility in the quotient rings. The analogous assertion applies on a localization with free adapted frames.
+
+The source coefficient parameters $p,u$ are fixed throughout. After the divided difference, each such lifted difference still evaluates in $(p,u)^j A_{n,w}$ by uniform divisibility for every coordinate. The same estimate holds for its differential. Those ideals tend to zero $p$-adically since $u^{e_n}=p z_n$. Hence the polynomial calculation applies to the transport, including dependence on arbitrarily high Witt coordinates. It applies to rows as well, with the target spatial change contributing the first term of \eqref{eq:actualderivative}.
+
+On the other hand the action of the long step is $\mathsf S^m$. We have
+\[
+ \frac{\mathsf S^m-I}{c_k}
+ =p^{n-1}\sum_{j=1}^{m}\binom{m-1}{j-1}
+                  \frac{u^{j-1}}j\,\mathsf B^j
+             \longrightarrow p^{n-1}J .
+\]
+The weights in Theorem~\ref{thm:tower} give a uniform tail bound. Divide the two limits by the unit $H_n$ to obtain the claim. Finally, for any solution, multiplication by $\Delta_n$ makes it $a$ times the displayed solution by uniqueness of the witnesses. Linearity of the differential and regularity of $\Delta_n$ prove the assertion for the entire ideal, including its second generator.
+\end{proof}
+
+\subsection{Changing the marked coordinate}
+On an ordinary unit overlap write $X=[x]^p$, $Y=[y]^p$ in the local equations. For the change $g$ between these coordinates write the given arrow in affine form
+\begin{equation}\label{eq:mixedwitness}
+              d'=dv,\qquad Y=g(X)+d k .
+\end{equation}
+The function $g$ is a composition of the identity, the complement and the reciprocal, on the opens where they are defined. This is the ordinary witness convention of \scite{139}{4--5} and \sref{4}. We use $k$ here for the actual witness of the arrow. Let $M$ denote its matrix in the column convention.
+
+Choose tangent data $(a,h)$ at $x$ and $(a',h')$ at $y$, holding both divisors fixed. Denote the corresponding square-zero Witt elements by $\dot h,\dot h'$. Form the new arrow between the moved endpoints by replacing the witness by
+\begin{equation}\label{eq:movek}
+                  k'=k+vY\dot h'-g'(X)X\dot h .
+\end{equation}
+Let $\delta M$ be the coefficient of $\epsilon$ in its matrix, allowing both endpoints and the witness to move. For a reciprocal the term $g'(X)$ means $-X^{-2}$.
+
+\begin{theorem}[Mixed comparison in all matrix entries]\label{thm:mixedall}
+For every bundle transport on these marked arrows,
+\begin{equation}\label{eq:mixeddifferential}
+                   L_y(a',h')M=\delta M+M L_x(a,h).
+\end{equation}
+This identity holds on torsion tests with the full witnesses. For a change of divisor frame or of marked equation it is compatible with composition of arrows. In cyclic frames the operators in it are the ones in Theorem~\ref{thm:derivative} on restriction of the corresponding tangent data. For general torsion directions the differential itself defines the action.
+\end{theorem}
+\begin{proof}
+The ordinary changes at the endpoints are $X\mapsto X+dX\dot h$ and $Y\mapsto Y+d'Y\dot h'$. In the $g$ coordinate the source change has witness $g'(X)X\dot h$. Indeed for inversion the divided difference before linearization is $-1/(X X_{\rm new})$, which has the asserted effect on a square-zero witness. For complementation it is $-1$, and the chain rule follows by composition. The two paths have exactly the same composite witness because
+\[
+                 g'(X)X\dot h+k'=k+vY\dot h' .
+\]
+Thus the square commutes as arrows even when $d$ has a kernel. Taking matrices gives
+\[
+       (M+\epsilon\delta M)(I+\epsilon L_x)
+                    =(I+\epsilon L_y) M.
+\]
+The linear coefficient proves \eqref{eq:mixeddifferential}. Formula \eqref{eq:movek} is composition with the inverse of the source tangent and the target tangent. Intermediate tangent arrows therefore cancel on a string. The last assertion follows from the preceding theorem by pullback.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\node(a) at (0,0) {$(d,x)$};
+\node(b) at (6,0) {$(d',y)$};
+\node(c) at (0,-2) {$(d,x(1+\epsilon a))$};
+\node(d) at (6,-2) {$(d',y(1+\epsilon a'))$};
+\draw[->](a)--node[above]{$(v,k)$}(b);
+\draw[->](c)--node[below]{$(v,k')$}(d);
+\draw[->](a)--node[left]{$\dot h$}(c);
+\draw[->](b)--node[right]{$\dot h'$}(d);
+\end{tikzpicture}
+\caption{The correction on the bottom edge is an equality in the additive Witt group. Forgetting the bottom witness would not specify which matrix to differentiate.}
+\label{fig:markedderivative}
+\end{figure}
+
+\subsection{Logarithmic returns on a mixed overlap}
+Take the two cyclic charts at the same primitive $p^n$th root and the same divisor frame, with $v=1$. Write $X_n=x^{p^n}$, $Y_n=y^{p^n}$. In the next statement both $B_n$ are the matrices of \eqref{eq:resn} in their respective frames. It suffices on the second chart that its step be regular, upper unipotent and the identity modulo $u$. Lemma~\ref{lem:identitystep} gives the last condition for a regular system with the stated prime square. The proof of Theorem~\ref{thm:derivative} for the direction $\Delta_n$ uses only these properties and the actual lift transport.
+
+\begin{corollary}\label{cor:allreturns}
+With the specified frame and any given mixed witness, $Y_n=g(X_n)$ and
+\begin{equation}\label{eq:allreturns}
+         M B_n(x) M^{-1}=\frac{g'(X_n)X_n}{Y_n}\,B_n(y).
+\end{equation}
+For $n=1$ reduction to the special fiber gives the same formula for $\Psi_x,\Psi_y$. In particular the two curvature matrices are compared in every gap, with the logarithmic change of coordinate.
+\end{corollary}
+\begin{proof}
+Take ghost $n-1$ of \eqref{eq:mixedwitness}. The divisor ghost is $P_{n-1}=0$, giving the claimed equality of coordinates. Specialize the tangent solution for $\Delta_n$. Its scalar is zero and its only possibly nonzero coordinate has index $n-1$ and value $\prod_{j<n-1}P_j$, with empty product one. This follows from the integral product formulas in Theorem~\ref{thm:ideal}. Take the target tangent to be the corresponding solution times $g'(X_n)X_n/Y_n$. Multiplication on that one square-zero coordinate acts by ghost $n-1$, so the two corrections in \eqref{eq:movek} agree. Both points and the entire witness remain fixed. Thus $\delta M=0$ and \eqref{eq:mixeddifferential} proves the identity. No cancellation in the overlap ring is needed. For $n=1$ apply Proposition~\ref{prop:resone} to both frames.
+\end{proof}
+
+For the complement the factor is $-X_n/Y_n$. In gap one, in common graded frames at $n=1$, multiplying the relation by $p(\zeta_p-1)Y_1$ gives \eqref{eq:mixreturn}. At higher gaps one must take the logarithm and conjugate by $M$. For instance in size three put $M=I+r e_{01}+s e_{12}+t e_{02}$. If the source return is $I+A e_{01}+B e_{12}+C e_{02}$, the top entry of its conjugated logarithm is
+\[
+                         C-AB/2+rB-sA .
+\]
+This is computed first over characteristic zero. The normalized matrix as a whole is integral by \eqref{eq:resn}. Simply applying the adjacent trace rule to $C$ would lose all three correction terms.
+
+\subsection{The prime modification}
+On tangent data the map induced by Witt Frobenius is
+\[
+                (a,(h_i)_{i\ge0})\longmapsto
+                        (p a,(p h_{i+1})_{i\ge0}) .
+\]
+This follows by taking the shifted ghosts on the square-zero ideal universally. The equations for $Fd$ follow at once from those for $d$. In particular the construction respects the rooted ratio and the marked arrow under \scite{139}{6}. For the matrix $G:\Phi^*E\to E$, let $L_\Phi$ denote the action on the image direction. Naturality at the tangent arrow gives
+\[
+                L_x G=\delta G+G L_\Phi .
+\]
+Indeed $G_{\rm new}(I+\epsilon L_\Phi)=(I+\epsilon L_x)G$. This argument uses both the new point and the new witness under $\Phi$. Since the divisor is fixed, differentiating a row $P^i H_{ij}$ leaves the factor $P^i$. The inverse-numerator identities of \cross{localapplication} persist by the same pullback. We never invert the modification at a root.
+
+These arguments compare the infinitesimal actions of a given descent system on the entire mixed groupoid. They do not construct that system from the elementary step alone. In applying them to the alternating flags we continue to use the atlas and extension theorem of Corollary~\ref{cor:local}.

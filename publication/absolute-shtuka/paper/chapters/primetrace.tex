@@ -1,0 +1,80 @@
+\chap{Reading the invariant on the puncture}{primetrace}
+A value of a bounded series at a primitive root is meaningful. Substitution in a general element of $L[1/p]$ would be unjustified. We require a way of reading the same invariant before the regularization of Theorem~\ref{thm:regular}.
+
+\subsection{Differences along two sequences}
+Use the continuous function $\mathsf R$ of \cross{lattice}, extended by scalar denominators. For $n$ prime to $p$ put
+\[
+     S_N(y,n)=\sum_{j=0}^N\mathsf R y(p^j n).
+\]
+\begin{lemma}\label{lem:detectperiod}
+Suppose $y=d_p+(\varphi-1)F$ for some $F\in L[1/p]$, with $d_p$ from a regular cocycle as in \cross{endpointclass}. For $r=1$ we have $\mathsf R y(0)=\lambda_{p,1}$. For $r>1$,
+\begin{equation}\label{eq:raytest}
+ \lim_{N\to\infty}\big(S_N(y,n)-S_N(y,1)\big)
+       =\lambda_{p,r}\frac{n^{r-1}-1}{1-p^{r-1}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:ds18}, $S_N((1-\varphi)F,n)=\mathsf R F(p^Nn)$, whose limit is $\mathsf R F(0)$. At zero the transform of the difference vanishes. By Corollary~\ref{cor:normalpair} we may therefore take $y=\lambda_{p,r}\kappa_r$. Formal integration by parts gives $\mathsf R(-\partial y)(n)=n\mathsf R y(n)$, first for finite principal parts and then by continuity. Since $\mathsf R(1/u)=1$, the answer follows by a geometric sum, with the constant function one in weight one.
+\end{proof}
+
+\subsection{The endpoint of the two-state system}
+We use a formal spectral parameter $v$. In the row model at $w=0$ let
+\[
+      A=\begin{pmatrix}1+z&1\\z&1\end{pmatrix},\qquad
+      z(v)=\Delta(e^v)=e^v+e^{-v}-2,\qquad e=(1,0).
+\]
+Multiplication by $A$ represents the stripped step on rows in increasing weights. We truncate after weight $d$. It is upper unipotent with adjacent entries one. We use the cyclic rows $e(\log A)^j$ for $0\le j\le d$, which are upper unipotent relative to the ordered rows of the two-state model. In this basis $\log A$ acts by the single shift $J$, multiplication by $v$ on row polynomials modulo $v^{d+1}$. The identity $A+A^{-1}-2I=zI$ realizes $z$ by $z(v)$.
+
+Let $H$ be the prime primitive of \cross{primepowers}, with $z$ still an auxiliary parameter. Set
+\begin{equation}\label{eq:spectralprime}
+            g_r=[v^r]\log H(e^v)\big|_{z=z(v)} .
+\end{equation}
+The substitution is finite at each weight. We will compare this logarithm with the preceding tests.
+
+\begin{proposition}\label{prop:actualendpoint}
+The stripped prime operator at infinity acts by multiplication by $\exp(\sum g_r v^r)$ in the cyclic rows. For each weight of the regular alternating system, Lemma~\ref{lem:detectperiod} applies with $y=g_r$.
+\end{proposition}
+\begin{proof}
+For $i>0$ the two summands of \eqref{eq:primerows} vanish at infinity by the factor $\Delta(\mathcal T)-z$ and the zero of $x^i/(1-x^p)$ there. The rows for $i=0$ become $eH(A)$ and $e(I-A^{-1})H(A)$. Since $e(I-A^{-1})=(0,1)$, the comparison is multiplication by $H(A)$. The row substitution for the prime is trivial. This proves the first assertion.
+
+For precision about the lattice, undo the last diagonal $T$ of \cross{factorialspan} by conjugation and strip the two graded frames by $D(u)$ and $D(\varphi u)$. The step is then $\exp J$. The prime matrix is
+\[
+ D(u)\,T G^\#_* T^{-1}D(\varphi u)^{-1}
+       =\exp\left(\sum_r \frac{a_{p,r}}{(\varphi u)^r}J^r\right).
+\]
+All intermediate changes from the original stripped rows are defined over $L[1/p]$ at $w=0$, since the substitutions preserve that point. They induce identity on the grades after the diagonals have been undone. Both final choices put the step in the same form. Thus their relative unipotent change commutes with $J$ and its logarithm is a polynomial in $J$. On the prime logarithm the change is $\varphi-1$ on each coefficient. This proves the second assertion. For a word starting with $Y$, take the tail of the preceding calculation. The common factor $P$ on the prime diagonal cancels when renumbering as in \cross{localapplication}. The image of the shift on the quotient is again the single shift, so the same coefficients survive through the last available degree.
+\end{proof}
+
+\subsection{Separating the powers of the prime}
+Write
+\[
+  c_r^\circ=\frac{2^r-3-(-1)^r}{r!}.
+\]
+For $r\ge3$ put $m=r-1$ and define polynomials $P_s$ by
+\[
+  P_s(X)=X^m[T^s]\frac{T}{(1+T)^X-1},\qquad
+  \deg P_s\le m+s-1 .
+\]
+Indeed normalizing the denominator by $XT$ gives constant one and coefficients of degree at most their index. For this paragraph define
+\begin{equation}\label{eq:Ds}
+ D_r=\sum_{i=1}^{p-1}\sum_{s\ge0}(q^p-1)^{s-1}
+      \sum_{\substack{a\ge1\\p\nmid a}} P_s(a)q^{ia}.
+\end{equation}
+The innermost sum denotes a rational generating function formed at the origin and then evaluated on the puncture. One can form it by splitting $a$ into residue classes.
+
+\begin{lemma}\label{lem:allshells}
+We have $g_1=g_2=0$ and, for $r\ge3$,
+\begin{equation}\label{eq:allshells}
+      g_r=-c_r^\circ\sum_{\ell\ge0}p^{\ell m}\varphi^\ell D_r .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At an independent origin $Y=0$ the factorization of the numerator gives
+\[
+ \log(1-z(v)K(Y))=-\sum_{a\ge1}
+             (e^{av}+e^{-av}-2)Y^a/a .
+\]
+The subtraction at one in \eqref{eq:primitive}, with $Z=e^v$, multiplies the coefficient of $Y^a$ by $e^{av}-1$. The product in the numerator is $e^{2av}-3e^{av}+3-e^{-av}$. Its first two positive degrees vanish. In degree $r$ the coefficient including the negative sign and division by $a$ is $-c_r^\circ a^{r-1}$. Writing $a=p^\ell b$ with $p\nmid b$ leaves the reciprocal $q$-integer expansion in $b$ from \eqref{eq:primitive}. This yields \eqref{eq:allshells}.
+
+For convergence, at precision $k$ the function on unit integers in that expansion is the cutoff coefficient $c_s^*$ of \cross{primepowers}, extended by zero. Multiplication by $b^m$ increases its polynomial degree bound by at most $m$. Thus the pole order of the inner generating function in \eqref{eq:Ds} at that precision is at most $D_{p,k}(s)+m+1$, by the Newton argument there. The net order tends to infinity since $ps-D_{p,k}(s)\to\infty$. The shell factor $p^{\ell m}$ leaves only finitely many shells at each precision. All coefficient identities used above hold before evaluation, as identities of rational functions at each fixed Taylor degree and precision.
+\end{proof}

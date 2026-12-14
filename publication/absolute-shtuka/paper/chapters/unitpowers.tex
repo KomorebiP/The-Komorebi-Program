@@ -1,0 +1,85 @@
+\chap{Unit windings on the completed puncture}{unitpowers}
+We first compare the $h$-fold step to the step at $q^h$, with $p\nmid h$. The substitution $\Psi_h$ of \S\ref{sec:recurrence} is invertible as a power series at zero. Write $\psi_h$ for its inverse. We seek a matrix $B_h(z,x)$ satisfying
+\begin{equation}\label{eq:unitstep}
+ A^{(h)}(z,x)B_h(z,x)=B_h(z,q^h x)A(\Psi_h(z),x).
+\end{equation}
+Here $A^{(h)}$ is the ordered two by two product. The source parameter in the last factor is essential.
+
+\subsection{A regular quotient}
+Put $g(Z)=\Psi_h(\Delta(Z))/\Delta(Z)$, and define
+\[
+ L_h(Z)=\frac{1-z K(Z)}{1-\Psi_h(z)K(Z^h)}
+       =\frac{g(Z)}{(\Psi_h(\Delta(Z))-\Psi_h(z))/(\Delta(Z)-z)} .
+\]
+The second expression is regular near $Z=1$, since the divided difference has constant term $h^2$ there at $z=0$. One has $L_h\in1+z\Z_p[[Z-1,z]]$, $g(1)=h^2$ and $g'(1)=0$. From \eqref{eq:cmode} one obtains
+\begin{equation}\label{eq:unitfactor}
+ c_n(q,s,z)=c_n(q^h,s^h,\Psi_h(z))
+       \frac{g(q^n s)}{g(s)}\prod_{j=0}^{n-1}L_h(q^j s).
+\end{equation}
+Indeed the factor at $j=0$ combined with $1/g(s)$ is $(\Delta(s)-z)/(\Psi_h(\Delta(s))-\Psi_h(z))$ as a cancelled quotient. The final reciprocal gives $g(q^n s)$. This proves the identity before specializing the dual number. For $n=0$ both sides are $1$.
+
+\subsection{Divisibility on small residue classes}
+A power series in $Z-1$ over $\Z_p$ represents compatible coefficients on the finite group rings of the cyclic groups, by the cofinality argument of \cross{puncture} with $Z$ in place of $q$. We regard these coefficients as masses on residue classes of $\Z_p$. Compatibility means a mass is the sum of the masses on its refinements. Integration against such masses is defined first by finite sums on locally constant functions. Uniform approximation gives integration on continuous functions, since the nonarchimedean bound for the sum is the largest bound for a summand. This works also for Laurent-valued functions at fixed precision with the $u$-order topology. A fixed power of $p$ may first be cleared.
+
+In particular a series $F(Z)$ with bounded denominators is $\int Z^a\,d\mu(a)$, with $Z^a$ expanded by the integral binomial coefficients. On restriction to $p^\ell\Z_p$, the series becomes
+\[
+ \frac1{n}\sum_{\xi^n=1} F(\xi Z),\qquad n=p^\ell.
+\]
+The formula follows by summing on monomials, then by approximation in the completed group rings. Equivalently approximate in the $(p,Z-1)$-adic topology and use that $\xi-1$ is topologically nilpotent, clearing the fixed denominator $n$. The coefficients on every finer residue class are recovered from this restricted series by the same finite projections.
+
+\begin{lemma}[Uniform divisibility of the restricted masses]\label{lem:measure}
+For fixed $m>0$ take the masses of $[z^m]\log L_h(Z)$. There is a constant $C_m$ independent of $\ell$ such that on every residue class contained in $p^\ell\Z_p$ the mass belongs to $p^{\ell-C_m}\Z_p$.
+\end{lemma}
+\begin{proof}
+Write $\partial_Z=Z\,d/dZ$ and $F_a(Z)=\partial_Z^{2a-1}(1/(Z-1))$. For $j>0$, $K(Z)^j$ is a rational linear combination of the $F_a$ with $1\le a\le j$. To see this put $Z=e^v$. The negative Laurent part of $K(e^v)^j$ is even, and $F_a(e^v)$ has a single negative power $v^{-2a}$ with nonzero coefficient. Cancel them successively. The rational remainder has no finite pole and vanishes at infinity.
+
+Consequently the specified coefficient of $\log L_h$ is a sum of pairs
+$\alpha_aF_a(Z)+\beta_aF_a(Z^h)$. Since the sum is regular at $1$, the principal parts at the distinct orders must vanish separately. Thus each pair is regular at $1$. Its remaining denominators near $1$ are bounded, since after removing the powers of $Z-1$ the only extra nonconstant denominator comes from $[h]_Z$, a unit there.
+
+Averaging $1/(Z-1)$ over the $n$th roots gives $1/(Z^n-1)$ by the finite geometric identity. The derivatives commute with averaging, and the map $\xi\mapsto\xi^h$ permutes the roots. The average of each pair is therefore $n^{2a-1}$ times that same pair evaluated at $Z^n$. Substitution preserves the denominator bound. Since $2a-1\ge1$, the restricted series has all coefficients in $p^{\ell-C_m}\Z_p$. Projection to every finite group ring gives the claim.
+\end{proof}
+
+\subsection{A primitive and its normalized derivative}
+Use these masses coefficient by coefficient, writing $\mu$ for their formal series in $z$. Define
+\[
+ J_h(Z)=\int_{a\ne0}\frac{Z^a-1}{q^a-1}\,d\mu(a),
+ \qquad H_h(Z)=h^{-2}g(Z)\exp J_h(Z).
+\]
+The integral is evaluated shell by shell. On $v_p(a)=\ell$ factor $q^a-1$ as $q^{p^\ell}-1$ times a binomial quotient with unit constant term. At fixed precision the inverses are continuous and have a common Laurent lower bound on that shell. The coefficients of $Z^a-1$ in $Z-1$ are integral and continuous in $a$. By Lemma~\ref{lem:measure} only finitely many shells remain at each precision after a fixed denominator is cleared. Here the denominator $q^a-1$ is a Laurent unit and cannot cost a power of $p$. The finitely many shells have a common Laurent lower bound independent of the degree in $Z-1$.
+
+Thus each fixed coefficient in $z$ of $J_h$ and $H_h$ is defined after clearing a fixed power of $p$, with the same kind of lower bound. One can substitute arguments for which $Z-1$ has positive Laurent order modulo $p$, also with a bounded nilpotent perturbation. Subtraction of the two integrals, with the omitted ball tending to zero by the lemma, gives
+\[
+ J_h(qZ)-J_h(Z)=\log L_h(Z),\qquad
+ H_h(q^n s)=H_h(s)\frac{g(q^n s)}{g(s)}\prod_{j=0}^{n-1}L_h(q^j s).
+\]
+Since $J_h(1)=0$, $H_h(1)=1$. Its derivative $d_h=H_h'(1)$ actually belongs to $L[[z]]$. In each fixed degree,
+\begin{equation}\label{eq:dh}
+ d_h=\lim_{\ell\to\infty}
+   \frac{\prod_{j=0}^{p^\ell-1}L_h(q^j)-1}{q^{p^\ell}-1}.
+\end{equation}
+Indeed $q^{p^\ell}-1$ tends to zero in Laurent order at every precision. This follows from its membership in $(p,u)^{\ell+1}$. The coefficient bounds justify the difference quotient, and $g'(1)=0$ removes the extra factor. Every quotient on the right is integral in $L$. After multiplying by the fixed clearing power of $p$, reduction modulo that power proves integrality of the limit. Its constant term in $z$ is zero.
+
+\subsection{Evaluation on chart rows}
+Define
+\[
+ \mathcal T b(x)=b(q^h x)A(\Psi_h(z),x),\qquad
+ \mathcal Q=\mathcal T^{1/h},\qquad e=(1,0).
+\]
+The fractional power is the binomial expansion at the identity. At finite $z$ degree, modulo $u$ the difference $\mathcal T-I$ acts by a strictly weight-raising matrix on the finite system of rows. A bounded power therefore gains a factor $u$ on regular rows, and $\mathcal T$ fixes scalar powers of $u$. This proves convergence, including after a common Laurent shift. The coefficients $\binom{1/h}{j}$ are integral by approximation by nonnegative integers. The same power estimate applies to $\mathcal Q-I$.
+
+Take the two rows of $B_h$ to be
+\[
+ H_h(\mathcal Q)e,\qquad
+ (1-\mathcal Q^{-1})H_h(\mathcal Q)e .
+\]
+The bound just proved and the uniform Laurent bounds for $H_h$ give rows in $\mathcal D[1/p]$ at every fixed $z$ degree. In multiplying a row by $S_{q^h}(\Psi_h(z),x)v(s^h)$, Lemma~\ref{lem:fund} converts $\mathcal T$ to the shift by $q^h$ with scalar multiplier $s^h$. On mode $n$ the operator $\mathcal Q$ becomes multiplication by $q^n s$, by the binomial identity at $1$. At a fixed spatial mode all products with $S$ involve only finitely many modes. Equation \eqref{eq:unitfactor} and the preceding formula for $H_h$ now give
+\begin{equation}\label{eq:Bh}
+ B_h S_{q^h}(\Psi_h(z),x)
+    =S_q(z,x)\begin{pmatrix}1&d_h/h\\0&1/h\end{pmatrix}.
+\end{equation}
+In fact the product on the left applied to $v(s^h)=(1,h\epsilon)^{\mathsf t}$ equals $H_h(s)S_q(z,x)v(s)$. The second row supplies the backward difference. Comparing coefficients of $\epsilon$ gives the formula.
+
+The constant shear $C^h$ times the displayed constant matrix equals the matrix times $C$. The step identity for $S$ consequently proves \eqref{eq:unitstep}. All spatial modes of $B_h$ are integral by \eqref{eq:Bh}, since $S_{q^h}$ has constant mode $I$ and $d_h$ is integral. To pass back to the chart, clear a denominator $p^b$ in a fixed $z$ coefficient. Its expansion vanishes modulo $p^b$, so Lemma~\ref{lem:continuity} and injectivity there remove that denominator. We obtain $B_h\in M_2(\mathcal D[[z]])$ with value $\operatorname{diag}(1,1/h)$ at $z=0$.
+\concord{Unit powers and the order of multiplication follow \scite{149}{5--8}.}
+
+\input{chapters/masses}

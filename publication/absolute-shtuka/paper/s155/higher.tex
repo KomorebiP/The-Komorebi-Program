@@ -1,0 +1,43 @@
+\section{Comparison through length six on the kernel}\label{s155:sec:six}
+We still work in the stripped first tangent. Put $b_j=[z^j]d_F$ and $\beta_j=b_j/2\bmod2$. This is defined for every $j$ by Theorem~\ref{s155:th:pair}. In the equation of the prime comparison the upper shear is additive because the two-state matrix unit squares to zero and the prime makes no substitution in the central variable. Consequently the even correction $2\sum A_j z^j$ kills these entries whenever $A_j^2+A_j=\beta_j$. For $g\in H$ the winding argument is unchanged and the unit comparison is the identity before this change. The resulting coefficient on the kernel is $2(gA_j-A_j)$ modulo four.
+
+\begin{lemma}\label{s155:lem:second}
+The second prime coefficient satisfies
+\[
+                    \beta_2-\beta_1^2\in u\F_2[[u]].
+\]
+\end{lemma}
+\begin{proof}
+Use the primitive of \cite[\involume{ch:primepowers}{\S15}]{s155:K} as in \S\ref{s155:sec:factorial}. It is the logarithmic primitive whose exponential is one at the base point, so its derivative there is the derivative of the exponential. In degree two the shell multiplier on $c_j(v)$ after differentiation is
+\[
+                  \frac{n}2\binom{n+1}{3}
+                    =\frac{n^2(n^2-1)}{12},\qquad n=2^l v
+\]
+with the common minus sign of \eqref{s155:eq:computeb}. For odd $v$ the multiplier vanishes modulo four at $l\ge2$. At $l=1$ it is $v^2(4v^2-1)/3\equiv1\bmod4$, so this entire shell is $\varphi b_1$. At $l=0$ it is two for $v\equiv3,5\bmod8$ and zero for $v\equiv1,7\bmod8$. This follows by reducing $v^2$ modulo sixteen. Thus after halving, the only additional calculation is \eqref{s155:eq:computeb} modulo two with $c_j(v)$ replaced by
+\[
+        a_j(v)=\left(\binom v2+\binom v4\right)c_j(v)\bmod2 .
+\]
+The two bits read by these binomials can be checked by expanding $(1+X)^v$ over $\F_2$ in powers of $X^{2^i}$. On even arguments $c_j=0$.
+
+The product with the displayed polynomial increases the degree bound of the Newton expansion by at most four. Indeed lift the finite Newton expansion of $c_j$ modulo two to an integer-valued polynomial, multiply and take its integral differences. The contributing $n$ thus satisfy $n<4(j+3)/3+4$ by \eqref{s155:eq:cut}. The Laurent order is at least $2j-3-n$, positive for $j\ge17$. The nonzero principal parts including constants, before addition in $\F_2$, are exactly
+\[
+\begin{array}{c|l}
+ j & \text{contribution}\\ \hline
+ 0,\ 1 & t^8+t^7+t^6+t^5\ \text{each}\\
+ 3,\ 7 & t^2+t+1\ \text{each}\\
+ 4,\ 8 & 1\ \text{each}
+\end{array}
+\]
+For this table use the same recursion as in \S\ref{s155:sec:factorial}, masking the values before differencing and taking the exponent $2j-2$ of the outer factor. The bound permits $0\le v<32$. All rows cancel in pairs. Finally $\varphi b_1/2\bmod2=\beta_1^2$, as required.
+\end{proof}
+
+\begin{theorem}\label{s155:th:six}
+For $g\in H$ the path and the Frobenius-fixed cyclic comparison agree modulo four on the first six letters, in the first-tangent normalization. Their shear through degree two is
+\[
+                        \kappa(g)(z+z^2)\pmod{(4,z^3)} .
+\]
+The inverse and simultaneous sign conventions have no effect on this formula for $g\in H$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{s155:lem:second} one can take $A_2=A_1^2+e$ with $e\in u\F_2[[u]]$ by summing successive squares of the difference. The kernel fixes $e$. The difference $gA_1-A_1$ lies in $\F_2$, so $gA_2-A_2=gA_1-A_1$. By Corollary~\ref{s155:cor:kernel} and \eqref{s155:eq:beta} both equal $\kappa(g)/2$ modulo two. On the path side Theorem~\ref{s155:th:pathfour} and Corollary~\ref{s155:cor:next} give the same two entries, since $\epsilon_g(\sqrt2)=\kappa(g)/2$. Here $\kappa(g)$ is even, $\Psi_1(z)=z$, and $c_1=1$. No higher odd entry can occur until length seven. This proves the claim.
+\end{proof}

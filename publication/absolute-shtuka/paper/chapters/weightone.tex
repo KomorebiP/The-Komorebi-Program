@@ -1,0 +1,27 @@
+\subsection{A worked comparison in weight one}
+Over a characteristic-zero field, restrict to a fixed spatial point of the $\partial$ chart. In the two first coordinates the stabilizer law is
+\[
+ (\lambda,u)(\mu,v)=(\lambda\mu,u+\lambda v).
+\]
+This is the law of affine changes of one variable. The calculation below isolates the part of \sref{11} visible in these coordinates. It also explains why increasing the weight changes the extension problem.
+
+\begin{proposition}[The affine calculation]
+Let $k$ be a positive integer and let $c(\lambda,u)$ be a Laurent polynomial in $\lambda$ and a polynomial in $u$ over a field of characteristic zero. Suppose
+\[
+ c(\lambda\mu,u+\lambda v)=c(\lambda,u)+\lambda^k c(\mu,v).
+\]
+Then $c=B(\lambda^k-1)+Au$ for constants $A,B$, and $A=0$ unless $k=1$.
+\end{proposition}
+\begin{proof}
+The polynomial $g(u)=c(1,u)$ is additive. Differentiating $g(u+v)=g(u)+g(v)$ at $v=0$ gives $g'(u)=g'(0)$. Since $g(0)=0$ and the characteristic is zero, $g(u)=Au$. Write $b(\lambda)=c(\lambda,0)$. Computing $c$ on the two factorizations
+\[
+ (1,u)(\lambda,0)=(\lambda,u)=(\lambda,0)(1,u/\lambda)
+\]
+gives $Au+b(\lambda)=b(\lambda)+\lambda^{k-1}Au$. Thus a nonzero $A$ requires $k=1$. Interchanging the order of two scalings shows
+\[
+ (2^k-1)b(\lambda)=(\lambda^k-1)b(2).
+\]
+This gives the asserted $B$ and proves the classification. Conversely direct substitution verifies both terms in their allowed weights.
+\end{proof}
+
+A change of splitting removes the term involving $B$. The remaining coefficient $A$ measures translation. On the curve it varies with the point, and the mixed arrows make it the coefficient of a logarithmic one-form. The passage from this elementary calculation to the integral construction is exactly where the denominator matters. Dividing by $2^k-1$ in this illustration is convenient over a field. The infinitesimal calculation in \eqref{e:8} provides the factor $k$ used in \eqref{e:10} over all the completions.

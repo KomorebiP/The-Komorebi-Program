@@ -1,0 +1,32 @@
+\subsection{What the nonreduced root records}\label{sec:nonreduced}
+The preceding argument compared values in characteristic zero. There is a stronger arithmetic observation if the comparison preserves the root as a scheme. It allows the denominator to depend arbitrarily on the fixed Taylor order.
+
+For a prime $p$, retain the ring
+\[
+ C_p=\mathbb F_p[T]/([p]_T)=\mathbb F_p[u]/(u^{p-1}),\qquad T=1+u .
+\]
+The equality follows from $T^p-1=(T-1)^p$ in characteristic $p$. It describes reduction of the whole cyclotomic equation. Simply setting $T=1$ would lose every term of positive degree. For $p\nmid h$ the substitution $T\mapsto T^h$ acts on this ring. It preserves the ideal of $u$ and is invertible since its linear coefficient is a unit.
+
+\begin{theorem}[Recovery from infinitesimal roots]\label{thm:jet}
+Let $\mathcal P$ be any infinite set of primes. For every fixed $d\ge1$, reduction at almost all of the roots induces an injection
+\[
+ \Q[u]/u^d\ \longrightarrow\
+ \left(\prod_{\substack{p\in\mathcal P\\p>d}} C_p/(u^d)\right)
+ \bigg/\left(\bigoplus_{\substack{p\in\mathcal P\\p>d}} C_p/(u^d)\right).
+\]
+These injections commute with truncation, ignoring finitely many factors, and with every fixed positive power substitution. In particular the weight-one transitions of the cyclic chart on these tests have a unique rational formal lift in their given frames. For label $h$ the lift is $R_h(1+u)$.
+\end{theorem}
+\begin{proof}
+For $p>d$ the target factor is exactly $\mathbb F_p[u]/u^d$. Choose one denominator for a polynomial of degree below $d$ and reduce its coefficients wherever the denominator is invertible. Arbitrary choices at the excluded primes change the result by an element of the direct sum. All ring identities hold away from finitely many primes. A nonzero rational coefficient remains nonzero outside a finite set, proving injectivity. Reduction commutes with substitution and truncation because both use polynomial operations at each fixed order. Omitting the divisors of $h$, the cyclic action on the weight-one frame is $[h]_T/h$ over each of these rings. This polynomial supplies the lift. Injectivity at every $d$ proves uniqueness.
+\end{proof}
+
+For example $C_5=\mathbb F_5[u]/u^4$. The ordinary label $2$ has transition $1+u/2$. The difference of the altered transition in \eqref{eq:badmetric} from this one starts with $3u^2$. Its jet through degree three can be reduced at $5$ and differs already in degree two. Thus a characteristic-zero value at the primitive root and the reduction of a fixed rational jet impose different tests. The former cannot be reduced term by term through the infinite series with the denominators in \eqref{eq:obstructioncoefficient}.
+
+\begin{corollary}\label{cor:scheme}
+In Corollary~\ref{cor:germ} replace the denominator bound and the characteristic-zero matching by the following requirement. For every $d$, the real Taylor jet through degree $d-1$ is the real specialization of a natural scalar rule for $u^d=0$ on algebras over $\Z[1/M_d]$ for some nonzero integer $M_d$. On $C_p/(u^d)$ at all sufficiently large primes of an infinite set the rule agrees with the arithmetic winding in the given frames. Then the same length and degree follow.
+\end{corollary}
+\begin{proof}
+Evaluate the rule on the universal pair $(\Z[1/M_d][u]/u^d,u)$. Every test receives its unique evaluation map from this pair. Naturality consequently gives a single polynomial in the indicated ring. By Theorem~\ref{thm:jet} its rational image is $R_h(1+u)$ modulo $u^d$. This holds at every order. Apply the analytic and iteration arguments of Corollary~\ref{cor:germ}.
+\end{proof}
+
+This constructs and detects the rational transition of the arithmetic line on the infinitesimal root tests. The target product quotient has many other elements. For instance, choose a subset of primes with infinite complement and infinite cardinality inside $\mathcal P$. Its indicator is an idempotent distinct from zero and one, whereas a truncated rational polynomial ring has no such idempotent. Indeed its constant term is zero or one and its ideal of positive powers is nilpotent. Thus a family of local observations alone need not have a rational lift. The unresolved assertion for an external real measurement is its participation in the same natural rule.

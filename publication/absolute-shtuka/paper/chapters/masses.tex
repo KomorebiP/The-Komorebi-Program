@@ -1,0 +1,57 @@
+\subsection{Exact masses in degree one}\label{sec:mass}
+We can see the divisibility used in the primitive without any infinite matrix calculation. For the mass of the first coefficient of $\log L_h$ put
+\[
+ F_h(Z)=[z]\log L_h(Z)=h^2 K(Z^h)-K(Z),\qquad
+ \mu_h\longleftrightarrow F_h .
+\]
+This difference has no pole at $1$. In fact, writing $Z=e^v$ gives
+\[
+ K(e^v)=\frac{1}{e^v+e^{-v}-2}
+        =v^{-2}-\frac{1}{12}+O(v^2),
+ \qquad F_h(1)=-\frac{h^2-1}{12}.
+\]
+The variable $v$ in this calculation is formal over $\Q_p$.
+
+\begin{proposition}[Mass on every shell]\label{prop:mass}
+For $p\nmid h$ and $\ell\ge0$ one has
+\[
+ \begin{aligned}
+ \mu_h(p^\ell\Z_p)&=-p^\ell(h^2-1)/12,\\
+ \mu_h(p^\ell\Z_p^\times)&=(p-1)p^\ell(h^2-1)/12 .
+ \end{aligned}
+\]
+\end{proposition}
+\begin{proof}
+Write $n=p^\ell$. From the geometric identity for the roots of unity,
+\[
+ \frac1n\sum_{\xi^n=1}\frac1{\xi Z-1}=\frac1{Z^n-1}.
+\]
+Apply $-Z\,d/dZ$ to obtain the average of $K(\xi Z)$ as $nK(Z^n)$. Since raising roots to $h$ permutes them, the average of $F_h(\xi Z)$ is $n F_h(Z^n)$. Evaluate the regular expression at $Z=1$. This average is the mass on $n\Z_p$ by the restriction formula above. Subtract the mass on $pn\Z_p$ to get the shell. The numerator $h^2-1$ is divisible by eight for odd $h$ and by three for $3\nmid h$, so the displayed expressions are integral also at the primes dividing $12$.
+\end{proof}
+
+\begin{example}[The label three at the dyadic prime]
+Put $t=\Delta(Z)$ temporarily. Since $\Psi_3(t)=t(t+3)^2$, the cancelled formula gives
+\[
+             F_3(Z)=-\frac{6+t}{(3+t)^2}.
+\]
+At $Z=1,-1$ its values are $-2/3,-2$. Thus the even and odd masses are $-4/3$ and $2/3$, respectively. The next two partitions are obtained by subtraction in Proposition~\ref{prop:mass}.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth,x=1cm,y=1cm,font=\small]
+\node (z) at (0,0) {$\Z_2:\ -2/3$};
+\node (a) at (4,1.25) {$\Z_2^\times:\ 2/3$};
+\node (b) at (4,-.75) {$2\Z_2:\ -4/3$};
+\node (c) at (8,.55) {$2\Z_2^\times:\ 4/3$};
+\node (d) at (8,-1.9) {$4\Z_2:\ -8/3$};
+\node (e) at (11.75,-.65) {$4\Z_2^\times:\ 8/3$};
+\node (f) at (11.75,-2.9) {$8\Z_2:\ -16/3$};
+\draw[->] (z)--(a);\draw[->] (z)--(b);
+\draw[->] (b)--(c);\draw[->] (b)--(d);
+\draw[->] (d)--(e);\draw[->] (d)--(f);
+\end{tikzpicture}
+\caption{A signed $2$-adic mass. Each parent is the sum of its two children. The lower branch tends to zero $2$-adically.}\label{fig:mass}
+\end{figure}
+
+The total on a ball alone cannot bound every finer residue class in it, since finer masses may cancel. Lemma~\ref{lem:measure} used the whole restricted series before passage to the total. This is why the explicit numbers in Figure~\ref{fig:mass} illustrate only one part of the integral argument.

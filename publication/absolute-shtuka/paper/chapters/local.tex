@@ -1,0 +1,50 @@
+\chap{The arithmetic input}{local}
+The local construction enters the argument at a definite point. We state its content here to make clear which parts of the comparison can be checked without reproducing the earlier recurrence.
+
+\subsection{Rings, directions and arrows}
+All rings are commutative with identity. By a $p$-nilpotent ring we mean one killed by some power of the prime $p$. A chart together with its rings of arrows and composable strings specifies a groupoid on ring points. A bundle means finite locally free modules on those charts, with isomorphisms on arrows whose two composites on each triple agree. We use affine faithfully flat descent of finite projectives and their maps. A formal system specifies such bundles at each nilpotence order, with compatible restriction isomorphisms.
+
+A local effective modification consists of a map $G:\Phi^*E\to E$ and the existence, for some $h\ge0$, of an inverse numerator $H:E\otimes\mathcal I^h\to\Phi^*E$. Write $i:\mathcal I\to\mathcal O$ for the divisor map. The two identities are
+\[
+ G H=1_E\otimes i^h,\qquad
+ H(G\otimes1_{\mathcal I^h})=1_{\Phi^*E}\otimes i^h,
+\]
+where $i^h$ denotes tensor contraction. These identities make sense when the divisor has a kernel on test points. The theory of the local charts and their Frobenius is used in the form recorded in \scite{139}{6, 13--16}.
+
+\begin{hypothesis}[Integral alternating flags]\label{hyp:local}
+For each prime $p$ and each finite alternating word of length $d$, take the normalized local bundle on the rooted charts of \sref{4}, with filtration in weights $0,\ldots,d$, bottom the unit, and graded lines given by the powers of the local winding line of \sref{9}. Assume that its comparisons are integral and regular on the charts and their overlaps, including the marked boundary, that it admits the local effective Frobenius modification, and that the prefix inclusions are compatible. In a step $z\mapsto qz$ on the first rooted chart, the adjacent entries in adapted frames are
+\[
+ (q-1)\quad\text{and}\quad(q-1)f(z),\qquad f(z)=z/(z-1),
+\]
+up to a change of splitting, in the corresponding $X$ and $Y$ positions.
+\end{hypothesis}
+
+This is the input from \scite{149}{18}, with the atlas comparison of \scite{139}{8--16}. The argument there restores the regular frames after solving a recurrence on a punctured chart. It uses cyclic reconstruction and extension across the missing mark \scite{147}{1--6, 9}. The identification with the original fifth extension has its own calculation \scite{149}{19--21}. In Part 5 we prove the cyclic construction and its lattice theorem. Corollary~\ref{cor:local} specifies exactly how we use the earlier comparison to pass to the marked charts. The descent theorem in \sref{14} applies to any input satisfying its stated conditions.
+
+\subsection{Three parameters that must be kept separate}
+For a positive integer $m$ put $[m]_q=1+q+\cdots+q^{m-1}$. The parameter of a small winding is $q-1$. The first Witt coordinate of the divisor on the local chart is $t=[p]_q$. In particular $q=1$ gives $t=p$, while a primitive $p$th root of unity gives $t=0$. The two specializations already differ over characteristic zero. The positive real variable $Q$ will describe a displacement on a real interval. It is introduced after extracting the ordinary connection.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}p{.21\linewidth}XX@{}}
+\toprule
+Symbol&Meaning&Use in the proof\\
+\midrule
+$x$, $a$, $z$&Global coordinate, local equation, local root&On the first rooted chart $a=z^p$.\\
+$d$, $t=d_0$&Divisor and its first coordinate&The order condition is $t^\nu=0$.\\
+$N,M$&First and second residue arrays&They lower the weight by one.\\
+$j,r$&Weight gap and order of $t$&The correction has character exponent $j+r$.\\
+$\partial$, $D$&Special divisor and rational direction&$\partial$ is a frame at $t=0$. The direction is a section of a line.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+In formulas involving a word, $d$ also denotes its length when used as an integer index. In local computations we use $N$ for a truncation order in $t^N=0$ when the residue matrix is absent or separately named. The coordinate on an individual root chart will sometimes be written $x$ with the unrooted equation $a=x^p$.
+
+\subsection{The comparison to be proved}
+Take the same list of free graded lattices at every prime. The question is whether the higher entries of the local flags, including their integral structures, can be retained in one global object. The mechanism will be a uniform bound over the primes at each fixed order. No limit of finite-rank bundles of increasing rank is needed. Throughout the construction the length of the word is fixed.
+
+\begin{scopebox}
+The global comparison concerns a bundle on a chosen system of ordinary rings. We keep the local Frobenius modifications on the corresponding prime parts. Applying all the Frobenius maps to an ordinary integer point would generally leave the allowed divisor locus, as shown in \sref{28}.
+\end{scopebox}
+\input{chapters/principles}
+
+\input{chapters/extension}

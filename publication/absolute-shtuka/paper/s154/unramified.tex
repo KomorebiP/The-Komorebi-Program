@@ -1,0 +1,72 @@
+\section{Which ordinary endpoints admit a witness?}\label{s154:sec:unram}
+The coefficient projection in Theorem~\ref{s154:th:anchor} is designed to work without a section of the mixed cover. We now determine explicitly when one can solve the boundary equation over an unramified coefficient ring. We work with the physical units $X,Y$ before adjoining their $p$th roots. Assume $O$ is a complete discrete valuation ring with uniformizer $p$, perfect residue field $k$ and a Frobenius lift $\phi$ inducing $a\mapsto a^p$. Let $X+Y=1$, with $X,Y\in O^\times$, and put
+\[
+ a=\bar X,\quad b=\bar Y,\quad
+ \delta_X=\frac{X^p/\phi(X)-1}{p},\qquad
+ \delta_Y=\frac{Y^p/\phi(Y)-1}{p}.
+\]
+We ask for a full Witt vector over $O$ solving
+\begin{equation}\label{s154:eq:ordinary}
+                      [X]+[Y]-1=V(1)z .
+\end{equation}
+
+\begin{lemma}\label{s154:lem:ghost}
+A sequence $c_i\in O$ is the ghost sequence of a Witt vector over $O$ exactly when $c_i\equiv\phi(c_{i-1})\bmod p^i$ for $i\ge1$.
+\end{lemma}
+\begin{proof}
+If $A\equiv B\bmod p$ then $A^{p^j}\equiv B^{p^j}\bmod p^{j+1}$ by repeated binomial expansion. Apply this to the pair $z_l^p,\phi(z_l)$, multiply by $p^l$ and sum for $0\le l<i$. This gives necessity and shows that the contribution of the first $i$ already constructed coordinates to the $i$th ghost equals $\phi(c_{i-1})$ modulo $p^i$. Hence the remaining numerator is divisible by $p^i$ and gives the next coordinate. Begin with $z_0=c_0$.
+\end{proof}
+
+\begin{theorem}[Two congruences suffice]\label{s154:th:ordinary}
+For odd $p$ the equation \eqref{s154:eq:ordinary} is soluble if and only if one of the following exclusive alternatives holds.
+\begin{enumerate}
+\item $a,b\in\F_p$ and $X^p+Y^p\equiv1\bmod p^2$.
+\item $a,b\notin\F_p$ and $X^p\equiv\phi(X)\bmod p^2$, $Y^p\equiv\phi(Y)\bmod p^2$.
+\end{enumerate}
+For $p=2$ it is soluble exactly when
+\[
+                ab=1,\qquad \bar\delta_X=\bar\delta_Y=1 .
+\]
+In each case the only positive-ghost compatibility conditions needed are those between indices $1,2$ and $2,3$.
+\end{theorem}
+\begin{proof}
+The ghosts of $V(1)z=V(Fz)$ are zero and then $p w_i(z)$ for $i\ge1$. Thus we must prescribe
+\[
+       c_i=w_i(z)=(X^{p^i}+Y^{p^i}-1)/p\quad (i\ge1).
+\]
+They belong to $O$ by reduction. As $k$ is perfect we can choose $c_0$ so $\phi(c_0)\equiv c_1\bmod p$. For $i\ge1$ the next condition of Lemma~\ref{s154:lem:ghost} is divisibility by $p^{i+2}$ of
+\[
+       \phi(X)^{p^i}\big((1+p\delta_X)^{p^i}-1\big)
+       +\phi(Y)^{p^i}\big((1+p\delta_Y)^{p^i}-1\big).
+\]
+The reduction of each parenthesis divided by $p^{i+1}$ is $\bar\delta$ for odd $p$, and $\bar\delta+\bar\delta^2$ at two. Indeed the first powering gives these residues by expansion. From the second powering onwards a term $1+p^j e$ with $j\ge2$ gives $1+p^{j+1}e$ modulo $p^{j+2}$. Calling these respective residues $A,B$ for $X,Y$, the entire condition becomes
+\begin{equation}\label{s154:eq:finite}
+               A a^{p^{i+1}}+B b^{p^{i+1}}=0\quad (i\ge1).
+\end{equation}
+
+The first two equations have invertible coefficient matrix unless $(a/b)^{p^2}=(a/b)^{p^3}$. This equality is equivalent to $a/b\in\F_p$ by injectivity of Frobenius, hence to $a,b\in\F_p$ since $a+b=1$. In the invertible case both coefficients vanish. In the other case all equations coincide. For odd $p$ their common left side is the reduction of $(X^p+Y^p-1)/p$, proving the alternatives.
+
+At two there are no two nonzero elements of $\F_2$ summing to one. The invertible case therefore applies, so both reduced $\delta$ values are in $\F_2$. Moreover
+\[
+              a^2\bar\delta_X+b^2\bar\delta_Y
+                      =\overline{(X^2+Y^2-1)/2}=ab .
+\]
+Neither both zero nor precisely one equal to one is possible, since the latter would imply $a=b$. Both must be one, forcing $ab=1$. These conditions also suffice by \eqref{s154:eq:finite}. The ghost criterion produces a full solution and injectivity of ghosts over $O$ verifies the original equation.
+\end{proof}
+
+\begin{example}[A failed section and a simultaneous family]\label{s154:ex:six}
+Take $p=3$, $O=\Z_3$, $X=2$, $Y=-1$. The required ghosts $c_1=2$, $c_2=170$ differ by $168$, indivisible by nine. Hence this pair does not admit the mixed witness over $\Z_3$. Solving the equation with $Vz$ in place of $V(1)z$ would shift the indices and miss this obstruction.
+
+In the integral algebra $\Z[X]/(X^2-X+1)$ put $Y=1-X=X^{-1}$. For every $i\ge1$ the sum $X^{p^i}+Y^{p^i}$ equals $-1$ at two, $-2$ at three and $1$ for primes at least five, by reducing the exponent modulo six. Thus one can take the Witt integer $z=-1$ at two and three and $z=0$ otherwise. The identities follow on all ghosts over a torsion-free ring and persist after every reduction. At two the first three Witt coordinates of the integer $-1$ are $(-1,-1,-1)$, whereas at three they are $(-1,0,0)$.
+\end{example}
+
+\begin{corollary}
+At two the only possible residue values of $X$ are roots of $t^2+t+1$. At each odd prime they lie in the zero set of the nonzero polynomial
+\[
+                       \frac{t^p+(1-t)^p-1}{p}\pmod p .
+\]
+In particular unramified endpoint solutions at a fixed prime do not detect all mixed points over an infinite residue field.
+\end{corollary}
+\begin{proof}
+At odd primes both alternatives imply the numerator is zero modulo $p^2$. The polynomial before reduction has integral coefficients and linear coefficient $-1$. At two use $ab=1$ and $a+b=1$. The free cover of Lemma~\ref{s154:lem:free} still supplies choices after faithfully flat extension at arbitrary allowed endpoints, so the restriction is on unramified sections.
+\end{proof}

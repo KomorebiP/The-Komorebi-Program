@@ -1,0 +1,56 @@
+\section{The orientation of the trace line}
+On $\mathbb P^1$ the vector fields on an affine chart which extend at infinity have basis $\partial_x,x\partial_x,x^2\partial_x$. Indeed the change to $1/x$ multiplies the coefficient by $-x^{-2}$. The three pullback weights for a dilation are $-1,0,1$. Thus the character $s$ satisfies $\psi_2(s)=s^2-2s$ by squaring the three eigenvalues, whose second elementary symmetric function is $s$. Its image ring is a polynomial ring, by comparison of highest weights. With $z=s-3$ we get $D$. Equivalently $s=a_2$ in \cite[\involume{s153:th:eigen}{Theorem 3.1}]{s154:G}. From here until the end of this section we retain only the pointed polynomial map.
+
+\begin{theorem}\label{s154:th:orient}
+On the rational function field of the trace line there is exactly one quadratic differential $\omega$ with $D^*\omega=4\omega$ and leading coefficient one in $(dz/z)^2$ at infinity. It is
+\[
+                     \omega=\frac{(dz)^2}{z(z+4)} .
+\]
+The integral closure of $\Z[z]$ in the smallest field in which $\omega$ is the square of a rational differential is
+\[
+                 \Z[T,T^{-1}],\qquad z=T+T^{-1}-2 .
+\]
+The two square roots become $\pm dT/T$. There is a unique integral lift of doubling whose pullback multiplies either chosen root differential by two.
+\end{theorem}
+\begin{proof}
+Put $b=z(z+4)$. The identities $D=b$, $D+4=(z+2)^2$ and $D'=2(z+2)$ verify the equation. The quotient of two nonzero solutions is a rational function invariant under $D$. A nonconstant one would have its degree doubled upon composition. The leading term at infinity fixes the remaining constant. This normalization is intrinsic since replacing $z$ by another affine coordinate leaves the leading term of $(dz/z)^2$ unchanged.
+
+The square root requires $r^2=b$, as every rational differential on a finite separable extension is a multiple of $dz$. The simple zero at zero shows this extension is quadratic. In that field set $T=(z+2+r)/2$. The conjugate is $T^{-1}$, and $T$ satisfies
+\[
+                   T^2-(z+2)T+1=0 .
+\]
+Consequently $\Z[T,T^{-1}]$ is integral over the trace ring, has the full field of fractions and is normal, being a localization of a factorial ring. These facts give the asserted integral closure. The equation $r=T-T^{-1}$ yields $dz=r\,dT/T$. The two lifts of doubling are $T^{2}$ and $T^{-2}$ by the quadratic at $D(z)$. The differential condition separates them.
+\end{proof}
+
+\begin{example}[Integral closure at two]
+Using $\Z[z,r]/(r^2-b)$ alone would lose a generator. Modulo two this algebra has a nonzero square-zero element $r-z$, whereas the full normalization modulo two is $\F_2[T,T^{-1}]$. At $z=0$ the normalized cover still has fiber $(T-1)^2=0$. Normalizing the total space and reducing the branch fiber are different operations.
+\end{example}
+
+\begin{corollary}\label{s154:cor:divisor}
+The cover has a unique group law with identity the integral section over zero. Its prime Frobenius lifts as group endomorphisms are the power maps. If $I$ is the ideal of that section and $J=I/I^2$, the normalized line $\mathcal N=I\otimes_\Z J^\vee$ has canonical identity fiber $\End_\Z(J)$. The ideal of the first modification and its normalized rational symbol are respectively
+\[
+       (F_p^*I:I)=([p]_T),\qquad [p]_T/p,\qquad
+       [k]_T=\sum_{i=0}^{k-1}T^i .
+\]
+\end{corollary}
+\begin{proof}
+The integral section must be $T=1$. The units in two Laurent variables are signed monomials, by extreme exponents. Applying the two unit laws to the pullback of $T$ forces the product of the variables. In one variable the group endomorphisms are $T^a$, and reducing modulo $p$ forces $a=p$ for a Frobenius lift. The character lattice is therefore infinite cyclic with precisely two primitive choices. With $I=(T-1)$ the inclusion $F_p^*I\to I$ has factor $[p]_T$ and induces multiplication by $p$ on $J$. Cancel in the universal ring. The normalized line at the identity has integral generator $\mathrm{id}_J$. Inversion acts on the two generators of $I,J$ by $-T^{-1},-1$, respectively, and carries the divisor to an associate.
+\end{proof}
+
+This derivation determines why one should pass to this cover. For example, with $\Psi_k(z)=T^k+T^{-k}-2$ the scalar modification has
+\begin{equation}\label{s154:eq:square}
+       \frac{\Psi_k(z)}{z}=T^{1-k}[k]_T^2 .
+\end{equation}
+The $\Psi_k$ are integral by the recurrence for the power sums of two reciprocal roots. Without taking the orientation, the scalar quotient alone sees the square up to a unit. There is also a converse restriction on the cover. Any finite dominant normal integral model on which the differential has a rational square root maps to the stated normalization, by integral closedness on affine inverse images. The map depends only on the sign of the root.
+
+\subsection{Recovering the scalar jet characters}
+There is a way to specify all the leading characters using $s$ alone. For $a\ge0$ take the coefficient $V_a$ of $t^a$ in
+\[
+              \frac{1-t^2}{1-st+st^2-t^3}
+                =\frac{1+t}{(1-Tt)(1-T^{-1}t)} .
+\]
+Expanding the two geometric series gives $V_a=\sum_{i=-a}^a T^i$. Equivalently the two symmetric characters of degrees $a$ and $a-2$ of the three-dimensional representation differ by $V_a$, with negative degrees zero. We obtain
+\[
+        a_n=(-1)^n[t^{n-1}]\prod_{i=1-n}^{n-1}(1+tT^i),\quad n\ge1.
+\]
+These coefficients are invariant under the two lifts of a scalar point. They are precisely the exterior traces in \cite[\involume{s153:prop:exterior}{Proposition 2.1}]{s154:G}. The product prescribes the middle exterior degree. That choice has content. For example taking degree zero in every factor system leaves the same trace dynamics available and destroys the desired leading coefficients. We use the indicated jet prescription explicitly.

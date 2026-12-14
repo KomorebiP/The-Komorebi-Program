@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "defect_ideal_ranks": 233,
+    "denominator_specializations": 552,
+    "dyadic_ambiguous_digits": 7,
+    "finite_cyclic_ratios": 234,
+    "first_reverse_obstructions": 4,
+    "level_changes": 233,
+    "normalized_germs": 78,
+    "paired_tangent_tuples": 80,
+    "primitive_coefficients": 11242,
+    "square_covariance": 3049,
+    "stabilizing_ghost_rows": 45,
+    "torsion_compositions": 2304
+  },
+  "scope": "Grouped finite checks only. No analytic limits or universal covering assertion.",
+  "total": 18061
+}

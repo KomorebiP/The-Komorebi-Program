@@ -1,0 +1,125 @@
+\chap{The second frame and the real comparison}{twosectors}
+The pole calculation prevents using the first spatial solution everywhere in its original basis. On the real complement of the three marks there is a second construction. We normalize at infinity using the first row of the cyclic presentation. We will show that once the two local normalizations are fixed, the transition on the negative interval is forced by the correspondences.
+
+\subsection{Removing the unit winding in a common frame}
+Put $t=\log Q$ in this section only. Use the even series
+\[
+      h_t(z)=2\sum_{j\ge1}\frac{t^{2j}z^j}{(2j)!}.
+\]
+It is $\Delta(\exp(t\sqrt z))$ in formal notation. Hence $\Psi_m(h_t)=h_{mt}$ and $\psi_m(h_{mt})=h_t$. On the two-state row module let $R_t$ denote the rule
+\[
+             F(z)\longmapsto F(h_t(z))\operatorname{diag}(1,t).
+\]
+In this section $R_t$ is a matrix, and we write geometric sums explicitly. Set $P_Q=D(u)^{-1}R_t$. It extends to $P_1=I$ since its $(i,j)$ entry for $j\ge i$ is a constant times $t^j/u^i$, with diagonal constants one. Its diagonal is $D(C(Q)^{-1})$. For a word starting at $Y$ use the tail quotient, dividing the quotient of $P_Q$ by its initial diagonal $1/C(Q)$.
+
+\begin{lemma}\label{lem:linearize}
+In these conventions
+\begin{align*}
+   V_{m,Q}P_{Q^m}&=P_Q,&
+   D([l]_Q)P_{Q^l}&=P_Q D(l),&
+   J_QP_Q&=P_Q\exp(tN).
+\end{align*}
+\end{lemma}
+\begin{proof}
+In stripped rows the first identity is $V_m^\flat R_{mt}=R_t$. Apply the two substitutions in order and use $\psi_m(h_{mt})=h_t$, with the factor $1/m$ on the odd row. The second identity follows from $R_{lt}=R_tD(l)$, since output weight $j$ has factor $t^j$. For the third, on stripped rows $(I+N)R_t=R_t(I+tN)$ by the two diagonal factors of the rule. Restore the frames. Passing to the tail divides both sides by the same bottom scalars.
+\end{proof}
+
+Use $U_Q$ of \cross{realflags}. On $0<|x|<1$ define
+\begin{equation}\label{eq:framezero}
+          F_0(Q,x)=U_Q(x) P_Q \exp(\log|x|\,N).
+\end{equation}
+It satisfies $F_0(Q,Qx)=A_Q(x) F_0(Q,x)$ on the common domain. By Lemma~\ref{lem:linearize}, Theorem~\ref{thm:allrealflags} takes the particularly simple form
+\begin{equation}\label{eq:flatB}
+   \mathcal B_{l,m}(Q,x)
+       =F_0(Q,x)D(l)F_0(Q^k,x^l)^{-1}.
+\end{equation}
+Indeed $N D(l)=l D(l) N$ and $\log|x^l|=l\log|x|$. This proves the formula from the calculated real comparisons. We did not assume diagonality of a comparison in an unknown flat basis.
+
+\subsection{The regular frame at infinity}
+Write $J=N+M$, the single Jordan shift for a nonempty alternating word, and
+\[
+ A_\infty=(I+uN)(I+uM),\qquad
+ K_\infty=\frac{\log A_\infty}{\log Q}.
+\]
+The logarithm is the finite nilpotent polynomial. It extends after division to $K_\infty(1)=J$. Define $H_\infty$ to have row $i$ equal to $e_0^{\mathsf t}K_\infty^i$, with $e_0$ the first coordinate column. The matrix is upper triangular with diagonal $C(Q)^i$, because the first upper band of $K_\infty$ is $C(Q)$. In particular it is invertible, $H_\infty K_\infty=JH_\infty$, and $H_\infty(1)=I$. Requiring the first row $e_0^{\mathsf t}$ and this intertwining identity determines every subsequent row. This is where the chosen cyclic row enters the normalization.
+
+\begin{lemma}\label{lem:inftyframe}
+There is a unique normalized upper unipotent series $S^\infty_Q(y)$ at $y=1/x=0$ for $Q\ne1$ such that
+\[
+       A_Q(1/y) S^\infty_Q(y)=S^\infty_Q(y/Q) A_\infty,
+                 \qquad S^\infty_Q(0)=I .
+\]
+It converges for $|y|<1$, locally uniformly with its derivatives for $Q$ in compact positive intervals, and extends continuously to $Q=1$. The matrix
+\begin{equation}\label{eq:frameinfty}
+         F_\infty(Q,x)= S^\infty_Q(1/x)H_\infty^{-1}
+                                      \exp(\log|x|\,J)
+\end{equation}
+satisfies the same step equation as $F_0$. At $Q=1$ both frames solve the ordinary connection of Theorem~\ref{thm:pairtransport}.
+\end{lemma}
+\begin{proof}
+Use $f(1/y)=1/(1-y)$. Put $B=N+M+uNM$, $D_0=M+uNM$ and write the coefficient of $y^j$ as $T_j$. The recurrence for $j>0$ is
+\[
+    -Q^{-1}[j]_{1/Q} T_j
+          = B T_j-Q^{-j}T_j B+D_0\sum_{i<j}T_i .
+\]
+Division involves only smaller gaps on the right. The factors $Q/[j]_{1/Q}$ and $Q^{1-j}/[j]_{1/Q}$ are bounded on compact positive intervals uniformly in $j$. The polynomial growth argument of Theorem~\ref{thm:spatconv} applies. The intertwining identity for $H_\infty$ proves the step equation. At $Q=1$ the recurrence gives $-y\,dS^\infty_1/dy=(N+M/(1-y))S^\infty_1-S^\infty_1J$. This proves the last assertion at infinity. At zero use \eqref{eq:framezero} and commutation of $L_*$ with $N$.
+\end{proof}
+
+We take two opens of the real marked complement,
+\[
+       U_0=(-\infty,0)\cup(0,1),\qquad
+       U_\infty=(-\infty,0)\cup(1,\infty).
+\]
+Here $U_0,U_\infty$ denote intervals and are unrelated to the spatial matrix $U_Q$. Both frames extend along the negative axis. For fixed $Q\ne1$ iterate the step or its inverse towards the original series domain. All matrices are invertible there, since the step is unipotent and its only finite pole is at one. The original equation ensures that different choices of the number of steps give the same continuation. In particular the propagated positive poles of Proposition~\ref{prop:propagated} are outside the first open.
+
+\begin{lemma}\label{lem:negativecontinuity}
+The continued frames are continuous in $Q$ at one, uniformly on compact subintervals of the negative axis.
+\end{lemma}
+\begin{proof}
+Use $v=\log(-x)$. On any bounded interval containing the desired compact set and a fixed starting interval inside the appropriate series domain, the step with $t=\log Q$ has expansion
+\[
+       A_Q(-e^v)=I+t(N+f(-e^v)M)+O(t^2)
+\]
+uniformly. The exact transport of the limiting differential equation from $v$ to $v+t$ has the same expansion, by integrating once and using bounded first derivatives. The inverse steps have the corresponding bounds. The number of steps needed from a point in the fixed starting interval can be taken at most $c/|t|+1$ by stopping at the first entrance. On that interval the initial discrepancies tend uniformly to zero by the two convergent series and Theorem~\ref{thm:oddconfluence}. Each factor has norm at most $1+C|t|$ in a fixed submultiplicative matrix norm with $\|I\|=1$. Telescoping bounds the error by a fixed constant times the initial error plus $O(|t|)$. This proves the assertion in both directions.
+\end{proof}
+
+\subsection{A real bundle and a uniqueness statement}
+Use the ordinary topology on the positive parameter and the stated real intervals. On a chart $i$ take the transport $F_i(Q,y)F_i(Q,x)^{-1}$ on each component. On a power correspondence with source in chart $i$ and transformed point in chart $j$ take
+\begin{equation}\label{eq:generalreal}
+    B^{ij}_{l,m}(Q,x)=F_i(Q,x)D(l)F_j(Q^{lm},x^l)^{-1}.
+\end{equation}
+The endpoints must belong to the open marked complement. In particular $x=-1$ is excluded for even $l$. Between distinct charts we use this formula to define the indicated realization. On the first chart it agrees with \eqref{eq:realall} wherever the latter was constructed, by \eqref{eq:flatB}. At infinity on the same chart the two logarithmic exponentials cancel, and the result is regular at $1/x=0$. For the prime case its middle factor $H_\infty(Q)^{-1}D(l)H_\infty(Q^l)$ is $D([l]_Q)$. Indeed
+\[
+   K_\infty(Q^l)=l^{-1}D([l]_Q)^{-1} K_\infty(Q)D([l]_Q)
+\]
+by conjugating the elementary factors of $A_\infty$. Take successive first rows to obtain the assertion.
+
+\begin{theorem}[Gluing on the real complement]\label{thm:realglue}
+The transition
+\[
+                   Z_Q(x)=F_\infty(Q,x)F_0(Q,x)^{-1},
+                         \qquad x<0 ,
+\]
+defines a filtered real bundle with the indicated transports and forward comparisons. They compose, satisfy the step squares wherever the indicated steps are defined, and are continuous in $Q$ through one. The graded transition is identity. On each fiber in the parameter, the determinant measurement is that of Theorem~\ref{thm:singleforward}.
+
+Among transitions with that graded identification which intertwine both local transports and the same-chart comparisons for one unit winding $m>1$ and one odd prime return, this transition is unique if it is continuous at $Q=1$. For this assertion take the winding prime to the selected odd prime.
+\end{theorem}
+\begin{proof}
+The diagonal of either frame is $D(C(Q)^{-1})$. Transition by the indicated quotient therefore preserves the graded coordinates. It carries the first transport to the second by cancellation. Formula \eqref{eq:generalreal} respects changes of either frame, and successive maps cancel the intermediate frame and multiply $D(l)D(l')=D(ll')$. The equality $(Q^m x)^l=Q^{lm}x^l$ and iteration of the step equation give the step squares. For $l=m=1$ the formula expresses an ordinary change of presentation. Lemma~\ref{lem:negativecontinuity} gives the asserted continuity. Taking the integer lattice on each graded line in the common flat coordinates gives precisely $C(Q)^{-i}\Z$ in grade $i$ in the chart. Thus the primitive lengths and determinant are as claimed.
+
+For uniqueness write any proposed transition on the negative axis as $F_\infty K_Q F_0^{-1}$. Intertwining transports makes $K_Q$ constant in $x$, and it is upper unipotent by the graded requirement. The unit winding gives $K_Q=K_{Q^m}$. Iterating positive roots and using continuity at one forces $K_Q=K_1$. For an odd prime $p$ the image of the negative axis remains negative. Compatibility with its comparison gives $K_1D(p)=D(p)K_1$. The distinct diagonal entries force $K_1=I$.
+\end{proof}
+
+The uniqueness is for the local comparisons just constructed. In particular the normalization by the first cyclic row at infinity is an input to that statement. We have not derived that normalization from an arbitrary change of arithmetic splitting.
+
+\subsection{A boundary test for stronger comparisons}
+There is a further limitation even if meromorphic changes of frame are permitted. On the first chart, for fixed $Q>1$, the regularizing fundamental matrix $S_Q$ continues meromorphically to every finite $x$ by the recurrence at $x/Q$. The only possible nonzero finite poles are $Q^j$, $j\ge1$. On compact sets only finitely many iterations from the original disc are needed. Its inverse is meromorphic by unipotence. The lattice $S_Q\mathcal O^{d+1}$ in the meromorphic module absorbs these poles. In that frame the step is $J_Q$, and the same-chart comparison has constant middle matrix by \eqref{eq:realall}. Thus pole removal as a question about lattices at finite points has a direct answer.
+
+\begin{proposition}[A monodromy obstruction]\label{prop:monodromyob}
+If the word contains $Y$, no family of single-valued changes of frame on a fixed small complex circle about $1$ can make the connections of Theorem~\ref{thm:pairtransport} converge uniformly there to the ordinary three-point connection as $Q\downarrow1$. It suffices to take a sequence of parameters whose circles avoid the propagated poles.
+\end{proposition}
+\begin{proof}
+Take radius $0<\rho<1$ and avoid $Q^j=1+\rho$, a countable set of parameters. On the circle the fundamental matrix is $S_Q(x)\exp(C(Q)\log x\,N)$ with a single-valued branch of $\log x$ on the enclosed disc. Its monodromy is identity. A single-valued change of basis preserves this property. In contrast, for the limiting ordinary connection the adjacent entry at any $Y$ is the integral of $dx/(x-1)$, hence $2\pi\mathrm i$ around the circle. All entries of the transport depend continuously on the connection matrix in uniform norm along a fixed compact path. Indeed expansion of the integral equation gives terms bounded by $(ML)^j/j!$ for a common coefficient bound $M$ and length $L$, and each fixed term converges. This contradicts identity monodromy.
+\end{proof}
+
+This obstruction concerns a stronger complex comparison. The real intervals contain no such circle. It explains why a global complex conclusion does not follow merely by allowing the moving poles or changing a single-valued basis.

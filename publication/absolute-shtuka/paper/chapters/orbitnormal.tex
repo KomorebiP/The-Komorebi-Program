@@ -1,0 +1,102 @@
+\chap{One rational comparison at the finite and real places}{orbitnormal}
+We shall compare the constant modes of the actual two-state matrices of Parts~5 and~6. These modes matter beyond the word $XY$. The two entries in \eqref{eq:firstband} alone cannot determine the term of weight three. Our construction uses rational finite products, with a return to the initial point at the finite place and convergence towards a fixed point at the real place.
+
+\subsection{The two kernels}
+Use $K(T)=T/(T-1)^2$, $\Delta(T)=1/K(T)$ and the polynomial $\Psi_h$ of \S\ref{sec:recurrence}. Fix a prime $p$ and $p\nmid h$, $h\ge1$. Keep $z$ formal. In each of the following two rows $b$ is the translation factor and $L$ the multiplier.
+\begin{equation}\label{eq:orbitkernels}
+\begin{array}{c|c|l}
+ & b & L(Z)\\ \hline
+ \text{prime} & q^p & \displaystyle\prod_{i=1}^{p-1}(1-zK(q^i Z))\\[4pt]
+ \text{unit}  & q   & \displaystyle\frac{1-zK(Z)}{1-\Psi_h(z)K(Z^h)}
+\end{array}
+\end{equation}
+The second row at $Z=1$ uses the cancelled expression of \cross{unitpowers}. Indeed writing $\Psi_h(t)=t g_h(t)$ gives
+\[
+     L(Z)=\frac{g_h(\Delta(Z))}
+         {(\Psi_h(\Delta(Z))-\Psi_h(z))/(\Delta(Z)-z)} .
+\]
+The difference quotient in the denominator is polynomial, with value $h^2$ at the origin. The expression depends on $Z$ through $\Delta(Z)$, so its derivative at one is zero. Both kernels have constant coefficient one in $z$.
+
+For a positive real $Q\ne1$ set $q=Q$. Let the endpoint be $0$ for $Q<1$ and $\infty$ for $Q>1$. We use the closed interval in the real projective line from $1$ to this endpoint on the positive side. The coefficients of $L$ are regular there, with $L=1$ at the endpoint. In the prime case $Q^i Z$ never crosses one. For the second row the cancellation applies at one and $\Psi_h(\Delta(Z))=\Delta(Z^h)$ has no other zero on the interval.
+
+\begin{theorem}[The real primitive]\label{thm:escapeprimitive}
+There is a unique coefficientwise analytic solution on that interval of
+\begin{equation}\label{eq:primitiveorbit}
+       H(bZ)=L(Z)H(Z),\qquad H(1)=1,\qquad H=1\bmod z .
+\end{equation}
+It is given by
+\[
+      H(Z)=\prod_{j\ge0}\frac{L(b^j)}{L(b^j Z)},\qquad
+      H'(1)=-\sum_{j\ge0}
+               \left.(T\partial_T\log L(T))\right|_{T=b^j}.
+\]
+Continuity at the endpoint already suffices for uniqueness among continuous solutions. In this section $H$ denotes a solution of \eqref{eq:primitiveorbit}, distinct from the one-variable logarithmic quotient of \cross{primitive}.
+\end{theorem}
+\begin{proof}
+In the local coordinate $Y=Z$ or $Z^{-1}$ at the chosen endpoint the translation is multiplication by $\gamma=\min(b,b^{-1})<1$. Each coefficient of $\log L$ vanishes at $Y=0$. On a small complex disc its value at $\gamma^jY$ is bounded by a constant times $\gamma^j|Y|$. This gives a convergent analytic sum, also after one derivative on a smaller disc, by summing the Taylor series there. For any other point of the interval, finitely many iterates enter this disc and the preceding finite factors are regular on a neighborhood. The exponential in $z$ uses only finitely many coefficients at each order. This proves the asserted regularity and permits differentiation. Cancellation verifies the equation. A quotient of two solutions is invariant under translation, hence equals its value at the endpoint by iteration. Its value at one is one.
+\end{proof}
+
+Equivalently one can solve the formal equation at the attracting fixed point with constant value one there, then divide by the value at $Z=1$. On the logarithm the coefficient of degree $s>0$ in $Y$ is determined by the nonzero factor $\gamma^s-1$. This identifies which regularity of the compactified multiplicative line selects the comparison. A solution given only near the starting point, with no condition at the other end, need not have this property.
+
+\subsection{A single family of finite rational expressions}
+For either row of \eqref{eq:orbitkernels} put
+\[
+     U_N(Z)=\prod_{j=0}^{N-1}L(b^j Z),\qquad y=b^N,
+     \qquad \omega(y)=\frac{y}{y+(y-1)^2}.
+\]
+Consider the rational functions of $q$, one for each $z$ coefficient, defined by
+\begin{equation}\label{eq:jointorbit}
+ D_N=\omega(y)\,\frac{U_N(1)-1}{y-1}
+       -(1-\omega(y))\,\frac{U_N'(1)}{U_N(1)} .
+\end{equation}
+Here the prime in the second term differentiates the initial point $Z$, leaving $b$ fixed. The two terms compare displacements of the endpoint and of the initial point.
+
+\begin{theorem}[Two limits of the same rational functions]\label{thm:jointorbit}
+Take $N=p^s$. At the finite place, in the Laurent topology of \cross{puncture} at each finite $p$ precision, \eqref{eq:jointorbit} tends coefficientwise in $z$ to the actual $d_F$ or $d_h$ of \cross{primepowers} or \cross{unitpowers}, respectively. At every $Q>0$ different from one its real limit is $H'(1)$ of Theorem~\ref{thm:escapeprimitive}. The limits are unchanged for any rational weight regular with value one at $1$ over $\Z_p$ and regular with value zero at $0$ and $\infty$ over $\mathbb R$, with no poles on the positive real axis. At the finite place it is enough to use the weight for sufficiently large $s$.
+\end{theorem}
+\begin{proof}
+At the finite place $y-1$ tends to zero in the stated topology. The first difference quotient is exactly the convergent quotient in the formula for $d_F$ or \eqref{eq:dh}. We verify that the second quotient stays bounded from below in Laurent order, uniformly in $s$ at each fixed $z$ degree. It is a sum of logarithmic derivatives $T L'(T)/L(T)$ evaluated at $T=b^j$. For the prime row all denominators from $K$ and its derivative are powers of $q^{pj+i}-1$, equal to $u$ times a unit for $1\le i<p$. In fixed degree the pole order is bounded independently of $j$. For the unit row the cancelled expression and its derivative have integral expansions at $T=1,z=0$ since $h$ is a unit. Substituting $T=q^j$ preserves the bound. A finite sum does not worsen the minimum order. Thus the term multiplied by $1-\omega(y)$ tends to zero. The indicated weight has denominator one at $y=1$, including at two.
+
+At the real place $y$ tends to the selected endpoint. The coefficients of $U_N(1)$ converge by the geometric bound of Theorem~\ref{thm:escapeprimitive}. The denominator $y-1$ tends to $-1$ or grows without bound. Hence the first term tends to zero, and the second tends to the negative sum of logarithmic derivatives in that theorem. Only the stated limiting properties of the weight entered either argument.
+\end{proof}
+
+The function $\omega$ is an auxiliary way of exhibiting a common rational approximation. The two limits are fixed independently by the return calculation and by regularity at the attracting point. Equality of limits in fields of different characteristics is not being asserted. In particular, the formula supplies no map from $\Q_p$ to $\mathbb R$.
+
+\subsection{A common shear on the real torus}
+Define, with $E=T\partial_T$,
+\begin{equation}\label{eq:realshear}
+  \delta(Q,z)=-\sum_{j\ge1}
+                 E\log(1-zK(T))\big|_{T=Q^j}.
+\end{equation}
+This series converges coefficientwise for every positive $Q\ne1$. Denote the two real limits in Theorem~\ref{thm:jointorbit} by $d_{F,\infty}$ and $d_{h,\infty}$. Then
+\begin{align}
+ d_{F,\infty}(Q,z)&=\delta(Q,z)-\delta(Q^p,z), \label{eq:realprime}\\
+ d_{h,\infty}(Q,z)&=\delta(Q,z)-h\delta(Q^h,\Psi_h(z)).
+                                      \label{eq:realwinding}
+\end{align}
+Indeed the prime row sums precisely the indices not divisible by $p$. For the unit row the summand at $j=0$ vanishes by the cancelled expression. At $j>0$ take the two logarithmic derivatives separately, with the factor $h$ from $T^h$. Absolute convergence at each degree justifies the separation.
+
+\begin{theorem}[Odd values at confluence]\label{thm:oddconfluence}
+For $r\ge1$ put $s=2r+1$. With $\zeta(s)=\sum_{j\ge1}j^{-s}$ we have the two-sided real limits
+\begin{align*}
+ \lim_{Q\to1}(Q-1)^s[z^r]\delta(Q,z)&=-2\zeta(s),\\
+ \lim_{Q\to1}(Q-1)^s[z^r]d_{F,\infty}(Q,z)
+                         &=-2(1-p^{-s})\zeta(s),\\
+ \lim_{Q\to1}(Q-1)^s[z^r]d_{h,\infty}(Q,z)&=0 .
+\end{align*}
+\end{theorem}
+\begin{proof}
+Since $EK=-K(T)(T+1)/(T-1)$, the $r$th coefficient of \eqref{eq:realshear} is
+\[
+       -\sum_{j\ge1} K(Q^j)^r \frac{Q^j+1}{Q^j-1}.
+\]
+Write $t=\log Q$. The function
+\[
+             v^{2r+1}K(e^v)^r\frac{e^v+1}{e^v-1}
+\]
+extends continuously at zero with value two and tends to zero at both infinite ends by exponential decay. It is bounded. After multiplication by $t^s$ the summands are thus bounded by a constant times $j^{-s}$. Termwise passage to the limit follows by bounding the tail of this convergent series. The factor $(Q-1)/t$ tends to one. Removing the indices divisible by $p$ proves the second formula. In \eqref{eq:realwinding}, $\Psi_h(z)=h^2z+O(z^2)$, so terms of degree less than $r$ in $\delta(Q^h,\cdot)$ vanish after scaling. The top term acquires the factor $h^{1+2r-s}=1$ and cancels.
+\end{proof}
+
+\begin{example}[The first mixed shear]
+For $r=1$ the coefficient is $-\sum_{j\ge1} Q^j(Q^j+1)/(Q^j-1)^3$. The $p=2$ prime limit after scaling is $-7\zeta(3)/4$. This is the coefficient in the two-state shear. The restored matrix entry has an additional diagonal factor, which we compute below. The distinction matters already in rank four.
+\end{example}

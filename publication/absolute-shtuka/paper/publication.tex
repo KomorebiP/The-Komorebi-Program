@@ -1,0 +1,46 @@
+% Komorebi P. The arithmetic manuscript layout of Exact Radical Multiplicity, v4.3.
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hmargin=1.13in,vmargin=1.02in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{array,tabularx,enumitem,needspace,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Toward an Absolute Shtuka \textemdash\space Witt Divisors and Integral Descent on the Three-Pointed Line},
+  pdfauthor={Komorebi P.},pdfsubject={Realization Calculus. Collected edition 0.9, including Supplements 153 to 155},
+  bookmarksdepth=2,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1,pdfdisplaydoctitle=true}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom\widowpenalty=8000\clubpenalty=8000
+\setcounter{tocdepth}{1}\setcounter{secnumdepth}{2}
+\setlist{topsep=4pt,itemsep=2pt,parsep=0pt,leftmargin=1.6em}
+\colorlet{Accent}{black}\colorlet{Soft}{white}\colorlet{Ink}{black}\colorlet{Quiet}{black}
+\newenvironment{insight}{\par\smallskip\noindent}{\par\smallskip}
+\newenvironment{scopebox}{\par\smallskip\noindent}{\par\smallskip}
+\newcommand{\partnote}[2]{\par\Needspace{16\baselineskip}\addtocontents{toc}{\protect\vspace{-5pt}}\part{#1}\noindent #2\par}
+\newcommand{\concord}[1]{\par\smallskip{\small\noindent\textit{Source note.} #1\par}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\scite}[2]{\hyperref[src:#1]{\textup{[#1, \S#2]}}}
+\newcommand{\sref}[1]{\S\ref{s:#1}}
+\newcommand{\cross}[1]{\S\ref{ch:#1}}
+\newcommand{\localhyp}{Hypothesis~\ref{hyp:local}}
+\newcommand{\dlog}{d\log}
+\newcommand{\chap}[2]{\par\Needspace{9\baselineskip}\section{#1}\label{ch:#2}}
+\newcommand{\involume}[2]{\hyperref[#1]{#2}}
+\newcommand{\suppcontents}{\renewcommand{\baselinestretch}{0.93}\selectfont}

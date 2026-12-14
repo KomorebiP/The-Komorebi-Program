@@ -1,0 +1,31 @@
+\subsection{One further grade in a matrix calculation}\label{sec:paritypicture}
+To see the test at $d=5$ explicitly, start with the six grades of $XYXYX$ in the stripped frames. For every scalar $a\in L$, $I+a e_{05}$ commutes with the step. Indeed multiplication on either side by a strictly upper triangular matrix kills $e_{05}$ in size six. Now adjoin the seventh grade using the letter $Y$. Keep the given comparison on the first six grades and keep all entries below gap five fixed. The possible new difference is
+\[
+                 H=a e_{05}+b e_{16}+F(x)e_{06}.
+\]
+There are two ways for a product with the step to reach the corner.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\node (a) at (0,0) {$e_6$};
+\node (b) at (4.7,1.5) {$e_5$};
+\node (c) at (4.7,-1.5) {$e_1$};
+\node (d) at (9.4,0) {$e_0$};
+\draw[->] (a)--node[above,sloped] {$f(x^P)$} (b);
+\draw[->] (b)--node[above,sloped] {$a$} (d);
+\draw[->] (a)--node[below,sloped] {$b$} (c);
+\draw[->] (c)--node[below,sloped] {$1$} (d);
+\draw[->,dashed] (a)--node[above] {$F(q^h x)-F(x)$} (d);
+\end{tikzpicture}
+\caption{The two length-two products in the corner of \eqref{eq:relative}. The direct difference must equal the lower product minus the upper product.}\label{fig:corner}
+\end{figure}
+
+For $p=2$ and $P=h=1$ the constant mode gives $b=0$. At the first precision detecting $a$, the modes of $F$ would have to be
+\[
+ \begin{array}{c|cccc}
+ k&1&2&4&8\\ \hline
+ {}[x^k]F &a/(q-1)&a/(q^2-1)&a/(q^4-1)&a/(q^8-1)
+ \end{array}
+\]
+with orders $\operatorname{ord}_u(\bar a)-k$ in the four indicated columns. Every finite set can be cleared by a power of $u$. The continuation to all powers of two cannot. This forces $a=0$. At $d=4$ the two endpoint steps instead have the same coefficient. Taking $a=b=1$ and $F=0$ solves the equation. Thus the two different outcomes can already be read from the two paths in Figure~\ref{fig:corner}.

@@ -1,0 +1,110 @@
+\section{The full pure group over a mixed-characteristic base}
+We compute the group acting on a mixed witness at the boundary $d=V(1)$. The computation is over $\Z_{(p)}$, so includes thickenings on which $p$ is nonzero. Put
+\[
+             K=\ker(F:\W\longrightarrow\W).
+\]
+Since $V(1)h=V(Fh)$ and $V$ is injective on full Witt vectors, $K$ is exactly the annihilator of this divisor. We use all Witt equations even when a matrix later sees only finitely many slots.
+
+\begin{theorem}[Integral divided powers]\label{s154:th:pd}
+The coordinate Hopf algebra of $K$ has basis $h^{[n]}$ for $n\ge0$, with $h^{[0]}=1$, $h^{[1]}=h_0$ and laws
+\[
+ h^{[a]}h^{[b]}=\binom{a+b}{a}h^{[a+b]},\qquad
+ \Delta h^{[n]}=\sum_{a+b=n}h^{[a]}\otimes h^{[b]} .
+\]
+If $n=\sum n_i p^i$, then $h^{[n]}$ is a $p$-local unit times $\prod h_i^{n_i}$. Over any base, a natural action on a split flag by upper block unipotent matrices has the unique form
+\begin{equation}\label{s154:eq:pd}
+                U(h)=\sum_{n=0}^{b-1} h^{[n]} N_0^n
+\end{equation}
+for a strictly upper block matrix $N_0$, with $b$ blocks. Multiplication of $h$ by a fixed Witt vector $a$ scales $h^{[n]}$ by $a_0^n$.
+\end{theorem}
+\begin{proof}
+In $\Z_{(p)}[h_0,h_1,\ldots]$ the equations $(Fh)_i=0$ reduce to $h_i^p=0$ modulo $p$. Every finite prefix has $p$-torsion-free quotient. Indeed, if $p$ is regular before imposing a relation $f$ and $\bar f$ is regular modulo $p$, then $pa=fc$ implies $c=pc'$ and $a=fc'$. The reduced powers of distinct variables are successively regular. Taking the directed limit preserves this torsion-freeness.
+
+Inverting $p$ turns the equations into vanishing of all positive ghosts. Thus the algebra embeds into $\Q[h_0]$ with
+\[
+ h_i=c_i h_0^{p^i},\qquad c_0=1,\qquad
+ p^i c_i=-\sum_{j<i}p^j c_j^{p^{i-j}}.
+\]
+Inductively $v_p(c_i)=-(p^i-1)/(p-1)$. Indeed the valuations of the summands are $j-(p^i-p^{i-j})/(p-1)$ and successive differences are $1-p^{i-j-1}<0$ up to the last summand. Its valuation minus $i$ gives the formula. By counting multiples of $p^l$ in $n!$ we obtain
+\[
+                   v_p(n!)=\sum_i n_i(p^i-1)/(p-1).
+\]
+Hence $h_0^n/n!$ is a unit times the indicated digit monomial. Denote this integral element by $h^{[n]}$. Its products obey the binomial law rationally, so its span is a subalgebra containing every generator. Independence follows in $\Q[h_0]$. The coproduct follows from additivity of $h_0$ and freeness of the tensor square. In particular reducing $h^{[n]}$ on a torsion ring never requires division in that ring.
+
+Expand an action in this basis with matrix coefficients $U_n$. Comparing independent factors in the group law gives $U_{a+b}=U_a U_b$ and $U_0=I$. Thus $U_n=U_1^n$, and strict triangularity of $U_1$ gives the bound. Conversely these coefficients give an action. The proof applies over every coefficient ring by the free basis and also precision by precision in the completed setting. Finally $ah=[a_0]h$ since $V(c)h=V(cFh)=0$. Teichm\"uller multiplication in slot $i$ has factor $a_0^{p^i}$, giving the claimed scaling.
+\end{proof}
+
+\begin{corollary}\label{s154:cor:torsor}
+For fixed ordinary endpoints and divisor change at $d_i=V(1)$, let $g_{ij}$ and $v$ be as in \cite[\involume{e:3}{(4.3)}]{s154:M}, so $d_j=d_i v$. Write $\lambda=(g_{11})_0/((g_{22})_0 v_0)$ on the unit intersection. A first transport $T$ is compatible with both pure actions along the witness torsor exactly when
+\[
+                          T N_i=\lambda N_j T.
+\]
+This holds over arbitrary $p$-local thickenings with the indicated divisor. For $d_j$ we use the same kernel since $v$ is a unit.
+\end{corollary}
+\begin{proof}
+The source and target changes of witness are $g_{11}h$ and $g_{22}v h'$ by the string law. Their zeroth factors are units in the prescribed local tests since the ordinary lower left entry vanishes and the determinant is one. On a more general base we restrict to this unit chart. On $K$ the matching displacement has $h'=[\lambda]h$. The coefficient of $h^{[1]}$ gives the stated equation, and taking powers proves equality in every degree of \eqref{s154:eq:pd}. This is a statement of functorial compatibility after base change, even if a single test has too few points to detect a coefficient.
+\end{proof}
+
+\subsection{An explicit polynomial on the torsor}
+There is also a direct way to evaluate the pure dependence of \eqref{s154:eq:proj}. For a nilpotent matrix $L$ define
+\[
+ E_p(t)=\exp\Bigl(\sum_{i\ge0}t^{p^i}/p^i\Bigr),\qquad
+ \E(z,L)=\prod_{i\ge0} E_p(z_i L^{p^i}).
+\]
+This is a finite matrix polynomial with $p$-integral coefficients. Indeed taking formal logarithms gives
+\[
+              E_p(t)=\prod_{p\nmid j}(1-t^j)^{-\mu(j)/j},
+\]
+since the coefficient of $t^n$ in the logarithm on the right is $n^{-1}\sum_{j\mid n,\ p\nmid j}\mu(j)$. Each binomial coefficient of an exponent in $\Z_{(p)}$ is $p$-integral by approximation by nonnegative integers at $p$. Truncation at nilpotence proves the assertion.
+
+Using an indeterminate $t$ first, the logarithm of the product is $\sum_{i\ge0} w_i(z)t^{p^i}/p^i$ with $w_i$ the Witt ghosts. Additivity of ghosts proves the product is a homomorphism from Witt addition by polynomial identity over the universal torsion-free ring. On $K$ only the first ghost remains rationally. The free integral algebra of Theorem~\ref{s154:th:pd} shows that the restriction is exactly \eqref{s154:eq:pd} with $L=N_0$.
+
+For fixed $x,y$ on the boundary \eqref{s154:eq:anchor}, write $L$ for the first coefficient of the action of $z\mapsto z+h$ on the target side. In the same-label witness this displacement is $h/[x]^p$. We have
+\begin{equation}\label{s154:eq:ah}
+                 C(x,z)=\E(z,L)\,D_0(x,y).
+\end{equation}
+In fact $\E(z,L)^{-1}C(x,z)$ has equal pullbacks for any two witnesses. Here the fixed-endpoint base includes the equality $x^p+y^p=1$. The witness choices form a faithfully flat cover of it in the completed setting, by the proof of Lemma~\ref{s154:lem:free} with $x$ fixed and the zeroth relation already imposed. Thus the displayed constant descends. Its value is supplied by \eqref{s154:eq:proj}. Setting it to the identity without a frame comparison is unwarranted.
+
+\begin{example}[A dyadic thickness]
+At two, $h^{[2]}=-h_1$ and $h^{[4]}=-h_2/9$ by the ghost recursion. On a three-block flag the $(1,3)$ entry of $U$ is $h_0(N_0)_{13}-h_1(N_0)_{12}(N_0)_{23}$. Keeping only the first coordinate can therefore lose a nonzero entry. Over $\Z/4$ the first coordinate of $2$ is $2$, while that of $V(1)$ is zero. We use the latter divisor here. Formula \eqref{s154:eq:proj} remains valid away from that divisor, where \eqref{s154:eq:pd} has not been asserted for its annihilator.
+\end{example}
+
+\section{Full return at the primitive divisor}
+Pass to $S/PS$. Write $\zeta$ for the image of $q$, $X=x^p$, $Y=y^p$. We have $X+Y=1$ and $p$ is regular, since $P$ is Eisenstein in $u$ and the restricted basis of Lemma~\ref{s154:lem:free} persists over $B/P$. In detail, reducing a restricted family modulo $P$ is coordinatewise. Division of divisible coefficients costs one $\m$-order since $\gr_{\m}B$ is a polynomial ring and $P$ has order one. Thus the divided family remains restricted. On this base $P([\zeta])=V(1)$ by the ghosts $0,p,p,\ldots$ and $p$-regularity.
+
+\begin{theorem}[Exchange before extension]\label{s154:th:return}
+Write $B_x=A_x^{(p)}$, $B_y=A_y^{(p)}$ on the primitive divisor. In the punctured mixed frame there is a strictly upper block matrix $L$ such that, over the rationalization,
+\[
+              \log B_x=p(\zeta-1)X L,\qquad
+              C\log B_y C^{-1}=-p(\zeta-1)Y L .
+\]
+In particular
+\begin{equation}\label{s154:eq:exchange}
+             Y\log B_x+X C\log B_y C^{-1}=0.
+\end{equation}
+The underlying transport equations are integral divided-power identities.
+\end{theorem}
+\begin{proof}
+Iterating $\sigma_x$ exactly $p$ times fixes $x,y$ and adds
+\[
+        k_x=([\zeta]-1)[p]_{[\zeta]^p}[X]
+                 =p([\zeta]-1)[X]
+\]
+to $z$. Similarly $k_y=p([\zeta]-1)[Y]$. Both lie in $K$ since $F[\zeta]=1$. The factor $p$ here is the Witt integer. By the same-chart action, $C(z+k)=U(k)C(z)$ for $k\in K$, with the same matrix $L$ as in \eqref{s154:eq:ah}. The two choices of moving endpoint give
+\[
+       B_x=C(z+k_x)C(z)^{-1},\qquad
+       B_y=C(z+k_y)^{-1}C(z).
+\]
+Use \eqref{s154:eq:pd} on these translations. After rationalization the divided powers are ordinary exponential coefficients. Taking the finite logarithm proves the claim.
+\end{proof}
+
+\begin{corollary}\label{s154:cor:b}
+On an adjacent pair write the step entry as $u(\alpha+\beta f(x))$ with constant $\alpha,\beta$. Then
+\[
+     (B_x)_{i,i+1}=p(\zeta-1)(\alpha+\beta f(X)),\qquad
+     (B_y)_{i,i+1}=p(\zeta-1)(\beta+\alpha f(Y)).
+\]
+\end{corollary}
+\begin{proof}
+Summing $f(\zeta^j x)$ gives $p f(X)$ by the geometric series at zero, hence by a rational identity. In the adjacent entry the logarithm preserves the entry and unipotent conjugation has no effect. Solve \eqref{s154:eq:exchange} using $X=1-Y$. The calculation descends integrally by $p$-regularity and the retraction. The second formula has no pole at $y=0$.
+\end{proof}

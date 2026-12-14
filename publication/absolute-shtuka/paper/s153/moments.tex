@@ -1,0 +1,150 @@
+\section{The ordinary factorial quotient at every prime}
+The finite ratios give a second way to recover the scalar obstruction, now by specialization at $q=1$. We first account for the sign. At $q=1$ the ratio $A_p(n)$ is $(-1)^{n-n/p}b_n/b_{n/p}$. We remove this known sign before taking the logarithm. In this section $\log_p$ on $1+p\Z_p$ is the convergent logarithm series, including at two. We never evaluate a Laurent coefficient at $u=0$.
+
+\subsection{A normalized unit average}
+Let $B_j$ denote Bernoulli numbers with $B_1=-1/2$, and $\Bcal_j(X)$ the Bernoulli polynomials with generating function $te^{Xt}/(e^t-1)$. For $m\ge1$ write
+\[
+ V_{p,m}=\lim_{a\to\infty}p^{-a}
+       \sum_{\substack{1\le i<p^a\\p\nmid i}}i^{-m}
+     =\frac1p\sum_{i=1}^{p-1}\sum_{j\ge0}
+        \binom{-m}{j}p^j i^{-m-j}B_j .
+\]
+We recall the argument to include the case $m=1$. On $0\le x<p^a$ the average of $\binom{x}{k}$ is $\binom{p^a-1}k/(k+1)$. Newton expansion shows that the average of $x^j$ has valuation at least $-\lfloor\log_p(j+1)\rfloor$. The generating function for those averages tends coefficientwise to $t/(e^t-1)$. This proves the same bound for $B_j$ and permits termwise passage to the limit in the binomial expansion on $i+p\Z_p$. The limiting average in $x$ is invariant under $x\mapsto-1-x$ by its generating function. The same tail estimate works after this substitution. Pairing $i$ with $p-i$ proves $V_{p,m}=0$ for odd $m$. For even $m$ we have
+\begin{equation}\label{s153:eq:res}
+    p V_{p,m}\equiv\sum_{i=1}^{p-1}i^{-m}\pmod p .
+\end{equation}
+Indeed the terms $j\ge2$ vanish modulo $p$ by the bound, and $m$ is even in the term $j=1$ at two.
+
+\begin{theorem}[Factorial recovery]\label{s153:th:factorial}
+There is a unique convergent power series on $p\Z_p$ interpolating
+\[
+      \mathfrak b_p(n)=\log_p\frac{b_n}{b_{n/p}}
+                   \qquad (n\ge0,\ p\mid n)
+\]
+in the sense of a single Taylor expansion at zero converging on that closed disc. It has the expansion
+\begin{equation}\label{s153:eq:binseries}
+ \mathfrak b_p(x)=
+      \sum_{\substack{r\ge3\\r\ {\rm odd}}}
+          -\frac{2^r-2}{r(r-1)} V_{p,r-1}\,x^r
+       =\sum_{r\ge1}(r-1)!\lambda_{p,r}\,x^r .
+\end{equation}
+The second equality uses the normalization of \cite[\involume{thm:primeclasses}{Theorem 43.3}]{s153:K}. Even the subsequence $n=p^k$ determines every coefficient.
+\end{theorem}
+\begin{proof}
+Let $n=pN$. Removing multiples of $p$ from $(2n)!/(n!)^2$ leaves
+\[
+     \frac{b_n}{b_{n/p}}
+       =\prod_{\substack{1\le a\le n\\p\nmid a}}(1+n/a)
+       =\frac{\prod_{1\le a\le2n,\ p\nmid a}a}
+                    {(\prod_{1\le a\le n,\ p\nmid a}a)^2}.
+\]
+In the last fraction group into blocks $i+pj$, $1\le i<p$. The constant factors $i$ cancel. The logarithm therefore equals $L_p(2n)-2L_p(n)$, where here
+\begin{equation}\label{s153:eq:block}
+ L_p(x)=\sum_{i=1}^{p-1}\sum_{k\ge1}
+      \frac{(-1)^{k+1}p^k}{k i^k}
+      \frac{\Bcal_{k+1}(x/p)-B_{k+1}}{k+1}.
+\end{equation}
+This is the logarithm series for $1+pj/i$ summed over a block, since the divided Bernoulli difference sums the $k$th powers from $0$ to $N-1$. The logarithm is additive by the formal identity for convergent logarithms on this domain.
+
+In the variable $x/p$ each polynomial summand in \eqref{s153:eq:block} has coefficient valuations bounded below by
+\[
+       k-v_p(k)-v_p(k+1)-\lfloor\log_p(k+2)\rfloor .
+\]
+This tends to infinity, giving the claimed convergence and justifying coefficient extraction. For $r\ge2$, put $k=r-1+j$ and use
+\[
+ \frac1{k(k+1)}\binom{k+1}{r}=
+              \frac{1}{r(r-1)}\binom{r+j-2}{j}.
+\]
+Then $[x^r]L_p=(-1)^r V_{p,r-1}/(r(r-1))$. The linear term cancels in the difference and the even degrees vanish by reflection. At odd $r$ one has $2^r-3-(-1)^r=2^r-2$, proving the identification with \cite[\involume{eq:classformula}{(43.7)}]{s153:K}. A nonzero power series convergent on this disc has its first nonzero term strictly dominant sufficiently near zero. Thus equality at the powers $p^k$ forces equality as series.
+\end{proof}
+
+\begin{corollary}[Exact cubic order]\label{s153:cor:cubic}
+For $p=2,3$ and $a=v_p(n)\ge1$ we have
+\[
+       v_p(\mathfrak b_p(n))=3a-1,\qquad
+       \lim_{k\to\infty}\frac{\mathfrak b_p(p^k)}{p^{3k}}
+                    =-V_{p,2}=2\lambda_{p,3}.
+\]
+For $p=3$, or for $p=2$ and $a\ge2$, the same valuation holds for $b_n/b_{n/p}-1$.
+\end{corollary}
+\begin{proof}
+By \eqref{s153:eq:res} the average has valuation $-1$ at both primes in every even exponent. At two, $v_2(2^r-2)=1$ for odd $r\ge3$. Thus the coefficient of $x^r$ has valuation $-v_2(r-1)$. At three we have $v_3(2^r-2)=1+v_3(r-1)$ by expanding $4^{(r-1)/2}-1$ in powers of three, so the valuation is $-v_3(r)$. For $r\ge5$ odd, $v_2(r-1)$ and $v_3(r)$ are both less than $r-2$. Hence the cubic term is strictly dominant. The limit follows by the same expansion. The logarithm preserves the order of the difference from one on $1+3\Z_3$ and $1+4\Z_2$ by its first term. The displayed product belongs to the respective group in the stated cases.
+\end{proof}
+
+At $p=2,n=2$ the quotient is $3$ and the difference has valuation one, although the logarithm has valuation two. At $n=4$ the quotient is $35/3$ and the difference has valuation five. At $p=3,n=3$ the quotient is $10$ and the difference has valuation two. This explains why replacing the logarithm by the first difference at the initial dyadic level would change the result.
+
+\section{The real realization of the same sequence}
+For $0<Q<1$, write $(x;Q)_\infty=\prod_{j\ge0}(1-xQ^j)$. Consider
+\[
+  \mathcal B_Q(T)=\frac{(QT;Q)_\infty^2}
+        {(Q;Q)_\infty(QT^2;Q)_\infty},\qquad
+  \mathcal S_Q(T)=\frac{(QT;Q)_\infty(Q/T;Q)_\infty}
+                             {(Q;Q)_\infty^2}.
+\]
+The products converge normally near $T=1$. The first is analytic on $|T|<Q^{-1/2}$ and satisfies $\mathcal B_Q(Q^n)=B_n(Q)=(1+Q^n)(-1)^n Q^{n(n-1)/2}a_n(Q)$ for $n>0$. The values at these nodes determine it uniquely there by accumulation at zero.
+
+\begin{proposition}\label{s153:prop:reflection}
+Let $b_Q(v)=\log\mathcal B_Q(e^v)$ and $s_Q(v)=\log\mathcal S_Q(e^v)$ denote the local logarithms zero at $v=0$. Then
+\[
+      2s_Q(v)-s_Q(2v)=b_Q(v)+b_Q(-v).
+\]
+This determines the even germ $s_Q$ from $b_Q$. In the conventions of \cite[\involume{ch:spectralreal}{\S46}]{s153:K} the logarithm determining the splitting is
+\begin{equation}\label{s153:eq:real}
+    F_Q(v)=b_Q(v)+s_Q(v)-\log\left(\frac v2\coth\frac v2\right).
+\end{equation}
+For $Q>1$ use the expression at $1/Q$ with $v$ replaced by $-v$.
+\end{proposition}
+\begin{proof}
+Multiplying the two reciprocal $\mathcal B_Q$ products gives $\mathcal S_Q(T)^2/\mathcal S_Q(T^2)$. On every even degree $r\ge2$ the operator on the left has multiplier $2-2^r\ne0$. For the second assertion use
+\[
+ \prod_{j\ge1}\frac{1-\Delta(T)K(Q^j)}
+                      {1-\Delta(T)K(Q^jT)}
+      =\prod_{j\ge1}\frac{(1-Q^j T)^3(1-Q^j/T)}
+                            {(1-Q^j)^3(1-Q^j T^2)}
+      =\mathcal B_Q(T)\mathcal S_Q(T).
+\]
+The winding supplement is the logarithm of $v\,(d/dv)\Delta(e^v)/(2\Delta(e^v))$ by \cite[\involume{lem:realproducts}{Lemma 46.1}]{s153:K}. This proves \eqref{s153:eq:real}. The reciprocal formula follows from $K(T^{-1})=K(T)$, or from the original product and the evenness of the supplement.
+\end{proof}
+
+\subsection{Moments at confluence}
+Let $\mu$ be the distribution of $X=2-T-T^{-1}$ for $T=e^{i\theta}$ and normalized angle measure on the unit circle. It is supported on $[0,4]$. Then
+\[
+    \int X^n\,d\mu=\CT_T\big((1-T)^n(1-T^{-1})^n\big)
+             =\sum_{j=0}^n\binom nj^2=b_n .
+\]
+Polynomial approximation on $[0,4]$ gives uniqueness among probability measures there. Thus this measure can be recovered from the integer data. Write $b(s)=\log\int X^s\,d\mu$ near zero and let $s_0$ be the even series, with zero constant term, defined by
+\[
+       2s_0(x)-s_0(2x)=b(x)+b(-x).
+\]
+
+\begin{theorem}\label{s153:th:real}
+For the ordinary single shift $J$ in weights $0,\ldots,d$ we have
+\[
+       \log\mathcal Z_1=b(J)+s_0(J)
+       =\sum_{r=3}^d \frac{(-1)^r(2^r-3-(-1)^r)}r\zeta(r)J^r .
+\]
+For every positive based character $Q$ the same measure gives the positive multiplier
+\begin{equation}\label{s153:eq:metric}
+ H(Q)=\frac{1}{|Q-1|}\int\log\left(1+\frac{\Delta(Q)}X\right)d\mu(X)
+                      =\frac{\log Q}{Q-1}\quad(Q\ne1),\qquad H(1)=1.
+\end{equation}
+The lattice is $H(Q)\Z$ in the based frame and the log determinant cost in the convention of \cite[\involume{ch:forwardcomparison}{\S33}]{s153:K} is $-d(d+1)\log H(Q)/2$.
+\end{theorem}
+\begin{proof}
+Put $M(s)=\int X^s\,d\mu$. Since $X=4\sin^2(\theta/2)$, the integral is analytic for $\Re s>-1/2$ by local integrability also after logarithmic differentiation. Integration by parts gives $M(s+1)/M(s)=4(s+1/2)/(s+1)$ near the nonnegative real axis. For real $s\ge0$, the probability measures $X^n d\mu/M(n)$ concentrate at four. Indeed the mass of $[0,4-\epsilon]$ is bounded by a constant times $((4-\epsilon)/(4-\epsilon/2))^n$. Hence $M(n+s)/M(n)\to4^s$. Using the recurrence,
+\[
+   b(s)=s\log4+\sum_{j\ge1}\left(
+        \log(1+s/j)-\log(1+s/(j-1/2))\right).
+\]
+The series converges normally near zero by the difference estimate $O(|s|/j^2)$, so the identity extends there. The linear term cancels since $2\sum_{j=1}^n1/j-2\sum_{j=1}^{2n}1/j\to-2\log2$. For $r\ge2$ the coefficient is $(-1)^r(2^r-2)\zeta(r)/r$. The reflection equation adds $-2\zeta(r)/r$ at even degrees only. This is the stated formula by \cite[\involume{thm:reallysame}{Theorem 46.2}]{s153:K}.
+
+For $Q\ne1$, $X+\Delta(Q)=|1-QT|^2/Q$. The average of $\log|1-QT|$ is zero for $Q<1$ by the absolutely convergent logarithm series, and $\log Q$ for $Q>1$ by reciprocal symmetry. The average of $\log X$ is $b'(0)=0$. Thus the integral in \eqref{s153:eq:metric} is $|\log Q|$. The value at one follows by continuity. Using the primitive identity lattice of \cite[\involume{prop:primitiveanchor}{Proposition 28.1}]{s153:K} in its given frame, the transfer and determinant now follow by taking powers of $1/H(Q)$ on the graded lines of weights $0,\ldots,d$.
+\end{proof}
+
+\begin{remark}
+In the classical gamma notation the real formula is the logarithm of
+$\Gamma(1+2s)/(\Gamma(1+s)^3\Gamma(1-s))$. The proof above derives the series directly from moments. In particular the even correction is essential. The logarithm of the ordinary binomial interpolation alone has a nonzero quadratic coefficient.
+\end{remark}
+
+\subsection{What the moments cannot mark}
+The image of normalized angle measure under $T\mapsto T^k$ is again that measure, by splitting the circle into $k$ equal arcs. Thus replacing the letter by its $k$th power preserves every ordinary moment. But if $Q>1$ and $k>1$, then $H(Q^k)/H(Q)=k/(1+\cdots+Q^{k-1})<1$. Consequently the moments recover the based metric as a function of the character. They cannot distinguish a primitive letter from a multiple without additional data. The signed Laurent exponents in \eqref{s153:eq:base} contain more information than their values at one.

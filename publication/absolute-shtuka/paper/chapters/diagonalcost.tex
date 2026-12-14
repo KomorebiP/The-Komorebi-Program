@@ -1,0 +1,145 @@
+\subsection{Solving several correction equations at once}\label{sec:simultaneous}
+The factors attached to two different pairs $(j,r)$ in \eqref{e:10} need not be paid separately. We compute the optimal integer through the first infinitesimal neighborhood. At every higher order we determine all its prime factors with multiplicity except possibly at primes smaller than the order.
+
+Fix $d,L\ge1$. In this subsection $d$ denotes the largest allowed weight gap. Work at $t^L=0$. Let $C(d,L)$ be the least positive integer clearing all rational filtered comparisons of \sref{13} between integral flags in weights $0,\ldots,d$, with prescribed integral graded map intertwining the adjacent residues. We include arbitrary finite multiplicities. Clearing means that this multiple of the map is integral on the charts. By torsion-freeness it then satisfies the arrow equations integrally. The clearing integers form an ideal of $\Z$, nonzero by \eqref{e:10}. We impose no Frobenius condition.
+
+\begin{theorem}[Simultaneous denominators]\label{thm:antidiagonal}
+Put $n=d+L-1$. Then
+\begin{equation}\label{eq:diagonalbound}
+ C(d,L)\mid n!,\qquad
+ v_p(C(d,L))=v_p(n!)\quad\text{for every prime }p\ge L .
+\end{equation}
+In particular $C(d,1)=d!$ and $C(d,2)=(d+1)!$. A single pair of flags with one line in each weight realizes all the required valuations for $p\ge L$ at once.
+\end{theorem}
+
+\begin{proof}[Proof of the upper bound]
+For a matrix on charts or arrows define $F^k$ by requiring a block of gap $j\ge0$ to lie in
+$t^{\max(0,k-j)}$ times its coefficient module. On strings we may use the initial $t$, since subsequent ones differ by units. In these triangular matrices
+\[
+ F^k F^\ell\subset F^{k+\ell},\qquad F^{n+1}=0 .
+\]
+This follows by adding gaps and orders in a product. In $F^k/F^{k+1}$ the surviving pairs are exactly $j+r=k$, with $0\le r<L$. The gap-zero error always vanishes since the diagonal is prescribed exactly.
+
+Suppose an integral provisional map $B$ has error in $F^k$. In the identity for the error on a composite, each strictly upper block of a transport sends this error into $F^{k+1}$. Thus only the diagonal transports contribute. For each surviving positive gap divide by the lower diagonal character and take the coefficient of $t^r$ as in \sref{13}. The first arrow acts by $v_0^j v_0^r=v_0^k$. We have obtained a list of independent additive cocycles of the \emph{same} weight $k$.
+
+Start with the prescribed diagonal, whose error lies in $F^1$. At $k=1$ the residue condition kills the additive part. At $k>1$ that part vanishes by \eqref{e:8}. In either case \sref{11} supplies integral corrections for all the errors of $kB$ in this quotient. Lift corrections whose coboundaries cancel these errors, keeping the diagonal unchanged. Lemma~\ref{thm:flat} permits these lifts. The corrected map has error in $F^{k+1}$. It was enough to multiply the whole map by $k$ once. At the end its diagonal is $n!$ times the prescribed one. Rational uniqueness in \sref{13} identifies this map with the asserted multiple.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=1cm,>=stealth]
+\foreach \j in {1,2,3,4,5}{
+ \node at (1.45*\j,1) {$\j$};
+ \pgfmathtruncatemacro{\v}{\j+1}
+ \node at (1.45*\j,0) {$\v$};
+ \node at (1.45*\j,1.78) {$j=\j$};}
+\node[anchor=east] at (.62,1) {$r=0$};
+\node[anchor=east] at (.62,0) {$r=1$};
+\foreach \j in {1,2,3,4}{
+ \draw[thick] (1.45*\j+.28,.19)--(1.45*\j+1.17,.81);}
+\node[anchor=west] at (8.3,1) {$1\cdot2\cdot3\cdot4\cdot5$};
+\node[anchor=west] at (8.3,0) {$2\cdot3\cdot4\cdot5\cdot6$};
+\draw (8,1.43)--(8,-.4);
+\end{tikzpicture}
+\caption{The two rows give the old product $86400$. Joining the equal weights gives six simultaneous steps with product $720$. The example below needs every prime power of this smaller integer.}
+\label{fig:antidiagonal}
+\end{figure}
+
+\subsection{Divided powers of a change of frame}
+We give the lower bound on a cover where it is possible to write the matrices explicitly. Write $r=L-1$ and work over $S=\Z[1/r!]$, with $0!=1$. We use the Witt components at all primes $p\ge L$ with their common first coordinate. Write $V_S$ for the group of such units $v$ satisfying $F_p v^{(p)}=1$ for each of these primes. Its coordinate ring and those of its finite powers are flat over $S$ by the monic-equation argument in \sref{10}.
+
+\begin{lemma}\label{lem:pdunit}
+For the universal element of $V_S$ write $\lambda=v_0$. Each rational expression
+\[
+                    E_a(\lambda)=\frac{(\lambda-1)^a}{a!},
+                    \qquad a\ge0,
+\]
+is an integral regular function over $S$.
+\end{lemma}
+\begin{proof}
+Let $x=v-1$ in Witt addition. Then $F_p x^{(p)}=0$. In rational coordinates
+$x_{p,i}=c_{p,i}x_0^{p^i}$ by \eqref{eq:ghostrec}. Fix $p\ge L$ and localize at $p$. The valuation computed in Theorem~\ref{thm:primorial} implies that
+$x_0^{p^i}/p^{(p^i-1)/(p-1)}$ is a unit multiple of the integral $x_{p,i}$, including $i=0$. Multiply these expressions to the powers given by the base-$p$ digits of $a$. The sum of the denominator exponents is $\sum_{i\ge1}\lfloor a/p^i\rfloor=v_p(a!)$. This proves the assertion locally at every noninverted prime. For a rational element the set of denominators clearing it is an ideal of $S$. It meets the complement of each maximal ideal and is therefore $S$ itself. Torsion-freeness gives well-defined functions even on tests with torsion.
+\end{proof}
+
+Here is the connection of this group to the original flags. Denote the divisor by $\mathfrak d$ to distinguish it from the weight bound. In each retained component write
+\[
+ \mathfrak d^{(p)}=[t]+V_p(D_p),\qquad
+                         w_{p,i-1}(D_p)=b_{p,i}(\mathfrak d).
+\]
+Indeed subtract $[t]$ in Witt addition and use the shift of coordinates. These $D_p$ are units. On an arrow $\mathfrak d'=\mathfrak d v$ we have
+\[
+                         D'_p=D_p F_p v^{(p)} .
+\]
+To verify this directly, multiplication by $[t]$ multiplies the $i$th coordinate of $v$ by $t^{p^i}$, which vanishes for $i>0$ since $p\ge L$. Hence $[t]v=[tv_0]$, and the remaining product follows from Verschiebung.
+
+Choose locally a unit $w$ with shared first coordinate and $D_p F_p w^{(p)}=1$ in the retained components. The proof in \sref{10} gives this faithfully flat affine cover. On a lifted arrow set
+\[
+          y=t w_{{\rm s},0},\qquad
+          z=w_{\rm s}^{-1}v w_{\rm t}\in V_S,\qquad
+          \lambda=z_0,\qquad y'=\lambda y .
+\]
+Here the subscripts denote source and target choices. The intermediate choices cancel on composition. We obtain a map to the action groupoid of $V_S$ on $y^L=0$. The omitted primes are all invertible over $S$, and the retained factors of $g$ are one since $t^p=0$. Thus $g$ of \sref{8} is an integral unit here. Changing weight-one coordinates by $w_0/g(\mathfrak d)$ makes the transition $U$ equal to $\lambda$. This identifies the grades on the cover.
+
+\subsection{An integral flag attaining the bound}\label{sec:extremal}
+Write $\Lambda(\lambda)=\operatorname{diag}(1,\lambda,\ldots,\lambda^d)$. Define an upper unipotent rational matrix $B(y)$ by
+\[
+ B_{ij}(y)=\frac1{(j-i)!}\quad(0\le i\le j<d),\qquad
+ B_{id}(y)=\frac{r!y^r}{(d-i+r)!}\quad(i<d),\qquad B_{dd}=1 .
+\]
+The exponent occurs only in the last column. For the split transport $\Lambda$ consider
+\begin{equation}\label{eq:extremal}
+                   T(\lambda,y)=B(\lambda y)\Lambda(\lambda)B(y)^{-1}.
+\end{equation}
+We will see that this matrix is integral even though $B$ has a large denominator.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:antidiagonal}]
+For $i\le j<d$ the entry of $T$ is $\lambda^i E_{j-i}(\lambda)$ by the binomial formula. For $i<d$ set $m=d-i$. Then
+\[
+        T_{id}=\lambda^i y^r\sum_{a=0}^r
+                     \binom ra a!\, E_{m+a}(\lambda).
+\]
+Indeed compare the last columns of $T B(y)$ and $B(\lambda y)\Lambda$. After removing the common factors symbolically the required equality is
+\[
+ \frac{r!\lambda^{m+r}}{(m+r)!}
+ =\sum_{k=0}^{m-1}E_k(\lambda)\frac{r!}{(m-k+r)!}
+       +\sum_{a=0}^r \binom ra a! E_{m+a}(\lambda).
+\]
+This is the expansion at $\lambda=1$ split just before order $m$. No division by $y$ on a truncated ring is required. Lemma~\ref{lem:pdunit} proves integrality. The diagonal entries are units. The cocycle identity
+\[
+        T(\mu,\lambda y)T(\lambda,y)=T(\mu\lambda,y)
+\]
+follows from \eqref{eq:extremal} over the rationals and then over $S$ by flatness on the universal pairs, also after adjoining $y$ modulo $y^L$.
+
+Pull back to the cover just constructed. For two choices above the same object use the matrix of the lifted identity arrow. These are descent maps by the cocycle identity. By faithfully flat descent of finite locally free modules they give a flag over $S$ on the original groupoid. More explicitly the descended chart module is the equalizer of the two pullbacks with this identification. After tensoring back to the cover the repeated projection has a diagonal section, which identifies that equalizer with the displayed free module. The same construction applies to the subflags, and the graded identifications are the ones above. Spatial witness loops with unchanged choice and $v=1$ act trivially, so the adjacent residues vanish.
+
+To obtain an integral example let $M$ be the part of $n!$ supported on primes $p\ge L$. The two opens in $\operatorname{Spec}\Z$ obtained by inverting $r!$ and by inverting $M$ cover it. On the second take the split flag. On the intersection $n!$ is invertible and $B$ is a comparison from the split flag to the first one. It descends there by \eqref{eq:extremal}, including on changes of choice. Use it to glue. The resulting rational comparison from the split flag has identity diagonal and is unique by \sref{13}.
+
+On the integral slice $\mathfrak d=[t]+\partial$ in the first open choose $w=1$ and the spatial point $2$. In the indicated integral frames $y=t$ and the top right entry of the unique comparison is
+\[
+                            \frac{r!}{n!}\,t^r .
+\]
+The monomial $t^r$ is a basis element of $S[t]/t^L$. Thus any clearing integer has valuation at least $v_p(n!)$ for every $p\ge L$. The upper bound gives equality.
+\end{proof}
+
+\begin{example}[The first interaction]\label{ex:interaction}
+Take $d=L=2$ and put $x=\lambda-1$. Then
+\[
+ B(y)=\begin{pmatrix}1&1&y/6\\0&1&y/2\\0&0&1\end{pmatrix},
+ \qquad
+ T(\lambda,y)=\begin{pmatrix}
+ 1&x&y(x^2/2+x^3/6)\\
+ 0&\lambda&\lambda y(x+x^2/2)\\
+ 0&0&\lambda^2
+ \end{pmatrix}.
+\]
+For example the top right entry of $TB$ is
+$y(1/6+x/2+x^2/2+x^3/6)=y\lambda^3/6$.
+The middle product $xy/2$ is essential. The displayed halves and sixths in $T$ are integral functions on the group by Lemma~\ref{lem:pdunit}. On the slice $y=t$, the sixth in $B$ has no such cancellation.
+\end{example}
+
+For $d=5,L=2$ the last column above its diagonal is
+\[
+                   y(1/720,1/120,1/24,1/6,1/2)^{\mathsf t}.
+\]
+Thus the new upper bound is attained. The assertion concerns the full class of flags in the theorem. It gives no lower bound for a particular alternating word with prescribed Frobenius. At $p<L$ the equality $[t]v=[tv_0]$ can fail, so this proof does not assert sharpness there.

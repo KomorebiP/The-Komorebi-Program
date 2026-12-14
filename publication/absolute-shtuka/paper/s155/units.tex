@@ -1,0 +1,105 @@
+\section{The two unit tests in length five}\label{s155:sec:units}
+To complete the length-six comparison we must still test the quotient by $H$. We give the details because the scalar computation alone decides neither test. Continue to use the conventions of Theorem~\ref{s155:th:kummer}. Put $R_j(g)=[z^j]r_g$ and write $D_{h,j}=[z^j]d_h$.
+
+\begin{lemma}[The path test at five]\label{s155:lem:path5}
+For any lift $g$ of $5$ one has
+\[
+       R_2(g)-R_1(g)=0,\qquad
+       R_2(g^{-1})-R_1(g^{-1})=2\pmod4 .
+\]
+For any lift of $-1$ the difference is zero in either direction.
+\end{lemma}
+\begin{proof}
+Take $n=16$ in \eqref{s155:eq:cover}. For slope five the reduction of $f_g$ is $\bar P^2$. Thus $V=P^{-2} f_g$ belongs to the subgroup of the cover, and evaluates to $I+2U$ modulo four, in the stated lengths. The diagonal entries of $U$ agree modulo two by the determinant. Its lower left entry is divisible by $z$. For the first row $(A,B)$ of $P^2$ one has
+\[
+         B/A=(2+z)/(1+3z+z^2)=2-5z+13z^2+O(z^3).
+\]
+On multiplying by $I+2U$ the change of the ratio through degree two is $2U_{12}$. Indeed the diagonal difference vanishes modulo two and $(B/A)^2 U_{21}$ starts in degree at least three modulo two. In particular the initial difference $13-(-5)$ is two modulo four.
+
+By the peripheral calculation in Theorem~\ref{s155:th:cover}, the sum of the first two coefficients of $U_{12}$ is the sign on $V$ of the square root of
+\begin{equation}\label{s155:eq:pol}
+            p(v)=(v^4+1)(v^4+i)(v^8+i).
+\end{equation}
+Here the first two factors select $\xi^j$ with $j\equiv2,3\bmod4$ and the last selects $\eta\xi^j$ with $j$ odd. For the latter statement the constant coefficient of $B_{-j}$ is $j\bmod2$, by the trace recurrence. In particular the order of composition matters. We compare the lift of $g(b)$ with that of $bP^2$, since $V=(bP^2)^{-1}g(b)$. The letter $b$ here denotes the interval.
+
+To compute the sign, first follow the arc $v=e^{i\theta}$ for $0\le\theta\le\pi/16$. Its square-root transport ratio is
+\[
+           \delta=\frac{\eta^2(1+\eta^4)}{\sqrt2}.
+\]
+Indeed its square is $p(\eta)/p(1)$. Each binomial factor on the arc has the phase of its middle exponent times a real factor, with no zero before $\pi/16$. Thus the continued square root has argument $4\pi/16$ there, which fixes this sign. The automorphism of slope five fixes $i$, carries $\eta$ to $\eta^5$ and sends $\sqrt2$ to $-\sqrt2$. The transformed ratio is
+\[
+                     -\eta^{10}(1+\eta^{20})/\sqrt2 ,
+\]
+of argument $20\pi/16$ modulo $2\pi$. The initial and terminal sheets of $g(b)$ are the ones at $1,\eta^5$, with the positive continuation direction at the start since $i$ is fixed.
+
+The path $bP^2$ advances through the four intervening half-turns to $\eta^5$. More explicitly $y$ first travels to $\eta$, turns and returns by the next reflected arc to $\eta^2$, and $x$ turns there. Repeating gives the turns at $\eta^3$ and $\eta^4$. Each positive loop in the base makes a positive half-turn in the local parameter of the covering curve. On this extended arc precisely $\eta^3,\eta^4$ are zeros of \eqref{s155:eq:pol}. Each contributes $+\pi$ to the continued argument of $p$ in addition to the linear drift $8\theta$. To check this directly write
+$e^{ik\theta}+e^{i\alpha}=2e^{i(k\theta+\alpha)/2}\cos((k\theta-\alpha)/2)$
+between consecutive zeros and use the simple local parameter at each bypass. The argument of the continued square root ends at $20\pi/16+\pi$. Its square agrees with that of the transformed ratio, since $p$ is fixed. The sign on $V$ is therefore negative. The extra two cancels the initial difference modulo four.
+
+For the inverse use \eqref{s155:eq:coc}. Writing $B_a=(a^2-1)/12$, the coefficients for the product of slopes $a$ on the outside and $b$ on the inside are
+\begin{align}
+ R_1(gk)&=R_1(g)+a^3 R_1(k),\notag\\
+ R_2(gk)&=R_2(g)+a^5 R_2(k)+a^3 B_a R_1(k).
+                                                   \label{s155:eq:cross5}
+\end{align}
+This follows by taking $[z^2]\Psi_a=a^2 B_a$. For $a=5$ the two odd powers agree modulo four, $B_a=2$ and the inverse first coefficient is odd. This gives the second difference.
+
+For $-1$ the global complex conjugation fixes the chosen interval and has zero shear. Any other lift differs from it by an element of the global cyclotomic kernel. The proof of Theorem~\ref{s155:th:cover} uses only cyclotomic coefficients and applies to that kernel as well. Corollary~\ref{s155:cor:next} and Theorem~\ref{s155:th:pathfour} show the two coefficients agree there modulo four. Use \eqref{s155:eq:cross5} with $B_{-1}=0$. This argument makes no assumption that complex conjugation belongs to the local decomposition group.
+\end{proof}
+
+\begin{lemma}[The cyclic constant]\label{s155:lem:D2}
+For the second cyclic coefficient the constant Laurent term at $h=5$ is
+\[
+                         [u^0]D_{5,2}=1\bmod4 .
+\]
+At $h=-1$ both $D_{-1,1}$ and $D_{-1,2}$ vanish.
+\end{lemma}
+\begin{proof}
+We compute the constant term of the derivative of the logarithmic primitive. The measure $\mu_2$ for degree two has generating series
+\[
+  F_2(V)=[z^2]\log L_h(V,z)
+     =\frac{h^4 K(V^h)^2-K(V)^2}{2}
+                          +h^2 B_h K(V^h).
+\]
+Here $B_h=(h^2-1)/12$ and $\mu_1$ denotes the measure of \S\ref{s155:sec:factorial}. The exponential of the primitive is one at the point of differentiation, hence the coefficient is $D_{h,2}=\int_{a\ne0}a/(q^a-1)\,d\mu_2(a)$. Since $L_h$ is integral, $2\mu_2$ is integral. Both measures are symmetric. On the shell of multiples of $n=2^l$ the restriction of $\mu_2$ is the pushforward under multiplication by $n$ of
+\begin{equation}\label{s155:eq:restriction}
+                  n^3\mu_2+(n^3-n)\mu_1/12.
+\end{equation}
+Indeed the root average of $K(V)^2$ is $n^3 K(V^n)^2+(n^3-n)K(V^n)/6$, by summing $\sum_{k\ge1}(k^3-k)V^k/6$ at zero as a rational identity. Combining with the first-degree root average gives \eqref{s155:eq:restriction}.
+
+For the odd shell, pair $a$ with $-a$ on the representatives $1+4\Z_2$. The constant term of $a(1+2/(q^a-1))$ is $a-(a-1)=1$ by binomial expansion. Thus the odd-shell constant is half its mass. Denote the odd-shell derivative functions by $D_j^\circ(q)$. From \eqref{s155:eq:restriction} the $l$th shell contributes
+\[
+          n^4 D_2^\circ(q^n)
+              +\frac{n^4-n^2}{12}D_1^\circ(q^n).
+\]
+For $l\ge2$ these vanish modulo four, since the odd-shell functions have denominators at most two and one respectively, before the substitution into the Laurent ring. For $l=1$ only $D_1^\circ(q^2)$ survives. Its constant is $\eta_h\bmod4$ by \eqref{s155:eq:dpart}. In fact $2/(q^2-1)\equiv 2/u^2\bmod4$ and positive powers contribute no constant.
+
+At five $\Psi_5(z)=25z+50z^2+35z^3+\cdots$. Since $L_h(1,z)=h^2 z/\Psi_h(z)$, the two masses on the whole space are $F_1(1)=-2$ and $F_2(1)=3/5$. The odd-shell constant of the second degree is
+\[
+       \tfrac12\big(-7F_2(1)-F_1(1)/2\big)=-8/5
+\]
+by subtracting the even restriction. Adding $\eta_5=1$ gives the claim. At $-1$ the regular factor $L_{-1}$ is one. The formula applies by continuity. In detail the coefficients of $2F_2$ vary continuously with the unit, the odd paired integrals do also by the argument of Remark~\ref{s155:rem:cont}, and the bounds of \eqref{s155:eq:restriction} after multiplication by the shell factor tend uniformly to zero $2$-adically. This gives continuity at every fixed Laurent precision for this coefficient.
+\end{proof}
+
+\begin{theorem}[Six letters for the full dyadic action]\label{s155:th:full}
+With the hypotheses and conventions of Theorem~\ref{s155:th:kummer}, the first-tangent comparison modulo four extends to length six for the whole dyadic decomposition group. The comparison uses simultaneous loop reversal. The second scalar normalization then agrees as well.
+\end{theorem}
+\begin{proof}
+Write $s'_j(g)$ for the shear coefficients after the Frobenius change $2(A_1 z+A_2 z^2)$ and before reversing the loops. In these coordinates the winding shear is
+\[
+     h^{-1}d_h(q,\psi_h(z))+
+             2h^{-1} A(\psi_h(z))-2g A(z)\qquad\bmod(4,z^3)
+\]
+where $A(z)=A_1z+A_2z^2$. This is the row composition in \eqref{s155:eq:row}. The prime square gives Frobenius invariance after the change, just as for \eqref{s155:eq:delta}. Both coefficients are constants modulo four. To see this for the second one, its projection to $L_2$ is fixed by squaring and hence constant. After subtracting a constant lift the even part is fixed by squaring in $\mathcal F$, so is constant too. The matrix squares and composition used here hold for the positive unit windings by \cite[\involume{ch:compatibility}{\S16}]{s155:K} and extend at this precision by the continuity in Lemma~\ref{s155:lem:D2}.
+
+Subtracting the two entries gives
+\begin{equation}\label{s155:eq:const5}
+ h^5(s'_2-s'_1)=D_{h,2}-(B_h+h^2)D_{h,1}
+              +2(1-\gamma_h)(\beta_1+e)\pmod4 .
+\end{equation}
+Indeed $A_2+A_1=\beta_1+e$ by the proof of Theorem~\ref{s155:th:six}, with $e$ of positive order. The contribution of $B_h$ to the even changes vanishes since $B_h$ is even. We need only take constant Laurent terms on the right.
+
+At $h=5$, $\gamma_5(t)=t/(1+u^3+u^4)$ over $\F_2$. In $\sum_{j=1}^6\gamma_5(t)^j$ the constant terms come from $j=3,6$ and cancel. At $h=-1$, $\gamma_{-1}(t)=t+1$ and all six constants sum to zero. Positive terms stay positive. Thus at five the right side is $1-(2+25)\cdot1=2\bmod4$ and at minus one it is zero. These are exactly the inverse path differences from Lemma~\ref{s155:lem:path5}, unchanged by the simultaneous sign since they are even. The first entries already agree after the sign by Theorem~\ref{s155:th:kummer}.
+
+On $H$ we have Theorem~\ref{s155:th:six}. Together with the two unit tests this suffices. In fact the closed subgroup generated by $-1,5$ in $\Z_2^\times$ is the whole group since $v_2(5^{2^j}-1)=j+2$ by successive squaring. The decomposition group maps onto the units by the Eisenstein cyclotomic extensions at two. Its kernel together with lifts of those two generators is therefore dense. Composition on both sides has the same inverse order, by the row rule for the cyclic comparison and by using $g^{-1}$ on the path side. Continuity gives equality throughout. Equivalently the second differences after matching the first coefficient form a continuous crossed homomorphism vanishing on the kernel and the generators. The last unknown entry before length seven has now been matched.
+\end{proof}

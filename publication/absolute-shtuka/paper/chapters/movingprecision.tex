@@ -1,0 +1,91 @@
+\chap{Newton degree with growing precision}{movingprecision}
+The logarithmic construction used all cyclotomic orders at once. We return to the factorial estimate for the prime comparison and ask how far the precision in Theorem~\ref{thm:fixedprecision} can increase with the order. The previous proof required a long block compared with the number of blocks. We remove that restriction.
+
+\begin{theorem}\label{thm:growing}
+Let $2\le b\le\ell$, $P=p^\ell$ and $D=p^{\ell-b+1}$. Then
+\begin{equation}\label{eq:growing}
+ \delta_{p,b}(P+2)=
+ \begin{cases}
+       P-D+\rho_p,&p\text{ odd},\\
+       P+\delta_{2,b-1}(3),&p=2.
+ \end{cases}
+\end{equation}
+For odd $p$ the identity \eqref{eq:sharpjump} holds unless possibly $p=D=3$. At that exception its error has Newton degree at most two. For $p=2$ and $D\ge8$ the identity $\nabla^P c_{P+2}^*=2 c_3^*$ holds modulo $2^b$. For $D=4$ its error is precisely $2^{b-1}$ on odd inputs and zero on even inputs.
+\end{theorem}
+
+We continue to assign degree $-1$ to the zero sequence. In particular the assertion about the error in the exceptional odd case concerns degree modulo $p^b$. We use $D$ for the block length and retain $D_{p,s}(r)$ for the factorial cutoff of Theorem~\ref{thm:factor}.
+
+\subsection{Counting the excess powers of a block}
+For integers $A\ge1$, $r\ge0$ and $m\ge0$ put
+\[
+ f_{A,r}(m)=[X^r]\left(\frac{(1+X)^m-1}{X}\right)^A,\qquad
+ L_{A,r}(Z)=-\sum_{m\ge0} f_{A,r}(m) Z^m .
+\]
+Then $L_{A,0}=L_A$ in the notation of Lemma~\ref{lem:longdiff}. The series in this display are first expanded at $Z=0$.
+
+\begin{lemma}\label{lem:excess}
+Modulo $p^s$ the pole order at $Z=1$ needed to express $L_{A,r}$ as a rational function is at most
+\[
+                  D_{p,s}(r)+1
+                  \ \le\ p\bigl(s+\lfloor r/(p-1)\rfloor\bigr).
+\]
+For $r>0$ the coefficients of $f_{A,r}$ as a sequence of values have a common factor $p^\alpha$ where $\alpha=\max(0,v_p(A)-v_p(r))$. After division by this factor the same pole bound holds at the remaining precision $s-\alpha$ if positive.
+\end{lemma}
+\begin{proof}
+Each summand in the coefficient is $\prod_{i=1}^A\binom m{j_i+1}$, where $j_i\ge0$ and $\sum j_i=r$. Its ordinary polynomial coefficients have denominators costing at most $\lfloor r/(p-1)\rfloor$ by the factorial estimate of \cross{primepowers}. Thus its $k$th difference at zero is divisible by $p^{v_p(k!)-\lfloor r/(p-1)\rfloor}$ when that exponent is positive. The same is true of the sum. The generating function of $\binom mk$ is $Z^k/(1-Z)^{k+1}$. Truncation and the bound on $D_{p,s}$ prove the first assertion.
+
+For the division write $V_m=((1+X)^m-1)/X$. Then
+\[
+                 r f_{A,r}(m)= A[X^{r-1}]V_m^{A-1}V_m' .
+\]
+When $v_p(A)\ge v_p(r)$ the quotient after removing $p^\alpha$ therefore has the same product expansion with additional $p$-integral coefficients, since the derivative contributes the integer $j_i$. When $v_p(A)<v_p(r)$ use the original formula. This proves the stronger assertion.
+\end{proof}
+
+For any power $D>1$ of $p$ and any unit input $v$ set $Z=(1+T)^v$, $X_0=(1+T)^D-1$. For a sequence with index $v$ let $E$ be forward shift. Write $F_v(T)=1/[v]_{1+T}$ on units and zero otherwise. The identity of Lemma~\ref{lem:longdiff} before truncation is
+\begin{equation}\label{eq:excessseries}
+        (E^D-1)^A F_v(T)=T\sum_{r\ge0} L_{A,r}(Z) X_0^{A+r}
+                         \qquad(p\nmid v).
+\end{equation}
+Indeed expanding at $Z=0$ gives $-\sum_{m\ge0}Z^m((1+X)^m-1)^A$ before multiplication by $T$. This proves the rational identities in successive $X$-degrees. The substitution remains legitimate even if the coefficient of $T$ in $X_0$ survives. Modulo $p^s$ write $X_0=T^D+p B(T)$, with $B$ of order at least one. In each power $X_0^j$ at most $s-1$ occurrences of $pB$ survive, so the order is at least $Dj-(D-1)(s-1)$. The original geometric expansion in $X$ costs at most $j+1$ in pole order at $Z=1$. Since $Z-1$ has order one, the net order tends to infinity. One may equivalently invert each denominator by a geometric series in its change divided by $Z-1$, which is topologically nilpotent at this precision. On nonunits the left side vanishes since $p\mid D$.
+
+If $p^{s-1}\mid A$ we can replace $X_0$ by $T^D$ throughout \eqref{eq:excessseries} modulo $p^s$. At $Z=0$ the two powers $((1+X_0)^m-1)^A$ and $((1+T^D)^m-1)^A$ agree by successive $p$th powers. Coefficientwise injection of the rational functions and the preceding convergence justify the claim after substitution. Similarly $\nabla^{DA}\equiv(E^D-1)^A$ at that precision.
+
+\subsection{Odd primes, including the shortest block}
+\begin{proof}[Proof of Theorem~\ref{thm:growing} for odd primes]
+Set $H=p^{b-1}-1$ and $N=DH=P-D$. Reflection in Lemma~\ref{lem:reflectinverse} and the binomial valuation in \S\ref{sec:higherdegree} give
+\begin{equation}\label{eq:allblocks}
+   2\nabla^N c_{P+2}^*
+     \equiv-\sum_{t=1}^{H+1}\binom P{tD}
+             \nabla^N c_{D(H-t+1)+2}^*
+                       \pmod {p^b}.
+\end{equation}
+The last binomial coefficient is one. The required precision in its $t$th difference sequence, and in every other summand, is $s=1+v_p(t)$.
+
+First take $t=1$, so $s=1$. In \eqref{eq:excessseries} use $A=H$ and $X_0=T^D$ modulo $p$. The $r=0$ contribution to the coefficient of $T^{DH+2}$ is
+\[
+ [T] L_H(Z)=[T]\left(\frac1{Z-1}-\frac1{Z^p-1}\right)
+                  =c_2^*(v)=-2 c_3^*(v)
+\]
+on units, with zero extension as usual. Here $H$ is positive and divisible by $p-1$. A term $r\ge1$ can contribute only if
+\begin{equation}\label{eq:excessineq}
+                 Dr\le p(1+\lfloor r/(p-1)\rfloor)+1 .
+\end{equation}
+Indeed the desired Laurent coefficient is in degree $1-Dr$. If $D\ge p^2$ the inequality fails for all $r\ge1$. For $D=p$ it leaves only $r=1$ when $p\ge5$ and $r=1,2$ when $p=3$, by rearrangement.
+
+For $r=1$ we have $f_{H,1}(m)=H m^{H-1}\binom m2$. Modulo $p$ this equals $(H/2)(m-m^{p-1})$ for every $m$. The rational function is therefore $(H/2)(L_1-L_{p-1})$. The first pole has order at most two, and $L_{p-1}$ is the difference of the two fractions above. In the second fraction only multiples of $p$ occur as powers of $T$. Thus the coefficient at $1-p$ vanishes for $p\ge5$. At $p=3$ it depends only on $v\bmod3$. The same dependence holds for $r=2$ at three. Indeed the pole order is at most six and we need degree $-5$. Only the first two coefficients of $(Z-1)/T$ are needed and these are $v,\binom v2$. The error, extended by zero, has period three.
+
+We bound the other summands without assuming $D>H+2$. Write $\nabla^D=E^D-1+pW(E)$ with $W$ integral. In expanding its $H$th power let $a$ be the number of terms $pW$, and put $A=H-a$. Only $a<s$ need be considered. Here $H\ge b$ for odd primes, so $A\ge1$. Apply \eqref{eq:excessseries} and let $l$ count the terms $pB$ in $X_0^{A+r}$. We have $a+l<s$. Shifts from $W^a$ do not decrease the uniform lower bound on $T$-order, since the calculation at nonunits gives zero. By Lemma~\ref{lem:excess} the excess of the lower bound over the required order $D(H-t+1)+2$ is at least
+\begin{equation}\label{eq:excesslower}
+ D(t-1-a-l+r)+l-1
+          -p\bigl(s-a-l+\lfloor r/(p-1)\rfloor\bigr).
+\end{equation}
+For $t\ge2$, $t-1-a-l\ge t-s\ge1$. With $D\ge p$ the last display is at least
+\[
+        p\bigl(t-1-s+r-\lfloor r/(p-1)\rfloor\bigr)+l-1 .
+\]
+It is positive except possibly $r=0$ and $t=2$ or $(p,t)=(3,3)$. Indeed $t-1-s=t-2-v_p(t)$, which is positive for all the other $t\ge2$. If $D>p$ even these exceptions are positive by \eqref{eq:excesslower}.
+
+For $D=p$ and $t=2$ one has $a=l=0$. The requested coefficient of $L_H(Z)$ is at $1-p$ and vanishes by the same two-fraction calculation. For $p=D=t=3$ use $s=2$. If $a=l=0$, the sequence $m^H$ agrees with $m^2$ modulo nine since $H\equiv2\bmod6$ and $H\ge2$. Hence the pole order is at most three, too small for degree $-5$. If $a=1,l=0$, $m^{H-1}$ agrees with $m$ modulo three, so the pole order is at most two and only its leading coefficient can contribute. This depends only on $v\bmod3$, also after the shifts in $W$. If $a=0,l=1$, the order of $B$ is at least one, and the pole order of $L_H$ modulo three is at most three. Only the first term of $B$ and the leading pole can contribute, again depending only on $v\bmod3$.
+
+This accounts for all summands. In the exceptional case the error is $3^{b-1}$ times a sequence of period three modulo three and has degree at most two, since $\nabla^3=E^3-1$ in that field. Otherwise we have \eqref{eq:sharpjump}. The main term has degree $\rho_p$ by Theorem~\ref{thm:boundedfamily} and the valuation of $\binom PD$. At three this degree is five, strictly larger than two. Shifting the last nonzero coefficient back by $N$ gives \eqref{eq:growing}.
+\end{proof}

@@ -1,0 +1,26 @@
+# Selected formal statements
+
+**Komorebi P. · Working paper 0.9**
+
+The six source files are independent Lean units. Each states its own hypotheses. The linked reports record the compiler version and the output of the axiom queries. They cover selected steps of the [working paper](../README.md).
+
+| Source | Scope | Recorded declarations |
+|---|---|---:|
+| [Normal.lean](Normal.lean) | Congruences, normal lattices and limits under the stated assumptions | [18](axioms.txt) |
+| [Forward.lean](Forward.lean) | Forward comparison and real transport implications | [24](forward-axioms.txt) |
+| [Periods.lean](Periods.lean) | Bounded comparison and endpoint residues | [27](period-axioms.txt) |
+| [Binomial.lean](Binomial.lean) | Spectral coordinates, two realizations and transfer | [16](binomial-axioms.txt) |
+| [Mixed.lean](Mixed.lean) | Algebraic steps of mixed transport | [35](mixed-axioms.txt) |
+| [Paths.lean](Paths.lean) | Selected ordered-path identities and implications | [35](paths-axioms.txt) |
+
+## Replaying the reports
+
+The original reports use Lean 4.37.0-rc2 at `97c12b4b3a30da846df0acb6ea9bedffa21428ea` and Mathlib at `0c200c9b54fe785fbaeea52be8f47c60245788bc`. The [toolchain file](lean-toolchain) identifies the Lean release.
+
+Use a prepared installation with the compiled Mathlib libraries and dependencies on `LEAN_PATH`. From this directory run
+
+~~~sh
+python -B ../verify.py --lean
+~~~
+
+This checks the compiler version, compiles the six files, compares the axiom reports and runs the finite tests. The default command without `--lean` only reads the stored reports and sources before running the finite tests. The publication check used that default mode. We include no claim of end-to-end formalization.

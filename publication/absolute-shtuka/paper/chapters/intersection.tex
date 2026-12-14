@@ -1,0 +1,75 @@
+\chap{An integral correspondence for the first mixed word}{intersection}
+We can carry the comparison of Proposition~\ref{prop:costinfty} over the entire cyclic chart for $XY$, and then through the marked extension of \cross{localapplication}. There is a second denominator, from the step itself. We account for it before taking an intersection.
+
+\subsection{The smallest correction on the top grade}
+Use the actual three matrices of \eqref{eq:threematrices}. Put $T_c=\operatorname{diag}(1,1,c)$ and $Z=Z(u)$ from Proposition~\ref{prop:costinfty}. Regard $L=U^3$ as the original column lattice and $Z T_c L$ as a second lattice in the rationalized module, for a positive integer $c$. Transform $A$ by ordinary conjugation and $G,W_h$ by the respective semilinear changes, since $\sigma Z=Z$. For a coefficient $b$ write $b_\infty$ for evaluation at $w=0$. In the formulas below $w_h$ denotes the upper-band function denoted by $w$ in \eqref{eq:fourfunctions}, to distinguish it from the spatial parameter.
+
+\begin{proposition}\label{prop:twocorrection}
+The transformed system is integral at every prime exactly when $2\mid c$. Its matrices are
+\begin{align*}
+ A'&=\begin{pmatrix}
+ 1&u&c u^2(f-1/2)\\0&1&cuf\\0&0&1
+ \end{pmatrix},&
+ G'&=\begin{pmatrix}
+ 1&0&c b\\0&P&c P g\\0&0&P^2
+ \end{pmatrix},\\
+ W'_h&=\begin{pmatrix}
+ 1&0&c(c_h-c_{h,\infty})\\
+ 0&R_h&cR_h(w_h-w_{h,\infty})\\
+ 0&0&R_h^2
+ \end{pmatrix},
+\end{align*}
+where $c_h$ denotes the upper right function of $W_h$. The row factors, step squares and both effective inverse-numerator identities persist for every even $c$.
+\end{proposition}
+\begin{proof}
+The shear has nonzero off-diagonal entries only in the last column. In $Z^{-1}A Z$ the first step entry $u$ multiplies $-u/2$, subtracting $u^2/2$ in position $02$. In the prime comparison the two diagonal contributions cancel since $\varphi u=Pu$. For the winding they subtract the two endpoint entries in \eqref{eq:actualinfty}, since $\gamma_h u=hR_hu$. The last column above the diagonal is then multiplied by $c$. This proves the formulas. The second and third matrices are integral by \eqref{eq:threematrices} and evaluation of those same integral functions at infinity. The first is integral for even $c$. For odd $c$ its upper right entry at $x=0$ is $-cu^2/2$, outside $\Z_2[[u]]$.
+
+For even $c$ the rational comparison identities descend by integer torsion-freeness of the chart. The prime row factors are visible, so the inverse numerator is integral by \cross{localapplication}. All identities can now be specialized without cancelling an integer on the test.
+\end{proof}
+
+\subsection{The two projections}
+Use the least correction $c=2$ and write $L'=Z T_2 L$. On the original chart the intersection in the ambient rational module is
+\begin{equation}\label{eq:intersectxy}
+                      L\cap L'=T_{12}L .
+\end{equation}
+Indeed a column $(a,b,c_0)$ in $L$ has coordinates $(a+u^2c_0/12,b+uc_0/2,c_0/2)$ in $L'$. Multiplication by $u$ is injective modulo every $p^j$ by the coefficient description of $U/p^j$ in \cross{puncture}. The first coordinate therefore forces $12\mid c_0$, interpreted locally, and that condition suffices.
+
+In the intrinsic bases of the three modules the correspondence is
+\[
+\begin{tikzpicture}[>=stealth,baseline=(current bounding box.center)]
+\node(a) at (0,0) {$E$};
+\node(b) at (3.3,0) {$E_\cap$};
+\node(c) at (6.6,0) {$E'$};
+\draw[->] (b)--node[above] {$P_0$} (a);
+\draw[->] (b)--node[above] {$P_1$} (c);
+\end{tikzpicture}
+\qquad
+ P_0=T_{12},\qquad
+ P_1=\begin{pmatrix}1&0&u^2\\0&1&6u\\0&0&6\end{pmatrix}.
+\]
+Here $E_\cap$ has the original matrices with the last column above the diagonal multiplied by twelve. The formula for $P_1$ is $(ZT_2)^{-1}T_{12}$. Define
+\[
+       Q_0=\operatorname{diag}(12,12,1),\qquad
+       Q_1=\begin{pmatrix}6&0&-u^2\\0&6&-6u\\0&0&1\end{pmatrix}.
+\]
+
+\begin{theorem}[An effective span for $XY$]\label{thm:xyspan}
+The projections and their inverse numerators are integral intertwining maps on the cyclic chart. They satisfy
+\[
+             P_i Q_i=Q_i P_i=m_i I,\qquad (m_0,m_1)=(12,6).
+\]
+With the marked extension and full faithfulness stated in \cross{localapplication}, the span and both numerator maps descend to $\Y$ and respect the local effective modifications. The scalar identities hold also on torsion tests. They assert no injectivity of the specialized projections.
+\end{theorem}
+\begin{proof}
+Over the rationalized chart the maps are precisely the changes of lattice just computed. For example $G' \varphi P_1=P_1 G_\cap$, by substituting $P_1=(ZT_2)^{-1}T_{12}$. The step and winding identities follow with their corresponding substitutions. Products with $Q_i$ give the two displayed scalars by direct multiplication. Thus $Q_i$ are intertwiners as well, first rationally and then integrally. Since the prime inverse numerators on all three objects have the same contraction scalar $P^2$, compatibility with them follows in the domain by inverting $P$ and then by injection. This argument takes place before passage to a torsion ring.
+
+For the marked extension the adjacent entries of the steps are $u$ and $b u f$ with $b=1,12,2$ in the order $E,E_\cap,E'$. The positive modes in \eqref{eq:boundarytest} are respectively zero and $-b(\zeta-1)$, hence constant in the required index. Each matrix system has integral row factors. Apply the extension result stated in \cross{localapplication} to the three systems and the four maps. This is the imported comparison step. It includes actual witnesses and mixed changes of chart. It preserves the scalar identities by full faithfulness.
+
+The residue calculation of Proposition~\ref{prop:adjacent} is additive in an adjacent entry, so the residue pairs are the common integral pairs for $X$ and $bY$. The four maps have precisely the integral diagonal matrices displayed above on their gradeds. Theorem~\ref{thm:glue} now descends all objects and maps. Its faithfulness preserves the identities, and the local prime modifications are retained by construction.
+\end{proof}
+
+\begin{example}[Reduction before intersection gives the wrong question]
+At two the projection $P_0$ kills the last basis column modulo two, while $P_1$ sends it to $u^2 e_0$. Over $\mathbb F_2[u]/(u^3)$ this is nonzero. At three the same formulas hold modulo three. Thus it is the span of free modules with its specified maps that one pulls back. One cannot recover it by forming an intersection inside a rationalization of the special fiber.
+\end{example}
+
+This gives an integral correspondence through the marked comparison in the first mixed case. Its arms have scalar denominators supported at two and three. It preserves the original integral object on one side. The other side has changed top lattice and second adjacent residue. In particular it is not a graded-identity integral isomorphism. For longer words one still needs a construction compatible with the prefix maps, all row factors, the marked extension and the global graded lattices. The characteristic-zero proof in \cross{formalforward} supplies no uniform control of these costs.

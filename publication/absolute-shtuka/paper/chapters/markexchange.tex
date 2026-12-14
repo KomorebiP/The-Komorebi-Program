@@ -1,0 +1,32 @@
+\subsection{Computing the return on the other chart}\label{sec:exchange}
+We end with the boundary calculation in the complementary coordinate. This makes the mark which is supplied by the preceding comparison visible in a formula. Work at $q=\zeta$ over $\Z_p[\zeta]$ and put $X=x^p$, $Y=1-X$. Denote the adjacent entries of the two full returns by $p b(X)$ and $B_y(Y)$. We use the mixed trace relation of \scite{147}{6} on the punctured overlap,
+\begin{equation}\label{eq:mixreturn}
+                   Yp b(1-Y)+(1-Y)B_y(Y)=0 .
+\end{equation}
+This identity is the geometric input here. The following calculation takes place after it has been obtained.
+
+\begin{proposition}[Exchange of the two adjacent returns]\label{prop:exchange}
+If $b(X)=\alpha+\beta f(X)$, then $B_y(Y)=p(\beta+\alpha f(Y))$. In particular the complementary entry has no negative powers at $Y=0$. Among polynomials in $1/(1-X)$ over the indicated torsion-free ring, absence of negative powers is equivalent to degree at most one.
+\end{proposition}
+\begin{proof}
+Since $f(1-Y)=-(1-Y)/Y$, substitution into \eqref{eq:mixreturn} gives
+\[
+ B_y(Y)=-p\frac{Y}{1-Y}
+      \left(\alpha-\beta\frac{1-Y}{Y}\right).
+\]
+This yields the formula. If $b(X)=\sum_{i=0}^m a_i(1-X)^{-i}$ with $m>1$ and $a_m\ne0$, then the lowest power in $B_y$ is $Y^{1-m}$ with coefficient $-p a_m\ne0$. A polynomial of degree at most one has the displayed affine form in $f$, which proves the converse.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Input letter or test & $b(X)$ & $B_y(Y)$\\
+\midrule
+$X$ & $\zeta-1$ & $p(\zeta-1)f(Y)$\\
+$Y$ & $(\zeta-1) f(X)$ & $p(\zeta-1)$\\
+A double pole & $(1-X)^{-2}$ & $-p/(Y(1-Y))$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last row is a test of the relation, with a pole still present after multiplication by $Y$. The first two rows exchange the two normalized residues. For the word $XYXYX$ they give the five consecutive return entries on the second chart in the order $f(Y),1,f(Y),1,f(Y)$ times $p(\zeta-1)$. The higher bands require the extension theorem cited above. No comparison of the full transport follows from the trace relation alone.

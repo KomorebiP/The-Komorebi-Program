@@ -1,0 +1,53 @@
+\section{The kernel of the alternating path representation}\label{s154:sec:path}
+We address a separate question at the end of \cite{s154:G}. If a symmetry acts on two ordered inertia generators by powers and conjugations, does it preserve the kernel used in forming an alternating flag? We can answer at the level of the entire truncated group algebra, without knowing the conjugating series.
+
+Let $A$ be a commutative ring, $d\ge1$, and $\mathcal T_d$ the free associative algebra on $X,Y$ over $A$ modulo words of length greater than $d$. Its augmentation ideal is $\mathfrak a$. Let $w$ be one alternating word of length $d$. Write $\bar w$ for the alternating word of the same length starting with the other letter. On $d+1$ positions represent a letter by the sum of $E_{i-1,i}$ over positions $i$ carrying it, indexed from one. Multiplication of words is in matrix order. Put
+\[
+                   \mathfrak k_w=(X^2,Y^2,\bar w).
+\]
+\begin{theorem}\label{s154:th:kernel}
+The kernel of this representation is $\mathfrak k_w$, over every $A$. Each substitution
+\begin{equation}\label{s154:eq:inertia}
+     X\longmapsto U^{-1}P(X)U,\qquad Y\longmapsto V^{-1}Q(Y)V
+\end{equation}
+with $U,V\in1+\mathfrak a$, zero constant terms and invertible linear coefficients of $P,Q$ preserves the kernel in both directions. On the quotient the action on a graded word is the product of its letter multipliers. The assertion is compatible with truncation along prefixes.
+\end{theorem}
+\begin{proof}
+A word of length $j$ has matrix equal to the sum of $E_{i,i+j}$ for occurrences starting at position $i+1$. Every alternating word of length $j<d$ occurs, and the two lists of starting positions are disjoint for $j>0$. At length $d$ only $w$ occurs. Different lengths lie on different diagonals. Thus the surviving monomials are independent even over rings with torsion, and the omitted monomials generate exactly the displayed ideal.
+
+The square of the first image is $U^{-1}P(X)^2 U$, in the ideal of $X^2$, and the second works identically. In length $d$ only linear terms survive. Thus $\bar w$ is multiplied by a unit. The full map is invertible by filtration, since its graded maps in the monomial bases are diagonal units. The same is true of its induced map on the quotient. This proves equality of kernels. Deleting the last row and column in the upper triangular representation is the representation for the prefix. The substitution commutes with length truncation, as claimed.
+\end{proof}
+
+\begin{corollary}\label{s154:cor:path}
+Let $\Gamma$ be the free group on $g_0,g_1$ and $J_\Gamma$ the augmentation ideal in $A[\Gamma]$. Under
+\[
+                A[\Gamma]/J_\Gamma^{d+1}\simeq\mathcal T_d,\qquad
+                   g_0\mapsto1+X,\quad g_1\mapsto1+Y,
+\]
+any ordered power-conjugation operation with unit slopes preserves the alternating quotient. This holds also for a continuous action on a free pro-$l$ group with the analogous ordered inertia law over $\Z_l$.
+\end{corollary}
+\begin{proof}
+Finite geometric inversion defines the indicated homomorphism. Its inverse takes $X,Y$ to $g_0-1,g_1-1$, as is checked on the generators. Integral powers give $P(X)=(1+X)^a-1$ and similarly for $Y$. Over $\Z_l$ the group $1+\mathfrak a$ is pro-$l$, as reduction modulo $l^k$ gives finite groups of $l$-power order by counting coefficients. The map from the free pro-$l$ group exists by its defining property. Binomial coefficients of $l$-adic exponents are integral and their finite truncations compute continuous powers. Evaluating the conjugators in this group gives precisely \eqref{s154:eq:inertia}, which intertwines the maps on both generators and hence on the group by continuity. Theorem~\ref{s154:th:kernel} applies.
+\end{proof}
+
+\begin{example}
+For $w=XYXY$, the kernel in the truncated algebra is $(X^2,Y^2,YXYX)$. Interchanging the two loops takes its last generator to the nonzero matrix $E_{0,4}$. Taking both alternating flags together removes that last relation from the common kernel, leaving $(X^2,Y^2)$. By contrast $X\mapsto X+Y$ sends $X^2$ to $XY+YX$ modulo the two squares, nonzero already for $d=2$. Preserving the two inertia classes is a genuine hypothesis.
+\end{example}
+
+\subsection{Comparison with ordinary complex transport}
+We can identify the complex quotient without evaluating any connection constants. In $\mathcal T_d\otimes\mathbb C$ (taking the integral algebra initially) consider
+\[
+                  dS=\left(X\frac{dx}{x}+Y\frac{dx}{x-1}\right)S.
+\]
+Choose a base point off the poles and positively oriented based loops going once around the separate finite poles along fixed access paths. Use the product of loops in operator order.
+
+\begin{proposition}\label{s154:prop:complex}
+The resulting two holonomies, after projection to the alternating flag, induce a faithful representation of the quotient by $\mathfrak k_w$ over $\mathbb C$. Its kernel before taking this quotient is exactly the complexification of the integral word kernel.
+\end{proposition}
+\begin{proof}
+Near either pole write the equation as $dS/dt=(L/t+B(t))S$ with $L=X$ or $Y$, and $B$ holomorphic of positive word degree. We construct a single-valued solution factor $H(0)=1$ with $S=H(t)\exp(L\log t)$. Its equation is $H'=[L,H]/t+B H$. Solve by successive homogeneous word degrees. Degree zero is one. The degree $j$ commutator uses the degree $j-1$ term of $H$, which vanishes at zero for $j>1$ and commutes with $L$ for $j=1$. Thus the right hand side at every degree is holomorphic and has a unique primitive vanishing at zero. There are only $d$ steps.
+
+Local monodromy in the original frame is conjugate to $\exp(2\pi i L)$ by an element of $1+\mathfrak a$. The access path gives another such conjugation by the finite iterated integral solution. Therefore sending the two augmentation generators to the two holonomies minus one has the form \eqref{s154:eq:inertia} with both slopes $2\pi i$. Theorem~\ref{s154:th:kernel} proves the assertion.
+\end{proof}
+
+This calculation identifies an actual kernel in the ordinary complex path representation. It also proves the algebraic stability required of any specified ordered inertia action. It supplies no comparison between the integral Witt matrices and an independently constructed realization of those paths. In particular the complex multiplier $2\pi i$ does not specify an integral period isomorphism at each prime.

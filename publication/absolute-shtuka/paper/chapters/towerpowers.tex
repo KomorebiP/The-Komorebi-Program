@@ -1,0 +1,112 @@
+\chap{Power maps at the exceptional primes}{towerpowers}
+The obstruction at a prime dividing a winding changes when we retain all the primitive levels. The map is allowed to lower the order of a root. We first detect the permitted functions from this weaker condition. We then measure the failure of an isomorphism on the integral tangent ideals. The calculation uses both generators of \eqref{eq:twoideal}.
+
+\subsection{One prime and unbounded orders}
+Fix $p$ and let $R\in1+u\Z_p[[u]]$. At an unbounded set of levels $n$ suppose $R(\zeta_n)$ has $p$-power order, allowing order one, for some primitive root $\zeta_n$ of order $p^n$ at each selected level. No compatibility of the choices is assumed.
+
+\begin{theorem}[Rigidity along a tower]\label{thm:oneprime}
+Under these hypotheses $R=q^\alpha$ for a unique $\alpha\in\Z_p$. Conversely every such power has the stated property at all levels. For $\alpha\ne0$ the output order at level $n$ is $p^{\max(0,n-v_p(\alpha))}$.
+\end{theorem}
+\begin{proof}
+The field $\Q_p(\zeta_n)$ contains no root of order $p^{n+1}$ since the corresponding Eisenstein degrees $e_n$ increase strictly. Thus $R(\zeta_n)=\zeta_n^{h_n}$ for $0\le h_n<p^n$. The kernel of evaluation is $(P_{n-1})$ by monic division as in \eqref{eq:twobranches}. Reduction gives
+\[
+           \overline R=(1+u)^{h_n}\pmod {u^{e_n}}
+                   \quad\text{over }\mathbb F_p.
+\]
+In this paragraph $P_{n-1}$ is the factor of \eqref{eq:periodtower}. Choose a subsequence of $h_n$ converging to $\alpha$ in $\Z_p$, by successive extraction in the finite residue rings. For a nonnegative integer $h$ the coefficient of $u^{p^j}$ in $(1+u)^h$ modulo $p$ is the $j$th base-$p$ digit of $h$. Indeed factor the polynomial into powers of $1+u^{p^i}$ according to the digits. All lower digits together give degree at most $p^j-1$. Hence $h_n\equiv\alpha\bmod p^{n-1}$ at every selected level, since $p^j<e_n$ for $j<n-1$.
+
+For odd $p$ the same holds also for $j=n-1$, so the evaluations agree with $q^\alpha$ exactly. To include $p=2$ we give a separate argument which works at every prime. By the coefficient congruences at unbounded levels $\overline R=\overline{q^\alpha}$ in $\mathbb F_p[[u]]$. Here the binomial series is integral and coefficientwise continuous in the exponent, as in Theorem~\ref{thm:primrigid}. Evaluation of $q^\alpha$ at a given root is $\zeta_n^{\alpha\bmod p^n}$ by approximation by integers, with tails bounded uniformly by powers of $|\zeta_n-1|_p$.
+
+For $p=2$ and $n\ge2$ the quotient $R/q^\alpha$ therefore takes one of the two values $1,-1$ at the selected roots. One value occurs for unbounded $n$. A bounded integral series vanishing on such a subsequence is zero, since modulo $p$ it is divisible by $u^{e_n}$ for unbounded $n$, and division by $p$ and repetition finishes the proof. Applied to the difference from the repeated value, this forces a constant quotient. Its value at one excludes $-1$. The same vanishing argument concludes the odd case. The linear coefficient determines $\alpha$, and evaluation of the binomial series gives the converse and the order formula.
+\end{proof}
+
+\begin{corollary}\label{cor:integerpowers}
+A common nonconstant rational germ integral at every prime and taking primitive roots to $p$-power torsion at unbounded levels for each prime is $q^k$ for a nonzero integer $k$. If the germ is integral at every prime, it suffices to check unbounded levels at a single prime.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:oneprime} gives the identity of coefficients at that prime. The rational linear coefficient is an integer by intersection of the local rings, and rational equality is detected in $\Q_p$.
+\end{proof}
+
+In fact the positive graphs for integer powers already generate \eqref{eq:closedgraph} as a closed groupoid. Their inverses are taken on positive real lines. More sharply, a single winding $k>1$ suffices. The steps from $Q^{1/k^j}$ to $Q$ have limiting source one and multiplier $H(Q)$. Inversion and composition give every pair. The closed scalar equation in Theorem~\ref{thm:closedgraph} excludes all other limits. This reasoning does not invert the integral maps at the exceptional primes.
+
+\subsection{A map on the actual witness equations}
+Fix $k>0$, write $k=p^a m$ with $p\nmid m$, and put $l=p^a$. Use $n>a$ and set $r=n-a$. In this section $S=S_k(q)$, $q'=q^k$ and $u'=q'-1$. Substitution gives a ring map
+\[
+              f_k:A_r\longrightarrow A_n,\qquad
+        u'\longmapsto q^k-1,\qquad z_r\longmapsto (q^k-1)^{e_r}/p .
+\]
+Indeed modulo $p$ one has $u'=u^l S_m(q^l)$, with the last factor a unit, and $l e_r=e_n$. Thus $(u')^{e_r}$ is divisible by $p$ in $A_n$. Restricted series converge by completeness. We write $P_i=P_i(q)$, $P'_j=P_j(q')$ with the notation of \eqref{eq:periodtower}. The polynomial identities
+\begin{equation}\label{eq:powerwitfacts}
+ S=\left(\prod_{i<a}P_i\right) S_m(q^l),\qquad
+ P'_j=P_{j+a} V_j,\qquad
+ V_j=\frac{S_m(q^{p^{j+a+1}})}{S_m(q^{p^{j+a}})}
+\end{equation}
+have unit $V_j$ since $u$ is topologically nilpotent. Empty products are one.
+
+\begin{proposition}[Transport with witnesses]\label{prop:powerwits}
+On every $A_n$-algebra, given a direction $b$ and witnesses $h_j$ with $P'_j h_j=p b$, put
+\[
+ c=S b,\qquad
+ g_i=\begin{cases}
+        p(S/P_i)b & i<a,\\
+        S V_{i-a}h_{i-a}&i\ge a .
+      \end{cases}
+\]
+Then $P_i g_i=pc$ at every index. The transformation is functorial and composes under successive positive powers, including on torsion tests.
+\end{proposition}
+\begin{proof}
+At a low index the indicated quotient is the polynomial with that factor omitted in \eqref{eq:powerwitfacts}. At a high index use $P_i V_{i-a}=P'_{i-a}$. Both cases give $pSb$ without any division on the test.
+
+For composition write $k'=p^{a'}m'$ and $S'=S_{k'}(q')$. The total sum is $SS'$. For $i<a$ both formulas give $p(S/P_i)S'b$. For $a\le i<a+a'$ use
+\[
+              S V_{i-a}(S'/P'_{i-a})=SS'/P_i .
+\]
+This identity of coefficients holds before specialization by cancellation in the domain $A_n$. At $i\ge a+a'$ the two units are the successive quotients of the three corresponding $P$ factors. Their product is the unit for the composite by the same domain calculation. Thus the formulas agree even where witnesses are nonunique. The identity power gives the identity on every entry.
+\end{proof}
+
+\subsection{Exact integral defect of a level change}
+Put $E_j=e_j-s_j$ and $J_k=S f_k(I_r) A_n$, where extension means the ideal generated by the transformed scalars. We measure the quotient over the whole closed disc, before any further completion in $z_n$.
+
+\begin{theorem}[Defect and least denominator]\label{thm:powerdefect}
+With these conventions,
+\begin{align}
+       J_k &=\Delta_n\left(A_n+\frac{u^{E_n+l-1}}p A_n\right)
+                     \ \subseteq\ I_n, \label{eq:powerimage}\\
+       I_n/J_k&\simeq
+       u^{E_n}\,\mathbb F_p[z_n,u]/(u^{E_n+l-1}).
+       \label{eq:powerquotient}
+\end{align}
+In the last line we mean the ideal generated by $u^{E_n}$ in the indicated quotient ring. In particular it is free of rank $p^a-1$ over $\mathbb F_p[z_n]$. The least $b\ge0$ for which
+\[
+                 p^b\,\frac{S_k(q)}{k}\, f_k(I_r)\subset I_n
+\]
+is $a$. Thus the normalized inverse of the real multiplier has an exact integral denominator at this prime.
+\end{theorem}
+\begin{proof}
+Geometric summation gives
+\[
+     S f_k(\Delta_r)=\Delta_n S_m(q^{p^n}),\qquad
+              l E_r=E_n+l-1\le e_n .
+\]
+The last inequality uses $a\le n-1$. The last factor of the first equality is a unit. Apply \eqref{eq:twoideal} to $I_r$. In the fractional ideal $A_n+(u')^{E_r} A_n/p$ only the numerator modulo $p$ matters. It equals $u^{lE_r}$ times a unit modulo $p$, by the formula for $u'$. This proves \eqref{eq:powerimage}.
+
+Cancel the common regular factor $\Delta_n$ in the fractional ideals and multiply by $p$. The quotient becomes
+\[
+           (p,u^{E_n})/(p,u^{E_n+l-1})\quad\text{in } A_n .
+\]
+Since $A_n/p=\mathbb F_p[z_n,u]/(u^{e_n})$, the asserted module follows, with basis the monomials of exponents $E_n$ through $E_n+l-2$. For $a=0$ the range is empty.
+
+Multiplication by $p^a$ clears the normalized denominator since $m$ is a unit. If $b<a$, test the first generator $\Delta_r$. After cancelling $\Delta_n$ the required inclusion would put $p^{b-a}$ times a unit in $A_n+u^{E_n}A_n/p$. Evaluation at $u=z_n=0$ is integral on the latter module since $E_n\ge1$, whereas the proposed element has valuation $b-a$. This is impossible.
+\end{proof}
+
+\begin{example}[A one-dimensional loss at two]
+Take $p=k=2$ and $n=2$. Then $r=1$, $E_2=1$, $e_2=2$. The lower ideal is principal. Its image is $\Delta_2 A_2$ since $u^2/p=z_2$. The missing class is represented by $\Delta_2u/2$ and generates a free copy of $\mathbb F_2[z_2]$. The normalized pullback already requires a factor of two on the principal generator. Thus passing from finite characteristic-zero comparisons to integral equality would lose a whole family of directions.
+\end{example}
+
+
+\input{chapters/powerarrows}
+
+\subsection{The remaining comparison}
+The arithmetic normal square, the primitive branches and the tower now supply three checks on a proposed source. First, on reduced arithmetic tests satisfying \eqref{eq:squaretest} the normal lattices are available before any real measurement. Second, on the based character presentation the positive comparison determines the normalized metric and the measured degree. Third, Witt Frobenius gives a forward functor, while the reverse map on square-zero witness equations has the precise discrepancy \eqref{eq:powerquotient}. The reverse tangent map has no nonlinear lift of the stated kind by Theorem~\ref{thm:reversepower}. For instance the factor $S_k/k$ in Theorem~\ref{thm:powerdefect} is exactly the reciprocal of the scalar detected from the transverse maps in Theorem~\ref{thm:normalrigid}.
+
+To obtain independent absolute recognition one still needs a source whose arithmetic and real comparison maps are derived together. A comparison must account for the presentations of Example~\ref{ex:missingfamily}, keep the marked paths on general tests and identify the effective modifications of the whole filtered object along the forward functors. Its real part must explain why the based comparisons survive and why the forbidden stabilizers of Theorem~\ref{thm:threescales} do not act as isometries. These requirements cannot be met by declaring all real arrows to be admissible. The present theorems identify a measured realization and prove this obstruction. They do not provide the independent source.

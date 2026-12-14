@@ -1,0 +1,76 @@
+\section{A square-class test in arbitrary length}\label{s155:sec:cert}
+For a fixed length the remaining kernel comparison at precision four can be decided by finite operations in a cyclotomic ring. We give the reduction and a certificate through length 31. Here the kernel is $H$ of \S\ref{s155:sec:cover}. In particular this test by itself does not compare the two generators of the quotient.
+
+\subsection{The additive side}
+For $m\ge1$ let $P_m(t)\in\F_2[t]$ be the polynomial representative of $\beta_m$ modulo $a^2+a$, retaining a possible constant and only odd positive powers of $t=1/u$. It is obtained by deleting positive powers of $u$ and replacing $t^{2k}$ by $t^k$ repeatedly. The positive terms have already been solved by a convergent sum of squares. Uniqueness follows because a pole of $a$ gives an even leading pole of $a^2+a$, and a series without a pole gives zero constant there.
+
+\begin{lemma}[An explicit cutoff]\label{s155:lem:arbitrary}
+In the calculation of $P_m$, write $n=2^l$, $Y=q^n$, $T=q^{2n}-1$ and
+\[
+       W_m(r)=\frac r m\binom{r+m-1}{2m-1}
+              =\binom{r+m}{2m}+\binom{r+m-1}{2m}.
+\]
+For each shell use the same $c_j$ as in \eqref{s155:eq:cut} and set $a_j(v)=W_m(nv)c_j(v)$. The nonpositive terms of $b_m$ are given modulo four by summing
+\begin{equation}\label{s155:eq:general}
+          -T^{j-1}\nabla^k a_j(0)\frac{Y^k}{(1-Y)^{k+1}}
+\end{equation}
+in the finite ranges
+\[
+    2l<2+v_2\big(m(2m-1)!\big),\qquad
+    0\le j<3m+28,\qquad 0\le k<2m+4(j+4)/3 .
+\]
+\end{lemma}
+\begin{proof}
+The coefficient of $Y^r$ in $K(Y)^m$ is $\binom{r+m-1}{2m-1}$. The logarithm supplies $1/m$ and differentiation $r$. This gives the multiplier and \eqref{s155:eq:general} by the same shell expansion as in \S\ref{s155:sec:factorial}. The binomial identity follows by writing the two terms against a common factorial. The numerator in the product formula for the binomial has a factor $r$, so the valuation of $W_m(2^l v)$ is at least $2l-v_2(m(2m-1)!)$ on odd $v$. This proves the shell bound. The integer-valued polynomial $W_m(nv)$ has degree $2m$ and increases the bound on the Newton degree by at most $2m$, as in Lemma~\ref{s155:lem:second}. This gives the stated bound on $k$.
+
+Modulo four, for $l\ge1$ one has $Y-1=u^n+2u^{n/2}$, and for $l=0$ one has $Y-1=u$. The same formula with $2n$ holds for $T$. In expanding both powers in \eqref{s155:eq:general}, including negative powers, only one correction with coefficient two can survive in a product. Thus the Laurent order is at least $n(2j-4-k)$. For $j\ge3m+28$ this is positive throughout the allowed Newton range, as claimed.
+\end{proof}
+
+\subsection{The multiplicative side}
+Take a power of two $n$ with $n>2(2m+1)$. In the cover of \S\ref{s155:sec:cover} let $\eta=\zeta_{2n}$, $\pi=\eta-1$ and $\xi=\eta^2$. Enlarge $n$ if needed so $2s<n$ for $s=\lceil\deg(P_m)/2\rceil$, using $s=0$ for zero. Write $K_n=\Q_2(\eta)$, with $v(\pi)=1$ and $v(2)=n$. Define
+\begin{align*}
+ \mathcal S_m={}&\{\xi^j:[z^m]A_{-j}^2=1\}
+       \ \cup\ \{\eta\xi^j:[z^m]zB_{-j}^2=1\},
+            \qquad 0\le j<n ,\\
+ Q_m={}&\prod_{c\in\mathcal S_m} (\eta-c)(1-c),\qquad
+ D_m=1+4P_m(\pi^{-1}).
+\end{align*}
+For $D_m$ lift the binary coefficients to $0,1$. Neither $1$ nor $\eta$ belongs to the support for $m\ge1$ because $A_0=1$ and $B_0=0$.
+
+\begin{theorem}[Kernel criterion]\label{s155:th:criterion}
+The two shear coefficients at $z^m$ on $H$ agree modulo four if and only if $Q_m D_m$ is a square in $\mathcal K=\Q_2(\mu_{2^\infty})$. Equivalently either $Q_m D_m$ or $\eta Q_m D_m$ is a square in $K_n$.
+\end{theorem}
+\begin{proof}
+The path formula \eqref{s155:eq:moment} is the character of a square root of $Q_m$ after division of the even entry by two. Replacing the denominators of the $k_c$ by numerators multiplies the product by a square.
+
+On the cyclic side, solve $\alpha^2+\alpha=P_m(1/u)$ and add the already removed Laurent correction in $L_2$. The latter is fixed by $H$. Repeat Lemma~\ref{s155:lem:lift} with $u^s\alpha$ in place of $u^3\alpha$. The integral equation has right side $u^{2s}P_m(1/u)$. At the chosen level the difference of the two roots has valuation $s$ and $2s<n$. Thus the same construction separates the two classes and makes compatible lifts. In the case $s=0$ this is just a separable constant equation. At level $\eta$ take
+\[
+                     y=(\sqrt{D_m}-1)/2 .
+\]
+It satisfies the required quadratic exactly. The action on the two classes for an element of $H$ is the sign on $\sqrt{D_m}$, by subtracting the two lifted roots, as in Corollary~\ref{s155:cor:kernel}. This proves the square-class criterion since a square root fixed by $H$ belongs to $\mathcal K$. Finally each higher cyclotomic extension of $K_n$ in this tower has cyclic Galois group by the unit filtration, with unique quadratic step $K_n(\sqrt\eta)$. An element of $K_n$ acquiring a square root there is a square or $\eta$ times a square already in $K_n$, by expanding the square of $a+b\sqrt\eta$.
+\end{proof}
+
+\subsection{A finite certificate}
+We give the complete compressed witnesses for $n=64$. Put
+\[
+      A_m^*=\pi^{2s}D_m Q_m,\qquad d_m=v(A_m^*).
+\]
+In the table $I_m$ lists the exponents occurring in $P_m$, and a hexadecimal integer encodes a polynomial $R_m$ in $\pi$ by its binary digits, least significant first. In particular a final digit $1$ specifies $R_m\equiv 1\bmod \pi^4$.
+\input{s155/roots}
+
+\begin{proposition}[Finite verification]\label{s155:prop:31}
+For the displayed fifteen cases the $d_m$ are even and
+\[
+                  v(A_m^*-\pi^{d_m}R_m^2)\ge d_m+129.
+\]
+Consequently the path and cyclic shears agree on $H$ through length 31 modulo four.
+\end{proposition}
+\begin{proof}
+We describe the finite verification so that no search for square roots is needed in replaying the certificate. Calculate the exponent lists by Lemma~\ref{s155:lem:arbitrary}, halve the even coefficients and reduce the powers by the additive relation. To compute $Q_m$ start with $(A_0,B_0)=(1,0)$ and iterate
+\[
+              (A,B)\longmapsto(A+zB,A+(1+z)B)
+\]
+over $\F_2$ for the successive negative powers. Select the factors by the indicated coefficients. In the integral calculation reduce powers of $\pi$ by $(1+\pi)^{64}+1=0$ after each product. For a remainder $\sum_{j<64}a_j\pi^j$ the order is $\min_j(64v_2(a_j)+j)$. Applying this rule to the two displayed expressions gives the recorded orders and the asserted lower bounds. The included verifier also computes the support by a binomial expansion of the trace recurrence and checks the undivided residues in the $\pi$ basis separately from the search in the $\eta$ basis.
+
+After division by $\pi^{d_m}$ the approximate square root is a unit with error of valuation strictly greater than $2v(2)$. For clarity, Newton correction $x\mapsto x+(a-x^2)/(2x)$ replaces an error of valuation $b>128$ by one of valuation $2b-128>b$ and preserves the unit. Completeness gives an exact square root. Apply Theorem~\ref{s155:th:criterion} at the fifteen odd weights $2m+1$. This is a finite certificate. The argument gives no bound on the word length after which further tests would be redundant.
+\end{proof}

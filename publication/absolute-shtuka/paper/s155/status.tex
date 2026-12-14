@@ -1,0 +1,29 @@
+\section{Scope and verification}\label{s155:sec:status}
+\subsection{The remaining square classes}
+The preceding reduction leaves a particularly short multiplicative expression. If $m=2r+1$, put
+\[
+       I=\{0\le j<n:[z^r]B_{-j}=1\}.
+\]
+In $\mathcal K^\times/\mathcal K^{\times2}$ the required equality of classes is
+\begin{equation}\label{s155:eq:last}
+       \prod_{j\in I}(1-\eta^{2j+1})
+                        \ \sim\ 1+4P_m((\eta-1)^{-1}) .
+\end{equation}
+Indeed the omitted factors from $Q_m$ are roots of unity and the product of $1-\xi^j$ over $I$. This product pairs under $j\mapsto-j$ up to roots of unity. The index zero is absent, and $n/2$ is absent because $\bar P^{n/2}-I$ has order at least $n/2$ in word length, greater than $2r+1$. Every root of unity here becomes a square in the tower. This proves the reduction. The first odd index outside the tables is $25$. A uniform proof of \eqref{s155:eq:last} would complete the first-tangent comparison at precision four by Theorem~\ref{s155:th:propagate}.
+
+\subsection{Extent of the comparison}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Data & Scope of the conclusion\\\midrule
+Ordered inertia & The scalar for the two specified tangent normalizations is determined at every prime.\\
+Complex interval & The reciprocal metric series is recovered on the positive trace ray with the stated residues.\\
+Dyadic reduction & The stripped matrices agree modulo two in all lengths for odd integral windings.\\
+Dyadic precision four & The power-of-two indices agree for every solution. The comparison through length $46$ uses a common choice and finite square certificates.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The input for the application to Galois paths is the ordered interval action and its interpretation on finite covers as in \cite{s155:P}. For the cyclic comparison we use the existence, convergence, factorial estimate and compatible squares in \cite[\S\S\involume{ch:unitpowers}{14}--\involume{ch:compatibility}{16}]{s155:K}. We have calculated the entries in the indicated tangent. Inverting $u$ can erase integral information. To recognize the proposed absolute object independently one still needs higher precision, the nonscalar comparison at odd primes, and an integral construction over the interior and the mixed arrows, including nonreduced tests. The real scalar alone does not supply this construction.
+
+The accompanying computation records $2\,974$ finite assertions. It regenerates the two tables of square roots and checks their congruences in a second polynomial basis. The Lean file proves $35$ selected algebraic and arithmetic lemmas, including the distribution factor and propagation by doubling. The analytic argument, path interpretation and full comparison are written proofs. We make no claim of a formal verification of the entire argument or a proof of the radical inequality.

@@ -1,0 +1,131 @@
+\chap{Sources and dependence of the proofs}{sources}
+The numbered sources below are our earlier research notes. A reference such as \scite{149}{18} points to the numbered argument in that note. A reference such as \sref{20} points to this manuscript. The source package retains the cited mathematical texts under their research numbers.
+
+\subsection{Earlier inputs}
+\par\smallskip\noindent\textbf{\phantomsection\label{src:103}{[103]} The arithmetic square.}\enspace
+The integral patching argument of \scite{103}{2} is given again in \sref{16} for the torsion-free chart rings.
+\par\smallskip\noindent\textbf{\phantomsection\label{src:136}{[136]} The winding character.}\enspace
+The comparison in \scite{136}{2} uses the reverse direction of transport. In \sref{9} we take maps from source to target.
+\par\smallskip\noindent\textbf{\phantomsection\label{src:139}{[139]} The ordinary local point geometry.}\enspace
+Sections 1--6 define the scalar operations, marked equations and witnesses. Sections 8--16 supply the local atlas, straightening, covers, and the effective modification condition. The identification with those earlier local charts is used in \sref{4}, \sref{9} and \sref{28}.
+\par\smallskip\noindent\textbf{\phantomsection\label{src:147}{[147]} Cyclic reconstruction and scalar extensions.}\enspace
+Sections 1--6 supply the reconstruction used in \cross{localapplication}. We include the proof of full faithfulness from section 9 in \cross{lattice}. Sections 13 and 29--30 give the context for the coefficient restriction in Proposition~\ref{prop:beta}.
+\par\smallskip\noindent\textbf{\phantomsection\label{src:148}{[148]} Character measurement and factorial lattices.}\enspace
+Sections 14--18 specify the measurement and determinant sign. The balanced order calculation appears in \sref{30}.
+\par\smallskip\noindent\textbf{\phantomsection\label{src:149}{[149]} The integral alternating tower.}\enspace
+Part 5 develops sections 1--18, replacing the estimate of section 10 by Theorem~\ref{thm:factor}. Section~\ref{sec:nextgrade} develops the test of section 4 for arbitrary alternating lengths. Sections 19--21 compare the original six grades. Sections 30--31 give local recognition under extra hypotheses and the description of prefix maps. These are prior inputs wherever invoked.
+\par\smallskip\noindent\textbf{\phantomsection\label{src:150}{[150]} Rigidity, phases and the metric.}\enspace
+Sections 3--4 treat integral powers and the Kummer test, section 12 concerns mixed torsion, and sections 18--23 concern the measurement convention.
+\par\smallskip\noindent\textbf{\phantomsection\label{src:U}{[U]} The unit and the marked section.}\enspace
+The supplement to 150 uses an integral comparison fiber. Sections 1--5 of the unit test explain the power action. The choice of divisor is distinguished in \sref{5}.
+\par\smallskip\noindent\textbf{\phantomsection\label{src:151}{[151]} A global arithmetic bundle for the alternating word.}\enspace
+The present manuscript reorganizes the arguments below. We preserve the 34 original numbered sections separately, including the counterexamples and the review ledger.
+
+\clearpage
+\subsection{Concordance with the common arithmetic construction}
+\noindent The real comparison follows the full Witt comparison in this edition. The internal numbers on the right preserve the order of the research notes.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXrr@{}}
+\toprule
+\textbf{Here}&\textbf{Argument}&\textbf{Note 151}&\textbf{Page}\\
+\midrule
+\cross{witt}&First coordinates, charts, roots, the point above $2$&1--5&\pageref{ch:witt}\\
+\cross{integral}&Integral layers, scalars and the weight line&6--9&\pageref{ch:integral}\\
+\cross{inertia}&Stabilizers, residues and denominators&10--13&\pageref{ch:inertia}\\
+\cross{gluing}&Rational transport and integral descent&14--19&\pageref{ch:gluing}\\
+\cross{candidate}&The returned arrow and the alternating family&20--22&\pageref{ch:candidate}\\
+\cross{unfiltered}&Uniqueness without a chosen filtration&23--27&\pageref{ch:unfiltered}\\
+\cross{full}&Full indices, covers and the mixed ghost&31--34&\pageref{ch:full}\\
+\cross{real}&Prime modifications, rational direction and real transport&28--30&\pageref{ch:real}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Which implications require review?}
+\par\smallskip\noindent\textbf{Integral layers $\longrightarrow$ correction equations.}\enspace
+The proof in \sref{6} concerns composable strings as well as individual arrows. The coefficient of $t^r$ used in \sref{13} needs the layer identification on those strings. The completed rings must continue to have the stated torsion properties.
+\par\smallskip\noindent\textbf{Local flags $\longrightarrow$ common residues.}\enspace
+The frame change in \sref{9} has to be exactly one at the primitive root in the selected frames. The first-band calculation in \sref{20} is sensitive to this normalization. The comparison with the earlier representatives uses \localhyp.
+\par\smallskip\noindent\textbf{Bounded denominators $\longrightarrow$ gluing.}\enspace
+The localization in \eqref{e:12} uses one denominator across all primes at each fixed order. Replacing this ring by the product of the separately rationalized rings removes the bound that the proof uses.
+\par\smallskip\noindent\textbf{Completed comparison $\longrightarrow$ unfiltered recognition.}\enspace
+In \sref{24} the variables on a mixed overlap must be varied before one specializes their rational values. A choice of zero first witness on every integral overlap is unwarranted.
+
+These are the principal places where a detailed independent reading can test the central implications. This record distinguishes an argument written in full from an independent verification of it.
+
+\clearpage
+\chap{Finite calculations and their limits}{tests}
+The following counts belong to the four exact test families of note 151. Each unit of the count is a grouped predicate on a finite input. The rows measure different calculations.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.17\linewidth}Xr@{}}
+\toprule
+\textbf{Family}&\textbf{Range and purpose}&\textbf{Count}\\
+\midrule
+Witt&Two positive ghost orders at $2,3,5,7$. Cyclotomic returns and modes through $120$ at eight primes through $19$.&1,665\\
+Inertia&Weights $1$ to $12$ over the rationals and six prime fields. Nine ordered chart pairs at 36 points.&740\\
+Patching&Ranks $2$ to $8$ at four places. Truncated composition in both alternating orientations through order $9$.&11,676\\
+Full indices&Eight mixed indices and eight nonreduced residue rings. Centralizers up to rank $10$ and order $12$, and a denominator check through degree $43$.&2,148\\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Total for these four families}}&\textbf{16,229}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The inertia tests detect the exceptional powers $2,4,8$ in characteristic two and $3,9$ in characteristic three within the tested range. The example following \eqref{e:10} explains why. The patching experiment tests finite triangular matrices. Its success cannot establish the existence of a full integral family.
+
+\subsection{Small checks for this edition}
+For the worked examples we use exact fractions for the three-grade factorization, polynomial coefficients for the two-step loop, and integer arithmetic for the mixed ghost. The coefficient comparison in Proposition~\ref{prop:beta} is tested by expanding $u/\log(1+u)$ and $ze^z/(e^z-1)$ separately. Only the specified coefficient of the indicated power is compared. The parity test uses constant $H$ and multiplies the matrices on both sides of \eqref{eq:relative} in both orientations for gaps $1$ through $9$. 
+
+\begin{insight}
+\textit{A check by hand.} The reciprocal of $1-u/2+u^2/3+O(u^3)$ is $1+u/2-u^2/12+O(u^3)$. Squaring gives coefficient $1/4-1/6=1/12$ at $u^2$. This agrees with the degree-two coefficient of $ze^z/(e^z-1)$.
+\end{insight}
+
+In the constant comparison test we use the two orientations, $d=1,\ldots,9$, $P=1,2,3$, $x=2/3,-2$ and all triples $(a,b,w)$ in $\{-1,0,1\}^3$. This gives $2\cdot9\cdot3\cdot2\cdot27=2916$ matrix comparisons. The calculation tests both the surviving even-gap shear and the odd-gap obstruction for these coefficients. Only Lemma~\ref{lem:modes} rules out nonconstant solutions of the indicated difference equation.
+
+For Proposition~\ref{prop:subdivision} the finite test compares the product of $k$ two-term averages with the single geometric average of length $2^k$ at three rational starting ratios through $k=8$. This checks the factorization. The limit at confluence is justified in the proof.
+
+\clearpage
+\subsection{The degree and denominator calculations}
+For $p=2,3,5,7,11,13$ we invert the geometric sum on units through degree $95$ modulo $p^6$ by triangular multiplication. We set nonunit values to zero. We form all differences at zero through order $160$, giving $6\cdot96\cdot161=92\,736$ tests of \eqref{eq:cut} at this precision. For $b=1,\ldots,5$ the cutoff is below $160$. We compare the resulting polynomial at $161,257,911$ with direct inversion there. For every multiset in Theorem~\ref{thm:exactdegree} with $j\le95$ at these primes, we test the mixed difference at all starting indices through $160-N$ and its predicted last nonzero Newton coefficient. This gives $59$ degree comparisons.
+
+For $h=2,3,5,7,11$ we expand \eqref{eq:badmetric} through order $96$ both by ordinary fraction arithmetic and in the divided power basis. The first denominator test of \eqref{eq:obstructioncoefficient} uses the $16$ pairs with $p\nmid2h(h^2-1)$ in these lists. We also reduce the degree-$96$ logarithm modulo $\Phi_p(1+u)$ and check the valuations of the coefficients. This last calculation is for a polynomial truncation only.
+
+We test Theorem~\ref{thm:jet} on the rings $C_p/(u^d)$ for $1\le d<p$ and the same labels. For $p\nmid hj$ we multiply the two normalized sums, substituting $T^h$ in the second, and compare with the expansion of $R_{hj}$. At $p=5$ and $h=2$ the change in the cubic jet in \eqref{eq:badmetric} is $3u^2+u^3$. The arithmetic transition itself is $1+3u$.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+\textbf{Predicate on the stated finite range}&\textbf{Count}\\
+\midrule
+Forward difference bounds at precision six&92,736\\
+Degree cutoffs and evaluations beyond the difference table&11,520\\
+Lower bounds at powers of a prime&80\\
+Values of the mixed difference and exact degrees&7,077\\
+Two coefficient expansions and their cleared identities&2,430\\
+First denominators and finite logarithm remainders&22\\
+Cyclotomic equations, compositions and the altered cubic jet&675\\
+\midrule
+\textbf{Total for these calculations}&\textbf{114,540}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Interpretation of the counts}
+For example, let $p=5$ and $j=24$. At $b=1,2,3,4,5$ the last nonzero differences in the computed range occur at $27,31,39,43,43$ respectively. The upper cutoffs are $29,34,39,44,49$. Theorem~\ref{thm:factor} excludes later terms at each of these precisions, and Theorem~\ref{thm:exactdegree} predicts the first member of the list directly. The computation by itself would not exclude an unobserved later coefficient.
+
+The accompanying source notes identify the exact scripts and outputs used for these checks. The historical record retains the earlier failed indexing run separately. These counts provide no independent review, proof-assistant certification or exhaustive test of the possible input geometries.
+
+
+\input{chapters/verification03}
+
+\input{chapters/verification04}
+
+\input{chapters/verification05}
+
+\input{chapters/verification06}
+
+\input{chapters/verification07}
+
+\input{chapters/verification08}

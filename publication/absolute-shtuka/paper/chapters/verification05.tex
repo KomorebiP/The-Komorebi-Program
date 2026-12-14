@@ -1,0 +1,41 @@
+\subsection{The closed discs and the marked derivative}
+In \texttt{tower.py} we use $(p,n)=(2,1),(2,2),(2,3),(3,1),(3,2),(5,1),(7,1)$. Write $P=p^n$ in this paragraph. In $\Q[u]/(P_{n-1})$ we multiply the $P$ shifted matrices in return order and take the finite matrix logarithm, truncating spatial powers modulo $x^{P+2}$. We compare its division by $pu$ with the adjacent sums. We then divide by $u^{s_n}$ and test integrality and the reduction in \eqref{eq:resn} against independent iteration of the reduced differential operator. We use $X,Y$ and the auxiliary step on $XYXYX$ with all higher bands zero. This last step tests the logarithm calculation, without assuming it has the geometric transport of \cross{localapplication}.
+
+We test the bound on the scalar weight for $1\le m\le179$ and the ideal inequalities on the basis terms $p^a u^r$ for $-2\le a\le2$, $0\le r<e_n$. At $q=1+p$ the ordinary witness coordinates are recovered through index three from the ghosts of the finite sum in \eqref{eq:longwitness}. We test $k=n,n+1$ at $p=2,3$ through level three and at five through level two. The square-zero checks test the additive correction and the endpoint equation in one coordinate modulo $4,8,9,25,27$ for all divisor values and all frame units, with three choices of a function value and derivative. They test the linear identities alone. A free choice of scalar data need not come from a pair of marked points.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+Calculation&Count\\
+\midrule
+Return entries and normalized first layers&$364+1404$\\
+Root sums, scalar weights and integral directions&$70+1253+125$\\
+Ordinary coordinates and tangent equations with the prime shift&$64+32$\\
+Linear identities for the changed witness&3240\\
+Tensor traces, normalized coefficients and determinant products&$144+375+50$\\
+\midrule
+Total&7121\\
+\bottomrule
+\end{tabularx}
+\end{center}
+For the tensor calculation we recover the product coordinates of twelve finite lists through index twelve. For the normalized determinant we use the first five primes, depths one through five, degrees zero through fourteen and product evaluations at two and three.
+
+\subsection{Precision at the boundary and the first small primes}
+In \texttt{boundary.py} the reciprocal columns of \cross{movingprecision} are computed over the integers modulo $p^\ell$ through the factorial cutoff. We take all $2\le b\le\ell$ for $2\le\ell\le8$ at two, through five at three, and through three at five and seven. The script compares the last nonzero index and the error in the shifted table separately. It also records the excluded prediction at $p=5$, $\ell=1$, $b=2$. Its failure contributes nothing to the counts.
+
+For \cross{shortprime} we use the first five primes and degree at most thirty. Over $\Q[z]/z^2$ with $z=y^p$ we compute the numerator times the reciprocal of the denominator defining $T$. We compare with the negative tail exponential times its correction at $a=-3,-1,0,1,2,4,7$, using $\lambda^p=1-(p+z)a$. These are substitutions into a rational identity. Integrality on the universal arrow uses Lemma~\ref{lem:tailseries}. We compute coefficients by the recursion $k E_k=\sum_{j=1}^k j B_j E_{k-j}$ for $E=\exp B$. The check of gap placements covers $1\le d\le40$ and every $p<L<2p$ for these primes. The fourth-order calculation uses multiplication in $\Z[a,y]/y^4$ after eliminating $\lambda^2$.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+Calculation&Count\\
+\midrule
+Dyadic cutoffs, exact degrees and errors after shifting&$8+44+44$\\
+Exponential coefficients and extreme valuations&$155+155$\\
+Rational tail identity and ordinary Witt subtraction&$1085+80$\\
+Flag placements and fourth-order coboundaries&$920+2$\\
+\midrule
+Total&2493\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The two tables describe finite tests of formulas in this part. They give no test for an equivalence with an unspecified external geometry. In particular, the existence of the transport used in Theorem~\ref{thm:derivative} for the alternating systems still depends on the inputs to Corollary~\ref{cor:local}.

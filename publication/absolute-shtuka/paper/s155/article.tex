@@ -1,0 +1,80 @@
+\clearpage
+\begingroup
+\setcounter{section}{0}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\theHsection}{s155.\arabic{section}}
+\renewcommand{\theHtheorem}{s155.\thesection.\arabic{theorem}}
+\renewcommand{\theHequation}{s155.\thesection.\arabic{equation}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vf}{\operatorname{v}_2}
+\addtocontents{toc}{\protect\vspace{-2pt}}
+\part[Ordered paths and the integral comparison]{Ordered Paths and the Integral Absolute Shtuka Comparison}\label{volume:s155}
+\markboth{KOMOREBI P.}{\MakeUppercase{Supplement 155. Ordered paths and the integral comparison}}
+\noindent {\small\textsc{Abstract.} Two integral winding systems can have the same step and prime matrices and the same determinant. We distinguish their normalizations using the three ordered inertia classes of a punctured line. The third class determines the full scalar of the alternating path quotient. Regularized complex transport recovers the reciprocal of the measured real lattice coefficient. At two we determine the remaining shear modulo two, independently from the dihedral path image and from paired cyclic products. The formulas agree at every word length in the stripped first tangent. Modulo four a commutator is forced already in length three. A factorial cutoff identifies the first odd Frobenius-fixed entry modulo four with a fourth-root Kummer character. An explicit dihedral cover gives the higher path entries on the cyclotomic kernel. An exact doubling identity for the cyclic products and a sign calculation on the cover settle every power-of-two index. The remaining comparison modulo four reduces to square classes at odd indices on the cyclotomic kernel. Finite certificates and propagation give the full dyadic comparison through length 46 at the first tangent, with a common choice of Frobenius solutions.\par}
+\section{Introduction}
+Put $u=q-1$ and use $z$ to count pairs of alternating letters. In length two, the lattices of \cite[\involume{s154:prop:indices}{Proposition 16.2}]{s155:M} share two basis vectors. The choices for the last vector in the common rational space are
+\[
+                   e_2,\qquad e_2-\frac{u^2}{24}e_0.
+\]
+The determinant sees no change. At two, the quotient of either lattice by their intersection is a copy of $\Z_2[[u]]/(8)$, and at three it is a copy of $\Z_3[[u]]/(3)$. We ask which normalization arises from actual ordered loops. The answer depends on which tangent one fixes. A path from one tangent to another carries information that disappears on retaining only an algebra endomorphism.
+
+Write $T$ for a formal multiplicative variable at one and set
+\[
+        \Delta(T)=T+T^{-1}-2,\qquad
+        \Psi_a(\Delta(T))=\Delta(T^a).
+\]
+For a $p$-adic unit $a$ we shall recover the solution of
+\begin{equation}\label{s155:eq:scalar}
+       c_a(z)^2=\frac{\Psi_a(z)}{a^2z},\qquad c_a(0)=1
+\end{equation}
+from a path without specifying a metric. Our second coordinate $r$ is the ratio of the upper-right and upper-left entries of its two-row matrix. The distinction between $c_a$ and $r$ is essential. The trace at infinity forces the first. The second can detect the kernel of the cyclotomic action.
+
+\begin{theorem}[Main conclusions]\label{s155:th:main}
+Under the ordered inertia hypotheses of \S\ref{s155:sec:path}, the following assertions hold.
+\begin{enumerate}
+\item The scalar on the normalized path between the first two tangents is $c_a$ at every prime and in every length. For the inverse winding $a=1/h$ it gives exactly the correction of \cite[\involume{s154:th:obstruct}{Theorem 14.2}]{s155:M} after the stated change of variable. The complex connection gives the same rational frame series as \cite[\involume{s154:th:cost}{Theorem 15.1}]{s155:M}.
+\item At two, take the sign $\epsilon$ such that $b=\epsilon a\equiv1\bmod4$. In $\F_2[[T-1]]$ the path shear satisfies
+\[
+           \bar r(\Delta(T))=\frac1{T-1}+\frac1{T^b-1}.
+\]
+The apparent poles cancel. The stripped prime shear at the first tangent vanishes modulo two, and the stripped winding shear for odd $h$ equals this formula with $a=1/h$. The comparison holds in all word lengths.
+\item For two ordered actions of slopes $5$ and $-1$ at two, the two orders of composition differ in the coefficient of $z$ of the shear by $2\bmod4$. In particular the actions cannot factor through a commuting group of constant unit powers.
+\item With the interval and loop conventions of \S\ref{s155:sec:lift}, the Frobenius-fixed comparison at precision four agrees after loop reversal through length six for the full dyadic decomposition group at the first tangent. At every index $2^e$ of the shear the agreement holds for any choice of the Frobenius solutions.
+\item With one choice of the solutions the comparison holds modulo four through length $46$ for the full dyadic group. This assertion uses the finite certificates of \S\S\ref{s155:sec:cert} and \ref{s155:sec:extend}. Agreement in all lengths at this precision follows if the square-class test of Theorem~\ref{s155:th:criterion} holds for all odd indices.
+\end{enumerate}
+\end{theorem}
+
+We separate the sources of these statements. The group calculation is conditional only on explicit properties of the ordered loops. Its application to Galois paths uses the path action specified in \cite[\S2]{s155:P}. For the cyclic side we use the two endpoint product formulas from \cite[\S\S\involume{ch:unitpowers}{14}--\involume{ch:compatibility}{16}]{s155:K}. The computations of their characteristic-two limits are given below. The result compares the first tangential operators after stripping, where $u$ is inverted. We do not infer an identification of integral objects on the entire marked site from that operation.
+\input{s155/inertia}
+\input{s155/complex}
+\input{s155/dihedral}
+\input{s155/products}
+\input{s155/comparison}
+\input{s155/lifting}
+\input{s155/arith}
+\input{s155/period}
+\input{s155/covers}
+\input{s155/higher}
+\input{s155/units}
+\input{s155/certificate}
+\input{s155/doubling}
+\input{s155/powers}
+\input{s155/extension}
+\input{s155/status}
+\begin{thebibliography}{99}
+\bibitem{s155:K} Komorebi P., \hyperref[volume:start]{\emph{Toward an Absolute Shtuka}}, draft 0.8, 2026.
+\bibitem{s155:M} Komorebi P., \hyperref[volume:s154]{\emph{Mixed Transport and the Normal Line for the Absolute Shtuka Candidate}}, Supplement 154, 2026.
+\bibitem{s155:P} Komorebi P., \emph{A three-mark test for the rank-three comparison}, path comparison note, 13 December 2026, including the source and convention discussion in \S2.
+\end{thebibliography}
+\clearpage
+\endgroup

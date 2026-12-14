@@ -1,0 +1,18 @@
+\begin{center}\small
+\begin{tabular}{@{}cllr@{}}
+\toprule
+Gap & Subword & Positions $(i,j)$ & Certified value\\
+\midrule
+1 & $X$ & $(0,1), (2,3), (4,5)$ & $0.69314718$\\
+1 & $Y$ & $(1,2), (3,4)$ & $-0.69314718$\\
+2 & $XY$ & $(0,2), (2,4)$ & $-0.18601166$\\
+2 & $YX$ & $(1,3), (3,5)$ & $-0.29444135$\\
+3 & $XYX$ & $(0,3), (2,5)$ & $-0.05295416$\\
+3 & $YXY$ & $(1,4)$ & $0.05295416$\\
+4 & $XYXY$ & $(0,4)$ & $0.00681281$\\
+4 & $YXYX$ & $(1,5)$ & $0.01182772$\\
+5 & $XYXYX$ & $(0,5)$ & $0.00121902$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $K=64$. We have rounded to eight decimal places only after enclosing both endpoints in the same rounding interval. The diagonal entries are one and all entries below the diagonal vanish. The nine subwords account for all fifteen positions.

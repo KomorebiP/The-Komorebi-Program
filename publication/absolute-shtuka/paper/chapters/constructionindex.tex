@@ -1,0 +1,48 @@
+\clearpage
+\section*{Guide to the constructions}
+\begin{center}
+
+\small\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{.96\linewidth}{@{}Xrr@{}}
+\toprule
+Calculation&Reference&Page\\
+\midrule
+The three integer complexes for $8+9=17$&Example~\ref{ex:832}&\pageref{ex:832}\\
+The full six-grade return&\eqref{eq:return6}&\pageref{eq:return6}\\
+A mixed arrow without a zero first witness&Example~\ref{ex:mixedthree}&\pageref{ex:mixedthree}\\
+The least common multiplier for infinitesimal tests&Theorem~\ref{thm:primorial}&\pageref{thm:primorial}\\
+A nonsplit extension of order six&Example~\ref{ex:sixclass}&\pageref{ex:sixclass}\\
+The simultaneous denominator for six grades&Figure~\ref{fig:antidiagonal}&\pageref{fig:antidiagonal}\\
+The divided Taylor matrix at $a=1/3$&Example~\ref{ex:atthird}&\pageref{ex:atthird}\\
+Two copies of $X$ and one of $XY$&Example~\ref{ex:matrixlattice}&\pageref{ex:matrixlattice}\\
+The interval from $1/3$ to $2/3$&\S\ref{sec:enclose}&\pageref{sec:enclose}\\
+The power map on the normalized ideal&Proposition~\ref{prop:auglaw}&\pageref{prop:auglaw}\\
+The lifted loop and its time generator&Theorem~\ref{thm:loopcomparison}&\pageref{thm:loopcomparison}\\
+The drop in the least polynomial degree&Figure~\ref{fig:degreefall}&\pageref{fig:degreefall}\\
+Degrees at three precisions for $j=127$&Figure~\ref{fig:jump}&\pageref{fig:jump}\\
+The three comparison matrices for $XY$&\eqref{eq:threematrices}&\pageref{eq:threematrices}\\
+A Laurent pole removed by a change of splitting&\S\ref{sec:orbitexample}&\pageref{sec:orbitexample}\\
+The pole beyond the root scheme&Theorem~\ref{thm:curvature}&\pageref{thm:curvature}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{Notation by domain}
+Several symbols refer to different objects when we pass between the curve, its root charts and the cyclic recurrence. The following table collects the conventions that matter for substitution.
+\begin{center}\small\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}p{.16\linewidth}Xp{.17\linewidth}@{}}
+\toprule
+Symbol&Meaning&First use here\\
+\midrule
+$a,b,c$&Coprime positive integers with $c=a+b$ in the contact calculation. In a marked chart $a$ instead denotes a local equation.&\cross{contact}, \sref{3}\\
+$x,z$&Ordinary point coordinate and local root in the opening example. In the two-state recurrence $x$ is the root coordinate and $z$ has weight two.&\cross{word}, \S\ref{sec:recurrence}\\
+$d,t$&Witt divisor and its nilpotent first coordinate. In a word of length $d$ the same letter denotes an integer.&\sref{2}\\
+$u,q,P$&Cyclic parameter $u=q-1$, winding $q$ and divisor equation $P=[p]_q$. On this presentation $t=P$, so $u=0$ and $t=0$ have different meanings.&\cross{puncture}\\
+$N,M$&The adjacent arrays for the two marks. When $t^N=0$ is specified, the exponent denotes the order of truncation.&\eqref{eq:pair}, \sref{6}\\
+$D,U$&Rational direction $D=tg(d)$ and transition $U=U(d,v)$. In Part 5, $D(v)$ is a diagonal matrix and $U$ the regular cyclic ring.&\sref{8}, \cross{puncture}\\
+$Q$&Positive ratio of real frames in Part 4. In the prime return of Part 5, $Q=q^p$ is formal.&\sref{30}, \cross{primepowers}\\
+$\partial,\mathcal H$&The special divisor and the entire zero fiber $t=0$. Passing to the special divisor uses a cover.&\sref{2}, \sref{10}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent We use column vectors for transport. Thus traversal of a first step $A_1$ followed by a second step $A_2$ has matrix $A_2A_1$. The row operations in the recurrence encode the entries of these matrices.

@@ -1,0 +1,55 @@
+\subsection{The dyadic correction}
+\begin{lemma}\label{lem:powercut}
+The coefficient of $T^j$ in $F_v(T)^k$ for a positive integer $k$, extended by zero at nonunits, has Newton degree at most $D_{p,s}(j)$ modulo $p^s$.
+\end{lemma}
+\begin{proof}
+Factor $v$ out of $[v]_{1+T}$ on the units and expand the negative $k$th power. In degree $j$ the terms are integer multiples of products of $\binom v{j_i+1}$ with $\sum j_i=j$, times a negative power of $v$. Replace that power by a positive exponent at least $s$ in the same class modulo $p^{s-1}(p-1)$. This represents the zero extension as well, modulo $p^s$. The coefficient denominator and factorial argument of Theorem~\ref{thm:factor} gives the bound.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:growing}]
+Now put $H=2^{b-1}$ and $P=DH$. Apply \eqref{eq:excessseries} with $A=H$, $s=b$ and $X_0$ replaced by $T^D$. The term $r=0$ gives $2c_3^*$ by the two-fraction calculation of Corollary~\ref{cor:longblock}. That calculation uses $H\ge b$ and the exponent of the unit group. The previous size assumption on $D$ was used only to remove terms with $r>0$.
+
+For $r>0$ Lemma~\ref{lem:excess} leaves precision at most $s_r=1+v_2(r)$ after the common power of two has been removed. We need degree $1-Dr$ in the Laurent expansion. A pole $(Z-1)^{-k}$ contributes the coefficient of $T^{k+1-Dr}$ in $F_v^k$. Write $K_r=D_{2,s_r}(r)+1$. Then $k\le K_r$, and only negative powers of $Z-1$ need be considered. The table uses $D=2$, the largest possible range of degrees.
+\begin{center}\small
+\begin{tabular}{@{}crrrrrrrr@{}}
+\toprule
+$r$&1&2&3&4&5&6&7&8\\
+\midrule
+$s_r$&1&2&1&3&1&2&1&4\\
+$K_r$&4&6&6&8&8&10&10&16\\
+$K_r+1-2r$&3&3&1&1&$-1$&$-1$&$-3$&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $r\ge9$ one has $v_2((2r-1)!)=2r-2-s_2(r-1)\ge r+1+v_2(r)$, where $s_2$ denotes the digit sum. For $9\le r\le15$ this follows by counting the digits. For $r\ge16$ use $s_2(r-1)\le1+\lfloor\log_2 r\rfloor$, $v_2(r)\le\lfloor\log_2 r\rfloor$ and $4+2\lfloor\log_2 r\rfloor\le r$. Thus $K_r\le2r-1$. In the equality case $k=2r-1$ could still contribute in degree zero. In fact the same inequalities give
+\[
+       v_2((2r-2)!)=v_2((2r-1)!)\ge r+s_r,
+\]
+so $K_r\le2r-2$. This excludes the entire tail.
+
+For $D\ge8$ the table leaves no correction. For $D=4$ only $r=1$ remains. After dividing by $2^{b-1}$ the sequence is $m^{H-1}\binom m2$ modulo two, equal to the indicator of $m\equiv3\bmod4$. Its signed generating function reduces to $Z^3/(1-Z^4)$. At $Z=(1+T)^v$ with $v$ odd, $1-Z^4$ begins in degree four and has only powers divisible by four. The coefficient in degree $-3$ of the quotient is therefore one. This proves the stated correction. It has degree one modulo $2^b$, since it is a multiple of the parity function modulo two.
+
+It remains to compare degrees for $D=2$. For $b\ge3$ the main term has degree at least seven since $\nabla^7 c_3^*(0)=2\bmod4$, as is seen from the odd values $(v^{-1}-v)/24$ through seven. We show that all corrections have degree at most five. At $r=1$, degrees $j\le2$ in $F_v^k$ have cutoff at most three modulo two by Lemma~\ref{lem:powercut}. At $j=3$ only $k=4$ is possible and the coefficient vanishes modulo two. At $r=2$ the cutoff through $j=2$ is at most five modulo four. For $j=3$ only $k=6$ is possible. Writing $a_i=[T^i]F_v$, the coefficient is
+\[
+              6 a_0^5 a_3+30 a_0^4 a_1 a_2+20 a_0^3 a_1^3 .
+\]
+After dividing by two and reducing modulo two, this is $c_3^*+a_1 a_2$ on all inputs, since $a_0$ is one on units and the extensions vanish on nonunits. The first sequence has degree five. The second has period four modulo two because the first three coefficients of the inverse depend only on $v,\binom v2,\binom v3$ modulo two, all periodic modulo four. Its degree is at most three. Thus the required bound holds modulo four.
+
+For $r=3,4$ the table and Lemma~\ref{lem:powercut} give at most $D_{2,3}(1)=5$. At $r=8$ the term in degree one is possible only with $k=16$, for which it is $16a_0^{15}a_1$ and vanishes modulo sixteen. In degree zero the bound is $D_{2,4}(0)=5$. All these degree bounds at reduced precision apply to the original terms after restoration of their common power of two. This proves strict separation from the main degree.
+
+Finally $D=2,b=2$ gives $P=4$. The Newton coefficients of $c_6^*$ from zero through nine modulo four are
+\[
+                  0,\ 0,\ 0,\ 3,\ 0,\ 3,\ 2,\ 2,\ 0,\ 2 .
+\]
+The next factorial has valuation eight, so the cutoff is nine. This agrees with $4+5$. The degree in the other cases follows by shifting back by $P$. This completes the proof.
+\end{proof}
+
+\begin{example}[The boundary of the assertion]
+At $p=3$, $\ell=b=2$ we have $P=9$ and $N=6$. In the shifted Newton coefficients the error in \eqref{eq:sharpjump} has its only nonzero coefficient at index two, with value three modulo nine. The degree remains $6+5=11$. At two, with $P=8$ and $b=2$, the error is twice the parity function. Both computations distinguish the degree statement from the stronger sequence identity.
+
+There is a genuine restriction on increasing the precision further. At $p=5,\ell=1,b=2$ the index is seven. The Newton coefficients modulo twenty-five through the factorial cutoff fourteen are
+\[
+           0,\ 0,\ 4,\ 9,\ 10,\ 20,\ 10,\ 15,\ 10,\ 15,\ 0,\ 0,\ 0,\ 0,\ 0 .
+\]
+Indeed $v_5(14!)=2$ and $v_5(15!)=3$. Thus the degree is nine. Extending \eqref{eq:growing} to $D=1$ would give $5-1+3=7$.
+\end{example}

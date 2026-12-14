@@ -1,0 +1,80 @@
+\chap{Composition and the first band}{compatibility}
+We now compare the solutions of \eqref{eq:unitstep} and \eqref{eq:primestep}. The normalization used below concerns a power series in $z$. A condition on the constant term of that series would leave arbitrary scalar factors.
+
+\begin{proposition}[Uniqueness in compatible orders]\label{prop:composition}
+Let $h$ be a positive integer prime to $p$ and let $e=1$ or $p$. There is at most one matrix $B\in M_2(\mathcal D[[z]])$ with
+\[
+ A^{(h)}(z,x) B(z,x)= B(z,q^h x) A(\Psi_h(z),x^e),
+ \qquad B_{00}(z,0)=1 ,
+\]
+provided one such matrix is invertible. The comparisons of the preceding two sections satisfy
+\begin{equation}\label{eq:composite}
+\begin{aligned}
+ B_{hj}(q,z,x)&=B_h(q,z,x)B_j(q^h,\Psi_h(z),x),\\
+ B_h(q,z,x)B_F(q^h,\Psi_h(z),x)
+    &=B_F(q,z,x)B_h(q^p,z,x^p).
+\end{aligned}
+\end{equation}
+Here the first argument records the base parameter previously suppressed, and $p\nmid j$.
+\end{proposition}
+\begin{proof}
+At zero $C^h B=B C$ forces $B(z,0)$ to be upper triangular with diagonal $(1,1/h)$. Let $K$ be the inverse of the invertible solution times a second solution. Put $r=\Psi_h(z)$, $\tau x=q^h x$, $a=he$, and $S=S_{q^a}(r,x^e)$. Cancelling the target step gives
+\[
+ (\tau K) A(r,x^e)= A(r,x^e)K,\qquad
+ \tau(S^{-1}KS)=C(S^{-1}KS)C^{-1}.
+\]
+This calculation is made in formal spatial modes. Conjugation by $C$ is unipotent since left multiplication by $C$ and right multiplication by $C^{-1}$ are commuting unipotents. On mode $n>0$, the difference of $q^{hn}$ and this conjugation is invertible by a finite geometric sum, since $q^{hn}-1$ is a Laurent unit. Only the zero mode survives. Therefore
+\[
+ K=I+b(z)S e_{01}S^{-1},\qquad b(z)\in L[[z]] .
+\]
+If $b_m=[z^m]b$ is its first nonzero coefficient, then for $k>0$
+\[
+ [z^{m+1}x^{ek}] K_{00}=\frac{b_m h^2}{q^{ak}-1}.
+\]
+Indeed $S$ is identity at $z=0$ and the first diagonal entry of the first commutator is the negative of the lower left entry of $[z]S$. The order calculation in Lemma~\ref{lem:modes} contradicts a common Laurent bound at the first precision detecting $b_m$, by taking $k$ through powers of $p$. Hence $K=I$. The proof tests an entry using the next degree. It gives no such assertion for the last undetermined entry of a single truncated system.
+
+For the first formula in \eqref{eq:composite}, iterate \eqref{eq:unitstep} for $j$ successive blocks of $h$ steps. The intermediate comparison at the end of one block is the one at the start of the next. The source step is consequently the $j$-fold step at $q^h$ with parameter $\Psi_h(z)$. Apply \eqref{eq:unitstep} again and use $\Psi_j\circ\Psi_h=\Psi_{hj}$. For the second formula, on the left apply \eqref{eq:primestep} at $q^h$ after the unit comparison. On the right iterate \eqref{eq:primestep} through $h$ steps, observing $(qx)^p=q^p x^p$, then apply \eqref{eq:unitstep} at $q^p$. Both products give the same problem with $e=p$. All the products have the required normalization. They are invertible since the matrices at $z=0$ are invertible. Uniqueness proves both identities, and similarly $B_1=I$.
+\end{proof}
+
+\subsection{Restoring the graded frames}
+In the row basis of \S\ref{sec:recurrence}, define the stripped matrices $W_h^\flat$ and $G^\flat$ on basis rows $F$ by
+\[
+ F(z)\longmapsto (F B_h)(\psi_h(z)),\qquad
+ F(z)\longmapsto F(z) B_F(z,x),
+\]
+respectively. These rules specify matrix entries. The substitution of $\psi_h$ follows the multiplication, so the step at $\Psi_h(z)$ becomes the ordinary source step. The leading coefficient $h^{-2}$ of $\psi_h$ and the two diagonal values $1,1/h$ give $h^{-i}$ in weight $i$. The prime comparison has diagonal one. In each case the two by two value at $z=0$ has zero lower left entry, so no weight decreases. Composing two row rules substitutes $\psi_h(\psi_j(z))$ in the first factor and $\psi_j(z)$ in the second. These are the two arguments of the first formula of \eqref{eq:composite} after substituting $\psi_{hj}(z)$. Thus the identities of that proposition and the two step equations give precisely \eqref{eq:squares} in the stripped frames.
+
+For the finite initial rows write $A^\flat$ for the matrix of the original two-state step. Reverse the diagonal change of \cross{puncture}, obtaining
+\[
+\begin{aligned}
+ A&=D(u)^{-1}A^\flat D(u),&
+ G&=D(u)^{-1}G^\flat D(Pu),\\
+ W_h&=D(u)^{-1}W_h^\flat D(hR_hu).
+\end{aligned}
+\]
+In particular the prescribed diagonal entries have been restored. The adjacent entries of $A$ are $u$ and $uf$.
+
+\begin{lemma}\label{lem:firstband}
+On the first band the matrices are regular, including the required row factors for $G$.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:Bh} and its prime counterpart, $d_h$ and $d_F$ have zero constant in $z$. The weight-one upper entry at $X$ therefore vanishes in both comparisons. At $Y$ use the lower left coefficient of the fundamental series in \cross{puncture}. For row $i$ and spatial mode $k>0$ the result is
+\begin{equation}\label{eq:firstband}
+ \begin{aligned}
+ {}[x^k](G_{i,i+1}/P^i)&=-\frac{Pu}{q^k-1}\,\mathbf1_{p\nmid k},\\
+ {}[x^k](W_{h;i,i+1}/R_h^i)&=-R_h u
+ \left(\frac1{q^k-1}-\frac{h}{q^{hk}-1}\right).
+ \end{aligned}
+\end{equation}
+For the first identity the source cancels precisely the modes divisible by $p$. For the second, the lower left entry before row substitution is
+$-1/(q^k-1)+h/(q^{hk}-1)$, using $[z]\Psi_h=h^2$ and the second diagonal $1/h$. Row $i=2a+1$ contributes $h^{-2a-2}$ in this entry under substitution. The restored source factor cancels this power. The actual constant modes are zero.
+
+On the units $u/(q^k-1)$ is a continuous regular function of $k$ by binomial expansion. The units form an open and closed subset. For the winding, write the difference in parentheses as
+\[
+ \left.\frac{[h]_Z-h}{(Z-1)[h]_Z}\right|_{Z=q^k}.
+\]
+The numerator is divisible by $Z-1$ and $[h]_Z$ has unit value at $1$. This is continuous and regular on all $k\in\Z_p$. Lemma~\ref{lem:continuity} proves both assertions.
+\end{proof}
+\concord{The composition argument and the adjacent coefficients follow \scite{149}{2--3, 18}.}
+
+\input{chapters/secondband}

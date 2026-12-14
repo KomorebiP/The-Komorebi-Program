@@ -1,0 +1,53 @@
+\chap{The height at the third mark}{contact}
+Let $a,b$ be relatively prime positive integers, put $c=a+b$, and consider $x=a/c$ on the projective line. The three local equations $x$, $1-x$ and $1/x$ vanish at $0$, $1$ and $\infty$, respectively. At a finite prime $p$ we use the positive part of the valuation of each equation,
+\[
+ n_{0,p}=\max(0,v_p(x)),\quad
+ n_{1,p}=\max(0,v_p(1-x)),\quad
+ n_{\infty,p}=\max(0,v_p(1/x)).
+\]
+Here $v_p(p)=1$. Write $D_i=\sum_p n_{i,p}\log p$, and let $R$ count $\log p$ once whenever one of the three integers $n_{i,p}$ is positive.
+
+\begin{proposition}[Contact and support]\label{prop:height}
+For this marking one has
+\[
+ (D_0,D_1,D_\infty)=(\log a,\log b,\log c),\qquad
+ R=\log\rad(abc).
+\]
+Here $\rad(m)$ denotes the product of the distinct prime divisors of $m$.
+\end{proposition}
+\begin{proof}
+The three integers are pairwise coprime. At a prime dividing $c$, both numerators $a$ and $b$ are units, so both affine valuations are negative and the reciprocal has valuation $v_p(c)$. At a prime that does not divide $c$, the two affine valuations are $v_p(a)$ and $v_p(b)$, and the reciprocal contributes nothing. This gives the result by prime factorization.
+\end{proof}
+
+\begin{example}[A point with three bad primes]\label{ex:73}
+Take $(a,b,c)=(1,72,73)$. The identity $72=2^3\,3^2$ gives the entire finite calculation.
+\begin{center}
+\begin{tabular}{@{}rclcc@{}}
+\toprule
+$p$&Mark&Local equation&Full contact&Reduced contact\\
+\midrule
+$2$&$1$&$72/73$&$3\log 2$&$\log 2$\\
+$3$&$1$&$72/73$&$2\log 3$&$\log 3$\\
+$73$&$\infty$&$73$&$\log 73$&$\log 73$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $D_1=\log72$, $D_\infty=\log73$ and $R=\log438$. The excess of full over reduced contact is $\log12$. Dropping the third mark would lose exactly the term that gives the height.
+\end{example}
+
+\subsection{What an inequality would have to add}
+The ordinary height is $h(x)=\log\max(a,c)=\log c$. A uniform estimate for the radical in this setting would require, for every $\epsilon>0$, a constant $C_\epsilon$ independent of the coprime pair such that
+\begin{equation}\label{eq:abc}
+ D_\infty\le (1+\epsilon)R+C_\epsilon .
+\end{equation}
+Exponentiation and Proposition~\ref{prop:height} give the usual positive-integer ABC inequality, and taking logarithms gives the converse. The identity for the height alone gives no such constant.
+
+Locally the loss of information is immediate. The points $1/p^n$ have pole order $n$ at $p$ and reduced pole contribution $\log p$. Their complement has numerator $p^n-1$, so the set of primes at the other mark varies with $n$. An argument based on this example that ignores the complement would have discarded exactly the term that could pay for the large order. This tests a proposed local estimate. It leaves \eqref{eq:abc} open.
+
+\subsection{From contact to changes of frame}
+Write a local equation as $u\pi^n$ with $u$ a unit. Keep the chosen lift of $u$ fixed and replace the lift of $\pi$ by $q\pi$. The resulting ratio is $q^n$. In the dual numbers $q=1+\epsilon$, $\epsilon^2=0$, this is $1+n\epsilon$. If one also multiplies the unit lift by $1+m\epsilon$, the coefficient becomes $n+m$. The choice of what moves is part of the measurement.
+
+The ordinary value at $\epsilon=0$ loses the coefficient. A comparison that retains the first-order action has a chance to see it. The next example shows that even exact agreement of the endpoints can leave a nonzero action.
+\concord{The worked contact example follows the arithmetic synthesis through 146. The identity and its scope are proved here directly.}
+
+\input{chapters/boundarymodules}

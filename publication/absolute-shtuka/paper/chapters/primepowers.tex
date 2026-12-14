@@ -1,0 +1,154 @@
+\chap{A factorial bound and the prime return}{primepowers}
+The comparison at $q^p$ requires a different summation. The missing modes fall in $p$ residue classes, and denominators occur at every $p$-power. The estimate below puts the factorial in the forward difference itself. This will give a convergence margin even when $p=2$.
+
+\subsection{The degree of an inverse coefficient}
+For integers $v\ge0$ define
+\[
+ c_j^*(v)=
+ \begin{cases}
+ [T^j]\bigl(1/[v]_{1+T}\bigr),&p\nmid v,\\
+ 0,&p\mid v .
+ \end{cases}
+\]
+For $b\ge1$, let $\delta_{p,b}(j)$ be the least degree of an integer-valued polynomial over $\Q_p$ that represents this sequence on the nonnegative integers modulo $p^b$. Assign degree $-1$ to the zero sequence. Write $\nabla$ for the forward difference as in \cross{puncture}.
+
+\begin{theorem}[Factorial cutoff]\label{thm:factor}
+For every prime $p$ and $j,n\ge0$,
+\begin{equation}\label{eq:cut}
+ v_p\bigl(\nabla^n c_j^*(0)\bigr)
+   \ \ge\ \max\left(0,v_p(n!)-\left\lfloor\frac{j}{p-1}\right\rfloor\right).
+\end{equation}
+Consequently, writing $D_{p,b}(j)=\max\{n\ge0:v_p(n!)<b+\lfloor j/(p-1)\rfloor\}$, one has
+\[
+ \delta_{p,b}(j)\le D_{p,b}(j)
+ \le j+O_{p,b}(\log(j+2)),\qquad
+ \limsup_{j\to\infty}\frac{\delta_{p,b}(j)}j=1 .
+\]
+The last two assertions are for fixed $p,b$.
+\end{theorem}
+\begin{proof}
+Expand on the units about the constant coefficient $v$. Each contribution in degree $j$ is
+\[
+ (-1)^a v^{-1-a}\prod_{\nu=1}^{a}\binom{v}{j_\nu+1},
+ \qquad j_\nu\ge1,\qquad \sum_{\nu=1}^a j_\nu=j .
+\]
+For $j=0$ take the empty product. For any precision $b$ choose an integer $e\ge b$ congruent to $-1-a$ modulo $p^{b-1}(p-1)$. On unit inputs $v^e$ gives the same factor modulo $p^b$ by the order of the unit group. On nonunits it gives zero, and the remaining binomial factors are integer-valued. Thus replacement by $v^e$ works on all inputs.
+
+For any $r>0$, counting prime powers in the factorial gives
+\[
+ v_p(r!)=\sum_{i\ge1}\lfloor r/p^i\rfloor
+       =\frac{r-s_p(r)}{p-1},
+\]
+where $s_p(r)$ is the sum of the base-$p$ digits. The second identity follows by summing the contribution of each digit. In particular $v_p((j_\nu+1)!)\le j_\nu/(p-1)$. The polynomial just obtained has ordinary coefficients with denominators costing at most $\lfloor j/(p-1)\rfloor$ powers of $p$, independently of $e$.
+
+The $n$th difference of a monomial of degree $r$ evaluated at zero is divisible by $n!$. For $n>0$ the alternating binomial sum counts surjections from an $r$-element set to $n$ labels, and permutation of labels acts freely. The assertion for $n=0$ is immediate. By linearity this proves the lower bound for the representing polynomial. Since the precision $b$ was arbitrary, the same bound holds for the actual sequence, including the automatic bound zero from integrality.
+
+Newton expansion at zero now truncates modulo $p^b$ at the indicated $D$. Indeed its coefficient of $\binom{v}{n}$ is the difference in \eqref{eq:cut}. Write $M=b+\lfloor j/(p-1)\rfloor$. From $\lfloor D/p\rfloor<M$ we have $D<pM$. The digit formula gives $D\le (p-1)(M-1)+s_p(D)$, proving the estimate since $s_p(D)\le(p-1)(1+\log_p(D+1))$.
+
+For sharpness of the leading term take $j=p^\ell-1$, $\ell\ge1$. In characteristic $p$,
+\[
+ [1+p^\ell]_{1+T}=1+T^{p^\ell-1}+T^{p^\ell}.
+\]
+Thus $c_j^*(1+p^\ell)-c_j^*(1)=-1$ modulo $p$. The operator $E^{p^\ell}-1$ equals $\nabla^{p^\ell}$ modulo $p$ on integral sequences. A polynomial of degree below $p^\ell$ has zero difference of that order. Hence $\delta_{p,b}(p^\ell-1)\ge p^\ell$ for every $b$, proving the limsup.
+\end{proof}
+
+\input{chapters/exactdegree}
+
+
+\input{chapters/degreefall}
+
+
+\input{chapters/higherdegree}
+
+\subsection{Separating the multiples of the prime}
+Put $Q=q^p$ here, a formal variable determined by $q$. For $1\le i<p$ let
+\[
+ D_*(Z)=\prod_{a=1}^{p-1}(1-zK(q^a Z)),\qquad
+ g_i(Z)=(\Delta(Z)-z)K(q^iZ)\prod_{a=1}^{i-1}(1-zK(q^aZ))
+\]
+and set $g_0=1$. Partitioning the indices of \eqref{eq:cmode} gives
+\begin{equation}\label{eq:primefactor}
+ c_{pn+i}(q,s,z)=c_n(Q,s,z)\,g_i(Q^ns)
+     \prod_{a=0}^{n-1}D_*(Q^a s),\qquad 0\le i<p .
+\end{equation}
+For $i=0$ the final reciprocal is common. For $i>0$, multiplication of $K(Q^n s)$ by $\Delta(Q^n s)-z$ restores the missing factor $1-zK(Q^n s)$. If $n=0$, the same identity follows directly from $c_0=1$. We will sum the complete blocks in this product by constructing $J$ with
+\[
+ J(QZ)-J(Z)=\log D_*(Z),\qquad J(1)=0 .
+\]
+
+\subsection{A ring for the summation}
+Write $Z=1+V$ and choose any $1<\lambda<p$. Work first modulo $p^b$. For a series $\sum a_jV^j$ with coefficients in $(\Z/p^b)((u))$, require
+$\operatorname{ord}_u a_j+\lambda j\to+\infty$ and use the infimum of these quantities as its order. The order of a product is at least the sum of the orders. Cauchy sequences converge by coefficientwise completeness and the uniform bound on tails obtained by comparison with a fixed sufficiently late term.
+
+The substitution $Z\mapsto QZ$ is continuous. Modulo $p$, $Q-1=u^p$, so $(Q-1)+QV$ has order at least $\lambda$. Lift the terms of order at least $\lambda$ and write the rest as $p$ times a series of bounded order. In any power only $b-1$ factors from the latter summand can survive. Thus the loss in order from the characteristic-$p$ estimate is bounded independently of the power. More generally if a unit has reduction of order $a$ and an inverse of order $-a$ modulo $p$, lift both and correct the product by a finite geometric sum in a multiple of $p$. Its positive and negative powers have the corresponding linear lower bounds with losses bounded at this precision. These estimates also hold at $V=0$ for the scalar units used below.
+
+\subsection{A primitive for each omitted residue class}
+Fix $1\le i<p$ and $m\ge1$. At the origin in the independent variable $Y$ one has
+\[
+ K(Y)^m=\sum_{a\ge1}P_m(a)Y^a,\qquad
+ P_m(a)=\binom{a+m-1}{2m-1}.
+\]
+The numerator of this polynomial contains $a$, so $P_m(p^\ell v)$ is divisible by $p^{\max(0,\ell-C_m)}$ for $C_m=v_p((2m-1)!)$. At precision $b$ define
+\[
+ F_{\ell,j}(Y)=\sum_{v\ge1}P_m(p^\ell v)c_j^*(v)Y^v.
+\]
+This is a rational generating function with pole order at most $D_{p,b}(j)+2m$ at $1$. Indeed the polynomial representative of Theorem~\ref{thm:factor} times $P_m$ has degree at most $D_{p,b}(j)+2m-1$. Applying the generating series identity for the Newton basis gives the bound. Equivalently multiply the series by the indicated power of $1-Y$ and take the finitely many nonzero coefficients. This operation shows independence of the polynomial representative and preserves the common divisibility of the coefficients. In particular only $\ell<b+C_m$ contribute.
+
+Put $Q_\ell=q^{p^{\ell+1}}$ and $Y_\ell=(q^i Z)^{p^\ell}$. Form
+\begin{equation}\label{eq:primitive}
+ B_{m,i}(Z)=\sum_{\ell\ge0}\sum_{j\ge0}(Q_\ell-1)^{j-1}
+   \bigl(F_{\ell,j}(Y_\ell)-F_{\ell,j}(q^{i p^\ell})\bigr).
+\end{equation}
+The exponent $-1$ at $j=0$ uses a Laurent unit. Modulo $p$ the constant part of $1-Y_\ell$ has $u$-order $p^\ell$ since $p\nmid i$. The remaining part has order at least $\lambda p^\ell$. Thus $1-Y_\ell$ has inverse of order $-p^\ell$ by a geometric series. Since the order of $Q_\ell-1$ modulo $p$ is $p^{\ell+1}$, the lower bound for a summand at fixed $b,\ell,m$ is
+\[
+ p^\ell\bigl(pj-D_{p,b}(j)\bigr)-O_{p,b,\ell,m}(1).
+\]
+It tends to infinity even at $p=2$. This proves convergence. The rational functions reduce compatibly since they are identified by their expansions at the origin before evaluation.
+
+\begin{lemma}\label{lem:prim}
+The primitive satisfies $B_{m,i}(1)=0$ and
+\[
+ B_{m,i}(QZ)-B_{m,i}(Z)=K(q^iZ)^m .
+\]
+\end{lemma}
+\begin{proof}
+For an independent formal $T$ and a fixed shell, the difference of
+$\sum_{j\ge0}T^{j-1}F_{\ell,j}(Y)$ under $Y\mapsto(1+T)Y$ is exactly
+\[
+ \sum_{v\ge1,\ p\nmid v}P_m(p^\ell v)Y^v .
+\]
+At the origin each unit coefficient uses the identity
+$((1+T)^v-1)\sum_j c_j^*(v)T^{j-1}=1$. This is an identity of rational functions of $Y$ at each $T$ degree, since the denominators have constant term one. Substituting $T=Q_\ell-1$, $Y=Y_\ell$ is legitimate. An additional Taylor degree $a$ in a denominator $(1-(1+T)Y)^{-r}$ costs at most $a$ extra powers of $(1-Y)^{-1}$ and gains $a p^{\ell+1}$ in order up to a bounded loss. Thus the double expansion converges. Summing the right sides over the finitely many surviving shells partitions all positive exponents of $K(Y)^m$ by $p$-valuation before evaluation at $Y=q^iZ$. The initial subtraction in \eqref{eq:primitive} fixes the value at $1$.
+\end{proof}
+In particular an infinite series in powers of $q^iZ$ at the origin has never been evaluated as a convergent series near $1$.
+
+\subsection{From the primitive to a matrix}
+Take $J=-\sum_{m\ge1}(z^m/m)\sum_{i=1}^{p-1}B_{m,i}$ and $H=\exp J$. At each finite degree in $z$ a fixed power of $p$ clears the denominators. Lemma~\ref{lem:prim} gives $H(QZ)=D_*(Z)H(Z)$ and $H(1)=1$. As in \eqref{eq:dh},
+\[
+ d_F=H'(1)=\lim_{\ell\to\infty}
+ \frac{\prod_{a=0}^{p^\ell-1}D_*(Q^a)-1}{Q^{p^\ell}-1}
+ \ \in L[[z]] .
+\]
+Here the weighted estimate justifies taking the derivative by difference quotients. At each precision, once $\operatorname{ord}_u(Q^{p^\ell}-1)$ exceeds $2\lambda$, the tail after division starting with degree two has order tending to infinity. The finite quotients are integral because their denominators are Laurent units. The constant coefficient of $d_F$ in $z$ vanishes.
+
+On rows in $y$ put $\mathcal T b(y)=b(Qy)A(z,y)$ and $e=(1,0)$. Define $B_F$ by the two rows
+\begin{equation}\label{eq:primerows}
+ \begin{aligned}
+ &\sum_{i=0}^{p-1} x^i\big[(g_i H)(\mathcal T)e\big]_{y=x^p},\\
+ &\sum_{i=0}^{p-1} x^i\big[((1-q^{-i}Z^{-1})g_i H)(\mathcal T)e\big]_{y=x^p}.
+ \end{aligned}
+\end{equation}
+Each function is evaluated by its expansion at $Z=1$. At fixed $z$ degree the operator $(\mathcal T-I)^j$ on regular rows gains at least $pj-O(1)$ in $u$-order at every fixed precision. Indeed split $\mathcal T-I$ into shift minus identity and the shifted row multiplied by $A-I$. Only boundedly many weight-raising factors survive, regardless of order. Every pure shift difference contributes a factor $Q-1$ on the regular chart, by substitution first on polynomials in $1/(1-y)$ and then by completion. The preceding power estimate gives the asserted bound. Since $\lambda<p$, the operator series converge.
+
+For $i>0$ the factor $\Delta(\mathcal T)-z$ applied to $e$ vanishes at $y=\infty$. There the shift fixes the point and $A(z,\infty)$ has determinant one and trace $2+z$. Its quadratic identity proves the assertion. Every other function of this operator preserves vanishing at that point. Thus the corresponding row has a factor $1/(1-y)$. After substitution, $x^i/(1-x^p)$ is in the chart because it equals $(w-1)^i w^{p-i}/(w^p-(w-1)^p)$, whose denominator is $1$ modulo $p$. This addresses the apparent pole of $x^i$. The $i=0$ term already belongs to the chart after the fixed scalar denominator is cleared.
+
+Multiplication by $S_Q(z,x^p)v(s)$ converts the operator at mode $n$ to multiplication by $Q^n s$. Equation \eqref{eq:primefactor} and the product rule for $H$ give
+\[
+ B_F S_Q(z,x^p)=S_q(z,x)
+   \begin{pmatrix}1&d_F\\0&1\end{pmatrix}.
+\]
+The lower row supplies $1-(q^i Q^n s)^{-1}$ at mode $pn+i$. By the integral derivative and mode detection, $B_F$ is integral in $\mathcal D[[z]]$, exactly as in \eqref{eq:Bh}. The constant in $z$ is $I$. Using Lemma~\ref{lem:fund} now proves
+\begin{equation}\label{eq:primestep}
+ A(z,x)B_F(z,x)=B_F(z,qx)A(z,x^p).
+\end{equation}
+\concord{The prime return follows \scite{149}{9--12}. The factorial cutoff and its sharp upper slope replace the earlier linear estimate in the convergence proof.}

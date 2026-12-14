@@ -1,0 +1,26 @@
+\clearpage
+\subsection{Checking the new constructions}\label{sec:tests03}
+The following calculations use integers and rational numbers. We give the ranges so that a check of a finite array can be distinguished from a proof of a universal assertion.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}X@{}}
+\toprule
+Construction&Calculation\\
+\midrule
+Marked points&All $979$ ordered coprime pairs in $1\le a,b\le40$. We compare the valuations of $a/c,b/c,c/a$ with the three cokernel lengths.\\
+Ordered products&For each binary word of length one through six and three coefficient lists we compare direct matrices with the ordered-choice expansion. We check \eqref{eq:return6} and its change of order at eight rational arguments.\\
+Witt calculations&The three change matrices at $216$ triples, the obstruction at three, all pairs of the first twelve primes for the mixed-index test, and the multipliers in Theorem~\ref{thm:primorial} through $m=37$.\\
+Weight cost&At each $2\le k\le120$ we clear every binomial coefficient in the construction of \eqref{eq:generator} and verify the value $1/k$ of the rational primitive at $\partial$.\\
+Rectangular maps&For the empty word and both orientations through length seven, we solve the two rectangular commutator systems over $\Q$ separately on each possible lower diagonal. We compare $1065$ kernel dimensions with Lemma~\ref{lem:rectangular}.\\
+Cyclic matrices&In the three-grade model we multiply the step, prime and unit matrices at $p=2,3,5$, $q=2,4/3$, in modes $1$ through $12$ for unit labels at most five. These are evaluations of rational mode identities.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{The polynomial degrees.}
+For Figure~\ref{fig:degreefall} we compute inverses modulo five by coefficient recursion at $v=0,\ldots,180$ and form successive differences. At every displayed index we compare the degree and the factorial cutoff to the plotted coordinates. For the primes $2,3,5,7,11,13,17,19$ we also test \eqref{eq:degreefall} at all powers with $p^\ell+2\le132$. Theorem~\ref{thm:factor} bounds the degree within the finite difference table at these indices. Pairing reciprocal roots proves the equality for arbitrary powers.
+
+\paragraph{The real transport.}
+For the table in \S\ref{sec:enclose} we use the polynomial coordinate $t=3s-1$ on $0\le t\le1$. Thus each integrand gains the differential factor $1/3$. We integrate each polynomial with zero constant, sum its coefficients to evaluate at one, and add and subtract the error of Proposition~\ref{prop:enclose}. The endpoints are stored as fractions. Each interval lies strictly inside a single cell for rounding to eight decimal places. As additional checks we differentiate at four rational arguments for each of the nine subwords and verify the two-triangle identity for the truncated integrals.
+
+These tests exercise the formulas on chosen inputs. They cannot supply the geometric identification of the overlaps or a comparison with an independent definition of an absolute shtuka.

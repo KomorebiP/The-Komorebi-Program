@@ -1,0 +1,89 @@
+\chap{The cyclic chart and its completed puncture}{puncture}
+The application in \cross{candidate} used \localhyp. We now construct its underlying cyclic systems, including their regular lattices. The passage to the remaining mark uses a separate comparison theorem. We specify that input at the end of this part so that its role is visible.
+
+\subsection{The precise chart}
+Fix $p$ and put $u=q-1$, $w=1/(1-x)$, $f=1-w=x/(x-1)$. Throughout this part $q$ is formal. Let
+\[
+ B=\Z_p[[u]],\qquad U=B\langle w\rangle,\qquad
+ L=\varprojlim_b(B/p^b)[1/u],\quad
+ \mathcal D=\varprojlim_b(U/p^b)[1/u].
+\]
+The brackets indicate completion of $B[w]$ for $(p,u)$. In particular
+$U/p^b=((\Z/p^b)[w])[[u]]$. Thus a Laurent series in the punctured ring has a lower bound on its $u$-orders at each precision $b$. The bound may decrease as $b$ increases. The rings $L,\mathcal D$ are $p$-torsion-free and reduction modulo $p^b$ gives the displayed terms of the limits. Indeed in the rings at precision $b+a$ the kernel of multiplication by $p^a$ is exactly the image of $p^b$, by the coefficient description. This also lets one divide a compatible element vanishing modulo $p^a$ by $p^a$, using precision $b+a$ to recover precision $b$.
+
+One may obtain $B$ from the finite group rings of $\Z/p^n$ with distinguished generator $q$. In the quotient by $p^b,q^{p^n}-1$ one has $u^{bp^n}=0$, whereas $q^{p^n}-1\in(p,u)^{n+1}$ by induction. Thus the ideals are cofinal with the powers of $(p,u)$. Adjoining a polynomial variable before completion gives $U$. This description will supply a finite meaning for summation over exponents.
+
+\begin{lemma}[Detecting the spatial chart]\label{lem:continuity}
+Write an element of the larger ring $\mathcal B$ of \S\ref{sec:modes} as $\sum_{k\ge0}a_k x^k$. It comes from $\mathcal D$ exactly when at each precision $p^b$ the positive coefficients extend continuously in $k$ to $\Z_p$, for the Laurent topology in $u$. The coefficient $a_0$ is independent. It comes from $U$ if in addition all modes are regular in $u$.
+\end{lemma}
+\begin{proof}
+At each precision and $u$-order one has a polynomial in $w$. Its expansion is injective because one can clear a power of $1-x$ and change the polynomial variable from $x$ to $1-x$. For $r\ge1$ the coefficient of $x^k$ in $w^r$ is $\binom{k+r-1}{r-1}$. It extends continuously. A common lower bound on Laurent orders thus gives continuity of the series in the assertion.
+
+Conversely, each fixed Laurent coefficient of the extended sequence is periodic modulo $p^b$ with period $p^a$ for some $a$. This follows from compactness and uniform continuity. Write $\nabla=E-1$ for the forward difference in $k$. On sequences with that period, $\nabla^{p^a}$ is zero modulo $p$ and is a multiple of $p$ as an operator, by the binomial theorem and $E^{p^a}=1$. Hence $\nabla^{bp^a}=0$ modulo $p^b$. Newton expansion from $k=1$ now expresses the sequence for $k\ge1$ in the basis $\binom{k-1}{j}$. The generating function for that basis on positive indices is
+\[
+ \sum_{k\ge1}\binom{k-1}{j}x^k
+   =\left(\frac{x}{1-x}\right)^{j+1}=(w-1)^{j+1}.
+\]
+It has zero constant mode. Add the specified constant mode separately, and use the lower bound from $\mathcal B$. Injectivity gives compatibility of the reconstructed polynomials at successive precisions.
+\end{proof}
+
+\begin{example}[Two distinct failures]
+The series with coefficient $1$ at $k=p^a$ for $a\ge0$ and $0$ elsewhere has no Laurent poles. The sequences $p^a$ and $(p+1)p^a$ both approach zero but have different values. It therefore lies outside $\mathcal D$. On the other hand $w-1$ has actual constant mode zero and all positive modes equal to one. Its positive extension at zero equals one. Identifying the two values at zero would exclude this regular polynomial.
+\end{example}
+
+\subsection{The matrices to be constructed}
+Use $\sigma(q,x)=(q,qx)$, $\varphi(q,x)=(q^p,x^p)$ and $\gamma_h(q,x)=(q^h,x)$, where $h$ is a positive integer prime to $p$. On $w$, the first two substitutions are $w/(q+(1-q)w)$ and $w^p/(w^p-(w-1)^p)$. Both denominators are $1$ modulo $(p,u)$. The substitutions extend to $\mathcal D$ because their images of $u$ are invertible there. Put
+\[
+ P=[p]_q,\quad s_0=q^p-1=uP,\quad R_h=[h]_q/h,\quad
+ D(v)=\operatorname{diag}(v^i)_{i=0}^d.
+\]
+The notation $D(v)$ here denotes a diagonal matrix. It is distinct from the rational section of \sref{29}.
+
+\begin{theorem}[Regular cyclic system]\label{thm:cyclic}
+For every finite alternating word there are upper triangular matrices $A,G,W_h$ over $U$ with diagonals $I,D(P),D(R_h)$, respectively. They satisfy $W_1=I$ and
+\begin{equation}\label{eq:squares}
+\begin{aligned}
+ W_{hj}&=W_h\gamma_h W_j,& G\varphi W_h&=W_h\gamma_h G,\\
+ A G&=(\sigma G)\varphi A,&
+ A^{(h)}W_h&=(\sigma^h W_h)\gamma_h A,
+\end{aligned}
+\end{equation}
+where $A^{(h)}=(\sigma^{h-1}A)\cdots(\sigma A)A$. Row $i$ of $G$ is divisible by $P^i$. In the indicated frames the adjacent entries of $A$ are $u$ at $X$ and $uf$ at $Y$. The systems admit compatible initial inclusions. The construction first takes place on $\mathcal D$. The regular extension is unique with its specified punctured identification among extensions with these row factors.
+\end{theorem}
+
+The proof occupies the rest of this part. For a change of column coordinates $K$, the three matrices change to
+\[
+ (\sigma K)AK^{-1},\qquad KG(\varphi K)^{-1},\qquad
+ KW_h(\gamma_h K)^{-1}.
+\]
+Using $K=D(u)$ on the puncture changes the three diagonals to $I,I,D(1/h)$. We call these the stripped frames. After construction we reverse the change before testing regularity.
+
+\subsection{A fundamental matrix in formal modes}
+Write $A(z,x)$ for the two by two step in \S\ref{sec:recurrence}, with $z$ of weight two. All expressions in $z$ are taken through arbitrary fixed finite degree, compatibly. In this part let $K(Z)=1/\Delta(Z)=Z/(Z-1)^2$. For $s=1+\epsilon$ with $\epsilon^2=0$ put $v(s)=(1,1-s^{-1})^{\mathsf t}$, $c_0=1$, and
+\begin{equation}\label{eq:cmode}
+ c_n(q,s,z)=(\Delta(s)-z)K(q^n s)
+                   \prod_{j=1}^{n-1}(1-zK(q^j s))\quad(n>0).
+\end{equation}
+These are defined since $q^j-1$ is a unit in $L$ for $j>0$ by \S\ref{sec:modes}. Define $S_q(z,x)$ by
+\[
+ S_q(z,x)v(s)=\sum_{n\ge0}c_n(q,s,z)v(q^n s)x^n .
+\]
+The constant and linear coefficients in $\epsilon$ specify its two columns.
+
+\begin{lemma}\label{lem:fund}
+With $C=I+e_{01}$ in size two, one has $S_q(z,0)=I$, $S_q(0,x)=I$ and
+\[
+ A(z,x) S_q(z,x)=S_q(z,qx) C.
+\]
+These are identities of formal spatial series over $L[[z]]$.
+\end{lemma}
+\begin{proof}
+Use the shift $sT$ instead of $T$ in \eqref{eq:cyclic}. Multiplying its second-order equation by $1-x$ gives
+\[
+ \Delta(q^n s)c_n=(\Delta(q^{n-1}s)-z)c_{n-1}\quad(n>0).
+\]
+The initial equation holds since $\Delta(s)=0$. The product in \eqref{eq:cmode} solves this recursion, and the second component is the backward difference. Now $Cv(s)=sv(s)$. Comparing the two coefficients proves the matrix equation. Both normalizations follow from the product.
+\end{proof}
+
+The fundamental matrix need not be a chart function. For example its lower left coefficient of $zx^k$ is $-1/(q^k-1)$. The comparison of two fundamental matrices must satisfy stronger bounds than the individual matrices.
+\concord{The chart, step and conventions follow \scite{147}{1} and \scite{149}{1--5}.}

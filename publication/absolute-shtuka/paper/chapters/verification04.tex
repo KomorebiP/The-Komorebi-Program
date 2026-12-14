@@ -1,0 +1,36 @@
+\clearpage
+\subsection{The new denominator and operator calculations}
+We give the finite ranges separately so the degree and curvature computations can be repeated from the definitions.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+Calculation&Cases\\
+\midrule
+Comparison of $T B(y)$ with $B(\lambda y)\Lambda(\lambda)$&384\\
+Two successive changes of frame in the explicit flag&768\\
+Valuations at the integral slice for primes $L\le p\le d+L-1$&100\\
+Divided powers from the digits and the ghost recurrence&1542\\
+Least multipliers of the loop comparison&64\\
+Power substitutions over the rationals and at infinitesimal roots&$17+98$\\
+Possible edge lifts at five&25\\
+\bottomrule
+\end{tabularx}
+\end{center}
+For the flag take $1\le d\le8$, $0\le r\le5$ and evaluate the polynomial formulas at $y=1,-2/3$. Use $\lambda=-1,1,2,3/2$ and the next multiplier $1/3,-3$. The evaluations test identities of polynomials before truncation. They do not map a nonzero nilpotent to a rational number. For the divided powers use $0\le a\le256$ at the six primes through thirteen. For the loop comparison integrate $\binom{x}{j}$ over $[0,1]$ as a rational polynomial through $j=63$. The generating series is $\int_0^1(1+u)^x\,dx=C(1+u)$. We check multiplication by the inverse series, the least common denominators, and winding through degree fifteen for $1\le h\le17$. At primes through seventeen we retain $p-1$ terms and omit $p\mid h$.
+
+For Theorem~\ref{thm:curvature} take $p=2,3,5,7,11$. Apply $b\mapsto b(qx)A(x)$ repeatedly to $x^m e_i$ for $m=0,1,3$ and every basis row. We work modulo $x^{2p+4},u^{p+1}$. Sum the alternating logarithm over the rationals and divide by $\log q$ by triangular coefficient comparison. Independently apply the reduced connection $p$ times and subtract it once. In all $195$ tests we compare the entire resulting row with \eqref{eq:curvature}. We also check $135$ adjacent entries and $728$ coefficients in the connection rule. We use the single letters and the matrices with prescribed first band and all higher bands zero for $XY$ and $XYXYX$. The last two are tests of the operator calculation alone. We do not identify those auxiliary matrices with the regular higher entries of Theorem~\ref{thm:cyclic}.
+
+\subsection{Higher precision in the Newton table}
+For the following pairs we compute $c_{P+2}^*(v)$ by reciprocal series division through at least $v=D_{p,5}(P+2)$. We take ordinary forward differences modulo $p^5$ and read the five columns by reduction. Theorem~\ref{thm:factor} justifies stopping. The stored tables give the last nonzero index in all $65$ columns.
+\begin{center}\small
+\begin{tabular}{@{}clcl@{}}
+\toprule
+$p$&Powers $P$&$p$&Powers $P$\\
+\midrule
+$2$&$8,16,32,64,128$&$3$&$9,27,81,243$\\
+$5$&$25,125$&$7$&$49,343$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sufficient inequalities apply in fourteen higher-precision columns. In these we compare the long differences at the first twenty starting inputs. For Figure~\ref{fig:jump} the first three degrees are $3,103,123$. The additional calculations check reflection on $3648$ triples and \eqref{eq:twocorrection} at the first $48$ inputs for $2\le b\le9$. In increasing order of $b$ the dyadic offsets are $5,7,7,7,9,9,9,11$.

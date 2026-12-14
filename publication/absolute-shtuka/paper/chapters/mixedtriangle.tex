@@ -1,0 +1,32 @@
+\subsection{A triangle of mixed arrows}\label{sec:triangle}
+We now work through a mixed comparison on the unit open. Use one divisor $d$ and take all $v_{ij}=1$. Write $A=[a]$, $B=[b]$, $C=[c]$ for the three straight representatives. The three changes are
+\[
+ g_{01}=\begin{pmatrix}1&0\\ A+B-1&1\end{pmatrix},\quad
+ g_{1\infty}=\begin{pmatrix}C&1\\(1-B)C-1&1-B\end{pmatrix},\quad
+ g_{0\infty}=\begin{pmatrix}C&1\\ AC-1&A\end{pmatrix}.
+\]
+Thus $g_{01}g_{1\infty}=g_{0\infty}$. The following diagram records the witness as well as the endpoints.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\node (v0) at (0,0) {$(0,a)$};
+\node (v1) at (5,2.15) {$(1,b)$};
+\node (vi) at (10,0) {$(\infty,c)$};
+\draw[->] (v0)--node[above,sloped] {$dH_{01}=A+B-1$} (v1);
+\draw[->] (v1)--node[above,sloped] {$dH_{1\infty}=(1-B)C-1$} (vi);
+\draw[->] (v0)--node[below] {$H_{0\infty}=C H_{01}+H_{1\infty}$} (vi);
+\end{tikzpicture}
+\caption{The bottom arrow is the composite with its chosen witness. The equation $dH_{0\infty}=AC-1$ alone need not determine the bottom label.}\label{fig:mixedtriangle}
+\end{figure}
+
+By \eqref{e:3} the bottom label is the sum indicated. Multiplying it by $d$ gives $C(A+B-1)+(1-B)C-1=AC-1$. Conversely, if we change the first witness by $K$ with $dK=0$, holding the second fixed, the bottom witness changes by $CK$. The two composites have the same lower left matrix entry. Since $C$ is invertible the difference of witnesses vanishes exactly when $K=0$.
+
+\begin{example}[A mixed equation at three]\label{ex:mixedthree}
+Take $a=2,b=-1,c=1/2$ over $\Z_3$ and $d=\partial$. All three open conditions hold. We compute in the projection to the first two $3$-typical Witt coordinates. For $H=(h_0,h_1)$, multiplication by $(0,1)$ gives $(0,h_0^3+3h_1)$ by the two multiplication polynomials. The first coordinate of $A+B-1$ is zero and the next coordinate is
+\[
+ \frac{2^3+(-1)^3-1}{3}=2 .
+\]
+The witness equation is $h_0^3+3h_1=2$. There is the solution $(-1,1)$, and there is no solution with $h_0=0$ over $\Z_3$. Since $AC=1$, we may take $H_{1\infty}=-CH_{01}$, giving composite witness zero. The different choice $H_{01}+(3,-9)$ is also a solution in this projection because $(3,-9)$ is killed by $(0,1)$. Addition here is Witt addition.
+
+This is a two-coordinate calculation. Nonexistence of the first-coordinate-zero lift persists in every longer projection, since a longer lift would restrict to this one. We do not infer existence of a compatible full lift over $\Z_3$ from a two-coordinate solution. The faithfully flat construction in \sref{10} addresses existence. In \sref{24} we recover the polynomial identity before specializing its witness variable to zero.
+\end{example}

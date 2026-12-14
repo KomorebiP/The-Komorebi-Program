@@ -1,0 +1,186 @@
+\chap{The first small primes in the flag denominator}{shortprime}
+The proof of Theorem~\ref{thm:antidiagonal} used a vanishing of $[t]v-[tv_0]$ that fails at the small primes. We retain the first nonzero term of this difference. It produces a correction to the comparison matrix and permits larger jumps in the filtration.
+
+\begin{theorem}\label{thm:shortprime}
+For the comparison problem of \S\ref{sec:simultaneous}, put $n=d+L-1$. Then
+\[
+           v_p(C(d,L))=v_p(n!)\qquad\text{whenever }L<2p .
+\]
+In particular $C(d,3)=(d+2)!$ for all $d\ge1$.
+\end{theorem}
+The upper bound is unchanged. It suffices to treat $p<L<2p$. We may choose a different flag for each valuation. In the construction let $S$ be the localization of $\Z$ inverting the primes at most $n$ other than $p$. Thus the other-prime factors of $g$ in \sref{8} are integral units over $S$ and can be removed by the inverse frame. We write $V,F_p$ for the $p$-typical operations.
+
+\subsection{A normalized slice through the extra orders}
+Write the $p$-component of the divisor as $\mathfrak d=[t]+V(D)$ with $D$ a unit. For a Witt unit $w=[w_0]+V(W)$ the equation for a choice of normalized frame is
+\begin{equation}\label{eq:normalframe}
+        \mathfrak d w=[t w_0]+V(1),\qquad
+                  D F_p w+[t^p]W=1 .
+\end{equation}
+The two conditions are equivalent by $V(D)w=V(D F_p w)$ and $[t]V(W)=V([t^p]W)$. The component $w$ can be used as part of a simultaneous unit by taking $[w_0]$ at every other prime.
+
+\begin{lemma}\label{lem:normalcover}
+Equation \eqref{eq:normalframe} with $w_0$ inverted gives a faithfully flat affine choice on every base ring with $t^L=0$. The rings of strings of normalized divisor changes over $S[y]/y^L$, starting with $[y]+V(1)$, are flat over that base, in particular integer-torsion-free.
+\end{lemma}
+\begin{proof}
+After multiplication by $D^{-1}$ use the iterated delta coordinates of \scite{139}{2} for the equation prescribing $F_p w$. At $t=0$ the equations through index $j$ are $w_i^p+p w_{i+1}=c_i$ for $0\le i\le j$ in those coordinates. They form a regular sequence with flat successive quotients, also after arbitrary base change. Indeed each finite prefix admits reverse monic reduction in its variables over the last polynomial variable. To see regularity in the forward order as well, the previous quotient is free over the polynomial ring in $w_i,w_{i+1}$ and subsequent variables, and the new equation is monic in $w_i$. Localizing at $w_0$ preserves the required exact sequences. At $t\ne0$ the additional coordinate polynomials use only variables through $w_{i+1}$, since the $i$th ordinary coordinate of $W$ uses $w$ through index $i+1$.
+
+For completeness, let $R$ be the base ring and $M$ any $R$-module. Resolve a finite list of the lifted equations by its Koszul complex over the localized polynomial ring. After tensoring over $R$ with $M$, filter by $t^a M$ in the coefficients. The terms are base-flat, so on a successive layer we obtain the reduced complex with coefficients in $t^aM/t^{a+1}M$. This complex is exact in positive degrees by the preceding monic argument and flat successive quotients. Equivalently one can add the equations one at a time, using injectivity after tensoring at each step. The finite filtration then gives exactness in positive degrees on $M$. For $M=R$ this gives a base-flat resolution of the quotient. For arbitrary $M$ it gives vanishing of positive Tor, proving flatness. Directed union gives the full list. The fibers have a point over each algebraically closed residue field by \sref{10}, since $t$ vanishes there. This proves faithfulness.
+
+Starting from the normalized slice, a second normalization is exactly a divisor change to another normalized presentation. Apply the result successively, with $t$ the current trace. This proves the assertion on strings. The extra unit coordinates at other primes are free subject to unit localizations and the common first coordinate, so they preserve flatness.
+\end{proof}
+
+\subsection{The first defect in the tail}
+Use $y$ for the current trace in a normalized frame. For an arrow to another normalized frame write $v=[\lambda]+V(v_1,v_2,\ldots)$ in ordinary $p$-typical coordinates. The target trace is $y'=\lambda y$. Put $a=v_1$. Since $y^{2p}=0$, multiplication by $[y^p]$ kills all positive coordinates of the tail in \eqref{eq:normalframe}. Thus
+\begin{equation}\label{eq:taildefect}
+ F_p v=1-[y^p a],\qquad
+           \lambda^p=1-(p+y^p)a,\qquad U=\lambda(1-y^p a).
+\end{equation}
+For the last equality we use the frame with the other-prime factors removed. Only the first positive $p$-factor in \eqref{e:4} occurs, and both normalized divisors have $b_{p,1}=1$. One must take the subtraction in the first formula in the Witt ring. In fact $1-[y^p a]$ has zeroth coordinate $1-y^p a$ and every positive coordinate equal to $y^p a$. Compare ghosts with $(y^p a)^2=0$ over universal torsion-free variables. In particular $a^p\equiv y^p a\bmod p$ since $F_p v$ reduces to coordinatewise $p$th power. At two the expression $a^2/2$ need not be integral, although $y^2 a^2/2$ is integral. The failure occurs on the universal slice itself. In characteristic $p$ the equations are $\lambda^p=1-y^p a$ and $v_i^p=y^p a$ for $i\ge1$. The relation $a^p=y^p a$ is monic in $a$, and the other equations are successive monic extensions. Thus $y^p a$ survives because $p<L$. The unit condition on $\lambda$ is automatic there.
+
+\subsection{An integral series for all the gaps}
+We remedy this failure by retaining the entire tail $Y=(v_1,v_2,\ldots)$ in an auxiliary series. We shall need the integrality of
+\[
+             E(Y,Z)=\exp\left(\sum_{i\ge0}
+                           \frac{w_i(Y)}{p^i}Z^{p^i}\right)
+               \in 1+Z\Z_{(p)}[v_1,v_2,\ldots][[Z]] .
+\]
+Here is a proof. For $E_0(Z)=\exp(\sum_{i\ge0}Z^{p^i}/p^i)$ we have
+\[
+                E_0(Z)=\prod_{\substack{m\ge1\\p\nmid m}}
+                                (1-Z^m)^{-\mu(m)/m}.
+\]
+Indeed the coefficient of $Z^k$ in the logarithm on the right is $k^{-1}\sum_{m\mid k,\ p\nmid m}\mu(m)$, which is $1/k$ on $p$-powers and zero otherwise by inclusion and exclusion. Each exponent is $p$-integral. Its binomial coefficients are $p$-integral by approximating the exponent by nonnegative integers in $\Z_p$ at each fixed degree. Substituting the ghost formula gives $E(Y,Z)=\prod_{i\ge0}E_0(v_{i+1}Z^{p^i})$. This proves the assertion. In any application over $S$ below we need only degrees at most $\lfloor n/p\rfloor$, so all other denominator primes in the exponential expansions have been inverted.
+
+Define a rational comparison series
+\begin{equation}\label{eq:tailseries}
+       B(y,Z)=\exp\left(\sum_{i\ge0}\frac{Z^{p^i}}{p^{i+1}}
+                                      -\frac{y^p Z}{2p^2}\right).
+\end{equation}
+
+\begin{lemma}\label{lem:tailseries}
+Through degree $\lfloor n/p\rfloor$ the coefficients of
+\[
+                  T(y,v,Z)=\frac{B(\lambda y,U^p Z)}{B(y,Z)}
+\]
+are integral functions of the normalized arrow over $S$. Moreover, for every $k\ge1$ one has
+\[
+                     v_p([Z^k]B(0,Z))=-k-v_p(k!).
+\]
+\end{lemma}
+\begin{proof}
+Put $z=y^p$, so $z^2=0$. Since $v=[\lambda]+V(Y)$, the ghost formulas give $w_0(Y)=a$ and
+\[
+               w_i(Y)=\frac{1-\lambda^{p^{i+1}}}{p}
+                         \qquad(i\ge1).
+\]
+Here the positive ghosts of $1-[za]$ equal one. In the logarithm of $T$, the term of degree $p^i$ for $i\ge1$ is
+\[
+   \frac{U^{p^{i+1}}-1}{p^{i+1}}
+     =-\frac{w_i(Y)}{p^i}-z a\lambda^{p^{i+1}} .
+\]
+In degree one the correction in \eqref{eq:tailseries} gives
+\begin{align*}
+        \frac{U^p-1}{p}-z\frac{\lambda^{2p}-1}{2p^2}
+        &=-a-z\left(\lambda^p a+\frac{a^2}{2}\right).
+\end{align*}
+Indeed $\lambda^p=1-(p+z)a$ and the term in $za/p$ cancels. At two $za^2$ belongs to $(2)$ by the congruence above. At other primes two is inverted in $S$. Therefore $\log T+\log E(Y,Z)$ has integral coefficients and is square-zero as a series, by rational calculation and torsion-freeness. Its exponential equals one plus that series. Multiplication by $E(Y,Z)^{-1}$ proves the desired integrality.
+
+For the valuation expand $B(0,Z)$ as a product of exponentials. A choice $\sum k_i p^i=k$ has denominator valuation $\sum_i((i+1)k_i+v_p(k_i!))$. The all-linear term has valuation cost $k+v_p(k!)$. Every other choice has strictly smaller cost. In fact $p^i\ge i+1$ and the integer counting partitions into $k_i$ unordered blocks of size $p^i$ gives
+\[
+              v_p(k!)\ge\sum_i v_p(k_i!)
+                                   +\sum_i k_i v_p((p^i)!).
+\]
+The last sum is positive if some $i>0$ occurs. Thus the unique largest denominator cannot cancel.
+\end{proof}
+
+\subsection{Placing the jumps}
+\begin{proof}[Proof of Theorem~\ref{thm:shortprime}]
+Set $m=\lfloor n/p\rfloor\ge1$. We choose $m$ gaps in the weights, of sizes $p-r_i$ for $1\le i\le m$. Use $r_1=p-1$ and, when $m\ge2$, $r_2=L-p$. All later $r_i$ are zero. Each gap is positive and every nonzero $r_i$ is at least $L-p$. Write
+\[
+      w_0=0,\qquad w_i=\sum_{a=1}^i(p-r_a),\qquad
+                      r_{ij}=\sum_{a=i+1}^j r_a .
+\]
+Here $w_i$ denotes a weight, distinct from a ghost. If $m=1$, $w_m=1\le d$. Otherwise $w_m=mp-(L-1)\le d$. The total exponent $r_{0m}$ is at most $L-1$.
+
+Take the split transport $\Lambda=\operatorname{diag}(U^{w_i})$ and the upper unipotent rational matrix
+\[
+                  B_{ij}(y)=y^{r_{ij}}[Z^{j-i}] B(y,Z)
+                              \qquad(i\le j).
+\]
+Its inverse has the same expression with reciprocal series, since the exponents add. We claim that the transport $B(\lambda y)\Lambda B(y)^{-1}$ has entries
+\begin{equation}\label{eq:tailtransport}
+                 U^{w_i}y^{r_{ij}}[Z^{j-i}] T(y,v,Z).
+\end{equation}
+In the product term indexed by $k$ between $i$ and $j$ the diagonal multiplier is
+\[
+          \lambda^{r_{ik}} U^{w_k}
+             =U^{w_i} U^{p(k-i)}(\lambda/U)^{r_{ik}}.
+\]
+If $r_{ik}=0$ the final factor is one. Otherwise it differs from one by a multiple of $y^p$, killed by $y^{r_{ij}}$ since $r_{ij}\ge L-p$. This proves the formula by convolution. Lemma~\ref{lem:tailseries} now proves integrality. The cocycle holds rationally by construction and hence integrally by Lemma~\ref{lem:normalcover} on strings.
+
+Pull back to the cover \eqref{eq:normalframe}, changing each arrow by the two choices of normalized frames. The transported arrow is the composite of the inverse source choice, the given arrow and the target choice. Intermediate choices cancel. On two choices over the same object these are the descent maps of an integral flag as in \S\ref{sec:extremal}. The graded maps use the displayed powers of the weight line. Spatial witness loops with fixed divisor frame act trivially. Thus the comparison has compatible zero adjacent residues. If desired, add split grades in the unused weights.
+
+Glue to the split flag over $\Z[1/p]$. The two opens cover $\operatorname{Spec}\Z$ and on their intersection the finite comparison matrices have all denominators invertible. They descend on that intersection by the defining transport identity. On the slice $[y]+\partial$ at the spatial point $2$ choose the identity normalization. Since $r_{0m}\ge L-p$, the top coefficient in the comparison is exactly
+\[
+                     y^{r_{0m}}[Z^m]B(0,Z).
+\]
+This monomial survives and its coefficient has denominator valuation $m+v_p(m!)=v_p(n!)$ by the lemma. Rational uniqueness in \sref{13} makes this cost necessary for the prescribed diagonal. The upper bound of Theorem~\ref{thm:antidiagonal} finishes the proof.
+\end{proof}
+
+\begin{example}[The missing factor at two]
+Take $p=2$, $L=3$, $d=2$. Then $m=2$ and the weights are $0,1,2$. Both jump corrections equal one. In the comparison $[Z^2]B(0,Z)=1/8+1/4=3/8$. Thus
+\[
+             B(y)=\begin{pmatrix}
+               1&y/2&3y^2/8\\
+               0&1&y/2\\0&0&1
+             \end{pmatrix}.
+\]
+For the upper right entry of the transport the factor $y^2$ allows reduction of the remaining calculation to $y=0$. There $\lambda^2=1-2a$ and the coefficient in \eqref{eq:tailtransport} is $a^2/2+(\lambda^4-1)/4=3a^2/2-a$. Its product by $y^2$ is integral by \eqref{eq:taildefect}. The comparison requires eight at two and Theorem~\ref{thm:antidiagonal} requires three at three. Consequently $C(2,3)=24$.
+\end{example}
+
+The range $L<2p$ was used twice. It makes $y^p$ square-zero and allows the exponents to absorb the difference of $\lambda$ and $U$ across the two special gaps. When $L=2p$ even $r_1=p-1$ no longer absorbs that difference. The proof gives no sharpness assertion in that range.
+
+\subsection{An actual drop at the next order}
+The failure of our construction at the next order might reflect a limitation of the proof. For a single weight gap we can decide the question.
+
+\begin{theorem}\label{thm:dropfour}
+The optimal denominator at the fourth order in weights zero and one is
+\[
+                             C(1,4)=12 .
+\]
+In particular the factorial upper bound is strictly larger than the least universal multiplier.
+\end{theorem}
+
+\begin{proof}
+Corollary~\ref{cor:toplayer} gives the factor four, and Theorem~\ref{thm:shortprime} gives the factor three. Theorem~\ref{thm:antidiagonal} gives the upper bound $24$, so we only have to show that four clears the comparison at two.
+
+Work over $\Z_{(2)}$. Use the slice $\mathfrak d=[y]+\partial$ in all components with $y^4=0$. By Lemma~\ref{lem:normalcover} this slice covers the divisor problem. Indeed the 2-component is normalized by that lemma. For each other prime prescribe the same first multiplier and use the ratio of the desired to the given positive ghosts, which are units. These components exist by triangular inversion. The choices do not move the marked equation and use ratio one and witness zero. The other-prime factor of $g$ is a unit and may be removed by an integral frame change. On a normalized arrow the remaining weight transition is $U=\lambda(1-y^2 a)$ by the same proof as \eqref{eq:taildefect}, valid also at $L=4$ because $y^4=0$.
+
+Split the two flags on this slice on any one affine spatial chart. With the prescribed integral diagonal the only off-diagonal block of a rational comparison has the form
+\[
+                    B(y,x)=b_0(x)+b_1(x)y+b_2(x)y^2+b_3(x)y^3 .
+\]
+Here $x$ denotes the chart coordinate. The same argument works entrywise for arbitrary multiplicities. On the normalized divisor changes fixing $x$ the intertwining equation implies
+\begin{equation}\label{eq:fourerror}
+                     U B(\lambda y,x)-B(y,x)\quad\text{is integral}.
+\end{equation}
+Indeed the other terms are products of integral transports and the integral diagonal. We can test this condition on the entire normalized divisor arrow, using the off-prime lifts just described.
+
+The normalized arrow algebra is flat over $\Z_{(2)}[y]/y^4$ by Lemma~\ref{lem:normalcover}, so its successive $y$-layers identify with the reduction at zero. At $y=0$ modulo two its 2-component has presentation
+\[
+ \mathbb F_2[\lambda,v_1,v_2,\ldots]/
+             (\lambda^2-1,v_1^2,v_2^2,\ldots).
+\]
+In particular $\lambda-1$, $\lambda^3-1$, $a=v_1$ and $a^2-a$ are all nonzero. A nonzero fixed element of this algebra detects each nonzero spatial coefficient over $\mathbb F_2$ by the tensor product over that field. Consequently an integral product with a factor having nonzero reduction as above forces the other, purely spatial, factor to be integral at two. To see this, take its least clearing power of two and reduce the cleared equality if that power was positive.
+
+Apply this observation first to $\lambda-1$ in layer zero of \eqref{eq:fourerror}. It gives integral $b_0$, which may be subtracted. The layer of order one gives $2b_1$ integral since $\lambda^2-1=-2a$ at $y=0$. Crucially, the entire contribution of $b_1 y$ is now integral. In fact
+\[
+       y(\lambda U-1)=-2ya-y^3(1+\lambda^2)a
+                      =-2ya-2y^3(1-a)a .
+\]
+Thus no fractional correction from this layer remains in order three. Subtract this contribution. The second layer gives integral $b_2$ by $\lambda^3-1$. Subtract it as well. The last layer has factor $\lambda^4-1=4(a^2-a)$ at $y=0$. Hence $4b_3$ is integral.
+
+This proves integrality after multiplication by four on the slice. It descends by faithful flatness since the changes to these frames are integral isomorphisms. Explicitly the class of the cleared map modulo the integral Hom module becomes zero on a faithfully flat cover and hence was zero. Applying this on the three spatial charts and using torsion-freeness on arrows proves the upper bound at two. Combining the valuations gives twelve.
+\end{proof}
+
+The calculation shows exactly why multiplying the two correction costs $2$ and $4$ overestimates the answer. The first fractional coefficient has an integral coboundary through the last layer in its own right. Its denominator cannot be charged a second time there. With more than one weight gap, products through intermediate blocks have to be considered before this conclusion could be extended.

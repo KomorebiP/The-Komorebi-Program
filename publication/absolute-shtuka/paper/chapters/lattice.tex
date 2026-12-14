@@ -1,0 +1,108 @@
+\chap{The regular lattice}{lattice}
+The preceding calculation is enough to start an induction. We give the argument for general triangular systems, since neither the two-state recurrence nor the letters enter after the first band.
+
+\begin{theorem}[Extension from the puncture]\label{thm:regular}
+Use the rings of \cross{puncture}. Take finite free upper block triangular systems over $\mathcal D$ in strictly increasing nonnegative weights with prescribed graded actions and all the identities \eqref{eq:squares}. Multiplicities are allowed, with the indicated scalars on each block. Use all positive unit labels. Suppose each entry in weight difference one has a regular representative with its Frobenius row factor by a change inducing identity on the grades. Such changes can be made simultaneously by lifting their block entries.
+
+Then a change inducing identity on the grades carries the system to one over $U$ with Frobenius row factors. Every intertwining map between regular models on the puncture extends uniquely. In particular the extension is unique with its punctured identification. On the scalar base the conclusion holds with the point and its equations omitted.
+\end{theorem}
+
+\subsection{Laurent principal parts as continuous functions}
+For $y\in L$ let
+\[
+       \mathsf R y(n)=[u^{-1}]y(u)(1+u)^{n-1},\qquad n\in\mathbb Z_p .
+\]
+Modulo any $p^b$ this reads finitely many terms. It identifies $L/B$ with $C(\mathbb Z_p,\mathbb Z_p)$ since $u^{-a-1}$ gives $\binom{n-1}a$. Indeed modulo $p^b$ each continuous function has a period $p^r$ and Newton expansion of degree less than $bp^r$ by the forward difference argument of Lemma~\ref{lem:continuity}. Evaluate at successive $n=1,2,\ldots$ for uniqueness. Lift compatibly. Thus infinite negative tails with coefficients tending to zero $p$-adically are allowed.
+
+Apply this transform separately at each spatial mode $k$. A family of principal parts comes from $\mathcal D$ exactly when its functions $F_k(n)$ have an independent continuous constant mode $F_0(n)$ and a jointly continuous extension $F^+(k,n)$ for positive modes to $\mathbb Z_p^2$. Indeed the finitely many negative coefficients per precision give this necessity by Lemma~\ref{lem:continuity}. Conversely joint continuity gives a uniform period in both arguments at each precision, hence a uniform Newton bound and periodic coefficient sequences in the first argument. Use Lemma~\ref{lem:continuity} on the negative terms alone. This produces a lift. In particular one must distinguish $F_0$ from $F^+(0,\cdot)$.
+
+Denote the transform of $y$ by $F$ and use $h$ a positive unit integer.
+\begin{equation}\label{eq:ds18}
+ \begin{array}{c|l}
+   \text{input}&\text{output at }(k,n)\\ \hline
+   \sigma y & F_k(n+k)\\
+   \gamma_h y & h^{-1} F_k(n/h)\\
+   \varphi y & \mathbf1_{p\mid k,\ p\mid n}F_{k/p}(n/p).
+ \end{array}
+\end{equation}
+Use $0/p=0$ for the actual constant mode. The first rule is immediate, the second is the ordinary formal residue substitution with invertible derivative (check on finite principal parts and pass to limits). For the third, on $u^{-a-1}$ and positive integer $n$ compute the coefficient of $q^{-1}$ at infinity of
+$q^{n-1}(q^p-1)^{-a-1}$. It is zero unless $p\mid n$, and otherwise is $\binom{n/p-1}a$. This is the desired coefficient because modulo each $p^b$ the Laurent inverse is a finite expansion about $u^p$ and the coefficient of power $-1$ at infinity is unchanged by $q=1+u$. The expansion is finite in negative $u$ powers at that precision since $(q^p-1)-u^p$ is divisible by $p$. The rule extends by continuity. The derivative of this substitution is a nonunit at the origin, so the preceding unit substitution argument would be inapplicable.
+
+In the scalar case ignore $k$. In either case
+\begin{equation}\label{eq:ds19}
+ \begin{split}
+  u^{-d}U &\longleftrightarrow \text{polynomials of degree below }d,\\
+  (q^p-1)^{-d}U &\longleftrightarrow
+           \text{polynomials of degree below }d\text{ on each class modulo }p
+ \end{split}
+\end{equation}
+under the transform, with integral values and the same continuity of the families. In the second line use $q^a\varphi(u^{-j})$ on the scalar variable only, $0\le a<p,\ 1\le j\le d$. Their functions on $n\equiv-a$ are the Newton basis in $(n+a)/p-1$ there and zero elsewhere. The coefficients are integral by finite differences and continuous in the other variable. Conversely division by the monic distinguished $(q^p-1)^d$ reduces an arbitrary numerator to a polynomial of degree below $pd$, by successive division modulo powers of $p$ and completion (equivalently use $u^{pd}$ modulo $p$). The displayed $pd$ numerators $q^a(q^p-1)^{d-j}$ span these polynomials by triangular leading terms. This also proves the criterion with spatial coefficients. The transform detects membership because its kernel is regular. For $d=0$ the image is zero.
+
+\subsection{The degree lost in the winding square}
+
+Induct on the upper triangular bands. Fix an entry with row weight $r$, column weight $r+d$, $d>1$. Shorter entries are regular with the required row factors. Write $a$ for its step, $P^r g$ for its Frobenius, $b_h$ for its winding, and set
+\[
+    s=s_0=q^p-1=Pu,\quad R=R_h=[h]_q/h,\quad
+    \widetilde g=g/s^d,\quad \widetilde a=a/u^d,\quad
+    v_h=b_h/(R^{r+d} u^d).
+\]
+The two relevant equations on $\mathcal D$ are
+\begin{equation}\label{eq:ds20}
+ \begin{split}
+  (\sigma-1)\widetilde g+(\varphi-1)\widetilde a
+                                      &\in s^{-d}U,\\
+  (1-h^d\gamma_h)\widetilde g+(\varphi-1)v_h
+                                      &\in s^{1-d}U .
+ \end{split}
+\end{equation}
+The stronger power in the second line is important. For the first line expand $AG=(\sigma G)\varphi A$, cancel $P^r$ and divide by $s^d$. Every shorter product is regular before this last division. For the second line expand $G\varphi W_h=W_h\gamma_h G$, divide by $P^r(\varphi R)^{r+d}s^d$ and use $P\varphi R=R\gamma_h P$. This gives the displayed four terms. On shorter intervals every off-diagonal winding vanishes at $u=0$ as follows. At $u=0$ one has $R_h=1$, $P=p$ and $\gamma_h$ is the identity. Induct on the shorter intervals in $G\varphi W_h=W_h\gamma_hG$. The two outer Frobenius entries cancel each other. After cancelling the row power of $p$, the specialized winding entry $b$ in gap $j>0$ satisfies $b(x^p)=p^j b(x)$. Its constant coefficient vanishes since $1-p^j$ is a unit. The coefficients at positive indices prime to $p$ vanish by torsion freeness, and induction on divisibility by $p$ eliminates every other index. Expansion at zero is injective by Lemma~\ref{lem:continuity}. On the scalar base only the constant is needed.
+
+In a left-hand shorter product its pullback thus contributes $s$. In a right-hand shorter product the winding contributes $u$ and the intermediate Frobenius row contributes at least one extra $\gamma_h P$, associate to $P$. Thus the error has a factor $s$ before the last division. The same argument applies to blocks. Omitting this gain would allow a logarithmic error at the resonant degree.
+
+Let $F=\mathsf R\widetilde g$. Write $f_k(n)=F_k(n)-F_k(0)$. Subtracting these constants changes the first transformed equation by zero and the second only by a constant on each mode. This is permitted since $d>1$. Define
+\begin{equation}\label{eq:ds21}
+                    S_k(n)=\sum_{j\ge0} f_{p^j k}(p^j n).
+\end{equation}
+The sum converges uniformly modulo every power in the strong sense that all sufficiently late terms vanish at that precision. This follows from joint continuity and $f_k(0)=0$, separately for the constant mode. The result has the same continuity. In the scalar case use $k=0$.
+
+\subsection{Two equations on primitive pairs}
+
+Call a pair primitive here if $k$ or $n$ is a $p$-adic unit. For fixed $k$ we need only the corresponding residue classes of $n$. On those classes \eqref{eq:ds18}--\eqref{eq:ds20} imply
+\begin{equation}\label{eq:ds22}
+ \begin{split}
+     S_k(n)-h^{d-1} S_k(n/h)&=\text{a polynomial of degree }\le d-2,\\
+     S_k(n+k)-S_k(n)&=\text{a polynomial of degree }\le d-1 .
+ \end{split}
+\end{equation}
+Each polynomial is allowed to depend on the residue class, on $k$, and in the first line on $h$. Only the second line uses the point. To prove this, sum the transformed equations along $(p^j k,p^j n)$ for $0\le j\le L$. For a transformed function $V$ the terms for $(\varphi-1)V$ telescope to $-V_{p^L k}(p^L n)$ since the initial pair has no predecessor. As $L$ grows this tends to a constant in $n$ by continuity, using the appropriate branch at zero. The other left terms give \eqref{eq:ds22}, including the weight $h^{d-1}$ by \eqref{eq:ds18}. By \eqref{eq:ds19} all partial sums of the errors are polynomials of the stated degree on each such class, since scaling by $p^j$ stays in a single class for $j>0$. Bounded-degree polynomials form a closed space for uniform convergence on a class by interpolation at distinct points over $\mathbb Q_p$. This proves \eqref{eq:ds22} without interchanging divergent sums of constant terms.
+
+Take $m=d-1>0$. On each unit residue class choose $H>1$ congruent to 1 modulo $p$. Subtract a polynomial of degree $<m$ from $S_k$ to solve the first equation of \eqref{eq:ds22} for $H$ with zero right hand side. This uses the multipliers $1-H^{m-i}\ne0$ on $n^i$ for $i<m$. The remainder divided by $n^m$ is continuous and invariant under $H$. For odd $p$ take $H=1+p$, whose powers are dense in $1+p\mathbb Z_p$ since $v_p((1+p)^{p^j}-1)=j+1$. Indeed raising $1+a$ to $p$ raises $v_p(a)$ by one when $v_p(a)\ge1$ for odd $p$, by isolating $pa$ in the expansion. Thus the powers generate every finite quotient. The remainder is a multiple of $n^m$ on each unit class. At $2$ take $H=5$. Successive squaring raises valuation by one starting at $v_2(5-1)=2$, giving density in $1+4\Z_2$. There may initially be two different multiples on the classes modulo 4. The equation for 3, which exchanges them, has degree below $m$ on the whole odd class. Comparison of the two leading coefficients on either infinite subclass forces equality. This proves a polynomial of degree $\le m$ on every unit class, with integral values because $S_k$ has them.
+
+When $p\nmid k$, the remaining class $p\mathbb Z_p$ is covered by the second line of \eqref{eq:ds22}, since $n+k$ is then a unit. For $p\mid k$ there is no remaining primitive class. This proves precisely the piecewise polynomial result on the primitive pairs. The actual constant mode needs only the unit argument.
+
+\subsection{Lifting the correction}
+
+Use the principal part description above to choose $C\in\mathcal D$ with transform
+\[
+              C^\flat_k(n)=\sum_{j\ge1} f_{p^j k}(p^j n).
+\]
+Take the frame change $c=u^d C$ in the current entry. Its effect on the normalized Frobenius is
+$\widetilde g\mapsto\widetilde g-(\varphi-1)C$. Indeed $G$ changes to $(I+cE)G(I-(\varphi c)E)$, where $E$ is the indicated off-diagonal matrix unit. After removal of $P^r$, the change in $g$ is $P^d c-\varphi c=s^d(C-\varphi C)$. For blocks the same calculation is entrywise. At pairs divisible in both coordinates the transform of $(\varphi-1)C$ is $f_k(n)$. At primitive pairs it is $-C^\flat_k(n)$. Hence the new transform is $F_k(0)$ on the first set, and $F_k(0)+S_k(n)$ on the second. It is polynomial of degree below $d$ on each residue class by the primitive pair argument. The family is continuous by construction. By \eqref{eq:ds19} the new $g$ lies in $U$.
+
+Now the step equation gives $\varphi a-P^d a\in U$. If $a\bmod p$ had lowest order $-l<0$, its Frobenius would have order $-pl$, strictly below $(p-1)d-l$. The coefficient survives because Frobenius on the spatial polynomial ring modulo $p$ is injective. Subtract a regular lift of its reduction and divide by $p$. This preserves the hypothesis on the difference, since $U\cap p\mathcal D=pU$ by reduction of Laurent coefficients. Iterate and sum the regular lifts by $p$-adic completeness of $U$. The same argument works for $\varphi a-\eta P^d a$ for any unit $\eta\in U$ and any $d\ge0$. This proves $a\in U$. The same argument on the winding square applies to $\varphi b_h$ minus a unit times $P^d b_h$. Indeed the coefficient before cancelling the left unit is $(\gamma_h P)^{r+d}/P^r$, and $\varphi R$ is a unit. Thus every winding is regular as well. The correction does not alter shorter entries. This completes the induction, including on the coefficient base by dropping the step. In particular the one frame change per entry works for every label. No estimate uniform in the rank is required for compatible finite truncations.
+
+\subsection{Extension of all maps}
+Let $K$ be a rectangular map of systems on the puncture, with regular source and target satisfying the row condition. It obeys $K G=G'\varphi K$ and $K W_H=W'_H\gamma_H K$ for $H=1+p$. Read entries in decreasing target weight $a$ and, within a row, increasing source weight $b$. For $a>b$ the other entries in these equations have already vanished. Thus
+\[
+ \varphi K_{ab}=P^{b-a}K_{ab},\qquad
+ \gamma_H K_{ab}=R_H^{b-a}K_{ab}.
+\]
+The quotient $K_{ab}/u^{b-a}$ is fixed by $\varphi$. Its reduction satisfies $y^p=y$ in a domain, hence is in $\mathbb F_p$ since the polynomial splits there. Subtract a constant lift, divide by $p$ and iterate to obtain a scalar in $\Z_p$. The winding identity forces this scalar to be zero since $H^{b-a}\ne1$.
+
+For $a\le b$ cancel $P^a$ in the Frobenius equation. Every other term on the right uses a regular entry already treated and the prescribed target row factor. On the left any intermediate source row $c<b$ with nonzero contribution has $c\ge a$, and hence its row factor is divisible by $P^a$. Thus $\varphi K_{ab}-P^{b-a}K_{ab}\in U$. The preceding order argument proves regularity. The identities descend by injection. Applying this result also to inverse maps proves uniqueness and finishes the proof of Theorem~\ref{thm:regular}.
+
+\begin{remark} At $d=1$ subtracting constants in the second equation and retaining a degree strictly below $d-1$ would be invalid. That gap was an input. The moving proof uses both squares in \eqref{eq:ds20}. It gives no implication from a completed coefficient ring without the prescribed powers or from an arbitrary analytic local system.
+\end{remark}
+\concord{The descent argument is from \scite{149}{13--17}. We have included the augmentation and extension of maps from \scite{147}{2, 8--9}.}
+
+\input{chapters/orbitexample}

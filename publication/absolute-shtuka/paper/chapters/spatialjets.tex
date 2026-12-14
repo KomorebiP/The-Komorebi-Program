@@ -1,0 +1,56 @@
+\subsection{From the endpoint to the entire cyclic comparison}
+There is a further consequence of using all Taylor coefficients of the primitive. We can now recover the original comparison in the spatial variable from the same rational expressions. We work first with the explicit restored two-state step before the change to a regular lattice.
+
+Write $y=1/x$, $u=q-1$ and
+\[
+  A_q(y)=(I+uN)(I+uM/(1-y)).
+\]
+For a prime take $(l,m)=(p,1)$, and for a winding take $(l,m)=(1,h)$. Put $k=lm$ and use
+\[
+ L(y)=A_q(q^{1-m}y)\cdots A_q(q^{-1}y) A_q(y),\qquad
+ R(y)=A_{q^k}(y^l)
+\]
+with exactly $m$ factors on the left. These symbols $L(y),R(y)$ denote matrices here. In the finite case the coefficients are in the scalar puncture of \cross{puncture} with bounded scalar denominators. In the real case we set $q=Q\ne1$.
+
+\begin{theorem}[Determination on the cyclic chart]\label{thm:spatialjets}
+Fix the two-state step and the prime or unit label. Given $B_0$ with $L_0B_0=B_0R_0$, where the subscripts denote constant terms, there is a unique formal matrix $B(y)$ with that constant term satisfying
+\begin{equation}\label{eq:spatialB}
+                    L(y)B(y)=B(q^{-m}y)R(y).
+\end{equation}
+Each coefficient is obtained from $B_0$ by a rational linear operation over $\Q(q)$, defined in both coefficient rings.
+
+Apply these operations to the endpoint matrices given by the rational jets of Theorem~\ref{thm:jetformula} and the two-state row rule, with restored graded frames. At every fixed spatial degree the same rational expressions converge at the finite place to the expansion of the original punctured comparison and at the real place to the comparison in the frame $F_\infty\mathcal Z_Q$. At the finite place these coefficients determine the comparison on the entire completed punctured chart. Its regular extension with the prescribed punctured identification is unique.
+\end{theorem}
+\begin{proof}
+In degree $j>0$ the equation is
+\begin{align*}
+  (1-q^{-mj})B_j+\mathcal N_j B_j
+     &=\sum_{i=1}^j\big(q^{-m(j-i)} B_{j-i}R_i-L_i B_{j-i}\big),\\
+  \mathcal N_j X&=(L_0-I)X-q^{-mj}X(R_0-I).
+\end{align*}
+Left and right multiplication commute and each of the two raising matrices has power $d+1$ zero. Hence $\mathcal N_j^{2d+1}=0$ by the binomial theorem. The inverse operator is the finite sum
+\[
+          \sum_{a=0}^{2d}
+                 \frac{(-\mathcal N_j)^a}{(1-q^{-mj})^{a+1}}.
+\]
+The denominator is a Laurent unit at each finite precision and is nonzero on the two open real intervals. This proves the first assertion and continuity at each fixed spatial degree. The recursion is defined on arbitrary input matrices even before checking the constant equation.
+
+For the finite limit, Proposition~\ref{prop:actualendpoint} and \eqref{eq:unitrowv} identify the endpoint, and \cross{compatibility} supplies a solution of \eqref{eq:spatialB} on the punctured chart. For the real limit Theorem~\ref{thm:reallysame} gives the endpoint. On the spatial germ the solution in the original coordinates is
+\[
+    S^\infty_Q(y)\, B_0\,S^\infty_{Q^k}(y^l)^{-1} .
+\]
+Indeed $(Q^{-m}y)^l=Q^{-k}y^l$, so the two equations of Lemma~\ref{lem:inftyframe} reduce the square to the constant one. That lemma also gives analytic convergence on $|y|<1$. Formal uniqueness identifies both limits coefficient by coefficient. Composition recovers the comparisons of \eqref{eq:combinedpower} wherever they are defined.
+
+To check finite-place detection, $w=y/(y-1)$ is an invertible formal substitution at zero, its own inverse. Modulo $p^b$ a punctured chart element has a lower bound on powers of $u$ and polynomial coefficients in $w$ at each such power. An expansion zero in $y$ therefore has every polynomial coefficient zero. Passing through all $b$ and clearing any scalar denominator proves injectivity. This argument gives a direct reconstruction as well. Substitute back to $w$ and read each Laurent coefficient as a polynomial, using existence from Part~5 to guarantee the bounds. Theorem~\ref{thm:regular} gives the last assertion, with the first band of Lemma~\ref{lem:firstband}.
+\end{proof}
+
+\begin{example}[First positive spatial coefficient]
+Take the single letter $Y$ and a prime return. The upper entry of $A_q$ is $u/(1-y)$. The diagonal of $B$ is $(1,P)$. Comparing upper entries yields
+\[
+     (1-q^{-j})B_{j;01}=uP\,(\mathbf1_{p\mid j}-1)
+                          \qquad(j>0).
+\]
+In particular $B_{1;01}=-qP$ and $B_{p;01}=0$. The positive modes alone leave the constant undetermined. The endpoint calculation gives it in the original punctured frame. In higher rank the constant enters the recurrence through products with the positive modes.
+\end{example}
+
+The theorem concerns limits in each fixed degree. It uses existence from the cyclic construction to recover the growth conditions on the puncture. We have not exchanged the spatial series with the limiting procedure on all marked tests.

@@ -1,0 +1,23 @@
+\subsection{Verification}
+The companion script \texttt{checks.py} performs the following exact finite tests. We count each tuple once per row, even when we check several identities on it.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Calculation & Grouped tests\\
+\midrule
+Exterior and symmetric weight lists, $1\le n\le8$ &132\\
+Terminating recurrence and centered top coefficients &45\\
+Prime products and supplemented unit products &231\\
+Ordinary moments and even reflection &90\\
+Factorial quotient logarithms and cubic orders &60\\
+Witt addition and the dual basis &117\\
+\midrule
+Total &675\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the jet calculation, we enumerate subsets and multisets of indices separately, form their character product and compare it with the nodal product. For the top coefficient we also compare the complete Laurent weight lists with those of the global sections. The tests of the terminating recurrence use $1\le n\le15$ at three rational values of $q$. The numerical parameters avoid the poles of the rational calculation.
+
+For the factorial experiment we take $n=p^a$ and $(p+1)p^a$ at $p=2,3,5,7$, with $1\le a\le7,5,3,3$ respectively. We compare the first forty terms of the logarithm of the exact quotient with the odd expansion through weight 27, taking Bernoulli terms through index 31. The differences in these finite sums have valuation at least fourteen. The infinite identity follows from Theorem~\ref{s153:th:factorial}. For the Witt calculation we use $(p,s)=(2,4),(3,3),(5,2),(7,2)$. We form the addition polynomials by the ghost recursion over the rationals in two lists of variables with their $p$th powers set to zero. We check integrality before reduction and compare every coefficient of the resulting coproduct on the digit basis.
+
+The file \texttt{Binomial.lean} contains sixteen formal lemmas. They include the spectral factorization and its two roots, the passage from the scalar equation to two rows, the even reflection implication and propagation of a tangent intertwiner to powers, polynomials and products. The analytic, geometric and Witt duality arguments in this supplement are written proofs. These checks have been performed by the same research process that produced the proofs.

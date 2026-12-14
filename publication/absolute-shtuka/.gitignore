@@ -1,0 +1,5 @@
+paper/build/
+illustrations/build/
+__pycache__/
+*.olean
+*.ilean

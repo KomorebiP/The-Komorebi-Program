@@ -1,0 +1,70 @@
+\clearpage
+\begingroup
+\setcounter{section}{0}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\theHsection}{s154.\arabic{section}}
+\renewcommand{\theHtheorem}{s154.\thesection.\arabic{theorem}}
+\renewcommand{\theHequation}{s154.\thesection.\arabic{equation}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\W}{\mathsf W}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\pp}{\widehat{\otimes}}
+\addtocontents{toc}{\protect\vspace{-2pt}}
+\part[Mixed transport and the normal line]{Mixed Transport and the Normal Line for~the~Absolute~Shtuka~Candidate}\label{volume:s154}
+\markboth{KOMOREBI P.}{\MakeUppercase{Supplement 154. Mixed transport and the normal line}}
+\noindent {\small\textsc{Abstract.} We reconstruct the multiplicative parameter from the doubling operation on a scalar trace line. An invariant quadratic differential determines the integral orientation cover, including its fiber at two. We prove integral rigidity for commuting Frobenius lifts on a formal curve and for unit factors in their modifications. On the marked arithmetic charts we construct mixed transport by one coefficient projection, prove the string identities and compute the change of the full return at a primitive root. The calculation gives the missing regularity test for the alternating flags. Two ghost congruences characterize boundary witnesses over unramified rings. We also identify the integral alternating path kernel and prove its stability under ordered inertia operations. We realize the cyclic matrices on the prefix modules by substitution and multiplication in the alternating algebra. We exhibit a determinant obstruction to a based loop realization and an integral correction that changes the prefix action. The reciprocal of the real metric coefficient is the unique rational change implementing this correction. Its denominators exclude even spatially varying filtered integral changes on the fixed lattice. We specify the hypotheses under which these comparisons are intrinsic and the remaining problem for an independent source.\par}
+\section{Introduction}
+The trace of the action on the three global vector fields of an ordered projective line forgets the distinction between a dilation and its inverse. Write $z$ for the trace minus three. Squaring the dilation induces
+\[
+                   D(z)=z^2+4z.
+\]
+Our first question is how far one can proceed if the only data retained are this integral map and its fixed section $z=0$. Our second concerns the change of mark. Given a comparison on the first spatial chart, how do we evaluate it on an arrow to the second chart before specializing to a residue field?
+
+There is a common difficulty. On the scalar line a prime divisor appears with an extra multiplicity after pullback. On a mixed chart dividing an endpoint difference by its prescribed divisor can erase the arrow itself. We construct the respective integral rings before taking fibers. This order of operations matters already at two.
+
+\begin{theorem}[Scope of the reconstruction]\label{s154:th:main}
+The following assertions hold.
+\begin{enumerate}
+\item The pointed trace map determines a normalized rational quadratic differential and its minimal splitting field. Integral closure gives the split multiplicative group with its identity. All power maps, the primitive augmentation and the effective prime divisors are determined up to inversion.
+\item On a smooth formal parameter with commuting integral Frobenius lifts of tangent multiplier $p$, the simultaneous identification with the multiplicative parameter is integral. A compatible family of unit errors in the first modifications, trivial at the identity, is removed by a single integral change of frame. For separate local charts the model exists up to exactly the unit powers at each prime (Theorem~\ref{s154:th:local}).
+\item For the finite alternating flags of \cite{s154:G}, with the same-chart inputs specified in \S\ref{s154:sec:input}, there is a mixed comparison at every arithmetic thickness. We give a formula for its first value, prove composition and extend over the complementary mark. The result is unique up to unique comparison fixing the first chart.
+\item On the nonnegative scalar ray the square of the lattice coefficient in the invariant real frame is
+\[
+       L(z)^2=\frac{4}{z}\operatorname{arsinh}^2(\sqrt z/2),\qquad L(0)=1 .
+\]
+It is determined by the normalized scalar modification and the primitive identity lattice. In the cyclic frame we recover the measured degree of \cite{s154:M}.
+\item On the alternating prefix tower, preserving the graded identifications and the step and prime matrices leaves two integral winding systems in one rational comparison. For the determinant correction of \S\ref{s154:sec:det} they are inequivalent precisely from length two at two and length $p-1$ at odd primes.
+\end{enumerate}
+\end{theorem}
+We compute the metric after the formal comparison and return to it in the proof of the last assertion. The chart construction replaces the mixed extension step of \cite[\S147.6]{s154:P} in this application. The earlier proof by successively splitting bands remains valid in its stated setting. We use the same underlying marked geometry. The results therefore distinguish a reconstruction inside a specified category from recognition of the entire category from independent data.
+
+\input{s154/scalar}
+\input{s154/normal}
+\input{s154/anchor}
+\input{s154/pure}
+\input{s154/extension}
+\input{s154/unramified}
+\input{s154/paths}
+\input{s154/flags}
+\input{s154/wordbridge}
+\input{s154/determinant}
+\input{s154/metricbridge}
+\input{s154/status}
+\begin{thebibliography}{99}
+\bibitem{s154:M} Komorebi P., \hyperref[volume:start]{\emph{Toward an Absolute Shtuka}}, monograph, draft 0.8, 2026.
+\bibitem{s154:G} Komorebi P., \hyperref[volume:s153]{\emph{Gaussian Binomial Returns and the Absolute Shtuka Comparison}}, Supplement 153, 2026.
+\bibitem{s154:L} Komorebi P., \emph{Integral removal of the negative Laurent coefficients}, and the companion mixed chart construction, checkpoint 137, 2026.
+\bibitem{s154:A} Komorebi P., \emph{Recovering the arithmetic charts over torsion rings}, and the companion object comparison, checkpoint 139, 2026.
+\bibitem{s154:P} Komorebi P., \emph{Recovering lift ratios and the complementary mark}, checkpoint 147, 2026.
+\end{thebibliography}
+\clearpage
+\endgroup

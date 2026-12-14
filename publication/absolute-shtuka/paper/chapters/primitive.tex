@@ -1,0 +1,115 @@
+\chap{Rigidity from the primitive branches}{primitive}
+We now determine which changes of the letter preserve the first cyclotomic divisor at an unbounded set of primes. The input is an unknown rational germ. We do not prescribe a power operation, its multiplier, a real norm or a winding isometry.
+
+\subsection{Where the identity meets a primitive root}
+Use $u=q-1$, $A_p=\Z_p[[u]]$, $P_p(q)=[p]_q$ and $\pi=\zeta-1$ for a primitive $p$th root $\zeta$. We use the completed cyclic presentation of \sref{9}, on its finite $(p,u)$-adic tests. In particular the trace $P_p(q)$ is topologically nilpotent. There is a cartesian square
+\begin{equation}\label{eq:twobranches}
+\begin{tikzpicture}[>=stealth,baseline=(current bounding box.center)]
+\node (a) at (0,0) {$A_p/(uP_p)$};
+\node (b) at (4.7,0) {$\Z_p$};
+\node (c) at (0,-1.5) {$\Z_p[\zeta]$};
+\node (d) at (4.7,-1.5) {$\mathbb F_p$};
+\draw[->] (a)--node[above] {$q=1$} (b);
+\draw[->] (a)--node[left] {$q=\zeta$} (c);
+\draw[->] (b)--node[right] {$\bmod\, p$} (d);
+\draw[->] (c)--node[below] {$\bmod\,\pi$} (d);
+\end{tikzpicture}
+\end{equation}
+Indeed $P_p(1+u)$ is Eisenstein of degree $p-1$. Division by it identifies the lower left ring with $A_p/(P_p)$. One can reduce powers of $u$ by its monic relation, since reduction of each block of $p-1$ powers gains at least one $p$ in the remainder. More explicitly, divide first modulo $p$ by $u^{p-1}$, then divide the error divided by $p$, and iterate. Uniqueness follows by the same reductions. Also $(u)\cap(P_p)=(uP_p)$ by evaluating at one, and $(u,P_p)=(u,p)$. The ordinary exact sequence for two ideals proves the square.
+
+In the primitive branch the divisor has $p$-component $V_p(1)$ and the frame \eqref{e:5} equals one. The off-prime coordinates can be changed to those of $\partial$ with first multiplier one, as in \sref{9}. The line on this branch therefore carries the base change of the primitive integral normal module at $\partial$. On the identity branch the trace is $p$, not zero. Here we use the integral weight line. Its cyclic frame is a unit by \sref{9}, and at the common closed point this frame agrees with the primitive normal frame.
+
+\begin{proposition}[Arithmetic normalization at the identity]\label{prop:primitiveanchor}
+In the common rational cyclic coordinate the lattice whose completions are the weight modules on the identity branches is $\Z$. Among rational identifications of the trace generator at $\partial$ with the identity frame, agreement on the common closed fibers at infinitely many primes forces the scalar $1$.
+\end{proposition}
+\begin{proof}
+The common coordinate is the one in \eqref{eq:averagedtrace}, formed with the matching determinant frames before taking limits. Its local modules are $\Z_p$ by the unit computation. Their intersection in $\Q$ is $\Z$, as seen by taking a lowest denominator. At $q=\zeta$ the chosen trace generator has coordinate one. The square \eqref{eq:twobranches} shows that sending it to a rational multiple $a/b$ compatible on a closed fiber requires $a\equiv b\bmod p$ whenever $p\nmid b$. Infinitely many such primes force $a=b$. The scalar one works on every closed fiber. Reversing both generators leaves the lattice unchanged.
+\end{proof}
+
+Here agreement concerns the closed fibers of the integral line. We have not divided a prime modification by $p$ to obtain an isomorphism. In particular the section $pH$ of Theorem~\ref{thm:detline} vanishes at $\zeta$, where the line itself is free.
+
+\subsection{A rigidity test for an unknown germ}
+Suppose $R\in1+u\Q[[u]]$. For primes under consideration require $R\in A_p$. The weakest primitive test we use is
+\begin{equation}\label{eq:primtest}
+                      P_p(R)\in(P_p(q))\quad\text{in }A_p .
+\end{equation}
+A divisor arrow implies this by its first coordinate. An invertible linear comparison on the primitive normal must act by the ratio of the transverse trace parameters there. We determine both data below. By a common germ we always mean that each rational coefficient is the same at all primes in the test.
+
+\begin{lemma}[Detection of a common series]\label{lem:detectjets}
+If $f\in\Q[[u]]$ belongs to $(P_p(q))A_p$ for infinitely many primes, then $f=0$.
+\end{lemma}
+\begin{proof}
+Reduction modulo $p$ puts $f$ in $(u^{p-1})$. For fixed $k$ and $p>k+1$ the coefficient of degree $k$ is zero modulo $p$. A rational number with this property at infinitely many primes is zero.
+\end{proof}
+
+\begin{theorem}[Primitive rigidity]\label{thm:primrigid}
+If \eqref{eq:primtest} holds at infinitely many primes, there is a unique $\alpha\in\Q^\times$ such that
+\[
+                 R=q^\alpha=\sum_{k\ge0}\binom{\alpha}{k}u^k.
+\]
+For $\alpha=a/b$ in lowest terms, $b>0$, the primes where the integral germ passes the test are exactly $p\nmid ab$. At each such prime the change lifts to a divisor isomorphism on the completed cyclic chart. With fixed spatial point we may take ratio one and witness zero. In particular a single change passing at \emph{every} prime is the identity or inversion.
+\end{theorem}
+\begin{proof}
+On the primitive branch $R(\zeta)$ is a primitive root, hence is $\zeta^{h_p}$ with $1\le h_p\le p-1$. We write evaluation in the $q$ variable, so the series variable is sent to $\pi$. By the kernel calculation for \eqref{eq:twobranches},
+\[
+            R\equiv (1+u)^{h_p}\pmod{(p,u^{p-1})}.
+\]
+Put $\alpha=[u]R$. For $p>2$ we have $\alpha\equiv h_p\bmod p$, which also rules out $\alpha=0$. For $p>k+1$, $k\ge1$, the polynomial $\binom{T}{k}$ has $p$-integral coefficients. Thus
+\[
+              [u^k]R\equiv\binom{h_p}{k}
+                       \equiv\binom{\alpha}{k}\pmod p .
+\]
+Clear the fixed denominators in each degree. The two rational coefficients agree at infinitely many primes and must coincide. The linear coefficient gives uniqueness.
+
+The identity $R^b=q^a$ holds formally by the binomial series, or by taking the logarithmic derivative and the value at zero. On any tested primitive branch it gives $b h_p\equiv a\bmod p$, so $p$ divides neither $a$ nor $b$. This argument includes $p=2$. Conversely, for $p\nmid ab$ the binomial coefficients are $p$-integral. In each fixed degree approximate $\alpha$ by nonnegative integers in $\Z_p$ and use continuity of the binomial polynomial. Evaluation of the identity at $\zeta$ gives $R(\zeta)^b=\zeta^a$. In fact $R(\zeta)=\zeta^{a/b\bmod p}$ since the $b$th power is injective on $1+(\pi)$, by factoring the difference of two $b$th powers. This proves the test.
+
+Write $S_m(T)=(T^m-1)/(T-1)$ as a Laurent polynomial for any nonzero integer $m$. On the $p$-component the Witt unit giving the arrow from $P_p([q])$ to $P_p([R])$ is
+\begin{equation}\label{eq:wittpowerunit}
+          v=\frac{S_a([q]^p)}{S_a([q])}
+               \frac{S_b([R])}{S_b([R]^p)} .
+\end{equation}
+Each denominator and numerator has all ghosts units, by reduction at $(p,u)$, since $a,b$ are prime to $p$. The geometric-sum identity
+\[
+        P_p(T^m)S_m(T)=P_p(T)S_m(T^p)
+\]
+and $[q]^a=[R]^b$ prove the divisor equation. For the other primes keep the positive ghosts one in both divisor fillings and in the unit, with the prescribed first coordinate. This is possible by triangular inversion. The positive and zeroth ghosts of the source divisor are regular in the completed ring, giving uniqueness there by ghost injection. The formal parameter change itself has inverse $q\mapsto q^{1/\alpha}$ at the same primes. The assertion about all primes follows from coprimality.
+\end{proof}
+
+\subsection{The multiplier from transverse arithmetic}
+Let
+\[
+        H(q)=\frac{\log q}{q-1},\qquad
+        M_\alpha(q)=\alpha\,\frac{q-1}{q^\alpha-1},
+         \qquad H(1)=M_\alpha(1)=1 .
+\]
+In the formulas for germs we cancel the common parameter before specialization. In particular $M_\alpha$ is integral at each good prime since $(R-1)/u$ is a unit there.
+
+\begin{theorem}[Recovery from the normal maps]\label{thm:normalrigid}
+For the changes in Theorem~\ref{thm:primrigid} there is precisely one common rational multiplier germ, integral at infinitely many good primes, inducing the actual transverse maps on those primitive branches. It is $M_\alpha$. It is also the full cyclic weight multiplier of \eqref{e:6}. Thus in the based comparison
+\begin{equation}\label{eq:forcedcocycle}
+ M_\alpha(q)=\frac{H(q^\alpha)}{H(q)},\qquad
+ M_{\alpha\delta}(q)=M_\delta(q^\alpha)M_\alpha(q).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The trace on the source is $P_p(q)$, with derivative $p/(\zeta(\zeta-1))$ at $\zeta$. At the target use $P_p(R)$ and $R'=\alpha R/q$. Thus the transverse multiplier, computed first in the fraction field, is
+\[
+       \frac{P_p'(R(\zeta))R'(\zeta)}{P_p'(\zeta)}
+               =\alpha\,\frac{\zeta-1}{R(\zeta)-1}.
+\]
+This unit is $v_0$ at the root. Both cyclic frame changes there are one. The formula agrees with $M_\alpha(\zeta)$, so any competing common series differs from $M_\alpha$ by a multiple of $P_p(q)$ at infinitely many primes. Lemma~\ref{lem:detectjets} gives equality.
+
+To verify agreement away from the primitive branch use the finite ratios of \eqref{e:6} with $l=p^k$,
+\[
+        \frac{[l]_R}{[l]_q}=
+        \frac{(q^l)^\alpha-1}{q^l-1}\,
+                       \frac{q-1}{q^\alpha-1}.
+\]
+The first factor is the integral binomial quotient evaluated at $q^l-1\to0$ in $(p,u)$-adic topology. Its limit is $\alpha$. This proof gives the same series independently at each good prime. Finally the formal logarithm gives \eqref{eq:forcedcocycle}. In particular we never divide two zero values of $H$ on the primitive branch.
+\end{proof}
+
+\begin{example}
+Inversion has multiplier $q$. Squaring has multiplier $2/(q+1)$ and is allowed at every odd prime. At $p=2$ it takes the primitive root $-1$ to $1$. It cannot represent an invertible change there. For $\alpha=2/3$ the linear coefficient gives $h_5=4$ and $h_7=3$ although the germ is common. Its quadratic coefficient is $-1/9$, reducing to $\binom42$ and $\binom32$ at these respective primes.
+\end{example}
+
+A finite set $S$ cannot give this rigidity. For example $R=q+u^2\prod_{p\in S}P_p(q)$ has the right value at each of the selected roots, with linear coefficient one, and is different from $q$. Even the ratio $P_p(R)/P_p(q)$ is a unit at each selected prime since the added term is divisible by $u^2P_p(q)$. This example addresses the primitive test. Requiring a single germ, as opposed to an unrelated exponent at each prime, is also essential.

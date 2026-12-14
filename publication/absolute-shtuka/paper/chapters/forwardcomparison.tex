@@ -1,0 +1,98 @@
+\chap{Effective correspondences and the measured direction}{forwardcomparison}
+Let $I$ be the ideal of the identity of the multiplicative line with its zero removed, and $J$ its conormal module, as in \S\ref{sec:augmentation}. In the free construction this is the invertible-letter torus. There is an integral operation before conormal normalization. Pullback of the identity equation by $T\mapsto T^k$ gives the inclusion
+\[
+               (T^k-1)\subset (T-1).
+\]
+In their indicated frames its coefficient is $S_k(T)=1+\cdots+T^{k-1}$. On $J$ the map is $k$. On the prime branch the quotient of the two equations evaluated at the lifted letter is $S_p(\alpha(q))$, exactly the cyclic divisor. This is an identity of polynomials before specialization. At its first trace we obtain $P=S_p(q)$.
+
+\subsection{Separating the two operations}
+Fix $p$. For $k\ge1$ write $k=l m$ where $l=p^a$ and $p\nmid m$. Use $\varphi,\gamma_m,\sigma$ and the matrices of Theorem~\ref{thm:cyclic}. On a fixed finite alternating word put
+\[
+ \begin{split}
+ \Theta_k(q,x)&=(q^k,x^l),\\
+ G_a&=G\,\varphi G\cdots\varphi^{a-1}G,\qquad G_0=I,\\
+ B_k&=G_a\,\varphi^a W_m,\qquad
+ b_k=\frac{S_k(q)}{m}.
+ \end{split}
+\]
+We write $\Theta_k$ also for substitution in coefficients. A modification matrix acts from the transformed fiber to the original one, opposite to the forward operation on tests.
+
+\begin{theorem}[Composition and effectivity]\label{thm:effcombined}
+On the cyclic chart the matrices satisfy
+\begin{align}
+ B_{kj}&=B_k\,\Theta_k B_j, &
+ A^{(m)} B_k&=(\sigma^m B_k)\Theta_k A . \label{eq:combinedpower}
+\end{align}
+They have the form $D(b_k)U_k$ with $U_k$ upper unipotent and integral. In particular
+\[
+           H_k=U_k^{-1}\operatorname{diag}(b_k^{d-i})
+            \quad\text{satisfies}\quad
+             B_k H_k=H_k B_k=b_k^d I .
+\]
+These identities persist on torsion tests. The divisor of the modification is that of $S_l(q)$, with the remaining change an isomorphism.
+\end{theorem}
+\begin{proof}
+The mixed identity of \eqref{eq:squares} gives $G_a\varphi^a W_m=W_m\gamma_m G_a$ by induction. Thus two successive comparisons move their unit windings past the prime factors, leaving $G_{a+a'}$ followed by the winding for $mm'$ in its transformed variable. This proves the first equality. Iterating the prime square gives $A G_a=(\sigma G_a)\varphi^a A$ since $\sigma$ commutes with $\varphi$. Apply it to $m$ successive steps, then use the winding square at $\varphi^a(q,x)$. This gives the second equality, with $m$ steps on the left.
+
+The row factors of $G_a$ are $S_l(q)^i$ by \cross{localapplication}. The winding contributes $R_m(q^l)^i$ with $R_m=S_m/m$ a unit. Moving an upper unipotent matrix past a diagonal $D(v)$ multiplies its $(i,j)$ entry by $v^{j-i}$ on the right, without division. Hence the row factors multiply and $S_l(q)R_m(q^l)=b_k$. A finite geometric sum in the strictly upper part gives the stated integral inverse numerator.
+\end{proof}
+
+\subsection{A check on the mixed square}
+We spell out the dependence on the marked descent theorem. Assume the local extensions of Corollary~\ref{cor:local}. Write $T_\xi$ for transport on an arrow $\xi:i\to j$ of that presentation. Denote by $\Phi$ the forward operation of Theorem~\ref{thm:forwardpower} for $l$. On the cyclic objects let $w_i:\Phi i\to\Theta_k i$ be the unit reframing by $W$ of that theorem, and define the corresponding arrow $\xi'=w_j(\Phi\xi)w_i^{-1}$. We use $G_{a,i}$ for the iterated local modification and $B_{k,i}=G_{a,i}T_{w_i}^{-1}$. In the cyclic comparison frames the inverse winding is precisely the map from the transformed fiber used in $B_k$.
+
+\begin{proposition}\label{prop:mixedforward}
+For a same-label arrow or a mixed change of mark the two paths in the diagram agree.
+\[
+\begin{tikzpicture}[>=stealth,baseline=(current bounding box.center)]
+\node (a) at (0,0) {$E_{\Theta_k i}$};
+\node (b) at (5,0) {$E_i$};
+\node (c) at (0,-1.7) {$E_{\Theta_k j}$};
+\node (d) at (5,-1.7) {$E_j$};
+\draw[->] (a)--node[above] {$B_{k,i}$} (b);
+\draw[->] (a)--node[left] {$T_{\xi'}$} (c);
+\draw[->] (c)--node[below] {$B_{k,j}$} (d);
+\draw[->] (b)--node[right] {$T_\xi$} (d);
+\end{tikzpicture}
+\]
+\end{proposition}
+\begin{proof}
+For a rooted ratio $y$ with $[y]^p=1+d_i h$ the transformed ratio is $y^l$ and its witness is $W_i^{-1}F_p^a h$. For a mixed lower-left entry $d_i H_{ij}$ the image is $d_{\Theta_k i}W_i^{-1}F_p^a H_{ij}$, since applying $F_p^a$ to the two full marked matrices takes their product to the product of their images. In both cases the transformed divisor change is $W_i^{-1}F_p^a(v_{ij})W_j$. These are the formulas for $\xi'$, including the actual witness. Consequently
+\[
+ \begin{aligned}
+ B_{k,j}T_{\xi'}&=G_{a,j}T_{w_j}^{-1}
+                 T_{w_j}T_{\Phi\xi}T_{w_i}^{-1}
+                =G_{a,j}T_{\Phi\xi}T_{w_i}^{-1},\\
+ T_\xi B_{k,i}&=T_\xi G_{a,i}T_{w_i}^{-1}
+                =G_{a,j}T_{\Phi\xi}T_{w_i}^{-1}.
+ \end{aligned}
+\]
+The last equality uses naturality of the local modification, which is part of the stated extension input. We cancel only a unit reframing. The two inverse-numerator identities follow by transporting both sides of the local identities along the same isomorphisms.
+\end{proof}
+The cyclic proof of \eqref{eq:combinedpower} is independent of this extension input. Conversely the mixed square checks how the given extension changes under the correspondence. It cannot itself supply the extension.
+
+\subsection{A rational symbol forced by the modifications}
+Let $k>1$. On weight one divide the generic coefficient of $B_k$ by its value at $q=1$. This comparison of two fibers is first a rational operation. Its result is
+\begin{equation}\label{eq:realforced}
+               \frac{b_k(q)}{b_k(1)}
+                 =\frac{S_k(q)}k=R_k(q).
+\end{equation}
+In fact $b_k(1)=l$. Thus although the unnormalized factors see the chosen prime, their normalized germs agree at every prime. The rational function in \eqref{eq:realforced} is uniquely determined by even one such germ, since a rational function regular at one with zero Taylor series is zero. The computation keeps the inverse numerator integral before normalization. At a prime dividing $k$ we have no integral isomorphism after normalization, as quantified by Theorem~\ref{thm:powerdefect}.
+
+\begin{theorem}[Transport from a single forward operation]\label{thm:singleforward}
+On the positive real locus of the unit-letter torus the single symbol $R_k$ determines a canonical continuous identification from the moving line to its identity fiber by iteration towards the identity. It has scalar $C(Q)=(Q-1)/\log Q$ with $C(1)=1$. It is the unique continuous identification equal to the identity at one and compatible with this forward operation. In particular the inverse image of the integral identity module, the primitive norm and the measured determinant are
+\[
+   C(Q)^{-1}\Z,\qquad |z|\,C(Q),\qquad
+         \frac{d(d+1)}2\log C(Q).
+\]
+\end{theorem}
+\begin{proof}
+The positive subgroup is the identity component of the real torus. It is also its subgroup of squares. A positive element has exactly one positive $k$th root. Starting at $Q$, successively apply the comparisons from the fiber at the $k$th power to the fiber at its positive root. In the cyclic frame their product is
+\[
+      \prod_{j=1}^s R_k(Q^{1/k^j})
+           =\frac{Q-1}{k^s(Q^{1/k^s}-1)}
+                \longrightarrow C(Q).
+\]
+The products are one at one. The convergence is locally uniform by the exponential series in the logarithmic variable. A continuous change of frame contributes only the initial and final frame changes, the latter tending to the identity-fiber change. Thus this limit is an identification of lines. Any compatible identification must have the same value by iteration and continuity at the identity. Apply Proposition~\ref{prop:primitiveanchor} to its target. Pullback of the primitive length and multiplication over the tensor powers prove the remaining formulas.
+\end{proof}
+
+Only the integral forward map and its value at confluence were used to find the symbol. This proof needs neither a chosen inverse on the marked stabilizers nor an a priori metric on the moving fibers. The use of the positive real torus and continuity is explicit. In the next sections we ask for a comparison of all entries before taking a determinant.

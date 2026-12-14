@@ -1,0 +1,54 @@
+\section{Extension across the complementary mark}
+We give the regularity argument to identify precisely which part of the earlier mixed existence proof is replaced. The scalar equations are those of \cite[\S137.3]{s154:L}. A compactness argument suffices here for convergence. The quantitative estimate of \cite[\S137.5]{s154:L} is stronger when an explicit precision is required.
+
+\begin{theorem}\label{s154:th:extend}
+Under the inputs of \S\ref{s154:sec:input} with the indicated alternating step, there is a unique upper block unipotent $H$ whose strict upper entries have only negative powers of $y$ and for which
+\begin{equation}\label{s154:eq:reg}
+       (\sigma_y H)^{-1} A_y H,\qquad H^{-1}G_y\varphi H,\qquad
+       H^{-1}W_y\gamma H
+\end{equation}
+are regular over $R^+$. In the resulting frame the mixed arrow from $y$ to $x$ is $CH$. All same-label operations extend, and the entire comparison is unique up to unique isomorphism fixing its given restriction.
+\end{theorem}
+\begin{proof}
+At finite precision every member of $R^\circ$ has a unique principal part with finitely many negative powers at zero, by dividing by the unit series $(1-y)^a$ there and clearing denominators. Subtracting it leaves an element of $R^+$. In the limit negative coefficients tend to zero in $B$. This also gives a linear retraction to the regular summand.
+
+Proceed in order of increasing block distance. Suppose all shorter entries of the three matrices are regular. Let $a_n,g_n,k_n$ be the negative coefficients of a current entry $ij$ of step, Frobenius and winding, respectively. Put $r=w_j-w_i>0$. From \eqref{s154:eq:squares}, products through an intermediate block have no negative part, giving
+\begin{align}
+ (q^n-1)g_n&=P^{w_j}a_n-P^{w_i}\one_{p\mid n}\varphi(a_{n/p}), \label{s154:eq:first}\\
+ (q^{mn}-1)k_n&=R^{w_j}[m]_{q^n}a_n-R^{w_i}\gamma(a_n).\label{s154:eq:second}
+\end{align}
+Here a term with a nonintegral index is omitted. Composing the second square replaces $m$ by $M=m^j$ for any $j\ge1$, with $R_M=[M]_q/M$, since the diagonal factors telescope.
+
+First evaluate \eqref{s154:eq:second} at $q=1$. It gives $a_n(0)=m a_n(0)$, hence vanishing. For a nontrivial root $\xi$ of $p$-power order dividing $n$, choose $M$ fixing $\xi$ under powering. Then $R_M(\xi)=1/M$ and we obtain
+\[
+                  a_n(\xi-1)=M^{1-r}a_n(\xi-1).
+\]
+For $r>1$ this is vanishing. If $r=1$ the pair is adjacent. On the first primitive divisor the negative coefficients of its $p$-step return are $p\,a_n(\zeta-1)$ for $p\mid n$, by summation. Corollary~\ref{s154:cor:b} kills them. Earlier changes cannot affect this test since the change in an adjacent step is a multiple of $q^n-1$. If $\xi$ has order $p^s$ with $s>1$, evaluation of \eqref{s154:eq:first} gives
+\[
+     P(\xi)^r a_n(\xi-1)=a_{n/p}(\xi^p-1)
+\]
+with $P(\xi)\ne0$. This proves every remaining vanishing by induction.
+
+Write $n=-a p^l$ with $p\nmid a$. Up to a unit, $q^n-1$ equals
+$u\prod_{i=1}^l [p]_{q^{p^{i-1}}}$. Each nontrivial factor is Eisenstein in $u$, by its reduction modulo $p$ and constant coefficient. Division by such a distinguished polynomial follows by dividing modulo $p$ by the pure power of $u$ and lifting successive remainders $p$-adically. A remainder of smaller degree vanishing at the primitive root is zero by irreducibility. Divide in succession, as other factors are nonzero at each remaining root. Thus $c_n=a_n/(q^n-1)$ belongs to $B$.
+
+It remains essential that $c_n\to0$. Cancelling in \eqref{s154:eq:second} gives $k_n/R^{w_i}=R^r c_n-\gamma c_n$. The continuous additive map
+\[
+                    D_r(c)=R^r c-\gamma c
+\]
+is injective on $B$. Indeed, if $c=P^a d'$ with $P\nmid d'$, divide $D_r(c)$ by $P^a$ and reduce modulo $P$. Since $\gamma$ fixes the quotient, $\gamma P/P\equiv m$ and $R\equiv1/m$, the result is $(m^{-r}-m^a)d'$ in a characteristic-zero domain. This is nonzero. A nonzero $c$ has finite such order by separation. Now $B$ is compact Hausdorff as the inverse limit of the finite $B/\m^a$. Consequently $D_r$ is a homeomorphism onto its image. Since $k_n\to0$, we have $c_n\to0$.
+
+Use the identity plus the entries $\sum_{n<0}c_n y^n$ on the current band as a change of frame. The negative Laurent coefficients of the new step vanish by construction. Equations \eqref{s154:eq:first} and \eqref{s154:eq:second} after substitution and cancellation give the changes needed to eliminate the other two negative parts. The earlier bands persist. In the finite product of these changes, the entries above the diagonal contain only negative powers. For uniqueness, any rectangular intertwiner $U$ between regular steps satisfies $(\sigma_y U)A=A'U$. Proceeding up rows from the bottom and across columns from the left, earlier entries are regular and the negative parts satisfy $(q^n-1)U_{ij,n}=0$. Thus $U$ is regular. Apply this to the quotient of two candidate changes, whose entries above the diagonal also contain only negative powers.
+
+For completeness take a same-mark ratio $\eta$ with its independent full witness over the universal coefficient ring. Its comparison $U$ satisfies
+\[
+                  U(qy)A(y)=A(\eta y)U(y)
+\]
+in the new frame. The same induction applies. Here the ratio algebra is restricted free over the coefficient ring by the monic equations of \cite[\S139.8]{s154:A} with right side $1+dz$, so $q^n-1$ is regular before specialization. For the winding to $q^a$, $a>0$ prime to $p$, the square has $\sigma_y^a$ on the unknown and both known steps are regular, so one cancels $q^{an}-1$ instead. For an arbitrary independent winding we use full-precision detection by these powers from \cite[\S147.5]{s154:P}, on each negative coefficient separately. It follows that all are zero. Inverses extend by the triangular diagonals. Identities on strings extend by injection of the regular ring into its punctured ring with an independent point variable, then specialize with the ratios still recorded. Mixed strings lie on the puncture and were proved in Theorem~\ref{s154:th:anchor}.
+
+The same rectangular argument extends any identified isomorphism on the puncture with its inverse. The comparison with another choice of retraction is precisely such an isomorphism. A general extension with the prescribed free graded pieces admits adapted bases on this affine chart by successively splitting the graded quotients. This proves uniqueness in the stated category.
+\end{proof}
+
+\begin{remark}
+If row $i$ of $G_x$ is divisible by $P^{w_i}$, both upper triangular changes preserve the condition since later weights are larger. The coefficient retraction and removal of the principal part reflect divisibility over the two base rings. Graded subquotients commute with the construction when the chosen adapted splitting respects them. Projection to the unrooted marked presentation and arithmetic patching still use the hypotheses of \cite[\S\S\involume{ch:witt}{4},\involume{ch:gluing}{7}]{s154:M}. The proof above concerns the mixed arithmetic step and does not reprove those comparison theorems.
+\end{remark}

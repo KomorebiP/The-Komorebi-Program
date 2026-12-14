@@ -1,0 +1,99 @@
+\chap{The real splitting from the same products}{spectralreal}
+We now determine the real endpoint frame selected by Theorem~\ref{thm:jetformula}. The answer has a contribution from the initial factor of the unit orbit. That factor is invisible to the first derivative at fixed $z$.
+
+\subsection{The spectral coordinate for a winding}
+On the stripped cyclic rows at infinity the prime action is multiplication by the series of \eqref{eq:spectralprime} after exponentiation. For the winding the rule is
+\begin{equation}\label{eq:unitrowv}
+        f(v)\longmapsto f(v/h)\exp j_h(v/h),\qquad
+        j_h(v)=\log H_h(e^v)\big|_{z=z(v)} .
+\end{equation}
+Here $H_h$ includes the supplementary factor of \cross{unitpowers}. To see this, identify a two-state row $(a(z),b(z))$ with
+\[
+           a(z(v))+(1-e^{-v})b(z(v)).
+\]
+Indeed the second row is $e(I-A^{-1})$. The two outputs of \cross{unitpowers} at the fixed spatial point are $H_h(\mathcal Q)e$ and $(1-\mathcal Q^{-1})H_h(\mathcal Q)e$. After the row substitution $z\mapsto\psi_h(z)$ the operator $\mathcal Q$ becomes multiplication by $e^{v/h}$, since it is the $h$th root of the target step with unipotent constant part in the weight filtration. The identity $\psi_h(z(v))=z(v/h)$ proves \eqref{eq:unitrowv}. This argument uses only the Taylor jets and the algebraic row rule. We use it at the real place with the limits of \cross{orbitjets}.
+
+\subsection{The contribution at the initial point}
+For $Q>0$, $Q\ne1$, write $t=\log Q$, and define
+\begin{align}
+  E_Q(v)&=\sum_{j\ge1}
+      \log\frac{1-z(v)K(Q^j)}{1-z(v)K(Q^je^v)}, \label{eq:realseries}\\
+  D_0(v)&=\log\frac{v z'(v)}{2 z(v)}
+             =\log\left(\frac v2\coth\frac v2\right),\qquad
+  F_Q(v)=E_Q(v)-D_0(v). \nonumber
+\end{align}
+All logarithms of series have constant argument one. Convergence at every positive degree follows from the decay of $K$ and its logarithmic derivatives at the attracting end.
+
+\begin{lemma}\label{lem:realproducts}
+For the real limits let $j_p^{\rm pr}$ denote the prime logarithm from \eqref{eq:spectralprime} and $j_h^{\rm un}$ the unit logarithm of \eqref{eq:unitrowv}. Then
+\[
+ \begin{split}
+ j_p^{\rm pr}(Q,v)&= F_Q(v)-F_{Q^p}(v),\\
+ j_h^{\rm un}(Q,v)&= F_Q(v)-F_{Q^h}(hv).
+ \end{split}
+\]
+\end{lemma}
+\begin{proof}
+For the prime row the product of Theorem~\ref{thm:escapeprimitive} omits precisely the indices divisible by $p$. The two $D_0$ terms cancel. For the unit row the positive indices contribute $E_Q(v)-E_{Q^h}(hv)$ by $\Psi_h(z(v))=z(hv)$. At index zero use the regular quotient in \eqref{eq:orbitkernels}. With $z=z(v)$ the separate factors are
+\[
+ L_h(1)=\frac{h^2z}{\Psi_h(z)},\quad
+ L_h(e^v)=\frac{\Psi_h(z)}{z\Psi_h'(z)},\quad
+ \frac{g(e^v)}{h^2}=\frac{\Psi_h(z)}{h^2z}.
+\]
+The ratio of the first two times the third equals $z\Psi_h'(z)/\Psi_h(z)$. Differentiating $\Psi_h(z(v))=z(hv)$ shows that its logarithm is $D_0(hv)-D_0(v)$. The supplementary factor is essential.
+\end{proof}
+
+\subsection{Confluence and the normalized columns}
+Set $\mathcal Z_Q=\exp F_Q(tJ)$ in the ordinary single shift. Write $H_\infty(Q)$ for the cyclic row matrix of \cross{twosectors}. The basis with columns $H_\infty(Q)^{-1}$ makes the step $\exp(tJ)$.
+
+\begin{theorem}\label{thm:reallysame}
+Restore the graded frames on the real endpoint operators from the rational jets, and then use the basis $H_\infty(Q)^{-1}$. The resulting prime and winding matrices are
+\begin{equation}\label{eq:realZ}
+         \mathcal Z_Q D(p)\mathcal Z_{Q^p}^{-1},
+           \qquad \mathcal Z_Q\mathcal Z_{Q^h}^{-1}.
+\end{equation}
+They extend continuously through one. In every finite weight the limiting change satisfies
+\begin{equation}\label{eq:zetaseries}
+         \log\mathcal Z_1=
+         \sum_{r=3}^d(-1)^r c_r^\circ (r-1)!\,\zeta(r)\,J^r .
+\end{equation}
+In the original endpoint coordinates the normalized columns are $H_\infty(Q)^{-1}\mathcal Z_Q$. They give the splitting of Theorem~\ref{thm:spectral} for these comparisons.
+\end{theorem}
+\begin{proof}
+Let $H^0$ have the stripped rows $e(\log A)^j$ of \cross{primetrace}. Then $H_\infty=D(t)^{-1}H^0 D(u)$ with $u=Q-1$. In the stripped cyclic basis the prime matrix is $\exp j_p^{\rm pr}(Q,J)$ and the unit matrix is $D(1/h)\exp j_h^{\rm un}(Q,J/h)$ by \eqref{eq:unitrowv}. Passing to the stated basis multiplies on the left by $D(t)^{-1}$ and on the right by $D(pt)$ or $D(ht)$. Using $J D(b)=bD(b)J$ gives $\exp j_p^{\rm pr}(Q,tJ)D(p)$ and $\exp j_h^{\rm un}(Q,tJ)$. Lemma~\ref{lem:realproducts} gives \eqref{eq:realZ}. The same calculation restricts to a tail after division by the initial diagonal, as in \cross{twosectors}.
+
+For $0<Q<1$ the factorization in Lemma~\ref{lem:allshells} gives
+\[
+    [v^r]E_Q(v)= c_r^\circ\sum_{j,a\ge1}a^{r-1} Q^{ja}
+                               \quad(r\ge3).
+\]
+The first two degrees vanish. At $Q>1$ use $E_Q(v)=E_{1/Q}(-v)$ by $K(T)=K(1/T)$. For $x>0$ the function $x^r\sum_{a\ge1}a^{r-1}e^{-ax}$ is bounded and has limit $(r-1)!$ at zero. Indeed apply $(-d/dx)^{r-1}$ to $(e^x-1)^{-1}$, using its simple pole at zero and exponential decay at infinity. With $x=j|t|$ the terms after scaling are bounded by a constant times $j^{-r}$. Dominated convergence gives \eqref{eq:zetaseries} on both sides, as $D_0(tJ)\to0$.
+
+The matrices \eqref{eq:realZ} satisfy both interchanges by cancellation. Since $\mathcal Z_Q$ is unipotent, the new columns have the prescribed diagonal $C(Q)^{-i}$. Theorem~\ref{thm:spectral} gives the asserted uniqueness for this system of maps.
+\end{proof}
+
+\begin{example}[Two contributions beyond the quadratic term]
+We obtain $(\log\mathcal Z_1)_{03}=-2\zeta(3)$ and $(\log\mathcal Z_1)_{04}=3\zeta(4)$ when these entries exist. The coefficient of $J^3$ in the logarithm of the residual after removing $D(p)$ on the right at confluence is $-2(1-p^{-3})\zeta(3)$. At weight four the real logarithm of the splitting is nonzero although the bounded prime class vanishes. A change of frame at the real place and an obstruction to a bounded change at a finite place are different invariants.
+\end{example}
+
+
+\input{chapters/spatialjets}
+
+\subsection{What the common construction identifies}
+At infinity we can replace $F_\infty(Q,x)$ of \eqref{eq:frameinfty} by $F_\infty(Q,x)\mathcal Z_Q$. The extra matrix commutes with $J$. Thus the logarithmic transport on each component is unchanged, and \eqref{eq:generalreal} gives exactly \eqref{eq:realZ} at the endpoint in the specified basis. The transition on the negative axis is changed by the corresponding change of frame. Corollary~\ref{cor:realunique} identifies the resulting real system with the earlier one. In particular we have derived the higher endpoint comparisons from the rational products without imposing a diagonal arithmetic model.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,font=\small]
+\node (t) at (0,0) {finite rational products and their jets};
+\node (a) at (-3.2,-1.35) {punctured arithmetic rows};
+\node (b) at (3.2,-1.35) {real spectral rows};
+\node (c) at (-3.2,-2.65) {integral maps with classes $\lambda_{p,r}$};
+\node (d) at (3.2,-2.65) {columns $H_\infty^{-1}\mathcal Z_Q$};
+\draw[->] (t)--node[above left] {return} (a);
+\draw[->] (t)--node[above right] {real limit} (b);
+\draw[->] (a)--node[left] {\cross{classlattice}} (c);
+\draw[->] (b)--node[right] {\eqref{eq:realZ}} (d);
+\end{tikzpicture}
+\end{center}
+
+The two vertical arrows have different domains. The left uses the regular lattice and, to descend, the marked comparison of \cross{localapplication}. The right uses analytic regularity at the attracting endpoint and the common positive character. The formulas give a common calculation from these inputs. They do not derive the full marked witness groupoid and the real comparison functor from an independently specified absolute geometry. In particular we have no such recognition theorem forcing these local realizations, their normal lattice and the based real measurement simultaneously. The determinant of the extra real matrix is one, so it leaves the degree calculation for the given metric unchanged. An intrinsic choice of that metric on an independent source remains to be justified.

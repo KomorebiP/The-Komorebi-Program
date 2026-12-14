@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "arithmetic_infinity_tuples": 135,
+    "changed_unit_branch": 6,
+    "eigenprojectors": 36,
+    "factorial_endpoints": 120,
+    "finite_prime_shears": 81,
+    "mixed_XY": 108,
+    "quotient_tuples": 18699,
+    "rational_jet": 36,
+    "row_linearizations": 75,
+    "scaled_odd_terms": 126,
+    "span_numerators": 22,
+    "span_steps": 44,
+    "spatial_rows_by_mode": 540
+  },
+  "scope": "Exact finite algebra. The time parameters in matrix tests are rational indeterminates specialized independently of the base. No numerical limit is evidence of convergence.",
+  "total": 20028
+}

@@ -1,0 +1,86 @@
+\section{Doubling the index}\label{s155:sec:double}
+The tables in \S\ref{s155:sec:cert} suggest that the repeated even indices have a common explanation. We prove this directly on both sides. In this section the indices are those of $z$, so that index $m$ contributes a shear in word length $2m+1$.
+
+\begin{theorem}[Distribution for the two products]\label{s155:th:dist}
+For $d=d_F$ or $d=d_h$ with $h$ odd positive, in the completed Laurent coefficient ring,
+\begin{equation}\label{s155:eq:distribution}
+ 2\varphi d(z^2+4z)=d(z)+d(-4-z)-d(-4).
+\end{equation}
+Here $\varphi$ acts on $q$ alone. Consequently for $m\ge1$
+\begin{align}
+             \beta_{2m}&=\beta_m^2,\label{s155:eq:betasq}\\
+             D_{h,2m}&=\varphi D_{h,m}+2\bar D_{h,2m+1}\pmod4 .
+                                                        \label{s155:eq:Ddist}
+\end{align}
+We use $2\bar x$ for twice any lift of a residue modulo two.
+\end{theorem}
+\begin{proof}
+Put $J(V,z)=1-zK(V)$. From $\Delta(V^2)=\Delta(V)(4+\Delta(V))$ we obtain
+\[
+ J(V^2,\Psi_2(z))=\frac{J(V,z)J(V,-4-z)}{J(V,-4)}.
+\]
+The same equation holds for $L_h$. Indeed $\Psi_h(-4-z)=-4-\Psi_h(z)$, by replacing $T$ by $-T$ for odd $h$, and $\Psi_h$ commutes with $\Psi_2$. Apply the equation to each factor before taking the product. For the regular quotient at $V=1$ use the cancelled identity. The evaluations at $-4$ are units since each series has constant one and integral coefficients.
+
+Write the finite product in either case as $1+w d_N$ with $w=q^N-1$ or $q^{2N}-1$, respectively. The product on the left is $1+w(2+w)\varphi d_N(\Psi_2(z))$. Multiply through by $1+w d_N(-4)$, subtract one and cancel $w$ on the completed puncture. At any fixed precision $2^b$ each coefficient after translating by $-4$ uses only finitely many original coefficients, since $4$ is nilpotent there. The $d_N$ converge coefficientwise at that precision by the input in \S\ref{s155:sec:pair}. Products with a remaining $w$ tend to zero in Laurent order, as the finitely many convergent coefficients are bounded below in order. This proves \eqref{s155:eq:distribution}.
+
+Take the coefficient of $z^{2m}$ modulo eight. On the left a nonleading choice from $(z^2+4z)^k$ needs at least two factors of $4z$. On the right only $k=2m,2m+1$ contribute. Thus
+\[
+    2\varphi d_m=2d_{2m}-4(2m+1)d_{2m+1}\pmod8 .
+\]
+Divide by two and use the evenness of all prime coefficients, then divide the prime identity once more. This proves both assertions. In particular the positive remainder allowed by Lemma~\ref{s155:lem:second} vanishes.
+\end{proof}
+
+\subsection{The forward shear}
+Choose $A=\sum_{j\ge1}A_jz^j$ with $A_j^2+A_j=\beta_j$ over $\mathcal F$, using \S\ref{s155:sec:cert}. Any two choices differ by a series over $\F_2$ with zero constant term. For $h=\chi(g)$ write
+\begin{equation}\label{s155:eq:forward}
+ C_g(z)=d_h(q,z)+2\big(A(z)-(gA)(\bar\Psi_h(z))\big)\pmod4 .
+\end{equation}
+This is the forward coefficient. Indeed the shear before reversal in the inverse convention is $h^{-1}C_g(\psi_h(z))$ since $2h=2\bmod4$. The path shear in the inverse convention is $-h^{-1}r_g(\psi_h(z))$. Thus the desired comparison after reversal is precisely $C_g=r_g$.
+
+\begin{lemma}\label{s155:lem:forward}
+Each $C_g$ belongs to $z(\Z/4)[[z]]$. It is continuous coefficientwise, satisfies the cocycle \eqref{s155:eq:coc}, and has the same reduction modulo two as $r_g$. For choices satisfying $A_{2m}=A_m^2$ and every $m\ge1$,
+\begin{equation}\label{s155:eq:forward2}
+                C_{g,2m}=C_{g,m}+2\bar r_{g,2m+1}\pmod4 .
+\end{equation}
+A second subscript denotes coefficient extraction. The formula holds for arbitrary choices when $m$ is a power of two or $h=\pm1$.
+\end{lemma}
+\begin{proof}
+We detail the continuity used to pass from integral windings to units. In any fixed degree the measure of $[z^j]\log L_h$ has a denominator bounded independently of $h$ by the logarithm expansion. The restricted mass estimate of \cite[\involume{ch:unitpowers}{\S14}]{s155:K} is uniform in odd $h$ at that degree. Indeed in its expansion in the logarithmic derivatives of $1/(V-1)$ the multipliers are fixed rationals times coefficients of $\Psi_h^i$ for $i\le j$. They have bounded denominators. Cancellation of the principal parts uses a unit $h$ and leaves only powers of the unit series $[h]_V$ in the denominator after fixed constants are cleared. The same bound therefore holds in the averaging proof there. Only finitely many shells contribute at fixed precision, uniformly in $h$. On those shells the argument of Remark~\ref{s155:rem:cont} applies with the same fixed clearing denominator. This gives continuity at every Laurent precision and extends the two squares of \cite[\involume{ch:compatibility}{\S16}]{s155:K} by density. The action on a fixed element of $\mathcal F$ is continuous for its valuation since each component of an integral sequence has open stabilizer.
+
+In the notation of \S\ref{s155:sec:match}, the two squares read
+\[
+ d_{hj}=d_h+h(\gamma_h d_j)(\Psi_h),\qquad
+ \varphi d_h-d_h=h(\gamma_h d_F)(\Psi_h)-d_F .
+\]
+The second identity and the equations of $A$ give $\varphi C_g=C_g$. Its reduction is the constant series in $u$ given by Theorem~\ref{s155:th:pair}. Subtracting a constant lift leaves twice a series fixed by squaring, hence each remaining coefficient lies in twice $\F_2$. These constants depend continuously on $g$. More explicitly, after the constant lift has been removed locally, division of the even Laurent part by two is continuous into $L_2$ and the resulting sum in $\mathcal F$ is valued in the discrete subset $\F_2$. The first square and substitution prove the cocycle, since $g$ acts trivially on the resulting constants. The mod-two identification follows from \eqref{s155:eq:agreement} by composition with $\Psi_h$ and continuity.
+
+By \eqref{s155:eq:betasq} we may first choose $A_{2m}=A_m^2$. The series $\bar\Psi_h$ has only odd powers by the reflection identity used above, first for odd integers and then for units. Hence the even part of $(gA)(\bar\Psi_h)$ is its square. Applying \eqref{s155:eq:Ddist} in \eqref{s155:eq:forward} now gives \eqref{s155:eq:forward2} for these choices. For other choices the difference divided by two is $B+B(\bar\Psi_h)$ for $B\in z\F_2[[z]]$. In general this difference need not satisfy the doubling recursion. We therefore use \eqref{s155:eq:forward2} for the coherent choices $A_{2m}=A_m^2$ only. For arbitrary choices it still holds on $H$ and at slope $-1$, where $\bar\Psi_h=z$, and at $m$ a power of two for all $g$. Indeed substitution by an odd series of leading coefficient one preserves each coefficient of index a power of two. To see this, write the input exponent as $2^e b$ with $b$ odd. All the exponents in its image have the same $2$-adic valuation $e$, and the lowest is the input exponent itself.
+\end{proof}
+
+\subsection{Pairing the path factors}
+\begin{proposition}\label{s155:prop:evenH}
+For $g\in H$ and all $m\ge1$ one has $R_{2m}(g)=R_m(g)\bmod4$. The same assertion holds for every lift of $-1$.
+\end{proposition}
+\begin{proof}
+We compare the formula \eqref{s155:eq:moment} at levels $n$ and $2n$, choosing $n$ sufficiently large for both truncations. Work modulo squares in $\mathcal K$ and put $v=\zeta_{4n}$, so every root of unity occurring as a factor is a square there. Write $[j]$ for the class of $1-v^j$ when $j$ is nonzero modulo $4n$. Thus $[-j]=[j]$. At level $n$ a selected factor with puncture $v^a$ contributes $[a-2]/[a]$. At level $2n$ it contributes $[a-1]/[a]$.
+
+For the row of $\bar P^{-i}$ write $(A_{-i},B_{-i})$. Its lower left entry is $z B_{-i}$, and $B_i=B_{-i}$ in characteristic two. Squaring and then multiplying by $\bar P^{-1}$ give
+\[
+ A_{-2i}=A_{-i}^2+zB_{-i}^2,\qquad
+ A_{-2i-1}=A_i^2+zB_{-i}^2 .
+\]
+Indeed $B_{-2i}=zB_{-i}^2$ and $A_i=A_{-i}+zB_{-i}$. In applying these formulas we may reduce indices modulo the respective periods because the chosen powers of $P$ are trivial through the required degrees.
+
+If $m$ is even, select $i$ by $[z^{m/2}]A_{-i}=1$ at level $n$. The doubled test selects $2i,1-2i$ at level $2n$. Their combined contribution is
+\[
+           \frac{[4i-1][1-4i]}{[4i][2-4i]}
+                          =\frac{[4i-2]}{[4i]},
+\]
+as required. If $m$ is odd, select $i$ by $[z^{(m-1)/2}] B_{-i}=1$. The doubled test now selects $2i,2i+1$. Their contribution is
+\[
+            \frac{[4i-1][4i+1]}{[4i][4i+2]} .
+\]
+Over all selected $i$ the numerators multiply to a square by the permutation $i\mapsto-i$. The remaining class is the product of $[4i]/[4i+2]$, again the original one. There are no zero factors since the index $i=0$ is never selected.
+
+The same argument works for the global cyclotomic kernel, over the corresponding union of cyclotomic fields. Complex conjugation fixes the interval. Factoring a lift of $-1$ by that conjugation and using the cocycle gives the last assertion, as in Lemma~\ref{s155:lem:path5}.
+\end{proof}

@@ -1,0 +1,38 @@
+\Needspace{13\baselineskip}
+\begin{example}[A denominator at two orders]\label{ex:cost}
+Take a flag with three weights and retain $1,t$ with $t^2=0$. The four correction steps occur in the following order.
+\begin{center}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+Gap $j$&Order $r$&$k=j+r$&What is required\\
+\midrule
+1&0&1&Agreement on the two residues\\
+1&1&2&Clear a factor of $2$\\
+2&0&2&Clear another factor of $2$\\
+2&1&3&Clear a factor of $3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The displayed prescription allows a common denominator $12$. Even when the two factors of $2$ turn out to cancel in an example, the proof can use both. At rank six and the same order it allows $5!\,6!=86400$ between integral flags. These are sufficient bounds. They do not assert that the displayed denominators are necessary.
+\end{example}
+
+\begin{remark}[The role of all precisions]
+Over characteristic $p$ the function $h\mapsto h_0^p$ is additive and transforms under $h\mapsto vh$ by $v_0^p$. Its derivative at the origin vanishes. Thus an argument that tries to determine the additive part by differentiation on just the characteristic-$p$ fiber fails already at weight $p$. In \sref{11} the cancellation takes place in the compatible torsion-free rings.
+\end{remark}
+
+\begin{proposition}[Exceptional powers in the first coordinate]
+Let $K$ be a field of characteristic $p$. For a positive integer $k$, suppose $g\in K[T]$ is nonzero and satisfies the polynomial identities
+\[
+ g(S+T)=g(S)+g(T),\qquad g(LT)=L^k g(T).
+\]
+Then $g(T)=aT^{p^r}$ for some $a\in K^\times$ and $r\ge0$, with $k=p^r$. Conversely every such polynomial satisfies both identities.
+\end{proposition}
+\begin{proof}
+Set $T=1$ in the scaling identity. This gives $g(L)=g(1)L^k$, with nonzero coefficient. Write $k=p^r m$ with $p\nmid m$. In characteristic $p$,
+\[
+ (1+T)^k=(1+T^{p^r})^m .
+\]
+If $m>1$, the right side has a nonzero term $mT^{p^r}$ of degree strictly between $0$ and $k$. This contradicts additivity, which requires $1+T^k$. If $m=1$, the Frobenius identity gives additivity directly.
+\end{proof}
+
+Thus in weights through $12$, the extra exponents above one for $p=2$ are $2,4,8$, while for $p=3$ they are $3,9$. This classifies the homogeneous additive polynomials in one coordinate. A function of the full Witt witness could depend on other coordinates. The argument using all precisions avoids a classification of those functions in characteristic $p$.

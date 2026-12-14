@@ -1,0 +1,75 @@
+\chap{The two residues and the cost of correction}{inertia}
+At the special divisor $\partial$ there are two independent infinitesimal motions. One changes the frame, the other changes the witness. Their commutation law determines which extensions can carry a residue.
+
+\subsection{Reduction to one divisor frame}\label{s:10}
+Write $\mathcal H$ for $t=0$ in $\mathcal Y$. This is different from the locus $q=1$ at a prime. On $\mathcal H$, every divisor is locally equivalent to $\partial$ of \sref{2}. In the $p$ component write $d=V_p(D_p)$ with $D_p$ a unit by \eqref{e:1}, since its ghosts are $b_{p,j}$. To pass to $\partial$ solve $F_p v^{(p)}=D_p^{-1}$ at every prime with shared $v_0$, inverting $v_0$. The higher ghosts of $v$ are then units. This is a faithfully flat affine choice.
+
+Here is a proof also applicable to simultaneous equations $F_p h^{(p)}=c_p$ without inverting $h_0$. In the iterated delta coordinates of \scite{139}{2} the equations read $h_i^p+p h_{i+1}=c_{p,i}$ in each prime direction, with index 0 shared. At each finite stage include all predecessors of the used equations and a final free variable per chain. Check flatness over the base after localization at a prime ideal. For primes invertible there, eliminate the next variables consecutively. If a prime $p$ remains, eliminate in the reverse order by monic equations for $h_i$ over the polynomial algebra of the last variable, obtaining a free module. Localizing at $h_0$ preserves flatness. In the case where this localization is required the first component of $c_p$ is a unit. On every residue field one can solve all the equations over its algebraic closure, using arbitrary nonzero first value in characteristic zero and the prescribed $p$th roots in characteristic $p$. This proves faithfulness even for the full directed union. The same argument applies to one completed prime by working at each precision. Lifts with prescribed variables use the actual affine equations.
+
+Over $\partial$ a same-label arrow therefore has $a'=a$, $u=1$ and parameters
+\[
+ V=\{v\in W_*^\times:F_p v^{(p)}=1\},\qquad
+ K=\{h\in W_*: F_p h^{(p)}=0\},
+\]
+where each condition runs over all primes. The product is $(v,h)(w,k)=(vw,h+vk)$ in order of traversal. On a mixed open, a pair of classical coordinates related by the prescribed change admits a local arrow. Indeed the matrix entry has zeroth coordinate zero and prescribing $\partial H$ prescribes $F_p H^{(p)}$ by Verschiebung. The preceding flatness proof applies. All these facts hold also after restriction to one nilpotent prime. Thus the three charts over $\partial$ map to the ordinary three opens of $\mathbb P^1$, with an explicit group of automorphisms over each point. In particular the first chart over $\partial$ must still retain the witness $h$ even when the point is unchanged.
+
+\subsection{A uniform calculation for cocycles}\label{s:11}
+Work first over a fixed prime with functions on the compatible $p$-power tests. A scalar additive displacement of positive weight $k$ satisfies
+\begin{equation}
+c(\gamma\gamma')=c(\gamma)+v_0(\gamma)^k c(\gamma') .             \label{e:7}
+\end{equation}
+A change of splitting contributes $v_0^k b(\mathrm{target})-b(\mathrm{source})$. The convention applies entrywise to matrices. The same assertions hold on ordinary integral charts. We will allow denominators bounded by a fixed integer on each finite-order problem.
+
+On the $\partial$ frame restrict $c$ to $V$ and $K$, writing $\chi$ and $\eta$. Use $e^2=0$ and the elements $1+[e]\in V$, $[e]\in K$. They have the claimed property since $F_p[e]=[e^p]=0$. Write $\chi(1+[e])=eB$ and $\eta([e])=eA$. These coefficients are functions on the spatial chart by naturality for dual numbers. Commutativity of $V$ and conjugation of $K$ give
+\begin{equation}
+k\chi(v)=(v_0^k-1)B,\qquad
+    \eta(vh)=v_0^k\eta(h),\qquad
+    k\eta(h)=A h_0.                                                \label{e:8}
+\end{equation}
+For the last equality use $(1+[e])h=h+[e h_0]$, since multiplication by $[e]$ scales each positive Witt coordinate by a power of $e$ of exponent at least two. Then compare the coefficients of $e$. Substituting an independent first-order element for $h$ gives $(k-1)A=0$. These identities of functions hold by testing on the dual numbers of the universal rings at each finite precision. For $k>1$ the coefficient $A$ vanishes over the torsion-free spatial chart. For $k=1$ the whole additive part is $A h_0$.
+
+Consequently if $k>1$, or $k=1$ with $A=0$, then $k c$ is a coboundary on the whole chart groupoid. On the $\partial$ frame subtract the coboundary of $B$. The remainder is zero on all stabilizers there by \eqref{e:8} and the factorization of an element into its two parts. On a mixed arrow, precomposing with $1+[e]$ or postcomposing with its conjugate gives the same arrow. Thus its value $z$ satisfies $kz=0$. To avoid a torsion assumption on pointwise values, first observe that a cocycle zero on stabilizers has the same value on any two arrows with the same endpoints, by postcomposition. By the faithfully flat choices of \sref{10} its values on the $\partial$ frame therefore descend to functions on the ordinary mixed open. This ring, or its compatible completion, is integer-torsion-free. Hence $z=0$. The calculation on the $\partial$ frame extends to all objects by solving the coboundary equation along an arrow to that frame. Independence follows from \eqref{e:7} and the already solved arrows there. Faithfully flat descent of functions gives the solution on the original charts. All arguments with a fixed denominator apply by first clearing it.
+
+There is no nonzero invariant splitting change at weight $k>0$. Indeed apply $1+[e]$ to it on the $\partial$ frame to get $k b=0$, then use the same torsion-freeness and descent. In particular the solution after division by $k$ is unique. The bound \emph{one factor $k$} will matter for simultaneous gluing.
+
+\subsection{The two logarithmic forms}\label{s:12}
+On a mixed arrow with $v=1$ between $\partial$ frames, conjugation identifies the tangent subgroups of $K$ by the logarithmic derivative of the coordinate change. To verify the factor, use an infinitesimal stabilizer $h=[e]$ at $a$. In \eqref{e:3} its first mixed-matrix witness coordinate is $\varepsilon_i a e$. At $t=0$ the change matrix in first coordinates is upper triangular, with upper left $\alpha$ and lower right $\alpha^{-1}$. Comparing pre- and postcomposition in \eqref{e:3} gives
+\[
+                \varepsilon_j a' e'=\alpha^2\varepsilon_i a e .
+\]
+Here the first coordinate of the conjugate witness is $e'$ and suffices by \eqref{e:8}. Differentiating the ordinary projective coordinate change gives $\varepsilon_j\, da'=\alpha^2\varepsilon_i\, da$ by taking determinants of the first column and its derivative. This proves the assertion. Thus the coefficient in \eqref{e:8} gives an ordinary logarithmic one-form $A_i(a)\,da/a$ on the marked curve. Its two finite residues determine the form. In fact the forms
+\[
+                     dx/x,\qquad d\log(1-x)
+\]
+have residues $(1,0),(0,1)$ at 0 and 1. Subtract these terms. A remaining form has no finite poles, hence is polynomial times $dx$ on the affine line. At infinity even a constant times $dx$ has a double pole. Comparison of Laurent coefficients forces zero. This proof works over the integers, rationals and each $\mathbb Z/p^m$, hence on compatible completions. In particular the coefficient in the first chart is
+\begin{equation}
+N+\frac{x}{x-1}M .                       \label{e:9}
+\end{equation}
+Restriction to the $\partial$ first chart already detects both matrices. For a global flag with identified grades $\mathcal L^i$ times free multiplicities, evaluating $[e]$ on the adjacent subquotients gives \emph{integer} residue matrices. Their values are independent of a splitting since $v_0=1$ on these arrows.
+
+\subsection{Increasing deformation orders}\label{s:13}
+Take two flags on the same chart groupoid with the same identified graded pieces and compare maps with a prescribed block diagonal on those pieces. Each has adapted bases on the atlas, since free quotients split over an affine. At the finite orders and $p$ precisions one may choose compatible bases by lifting and correcting by upper unipotent changes. Equivalently one can lift a splitting from a quotient by lifting its component maps from a free module.
+
+Solve the intertwining equations in increasing gap $j$ between distinct weights. In a fixed gap solve in increasing order $r$ in $t$, starting at zero. After all lower gaps have been solved, write $T,T'$ for the transports and $B$ for the provisional map. Its error $B_{\rm target}T-T'B_{\rm source}$ in block $(i,i+j)$, divided by the diagonal $U^i$, is additive with the character $U^j$ on the first arrow. Indeed the error of a composite is the second error times the first transport plus the second primed transport times the first error. On the layer $t^r/t^{r+1}$ the factor $t_{\rm target}^r=t_{\rm source}^r v_0^r$ raises the exponent to
+\[
+                                 k=j+r .
+\]
+This uses \sref{6} to identify the coefficient even on the arrow and string rings. An unknown correction changes this cocycle by exactly the coboundary in \sref{11}. For $k=1$ the obstruction vanishes if the proposed diagonal intertwines the two pairs of adjacent residues, by \eqref{e:8}--\eqref{e:9}. All later steps are solvable after inverting $k$. The solutions are unique over the rationalized coefficient rings, by the last assertion of \sref{11}. Integral uniqueness also holds by torsion-freeness.
+
+More explicitly at a fixed deformation order $t^N=0$ and largest weight difference $d$, between \emph{integral} flags with integral graded map, a common denominator for this construction is
+\begin{equation}
+B_{d,N}=\prod_{j=1}^d\prod_{r=0}^{N-1}(j+r).
+                                                                    \label{e:10}
+\end{equation}
+At each step the error is linear in the provisional map. Clear its accumulated denominator, solve using one factor $k$, and lift the correcting chart function to the current order. Such lifts exist by the atlas presentation and \sref{6}. Rectangular maps and repeated weights use blocks and the same denominator. No assertion of a common denominator as $N\to\infty$ is needed.
+
+This lemma is valid for maps of underlying filtered bundles. It gives no new local Frobenius by itself. When one of the flags is rational with bounded denominators at a fixed order, the same proof yields a finite common bound by also clearing its coefficients at each step. For example if $D$ clears both transports at that order one can use $D^{dN} B_{d,N}$, since one error step contains at most one transport in each term. Insert the missing gaps as empty steps when necessary.
+\input{chapters/example13}
+
+\input{chapters/weightone}
+
+\concord{The general calculation follows \scite{151}{10--13}. The two polynomial calculations are included for this edition.}
+
+\input{chapters/sharpcocycle}
+
+\input{chapters/diagonalcost}

@@ -1,0 +1,137 @@
+\chap{A determinant of the same complex}{determinantlimit}
+The complex \eqref{eq:cyclecomplex} also gives the factors of the weight line. We compute its tangent determinant relative to the zero-trace divisor. This calculation will identify a single rational series at every prime, before passage to the real character.
+
+\subsection{Removing the invertible directions}
+In ordinary series coordinates $c_j$, linearize multiplication by $d$ at the additive identity. Through order $b$ this gives a map of free modules of rank $b$. Its matrix is diagonal with entries $\tau_j(d)$ for $1\le j\le b$. Indeed at a square-zero input the $j$th trace is $j\epsilon h_j$. Compute the output over universal torsion-free variables and then specialize. This also proves that on these coordinates an arrow $v$ acts by the diagonal $\tau_j(v)$. Thus the positive indices split individually in the tangent complex. We can discard the summands whose differential is a unit on the whole geometric locus.
+
+\begin{lemma}\label{lem:essentialindices}
+Among $j>1$ the surviving indices are precisely the prime powers.
+\end{lemma}
+\begin{proof}
+On a geometric field of characteristic $p$, write $j=p^a m$ with $p\nmid m$. Then $\tau_j(d)=\tau_m(d)^{p^a}$. By Theorem~\ref{thm:geomimage} this is nonzero whenever $m>1$. In characteristic zero all $j>1$ give nonzero traces. The field criterion for a unit proves the assertion for mixed indices. For $j=p^a$ the trace vanishes in characteristic $p$ and such fields occur, for example by taking $V_p(1)$ and unit components in \eqref{eq:cycledecomp}. This proves necessity. A discarded two-term complex is contractible by the inverse of its differential.
+\end{proof}
+
+Put $t=\tau(d)$ and $d^\circ=d-\alpha(t)$, the unique additive subtraction of the single letter with this trace. In the surviving positive directions the two tangent matrices at $d$ and $d^\circ$ have entries
+\[
+               \tau_{p^i}(d),\qquad
+               \tau_{p^i}(d^\circ)=p b_{p,i}(d).
+\]
+We keep the trace direction itself unnormalized, with determinant $t$. For $t^N=0$ over the rationals form the relative determinant
+\begin{equation}\label{eq:relativdet}
+       D_{\rm rel}(d)=t\prod_{\substack{p^i<N\\ i\ge1}}
+                 \frac{\tau_{p^i}(d)}{\tau_{p^i}(d^\circ)} .
+\end{equation}
+Extra factors are one, so increasing the tangent truncation has no effect once it contains the indicated indices. This relative determinant uses the same input coordinates in both maps. A common change of bases cancels on each positive summand.
+
+\begin{theorem}[The integral line of the relative determinant]\label{thm:detline}
+The rational sections \eqref{eq:relativdet} have a canonical integral transition obtained by computing their ratio before truncation. This transition gives $\LL$ under Theorem~\ref{thm:cyclesource}, and the section is precisely $D$ of \sref{29}. On the based $p$-cyclic presentation in the frame \eqref{e:5} the determinant through the $p$-indices $1,p,\ldots,p^{b-1}$, normalized at the trivial character, has scalar
+\begin{equation}\label{eq:averagedtrace}
+                  H^{[b]}(q)=\frac{[p^b]_q}{p^b}.
+\end{equation}
+These scalars converge coefficientwise to one and the same rational series $H(q)$ at every prime. On each $A_n[1/p]$ the convergence also holds in the weighted topology. In particular in the cyclic frame the unnormalized section has scalar $pH(q)$.
+\end{theorem}
+\begin{proof}
+With $d'=dv$ the ratio computed over the universal rational variables with the trace factor removed symbolically is
+\[
+ \tau(v)\prod_{p^i<N}
+          \frac{b_{p,i}(d)\,\tau_{p^i}(v)}{b_{p,i}(d')} .
+\]
+All indices in such products have $i\ge1$. Each quotient is an integral unit by the field test. For omitted indices it is one by \eqref{e:2}. The ratios compose by multiplication and agree with \eqref{e:4}. In particular the integral formula specializes independently of any cancellation in a particular test ring. If two all-order transitions give the same section equation with the specified determinant in these frames, they agree. Over rational universal variables work one order further and cancel $t$ using the successive layers of Lemma~\ref{thm:flat}, then use integer torsion-freeness. For the full presentation one may use the same calculation on the projected arrows, or the unique mixed lifts of \sref{33} after the faithfully flat refinements there.
+
+For the cyclic calculation, first discard the off-prime factors by their inverse in \eqref{e:5}. They are integral units there. At finite depth use the matching partial frame $\prod_{i=1}^{b-1}b_{p,i}(d)$ for the remaining positive directions. Multiplication by this frame gives
+\[
+         P_0\prod_{i=1}^{b-1}\frac{P_i}{p}
+                 =p\,\frac{[p^b]_q}{p^b}.
+\]
+The value at $q=1$ is $p$. Thus the normalization in \eqref{eq:averagedtrace} is forced by division by the value at the trivial character. This operation concerns a rational section. It does not divide the integral prime modification by $p$. The partial frames converge to the frame of \sref{9}. We take matching partial products first, since the nilpotent trace of a finite-order rational test cannot simply be replaced by an arbitrary $P(q)$.
+
+In degree $j$ the normalized expression has coefficient
+\[
+               \frac1{j+1}\binom{p^b-1}{j}
+                  \longrightarrow \frac{(-1)^j}{j+1}
+                        \qquad\text{in }\Q_p .
+\]
+For $b\ge n$ the expression on $A_n[1/p]$ is $p^{1-n}\Delta_n$ times the product in Lemma~\ref{lem:witnesslimit} ending at $b-1$. This gives the asserted stronger convergence to $p^{1-n}\Delta_n H_n=H(q)$. In particular the cyclic value is defined by this convergent calculation, with no evaluation of an infinite rational section on arbitrary real divisors.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\small}]
+\node(a) at (0,0) {$d\star-$ on the path complex};
+\node(b) at (0,-1.55) {$t\displaystyle\prod_{p^i<N}\frac{\tau_{p^i}(d)}{\tau_{p^i}(d^\circ)}$};
+\node(c) at (-3.1,-3.4) {$[p^b]_q/p^b$};
+\node(d) at (3.1,-3.4) {$\LL,\quad U(d,v)$};
+\node(e) at (-3.1,-5) {$H(q)=\log q/(q-1)$};
+\node(f) at (3.1,-5) {$\|\eta(Q)\|=H(Q)^{-1}$};
+\draw[->](a)--node[right] {relative tangent determinant}(b);
+\draw[->](b)--node[above,sloped] {cyclic frame}(c);
+\draw[->](b)--node[above,sloped] {frame change}(d);
+\draw[->](c)--node[left] {$b\to\infty$ in $\Q_p$}(e);
+\draw[->](e)--node[above] {positive character}(f);
+\end{tikzpicture}
+\caption{The last arrow uses the normalized vector on the real character line. The limit in the left column is taken at a finite prime. Substitution of a fixed real number into that sequence of polynomials would give a different limit.}
+\label{fig:determinant}
+\end{figure}
+
+\subsection{The letter of the cyclic presentation}
+The letter used to form the divisor also supplies the power comparison. In the series ring put
+\[
+             d(q)=1+\alpha(q)+\cdots+\alpha(q)^{p-1}.
+\]
+The operations in this display are ring operations, so its traces are $[p]_{q^j}$. We use its $p$-component. For a unit winding $h$ the identity
+\[
+      d(q^h)[h]_{\alpha(q)}=d(q)[h]_{\alpha(q)^p}
+\]
+is just grouping the same finite multiset in two ways. The denominator $[h]_{\alpha(q)}$ is a unit on the $p$-component by its first coordinate. This gives the divisor arrow, before any evaluation at a root. Its product of trace ratios through index $p^{b-1}$ is
+\begin{equation}\label{eq:telescopetrans}
+             \prod_{i=0}^{b-1}\frac{[h]_{q^{p^{i+1}}}}{[h]_{q^{p^i}}}
+               =\frac{[h]_{q^{p^b}}}{[h]_q}
+               \longrightarrow\frac{h}{[h]_q}.
+\end{equation}
+The limit follows from $q^{p^b}\to1$ on every fixed disc. This is the source-to-target factor. Its inverse is $R_h$ on the normalized step line, including at the primitive characters. Formula \eqref{eq:telescopetrans} uses no quotient of two zero values of $H$.
+
+The group of invertible individual letters is represented by $\Z[T,T^{-1}]$, since $\alpha(x)\alpha(y)=\alpha(xy)$ and $\tau\alpha(x)=x$. Its identity ideal is generated by the trace difference $T-1$. Thus the line $\mathcal P$ of \S\ref{sec:augmentation} and the two-term boundary of \S\ref{sec:loopline} can be formed from this group inside the same coefficient functor. On the universal letter the boundary is the trace of $\alpha(T)-1$. The power maps $F_h$ give its geometric sums by Proposition~\ref{prop:loopmap}. The primitive time direction has an integral description here. A natural endomorphism of the group of individual letters is $T\mapsto T^k$, $k\in\Z$, since a Laurent unit over $\Z$ is a signed monomial and the identity fixes its sign. Differentiation at one therefore gives the lattice $\Z$ in the real tangent endomorphisms, with the identity operation as generator. In particular time one corresponds to the identity winding. We use the ordinary absolute value on this copy of the real numbers.
+
+\subsection{A comparison on positive real characters}
+There is a second computation of the real norm that uses the very same finite sums. It has the advantage that the limit exists on the entire positive chamber. It neither evaluates a $p$-adic limit in the real numbers nor requires a bound on the denominators of an unknown analytic continuation.
+
+\begin{theorem}[Normalized comparison on the letter group]\label{thm:realtrace}
+Let $Q$ be a positive real character of the infinite cyclic group, written by its value on the positive generator. Pull the trace difference of its letter back along the unique positive $m$th root, and express the $m$-fold power map in the identity-normalized line. Its scalar is
+\[
+           C_m(Q)=\frac{[m]_{Q^{1/m}}}{m}.
+\]
+As $m\to\infty$ these scalars have a positive limit, independent of the sequence of integers tending to infinity. With $Q=1+u$ the formal Taylor coefficients of this limit are the inverse series of the normalized determinant of Theorem~\ref{thm:detline}. In the identity lattice just described, the corresponding metric on the based character line and the positive logarithmic cost on consecutive weights are
+\begin{equation}\label{eq:degreefromtrace}
+ \|\eta(Q)\|=\frac{Q-1}{\log Q},\qquad
+ \deg_{\rm meas}(0,\ldots,d)=
+      \frac{d(d+1)}2\log\!\left(\frac{Q-1}{\log Q}\right)
+\end{equation}
+with continuous values at one. For $XYXYX$ the coefficient is $15$.
+\end{theorem}
+\begin{proof}
+The map of identity ideals sends the generator to $[m]_{Q^{1/m}}$ times the generator. On the conormal line at one the multiplier is $m$ by differentiation, so the normalized comparison has the displayed scalar. Equivalently the trace of the finite list of $m$ successive powers of the root is divided by its trace at the trivial letter. For $Q\ne1$ the geometric sum gives
+\[
+             C_m(Q)=\frac{Q-1}{m(\exp((\log Q)/m)-1)} .
+\]
+The denominator tends to $\log Q$, uniformly on compact subintervals of the logarithmic coordinate by the exponential series. The quotient extends at zero in that coordinate since $(e^v-1)/v$ has value one. At $Q=1$ all scalars equal one.
+
+For a formal comparison put $L=\log(1+u)$. In $\Q[[u]]$ one has
+\[
+       C_m(1+u)^{-1}=
+       \frac{L}{u}\left(\sum_{j\ge0}\frac{L^j}{(j+1)!\,m^j}\right).
+\]
+In each coefficient this is a polynomial in $1/m$ with constant the corresponding coefficient of $H$. Thus the real limiting inverse has the same rational coefficients as the limit at every finite prime. Inverting at constant one proves the assertion. This equality has been obtained from the two finite expressions.
+
+The real vector in primitive time corresponding to the step is the limit of the normalized power maps expressed in the identity frame. Its absolute value is the stated norm. Equivalently the section with scalar $H(Q)$ in the step frame is the unit time vector, since multiplication gives one. For every $h\ge1$ the identity $C(Q^h)=R_h(Q) C(Q)$ follows by geometric summation. This also proves uniqueness among continuous norms making these maps isometric and giving the identity endomorphism length one, by Theorem~\ref{thm:augnorm}. Tensor powers add the logarithms with multiplicities $0,\ldots,d$. In the factorial basis at order $a$ the factor $a!$ cancels against its finite valuations as in \sref{30}, leaving exactly \eqref{eq:degreefromtrace}.
+\end{proof}
+
+\begin{example}[Two directions of passage to a limit]
+At $Q=4$, subdivision into two gives $3/2$ and subdivision into four gives $3/(4(\sqrt2-1))$. The limiting length is $3/\log4$. In contrast $[2^b]_4/2^b$ is unbounded over the real numbers. The two normalized products agree through their stated formal comparisons, with opposite directions of the maps. They are not the same pointwise sequence.
+\end{example}
+
+\subsection{What the comparison recognizes}
+We have a single coefficient functor with its one-letter monoid, trace paths, marked changes and powers. Its geometric image criterion gives the arithmetic divisors. Its relative tangent determinant gives the integral weight line and the normalized scalar germ. Its invertible letters give the identity lattice and the measured real comparison. All of these constructions precede the choice of a flag. For a flag with the hypotheses of \cross{gluing}, Theorem~\ref{thm:cyclesource} transports the integral descent result to this presentation. For a cyclic flag, \cross{witnessderivative} identifies the mixed derivatives once the marked transport is supplied. None of these steps requires identifying a primitive character with a point having trivial winding action.
+
+There is a precise limit to an interpretation of this result as absolute recognition. Suppose one forgets the based letter and asks for an ordinary positive character as a functorial scalar of the arithmetic divisor alone, represented by a global invertible function of $\Y$. Theorem~\ref{thm:scalars} forces that function to be $1$ or $-1$, so positivity forces $1$. Even on a fixed rational infinitesimal order a scalar invariant is constant by the proof of that theorem. Thus a variable $Q$ cannot be recovered in this way. The distinction is already visible in \eqref{eq:averagedtrace}: the input letter varies on a presentation, while the relative determinant transforms as a section.
+
+Likewise the conditions on the real character cannot simply be dropped. On an unmeasured real line, retaining the same arithmetic maps and its value at confluence but imposing no realization of the power maps by isometries, the rescaling $1+(\log Q)^2$ still produces the counterexample of \eqref{eq:badmetric}. Our construction gives an actual comparison on the based character family. Identifying a separately given absolute geometry with these marked paths, this character family and this time comparison requires a functor on its tests and a comparison of measurements. In particular we have no identification of an arbitrary real point of such a geometry with a letter on this family. Nor do these results bound the radical of an arbitrary rational triple.

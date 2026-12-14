@@ -1,0 +1,60 @@
+\subsection{Following a pole through the lattice construction}\label{sec:orbitexample}
+Here is a scalar example in which a natural correction from the proof removes a pole and leaves a nonzero regular term. We use weights $0,2$, the identity step and the two split diagonal matrices
+\[
+                  G_0=\operatorname{diag}(1,P^2),\qquad
+                  W_{h,0}=\operatorname{diag}(1,R_h^2).
+\]
+A shear $I+c e_{01}$ changes their upper entries to
+\[
+                  g=cP^2-\varphi c,\qquad
+                  b_h=cR_h^2-\gamma_h c .
+\]
+Since both come from one shear, all squares hold on the puncture. Choose $c=-u^{-1}$ and set $s=q^p-1=uP$. Then
+\[
+ g=s^{-1}-P^2/u,\qquad
+ \widetilde g=s^{-3}-u^{-3}.
+\]
+Under the transform in \eqref{eq:ds18}, let $V(n)=\binom{n-1}{2}$, with $V(0)=1$. The transform of $\widetilde g$ is
+\[
+                  F(n)=\mathbf1_{p\mid n}V(n/p)-V(n).
+\]
+We compute with the actual constant spatial mode. In particular $F(0)=0$. The correction of \cross{lattice} has transform
+\begin{align*}
+ C^\flat(n)&=\sum_{i\ge1} F(p^i n)
+   =\lim_{L\to\infty}\bigl(V(n)-V(p^L n)\bigr)\\
+   &=V(n)-1 .
+\end{align*}
+The limit follows from continuity, including at $p=2$ since $V$ is integer-valued and continuous over $\Q_2$. At that prime the first values are
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$n$&0&1&2&3&4&5&6\\
+\midrule
+$V(n)$&1&0&0&1&3&6&10\\
+$F(n)$&0&0&0&$-1$&$-3$&$-6$&$-9$\\
+$C^\flat(n)$&0&$-1$&$-1$&0&2&5&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.05cm,y=1cm,>=stealth]
+\foreach \i/\t in {0/n,1/pn,2/p^2 n,3/p^3 n}{
+ \node (a\i) at (\i,0) {$V(\t)$};}
+\node (m) at (4.15,0) {$\cdots$};
+\node (t) at (5.3,0) {$V(0)$};
+\foreach \i/\j/\lab in {0/1/pn,1/2/p^2 n,2/3/p^3 n}{
+ \draw[->] (a\i)--node[above,font=\footnotesize] {$F(\lab)$} (a\j);}
+\draw[->] (a3)--(m);\draw[->,dashed] (m)--(t);
+\draw[thick] (0,-.36)--(0,-.62)--(5.3,-.62)--(5.3,-.36);
+\node at (2.65,-1.02) {$C^\flat(n)=V(n)-V(0)$};
+\end{tikzpicture}
+\caption{Each edge is labeled by the value on the left minus the one on the right. The last value is a $p$-adic limit. Omitting it changes the regular frame.}\label{fig:telescoping}
+\end{figure}
+
+Since the constant function one corresponds to $u^{-1}$, take $C=u^{-3}-u^{-1}$. The correcting shear has entry $u^2C=u^{-1}-u$. Its sum with the original shear is $-u$. The resulting upper entries are
+\[
+           g'=s-uP^2,\qquad b_h'=h u R_h-u R_h^2,
+\]
+both regular, simultaneously for every unit label. Adding $u$ to the shear now returns the split matrices. Thus the procedure recovered the regular lattice while leaving a harmless regular change of basis. This calculation exhibits the distinction between uniqueness of a lattice with identified puncture and uniqueness of its displayed basis.

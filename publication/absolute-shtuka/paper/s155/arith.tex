@@ -1,0 +1,81 @@
+\section{A factorial computation at precision four}\label{s155:sec:factorial}
+Here and below write $t=u^{-1}$, and let $L_4=(\Z/4)((u))$, $L_2=\F_2((u))$. The substitutions $\varphi(q)=q^2$ and $\gamma_h(q)=q^h$ are defined in $L_4$ since their new values of $u$ are invertible Laurent series modulo four. On $L_2$ the first substitution is squaring. Put
+\[
+                 b=[z]d_F(q,z),\qquad D_h=[z]d_h(q,z).
+\]
+We give the full principal parts and the constant terms. The Laurent precision is important since positive terms can be discarded only after the additive equation is solved.
+
+\begin{theorem}\label{s155:th:principal}
+With $\eta_h=(h^2-1)/24\in\Z_2$ we have
+\begin{align}
+ b&=2\beta,\qquad
+ \beta=t^6+t^5+t^4+t^3+t^2+t+O(u)\quad\text{in }L_2 ,
+                                                        \label{s155:eq:beta}\\
+ D_h&=\eta_h(1+2t)+2 O(u)\quad\text{in }L_4 .       \label{s155:eq:dpart}
+\end{align}
+In \eqref{s155:eq:beta} the constant term of $\beta$ is zero. In particular its class modulo $x\mapsto x^2+x$ is $t^5+t$.
+\end{theorem}
+
+\subsection{Prime calculation}
+We use the factorial cutoff and the shell primitive of \cite[\involume{ch:primepowers}{\S15}]{s155:K}, stating the inputs explicitly. For $v$ odd set $c_j(v)=[T^j](1/[v]_{1+T})$, and set it to zero for even $v$. Here $[v]_Q=(Q^v-1)/(Q-1)$. The cutoff for $\nabla f(v)=f(v+1)-f(v)$ gives
+\begin{equation}\label{s155:eq:cut}
+          v_2(\nabla^n c_j(0))\ge\max(0,v_2(n!)-j).
+\end{equation}
+For the coefficient linear in $z$ differentiate the shell primitive in its point variable at one. The input series before differentiation on shell $l$ is
+\[
+      -\sum_{j\ge0} (q^{2^{l+1}}-1)^{j-1}
+                 \sum_{v\ge1} 2^l v c_j(v)
+                   \big((qV)^{2^l v}-q^{2^l v}\big).
+\]
+The inner sums are interpreted as rational generating functions at fixed precision, as in that primitive. Differentiation supplies a second factor $2^l v$. Thus shells $l\ge1$ vanish modulo four by integrality of the rational generating functions on the puncture. Indeed at each Laurent precision their denominators are powers of $1-q^{2^l}$, units in the reduced Laurent ring, with convergence as in the cited primitive. On the remaining shell $v^2\equiv1\bmod4$ for odd $v$. Therefore
+\begin{equation}\label{s155:eq:computeb}
+ b=-\sum_{j\ge0} (q^2-1)^{j-1}
+       \sum_{n\ge0}\nabla^n c_j(0)\,\frac{q^n}{(1-q)^{n+1}}
+                      \quad\bmod4 .
+\end{equation}
+The inner identity follows by summing the finite Newton expansion modulo four, using $\sum_{v\ge0}\binom vn Y^v=Y^n/(1-Y)^{n+1}$. We substitute only after summing.
+
+To bound the calculation, $v_2(n!)\ge\lfloor n/2\rfloor+\lfloor n/4\rfloor>3n/4-2$. A contributing $n$ has $n<4(j+4)/3$ by \eqref{s155:eq:cut}. Also
+\[
+                 (q^2-1)^{j-1}=u^{2j-2}+2(j-1)u^{2j-3}\pmod4 ,
+\]
+including $j=0$. Hence each term has order at least $2j-4-n$, positive for $j\ge15$. The remaining calculation fits the following table. Each row gives the contribution to $b$, with the leading minus in \eqref{s155:eq:computeb} included.
+\[
+\begin{array}{c|rrrrrrr}
+\toprule
+ j&t^6&t^5&t^4&t^3&t^2&t&1\\ \midrule
+0&2&2&3&3&0&0&0\\
+1&0&0&3&1&1&3&0\\
+2&0&0&2&2&2&2&0\\
+3&0&0&2&0&1&3&1\\
+4&0&0&0&0&2&2&3\\
+6,7\ \text{(each)}&0&0&0&0&0&0&2\\
+5,\ 8\text{ through }14&0&0&0&0&0&0&0\\ \midrule
+ \text{sum modulo four}&2&2&2&2&2&2&0\\
+\bottomrule
+\end{array}
+\]
+For reproducibility the finite recursion starts with $c_0(v)=v\bmod4$ on odd arguments. For $j>0$ use
+\[
+           c_j(v)=-v\sum_{k=1}^j\binom v{k+1}c_{j-k}(v)\pmod4 .
+\]
+Take successive differences of the lists on $0\le v<32$, using the first entry at each stage as $\nabla^n c_j(0)$. The two exponents $s=2j-2,2j-3$ of the outer Laurent factor contribute at $u^{s+i-n-1}$ with multiplier $(-1)^n\binom ni$ times $1,2(j-1)$ respectively. This gives the displayed rows with zero entries at all lower orders. By Theorem~\ref{s155:th:pair} the entire $b$ is even. Finally
+\[
+       (t^3+t^2)^2+(t^3+t^2)=t^6+t^4+t^3+t^2 .
+\]
+Every element $e\in u\F_2[[u]]$ is $x^2+x$ with $x=\sum_{j\ge0}e^{2^j}$. This proves the prime and the class assertions.
+
+\subsection{Winding calculation}
+For the winding use the measure from \cite[\involume{ch:unitpowers}{\S14}]{s155:K} with generating series
+\[
+    F_h(V)=h^2 K(V^h)-K(V)=\int_{\Z_2} V^a\,d\mu_h(a),
+           \qquad
+    D_h=\int_{a\ne0}\frac{a}{q^a-1}\,d\mu_h(a) .
+\]
+The second identity is the derivative of the winding primitive in degree one. Symmetry of $F_h$ under inversion makes the measure invariant under $a\mapsto-a$. Restriction to $2^l\Z_2$ is the pushforward of $2^l\mu_h$ under multiplication by $2^l$. Indeed the average of $K(\xi V)$ over $2^l$th roots of unity is $2^l K(V^{2^l})$ by logarithmic differentiation of the geometric sum identity. The map $\xi\mapsto\xi^h$ permutes these roots. Restriction of the regular difference therefore gives the claimed equality of generating series. In particular the unit mass is $-F_h(1)=(h^2-1)/12$, and the mass of $1+4\Z_2$ is $\eta_h$ by symmetry.
+
+Pair opposite units on each shell. The factor from an opposite pair is $a(1+2/(q^a-1))$. Shells $l\ge1$ therefore contribute zero modulo four since the measure and $a$ both supply $2^l$. On the representatives $a\in1+4\Z_2$ the factor is $1+2t+2O(u)$ modulo four. In fact $(1+u)^a-1=u+O(u^4)$ modulo two there. This proves \eqref{s155:eq:dpart} and Theorem~\ref{s155:th:principal}.\hfill$\square$
+
+\begin{remark}\label{s155:rem:cont}
+The degree-one formulas extend from odd positive integers to all $h\in\Z_2^\times$. In the regular difference $F_h$ the coefficients are continuous in $h$ by binomial expansion, after the leading poles cancel. The masses of fixed residue classes are continuous by the finite averaging formula, or by reduction of this integral series in the finite group rings. On the unit representatives above, each Laurent coefficient needed modulo four is a continuous function of the representative and has a uniform lower bound on exponents. The same calculation thus gives coefficientwise continuity of $D_h$ at this precision. The substitution on $u$ is continuous as well.
+\end{remark}

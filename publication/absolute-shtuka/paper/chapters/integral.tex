@@ -1,0 +1,76 @@
+\chap{An integral line and the scalar ring}{integral}
+The invariant functions will be integers. The transition law of the weight line is also integral, even though its simplest expression uses a product of rational functions. Both assertions require control of torsion.
+
+\subsection{Universal rings, including arrows}\label{s:6}
+Write $C_N$ for any one chart or fixed finite string of charts and arrows of \sref{3} at $t^N=0$, using the first divisor coordinate of the initial vertex. Later divisor coordinates differ by units. The rings use actual Witt coordinates, their displayed equations and the indicated inverses. In particular on objects they are polynomial rings over $\mathbb Z[t]/t^N$ with the inverses in \eqref{e:1} and $(1-a)^{-1}$.
+
+\begin{lemma}[Integral layers]\label{thm:flat} These rings are torsion-free over the integers. Their successive $t$ layers through order $N-1$ are the corresponding $C_1$ by multiplication by $t^i$. The statements persist after $p$-adic completion.
+\end{lemma}
+
+\begin{proof}
+
+
+To see this eliminate successive divisor targets by $d'=dv$, leaving unrestricted Witt units $v$. On a same-label arrow put $u=1+t_i h_0$ and use this to eliminate the next equation of the marked point. On a mixed arrow the first-coordinate equation is linear in the next affine variable with a unit coefficient on the overlap. In the three coordinates the possible relations up to sign are $a+b-1$, $ab-1$, $(1-a)b-1$ and their reversals. The required inverses are exactly among the indicated open conditions. Eliminate this variable as well. The remaining equations specify the positive Witt coordinates in each witness relation.
+
+Modulo $(p,t)$ take the equations for primes $l\ne p$ in increasing index for each $l$. They solve for the next witness coordinate with a unit coefficient, using ghosts and \eqref{e:1}. At $p$ the divisor is $V(D)$ with $D$ a Witt unit. The identity $V(D)H=V(D F H)$ follows by ghosts on universal variables. The first-coordinate relations have already been imposed. The higher equations therefore prescribe $F H$ with right-hand side independent of the witness coordinates on that arrow, since $t_i=0$. In characteristic $p$ these prescribe successively the $p$th powers of $H_0,H_{p,1},\ldots$. Earlier off-prime equations have eliminated their own distinct variables, even though they can use $H_0$. Consequently these equations form a regular sequence in each finite initial calculation. This argument works one arrow at a time. The remaining vertex coordinates at $t=0$ depend just on the first vertex and label changes. Inverting the unit ghosts of $v$ and the required divisor coefficients poses no condition on new witness variables. The statement on $F$ follows from the usual Witt identities, equivalently the triangular coordinates of \scite{139}{2}.
+
+Here are details justifying the lifting argument. At $t=0$ over $\mathbb Q$ all higher equations solve by ghosts. Over $\mathbb Z$ proceed one equation at a time. Given an integer-torsion-free previous quotient, injectivity of the new equation over $\mathbb Q$ gives injectivity over $\mathbb Z$. Injectivity modulo every prime then gives torsion-freeness of the next quotient by reducing a relation $p b=f c$ and cancelling $p$. For powers of $t$, before imposing the equations the layers are copies of the reduction at zero, also after localization. If the next equation is regular modulo $t$, comparison of the first surviving layer proves that its multiplication is strict for this finite filtration. The quotient layers are therefore the quotients by the reduced equation. This proves the lemma for finite sets closed under the used predecessor coordinates. Passing to directed unions proves it for all coordinates, since each relation and each witness for a relation is finite.
+
+The layer sequences remain exact modulo $p^k$ because the successive quotients are integer-torsion-free. Completion preserves these short exact sequences by lifting successively, using surjectivity of reduction on the kernels. The completion itself has no $p$-torsion since an element killed by $p$ modulo $p^{k+1}$ comes from $p^k C_N$. These arguments apply to the chartwise vector and matrix spaces as well. 
+\end{proof}
+
+
+At order $N$ the algebra of functions in the inverse system of all $p$-nilpotent tests on the presented affine is precisely this completion. Indeed test at the universal rings $C_N/p^k$ and their reductions. No equality on just field-valued tests will suffice below.
+
+\subsection{The scalar ring}\label{s:7}
+\begin{theorem}[Global scalars]\label{thm:scalars} The ring of global functions on $\mathcal Y$ is $\mathbb Z$. This already holds at any fixed $N\ge1$. 
+\end{theorem}
+
+\begin{proof}
+On a chart over the rationals the higher ghosts are independent units. Arrows with first unit 1 and the same spatial coordinate can vary all those ghosts freely, with higher witnesses uniquely determined. Thus an invariant function depends only on $t$ and $a$. Next use $v_0=2$, $h=0$ at the first coordinate to double $t$ without changing $a$. This kills every positive coefficient. At $t=0$ the functions on the three charts glue to a regular function on $\mathbb P^1_\mathbb Q$, hence a constant by comparing polynomials in $x$ and $1/x$. Integer torsion-freeness injects each integral chart into its rationalization. Evaluation at the point of \sref{5} makes the constant integral. Conversely all integers work. 
+\end{proof}
+
+
+The tensor unit of the underlying bundle category therefore acts by this one integer on the root section and on all its reductions. The same is true after adding local Frobenius maps to the unit since the integer maps commute with them. This proves the compatibility sought in the unit calculation \scite{U}{1--5} \emph{for this independently presented coefficient geometry}. A natural map on ratios is obtained by the power with this exponent, as in \scite{U}{5}. The integer is recovered without postulating compatibility of unrelated local scalars. The real normalization of \scite{150}{20} still uses the stated lattice-volume convention.
+
+\subsection{A line with all the winding factors}\label{s:8}
+At finite order put
+\[
+ g(d)=\prod_{p,j\ge1}
+          \frac{w_{p,j}(d)}{p\, b_{p,j}(d)}
+     =\prod_{p,j\ge1}\left(1+\frac{t^{p^j}}{p\,b_{p,j}(d)}\right)
+       \quad\text{over }\mathbb Q .
+\]
+Only terms $p^j<N$ contribute. The notation ranges over primes and positive indices. For $d'=dv$ write
+\begin{equation}
+U(d,v)=v_0\frac{g(d')}{g(d)}
+     =v_0\prod_{p,j\ge1}
+              \frac{b_{p,j}(d)w_{p,j}(v)}{b_{p,j}(d')}.             \label{e:4}
+\end{equation}
+The second expression is an integral unit by \eqref{e:2}. Its apparently infinite product is finite at each order, with all omitted factors exactly 1. It is multiplicative on composable arrows, also directly by cancellation in the second expression. Define $\mathcal L$ by \emph{source to target} transport $U$. At $t=0$ its transport is $v_0$. The rational symbol $D=t g(d)$ satisfies $D'=U D$. In this notation a quotient of expressions vanishing at $t=0$ will always be computed before truncation.
+
+\subsection{Comparison with a local winding}\label{s:9}
+On a $p$ chart use $d=P([q])$ with $P=[p]_q$, writing $P$ also for the polynomial. Here $t=P(q)$, \emph{distinct from} $q-1$. The divisor frame at the other primes may be filled by the constant positive ghosts 1 as in \sref{4}. For each $j\ge1$ put $\theta_j=[p]_{q^{p^j}}$, so
+\[
+        b_{p,j}(d)=(\theta_j-P(q)^{p^j})/p .
+\]
+Use its integral polynomial interpretation. Write $g_{\ne p}$ for the product omitting the prime $p$, and set
+\begin{equation}
+s(q,d)=\frac{\prod_{j\ge1} b_{p,j}(d)}
+                                     {g_{\ne p}(d)}.               \label{e:5}
+\end{equation}
+This is an integral unit in the completed chart. Indeed $q^{p^j}-1$ belongs to $(p,q-1)^{j+1}$ by induction, so $\theta_j-p$ has that order or higher. Also $P(q)^{p^j}$ has order at least $p^j$. Division of their difference by $p$ loses just one order in $\mathbb Z_p[[q-1]]$. The other-prime factors have unit denominators and grow in order with their indices. The first product consists of units, as seen by reducing modulo $(p,q-1)$. The argument includes $p=2$.
+
+In the frame change multiplying coordinates by $s$ the source-to-target transition becomes
+\begin{equation}
+\frac{s(r,d')}{s(q,d)}U(d,v)
+         =v_0\prod_{j\ge1} w_{p,j}(v)
+         =\lim_b\frac{[p^b]_r}{[p^b]_q}.                          \label{e:6}
+\end{equation}
+Use finite products of \eqref{e:2} first, then take limits. For the middle expression the partial products converge by the first equality or by \scite{136}{2}. On the regular universal winding overlap $P(r)=P(q)v_0$ and $\theta_j(r)=\theta_j(q)w_{p,j}(v)$, so the last equality uses integral ratios before specialization. This is exactly the inverse of the target-to-source convention of \scite{136}{2}. The charts and their overlaps detect the local comparison by \scite{139}{8--15}. Thus $\pi_p^*\mathcal L$ is the underlying line of the earlier arithmetic $L$, with its local Frobenius supplied there.
+
+At a primitive $p$th root $q=\zeta$ one has $P(q)=0$ and $s=1$. Indeed all $\theta_j=p$, so the indicated polynomial quotients give 1 by evaluation first over the torsion-free cyclotomic ring. The $p$-component $P([\zeta])$ is exactly $V_p(1)$ by its ghosts there. The extra ghosts in the chosen filling are units, and changing them at $t=0$ with $v_0=1$ has transition 1. This special value will fix the normalization of the two residues.
+
+\concord{Adapted from \scite{151}{6--9}.}
+
+\input{chapters/ghostbound}

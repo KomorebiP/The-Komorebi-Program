@@ -1,0 +1,77 @@
+\subsection{A second family with bounded degree}\label{sec:degreefall}
+The sharp upper slope of Theorem~\ref{thm:factor} conceals a different subsequence. The drop at $j=27$ in Figure~\ref{fig:degreefall} suggests comparing $j=p^\ell+2$ to $j=3$. We can compute this comparison at every prime.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.285cm,y=.118cm,>=stealth,font=\footnotesize]
+\foreach \k in {10,20,30,40}{\draw[black!17] (0,\k)--(40,\k);\node[left] at (0,\k) {$\k$};}
+\draw[->] (0,0)--(42,0) node[right] {$j$};
+\draw[->] (0,0)--(0,50) node[above] {degree};
+\foreach \k in {0,4,8,12,16,20,24,28,32,36,40}{
+ \draw (\k,0)--(\k,-.85);\node[below] at (\k,-.85) {$\k$};}
+\draw[black,dashed,thick] (0,4)--(4,4)--(4,9)--(8,9)--(8,14)--(12,14)--(12,19)--(16,19)--(16,24)--(24,24)--(24,29)--(28,29)--(28,34)--(32,34)--(32,39)--(36,39)--(36,44)--(40,44)--(40,49);
+\draw[black!55,thin] plot coordinates {
+ (0,3) (1,4) (2,3) (3,3) (4,7) (5,7) (6,9) (7,3)
+ (8,11) (9,11) (10,11) (11,9) (12,19) (13,19) (14,19) (15,19)
+ (16,23) (17,19) (18,19) (19,19) (20,23) (21,23) (22,23) (23,23)
+ (24,27) (25,27) (26,29) (27,3) (28,31) (29,31) (30,31) (31,29)
+ (32,39) (33,39) (34,39) (35,39) (36,43) (37,39) (38,39) (39,39) (40,43)};
+\foreach \i/\j in {0/3,1/4,2/3,3/3,4/7,5/7,6/9,7/3,8/11,9/11,10/11,11/9,12/19,13/19,14/19,15/19,16/23,17/19,18/19,19/19,20/23,21/23,22/23,23/23,24/27,25/27,26/29,27/3,28/31,29/31,30/31,31/29,32/39,33/39,34/39,35/39,36/43,37/39,38/39,39/39,40/43}
+ {\fill (\i,\j) circle (1.28pt);}
+\draw[->] (12,5) node[right] {$(7,3)$}--(7.4,3.2);
+\draw[->] (31,6) node[right] {$(27,3)$}--(27.4,3.3);
+\draw[dashed,thick] (3,45)--(6,45) node[right] {$D_{5,1}(j)$};
+\fill (4.5,37) circle (1.5pt);\node[right] at (6,37) {$\delta_{5,1}(j)$};
+\end{tikzpicture}
+\caption{The least Newton degree modulo five for $0\le j\le40$ and its factorial cutoff. The segments between the dots guide the eye. At $j=27$ the gap between the two values is $26$.}\label{fig:degreefall}
+\end{figure}
+
+\begin{theorem}[Reciprocal pairs of roots]\label{thm:boundedfamily}
+For every prime $p$, every $\ell\ge0$ and every integer $v\ge0$,
+\begin{equation}\label{eq:degreefall}
+                  c_{p^\ell+2}^*(v)\equiv c_3^*(v)\pmod p.
+\end{equation}
+Consequently
+\[
+ \delta_{p,1}(p^\ell+2)=
+ \begin{cases}
+ 5,&p=2\text{ or }3,\\
+ p-2,&p\ge5.
+ \end{cases}
+\]
+In particular the lower limit of $\delta_{p,1}(j)/j$ is zero for each fixed prime, whereas its upper limit is one.
+\end{theorem}
+\begin{proof}
+Nonunit inputs give zero on both sides. For $p\nmid v$ put $P=p^\ell$. Over an algebraic closure of $\mathbb F_p$ the $v$th roots of unity are simple. With $X=1+T$ partial fractions give
+\[
+ \frac1{X^v-1}=\frac1v\sum_{\zeta^v=1}\frac{\zeta}{X-\zeta}.
+\]
+Indeed the residues are the reciprocals of $v\zeta^{v-1}$, and the difference is a polynomial vanishing at infinity. Multiply by $T$ and expand at $T=0$. The root $1$ contributes only to degree zero. For the other roots the coefficient at degree $P+2$ is the sum, divided by $v$, of
+\[
+                 A_P(\zeta)=\frac{\zeta}{(1-\zeta)^{P+2}} .
+\]
+The sign $(-1)^{P+1}$ equals one in the field, including in characteristic two. Pairing reciprocal roots gives
+\begin{align*}
+ A_P(\zeta)+A_P(\zeta^{-1})
+    &=\frac{\zeta(1-\zeta^P)}{(1-\zeta)^{P+2}}
+      =\frac{\zeta}{(1-\zeta)^2}.
+\end{align*}
+Here $(-1)^{P+2}=-1$ in the field and $1-\zeta^P=(1-\zeta)^P$. This expression is independent of $\ell$. In odd characteristic the possible fixed root $-1$ has contribution $-1/2^{P+2}=-1/8$ because $2^P=2$. In characteristic two there is no fixed root apart from the excluded root one. We have avoided division by two in the pairing. Comparing with $P=1$ proves \eqref{eq:degreefall}.
+
+On units direct inversion through the third coefficient gives
+\[
+             c_3^*(v)=\frac{v^{-1}-v}{24}.
+\]
+For clarity, writing $b_i=\binom v{i+1}$ the coefficient before simplification is $-b_3/v^2+2b_1 b_2/v^3-b_1^3/v^4$. For $p\ge5$ reduction gives the polynomial $(v^{p-2}-v)/24$ on all inputs, since it also vanishes on nonunits. Its difference of order $p-2$ is the nonzero constant $(p-2)!/24$, and the next is zero. This proves minimality.
+
+At $p=2$ use Theorem~\ref{thm:exactdegree} with the single power $4$ at $j=3$. At $p=3$ subtract the two rational formulas on units before reduction.
+\[
+ c_3^*(v+3)-c_3^*(v)
+             =-\frac{1+1/(v(v+3))}{8}\equiv 2\pmod3 .
+\]
+On nonunits the difference vanishes. Consequently $\nabla^3 c_3^*(v)\equiv 2v^2$ on all inputs since $\nabla^3=E^3-1$ modulo three. Its next two differences end in a nonzero constant and one more gives zero. The least degree is five. Finally the convention $\delta\ge-1$ and the bounded subsequence give the asserted lower limit.
+\end{proof}
+
+\begin{remark}
+This identity uses the reduction of a coefficient modulo the prime. It need not hold one precision higher. At $p=5$ and $v=2$ the reciprocal is $1/(2+T)$, and $c_7^*(2)-c_3^*(2)=15/256$ has valuation one. Thus a uniform claim modulo $p^2$ on the same indices is false.
+\end{remark}

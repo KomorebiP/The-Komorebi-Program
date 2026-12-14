@@ -1,0 +1,87 @@
+\section{The powers of two and the choice of solutions}\label{s155:sec:powers}
+The unit test at five admits a uniform calculation at the indices left unchanged by varying the solutions. The signs in this calculation come from real continuation on the dihedral cover.
+
+\begin{theorem}\label{s155:th:powers}
+For every $m=2^e$ with $e\ge0$, every $g$ in the dyadic decomposition group and every choice of the $A_j$,
+\[
+                            C_{g,m}=R_m(g)\pmod4 .
+\]
+\end{theorem}
+\begin{proof}
+For $m=1$ this is Theorem~\ref{s155:th:kummer} in the forward convention. On the kernel and at slope $-1$ the conclusion follows for all these indices by Lemma~\ref{s155:lem:forward} and Proposition~\ref{s155:prop:evenH}, since $\bar r_g=0$ there. At slope five the case $m=2$ was proved in \S\ref{s155:sec:units}. We shall compute the differences from that case.
+
+\subsection*{The selected circles}
+Fix $g$ of slope five. Let $m=2^e\ge2$. Choose the same sufficiently large power of two $n$ for indices $m$ and $2$ in the cover \eqref{s155:eq:cover}. Put $V=P^{-2}f_g=I+2U$ as in Lemma~\ref{s155:lem:path5} and write
+\[
+               r^*=\frac{2+z}{1+3z+z^2},\qquad
+               s=\bar r^*=\frac z{1+z+z^2}.
+\]
+Multiplication of the first row of $P^2$ by $I+2U$ shows
+\[
+                r_g=r^*+2(U_{12}+s^2 U_{21})\pmod4 .
+\]
+Here we have used equality of the two diagonal entries of $U$ modulo two. In the expression in parentheses, the contribution of a peripheral circle at $\xi^j$ is
+\[
+          (A_{-j}+s z B_{-j})^2=(A_{2-j}/A_2)^2
+\]
+in the notation for matrix powers in \S\ref{s155:sec:dihedral}. The letters $A_k$ in this computation refer to matrix entries alone. The contribution at $\eta\xi^j$ is $z$ times a square, and gives no even index. These statements follow by conjugating $X,Y$ as in the proof of Theorem~\ref{s155:th:cover}.
+
+By the explicit formula for the row of $\bar P^k$,
+\[
+     \frac{A_{2-j}}{A_2}(\Delta(T))
+       =\frac{T^{5-j}+T^j}{T^5+1}
+       =A_{-j/5}(\Delta(T^5)).
+\]
+The index $m/2$ is a power of two, so substitution by $\bar\Psi_5$ leaves that coefficient unchanged. For nonnegative integers $i$,
+\[
+       [z^r]A_{-i}=\binom{i+r-1}{2r}\bmod2\qquad(r\ge1).
+\]
+Indeed the two initial rows at $i=0,1$ have constant entry one, and two applications of Pascal's rule give the trace recurrence $A_{-i-2}=z A_{-i-1}+A_{-i}$ modulo two. At $r=m/2$ the indicated bit is one exactly on
+\[
+             J_m=\{m/2+1,\ldots,3m/2\}\pmod{2m}.
+\]
+This follows by taking the coefficient of $X^m$ in $(1+X)^{i+m/2-1}$ over $\F_2$. It extends by continuity to $i\in\Z_2$. Thus the selected circles are precisely $j\in5J_m\bmod 2m$. In particular neither endpoint is a selected puncture.
+
+\subsection*{The ratios on the two arcs}
+Put $w=\zeta_{4m}$ with positive orientation. The polynomial for these circles and its inverse Galois transform are
+\[
+      p_m(v)=\prod_{j\in J_m}(v^{n/(2m)}-w^{10j}),\qquad
+      g^{-1}p_m(v)=\prod_{j\in J_m}(v^{n/(2m)}-w^{2j}).
+\]
+We use the ratio $p_m/p_2$ to compare the two coefficients. Taking the quotient adds the two signs in $\F_2$. Its square-root transport along $g(b)$ is the transform by $g$ of the chosen transport along $b$ for $(g^{-1}p_m)/(g^{-1}p_2)$. The ratio of endpoint values for $g^{-1}p_m$ along $b$ is
+\[
+    K_m=\prod_{j\in J_m}\frac{w-w^{2j}}{1-w^{2j}}
+       =(1+i)B_m^2,\qquad
+    B_m=\frac{\displaystyle\prod_{\substack{m<r<2m\\r\ {\rm odd}}}
+                                  \sin(\pi r/(4m))}
+                 {\displaystyle\prod_{\substack{m<r<2m\\r\ {\rm even}}}
+                                  \sin(\pi r/(4m))}.
+\]
+For this identity use the representatives displayed for $J_m$. Each quotient has phase $\pi/(4m)$ and sine ratio at indices $2j-1,2j$. Pair the indices $r,4m-r$. In the denominator the unpaired indices $2m,3m$ give $1,1/\sqrt2$. This proves the formula.
+
+No zeros occur along the interior of $b$. Each polynomial has degree $n/2$ with all roots on the unit circle, and its argument on a root-free arc varies by $n/4$ times the change of angle, by factoring each difference of unit vectors. The phases therefore cancel in the quotient. The square-root transport for the quotient on $b$ is the positive number $B_m/B_2$. This expression is cyclotomic, since its sines use $8m$th roots of unity. As $g$ fixes $i$ it replaces each angle by five times the angle. Negative sines correspond to $m<r<8m/5$ in the displayed products. The sign of $g(B_m)$ is consequently $(-1)^{\lfloor 3m/5\rfloor}$, including the signs from the denominator.
+
+On $bP^2$ the arc extends to $\eta^5$ with the half-turns described in Lemma~\ref{s155:lem:path5}. Each $p_m$ meets exactly one zero among $\eta^2,\eta^4$. Indeed exactly one of $1,2$ belongs to $5J_m\bmod 2m$. For $m=2,4$ this follows by listing the residues. For $m\ge8$, solve $5j=k+2ma$ with $k=1,2$ and $1\le a\le4$. The two values of $a$ are related by doubling modulo five, so precisely one lies in $\{2,3\}$. Since $j/(2m)=a/5+k/(10m)$ and $k/(10m)<1/20$, these are exactly the solutions in $J_m$. Each zero gives the same positive half-turn and the linear drifts agree. Hence the continued square root of the quotient on $bP^2$ ends with positive ratio. The two transport ratios square to the same value. Comparing them computes the sign on $(bP^2)^{-1}g(b)$.
+
+The coefficients of $r^*$ in indices $m=2^e\ge2$ are all one modulo four. Indeed the recurrence $a_{j+2}=-3a_{j+1}-a_j$ starting with $2,-5$ has period six modulo four with residues $2,3,1,2,1,3$. The sign calculation thus proves
+\begin{equation}\label{s155:eq:signs}
+ R_m(g)-R_2(g)=2\big(\lfloor 3m/5\rfloor+1\big)\pmod4 .
+\end{equation}
+For example the selected sets at $m=4,8$ are $\{1,4,6,7\}$ and $\{2,3,7,8,9,12,13,14\}$, respectively. Both give a difference of two.
+
+\subsection*{Comparison and propagation}
+For $m=2^e\ge2$, subtract \eqref{s155:eq:signs} at $m$ from the same formula at $2m$. The parity of the difference depends only on $m\bmod10$. In the order of the successive powers of two it is
+\[
+\begin{array}{c|rrrr}
+m\bmod 10&2&4&8&6\\\hline
+\lfloor6m/5\rfloor-\lfloor3m/5\rfloor\bmod2&1&0&1&0
+\end{array}
+\]
+Equivalently this parity is $[z^{2m+1}]s$, since $s=(z+z^2)/(1+z^3)$ and the powers of two alternate modulo three. Thus $R_{2m}(g)-R_m(g)=2\bar r_{g,2m+1}$, precisely \eqref{s155:eq:forward2}. This proves equality at slope five.
+
+Finally $E_g=(C_g-r_g)/2\bmod2$ is well-defined by Lemma~\ref{s155:lem:forward}. The cocycle gives
+\begin{equation}\label{s155:eq:diff}
+                    E_{gk}=E_g+E_k(\bar\Psi_{\chi(g)}).
+\end{equation}
+Each coefficient at a power of two is therefore an additive character by the substitution observation in that lemma. It vanishes on $H$ and at lifts of $5,-1$, and vanishes everywhere by continuity. This finishes the proof.
+\end{proof}

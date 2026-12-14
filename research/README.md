@@ -33,6 +33,7 @@ Incomplete implementation entries are listed separately in the [incubator](../do
 
 | Work | Scope | Files |
 |---|---|---|
+| [Toward an Absolute Shtuka](../publication/absolute-shtuka/README.md) | Working paper on integral descent and ordered paths. The full dyadic first-tangent comparison modulo four reaches word length 46. Independent absolute recognition remains open. | [Paper](../publication/absolute-shtuka/Toward_an_Absolute_Shtuka_Illustrated.pdf) · [Guide](../publication/absolute-shtuka/Komorebi_Visual_Guide.pdf) · [Proof status](../publication/absolute-shtuka/STATUS.md) |
 | [p-adic Canonical Realization](../docs/works/padic-canonical-realization.md) | Finite formal results retain the hypotheses of their exact declarations. | [Lean](padic-canonical-realization/lean/) · [Code](padic-canonical-realization/verify_release.py) · [Work page](../docs/works/padic-canonical-realization.md) |
 | [ABC: global RR8 branch](../docs/works/abc-global-rr8.md) | ABC remains open. These results do not establish a uniform abc exponent. | [Code](abc-global-rr8/abc_work/) · [Work page](../docs/works/abc-global-rr8.md) |
 | [ABC: source and evidence reader](../docs/works/abc-reader.md) | The general ABC endpoint remains open. The newer RR8 branch is listed separately. | [PDF](abc-reader/pdf/Komorebi_ABC_Conjecture_Piece_v1.0.pdf) · [Text](abc-reader/paper/main.tex) · [Lean](abc-reader/evidence/formal/ktg_source/formalization/lean/) · [Code](abc-reader/evidence/computation/) · [Work page](../docs/works/abc-reader.md) |
