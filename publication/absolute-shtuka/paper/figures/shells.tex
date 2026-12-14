@@ -1,0 +1,15 @@
+\Khead{4}{155}{CYCLOTOMIC FACTORS}
+\Khead{228}{155}{PRIME PRIMITIVE}
+\draw[kg] (211,26)--(211,160);
+\foreach \x/\i in {30/0,103/1,176/2}{
+\KDot{\x}{119}{Kblue}
+\node[km] at (\x,135) {$a+\i N$};
+\draw[kb,->] (\x,113)--({103+(\x-103)*.12},75);}
+\KDia{103}{69}{Kpine}\node[below] at (103,63) {$1-\zeta_N^a$};
+\foreach \x/\v in {245/D,315/\varphi D,385/\varphi^2D}{
+\KDot{\x}{119}{Kclay}
+\node[km] at (\x,135) {$\v$};
+\draw[kc,->,dashed] (\x,113)--({315+(\x-315)*.12},75);}
+\KDia{315}{69}{Kpine}\node[below] at (315,63) {$[D]$};
+\node[kl] at (103,20) {One fiber for $p=3$};
+\node[kl] at (315,20) {Modulo $(\varphi-1)$};

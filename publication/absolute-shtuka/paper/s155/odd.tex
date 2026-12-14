@@ -1,0 +1,95 @@
+\section{The first precision in every odd characteristic}\label{s155:sec:odd}
+We compare Theorem~\ref{s155:th:momentall} with the prime primitive. A deeper cyclotomic level permits the index to be arbitrary, even if the denominator of the ordinary polynomial $W_m$ is divisible by $p$.
+
+\begin{theorem}\label{s155:th:oddall}
+Let $p$ be an odd prime. Under the path inputs of \S\ref{s155:sec:pent} and the cyclic and period hypotheses of \S\ref{s155:sec:restore}, $C_g=r_g$ modulo $p$ on $H$ in every degree. A unique adjustment of constants modulo $p$ makes the equality hold on the full group. The two regular comparisons at the first tangent are then intertwined over $\mathcal R_p$ in every finite length.
+\end{theorem}
+
+\subsection{Collecting the shells}
+Fix $m$. Put $b_m=[z^m]d_F$, and on the units of $\Z_p$ put
+\[
+          W(a)=\sum_{\ell\ge0}W_m(p^\ell a).
+\]
+The sum converges uniformly and is finite at each precision since the polynomial $W_m$ has a factor $a^2$ over $\Q$ and a fixed denominator. It is even. Extend it by zero off the units. Let $N$ be a sufficiently large power of $p$ so that $W\bmod p$ is periodic modulo $N$. A sum over $a$ in this section uses the unit representatives $1\le a<N$.
+
+In \eqref{s155:eq:momentall} group the exponents by their $p$-adic order $\ell$. At level $p^k$, the points in that shell are primitive points of order $p^{k-\ell}$. For each fixed surviving $\ell$, increase $k$ until $p^{k-\ell}$ is a multiple of $N$ and each weight in that shell is constant modulo $p$ on the corresponding progressions. Multiplying the factors on a progression uses
+$\prod_{\omega^{M}=1}(1-\omega x)=1-x^M$.
+Consequently the path coefficient modulo $p$ is $-\kappa_{p,g}(L)$, where
+\begin{equation}\label{s155:eq:oddunit}
+                 L=\prod_a(1-\zeta_N^a)^{W(a)} .
+\end{equation}
+We use arbitrary integer lifts of the weights modulo $p$ in this expression.
+
+On the cyclic side write $q=1+u$ and $U=u^p$ in characteristic $p$. Two Laurent series differing by an element of $u\F_p[[u]]$ will be denoted by $\equiv_+$. Such a difference is $(\varphi-1)$ of a series fixed by $H$, by summing successive Frobenius powers with a minus sign. Likewise a term $\varphi^\ell D$ can be replaced by $D$ when computing the kernel character, by telescoping. These observations also hold at finite Witt precision with the corresponding $U=Q-1$ of \S\ref{s155:sec:restore} in place of $u$.
+
+Differentiate the prime primitive \eqref{eq:primitive} at $Z=1$. Since its exponential has value one, the derivative is that of its logarithm. The three factors in the multiplier are $-1/m$, the coefficient $\binom{r+m-1}{2m-1}$ in $K(Y)^m$, and the exponent $r$ from differentiation. Their product is $-W_m(r)$. This identity is taken over $\Q_p$ before reduction, so no invertibility of $m$ is needed. Removing the Frobenius powers of the shells as just explained, $b_m$ has the same kernel character as
+\begin{equation}\label{s155:eq:Wprimitive}
+ B=-\sum_{i=1}^{p-1}\sum_{j\ge0} U^{j-1}
+       \left.\sum_{v\ge1} W(v)c_j^*(v)Y^v\right|_{Y=q^i}.
+\end{equation}
+Each inner sum is first formed as a rational generating function at zero. Figure~\KLink{shells} shows why the two operations on the shells lead to the same weight.
+
+\KDiagram{shells}{A shell of order $\ell$ at level $p^k$. On the left, multiplication over each fiber lowers the order of the roots. On the right the Frobenius translates give one class modulo additive differences. The two operations leave the exponent $W_m(p^\ell a)$.}
+
+\subsection{Two finite sums}
+Put $V=u^N$. For $j<N-1$ the coefficient $c_j^*(v)$ on the units depends only on $v\bmod N$ by $(1+T)^N=1+T^N$ in characteristic $p$. For $j\ge N-1$, the factorial cutoff and the degree $2m$ of each integer-valued polynomial $W_m(p^\ell v)$ give the lower order bound
+\[
+             p(j-1)-p(1+\lfloor j/(p-1)\rfloor)-2m .
+\]
+Indeed the Newton degree before multiplication is at most $p(1+\lfloor j/(p-1)\rfloor)-1$, and summation of degree $k$ costs $k+1$ powers of $1-Y$. The bound is positive for all $j\ge N-1$ after increasing $N$. On the first range sum by progressions, with denominator $1-q^{iN}$ of order $N$. Extending the resulting sum on representatives to all $j$ costs only terms of order at least $p(N-2)-N>0$. By the defining reciprocal series,
+\begin{equation}\label{s155:eq:finiteW}
+ B\equiv_+\sum_{a,i}\frac{W(a)q^{ai}}
+                          {(1-q^{pa})(1-q^{iN})},
+             \qquad 1\le i<p .
+\end{equation}
+Let $h(X)=\sum_{i=1}^{p-1}X^i/i$ over $\F_p$. We have
+\[
+ \frac1{1-q^{iN}}=\frac{-V^{-1}-1/2}{i}+\frac12+V E_i(V),
+             \qquad E_i\in\F_p[[V]] .
+\]
+The last term contributes positive order since $N>p$. For the middle term, twice its contribution is
+\[
+ \sum_a W(a)\left(\frac1{1-q^a}-\frac1{1-q^{pa}}\right).
+\]
+This follows by summing the finite geometric series in $i$. The function $\sum_a W(a)/(1-q^a)$ is regular, since the coefficient of its only possible pole is $-\sum_a W(a)/a=0$ by the pairing $a,N-a$. Subtracting its Frobenius translate kills its constant. We conclude
+\begin{equation}\label{s155:eq:reducedW}
+ B\equiv_+(-V^{-1}-1/2)
+                \sum_a W(a)\frac{h(q^a)}{1-q^{pa}}.
+\end{equation}
+The pole order is at most $N+p-1$ since $h(1)=0$.
+
+\subsection{The sign of the additive character}
+Choose $N>8p$, increasing it as above. Write $\xi=\zeta_{pN}$, $\pi=\xi-1$, $\delta=\zeta_p-1$, and normalize $v(\pi)=1$. Thus $v(p)=e=(p-1)N$ and $v(\delta)=N$. Set
+\[
+ \Theta^p=L,\qquad Y=\Theta\prod_a(1-\xi^a)^{-W(a)},\qquad
+ h_0(X)=\frac{1-X^p-(1-X)^p}{p}.
+\]
+The integral polynomial $h_0$ reduces to $h$. Let $B_0$ lift the nonpositive Laurent part of \eqref{s155:eq:reducedW}. We claim
+\begin{equation}\label{s155:eq:Ycert}
+             v\big((Y^p-1)/\delta^p-B_0(\pi)\big)>0 .
+\end{equation}
+Indeed $Y^p=\prod_a(1+p h_0(\xi^a)/(1-\xi^a)^p)^{W(a)}$, taking nonnegative lifts. Each correction has order at least $e-p$. Products of two have order at least $2(e-p)>pN$. In the linear term we have
+\[
+ \frac{p}{\delta^p}
+ =-\delta^{-1}\big(1+(p-1)\delta/2+O(\delta^2)\big)^{-1}
+ =-\pi^{-N}-1/2+\text{an error of order greater than }p .
+\]
+For the last estimate use $\delta=(1+\pi)^N-1$. Each intermediate coefficient at $j$ has $p$-adic order $v_p(N)-v_p(j)$, so $v(\delta-\pi^N)\ge e+N/p$. The loss in the inverse is $2N$, leaving at least $N/p>p$ if we take $N>p^2$, as we may. The sign of the constant follows from $(p-1)/2\equiv-1/2\bmod p$. Multiplication by $h_0(\xi^a)/(1-\xi^a)^p$ loses at most $p-1$. The resulting formal expression before substituting $\pi$ has pole order at most $N+p$, and reduces to \eqref{s155:eq:reducedW}. Different lifts change its value by terms of order at least $e-N-p>0$. This proves the claim.
+
+Put $y=(Y-1)/\delta$. The residue of $Y$ is one. If $0<v(Y-1)<N$, the unique term of least order in $Y^p-1$ is $(Y-1)^p$. Hence $v(y)\ge-(N+p)/p$, also true when $v(Y-1)\ge N$. The linear coefficient $p/\delta^{p-1}$ differs from $-1$ by a term of order at least $N$. For $2\le j<p$ the coefficient $\binom pj\delta^{j-p}$ has order $(j-1)N>j(N+p)/p$. It follows that
+\[
+                         v(y^p-y-B_0(\pi))>0 .
+\]
+
+Choose $\alpha^p-\alpha=B$ in the characteristic-$p$ period field and $s=N/p+2$. Then $u^s\alpha$ is integral. Lift its coordinate at $\xi$ to the valuation ring and divide by $\pi^s$ to get $w$. The integral equation for $u^s\alpha$ gives $v(w^p-w-B_0(\pi))>0$ since $e-ps>0$. All mixed terms in $(w-y)^p$ have order at least $e-ps$. Thus $w-y$ is integral with residue in $\F_p$. For $g\in H$ we have
+\[
+ g(y)-y=Y\,\frac{\zeta_p^{\kappa_{p,g}(L)}-1}{\delta}
+                              \equiv\kappa_{p,g}(L)
+\]
+in the residue field. The same holds for $g(w)-w$. As $g\alpha-\alpha$ belongs to $\F_p$, its value is recovered by this reduction, the coordinate error after division having order at least $e-s$. On $H$ the sign in $C_g=S-gS$ now gives $[z^m]C_g=-\kappa_{p,g}(L)$. This is exactly the path value from \eqref{s155:eq:oddunit}.
+
+The level was chosen separately for each $m$. This suffices for equality of the entire series, without a single finite level for all indices. Proposition~\ref{s155:prop:unitdescent} and Lemma~\ref{s155:lem:extendperiod} finish the proof of Theorem~\ref{s155:th:oddall}.
+
+\begin{example}
+At $p=3$, $m=1$, one may use the three-sheeted cover to read the path. The two exponents are one modulo three and $(1-\zeta_3)(1-\zeta_3^2)=3$. Thus the common answer is $-\kappa_{3,g}(3)$. The deeper level in the proof eliminates any exceptional small-prime estimate.
+\end{example}

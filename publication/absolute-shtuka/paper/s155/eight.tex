@@ -1,0 +1,145 @@
+\section{The second Witt digit at two}\label{s155:sec:quartic}
+At two an opposite pair carries a factor of two. After division we shall work with two Witt digits. We keep the sign throughout, since the two possible orientations of a fourth root have the same quadratic reduction.
+
+\begin{theorem}[Comparison on the kernel modulo eight]\label{s155:th:eight}
+Under the inputs of Theorem~\ref{s155:th:momentall} and \S\ref{s155:sec:restore}, $C_g=r_g$ modulo eight for $g\in H$ in every degree at the first tangent. The assertion concerns the cyclotomic kernel.
+\end{theorem}
+
+\subsection{One pair of progressions}
+Fix $m$ and use $W(a)=\sum_{\ell\ge0}W_m(2^\ell a)$ on odd arguments. Choose $N$ a power of two at least $1024$ such that the surviving weights are periodic modulo eight with period $N$. By the norm grouping of \S\ref{s155:sec:odd}, followed by pairing $a,N-a$, we have
+\begin{equation}\label{s155:eq:quarticpath}
+ \frac{[z^m]r_g}2=-\sum_{\substack{0<a<N/2\\ a\ {\rm odd}}}
+           W(a)\kappa_{4,g}(1-\zeta_N^a)\pmod4 .
+\end{equation}
+Indeed opposite factors differ by a root of unity with trivial Kummer character on $H$.
+
+On the cyclic side, after removing the Frobenius translates, each shell is summed as in \eqref{s155:eq:Wprimitive}, with $q^2-1$ replacing $U$. Reflection in Lemma~\ref{s155:lem:reflectsum} applies modulo eight to each progression before halving. We justify the extra precision. In the expansion \eqref{s155:eq:prog}, give $T$ weight two. For $s=(1+T)^N-1$ the leading term is $T^N$ and all other terms carry a factor two. In any product or inverse expansion at most two errors carrying such a factor survive. Thus $s^d$ costs at most $4N$ below its leading weight $2Nd$, and $(1-q^N)^{-d-1}$ costs at most $2N$ beyond $N(d+1)$. The denominators $(1-t^a)^{j+1}$ at $t=q^2$ cost $2(j+1)+O(1)$, since $a$ is odd. The substitution $T=u^2+2u$ loses at most two further orders. These bounds tend to positive infinity in the sum since $j\le d$ and $N>2$. For the substitution $Q=t/q$ in the reflection proof, each additional power of $s$ costs one extra denominator $1-q^{-N}$ and has net gain $N$ before the same bounded losses. Negative-half summation in the Newton basis is an integral identity, so reflection follows unchanged. The class of the cyclic coefficient is therefore represented by
+\[
+                2\sum_{0<a<N/2,\ a\ {\rm odd}} W(a)F_a(q,q^2)
+                         \pmod8.
+\]
+Here and below a change by $(\varphi-1)$ of an $H$-fixed element does not alter the kernel character. We remove the translates at precision eight before choosing the displayed even representative.
+
+Put $x=q^a$, $c=q^N-1$. Modulo four and modulo positive powers of $u$, we claim
+\begin{equation}\label{s155:eq:Ffour}
+ F_a(q,q^2)\equiv_+
+       -\frac{x(1+x^2)}{(1-x^2)^2 c}-\frac{x^3}{(1-x^2)^2}.
+\end{equation}
+As in the expansion following \eqref{s155:eq:prog}, the $j$th term is
+\[
+ \frac{x^{2j+1}}{(1-x^2)^{j+1}}
+     \left.\nabla_l^j\frac1{1-(1+c)^{2l+1}}\right|_{l=0}.
+\]
+For $n=2l+1$ the first two terms of the fraction are $-1/(nc)+l/n$. Modulo four, $1/n=1+2l$ and $l/n=-l$. The differences of this affine expression give \eqref{s155:eq:Ffour}. To bound the discarded terms, the coefficient of $c^s$ in $[2l+1]_{1+c}$ has Newton degree at most $s+1$ modulo four and at most $s$ modulo two, including $s=0$. The same bounds hold in its reciprocal. Indeed its constant coefficient has inverse $1+2l$ modulo four. In each product of Newton expansions the parts exceeding the binary degree bound carry a factor two, so at most one such part survives. Consequently a term $c^k$ of the discarded tail has $k\ge1$ and can contribute only at $j\le k+2$. After specialization it has order at least $Nk-N/2-2(j+1)-1>0$. This proves the claimed precision.
+
+\subsection{Two polynomial coordinates}
+In this calculation $x,c$ in characteristic two mean $(1+u)^a,u^N$. Write $X=(1-x)^{-1}$, $R=X-1$. Use the following lifts of two characteristic-two expressions:
+\begin{align}
+ f&=c^{-1}XR+XR^3,\label{s155:eq:fcoord}\\
+ h&=c^{-3}(X^4+X^2)+c^{-2}(X^8+X^2)
+              +c^{-1}(X^6+X^2)\notag\\
+   &\hspace{22mm}{}+X^8+X^6+X^4+X^2 .\label{s155:eq:hcoord}
+\end{align}
+These are the Witt coordinates of the right side of \eqref{s155:eq:Ffour}. Here is a direct check. For an integral expression $D$ in the multiplicative lift of $q$, the second coordinate is $(\varphi D-D^2)/2\bmod2$, by the first two Witt polynomials. Set
+\[
+ a_0=x(1+x^2)/(1-x^2)^2,\qquad a_1=x^3/(1-x^2)^2,
+\]
+and use primes for $x\mapsto x^2$. Since $\varphi c=c^2+2c$, the second coordinate of $-a_0/c-a_1$ is
+\[
+  a'_0/c^3+(a'_0+a_0^2)/(2c^2)+a_0a_1/c+(a'_1+a_1^2)/2\pmod2 .
+\]
+Substitution of $x=R/X$ gives \eqref{s155:eq:hcoord}, since $(X^2-R^2)^2$ and $(X^4-R^4)^2$ are one modulo four. The first coordinate gives \eqref{s155:eq:fcoord}. A solution $(A,B)$ of the Witt equation consequently satisfies
+\begin{equation}\label{s155:eq:Witt2}
+                   A^2+A=f,\qquad B^2+B=h+fA .
+\end{equation}
+Addition of a constant with digits $(b_0,b_1)$ adds $b_0$ to $A$ and $b_1+b_0A$ to $B$. The constant is $b_0+2b_1$ modulo four.
+
+\subsection{A uniform certificate}
+Use $\eta=\zeta_{16N}$ and now specialize
+\[
+ \pi=\eta-1,\qquad c=\eta^N-1,\quad x=\eta^a,\quad X=(1-x)^{-1},
+ \quad i=(1+c)^4 .
+\]
+Normalize $v(c)=1$, so $v(2)=8$, $v(\pi)=1/N$ and $v(X)=-1/N$. In mixed characteristic use the lifts in \eqref{s155:eq:fcoord}--\eqref{s155:eq:hcoord}. Choose $\alpha^2+\alpha=f$ and put $\alpha'=-1-\alpha$. Thus $v(\alpha)=-1/2-1/N$, since $v(f)=-1-2/N$. Write $D^*$ for substitution of $\alpha'$ in $D$. The table defines three polynomials. An entry in row $r$ is the set of exponents $j$ of $c^r X^j$, all with coefficient one. A dash denotes an empty set.
+\begin{center}
+\small
+\begin{tabular}{@{}rlll@{}}
+\toprule
+$r$&$G$&$B_0$&$B_1$\\\midrule
+0&0&0&--\\
+2&--&0,2&--\\
+3&--&1,2&--\\
+4&0,4&1,2,3&0\\
+5&--&1,3&--\\
+6&2,4&1,2,5,6&0,2\\
+7&1,2&5,6&1,2\\
+8&1,3,6&3,4,6,7,10,12&1,2,3\\
+10&0,6&--&--\\
+11&5,6&--&--\\
+12&5,6,7,8,10,12&--&--\\
+13&3,4,5,6&--&--\\
+14&0,6,7,10,12&--&--\\
+15&1,2,3,4,6,7,8&--&--\\
+16&1,2,4,5,8,9,14,20,24&--&--\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{s155:lem:quartercert}
+Put $D=B_0+B_1\alpha$, $L=X^{16}-(X-1)^{16}$, and $J=1+4(h+f\alpha)$. The following strict bounds hold:
+\begin{align}
+ v\big(L-G^2(1+4f)\big)&>24,\label{s155:eq:certG}\\
+ v\big(G(1+2\alpha)-D^2J\big)&>16,\label{s155:eq:certB}\\
+ v\big(iD-D^*(1+2\alpha)\big)&>8.\label{s155:eq:certsign}
+\end{align}
+\end{lemma}
+\begin{proof}
+We give the finite polynomial division, including a way to check it with integer arithmetic. Multiply pairs representing $a+b\alpha$ by
+\[
+ (a,b)(d,e)=(ad+bef,\ ae+bd-be).
+\]
+For each residual expand in $c,X$ using this rule. Remove negative powers by multiplying by $c^4$. For each coefficient of $X^j$ separately divide by $(1+c)^8+1$, replacing $c^r$ from the highest power down by
+\[
+        -2c^{r-8}-\sum_{k=1}^7\binom8k c^{r-8+k}\qquad (r\ge8).
+\]
+For a surviving coefficient $a_{rj}$ use the score $r+8v_2(a_{rj})-4$, and subtract $1/2$ in the second member of a pair. The minimum scores in the three rows, before allowing for the valuation of $X$ and the small extra loss from $\alpha$, are respectively
+\[
+                     25,\qquad 33/2,\qquad 9 .
+\]
+For example the minimum in the second residual occurs in its $\alpha$ coefficient, at powers $1,3$ of $X$. The same recursion modulo $256$ suffices, since a lost coefficient has score at least $64-4-1/2$. All powers of $X$ in the expanded expressions are at most $64$. Thus subtracting at most $65/N$ from each minimum still gives the three strict bounds. The table and recursion are reproduced by the exact checker accompanying the paper.
+\end{proof}
+
+The third residual is essential. The first two determine a radical with a prescribed square. Figure~\KLink{orientation} shows how the remaining sign is determined.
+\KDiagram{orientation}{The certificate has three different precision requirements. Horizontal distances measure the excess over the required order with $v(c)=1$, before the loss of at most $65/N$. Reversing $i$ loses the strict inequality in the last row.}
+
+\subsection{Passing to the period field}
+Take $\theta^4=L=X^{16}(1-\zeta_N^a)$. Its fourth-root character on $H$ is that of $1-\zeta_N^a$. Both $D$ and $G$ are units by their table. The two candidates $\pm G(1+2\alpha)$ differ by a quantity of valuation eight. By \eqref{s155:eq:certG} the product of their differences from $\theta^2$ has valuation greater than $24$. Choose the sign, or equivalently the root $\alpha$, so that
+\[
+                 v(\theta^2-G(1+2\alpha))>16 .
+\]
+Set $y=(\theta/D-1)/2$. Then \eqref{s155:eq:certB} gives
+\[
+                     v(y^2+y-h-f\alpha)>0 .
+\]
+In particular $v(y)>-2$, since $v(h)>-4$ and $v(f\alpha)>-4$.
+
+For $g\in H$ write $g\theta=i^\nu\theta$, $\nu=b_0+2b_1$, $b_j\in\{0,1\}$. The choice of $\alpha$ shows that $g\alpha=\alpha$ for even $\nu$ and $g\alpha=\alpha'$ for odd $\nu$. In the first case $g(y)-y$ has residue $b_1$. In the second case
+\[
+ g(y)-y=\frac{(-1)^{b_1}iD/D^*-1}{2}(1+2y).
+\]
+By \eqref{s155:eq:certsign} this differs from $\alpha+b_1$ by a quantity of positive valuation. Here $2y$ has order greater than six, and replacing $-\alpha-1$ by $\alpha+1$ changes the expression by a term of positive order. Thus in both cases
+\[
+              v\big(g(y)-y-b_0\alpha-b_1\big)>0.
+\]
+
+To see that this computes the two Witt digits, solve \eqref{s155:eq:Witt2} in $\mathcal F_2$. The pole bounds give $u^N A$ and $u^{2N}B$ integral. Lift the coordinates at $\eta$ of these two integral elements and divide by $\pi^N,\pi^{2N}$, respectively, to obtain $w,t$. The coordinate equations imply
+\[
+ v(w^2+w-f)\ge6,\qquad v(t^2+t-h-fw)\ge4 .
+\]
+Indeed clearing the two equations costs $2N,4N$ powers of $u$, respectively. The rational denominators in $X$ are powers of $1-q^a$, which is $u$ times a unit with integral inverse series. Thus these cleared equations specialize modulo two before division. The roots of $Z^2+Z-f$ have unit difference. We may translate the Witt solution by a constant to obtain $v(w-\alpha)\ge6$, since the translation of its first coordinate by one swaps the two reductions. Then $v(t^2+t-h-f\alpha)>0$, so $t-y$ is integral with residue in $\F_2$. This follows by subtraction since $v(2y)>6$. Its residue is fixed by $H$.
+
+The Witt difference between the transformed solution and the original one is constant. Its first digit is read from $g(w)-w$, and its second from $g(t)-t-b_0 w$ by the Witt addition law. Coordinate errors after division have positive valuation. The two digits are therefore precisely $(b_0,b_1)$. We have computed the character of $gS-S$ for the representative $F_a$ modulo four. Restoring the factor two and reversing the sign for $C$ gives \eqref{s155:eq:quarticpath}. This proves Theorem~\ref{s155:th:eight}.
+
+\begin{example}
+In degree one at two, formula \eqref{s155:eq:momentall} with $N=8$ gives $-\kappa_{8,g}(2)$. The product over the odd indices is $2$, and the factors at $2,6$ have product $2$ and weight four. The resulting $-5\kappa_{8,g}(2)$ equals the stated value since $H$ fixes $\sqrt2$.
+\end{example}

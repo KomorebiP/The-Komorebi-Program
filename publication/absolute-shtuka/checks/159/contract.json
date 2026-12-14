@@ -1,0 +1,36 @@
+{
+  "claim_id": "AS159-KERNEL",
+  "mathematics": {
+    "assertion_tested": "Exact residuals of the printed three-polynomial certificate, reversed-sign control, first two Witt polynomials and sampled matrices and recurrences.",
+    "coefficient_domain": "Integer polynomial ring with c inverted, reduction by alpha^2+alpha=f and (1+c)^8+1. Rational matrices. Integral binomial coefficients.",
+    "conventions": "Prefix derivatives in rows. Twice the c-adic order is reported before loss from X. Positive root orientation.",
+    "inputs": [
+      "paper/s155/eight.tex",
+      "checks/159/verify.py"
+    ],
+    "bounds": {
+      "matrix_T": "integers 2 to 18 inclusive",
+      "a": "1 to 64",
+      "m": "1 to 32",
+      "residuals": "all coefficients including opposite sign"
+    },
+    "non_claims": [
+      "No geometric pentagon verification, higher precision comparison or absolute recognition."
+    ]
+  },
+  "execution_artifacts": [
+    "checks/159/verify.py",
+    "paper/s155/eight.tex"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.14"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

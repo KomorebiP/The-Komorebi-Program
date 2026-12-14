@@ -41,7 +41,7 @@ def check_volume(file):
         names = book.resolve_names()
         targets = {k: v for k, v in names.items() if k.startswith('art.')}
         captions = {k: v for k, v in names.items() if re.fullmatch(r'figure\.\d+', k)}
-        assert len(targets) == len(captions) == 73
+        assert len(targets) == len(captions) == 76
         # Compare in PDF coordinates. A larger y coordinate lies higher on the page.
         sortkey = lambda dest: (dest['page'], -dest['to'][1])
         ordered = sorted(targets, key=lambda k: sortkey(targets[k]))

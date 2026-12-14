@@ -1,0 +1,12 @@
+\Khead{3}{136}{RESIDUAL}
+\Khead{157}{136}{MARGIN IN VALUATION}
+\fill[Ksand] (149,19) rectangle (166,122);
+\foreach \x/\t in {149/0,215/{1/4},281/{1/2},347/{3/4},413/1}{
+\draw[kg] (\x,19)--(\x,122);
+\node[km] at (\x,7) {$\t$};}
+\foreach \y/\t/\x in {107/{L-G^2(1+4f)}/413,70/{G(1+2\alpha)-D^2J}/281,33/{iD-D^*(1+2\alpha)}/413}{
+\node[km,anchor=west] at (0,\y) {$\t$};
+\draw[kt] (149,\y)--(\x,\y);
+\KDot{\x}{\y}{Kpine}}
+\KDia{149}{33}{Kclay}
+\node[km,text=Kclay,anchor=west] at (158,45) {opposite sign};

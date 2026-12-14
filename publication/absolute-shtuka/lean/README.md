@@ -1,8 +1,8 @@
 # Selected formal statements
 
-**Komorebi P. · Working paper 0.11**
+**Komorebi P. · Edition 1.0**
 
-The seven source files are independent Lean units. Each states its own hypotheses. The linked reports record the compiler version and the output of the axiom queries. They cover selected steps of the [working paper](../README.md).
+The eight source files are independent Lean units. Each states its own hypotheses. The linked reports record the compiler version and the output of the axiom queries. They cover selected steps of the [working paper](../README.md).
 
 | Source | Scope | Recorded declarations |
 |---|---|---:|
@@ -13,6 +13,7 @@ The seven source files are independent Lean units. Each states its own hypothese
 | [Mixed.lean](Mixed.lean) | Algebraic steps of mixed transport | [35](mixed-axioms.txt) |
 | [Paths.lean](Paths.lean) | Selected ordered-path identities and implications | [35](paths-axioms.txt) |
 | [Uniform.lean](Uniform.lean) | Parity, local cyclotomic identities, pole bounds, reduced changes and cocycle identities including the commutator | [33](uniform-axioms.txt) |
+| [Kernel.lean](Kernel.lean) | Pentagon row, ratio identities, sign and valuation algebra, opposite terms and unit correction | [15](kernel-axioms.txt) |
 
 ## Replaying the reports
 
@@ -24,4 +25,4 @@ Use a prepared installation with the compiled Mathlib libraries and dependencies
 python -B ../verify.py --lean
 ~~~
 
-This checks the compiler version, compiles the seven files, compares the axiom reports and runs the finite tests. The default command without `--lean` only reads the stored reports and sources before running the finite tests. We include no claim of end-to-end formalization.
+This checks the compiler version, compiles the eight files, compares the axiom reports and runs the finite tests. The default command without `--lean` only reads the stored reports and sources before running the finite tests. We include no claim of end-to-end formalization.
