@@ -178,6 +178,34 @@ theorem discrepancyCancellation {R : Type*} [CommRing R] (a t b c : R)
   rw [k, add_neg_cancel, sub_neg_eq_add, add_comm c b, h]
   exact ⟨rfl,rfl⟩
 
+
+section Kernel
+variable {G M : Type*} [Group G] [AddCommGroup M]
+variable (J : G → M) (T : G → (M →+ M))
+variable (coc : ∀ a b : G, J (a*b) = J a + T a (J b))
+include coc
+
+theorem kernelConjugate (a t : G)
+    (ha : ∀ v, T (a*t*a⁻¹) v = v) :
+    J (a*t*a⁻¹) = T a (J t) := by
+  have h := coc (a*t*a⁻¹) a
+  rw [mul_assoc (a*t), inv_mul_cancel, mul_one, ha, coc a t, add_comm (J a)] at h
+  exact (add_right_cancel h).symm
+
+theorem negativeSquare (s : G) (hs : ∀ v, T s v = -v) :
+    J (s*s) = 0 := by
+  rw [coc, hs, add_neg_cancel]
+
+theorem kernelCommutator (s b : G) (hs : ∀ v, T s v = -v)
+    (h : ∀ v, T (s*b*s⁻¹*b⁻¹) v = v) :
+    J (s*b*s⁻¹*b⁻¹) = (J s - T b (J s)) - (J b + J b) := by
+  have e := coc (s*b*s⁻¹*b⁻¹) (b*s)
+  rw [mul_assoc (s*b*s⁻¹), ← mul_assoc b⁻¹, inv_mul_cancel, one_mul,
+    mul_assoc (s*b), inv_mul_cancel, mul_one, coc s b, hs, h, coc b s] at e
+  rw [eq_sub_iff_add_eq.mpr e.symm]
+  abel
+end Kernel
+
 #print axioms reflect
 #print axioms firstDifference
 #print axioms signSquare
@@ -208,4 +236,7 @@ theorem discrepancyCancellation {R : Type*} [CommRing R] (a t b c : R)
 #print axioms differenceFixed
 #print axioms shearComposition
 #print axioms discrepancyCancellation
+#print axioms kernelConjugate
+#print axioms negativeSquare
+#print axioms kernelCommutator
 end Komorebi.Uniform

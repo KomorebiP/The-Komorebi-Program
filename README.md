@@ -21,7 +21,7 @@ and select any of the 41,013 archived rational models by name or identifier. Bro
 [Construction and independent checks](research/sequence-inspector-2026-11-28/README.md).
 
 **Working paper** · [Toward an Absolute Shtuka](publication/absolute-shtuka/README.md) by Komorebi P.
-[Illustrated working paper 0.10](publication/absolute-shtuka/Toward_an_Absolute_Shtuka_Illustrated.pdf) · [Proof status and finite checks](publication/absolute-shtuka/STATUS.md) · [Lean sources](publication/absolute-shtuka/lean/README.md)
+[Illustrated working paper](publication/absolute-shtuka/Toward_an_Absolute_Shtuka_Illustrated.pdf) · [Proof status and finite checks](publication/absolute-shtuka/STATUS.md) · [Lean sources](publication/absolute-shtuka/lean/README.md)
 
 ## Future Developments
 

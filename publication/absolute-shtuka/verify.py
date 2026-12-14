@@ -34,7 +34,7 @@ for file,log in mapping.items():
         actual=subprocess.check_output(['lean',source.name],cwd=lean,encoding='utf8')
         assert report(actual)==report(saved),file
 print('Compiled declarations' if options.lean else 'Recorded declarations (compiler not invoked)',count,flush=True)
-assert count==185
+assert count==188
 total=0
 for sub,test in [('main','normal'),('main','forward'),('main','periods'),('153','checks'),('154','checks'),('155','checks')]:
     directory=root/'checks'/sub

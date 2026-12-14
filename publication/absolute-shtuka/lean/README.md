@@ -1,6 +1,6 @@
 # Selected formal statements
 
-**Komorebi P. · Working paper 0.10**
+**Komorebi P. · Working paper 0.10.1**
 
 The seven source files are independent Lean units. Each states its own hypotheses. The linked reports record the compiler version and the output of the axiom queries. They cover selected steps of the [working paper](../README.md).
 
@@ -12,7 +12,7 @@ The seven source files are independent Lean units. Each states its own hypothese
 | [Binomial.lean](Binomial.lean) | Spectral coordinates, two realizations and transfer | [16](binomial-axioms.txt) |
 | [Mixed.lean](Mixed.lean) | Algebraic steps of mixed transport | [35](mixed-axioms.txt) |
 | [Paths.lean](Paths.lean) | Selected ordered-path identities and implications | [35](paths-axioms.txt) |
-| [Uniform.lean](Uniform.lean) | Parity, local cyclotomic identities, pole bounds, reduced changes and upper triangular composition | [30](uniform-axioms.txt) |
+| [Uniform.lean](Uniform.lean) | Parity, local cyclotomic identities, pole bounds, reduced changes and cocycle identities including the commutator | [33](uniform-axioms.txt) |
 
 ## Replaying the reports
 

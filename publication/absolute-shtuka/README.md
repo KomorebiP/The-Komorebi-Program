@@ -2,9 +2,9 @@
 
 *Witt Divisors and Integral Descent on the Three-Pointed Line*
 
-**Komorebi P. · Working paper 0.10 · 14 December 2026**
+**Komorebi P. · Working paper 0.10.1 · 14 December 2026**
 
-[Read the illustrated paper (284 pages)](Toward_an_Absolute_Shtuka_Illustrated.pdf) · [Proof status and open problems](STATUS.md) · [LaTeX](paper/Collected.tex) · [Lean](lean/README.md) · [Reproduce the calculations](#reproducing-the-results)
+[Read the illustrated paper (286 pages)](Toward_an_Absolute_Shtuka_Illustrated.pdf) · [Proof status and open problems](STATUS.md) · [LaTeX](paper/Collected.tex) · [Lean](lean/README.md) · [Reproduce the calculations](#reproducing-the-results)
 
 When do systems defined separately at every prime come from a single integral filtered bundle? We study this question on the line marked at zero, one and infinity. With the graded lattices fixed, the descent theorem requires a common pair of integral residue matrices between consecutive weights. The higher entries can vary with the prime.
 
@@ -14,7 +14,7 @@ We give a written proof of the square-class identity for **every positive odd in
 
 For example, at shear index eight the original equation leaves a pole of order seven after diagonal restoration. The path has the same quadratic character as in index one. Using its reduced equation gives order 29/2 in the restored frame. Example 21.4 works through this change.
 
-Independent absolute recognition remains open. Theorem 22.1 proves that the three inertia classes alone leave the odd-prime shear undetermined. The actual ordered interval on the covers supplies additional information. The working paper makes no claim to prove the general ABC inequality.
+Independent absolute recognition remains open. Theorem 22.1 proves that the three inertia classes alone leave the odd-prime shear undetermined. The actual ordered interval on the covers supplies additional information. Theorem 23.1 reduces the first-tangent kernel comparison at each prime to two Galois elements chosen independently of length and precision. We still need the full series values on both. The working paper makes no claim to prove the general ABC inequality.
 
 ## Reading the single volume
 
@@ -32,6 +32,7 @@ All fourteen color illustrations appear beside the calculations they explain, al
 | 277–279 | [Period comparison](paper/s155/integral.tex) and extension of the integral intertwiner |
 | 279–281 | [Descent to the integral tangent](paper/s155/base.tex) and recovery of the reduced polynomial |
 | 282–284 | [Freedom of the shear](paper/s155/status.tex), nonreduced arrows and verification |
+| 284–286 | [Two Galois elements at each prime](paper/s155/probes.tex), dyadic images and sparse indices |
 
 ## Reproducing the results
 
@@ -54,4 +55,4 @@ The output is `paper/build/Collected.pdf`. To regenerate the figures themselves,
 
 ## Citation
 
-Komorebi P., *Toward an Absolute Shtuka. Witt Divisors and Integral Descent on the Three-Pointed Line*, working paper 0.10, 14 December 2026. Please include the commit when citing this evolving manuscript. [Collection terms](../../LICENSE.md).
+Komorebi P., *Toward an Absolute Shtuka. Witt Divisors and Integral Descent on the Three-Pointed Line*, working paper 0.10.1, 14 December 2026. Please include the commit when citing this evolving manuscript. [Collection terms](../../LICENSE.md).
