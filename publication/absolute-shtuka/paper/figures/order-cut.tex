@@ -1,0 +1,11 @@
+
+\foreach \i in {1,...,16}{\node[km] at ({35+23*\i},5) {$\i$};}
+\foreach \p/\y in {2/129,3/108,5/87,7/66,11/45,13/24}{
+ \node[anchor=east,km] at (42,\y) {$p=\p$};
+ \draw[kg] (56,\y)--(411,\y);}
+\foreach \v/\y in {2/129,4/129,8/129,3/108,9/108,5/87,7/66,11/45,13/24}{
+ \draw[kg,dashed] ({35+23*\v},14)--({35+23*\v},\y);
+ \KDot{35+23*\v}{\y}{Kpine}}
+\draw[kc,dashed] (403,14)--(403,141);
+\draw[draw=Kclay,fill=white,line width=1pt] (403,134)--(408,129)--(403,124)--(398,129)--cycle;
+\node[km] at (22,5) {$p^j$};

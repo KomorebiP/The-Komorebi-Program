@@ -1,0 +1,18 @@
+
+\foreach \x/\c in {0/Kmist,1/Ksand}{
+ \fill[\c] ({26+113*\x},14) -- plot[domain={\x/2}:{(\x+1)/2},samples=36,variable=\t] ({26+226*\t},{14+29*exp(ln(4)*\t)}) -- ({139+113*\x},14) -- cycle;}
+\foreach \y in {1,2,4}{
+ \draw[kg] (26,{14+29*\y})--(252,{14+29*\y});
+ \node[left,km] at (23,{14+29*\y}) {$\y$};}
+\draw[ka,->] (26,14)--(263,14) node[right] {$x$};
+\draw[ka,->] (26,14)--(26,141);
+\draw[kt] plot[domain=0:1,samples=52,variable=\t] ({26+226*\t},{14+29*exp(ln(4)*\t)});
+\draw[ka,dashed] (139,14)--(139,72);
+\foreach \x/\t in {26/0,139/{1/2},252/1}{\node[below] at (\x,12) {$\t$};}
+\node at (78,31) {$A$}; \node at (195,57) {$2A$};
+\KDot{139}{72}{Kpine}
+\node[above,text=Kpine] at (183,103) {$4^x$};
+\Khead{292}{123}{THE TWO AREAS}
+\node[anchor=west] at (289,90) {$A=\displaystyle\int_0^{1/2}4^x\,dx$};
+\node[anchor=west] at (289,55) {$2A=\displaystyle\int_{1/2}^{1}4^x\,dx$};
+\node[anchor=west] at (289,21) {$3A=\tfrac32 m(2)=m(4)$};

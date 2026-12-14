@@ -1,27 +1,27 @@
 \subsection{A second family with bounded degree}\label{sec:degreefall}
-The sharp upper slope of Theorem~\ref{thm:factor} conceals a different subsequence. The drop at $j=27$ in Figure~\ref{fig:degreefall} suggests comparing $j=p^\ell+2$ to $j=3$. We can compute this comparison at every prime.
+The sharp upper slope of Theorem~\ref{thm:factor} conceals a different subsequence. The drop at $j=27$ in Figure~\KLink{degreefall} suggests comparing $j=p^\ell+2$ to $j=3$. We can compute this comparison at every prime.
 
-\begin{figure}[htbp]
+\begin{figure}[htbp]\KAnchor{degreefall}
 \centering
 \begin{tikzpicture}[x=.285cm,y=.118cm,>=stealth,font=\footnotesize]
-\foreach \k in {10,20,30,40}{\draw[black!17] (0,\k)--(40,\k);\node[left] at (0,\k) {$\k$};}
+\foreach \k in {10,20,30,40}{\draw[kg] (0,\k)--(40,\k);\node[left] at (0,\k) {$\k$};}
 \draw[->] (0,0)--(42,0) node[right] {$j$};
 \draw[->] (0,0)--(0,50) node[above] {degree};
 \foreach \k in {0,4,8,12,16,20,24,28,32,36,40}{
  \draw (\k,0)--(\k,-.85);\node[below] at (\k,-.85) {$\k$};}
-\draw[black,dashed,thick] (0,4)--(4,4)--(4,9)--(8,9)--(8,14)--(12,14)--(12,19)--(16,19)--(16,24)--(24,24)--(24,29)--(28,29)--(28,34)--(32,34)--(32,39)--(36,39)--(36,44)--(40,44)--(40,49);
-\draw[black!55,thin] plot coordinates {
+\draw[kc,dashed] (0,4)--(4,4)--(4,9)--(8,9)--(8,14)--(12,14)--(12,19)--(16,19)--(16,24)--(24,24)--(24,29)--(28,29)--(28,34)--(32,34)--(32,39)--(36,39)--(36,44)--(40,44)--(40,49);
+\draw[kb] plot coordinates {
  (0,3) (1,4) (2,3) (3,3) (4,7) (5,7) (6,9) (7,3)
  (8,11) (9,11) (10,11) (11,9) (12,19) (13,19) (14,19) (15,19)
  (16,23) (17,19) (18,19) (19,19) (20,23) (21,23) (22,23) (23,23)
  (24,27) (25,27) (26,29) (27,3) (28,31) (29,31) (30,31) (31,29)
  (32,39) (33,39) (34,39) (35,39) (36,43) (37,39) (38,39) (39,39) (40,43)};
 \foreach \i/\j in {0/3,1/4,2/3,3/3,4/7,5/7,6/9,7/3,8/11,9/11,10/11,11/9,12/19,13/19,14/19,15/19,16/23,17/19,18/19,19/19,20/23,21/23,22/23,23/23,24/27,25/27,26/29,27/3,28/31,29/31,30/31,31/29,32/39,33/39,34/39,35/39,36/43,37/39,38/39,39/39,40/43}
- {\fill (\i,\j) circle (1.28pt);}
+ {\fill[Kblue] (\i,\j) circle (1.45pt);}
 \draw[->] (12,5) node[right] {$(7,3)$}--(7.4,3.2);
 \draw[->] (31,6) node[right] {$(27,3)$}--(27.4,3.3);
-\draw[dashed,thick] (3,45)--(6,45) node[right] {$D_{5,1}(j)$};
-\fill (4.5,37) circle (1.5pt);\node[right] at (6,37) {$\delta_{5,1}(j)$};
+\draw[kc,dashed] (3,45)--(6,45) node[right] {$D_{5,1}(j)$};
+\draw[kb] (3,37)--(6,37);\fill[Kblue] (4.5,37) circle (1.5pt);\node[right] at (6,37) {$\delta_{5,1}(j)$};
 \end{tikzpicture}
 \caption{The least Newton degree modulo five for $0\le j\le40$ and its factorial cutoff. The segments between the dots guide the eye. At $j=27$ the gap between the two values is $26$.}\label{fig:degreefall}
 \end{figure}

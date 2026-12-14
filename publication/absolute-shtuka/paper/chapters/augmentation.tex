@@ -7,8 +7,8 @@ Let $A=\Z[T,T^{-1}]$ with augmentation $\varepsilon(T)=1$. Write $I=\ker\varepsi
 \]
 Here $I$ is an invertible $A$-module and $J$ is a free $\Z$-module of rank one. Put $s=T-1$ and let $\bar s$ be its image in $J$. The vector $\eta=s\otimes\bar s^\vee$ is a frame of $\mathcal P$. Its pullback to the identity is the identity endomorphism of $J$. In particular it is nonzero there. Evaluation of $I$ by its inclusion in $A$ is a different map, which vanishes there.
 
-Let $[h]$ denote the map $T\mapsto T^h$ on this group for an integer $h>0$. Substitution in functions gives the left vertical arrow below.
-\begin{figure}[htbp]
+Let $[h]$ denote the map $T\mapsto T^h$ on this group for an integer $h>0$. Substitution in functions gives the left vertical arrow in Figure~\KLink{augmentation}.
+\begin{figure}[htbp]\KAnchor{augmentation}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
 \node (a) at (0,0) {$[h]^*I$};
@@ -74,7 +74,7 @@ For $Q\ne1$ the integral is $(Q-1)/\log Q$. This construction supplies an explic
 \subsection{A test using two ways to divide an interval}\label{sec:subdivisionweights}
 The factor $1/h$ also has a finite characterization. Suppose a linear rule on an ordered list of equal logarithmic subintervals preserves constant lists and has strictly positive coefficients. Assume its coefficients depend only on the number of subdivisions. For two and three subintervals write the coefficient vectors as $(a,b)$ and $(c,d,e)$. We compare the two possible successive subdivisions of the \emph{same ordered list of six values}.
 
-\begin{figure}[htbp]
+\begin{figure}[htbp]\KAnchor{six}
 \centering
 \begin{tikzpicture}[x=1.6cm,y=1cm,font=\small]
 \foreach \i/\j/\k in {0/ac/ac,1/ad/bc,2/ae/ad,3/bc/bd,4/bd/ae,5/be/be}{
@@ -92,7 +92,7 @@ The factor $1/h$ also has a finite characterization. Suppose a linear rule on an
 \end{figure}
 
 \begin{proposition}\label{prop:weights}
-If the two procedures in Figure~\ref{fig:six} agree on all lists, then $a=b=1/2$ and $c=d=e=1/3$. If the binary procedure commutes in this sense with every arity, the coefficients at arity $n$ are all $1/n$.
+If the two procedures in Figure~\KLink{six} agree on all lists, then $a=b=1/2$ and $c=d=e=1/3$. If the binary procedure commutes in this sense with every arity, the coefficients at arity $n$ are all $1/n$.
 \end{proposition}
 \begin{proof}
 Comparing positions two and three with indices starting at zero gives $ae=ad$ and $bc=bd$. Positivity implies $c=d=e$. Position one then gives $a=b$. Normalization gives the stated values. For the last assertion let $(v_0,\ldots,v_{n-1})$ be the rule of arity $n$. At position $i<n$ the two listings give $v_i/2$ and $v_{\lfloor i/2\rfloor}/2$. Iteration gives $v_i=v_0$, and normalization finishes the proof.

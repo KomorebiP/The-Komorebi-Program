@@ -1,0 +1,21 @@
+
+\draw[kg] (6,52)--(237,52);
+\draw[kt] (237,52) arc[start angle=0,end angle=180,radius=111pt];
+\foreach \i in {0,...,6}{
+\draw[kg] ({126+111*cos(30*\i)},{52+111*sin(30*\i)})--({126+111*cos(30*\i)},18);
+\KDot{126+111*cos(30*\i)}{52+111*sin(30*\i)}{Kpine}}
+\draw[kc] (237,52)--(181.5,148.13);
+\draw[ka] (126,52)--(181.5,148.13);
+\draw[ka] (153,52) arc[start angle=0,end angle=60,radius=27pt];
+\node[fill=white,km] at (160,71) {$\theta$};
+\node[above] at (187,152) {$T$};
+\node[right] at (242,52) {$1$};
+\draw[ka,->] (242,18)--(3,18);
+\foreach \i in {0,...,6}{\fill[Kblue] ({126+111*cos(30*\i)},18) circle[radius=1.9pt];}
+\foreach \x/\t in {237/0,181.5/1,126/2,70.5/3,15/4}{\node[km,below] at (\x,14) {$\t$};}
+\draw[kg] (267,10)--(267,161);
+\Khead{287}{147}{SQUARED CHORD}
+\node[anchor=west,text=Kclay] at (284,118) {$X=|1-T|^2$};
+\node[anchor=west] at (284,88) {$\theta=\pi/3\ \Rightarrow\ X=1$};
+\Khead{287}{56}{MOMENTS}
+\node[anchor=west] at (284,26) {$\displaystyle\int X^n d\mu=\binom{2n}{n}$};

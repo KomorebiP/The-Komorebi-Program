@@ -1,8 +1,10 @@
 # Proof status and open problems
 
-**Komorebi P. · Working paper 0.10.1 · 14 December 2026**
+**Komorebi P. · Working paper 0.11 · 14 December 2026**
 
-[Paper](Toward_an_Absolute_Shtuka_Illustrated.pdf) · [Contents and replay commands](README.md) · [Source archive fingerprints](paper/sources.json) · [Earlier edition](https://github.com/KomorebiP/The-Komorebi-Program/tree/340fba7202b028625eff8c2a1ff3e379a9b84dad/publication/absolute-shtuka)
+[Paper](Toward_an_Absolute_Shtuka_Illustrated.pdf) · [Contents and replay commands](README.md) · [Source archive fingerprints](paper/sources.json) · [Earlier edition](https://github.com/KomorebiP/The-Komorebi-Program/tree/c08398d1b713adad42ef33a28472b2b37b089ae8/publication/absolute-shtuka)
+
+The changes in 0.11 concern figures, cross-references and exposition. We retain the mathematical and formal scope of 0.10.1. The optional [figure checks](paper/check_figures.py) test the PDF and selected numerical examples separately from the proof checks.
 
 ## Mathematical scope
 

@@ -1,0 +1,13 @@
+
+\foreach \i in {500,525,550,575,600,625}{
+\draw[kg] ({69+2.39*(\i-500)},20)--({69+2.39*(\i-500)},128);
+\node[km] at ({69+2.39*(\i-500)},8) {$\i$};}
+\foreach \b/\y/\lim/\v in {2/112/500/503,3/72/600/603,4/32/620/623}{
+ \node[anchor=west] at (1,\y) {$b=\b$};
+ \fill[Kmist] ({69+2.39*(\lim-500)},\y-9) rectangle (367.75,\y+9);
+ \draw[ka] (69,\y)--(367.75,\y);
+ \draw[kb] ({69+2.39*(\lim-500)},\y-9)--({69+2.39*(\lim-500)},\y+9);
+ \KDia{69+2.39*(\v-500)}{\y}{Kclay}
+ \node[anchor=east,text=Kclay] at (422,\y) {$\v$};}
+\Khead{0}{147}{PRECISION}
+\Khead{338}{147}{DEGREE}

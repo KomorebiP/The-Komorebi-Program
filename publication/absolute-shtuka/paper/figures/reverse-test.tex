@@ -1,0 +1,10 @@
+
+\foreach \i in {1,...,7}{\node at ({60+47*\i},125) {$\i$};}
+\Khead{0}{125}{DEGREE}
+\draw[kg] (0,111)--(420,111);
+\foreach \p/\y in {2/92,3/65,5/38,7/11}{
+ \node at (28,\y) {$p=\p$};
+ \draw[kg] (107,\y)--({60+47*\p},\y);
+ \foreach \i in {1,...,7}{\ifnum\i<\p
+ \draw[draw=Kpine,fill=white,line width=1pt] ({60+47*\i},\y) circle[radius=3pt];\fi}
+ \KDia{60+47*\p}{\y}{Kclay}}

@@ -1,0 +1,19 @@
+
+\Khead{0}{143}{INITIAL UNIT}
+\Khead{139}{143}{MULTIPLICATION BY THREE}
+\Khead{359}{143}{LIMIT}
+\foreach \x/\i in {69/0,136/1,203/2,270/3}{
+ \draw[kg] (\x,24)--(\x,110);
+ \node[km] at (\x,122) {$j=\i$};}
+\foreach \x/\u/\v in {69/2/1,136/6/3,203/18/9,270/54/27}{
+ \node[fill=white,text=Kpine] at (\x,97) {$\u$};
+ \node[fill=white,text=Kblue] at (\x,37) {$\v$};}
+\foreach \x in {69,136,203}{
+\draw[kt,->] (\x+13,97)--(\x+53,97);
+\draw[kb,->] (\x+13,37)--(\x+53,37);}
+\node[anchor=west] at (0,97) {$n=2$};
+\node[anchor=west] at (0,37) {$n=1$};
+\draw[kt,dashed,->] (284,97) .. controls (342,97) and (358,67) .. (384,67);
+\draw[kb,dashed,->] (284,37) .. controls (342,37) and (358,67) .. (384,67);
+\node at (396,67) {$0$};
+\node[kl] at (187,6) {the two endpoints have valuation $N$ at step $N$};

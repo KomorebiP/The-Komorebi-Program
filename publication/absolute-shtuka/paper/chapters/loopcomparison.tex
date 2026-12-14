@@ -7,9 +7,9 @@ Write $\tau$ for the positive deck translation on the line covering the circle. 
 \]
 A change of lift by $a$ translates both generators by $T^a$. It cancels in the generator $e\otimes o^\vee$ of $\operatorname{Hom}(K_0,K_1)$. This is the line we use, with a further normalization by the dual of its fiber at $T=1$. All these constructions commute with change of coefficient ring. They work as well with a rank-one coefficient module in both places, since the endomorphisms of an invertible module are canonically scalars. Thus changes of local coefficient bases cancel on overlaps.
 
-Over $A=\Z[T,T^{-1}]$ the boundary identifies $\operatorname{Hom}(K_0,K_1)$ with the identity ideal $I$ by sending $e\otimes o^\vee$ to $T-1$. This is an isomorphism onto $I$ since $T-1$ is regular over $A$. Its fiber at the identity is $J=I/I^2$. The normalized line is consequently $\mathcal P$ of \S\ref{sec:augmentation}, with frame $\eta$. We take this identification before base change. At a test with zero divisors it is the tensor product of $I$ that occurs, even when its map into $B$ is no longer injective.
+Over $A=\Z[T,T^{-1}]$ the boundary identifies $\operatorname{Hom}(K_0,K_1)$ with the identity ideal $I$ by sending $e\otimes o^\vee$ to $T-1$. This is an isomorphism onto $I$ since $T-1$ is regular over $A$. Its fiber at the identity is $J=I/I^2$. The normalized line is consequently $\mathcal P$ of \S\ref{sec:augmentation}, with frame $\eta$. We take this identification before base change. At a test with zero divisors it is the tensor product of $I$ that occurs, even when its map into $B$ is no longer injective. To see the boundary calculation, first follow three successive edges as in Figure~\KLink{liftededge}.
 
-\begin{figure}[htbp]
+\begin{figure}[htbp]\KAnchor{liftededge}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
 \foreach \x/\lab in {0/o,3.2/To,6.4/T^2o,9.6/T^3o}{
@@ -47,8 +47,8 @@ For a nilpotent unit $T=1+u$ with $u^d=0$ over a rational algebra the unique pol
 \]
 The binomial identity gives $a_T(x+y)=a_T(x)a_T(y)$. Uniqueness follows by evaluating a polynomial at consecutive integers, since all nonzero integer differences are invertible. The generator $a'_T(0)$ is $\log(1+u)$ by differentiating the binomial polynomials.
 
-For an ordinary real $Q>0$ there is also a unique continuous positive one-parameter action with time-one value $Q$. The values at rational times are forced by positive roots. They are dense in the time parameter and $a_Q(x)=Q^x$ gives the extension. In both cases write $\ell_T=a'_T(0)$, using $T=Q$ on the real chamber. We take the infinitesimal complex $K_{\rm inf}(T)$ with the same vertices and with boundary $\ell_T$. Its degree-one generator denotes the primitive unit of time. For the comparison from a step to the infinitesimal complex consider the following square.
-\begin{figure}[htbp]
+For an ordinary real $Q>0$ there is also a unique continuous positive one-parameter action with time-one value $Q$. The values at rational times are forced by positive roots. They are dense in the time parameter and $a_Q(x)=Q^x$ gives the extension. In both cases write $\ell_T=a'_T(0)$, using $T=Q$ on the real chamber. We take the infinitesimal complex $K_{\rm inf}(T)$ with the same vertices and with boundary $\ell_T$. Its degree-one generator denotes the primitive unit of time. For the comparison from a step to the infinitesimal complex consider the square in Figure~\KLink{infcomparison}.
+\begin{figure}[htbp]\KAnchor{infcomparison}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
 \node (a) at (0,0) {$K_1(T)$};

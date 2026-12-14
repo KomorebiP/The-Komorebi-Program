@@ -1,0 +1,10 @@
+
+\Khead{1}{131}{SEPARATE SCALARS}
+\Khead{261}{131}{LOCAL INTEGRALITY}
+\foreach \p/\y in {2/100,3/74,5/48,7/22}{
+ \node[anchor=west] at (1,\y) {$\Q_{\p}$};
+ \node at (78,\y) {$1/\p$};
+ \draw[ka,->] (110,\y)--(238,\y) node[midway,above,km] {$\times D$};
+ \node[anchor=west] at (261,\y) {$D/\p\in\Z_{\p}$};
+ \node[anchor=west,text=Kclay] at (368,\y) {$\p\mid D$};}
+\node[km] at (77,0) {$\vdots$};\node[km] at (385,0) {$\vdots$};

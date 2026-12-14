@@ -1,0 +1,16 @@
+
+\Khead{1}{144}{KERNEL ELEMENT}
+\Khead{205}{144}{SERIES COEFFICIENTS}
+\draw[kg] (0,129)--(420,129);
+\foreach \k/\v in {0/z,1/{z^2},2/{z^3},3/{\cdots},4/{z^d}}{
+ \node at ({225+42*\k},112) {$\v$};}
+\foreach \y/\m/\co in {77/1/Kmist,27/2/Ksand}{
+ \node[anchor=west] at (0,\y) {$w_{\m}$};
+ \foreach \k/\v in {0/1,1/2,2/3,4/d}{
+  \fill[\co] ({206+42*\k},\y-14) rectangle ++(38,28);
+  \node at ({225+42*\k},\y) {$a_{\m,\v}$};}
+ \node at (351,\y) {$\cdots$};}
+\node[anchor=west] at (39,77) {$\sqrt{5}\mapsto-\sqrt{5}$};
+\node[anchor=west] at (39,27) {$sbs^{-1}b^{-1}$};
+\draw[kg] (188,7)--(188,119);
+\node[km] at (301,-4) {$a_{i,j}=[z^j]\,J_{w_i}$};

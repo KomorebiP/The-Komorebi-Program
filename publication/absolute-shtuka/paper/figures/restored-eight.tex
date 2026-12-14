@@ -1,0 +1,14 @@
+
+\fill[Kmist] (258,28) rectangle (418,151);
+\draw[ka] (258,28)--(258,151);
+\Khead{10}{169}{NEGATIVE ORDER}
+\Khead{274}{169}{INTEGRAL RANGE}
+\draw[kc,->] (18,126)--(188,126) node[midway,above] {$+17$};
+\draw[kt,->] (233,78)--(403,78) node[midway,above] {$+17$};
+\KDia{18}{126}{Kclay}\KDot{233}{78}{Kpine}
+\foreach \x/\y/\v in {18/126/{-24},188/126/{-7},233/78/{-5/2},403/78/{29/2}}{
+ \node[below] at (\x,\y-4) {$\v$};}
+\draw[ka,->] (7,28)--(423,28);
+\foreach \i in {-20,-10,0,10}{
+ \draw[ka] ({258+10*\i},25)--({258+10*\i},31);
+ \node[below,km] at ({258+10*\i},22) {$\i$};}

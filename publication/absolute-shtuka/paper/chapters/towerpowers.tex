@@ -99,6 +99,9 @@ Since $A_n/p=\mathbb F_p[z_n,u]/(u^{e_n})$, the asserted module follows, with ba
 Multiplication by $p^a$ clears the normalized denominator since $m$ is a unit. If $b<a$, test the first generator $\Delta_r$. After cancelling $\Delta_n$ the required inclusion would put $p^{b-a}$ times a unit in $A_n+u^{E_n}A_n/p$. Evaluation at $u=z_n=0$ is integral on the latter module since $E_n\ge1$, whereas the proposed element has valuation $b-a$. This is impossible.
 \end{proof}
 
+Take $p=3$, $n=3$ and $k=9$. Then $a=2$, $l=9$, $r=1$ and $E_n=18-8=10$. Figure~\KLink{lost-level} reads the eight generators directly from \eqref{eq:powerquotient}.
+\KDiagram{lost-level}{A level change from $3$ to $1$ at the prime $3$. The quotient is generated over $\mathbb F_3[z_3]$ by $u^{10},\ldots,u^{17}$. The exponent $18$ is the first excluded one.}
+
 \begin{example}[A one-dimensional loss at two]
 Take $p=k=2$ and $n=2$. Then $r=1$, $E_2=1$, $e_2=2$. The lower ideal is principal. Its image is $\Delta_2 A_2$ since $u^2/p=z_2$. The missing class is represented by $\Delta_2u/2$ and generates a free copy of $\mathbb F_2[z_2]$. The normalized pullback already requires a factor of two on the principal generator. Thus passing from finite characteristic-zero comparisons to integral equality would lose a whole family of directions.
 \end{example}

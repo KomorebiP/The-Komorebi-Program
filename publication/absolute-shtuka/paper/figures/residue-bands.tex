@@ -1,0 +1,27 @@
+
+\foreach \x/\letter in {8/N,149/M}{
+\begin{scope}[shift={(\x,0)}]
+\node[anchor=west] at (0,126) {$\letter$};
+\foreach \i in {0,...,4}{
+\node[km] at (2,{96-19*\i}) {$\i$};
+\node[km] at ({20+19*\i},116) {$\i$};
+\foreach \j in {0,...,4}{
+\ifnum\j<\i\relax\else
+\begin{scope}[shift={({20+19*\j},{96-19*\i})}]
+\ifnum\i=\j
+ \fill[Kink!10] (-9,-9) rectangle (9,9);\node[km] at (0,0) {$0$};
+\else
+ \ifnum\j=\numexpr\i+1\relax
+ \fill[Kpine] (-9,-9) rectangle (9,9);
+ \node[text=white,font=\footnotesize] at (0,0) {$\letter_{\i}$};
+ \else \fill[Kmist] (-9,-9) rectangle (9,9);\KDot{0}{0}{Kblue}\fi
+\fi
+\end{scope}
+\fi}}
+\end{scope}}
+\draw[kg] (280,10)--(280,127);
+\Khead{300}{116}{ADJACENT PAIR}
+\node[anchor=west] at (298,90) {$(N_i,M_i)$ over $\Z$};
+\draw[->,kt] (310,74)--(310,44);
+\node[anchor=west,km] at (317,60) {for every prime $p$};
+\node[anchor=west] at (298,26) {$(N_i,M_i)$ over $\Z_p$};

@@ -1,0 +1,13 @@
+
+\foreach \y/\x/\step/\v in {92/1/1/1,30/2/2/{1/2}}{
+ \node[anchor=west] at (0,\y+10) {$X=\x$};
+ \node[anchor=west,km] at (0,\y-8) {$B=\x^2$};
+ \draw[ka,->] (60,\y)--(326,\y);
+ \foreach \i in {-4,...,4}{
+  \pgfmathtruncatemacro{\r}{mod(abs(\i),\step)}
+  \ifnum\r=0 \KDot{190+30*\i}{\y}{Kpine}\fi
+  \node[km,above] at ({190+30*\i},\y+3) {$\i$};}
+ \draw[draw=Kclay,densely dashed] (220,\y-4)--(220,\y-15);
+ \KDia{220}{\y-17}{Kclay}
+ \node[anchor=west] at (339,\y) {$\|1\|=\v$};}
+\draw[kg] (0,59)--(423,59);

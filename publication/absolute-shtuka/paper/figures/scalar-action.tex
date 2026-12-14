@@ -1,0 +1,13 @@
+
+\Khead{3}{145}{TWO FRAMES}
+\Khead{185}{145}{CONJUGATION}
+\Khead{337}{145}{OUTPUT ROW}
+\draw[kg] (0,133)--(421,133);
+\node (a) at (42,106) {$U$};\node (b) at (42,33) {$s_h U$};
+\node (c) at (221,106) {$U^{-1}YU$};\node (d) at (221,33) {$(s_h U)^{-1}Y(s_h U)$};
+\node (e) at (375,106) {$vU$};\node (f) at (375,33) {$s_h vU$};
+\draw[kc,->] (a)--node[right] {$\times s_h$} (b);
+\draw[ka,->] (a)--(c);\draw[ka,->] (b)--(d);
+\draw[kt,double, double distance=1.4pt,line width=.5pt] (221,91)--(221,48);
+\draw[kc,->] (e)--node[right] {$\times s_h$} (f);
+\draw[kg] (305,9)--(305,128);

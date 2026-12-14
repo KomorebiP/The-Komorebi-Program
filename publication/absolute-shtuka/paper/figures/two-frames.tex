@@ -1,0 +1,19 @@
+
+\foreach \v/\lab in {65/{-1},203/0,341/1}{
+\draw[kg,densely dashed] (\v,20)--(\v,163);
+\node[below] at (\v,17) {$\lab$};}
+\draw[ka,<->] (0,20)--(412,20) node[right] {$x$};
+\foreach \v in {203,341}{\draw[fill=white,draw=Kclay,line width=1pt] (\v,20) circle[radius=3.2pt];}
+\KDot{65}{20}{Kink}
+\draw[kc,->] (65,26) .. controls (113,59) and (293,59) .. (341,26);
+\node[above,text=Kclay,fill=white] at (203,54) {$x\mapsto x^2$};
+\draw[kt,line width=2.6pt] (65,112)--(203,112) (203,112)--(341,112);
+\foreach \v in {65,203,341}{\draw[fill=white,draw=Kpine,line width=1pt] (\v,112) circle[radius=3pt];}
+\node[above] at (134,114) {$F_0$};\node[above] at (272,114) {$0<|x|<1$};
+\draw[kb,line width=2.6pt,<-] (0,151)--(65,151);
+\draw[kb,line width=2.6pt,->] (341,151)--(411,151);
+\foreach \v in {65,341}{\draw[fill=white,draw=Kblue,line width=1pt] (\v,151) circle[radius=3pt];}
+\node[fill=white] at (203,151) {$F_\infty\qquad |x|>1$};
+\draw[kt,dashed,<-] (0,79)--(203,79);
+\draw[fill=white] (203,79) circle[radius=3pt];
+\node[anchor=west,text=Kpine,fill=white] at (212,79) {$Z_Q=F_\infty F_0^{-1}\quad (x<0)$};

@@ -5,8 +5,8 @@ We now work through a mixed comparison on the unit open. Use one divisor $d$ and
  g_{1\infty}=\begin{pmatrix}C&1\\(1-B)C-1&1-B\end{pmatrix},\quad
  g_{0\infty}=\begin{pmatrix}C&1\\ AC-1&A\end{pmatrix}.
 \]
-Thus $g_{01}g_{1\infty}=g_{0\infty}$. The following diagram records the witness as well as the endpoints.
-\begin{figure}[htbp]
+Thus $g_{01}g_{1\infty}=g_{0\infty}$. Figure~\KLink{mixedtriangle} records the witness as well as the endpoints.
+\begin{figure}[htbp]\KAnchor{mixedtriangle}
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
 \node (v0) at (0,0) {$(0,a)$};
@@ -14,7 +14,7 @@ Thus $g_{01}g_{1\infty}=g_{0\infty}$. The following diagram records the witness 
 \node (vi) at (10,0) {$(\infty,c)$};
 \draw[->] (v0)--node[above,sloped] {$dH_{01}=A+B-1$} (v1);
 \draw[->] (v1)--node[above,sloped] {$dH_{1\infty}=(1-B)C-1$} (vi);
-\draw[->] (v0)--node[below] {$H_{0\infty}=C H_{01}+H_{1\infty}$} (vi);
+\draw[kc,->] (v0)--node[below] {$H_{0\infty}=C H_{01}+H_{1\infty}$} (vi);
 \end{tikzpicture}
 \caption{The bottom arrow is the composite with its chosen witness. The equation $dH_{0\infty}=AC-1$ alone need not determine the bottom label.}\label{fig:mixedtriangle}
 \end{figure}

@@ -1,0 +1,11 @@
+
+\node (o) at (65,119) {$(q,x)$};
+\node (a) at (356,119) {$(q^3,x^3)$};
+\node (b) at (65,21) {$(q^4,x)$};
+\node (c) at (356,21) {$(q^{12},x^3)$};
+\draw[kt,->] (o)--node[above] {$\varphi$} (a);
+\draw[kt,->] (b)--node[below] {$\varphi$} (c);
+\draw[kc,->,dashed] (o)--node[left] {$\gamma_4$} (b);
+\draw[kc,->,dashed] (a)--node[right] {$\gamma_4$} (c);
+\node at (210,79) {$G\,\varphi W_4=W_4\,\gamma_4 G$};
+\node[kl] at (210,55) {the comparison on fibers};

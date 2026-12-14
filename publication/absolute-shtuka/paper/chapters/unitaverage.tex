@@ -21,6 +21,9 @@ For $L=p^a$ the average of $\binom{x}{k}$ on $0\le x<L$ is $\binom{L-1}{k}/(k+1)
 The limiting functional on polynomials is unchanged by $x\mapsto-1-x$, since $e^{-t}(-t)/(e^{-t}-1)=t/(e^t-1)$. The same tail bound after binomial expansion of $(-1-x)^j$ extends this symmetry to the series just used. Pairing $i$ with $p-i$ therefore gives the factor $(-1)^m$, including the self-pair at two. For even $m$ all terms of $pV_{p,m}$ with $j\ge2$ vanish modulo $p$ by the valuation bound. The term $j=1$ does also, using $2\mid m$ at two. The remaining sum is $\sum_{i=1}^{p-1}i^{-m}$ modulo $p$, which has the stated values by the cyclic group law.
 \end{proof}
 
+For $p=7$ the first three marked columns in Figure~\KLink{unit-residues} occur at $m=6,12,18$. The two complete rows at the top will account for the special role of $2$ and $3$ in the odd weights.
+\KDiagram{unit-residues}{Residues of $pV_{p,m}$ modulo $p$ at even $m$. A marked cell has $p-1\mid m$. A blank cell gives zero residue and need not give a zero average in $\Q_p$.}
+
 \subsection{A residue with two poles}
 \begin{theorem}\label{thm:resprofile}
 For $m=r-1\ge2$ and integral $n$ the transform of \eqref{eq:Ds} is zero when $p\mid n$. Otherwise it is

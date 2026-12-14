@@ -1,0 +1,16 @@
+
+\Khead{0}{127}{ROOT OF ORDER 27}
+\Khead{238}{127}{QUOTIENT AT LEVEL THREE}
+\node (a) at (40,90) {$\eta$};\node (b) at (172,90) {$\eta^{\,9}$};
+\draw[->,kt] (a)--node[above] {$q\mapsto q^9$} (b);
+\node at (327,92) {$u^{10}\mathbb F_3[z_3,u]/(u^{18})$};
+\foreach \i in {6,...,19}{
+\begin{scope}[shift={({15+30*(\i-6)},0)}]
+\ifnum\i<10\fill[Kink!7] (-14,22) rectangle (14,49);\else
+\ifnum\i<18\fill[Kmist] (-14,22) rectangle (14,49);\draw[kt] (-14,22)--(14,22);\else
+\fill[Ksand] (-14,22) rectangle (14,49);\fi\fi
+\node at (0,35) {$\i$};
+\end{scope}}
+\draw[kc,dashed] (360,16)--(360,56);
+\node[kl] at (58,4) {exponent};
+\node[kl] at (240,4) {eight surviving powers};

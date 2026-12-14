@@ -27,9 +27,9 @@ Thus for $F=B_0$ the first three coefficients are
  T_1=F,\qquad 2T_2=F^2+B_1,\qquad
  6T_3=F^3+F B_1+2 B_1F+2B_2 .
 \]
-The different factors of $F B_1$ and $B_1 F$ are forced by the order of transport.
+The different factors of $F B_1$ and $B_1 F$ are forced by the order of transport. In Figure~\KLink{taylorslice} we read across row $j$ to obtain the three blocks for that gap.
 
-\begin{figure}[htbp]
+\begin{figure}[htbp]\KAnchor{taylorslice}
 \centering
 \begin{tikzpicture}[x=1.55cm,y=.76cm,>=stealth,font=\small]
 \node[anchor=east] at (-.5,0) {gap $j$};
@@ -37,7 +37,8 @@ The different factors of $F B_1$ and $B_1 F$ are forced by the order of transpor
  \node at (0,-\j) {$\j$};
  \foreach \r in {0,1,2}{
  \pgfmathtruncatemacro{\n}{\j+\r}
- \node[draw,minimum width=11mm,minimum height=5.5mm] (q\j\r) at (\n,-\j) {$T_{\n}$};
+ \ifcase\r\def\tint{Kmist}\or\def\tint{Kblue!10}\or\def\tint{Ksand}\fi
+ \node[draw,fill=\tint,minimum width=11mm,minimum height=5.5mm] (q\j\r) at (\n,-\j) {$T_{\n}$};
  }}
 \foreach \n in {1,...,7}{\node at (\n,0) {$\n$};}
 \node at (4,.7) {displacement degree};

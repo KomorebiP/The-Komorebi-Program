@@ -1,0 +1,20 @@
+
+\Khead{3}{117}{MODE}
+\fill[Kmist] (91,112) rectangle (103,123);\Khead{112}{117}{INTERIOR FACTORS}
+\fill[Ksand] (267,112) rectangle (279,123);\Khead{288}{117}{TERMINAL FACTOR}
+\draw[kg] (3,105)--(423,105);
+\foreach \i in {1,...,4}{
+ \node at (18,{119-25*\i}) {$\i$};
+ \foreach \j in {1,...,4}{
+  \ifnum\j>\i\relax\else
+   \begin{scope}[shift={({-1+94*\j},{119-25*\i})}]
+   \ifnum\j=\i
+    \fill[Ksand] (-33,-10) rectangle (33,10);
+    \node[text=Kclay] at (0,0) {$K_{\j}$};
+   \else
+    \fill[Kmist] (-33,-10) rectangle (33,10);
+    \node at (0,0) {$1-zK_{\j}$};
+    \node at (47,0) {$\cdot$};
+   \fi
+   \end{scope}
+  \fi}}

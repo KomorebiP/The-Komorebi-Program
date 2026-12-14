@@ -1,0 +1,35 @@
+
+\foreach \i in {0,...,5}{
+ \node[km] at (6,{154.5-23*\i}) {$\i$};
+ \node[km] at ({31.5+29*\i},177) {$\i$};}
+\node[km] at (6,177) {$i\backslash j$};
+\fill[Kink!11] (18,144) rectangle ++(27,21);\node[text=Kink] at (31.5,154.5) {$1$};
+\fill[Kmist] (47,144) rectangle ++(27,21);\node[text=Kink] at (60.5,154.5) {$1$};
+\fill[Kmist] (76,144) rectangle ++(27,21);\node[text=Kink] at (89.5,154.5) {$1$};
+\fill[Kmist] (105,144) rectangle ++(27,21);\node[text=Kink] at (118.5,154.5) {$1$};
+\fill[Kmist] (134,144) rectangle ++(27,21);\node[text=Kink] at (147.5,154.5) {$1$};
+\fill[Kpine] (163,144) rectangle ++(27,21);\node[text=white] at (176.5,154.5) {$1$};
+\fill[Kink!11] (47,121) rectangle ++(27,21);\node[text=Kink] at (60.5,131.5) {$1$};
+\fill[Kmist] (76,121) rectangle ++(27,21);\node[text=Kink] at (89.5,131.5) {$2$};
+\fill[Kmist] (105,121) rectangle ++(27,21);\node[text=Kink] at (118.5,131.5) {$3$};
+\fill[Kmist] (134,121) rectangle ++(27,21);\node[text=Kink] at (147.5,131.5) {$4$};
+\fill[Kpine] (163,121) rectangle ++(27,21);\node[text=white] at (176.5,131.5) {$5$};
+\fill[Kink!11] (76,98) rectangle ++(27,21);\node[text=Kink] at (89.5,108.5) {$1$};
+\fill[Kmist] (105,98) rectangle ++(27,21);\node[text=Kink] at (118.5,108.5) {$3$};
+\fill[Kmist] (134,98) rectangle ++(27,21);\node[text=Kink] at (147.5,108.5) {$6$};
+\fill[Kpine] (163,98) rectangle ++(27,21);\node[text=white] at (176.5,108.5) {$10$};
+\fill[Kink!11] (105,75) rectangle ++(27,21);\node[text=Kink] at (118.5,85.5) {$1$};
+\fill[Kmist] (134,75) rectangle ++(27,21);\node[text=Kink] at (147.5,85.5) {$4$};
+\fill[Kpine] (163,75) rectangle ++(27,21);\node[text=white] at (176.5,85.5) {$10$};
+\fill[Kink!11] (134,52) rectangle ++(27,21);\node[text=Kink] at (147.5,62.5) {$1$};
+\fill[Kpine] (163,52) rectangle ++(27,21);\node[text=white] at (176.5,62.5) {$5$};
+\fill[Kpine] (163,29) rectangle ++(27,21);\node[text=white] at (176.5,39.5) {$1$};
+
+\draw[kg] (215,21)--(215,183);
+\Khead{238}{173}{COLUMN $j=5$}
+\node[anchor=west] at (235,138) {$\displaystyle\frac{u^{5-i}}{(5-i)!}\cdot\frac{5!}{i!}$};
+\draw[kt,->] (244,113)--(244,83);
+\node[anchor=west] at (259,98) {$T^{-1}\exp(uJ)T$};
+\node[anchor=west] at (235,55) {$\displaystyle\binom{5}{i}u^{5-i}$};
+\node[kl,anchor=west] at (0,7) {row $i$};
+\node[anchor=west] at (235,14) {$T_{jj}=j!$};
