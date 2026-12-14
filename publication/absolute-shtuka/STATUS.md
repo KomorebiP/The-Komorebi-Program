@@ -1,6 +1,6 @@
 # Proof status and open problems
 
-**Komorebi P. · Working paper 0.10 · 14 December 2026**
+**Komorebi P. · Working paper 0.10.1 · 14 December 2026**
 
 [Paper](Toward_an_Absolute_Shtuka_Illustrated.pdf) · [Contents and replay commands](README.md) · [Source archive fingerprints](paper/sources.json) · [Earlier edition](https://github.com/KomorebiP/The-Komorebi-Program/tree/340fba7202b028625eff8c2a1ff3e379a9b84dad/publication/absolute-shtuka)
 
@@ -17,6 +17,8 @@ The following references are to Supplement 155 unless otherwise specified. These
 | Proposition 20.2 and Theorem 20.4 | With the conventions in §20, kernel equality suffices for the specified adjustment of constants at odd primes. The integral period comparison at two is proved at precision four. |
 | Theorem 21.2 and Proposition 21.3 | The path characters determine reduced equations and a regular first-tangent model over (ℤ/4)[[u]] up to the indicated isomorphism. Existence and the degree bound use §§18–19. Decoding itself takes only the finite path product and orientation. |
 | Theorem 22.1 | At an odd prime every continuous shear satisfying the crossed homomorphism law is allowed by the abstract ordered-inertia hypotheses on the alternating quotient. This concerns the axioms. The specified geometric interval gives additional data. |
+| Theorem 23.1 | Two elements of the local cyclotomic kernel suffice at each prime to compare the two cocycles on the kernel in any truncation and precision. They must be tested on the full series for the integral statement. |
+| Corollary 23.2 and Proposition 23.3 | The two dyadic maps each give every sequence of even dyadic integers on odd indices. Testing unbounded indices on the specified conjugates suffices at infinite precision by rational Vandermonde inversion. |
 
 The application uses the ordered interval action on finite covers, the oriented cyclotomic system, the tangent and reversal conventions, and the cyclic endpoint and regular lattice results in the main text. The finite computation does not verify these geometric and analytic inputs. We make no claim of independent absolute recognition or a proof of the radical inequality.
 
@@ -38,11 +40,11 @@ The new tests are reported separately because their units differ.
 
 - [Uniform formula](checks/156/uniform.py) and [receipt](checks/156/uniform.json) compare the principal parts at two periods for 32 odd indices through 63. They match twelve earlier odd rows and repeat the shell and square-root tests at 25, 27, 29 and 31. The 62 individual factor controls range over periods 8 through 128. At period 8 dropping the second term changes the reduced constant for index one.
 - [Path recovery](checks/156/decode.py) and [receipt](checks/156/decode.json) compute all 31 reduced polynomials through index 31 at level 128 before loading the cyclic answers. Each root is checked by multiplication in the other polynomial basis. See the [finite test specification](checks/156/contract.json).
-- The [seven Lean files](lean/README.md) contain 185 selected declarations. These include 30 in [Uniform.lean](lean/Uniform.lean). The reports cover the indicated formal statements. The analytic and geometric arguments and the overall descent proof extend beyond this formalization.
+- The [seven Lean files](lean/README.md) contain 188 selected declarations. These include 33 in [Uniform.lean](lean/Uniform.lean). The reports cover the indicated formal statements. The analytic and geometric arguments and the overall descent proof extend beyond this formalization.
 
 ## Remaining obligations
 
-1. Compare the actual path character on the cyclotomic kernel with the cyclic shear at odd primes and at higher dyadic precision. Section 22 explains why the inertia-class calculation cannot choose this character.
+1. Compare the actual path character on the cyclotomic kernel with the cyclic shear at odd primes and at higher dyadic precision. Use the two elements in §23. At two these are a kernel element reversing the square root of five and the commutator of lifts of minus one and five. Section 22 explains why the inertia classes cannot choose this character.
 2. Construct the identification on the moving charts with the actual mixed arrows and the witness action over arbitrary nonreduced tests. The first-tangent ring alone does not encode these arrows.
 3. Recover the primitive normal lattice, real normalization and measured degree from that independent identification. The prescribed real interval and the determinant calculation do not by themselves select the integral frame.
 4. Extend the formal coverage, audit the summation and path inputs independently, and review the manuscript. Preserve [the hashes](SHA256SUMS) and revision when reporting results.

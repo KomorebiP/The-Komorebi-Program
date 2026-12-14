@@ -29,3 +29,6 @@ Lean (version 4.37.0-rc2, x86_64-w64-windows-gnu, commit 97c12b4b3a30da846df0acb
 'Komorebi.Uniform.differenceFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Komorebi.Uniform.shearComposition' depends on axioms: [propext, Quot.sound]
 'Komorebi.Uniform.discrepancyCancellation' depends on axioms: [propext]
+'Komorebi.Uniform.kernelConjugate' depends on axioms: [propext]
+'Komorebi.Uniform.negativeSquare' depends on axioms: [propext]
+'Komorebi.Uniform.kernelCommutator' depends on axioms: [propext]
