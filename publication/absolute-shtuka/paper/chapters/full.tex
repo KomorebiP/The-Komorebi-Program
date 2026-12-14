@@ -1,0 +1,56 @@
+\chap{The full Witt presentation}{full}
+The common ring used only prime powers. We now ask whether this choice affects the objects and arrows once faithfully flat descent is imposed.
+
+\subsection{Testing a divisor on geometric fields}\label{s:31}
+There is a version of the construction that makes no preliminary decision to discard mixed indices. Let $S$ be any divisor-closed subset of the positive integers containing 1 and every prime power. In particular allow all positive integers. Write $W_S(B)$ with coordinates $z_n$, using $z_1$ for the first coordinate (denoted $z_0$ in the earlier parts). Its ghost is
+\[
+                         w_n(z)=\sum_{e\mid n} e\,z_e^{n/e}.
+\]
+Use the same point, frame and witness equations as \sref{3}. The admissibility of a divisor is given entirely by the following tests on maps from the input ring to algebraically closed fields $K$.
+
+\begin{itemize}
+\item Its first coordinate vanishes in $K$.
+\item At every index $n>1$ invertible in $K$, its $n$th ghost is nonzero.
+\item In characteristic $p>0$ its Witt coordinate at $p$ is nonzero.
+\end{itemize}
+
+In particular these rules constrain the extra ghosts in characteristic zero. Zeros on the first ghost define the allowed support, the other invertible-index components carry no additional divisors, and the first possible Verschiebung component is primitive in positive characteristic. We use the full inverse image of these conditions at ordinary rings, retaining arbitrary nilpotent and nonreduced tests. These tests specify the allowed objects. Equality of arrows requires the full ring tests.
+
+For completeness the integral laws used here can be constructed directly. In a polynomial ring over $\mathbb Z$ on all input coordinates let $\sigma_p$ raise variables to $p$th powers, fixing integers. A ghost list $a_n$ has polynomial Witt coordinates exactly when
+\[
+              a_n\equiv\sigma_p a_{n/p}
+                              \pmod {p^{v_p(n)}}\quad(p\mid n).
+\]
+Indeed a term $e z_e^{n/e}$ with $e\nmid n/p$ contains the full $p$-power. For the other terms $z_e^p\equiv\sigma_p z_e\bmod p$ and raising to the successive $p$th powers improves congruence by at least one order by binomial expansion. The factor $e$ supplies the remaining power. Conversely subtract the already constructed terms at the proper divisors of $n$. The remainder is divisible by every exact prime power in $n$, hence by $n$. This constructs the next coordinate. The tests are preserved by addition, subtraction and multiplication. Thus ghost arithmetic gives integral polynomial laws, associative and compatible by injection on universal torsion-free rings. They descend to all input rings. The multiplicative identity has only first coordinate 1 nonzero. The same recursion proves the unit test by all ghosts as in \sref{2}. In particular the newest unknown coordinate $z_n$ in $(dz)_n$ has coefficient $w_n(d)$, all other terms using proper divisor coordinates of $z$. This identity of integral polynomials is valid even where $n=0$ in the input ring.
+
+\subsection{Which factors are forced to be invertible?}\label{s:32}
+The first field condition makes the first coordinate nilpotent by the nilradical criterion. At $n=p^j$ in characteristic $p$ the polynomial $b_{p,j}(d)$ is $d_p^{p^{j-1}}$. In all other characteristics it is the ghost divided by $p$ after passing to the field. Thus the prime-power conditions are exactly \eqref{e:1}, by the field criterion for a unit. At a mixed index $n$ and any characteristic dividing $n$, say $p$, write $n=p^r m$, $p\nmid m$. The integer $m$ is greater than 1. Then in the field
+\[
+                             w_n(d)=w_m(d)^{p^r}
+\]
+by the ghost polynomial. This is nonzero by the second field test. Consequently \emph{every mixed ghost is a unit in the original ring}. There is no requirement to divide a mixed coordinate by its index. Conversely these units and \eqref{e:1} imply all the field tests. They are preserved by multiplication of the divisor by a Witt unit.
+
+\subsection{Equivalence after faithfully flat descent}\label{s:33}
+\begin{proposition}[Independence of the index set]Restriction from $W_S$ to the indices of \sref{2} induces an equivalence after faithfully flat descent, including on each $t^N=0$.
+
+
+\end{proposition}
+
+\begin{proof}
+For objects, retain the prescribed coordinates and adjoin an independent variable at each missing index. Invert the mixed ghost polynomials. This is flat over the original ring by polynomial extension and localization. In each residue field of characteristic zero, choose the mixed coordinates successively to make each mixed ghost nonzero, since the coefficient of the next variable is the nonzero index. In characteristic $p$ the same applies to indices prime to $p$, passing to an algebraic closure if necessary. At indices divisible by $p$ the ghost is already nonzero by the preceding argument. This gives nonempty fibers, including for the full infinite set of indices. The extension is faithfully flat. The spatial coordinate does not change. Thus every object admits an actual cover with a lift.
+
+Given two lifted objects, lift any arrow between their restrictions. Solve $d v=d'$ in increasing omitted index. The coefficient of the unknown is the unit $w_n(d)$ by \sref{31}, giving a unique solution without cancellation of $n$. The resulting $v$ is a unit because its missing ghosts are ratios of units. The same argument solves uniquely the missing coordinates of $d h=[u]-1$ or $d H=(g_{ij})_{21}$. The input-ring ratios are already given. This proves full faithfulness on the original presentations on every ordinary ring. Composition and inverses are respected by uniqueness. It proves the assertion on all strings, including stabilizers. The lifted objects and arrows give inverse descent of vector bundles by the same affine faithfully flat descent used in \sref{3}. In particular pulling back a cover along this equivalence can be followed by the explicit affine refinements just constructed. There is no claim of a unique lift of the \emph{coordinates} of an object.
+\end{proof}
+
+
+The line \eqref{e:4}, its local comparisons, and the integral object of \sref{21} accordingly give objects on the full Witt presentation. This explains why no mixed ghost factor occurs in \eqref{e:4}. The equivalence does not discard mixed torsion in the phase algebra of \scite{150}{12}. That calculation takes place in a different ring.
+
+\subsection{The obstruction at index ten}\label{s:34}
+There need not be a single integral representative in all Witt coordinates for the point used to test the unit. For $\partial$ over $\mathbb Z$, the ghost at 2 is 2. At the mixed index 10 an extension would need an integer unit, yet $w_{10}\equiv w_2^5\equiv 2\bmod5$. Neither sign works. Thus requiring an honest lift on $\mathbb Z$ in place of a descended object would give a wrong negative answer. The cover of \sref{33} and the unique arrows on its double and triple overlaps supply a descended object over $\mathbb Z$.
+
+The field conditions characterize the maximal ordinary locus with those specified geometric fibers in this Witt presentation. The equivalence proves independence of the intervening divisor-closed truncation. These facts do not prove that another proposed theory must use Witt divisors, the same three marked equations, the same class of weight lines, or the same volume law. Nor do they turn the local Witt Frobenius into an endomorphism of the uncompleted base. Those distinctions delimit the recognition result.
+\input{chapters/example34}
+
+\concord{Adapted from \scite{151}{31--34}.}
+
+\input{chapters/compositeindex}

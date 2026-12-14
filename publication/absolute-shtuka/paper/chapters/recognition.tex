@@ -1,0 +1,71 @@
+\chap{What would determine the geometry?}{recognition}
+Suppose we are given the six-dimensional arithmetic systems at every prime and the real differential equation. What can we recover? The answer depends on whether we are also given a common domain for the comparisons.
+
+\subsection{An automorphism that separates the two problems}
+On a product of the local categories take the identity of the unit object at every prime except $3$, and take minus the identity at $3$. This is an automorphism. It commutes with the local Frobenius and preserves each scalar lattice. If it arose from a unit automorphism on $\mathcal Y$, Theorem~\ref{thm:scalars} would give an integer with these images. The map $\Z\to\Z_2$ is injective, so its image $1$ at $2$ forces that integer to be $1$. Its image at $3$ cannot then be $-1$.
+
+The unit object alone therefore distinguishes the global category from the product. Restriction retains each local object, yet the product allows a map that cannot descend. Theorem~\ref{thm:sign} gives a much stronger assertion for a single word on $\mathcal Y$. Its hypotheses already put both objects on that geometry.
+
+\subsection{A test for an independent source}
+Let $\mathcal A$ denote a proposed geometry specified without reference to the selected word. One sufficient route to comparison would be to construct a functor from its tests to the full Witt presentation of \sref{31}. A proof along this route has to address the following questions.
+\begin{enumerate}
+\item \textbf{Objects.} Which datum gives the primitive divisor, its three marked equations and the roots of the sections? Which changes of frame are allowed? Every target object must at least be obtainable locally if this is to give an equivalence after descent.
+\item \textbf{Arrows.} What remembers the witness when multiplication by the divisor has a kernel? In particular, what acts on the section above $2$, and what represents the loop of \eqref{e:13}?
+\item \textbf{Covers.} Does the comparison preserve the required covers, and can covers on the target be refined by images of admissible covers on the source? The example at index ten rules out a demand for global lifts of every list of coordinates.
+\item \textbf{Modifications.} Does the identification of divisor lines commute with the two contraction identities in \cross{local}? An identification after inverting the divisor alone leaves an integral problem.
+\end{enumerate}
+The example of the sign at $3$ tests fullness on the unit. The degree-ten example tests local existence. The dyadic return tests the action of a nontrivial arrow. Passing these tests would be useful evidence for a proposed functor. It would still be necessary to construct the functor, prove the general assertions on objects and arrows, and verify descent with the coefficient rings.
+
+\subsection{What an independent metric would have to choose}
+Even after the arithmetic comparisons are fixed, a one-dimensional real norm has a scale. Suppose the only constraints on the lengths in weights $i$ are multiplicativity in weights and invariance under unit changes of basis. If $\|\cdot\|_i$ is one system and $\lambda>0$, then
+\[
+ \|v\|_i'=\lambda^i\|v\|_i
+\]
+is another. Indeed $\lambda^{i+j}=\lambda^i\lambda^j$, and changing the sign of a primitive vector leaves its norm fixed. In the positive cost convention the logarithmic determinant changes by
+\[
+ (0+1+2+3+4+5)\log\lambda=15\log\lambda .
+\]
+If the primitive vector at confluence must have length one, this constant freedom disappears. That normalization alone says nothing about a variable rescaling $\lambda(Q)$ with $\lambda(1)=1$ if the requirements are only pointwise in $Q$. An additional axiom relating different displacements would have to be checked separately. The chord and volume convention of \sref{30} does supply a value at every $Q$.
+
+\begin{scopebox}
+\textbf{The unresolved comparison.} A construction from independent data must explain both the common integral source of the local flags and the measurement of its real direction. This manuscript supplies a proposed source and a computation for a specified measurement. The uniqueness result on that source has no quantifier over all possible sources.
+\end{scopebox}
+
+\subsection{A sufficient normalization by equal subdivisions}\label{sec:subdivision}
+One can isolate a smaller assumption on the real comparison. Suppose the length assigned to an interval of ratios from $1$ to $Q$ is the average of the lengths assigned to its two equal logarithmic halves, with the second length expressed in the scale of its starting frame. In passing from $1$ to $r^2$ the two starting frames have ordinary scales $1$ and $r$. The condition on the measured vector is then the following scalar identity.
+
+\begin{proposition}[Dyadic subdivision]\label{prop:subdivision}
+Let $m:(0,\infty)\to(0,\infty)$ be continuous at $1$ with $m(1)=1$. If
+\begin{equation}\label{eq:halve}
+ m(r^2)=\tfrac12(1+r)m(r)\quad\text{for every }r>0,
+\end{equation}
+then $m(Q)=(Q-1)/\log Q$ for $Q\ne1$. Conversely this function with its continuous value at $1$ satisfies \eqref{eq:halve} and, for every positive integer $n$,
+\[
+ m(r^n)=\frac{1+r+\cdots+r^{n-1}}{n}\,m(r).
+\]
+\end{proposition}
+\begin{proof}
+Fix $Q\ne1$ and put $r_k=Q^{1/2^k}$. Iteration and the factorization of a difference of squares give
+\[
+ m(Q)=m(r_k)\prod_{j=1}^k\frac{1+r_j}{2}
+     =m(r_k)\frac{Q-1}{2^k(r_k-1)}.
+\]
+The first factor tends to $1$. The denominator tends to $\log Q$ since $r_k=\exp(2^{-k}\log Q)$. This proves uniqueness. The geometric sum proves the converse for $r\ne1$, and the value at $1$ gives the remaining case.
+\end{proof}
+
+The condition would suffice to fix the weight-one length, and hence the determinant in the multiplicative graded convention. It is stronger than normalization at one point. For example multiplying the stated solution by $1+(\log Q)^2$ preserves its value and continuity at $1$ but violates \eqref{eq:halve} whenever $r\ne1$. The missing geometric implication is that transport of the real measurement to the second half must use the ordinary scale $r$ and that the two halves have equal weight. Neither requirement follows from the list of arithmetic automorphisms alone.
+
+\input{chapters/rootmetric}
+
+\input{chapters/infinitesimal}
+
+
+\input{chapters/augmentation}
+
+
+\input{chapters/loopcomparison}
+
+\subsection{Return to the third mark}
+There are now two distinct logarithms in view. The pole contact in Proposition~\ref{prop:height} is $\log c$ for $x=a/c$. The measured determinant is $15\log((Q-1)/\log Q)$ for a positive change of frame. Neither the parameter $Q$ nor its cost has been identified here with an estimate for the reduced support of an arbitrary triple. Such an estimate would require a further arithmetic argument uniform in $a,b$.
+
+The first example asks what survives when a multiplicity is forgotten. The last asks what survives when the common source is forgotten. In both cases one can compute the image exactly. The remaining task is to determine which information that image forces.

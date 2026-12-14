@@ -1,0 +1,45 @@
+\section{From the kernel to the full group}\label{s155:sec:extend}
+For a choice of $A$ write $E_g$ as in \eqref{s155:eq:diff}. Only its restriction to $H$ and its values over $-1$ will be needed after a single change of constants.
+
+\begin{lemma}\label{s155:lem:solve}
+On $z\F_2[[z]]$ the operator $B\mapsto B+B(\bar\Psi_5)$ is injective. Its image consists exactly of the series vanishing in all indices $2^e$, $e\ge0$.
+\end{lemma}
+\begin{proof}
+For $j=2^e b$ with $b$ odd, the image of $z^j$ starts in degree
+\[
+                   \lambda(j)=2^e(b+2)
+\]
+with leading coefficient one. Indeed $\bar\Psi_5=z(1+z^2+z^4)$ and the coefficient of $z^2$ in $(1+z^2+z^4)^b$ is one. The indices $\lambda(j)$ are distinct and cover exactly the positive integers other than powers of two. The entire image has zero coefficients at powers of two by Lemma~\ref{s155:lem:forward}. If a series in the source is nonzero, the least $\lambda(j)$ of its supported indices survives. Conversely solve for the input coefficient indexed by $j$ at step $\lambda(j)$, cancelling the current discrepancy there. Each step changes only the current coefficient and possibly those of higher degree. This converges coefficientwise and proves the assertion.
+\end{proof}
+
+\begin{theorem}[Propagation with two spare indices]\label{s155:th:propagate}
+Suppose the kernel criterion of Theorem~\ref{s155:th:criterion} holds at every odd index $m\le M$, where $M\ge3$ is odd. There is a single choice of the Frobenius solutions for which the full comparison modulo four holds through index $M-1$, hence through word length $2M$. If the criterion holds at every positive odd index, there is a unique choice giving the full comparison in every length.
+\end{theorem}
+\begin{proof}
+Fix a lift of five. By Theorem~\ref{s155:th:powers} its discrepancy has zero coefficients at powers of two. By Lemma~\ref{s155:lem:solve} there is a unique $B$ killing this discrepancy in all indices. Replace $A$ by $A+B$. This does not affect the equations for $A$, the kernel values, or the values over $-1$. We do not impose the additional condition $A_{2m}=A_m^2$ on this new choice.
+
+On $H$ the discrepancies at indices $2m,m$ coincide by Lemma~\ref{s155:lem:forward} and Proposition~\ref{s155:prop:evenH}. They thus vanish through $M$, and also at $M+1$ since this is even. In these degrees \eqref{s155:eq:diff} descends to the abelian group of units. Let $J$ denote the discrepancy at a lift of $-1$. Commutation gives
+\[
+                     J(\bar\Psi_5)=J\pmod{z^{M+2}}.
+\]
+Moreover $J_{2m}=J_m$ in every degree, by the same doubling assertions at $-1$. If $J$ has a first nonzero coefficient of index $k\le M-1$, then $k$ is odd. Its contribution to the difference of the last two series begins at $k+2\le M+1$. Every index larger than $k$ contributes only in higher degrees, by the formula for $\lambda$. This is impossible. Hence $J$ vanishes through $M-1$. The kernel and the two generators suffice by continuity. The choices were made once using the lift of five. With the hypothesis in all degrees this proves existence in the limit, and the injectivity in Lemma~\ref{s155:lem:solve} proves uniqueness.
+\end{proof}
+
+\subsection{The second certificate}
+We apply the same computation as in Proposition~\ref{s155:prop:31} with $n=128$, $\eta=\zeta_{256}$, for indices $16$ through $24$. The two tables use the same order of rows.
+\input{s155/extra}
+
+\begin{corollary}[Finite range for the full comparison]\label{s155:cor:range}
+On the kernel the two shear coefficients agree modulo four at every index whose odd part is at most $23$. For the full dyadic decomposition group, a common choice of solutions gives the first-tangent comparison modulo four through word length $46$.
+\end{corollary}
+\begin{proof}
+Use \eqref{s155:eq:general} and the two recurrences of \S\ref{s155:sec:cert} for the extra rows, now reducing by $(1+\pi)^{128}+1$ and taking the minimum of $128v_2(a_j)+j$. The finite certificate gives
+\[
+                   v(A_m^*-\pi^{d_m}R_m^2)\ge d_m+257
+\]
+with the listed even $d_m$. The same Newton correction now applies at $v(2)=128$. This checks the criterion through $24$ together with Proposition~\ref{s155:prop:31}. The two doubling identities on $H$ extend the result to all indices with the indicated odd part. Taking $M=23$ in Theorem~\ref{s155:th:propagate} proves the second conclusion. The last shear included is $z^{22}$, of weight $45$. Weight $46$ adds no further shear.
+\end{proof}
+
+\begin{example}[The first change of solution]
+For a lift of five the coefficient at $z^3$ can be toggled by adding $z$ to $A$ since $\bar\Psi_5+z=z^3+z^5$. The same change cannot toggle $z^4$. More generally a prescription at $z^{12}$ is first corrected using $z^4$. The order is determined by $\lambda$, and need not be the ordinary order of the input exponents. At finite length the part of the solution detected by this procedure is unique for the specified lift. Higher undetected terms remain free.
+\end{example}

@@ -1,0 +1,47 @@
+\section{The first obstruction to constant descent}\label{s155:sec:lift}
+For an ordered action $g$ write $h=\chi(g)$ and $R(g)=[z]r_g$. We work in $\Z_2$. Equation \eqref{s155:eq:coc} gives
+\[
+              R(g_2g_1)=R(g_2)+\chi(g_2)^3 R(g_1).
+\]
+This is the row convention before taking the inverse winding.
+
+\begin{proposition}\label{s155:prop:comm}
+For lifts $g,k$ of $5,-1$, respectively, the difference $R(gk)-R(kg)$ is $2$ modulo four. In particular no constant family of ordered commutator paths over the abelian group of dyadic units can have all these properties.
+\end{proposition}
+\begin{proof}
+The difference is $2R(g)+(5^3-1)R(k)$. Theorem~\ref{s155:th:dihedral} gives $R(g)$ odd, and $124$ is divisible by four. The argument already applies at the two exponents $5$ and $3$ by replacing $-1$ by $3$ in the same formula, as $1-3^3\equiv2\bmod4$.
+\end{proof}
+This proves the third assertion of Theorem~\ref{s155:th:main}. A semilinear action can retain precisely such a kernel after passing to Frobenius-fixed solutions. It is necessary to compute that passage before attempting an integral lift.
+
+\subsection{The path coefficient as a Kummer character}
+For this subsection we apply the ordered path convention of \cite[\S2]{s155:P} to the rational interval $b$ from the tangent at zero towards one to the tangent at one towards zero. Use the same paths after restriction to a decomposition group at two. Fix the compatible roots of unity with positive complex orientation and a positive real fourth root $\theta$ of two before passing to a local embedding. Write $i$ for the chosen fourth root of unity. Define
+\[
+                g(\theta)=i^{\kappa(g)}\theta,\qquad
+                         \kappa(g)\in\Z/4 .
+\]
+The map obeys $\kappa(gk)=\kappa(g)+\chi(g)\kappa(k)$.
+
+\begin{theorem}\label{s155:th:pathfour}
+With these conventions the commutator path $f_g=b^{-1}g(b)$ satisfies
+\[
+                R(g)=-\kappa(g)\pmod4,\qquad
+                R(g^{-1})=\chi(g)^{-3}\kappa(g)\pmod4 .
+\]
+\end{theorem}
+\begin{proof}
+Use the finite cover on the twice punctured affine line with spatial coordinate $s$ given by
+\begin{equation}\label{s155:eq:Kummer}
+                     t^2=s,\qquad w^4=1+t .
+\end{equation}
+At the initial tangent label the sheets by the sign of the square root and a fourth root of unity. The positive loop $x$ about zero interchanges the signs and does not wind the second coordinate since $1+t$ stays close to one. The positive loop $y$ about one, transported along the interval, fixes the positive sheet and adds one to the fourth-root exponent on the negative sheet. Indeed $1-\sqrt s$ has a simple zero at one. Along the positive lift of $b$ the root $1$ continues to $\theta$. At the initial tangent the positive formal square root and the unit series $(1+\sqrt s)^{1/4}$ have rational coefficients. At the second tangent the positive lift is unramified and has constant $\theta$. Thus $b^{-1}g(b)$ adds exactly $\kappa(g)$ on the initial positive sheet.
+
+For a finite word, write it as a product of conjugates $x^j y^n x^{-j}$ followed by $x^e$, by moving the $x$ powers to the right. The exponent $e$ is the total $x$ coordinate. On words with $e=0$ the cover counts $\sum_{j\ {\rm odd}}n$ on the positive sheet. The first-order matrix of each conjugate is
+\[
+             I+n z\begin{pmatrix}j&-j^2\\ 1&-j\end{pmatrix}.
+\]
+For a commutator word the upper right coefficient divided by the upper left unit is therefore $-\sum n j^2$ in degree one. Since $j^2$ is $0$ or $1$ modulo four according to parity, this is the negative of the cover count. Both sides are continuous in the pro-$2$ topology. The cover permutations lie in a finite $2$-group and the matrix reads a finite quotient at this precision. Products of ordinary commutators are dense in the closed commutator subgroup. The inverse formula follows from the cocycle.
+\end{proof}
+
+\begin{remark}
+The Kummer coefficient of the path depends on the chosen interval and fourth root. Choosing a different fourth root adds a Kummer coboundary. Its effect is zero at $\chi=5$, which makes that slope a useful sign test.
+\end{remark}

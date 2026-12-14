@@ -1,0 +1,58 @@
+\chap{The alternating family at every prime}{candidate}
+Here we apply the descent theorem to \localhyp. The essential issue is the choice of fiber. A return around a root of unity is a stabilizer on the divisor, and its action can be read in the integral lattice.
+
+\subsection{The return at a primitive root}\label{s:20}
+\begin{proposition}[Adjacent residues]\label{prop:adjacent}Under \localhyp, the two kinds of adjacent step have respective residue pairs $(1,0)$ and $(0,1)$ at every prime.
+\end{proposition}
+
+\begin{proof}
+The condition in \sref{14} concerns the fiber $P(q)=0$. The classical extraction at $q=1$ is a different operation. Here is a test directly at the former fiber, using \scite{149}{18} as input.
+
+In the first straight chart write $x$ for the local root variable, $a=x^p$ for the equation in $\mathcal Y|_p$ and $f(x)=x/(x-1)$. Assume the two adjacent step types of \scite{149}{18}. In the indicated graded bases their entries are $q-1$ and $(q-1)f(x)$, allowing an upper unipotent change of splitting. The regularization there takes the already regular first band and proceeds with higher gaps. Work on the first chart, using expansion at $x=0$ if desired. Use $q=\zeta$ a primitive $p$th root over $\mathbb Z_p[\zeta]$, via all $p$-power reductions. This substitution is valid since $\zeta-1$ is topologically nilpotent. By \sref{9} the $p$-divisor is $V_p(1)$ and the line frame factor is 1.
+
+Compose \emph{$p$ steps}. The root variable returns to itself. The divisor multiplier is 1, the unrooted section ratio is 1, and the witness in the unrooted chart has first coordinate
+\begin{equation}
+H_0=\left.\frac{(q^p)^p-1}{[p]_q}\right|_{q=\zeta}
+     =p(\zeta-1).                                                  \label{e:13}
+\end{equation}
+This is a polynomial evaluated after cancellation. There is no division in the fiber. Indeed the one-step ratio on the root is $q$ and its physical power is $q^p$. The first witness coordinate on the regular chart is $(q^p-1)/[p]_q=q-1$. The composition rule multiplies that coordinate by the geometric sum $[p]_{q^p}$. The arrow in the fiber is therefore a possibly nonzero \emph{stabilizer}, even though both point coordinates return. This is exactly the witness retained in \scite{139}{5}.
+
+On an adjacent block all off-diagonal entries add. The two sums are
+\[
+ p(\zeta-1),\qquad
+ (\zeta-1)\sum_{j=0}^{p-1}f(\zeta^j x)
+                        =p(\zeta-1)f(x^p).
+\]
+The last equality follows from the expansion $-\sum_{m>0}x^m$ and exact summation over roots, or by multiplying rational functions. Endpoint changes telescope on this returned block. The only remaining factor from its graded frames is 1 by \sref{9}. By \sref{11} the action must be $A(x^p)H_0$ on this stabilizer. Cancelling $p(\zeta-1)$ over the torsion-free cyclotomic chart and using the injectivity of $a\mapsto x^p$ gives $A(a)=1$ and $f(a)$ respectively. One can check this injection by the formal series at zero. At every precision the chart function expands there injectively by clearing powers of $1-a$ for each polynomial representative.
+
+Thus the two integral pairs of residue entries are $(1,0)$ and $(0,1)$. At $p=2$ the two returned coefficients are $-4$ and $-4f(x^2)$. Reducing just modulo 2, or even modulo 4, could not have proved the result. Interchange of the two finite marks exchanges the two differential forms and treats the other orientation.
+\end{proof}
+
+
+\subsection{Application to the alternating word}\label{s:21}
+\begin{corollary}[Global alternating bundle]\label{thm:word}Under \localhyp, the normalized local flags of each fixed finite alternating word admit a common filtered bundle with their given local identifications. It is unique up to unique isomorphism respecting those identifications.
+\end{corollary}
+
+\begin{proof}
+
+Apply \sref{14} using the actual local systems constructed in \scite{149}{18} and the adjacent calculation just given. For every finite alternating word with either starting letter and unit bottom this produces a filtered vector bundle on $\mathcal Y$. Its pullbacks by $\pi_p$ carry the specified local effective Frobenius maps, on the entire earlier charts and their overlaps. This is a construction at every nilpotent order by \eqref{e:11}--\eqref{e:12}. The local isomorphisms are part of the construction. A map or an identification fixing those isomorphisms is unique by \sref{17}. Initial inclusions and their compositions glue, since \scite{149}{18} gives compatible local maps. Direct sums and tensor products give further examples with the corresponding graded ranks.
+\end{proof}
+
+
+For $XYXYX$ use grades $0,\ldots,5$ with the ordered adjacent arrays
+\[
+              N=e_{01}+e_{23}+e_{45},\qquad M=e_{12}+e_{34}.
+\]
+The rational model has connection $N\,d\log x+M\,d\log(1-x)$ on dehomogenizing \eqref{e:11}. No arithmetic higher residue has been declared rational. All higher local lattices are patched by \eqref{e:12}, using the local arithmetic input including its dyadic selection. This statement depends on the earlier construction and identification of that input. It is not a new independent review of \scite{149}{1--31}.
+
+There is also a local recognition application. If one is given the effective arithmetic objects satisfying \scite{149}{30} at every prime, that result recovers the specified interior flags there after removing the bottom twist. Once normalized as there, their adjacent data are those of \sref{20} by the earlier local isomorphisms. They therefore admit the same globalization. This application requires the local hypothesis in \scite{149}{30}. We have not shown that any external eight-dimensional object satisfies it.
+\input{chapters/example21}
+
+\subsection{Maps without a prescribed common matrix}\label{s:22}
+In the category of these constructed objects, take ordinary filtered maps over $\mathcal Y$ preserving the indicated local structures. On a single pair of words the maps necessarily act by integral matrices on their graded lattices by \sref{7} or \sref{19}. By the local calculation of \scite{149}{31}, for unit-bottom normalized words the only possibilities are a scalar times the initial inclusion if the source is a prefix of the target and zero otherwise. Conversely the initial inclusions exist globally by \sref{21}. Thus the nonzero Hom has coefficient group $\mathbb Z$. For sums the answer is the entrywise matrix of these groups. This time the definition of a global map makes no reference to a common matrix or a nonzero period.
+
+The global bundle also gives a direct action on the original root experiment. Restrict a morphism of the tensor unit along the point of \sref{5} and tensor it with the tautological homogeneous line. Its action on the section of the root of 2 is multiplication by the same integer as its action on every local pullback. The graded module argument uses the full equivariant root algebra. In particular $Y$ has not been replaced by its closed-point value. The natural pointed action on normalized ratios in the unit calculation \scite{U}{1--5} is then the corresponding power. By \scite{150}{4} this gives the required equivariant action on the Kummer towers of 2 and the same integer on all phases.
+
+If one forgets the common bundle but keeps every separate local flag, the sign change just at 3 again gives an automorphism. This is a counterexample to deriving the global map condition from the completed arithmetic systems on their own. Here the uncompleted geometry has been constructed independently of the particular flag, and the object descent proved on the specified sector. A theorem of uniqueness of that geometry among other foundations is a different problem.
+
+\concord{Adapted from \scite{151}{20--22}.}

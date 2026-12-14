@@ -1,0 +1,73 @@
+\section{Which Witt witnesses can a flag detect?}
+The two endpoint ratios above are scalar. We now give an independent test on the marked boundary where two arrows may have the same ordinary endpoints. For the filtration by cost we adopt the weight and energy on Witt slots used in \cite{s153:OV}, with explicit conventions below. The representation calculation is internal.
+
+\subsection{The pure subgroup}
+Work in characteristic $p$ on the $p$-typical boundary with frame $d=V(1)$. Here $V$ is Verschiebung and $F$ is Witt Frobenius. We have
+\[
+ K(R)=\{h\in W(R):dh=0\}=\ker F
+      =\{(h_0,h_1,\ldots):h_j^p=0\text{ for all }j\}
+\]
+for every $\F_p$-algebra $R$. Indeed $V(1)h=V(Fh)$, $V$ is injective and $F$ raises each slot to the $p$th power. Write $K_s$ for the image under truncation to $s$ slots. It is represented by
+\[
+       A_s=\F_p[x_0,\ldots,x_{s-1}]/(x_0^p,\ldots,x_{s-1}^p)
+\]
+since a list of the indicated slots lifts by appending zeros. On the finite Witt ring the annihilator of $V(1)$ alone can be larger in its last slot. We use the truncation of the infinite kernel throughout.
+
+For $j<s$ let $D_j$ extract the coefficient of $x_j$ in $A_s$ and put $D=D_0$. Use convolution multiplication on the dual of $A_s$, induced by Witt addition. The unit of this dual is evaluation at zero.
+
+\begin{lemma}\label{s153:lem:dist}
+As an algebra $A_s^\vee=\F_p[D]/(D^{p^s})$, with $D^{p^j}=D_j$. For $0\le n<p^s$ with base $p$ digits $n_j$, the basis element dual to $D^n$ is $\prod_{j<s}x_j^{n_j}/n_j!$.
+\end{lemma}
+\begin{proof}
+For a polynomial lift $P$ of a function on $K_s$, $D_j^p P$ is the coefficient of $t_1\cdots t_p$ in
+\[
+               P\left(\sum_{i=1}^p V^j[t_i]\right).
+\]
+First use free variables in the full Witt group. The coefficient is unaffected by reduction modulo $t_i^p$. Under the cyclic permutation of the $p$ variables every monomial of total degree $p$ except $t_1\cdots t_p$ occurs in an orbit of length $p$. On the diagonal the contributions of these other orbits sum to zero. The desired coefficient therefore equals the coefficient of $t^p$ in $P(pV^j[t])$. Since $pV^j[t]=V^{j+1}[t^p]$ in characteristic $p$, we get $D_{j+1}P$ if $j+1<s$, and zero otherwise. This also proves independence of the polynomial lift.
+
+For $n=\sum n_jp^j$, evaluate $\prod_jD_j^{n_j}$ using $n_j$ separate variables in slot $j$. Modulo their squares the sum of the pure vectors has slot $j$ equal to their ordinary sum in that slot. Indeed Witt addition of fewer than $p$ letters within one slot has no surviving carry, since a carry has degree at least $p$ in those letters. This follows from the homogeneous ghost recursion with slot weights $p^j$. Vectors in distinct slots add by concatenation, as is seen on universal ghosts. Extracting the product of all the variables therefore pairs to $\prod_j n_j!$ on the monomial of these exponents and to zero on the others. This proves the asserted dual basis, including the empty product. There are $p^s$ elements, proving the algebra statement.
+\end{proof}
+
+\begin{theorem}[Sharp visibility on the boundary]\label{s153:th:visible}
+Let $\rho$ be a natural representation on a free filtered module over a characteristic-$p$ base with $d+1$ grades, acting trivially on each grade. Use an adapted frame and write $\rho([\epsilon])=I+\epsilon N$ for $\epsilon^2=0$. Then
+\begin{equation}\label{s153:eq:action}
+          \rho(h)=\prod_{j\ge0}
+                 \left(\sum_{i=0}^{p-1}
+                    \frac{h_j^i N^{ip^j}}{i!}\right).
+\end{equation}
+The formula is finite since $N^{d+1}=0$. In particular every such action factors through slots $p^j\le d$. The cutoff is sharp for this class of representations. Two representations in the same filtered frame agree on all pure witnesses if and only if their tangent operators agree.
+\end{theorem}
+\begin{proof}
+Locally in a finite free frame, the matrix coefficients of a natural action of $K$ are regular functions on its representing scheme, hence use finitely many variables. The action factors through some $K_s$ since the projection is surjective on points of every test ring. The finite free dual computation of Lemma~\ref{s153:lem:dist} holds after arbitrary scalar extension. The representation is equivalently a module over this dual algebra. Indeed applying a linear functional to the group matrix and using the composition equation gives the multiplication rule, and the dual basis reconstructs the matrix. The element $D$ acts by $N$, which is strictly triangular by the graded hypothesis. This gives \eqref{s153:eq:action}.
+
+Conversely choose $s$ with $p^s>d$ and let $D$ act by a single upper shift of size $d+1$. The relation $D^{p^s}=0$ holds. On $V^j[\epsilon]$ the action is $I+\epsilon N^{p^j}$, nontrivial for each $p^j\le d$. This proves sharpness, without asserting that the given alternating matrices attain the maximum at every spatial point.
+\end{proof}
+
+\subsection{Mixed arrows and the degree of a probe}
+Keep the full Witt coordinates. On a mixed open write $g$ for the change of marked matrix of \cite[\involume{ch:witt}{\S4}]{s153:K}, $v$ for the divisor unit and $H$ for a solution of $g_{21}=dH$. Both divisor frames are taken to be $V(1)$, so $dv=d$. For a pure stabilizer use the additive matrix witness coordinate. The ordinary log witness on a unit chart differs by the prescribed invertible mark factor. The matrix composition law of \cite[\involume{e:3}{(4.3)}]{s153:K}, or direct multiplication with the recorded witnesses, gives
+\[
+  H\longmapsto H+g_{11}h \quad\hbox{at the source},\qquad
+  H\longmapsto H+g_{22}v h'\quad\hbox{at the target}.
+\]
+Here the first coordinates of $g_{11}$ and $g_{22}$ multiply to one, since $g_{21,0}=0$ and $\det g=1$. Thus these factors are units in characteristic $p$. For any Witt vector $b$, $bh=[b_0]h$ on $K$ because $V(c)h=V(cFh)=0$. Put
+\[
+                    \lambda=(g_{11})_0/((g_{22})_0v_0).
+\]
+The matching pure displacement is exactly $h'_j=\lambda^{p^j}h_j$ in every slot.
+
+\begin{corollary}\label{s153:cor:mixed}
+In forward column convention, an invertible transport $T$ on one mixed arrow extends consistently to its whole witness torsor for fixed ordinary endpoint and frame data, respecting the two given pure actions, if and only if
+\[
+                           T N_i=\lambda N_j T .
+\]
+Such an extension is unique. In particular, two already functorial transports with matching pure tangent operators and the same value on one local arrow agree on that entire torsor.
+\end{corollary}
+\begin{proof}
+All solutions differ by an element of $K$, and multiplication by $g_{11}$ is invertible. Prescribe the value at $H+g_{11}h$ to be $T\rho_i(h)$. Compatibility with postcomposition requires $T\rho_i(h)=\rho_j(h')T$. Its tangent equation is necessary. Raising it to powers in \eqref{s153:eq:action} and using the formula for $h'$ proves sufficiency. The prescribed value obeys the composition law with further pure translations since $\rho_i$ is an action. This argument is local for faithfully flat choices of a first arrow. It does not choose its transport or prove a triple-overlap equation between different torsors.
+\end{proof}
+
+For a polynomial in the witness slots give $h_j$ weight $p^j$ and energy $jp^j$, extended additively on monomials. At fixed endpoints, a probe of energy less than $jp^j$ cannot distinguish $H$ from $H+V^j[\epsilon]$ for $j\ge1$. It uses only lower slots. The $j$th slot itself distinguishes the two since Witt addition is triangular and all lower displacement slots vanish. The same assertion holds with weight $p^j$. After a mixed change the first changed slot is multiplied by a unit, so the minimum for this test remains the same.
+
+\begin{example}
+At length three, slots zero and one can be visible at two and three. At primes at least five only slot zero can be visible. At length four slot two becomes visible at two, with weight four and energy eight. These assertions concern the pure boundary action. A nonzero scalar obstruction in the cyclic comparison and a nonzero action of a specific witness are distinct assertions.
+\end{example}

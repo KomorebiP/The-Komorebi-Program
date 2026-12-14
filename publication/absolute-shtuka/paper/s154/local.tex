@@ -1,0 +1,37 @@
+\section{When the charts arrive separately}\label{s154:sec:separate}
+The simultaneous theorem treats a proposed \emph{common} rational coordinate. There is another problem in which no preliminary identification of coordinates has been made. We give the comparison in this case because its ambiguity group is larger.
+
+\begin{theorem}[Separate charts and their ambiguity]\label{s154:th:local}
+For each prime $p$ let a pointed smooth formal disk over $\Z_p$ have a self-map $f$ reducing to absolute Frobenius and acting on its conormal by $p$. Let its effective factor be the inclusion $f^*I\to I$ of the identity ideal, possibly multiplied in a frame by a unit $b$ with $b(0)=1$. Then the following conclusions hold.
+\begin{enumerate}
+\item For each primitive conormal frame the chart admits a unique strict coordinate $Q=1+h$ carrying $f$ to $Q\mapsto Q^p$. A unique change of frame trivial at the section removes $b$. Thus these charts have a common integral model with the prescribed prime operations, after separate changes of parameter.
+\item The ambiguity of a chart is exactly $Q\mapsto Q^a$ with $a\in\Z_p^\times$. Every positive integer power on the model therefore induces a canonical operation on each input disk. The image of the identity ideal under its pullback, the residual divisor and the normalized line are independent of the primitive parameter.
+\item At every finite $(p,Q-1)$ precision every such change is the limit of positive integral power operations prime to $p$, including their conormal-normalized factors. At the real place an analytic chart as in Proposition~\ref{s154:prop:analytic} has ambiguity $Q\mapsto Q^a$, $a\in\R^\times$. The resulting primitive real lattice is invariant under these normalized changes.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Choose a parameter $u$ lifting the given conormal generator. Solve $h(f)=[p](h)$ with $h=u+O(u^2)$ over $\Q_p$ in order of degree. The residual computation in Theorem~\ref{s154:th:formal} at this prime alone proves integrality. Changing $u$ while fixing its linear term gives the same $h$ by uniqueness. The equation $g(f)=bg$ with $g(0)=1$ is solved directly over $\Z_p$ since $p^n-1$ is a unit for $n>0$. Equivalently $g=\prod_{j\ge0}b(f^j)^{-1}$, as $f$ sends a parameter of order $k\ge1$ in $(p,u)$ to one of order at least $k+1$. These constructions identify every input with the corresponding completion of the same multiplicative line over $\Z$ and its ideal inclusion.
+
+In the logarithm coordinate a commuting endomorphism is linear over $\Q_p$, by comparison with multiplication by $p$. An invertible integral one has slope $a\in\Z_p^\times$. Conversely $(1+u)^a$ and its inverse with exponent $1/a$ have integral binomial coefficients by approximation. Thus exactly these ambiguities occur. Every such exponent commutes with every integer power. The factor of the induced pullback on the normalized line is
+\begin{equation}\label{s154:eq:wind}
+                  m_a(Q)=\frac{Q^a-1}{a(Q-1)} .
+\end{equation}
+The division by $Q-1$ means taking the shifted coefficients of the binomial series. The constant term is one. In particular the factor is integral for unit exponents, and satisfies $m_{ab}(Q)=m_a(Q)m_b(Q^a)$. The inclusion of ideals is functorial, so these maps preserve the effective modifications. Explicitly $[p]_{Q^a}m_a(Q)=[p]_Q m_a(Q^p)$.
+
+For fixed precision only finitely many binomial coefficients are needed and each is continuous in $a$. Positive integers prime to $p$ approximate every unit. The assertion applies to any finite list of precisions at distinct primes at once by the Chinese remainder theorem, requiring coprimality at those primes. On the real chart the logarithm coordinate of Proposition~\ref{s154:prop:analytic} gives the identical linearization argument. Put $H(Q)=\log Q/(Q-1)$, extended by one. For every nonzero real $a$,
+\[
+                        m_a(Q) H(Q^a)=H(Q),
+\]
+including at $Q=1$ by continuity. The lattice therefore descends under all these parameter changes. In particular a change of slope two at the real point acts on the normalized identity fiber by one.
+\end{proof}
+
+\begin{corollary}[A test for the proposed operations]\label{s154:cor:test}
+An integral endomorphism of a local disk commuting with its given Frobenius is the recovered $k$th power precisely when its tangent multiplier is $k$. In a comparison between two such disks every invertible framed intertwiner of the normalized factors that agrees with \eqref{s154:eq:wind} at the identity agrees with it everywhere, once the effective unit errors have been removed.
+\end{corollary}
+\begin{proof}
+The first assertion follows from the logarithm argument, including nonunit $k$. For an invertible coordinate change the ratio of any two such unit intertwiners is fixed by $Q\mapsto Q^p$, by cancelling the nonzero modification over the original power series ring. Its first nonconstant coefficient would be fixed by multiplication by $p^n$ for some $n>0$, an impossibility. The prescribed constant is one.
+\end{proof}
+
+\begin{remark}[Scope of a common model]
+The construction is functorial up to the displayed changes. A preassigned identification over $\Q_p$ need not be one of them. Even for standard local charts one may change just the chart at three by exponent two. This is an integral local automorphism. It cannot be the completion of one integral automorphism of the common formal line, whose slope would have to be both one at two and two at three. Thus the common normal model does not by itself identify a prescribed system of overlaps. The difference between the two situations is visible already on the conormal, before taking any periods.
+\end{remark}

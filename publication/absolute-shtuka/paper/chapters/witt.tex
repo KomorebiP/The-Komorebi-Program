@@ -1,0 +1,85 @@
+\chap{The common Witt groupoid}{witt}
+At issue is the difference between knowing that two equations agree modulo a divisor and knowing how they agree. We make the distinction in the definition of an arrow.
+
+\subsection{What must a change of frame remember?}\label{s:1}
+In the earlier unit calculation \scite{U}{3--5}, we chose an integral bundle and identifications at one point. We want a single ringed groupoid on ordinary rings, defined before flags, whose own vector bundles supply the integral object. We require its local relationship to the arithmetic point groupoids of \scite{139}{1--6} to respect their witnesses, including square-zero tests at 2. We work with finite locally free filtrations with the indicated graded type. Prime Frobenius modifications will be local structures. No result about an arbitrary outside definition of absolute shtuka is assumed.
+
+The prime-dependent power in \scite{139}{3} cannot come from one monomial over the integers. A natural multiplicative unital function on the ordinary affine monoid has value $g(X)\in\mathbb Z[X]$. Comparing coefficients in $g(XY)=g(X)g(Y)$ forces a single monomial. Its reductions cannot be $X^p$ at every prime as polynomial laws. We will first take the ordinary section, then take the root of the required order on the relevant fibers. The root is a stack operation, including at zero.
+
+\subsection{A common first coordinate}\label{s:2}
+Use the ordinary Witt rings $W_p(B)$ of \scite{139}{2}. For any commutative ring $B$ set
+\[
+ W_*(B)=\{(z^{(p)})_p\in\prod_p W_p(B):
+                       \text{their first coordinates coincide}\}.
+\]
+The common coordinate is $z_0$. This is the limit for the projections to $B$. Equivalently the indices are 1 and the prime powers, a divisor-closed set. Use conventional Witt coordinates $z_{p,i}$ at $p^i$, $i\ge1$, and ghosts
+\[
+ w_{p,j}(z)=z_0^{p^j}+p\,b_{p,j}(z),\qquad
+ b_{p,j}(z)=\sum_{i=1}^j p^{i-1}z_{p,i}^{p^{j-i}}.
+\]
+These conventions agree with the triangular change of \scite{139}{2}, in particular at the first positive coordinate. We call the $w_{p,j}$ the ghost components. They turn Witt addition and multiplication into ordinary addition and multiplication. Their joint map is injective on integer-torsion-free rings by the triangular formulas. We verify polynomial identities in universal torsion-free variables before specializing them. In particular $F_p$ denotes the Witt Frobenius, which shifts the ghost list one place to the left, and $V_p$ the Verschiebung, which inserts a zero in front of the Witt coordinates. In ghosts $V_p$ inserts zero and multiplies the shifted list by $p$. The polynomial construction of the ring operations is recalled in \sref{31}.
+
+The simultaneous straight representative $[x]$ has first coordinate $x$ and all remaining Witt coordinates zero. Its ghosts are the corresponding powers. A unit has all ghosts units, including the first. Conversely in the equations $zy=1$ solve first for $y_0$, then in each positive coordinate the coefficient of the newest unknown is $w_{p,j}(z)$, by multiplying the ghost polynomials in universal torsion-free variables. This proves the criterion over arbitrary rings.
+
+Use a divisor presentation $d$ with
+\begin{equation}
+t=d_0\ \text{nilpotent},\qquad
+                    b_{p,j}(d)\in B^\times\quad(p,\ j\ge1).       \label{e:1}
+\end{equation}
+Here and below $p$ ranges over all primes. Thus each ghost difference has its prescribed factor $p$ with a unit quotient as a polynomial law, without dividing an element of the test ring by $p$. Record a unit $v$ on an arrow $d'=dv$. The identity
+\begin{equation}
+b_{p,j}(dv)=b_{p,j}(d)w_{p,j}(v)+t^{p^j}b_{p,j}(v)               \label{e:2}
+\end{equation}
+proves invariance. It follows as an integral polynomial identity, before specializing. Denote the presentation with first coordinate zero and all $p$ components $V_p(1)$ by $\partial$. It exists already over $\mathbb Z$ and has $b_{p,j}=1$ throughout.
+
+This is our choice of global test problem. The local projections, the quotient laws and the subsequent descent assertions are theorems about it. Uniqueness among possible global test problems is a separate question.
+
+\subsection{Three charts with straight representatives}\label{s:3}
+Use the three labels $0,1,\infty$ with local equation $a$ respectively $x,1-x,1/x$. In each chart require $1-a$ a unit. In homogeneous coordinates take the following determinant-one matrices, where $A=[a]$.
+\[
+ M_0(A)=\begin{pmatrix} A&-1\\1&0\end{pmatrix},\quad
+ M_1(A)=\begin{pmatrix}1-A&-1\\1&0\end{pmatrix},\quad
+ M_\infty(A)=\begin{pmatrix}1&0\\A&1\end{pmatrix}.
+\]
+For source $i$ and target $j$ use $g_{ij}=M_i([a_i])^{-1}M_j([a_j])$. Include the divisor arrow of \sref{2} in each of the following rules.
+
+\begin{itemize}
+\item On the same chart record $u\in B^\times$ and $h\in W_*(B)$ with $a_j=u a_i$ and $[u]=1+d_i h$. In particular the line change $u$ is retained even at zero. Compose by multiplying the $u$'s and using $h_{ik}=h_{ij}+[u_{ij}]v_{ij}h_{jk}$.
+\item For different labels require both equations invertible, and record $H_{ij}$ with $(g_{ij})_{21}=d_i H_{ij}$, using row and column numbers 1 and 2. On the same-chart unit open this description is equivalent to the first rule. In fact the lower left entry is $\varepsilon_i([a_j]-[a_i])$, where $\varepsilon_0=-1,\varepsilon_1=\varepsilon_\infty=1$. There $H_{ij}=\varepsilon_i[a_i]h_{ij}$. For a composite on the unit open use
+\end{itemize}
+\begin{equation}
+H_{ik}= H_{ij}(g_{jk})_{11}+(g_{ij})_{22}v_{ij}H_{jk}.           \label{e:3}
+\end{equation}
+The inverse has witness $-v_{ij}^{-1}H_{ij}$.
+
+The relations follow from matrix multiplication. Associativity on the unit open follows by expanding both expressions for three arrows. The only potential difference is the pair of cross terms containing $(g_{ij})_{21}$ and $(g_{kl})_{21}$, and these agree after substituting $d_iH_{ij}$ and $d_i v_{ij}v_{jk} H_{kl}$. The identity has zero witness. On a single label the diagonal entries of the change matrix are both 1, giving the first rule. A string changing labels is on the unit open throughout since $u$ is invertible. Taking first coordinates gives the indicated classical changes modulo $t$. These checks use no cancellation of $d$ on test rings.
+
+Write $\mathcal Y$ for this groupoid with faithfully flat descent, with coefficient ring the input ring. Concretely use modules on the chart rings with compatible pullback isomorphisms on the indicated arrows satisfying the string identities. At all orders take compatible systems on $t^N=0$, $N\ge1$. A vector bundle is finite locally free on tests. A filtered object here has a finite filtration by subbundles with locally free quotients. This presentation defines the needed bundle problem directly. Affine descent of finite projectives and their maps is the same basic descent input as in \scite{139}{1--6}. No choice of a characteristic-zero lift for a torsion test is made.
+
+\subsection{The root projection at a prime}\label{s:4}
+On rings killed by a power of $p$, every $l\ne p$ is invertible. The $l$-ghost variables of positive index are free independent coordinates by triangular inversion. Thus the ring splits as $W_p(B)$ times copies of $B$ for those other indices. In \eqref{e:1} the conditions at $l\ne p$ mean exactly invertibility of the corresponding ghosts. At $p$ they mean that $d_{p,1}$ is a unit, by reduction modulo $p$. The extra divisor coordinates are arbitrary units with a unique change between each pair. The other witness coordinates are then uniquely solved by division by those units. Consequently forgetting them is an equivalence of the presented groupoids. One may use the constant extra ghosts 1 as an inverse section. The surviving equations are precisely the straight equations with exponent \emph{one}.
+
+For each label there is a line with section on this groupoid. On its own chart the section is $a$ and an arrow acts by $u$. On the other charts use the unit section. Across the intersection both sections are units and their ratio gives the unique section-preserving identification. These choices compose, since on any string changing labels the sections are units.
+
+At each mark take the $p$th root of the line with its section on this last groupoid. In trivializations replace $a$ by $x_i^p$ and a same-mark ratio by $u^p$. This gives $x_j=u x_i,\ [u]^p=1+d h$. The mixed arrows use $[x_i]^p$. On the unit open taking a root of a line with invertible section gives no extra automorphism or choice up to unique isomorphism. The condition $1-x_i^p$ invertible is equivalent to $1-x_i$ invertible here. On the ordinary overlap all Witt elements whose first coordinates are units are themselves units, so the homogeneous equation with witness is equivalent to the affine equation after the coordinate change. Indeed the lower left entry is the cross-multiplied difference up to sign, with the denominator an invertible linear coordinate. The witnesses transform by that same invertible factor. The composition \eqref{e:3} is the cross-multiplied difference formula. Equivalently this identity can be checked by multiplying differences with an indeterminate divisor and the two witnesses before specialization, where that divisor is regular.
+
+More explicitly, on a mixed open write the first homogeneous column as $S_i(X_i,1)^{\rm tr}$ in the ordinary $x$ coordinate. Here $S_i=1$ on the two finite charts and $S_\infty=A_i$ at infinity, all units on the overlap. The lower left entry is the determinant of the two first columns, hence $S_i S_j(X_i-X_j)$. A witness $X_j-X_i=d_i k$ gives $H_{ij}=-S_i S_j k$. Under composition \eqref{e:3} this gives the witness $k_{ij}+v_{ij}k_{jk}$. To see cancellation without dividing by $d_i$, expand the first column of $M_k$ in $M_j$ and the first column of $M_i$ in $M_j$. Their second entries yield $S_k=S_j(g_{jk})_{11}+(M_j)_{22}d_jH_{jk}$ and $S_i=S_j(g_{ij})_{22}-(M_j)_{22}d_iH_{ij}$. Inserting these relations in \eqref{e:3} cancels the two cross terms. For the log equations at a zero one keeps the recorded same-label ratio and witness instead.
+
+This is the straight presentation of $\mathcal X_p$ in \scite{139}{1--6}. The passage to arbitrary corrections $\beta$ and the equivalence on covers use the straightening in \scite{139}{8--11}. In particular the projection
+\[
+               \pi_p:\mathcal X_p\longrightarrow\mathcal Y|_p
+\]
+is the root projection in this presentation. Witnesses have not been quotiented by their annihilators.
+
+For later use, pullback on vector bundles is fully faithful and its image is closed under extensions. Over a base chart ring $C$ the root chart is the graded ring $C[z]/(z^p-a)$ with $\deg z=1\bmod p$. Its degree-zero part is $C$, also when $a=0$. Pullbacks of projectives are generated in degree zero and maps between them are precisely base maps. An extension of two such pullbacks splits on this affine graded presentation because the quotient is a graded projective. Thus locally it too is a pullback. Full faithfulness glues the local identifications and all their compatibility maps, including filtrations. The grading description follows from the basis of the Hopf algebra of $\mu_p$, without tame or reduced inertia assumptions. This proves the assertion even at the ramified mark.
+
+\subsection{The integral point and the section above it}\label{s:5}
+Take $d=\partial$, label 0 and $a=2$ over $\mathbb Z$. This is a point since $1-2=-1$. Its pullback under the local root projection is the whole quotient $[\operatorname{Spec}(B[z]/(z^p-2))/\mu_p]$ in the usual root-stack notation, with the quotient acting on $z$. A frame there has $(d,x_0,\beta)=(V_p(1),z,1)$ and $[z]^p=[2]$. The map on a frame change $z\mapsto u z$, $u^p=1$, has witness zero. Thus the local root section is part of the actual pullback. At 2 its degree-one element is the $Y$ of the unit calculation \scite{U}{1--5}. It remains nonzero and has additive order $2^k$ over $\mathbb Z/2^k$ by monic division. For other primes the analogous assertion holds for $z$ at level $p$. One may also pull the same integral point to the single square-root quotient at all primes.
+
+This construction uses $V_p(1)$ and the rooted equation. The earlier comparison used the different point $(p,2,1)$. We do not identify those points. In fact their first divisor coordinates differ over $\mathbb Z/p^2$. Here the global comparison does not require an identification chosen separately at each point.
+
+\concord{Adapted from \scite{151}{1--5}.}
+
+\input{chapters/framesquare}
+
+\input{chapters/mixedtriangle}

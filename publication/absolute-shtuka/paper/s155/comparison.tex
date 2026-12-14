@@ -1,0 +1,61 @@
+\section{Agreement at the first tangent}
+The inverse winding is essential. Our convention for the stripped operator at the first tangent, on rows, is that of \cite[\involume{ch:compatibility}{\S16}]{s155:K}. Write $a=1/h$ and $\psi_h=\Psi_a$. The two stripped operations have rows
+\begin{align}
+ \mathcal W_h(v)&=
+      \big(v_0(\psi_h),\
+        a\,d_h(q,\psi_h)v_0(\psi_h)+a\,v_1(\psi_h)\big), \label{s155:eq:cycwind}\\
+ \mathcal G(v)&=\big(v_0,\ d_F(q,z)v_0+v_1\big).\label{s155:eq:cycprime}
+\end{align}
+These are the matrix parts. A comparison with semilinear coefficient changes uses the corresponding substitution on the coefficients too. In particular an identity matrix for $\mathcal G$ does not make the coefficient Frobenius the identity.
+
+\begin{lemma}[Choosing the root of the additive equation]\label{s155:lem:sign}
+For odd positive $h$ put $h_* = h$ if $h\equiv1\bmod4$ and $h_*=-h$ otherwise. Over $\F_2[[T-1]]$ the solution of \eqref{s155:eq:AS} satisfies
+\[
+             d(\Delta(T))=\frac1{T-1}+\frac1{T^{h_*}-1}.
+\]
+\end{lemma}
+\begin{proof}
+For $l(T)=1/(T-1)$ we have $l^2+l=1/\Delta(T)$. The asserted sum therefore satisfies the equation since $\Delta(T^{h_*})=\Psi_h(\Delta(T))$. The constant in $l(T)+l(T^k)$ for an odd integer $k$ is $(k-1)/2\bmod2$, by the first two binomial terms. Thus the stated choice is the unique solution in $(T-1)\F_2[[T-1]]$. The other sign adds one since $l(T^{-1})=1+l(T)$. This sign cannot be dropped even though the trace is unchanged.
+\end{proof}
+
+\begin{theorem}[All finite prefixes at two]\label{s155:th:agreement}
+For any path as in Hypothesis~\ref{s155:hyp:order} of slope $a=1/h$ at two with $h$ a positive odd integer, the reduced prefix matrices in every length satisfy
+\begin{equation}\label{s155:eq:agreement}
+     \overline{\mathcal W_h}=\overline{c_a^{-1}F},
+     \qquad \overline{c_a\mathcal W_h}=\bar F,
+     \qquad \overline{\mathcal G}=I .
+\end{equation}
+Here a scalar on an operator multiplies its output row. The left hand comparison is in the first-tangent normalization. The second comparison is in the normalization fixing the empty row at the second tangent.
+\end{theorem}
+\begin{proof}
+At two $\bar a=1$. Evaluate Lemma~\ref{s155:lem:sign} at $T^a$. Since $a h_*=\epsilon=\pm1$ and $\epsilon a\equiv1\bmod4$, in characteristic two
+\[
+       d(\Psi_a(\Delta(T)))
+         =l(T^a)+l(T^\epsilon)
+         =l(T)+l(T^{\epsilon a}).
+\]
+The last equality adds one to both terms when the sign is negative. This expression is precisely \eqref{s155:eq:fullmod}. Injectivity of substitution of $\Delta(T)$ gives equality in the central variable. Theorem~\ref{s155:th:pair} and Proposition~\ref{s155:prop:two} now give \eqref{s155:eq:agreement}. Each operation is compatible with truncating the rows by weight.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, every node/.style={font=\small}]
+\node (a) at (0,0) {Ordered inertia};
+\node (b) at (6.4,0) {Cyclic products};
+\node (c) at (0,-1.25) {$\bar P^{(b-1)/2}$};
+\node (d) at (6.4,-1.25) {$d^2+d=1/z+1/\bar\Psi_h(z)$};
+\node (e) at (3.2,-2.7) {$\bar r(\Delta(T))=l(T)+l(T^b)$};
+\draw[->] (a)--node[left]{reduction}(c);
+\draw[->] (b)--node[right]{pairing}(d);
+\draw[->] (c)--node[below left]{first row}(e);
+\draw[->] (d)--node[below right]{inverse winding}(e);
+\end{tikzpicture}
+\end{center}
+
+\begin{example}[Errors that the full comparison detects]
+At $h=3$ the cubic identity $\Psi_3(z)=z(z+3)^2$ gives $C(z)=z/(1+z^2)$ modulo two. Before substituting $\psi_3$, we have $d=z/(1+z)$. In degree two the choice between $c_a$ and $1$ affects the empty prefix, and an omitted shear first affects degree three. For $h=5$ the shear before inverse substitution is $z/(1+z+z^2)$. Using the positive sign at $h=3$ in Lemma~\ref{s155:lem:sign} would insert a degree-zero term in $d$ and change the action already on the first letter.
+\end{example}
+
+\subsection{What is fixed without the shear}
+The operator on the quotient of prefixes by right multiples of $X$ is $v_0(z)\mapsto c_a(z)v_0(\Psi_a(z))$ in the second normalization, at \emph{every} prime. This gives a full integral scalar comparison in the stripped word variable. Restoring the weights substitutes $(hR_hu)^2 Z$ and produces the integral correction of Corollary~\ref{s155:cor:winding}. It leaves the first normalization bare. These are statements on the indicated quotient, with the index and direction of the chosen tangent retained.
+
+For example at $a=1/3$ the coefficient of $z$ in $c_a$ is $-1/27$. Restoring the parameter multiplies it by $(3R_3u)^2$, giving $-R_3^2u^2/3$. At $a=1/4$ and prime three the corresponding restored term is $-5R_4^2u^2/8$. Both reproduce the local corrections of \cite[\involume{s154:prop:indices}{Proposition 16.2}]{s155:M} directly from the trace at infinity. A scalar normalization at one tangent and the same normalization at the other are incompatible with leaving the interval coefficient trivial when $c_a\ne1$.

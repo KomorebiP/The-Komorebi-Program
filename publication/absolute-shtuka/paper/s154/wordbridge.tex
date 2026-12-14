@@ -1,0 +1,65 @@
+\section{The actual cyclic matrices on the path quotient}\label{s154:sec:bridge}
+We can go further for the matrices of \cite[\S\S\involume{ch:compatibility}{16}--\involume{ch:lattice}{17}]{s154:M}. We realize their off-diagonal entries as well as the diagonal factors in the preceding construction. We work with all finite prefixes simultaneously, so equality of operators means equality at each finite word degree. This is a construction from the cyclic matrices. The direction of the construction will matter.
+
+\subsection{The two rows as an algebra}
+Write $z$ for the word variable of weight two, and use the completion $\mathcal B$ of the alternating algebra by length. There is an injective algebra homomorphism
+\[
+       X\mapsto E_{12},\qquad Y\mapsto z E_{21},\qquad
+       XY+YX\mapsto z I .
+\]
+Indeed the two alternating words of each positive even length $2a$ give $z^a E_{11},z^a E_{22}$, and those of length $2a+1$ give $z^a E_{12}, z^{a+1}E_{21}$. Thus $1+\mathfrak a$ consists of the matrices
+\begin{equation}\label{s154:eq:unitmat}
+                K(z)=\begin{pmatrix}1+zA&B\\zC&1+zD\end{pmatrix}
+\end{equation}
+with arbitrary power series entries $A,B,C,D$. All such matrices are invertible by length. For the word starting with $X$, the prefix row of a word is its first matrix row. The ordered basis is $z^a e_0,z^a e_1$, where $e_0=(1,0)$, $e_1=(0,1)$, of weights $2a,2a+1$. The first-row description has kernel $Y\mathcal B$, by the same monomials.
+
+\begin{lemma}[Substitution and right multiplication]\label{s154:lem:sub}
+Let $b$ be any scalar, $L\in1+z A[[z]]$ over a coefficient ring $A$, and $K$ as in \eqref{s154:eq:unitmat}. The row operator
+\begin{equation}\label{s154:eq:rowshape}
+       F(z)\longmapsto F(b^2 z L(z))\,\operatorname{diag}(1,b)\,K(z)
+\end{equation}
+is exactly the prefix construction of Theorem~\ref{s154:th:flag} with both slopes $b$. These operations are closed under composition, also after coefficient substitutions.
+\end{lemma}
+\begin{proof}
+Define $S_0(X)=bX$, $S_0(Y)=b L(z)Y$, using the central series in $XY+YX$. It respects the square relations, and $S_0(z)=b^2zL(z)$. Put $D_L=\operatorname{diag}(1,L^{-1})$. Then $D_L^{-1}Y D_L=L Y$. For $S(a)=K^{-1}S_0(a)K$ take conjugators $K,D_L K$. In the prefix rule the left factor $D_L$ has no effect on the first row. On a prefix $z^a$ or $z^a X$ the remaining expression is exactly \eqref{s154:eq:rowshape}.
+
+For the composite $S_2 S_1$ the new scalar is $b_1b_2$, the new series is $L_2 S_{0,2}(L_1)$, and the new unit is $S_{0,2}(K_1)K_2$. Indeed $S_{0,2}$ substitutes $b_2^2zL_2$ on central elements and preserves the two diagonal positions of a diagonal element with both constants one. Hence the two new conjugators are the products required in Theorem~\ref{s154:th:flag}. This is a polynomial calculation at each word length.
+\end{proof}
+
+\begin{theorem}[Realization of the first chart]\label{s154:th:bridge}
+For the alternating tower of \cite[\S\S\involume{ch:compatibility}{16}--\involume{ch:localapplication}{18}]{s154:M} one can take regular adapted frames in which the step, linearized Frobenius and positive unit windings all have the form \eqref{s154:eq:rowshape}. Their parameters are
+\[
+\begin{array}{c|cc}
+ & b & b^2zL(z)\\ \hline
+ A_x&1&z\\
+ G_x&P&P^2z\\
+ W_{x,h}&R_h&u^{-2}\psi_h((hR_hu)^2 z)
+\end{array}
+\]
+where $R_h=[h]_q/h$, $p\nmid h$ and $\psi_h$ is the compositional inverse of $\Psi_h$ at zero. The formula in the last row is integral after expanding. For each row $K$ is read off from the first two rows of the matrix after removing the row factors. The lifted operations satisfy the cyclic squares including their coefficient substitutions.
+\end{theorem}
+\begin{proof}
+Work first on the puncture, with powers of $u$ invertible. A diagonal $D(v)$ in the ordered basis acts by $F(z)\mapsto F(v^2z)\operatorname{diag}(1,v)$. By the row formulas of \cite[\involume{ch:compatibility}{\S16}]{s154:M}, stripped Frobenius is right multiplication by $B_F(z,x)$ and stripped winding is
+$F\mapsto (F B_h)(\psi_h(z))$. In restored frames the matrices are $D(u)^{-1}G^\flat D(Pu)$ and $D(u)^{-1}W_h^\flat D(hR_hu)$. Substituting the diagonal rule gives exactly the two arguments in the table. The remaining right multiplier has diagonal constants $1,b$ and lower left entry divisible by $z$. Its second row has factor $b$ on the puncture for the prime as well. Indeed it is the second row of
+\[
+  \operatorname{diag}(1,u^{-1})B_F((Pu)^2z,x)
+          \operatorname{diag}(1,Pu).
+\]
+The lower left term of $B_F$ starts in $z$ and the second column carries $Pu$. This gives $K$ of \eqref{s154:eq:unitmat} without inverting $P$. The stripped step is multiplication by the two-state matrix, yielding the first row of the table after restoration. The inverse series $\psi_h$ exists over $\Z_p$ because $\Psi_h'(0)=h^2$ by \eqref{s154:eq:square}. The coefficient of $z^i$ in $L$ is obtained by dividing the term of degree $i+1$ in $\psi_h((hR_hu)^2z)$ by $u^2 R_h^2$ and removing $z^{i+1}$. It is integral, with constant term one.
+
+We justify retaining this form in the regular frame. For the step, or for Frobenius after its row factors, right multiplication in the alternating algebra is equivalent to equality of entries $(i,j)$ and $(i+2,j+2)$ whenever both occur. This follows directly from the two prefix rows. At a gap $k>1$ the regularization in \cite[\involume{ch:lattice}{\S17}, proof of the extension theorem]{s154:M} uses the transform of
+\[
+                 \widetilde g=\frac{G_{i,i+k}/P^i}{(q^p-1)^k}.
+\]
+In that construction one subtracts the values of the transform at zero and takes the sum of their dilates to obtain the correction $u^k C$. It depends only on this series and $k$. More explicitly, for the transform entries $F_j(t)$ the prescribed entries of the correction transform are
+$\sum_{a\ge1}(F_{p^a j}(p^a t)-F_{p^a j}(0))$.
+We use the earlier convergence and regularity estimates for this operation. Equal inputs can therefore receive identical corrections. Apply the corrections on a whole band at once by the identity plus that band. Cross terms affect only later bands. The change has period two along the band and hence is right multiplication by a unit of \eqref{s154:eq:unitmat}. Its inverse is of the same kind. The step and the normalized prime retain their repeated entries by Lemma~\ref{s154:lem:sub} with $L=1$. Winding retains its stated substitution because the frame changes have identity substitution. The first band already has the required regularity by \cite[\involume{ch:compatibility}{\S16}]{s154:M}. Induction gives compatible frames on every finite prefix, since the correction at a given entry involves only its interval and the same coefficient operations.
+
+In the final frames the row factors and regularity of \cite[\involume{ch:lattice}{\S17}]{s154:M} make the first two normalized rows integral. These rows are $e_0 K$ and $e_1 K$, since the substitution changes neither constant row. They therefore recover the entire integral $K$. For the word starting with $Y$ use the quotient by the initial grade as in \cite[\involume{ch:localapplication}{\S18}]{s154:M}. Equivalently the second matrix row of an algebra element describes the other prefix space in the ordered basis $e_1,z e_0,z e_1,\ldots$. Left multiplication by the extra diagonal $D_L$ on that row is absent because the excluded letter is now $X$. In the first prefix space the row $e_1$ starts the quotient, and \eqref{s154:eq:rowshape} there has the additional common scalar $b$ in this basis. Dividing that factor before specialization gives exactly this second space.
+
+Finally the parameters of \eqref{s154:eq:rowshape} are faithful over the original coefficient rings when $b$ is regular. The constant rows give $b,K$, and the image of $z e_0$ then gives $b^2zL$. Compare the two compositions in each cyclic square before specialization, using the known matrix identities in every weight. The parameters agree by faithfulness, so the two lifted conjugators and substitutions agree as well. This proves the squares for these lifted operations even on subsequent torsion tests.
+\end{proof}
+
+\begin{example}[The first nonlinear winding term]
+For $h=2$ at an odd prime, $\Psi_2(z)=4z+z^2$ and $\psi_2(z)=z/4-z^2/64+O(z^3)$. Thus $L(z)=1-R_2^2u^2z/4+O(z^2)$. After removing the row factors the image of $z e_0$ differs from $z$ times the image of $e_0$ in weight four by $-R_2^2u^2/4$. Treating every winding as mere right multiplication would miss this term already at $XYXY$.
+\end{example}

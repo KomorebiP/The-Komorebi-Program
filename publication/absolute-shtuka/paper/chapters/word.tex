@@ -1,0 +1,60 @@
+\chap{A loop on six lines}{word}
+Let $E$ have basis $e_0,\ldots,e_5$, and let the matrix unit $e_{ij}$ send $e_j$ to $e_i$ and every other basis element to zero. We take lower weights to be subobjects. The letter $X$ at position $i$ places $e_{i,i+1}$ in the first matrix, and $Y$ places it in the second. For the word $XYXYX$ this gives
+\begin{equation}\label{eq:pair}
+ N=e_{01}+e_{23}+e_{45},\qquad M=e_{12}+e_{34}.
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.38cm,y=1cm]
+\foreach \i in {0,...,5}{
+ \node[draw=Accent!65,fill=Soft,minimum width=1.1cm,minimum height=.72cm] (v\i) at (\i,0) {$e_{\i}$};
+ \node[font=\footnotesize,text=Quiet] at (\i,-.74) {$\i$};}
+\foreach \i/\j/\lab in {0/1/X,1/2/Y,2/3/X,3/4/Y,4/5/X}{
+ \draw[->,>=stealth,thick,color=Accent] (v\j.west)--node[above,text=Ink] {$\lab$} (v\i.east);}
+\node[anchor=east,font=\footnotesize,text=Quiet] at (-.3,-.74) {weight};
+\end{tikzpicture}
+\caption{The word is read from left to right. The matrices act on columns, so each nonzero arrow lowers the weight. The five arrows require six basis vectors.}\label{fig:word}
+\end{figure}
+
+The sum $J=N+M$ has $J^5e_5=e_0$ and $J^6=0$. Its kernel filtration is
+\[
+ \ker J^r=\langle e_0,\ldots,e_{r-1}\rangle\qquad(1\le r\le6).
+\]
+These subspaces will recover the filtration from an unfiltered comparison. For now they give an elementary interpretation of the number of iterations in the real transport.
+
+\subsection{The two-step calculation}
+Use $z$ for a root coordinate and $a=z^2$ for the coordinate below it. Write $f(z)=z/(z-1)$. Before specializing $q$, one step sends $z$ to $qz$ and multiplies $a$ by $q^2$. The change of $a$ relative to its original value is divided by $[2]_q=1+q$. As a polynomial the quotient is $q-1$. On taking two steps the divided ratio is
+\[
+ \frac{q^4-1}{1+q}=(q-1)(1+q^2).
+\]
+The right side makes sense at $q=-1$. Its value is $-4$. The left side, if first specialized as a quotient of numbers, would read $0/0$.
+
+\begin{insight}
+At $q=-1$ the path $z\longmapsto -z\longmapsto z$ fixes both endpoints. The first divided change contributes $-2$ and the second contributes another $-2$. The sum is visible modulo $8$, where it is $4$.
+\end{insight}
+
+On an adjacent pair of grades the upper entries add, since the relevant matrix unit squares to zero. In the two types of step the entries at $q=-1$ are $-2$ and $-2f(z)$. For the second type the returned entry is
+\[
+ -2(f(z)+f(-z))=-2\left(\frac{z}{z-1}+\frac{z}{z+1}\right)
+ =-4\,\frac{z^2}{z^2-1}.
+\]
+Consequently the two entries, after cancellation of their common nonzero factor in the torsion-free comparison, are $1$ and $f(a)$. The resulting differentials are
+\[
+ \frac{da}{a},\qquad f(a)\frac{da}{a}=\frac{da}{a-1}=d\log(1-a).
+\]
+The sign in the second form accounts for the derivative of $1-a$. The general argument in \sref{20} recovers the same pair at every prime.
+
+\subsection{What the first band leaves out}
+For a three-grade example let $A=I+u e_{01}$ and $B=I+v e_{12}$. Then
+\[
+ AB=I+u e_{01}+v e_{12}+uv e_{02},\qquad
+ BA=I+u e_{01}+v e_{12}.
+\]
+The two individual adjacent entries are the same in these products. They cannot by themselves supply the missing upper entry of an arbitrary transport. In the gluing problem the complete local systems are given. The two residues will decide whether these systems fit together. They will never serve as a replacement for constructing the integral systems.
+
+\begin{remark}
+The same example explains why we record the order of the letters. Exchanging the order of multiplication can change a length-two contribution even on a one-dimensional base.
+\end{remark}
+
+\input{chapters/pathentries}

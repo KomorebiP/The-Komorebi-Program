@@ -1,0 +1,79 @@
+\subsection{An integral model through the second band}\label{sec:secondband}
+We carry out the construction entirely in matrices of size three for $XY$. This also illustrates how a pole in the fundamental series can disappear in a comparison. Write $u=q-1$, $s=q^p-1=uP$, $R=R_h$. For this subsection $K(Z)=Z/(Z-1)^2$ as in \cross{puncture}. Consider the following four positive-mode functions, with actual constant modes zero. Put $Z=q^k$ in the right column.
+\begin{equation}\label{eq:fourfunctions}
+\begin{array}{c|l}
+\text{function}&\text{coefficient at }x^k,\ k>0\\ \hline
+g &-s\,\mathbf1_{p\nmid k}/(Z-1)\\
+b &-s^2\mathbf1_{p\nmid k}K(Z)\\
+w &-Ru\big((Z-1)^{-1}-h(Z^h-1)^{-1}\big)\\
+c &-(Ru)^2\big(K(Z)-h^2K(Z^h)\big).
+\end{array}
+\end{equation}
+
+\begin{proposition}\label{prop:secondband}
+For the word $XY$ the matrices in the restored frames can be taken to be
+\begin{equation}\label{eq:threematrices}
+ \begin{aligned}
+ A&=\begin{pmatrix}1&u&u^2 f\\0&1&uf\\0&0&1\end{pmatrix},
+ &
+ G&=\begin{pmatrix}1&0&b\\0&P&Pg\\0&0&P^2\end{pmatrix},
+ &
+ W_h&=\begin{pmatrix}1&0&c\\0&R&Rw\\0&0&R^2\end{pmatrix}.
+ \end{aligned}
+\end{equation}
+All entries are regular on $U$. No further change of splitting is needed for this three-grade system.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:firstband} gives $g,w$ and the two zero entries. For the other two, take the first column of the fundamental matrix in \eqref{eq:cmode}, that is, set the dual parameter to one. For $k>0$ its first entry at degree one in $z$ is $-K(q^k)$. In the prime comparison the corresponding source term has spatial argument $x^p$ and cancels exactly the multiples of $p$. The unit comparison subtracts the source term with coefficient $[z]\Psi_h=h^2$. The upper off-diagonal derivatives of the comparison constants contribute nothing here because they have zero constant in $z$ and would multiply a lower left entry of order at least one. The row substitution contributes $h^{-2}$ to the unit comparison. Restoring the diagonal frames gives exactly the formulas for $b,c$ in \eqref{eq:fourfunctions}. Their zero modes follow from the normalization at $x=0$. Proposition~\ref{prop:composition} therefore gives all the squares on the puncture.
+
+For the prime entry, on the units we have $s^2K(q^k)=P^2q^k/[k]_q^2$. The denominator is a unit and varies continuously on $\Z_p^\times$. Extension by zero on $p\Z_p$ is continuous. For the other entry use
+\[
+ K(Z)-h^2K(Z^h)
+     =\frac{Z[h]_Z^2-h^2 Z^h}{(Z-1)^2[h]_Z^2}.
+\]
+The numerator has value zero at one. Its derivative there is
+$h^2+2h\binom h2-h^3=0$. Monic division gives a polynomial after removing $(Z-1)^2$, and the remaining denominator is a unit at one. Hence the sequence in $k$ extends continuously and regularly. Apply Lemma~\ref{lem:continuity}. The identities on the puncture descend by injectivity. The row factors are visible in \eqref{eq:threematrices}.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\node (a) at (0,0) {$E(q^p,x^p)$};
+\node (b) at (6.8,0) {$E(q,x)$};
+\node (c) at (0,-2.3) {$E(q^p,q^p x^p)$};
+\node (d) at (6.8,-2.3) {$E(q,qx)$};
+\draw[->] (a)--node[above] {$G(q,x)$} (b);
+\draw[->] (a)--node[left] {$\varphi A$} (c);
+\draw[->] (b)--node[right] {$A$} (d);
+\draw[->] (c)--node[below] {$G(q,qx)$} (d);
+\end{tikzpicture}
+\caption{The step and prime comparison on the three grades. The two routes give $AG$ and $(\sigma G)\varphi A$. The upper right entry includes a contribution from row one.}\label{fig:frobsquare}
+\end{figure}
+
+We check the corner of Figure~\ref{fig:frobsquare} directly. Comparing the $(0,2)$ entries gives
+\[
+         (\sigma-1)b=s g+s^2(f(x)-f(x^p)).
+\]
+For $p\mid k$ both sides vanish at mode $k>0$. Otherwise the right coefficient is
+$-s^2/(Z-1)-s^2=-s^2 Z/(Z-1)$, exactly $(Z-1)[x^k]b$. The product $s g$ is indispensable. Solving the highest entry as if it were a first-band extension would omit this term.
+
+\begin{example}[A dyadic return with an odd winding]\label{ex:dyadicmatrix}
+Take $p=2,h=3$. Then $P=2+u$ and $R=1+u+u^2/3$. In the first three modes we obtain
+\[
+\begin{array}{c|ccc}
+ k&1&2&3\\ \hline
+ {}[x^k]g&-P&0&-P/[3]_q\\
+ {}[x^k]b&-P^2q&0&-P^2q^3/[3]_q^2
+\end{array}
+\]
+For $k=1$ the unit comparison simplifies to
+\[
+ [x]w=1-R,\qquad [x]c=q^3-R^2 q .
+\]
+In particular the second expression is $-2u^2/3+O(u^3)$. The identity
+\[
+ P^2G^{-1}=
+             \begin{pmatrix}P^2&0&-b\\0&P&-g\\0&0&1\end{pmatrix}
+\]
+is verified by multiplying on both sides. It provides a representative of the inverse numerator before any specialization at $P=0$.
+\end{example}

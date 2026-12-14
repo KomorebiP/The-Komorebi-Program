@@ -1,0 +1,110 @@
+\chap{Bernoulli numbers and the surviving classes}{unitaverage}
+For $m\ge2$ define the normalized sum
+\begin{equation}\label{eq:volk}
+       V_{p,m}=\lim_{N\to\infty}\frac1{p^N}
+                   \sum_{\substack{1\le a<p^N\\p\nmid a}}a^{-m}
+                \quad\text{in }\Q_p .
+\end{equation}
+The normalization divides by the length of the whole interval. This accounts for the denominator at the smallest primes.
+
+\begin{lemma}\label{lem:volk}
+The limit exists and is
+\begin{equation}\label{eq:averageB}
+ V_{p,m}=\frac1p\sum_{i=1}^{p-1}\sum_{j\ge0}
+               \binom{-m}{j}p^j i^{-m-j}B_j .
+\end{equation}
+It vanishes for odd $m$. For even $m$, $pV_{p,m}$ is integral and its residue is $-1$ if $p-1\mid m$ and zero otherwise.
+\end{lemma}
+\begin{proof}
+For $L=p^a$ the average of $\binom{x}{k}$ on $0\le x<L$ is $\binom{L-1}{k}/(k+1)$. Newton expansion of $x^j$ has integral coefficients, so every such average of $x^j$ has valuation at least $-\lfloor\log_p(j+1)\rfloor$. Its limit is $B_j$ by the coefficientwise limit of $(e^{Lt}-1)/(L(e^t-1))$. This proves the same valuation bound for $B_j$. Expand $(i+px)^{-m}$ on each class. The bound just proved gives a uniform tail tending to zero after multiplication by $p^j$, proving \eqref{eq:averageB}.
+
+The limiting functional on polynomials is unchanged by $x\mapsto-1-x$, since $e^{-t}(-t)/(e^{-t}-1)=t/(e^t-1)$. The same tail bound after binomial expansion of $(-1-x)^j$ extends this symmetry to the series just used. Pairing $i$ with $p-i$ therefore gives the factor $(-1)^m$, including the self-pair at two. For even $m$ all terms of $pV_{p,m}$ with $j\ge2$ vanish modulo $p$ by the valuation bound. The term $j=1$ does also, using $2\mid m$ at two. The remaining sum is $\sum_{i=1}^{p-1}i^{-m}$ modulo $p$, which has the stated values by the cyclic group law.
+\end{proof}
+
+\subsection{A residue with two poles}
+\begin{theorem}\label{thm:resprofile}
+For $m=r-1\ge2$ and integral $n$ the transform of \eqref{eq:Ds} is zero when $p\mid n$. Otherwise it is
+\begin{equation}\label{eq:resprofile}
+         \mathsf R D_r(n)=
+          \frac{(-n)^m}{m}V_{p,m}-\frac{1-p^{m-1}}{m}B_m .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Split $a=b+pt$ with $1\le b<p$ and $t\ge0$. For each fixed $i,s,b$, after removing $q^{ib}$ the summand is a rational function of $Y=q^p$, with poles at $Y=1$ or $Y^i=1$. The latter factor divided by $Y-1$ is a unit at one since $i$ is prime to $p$. By \eqref{eq:ds18} we obtain zero unless $n+ib$ is divisible by $p$. This proves the first assertion. For unit $n$ there is exactly one $b$ per $i$, and $l=(n+ib)/p$ is an integer. The transform now takes an ordinary residue at $Y=1$ with multiplier $Y^{l-1}dY$. This reduction precedes the characteristic-zero change $Y=e^y$.
+
+For a Laurent series $f(z)$ use the finite pairing
+\[
+      \langle P,f\rangle=\sum_{k\ge0}[X^k]P(X)\ k![z^k]f(z).
+\]
+The auxiliary variable $z$ here records the integer $a$. The contribution for $i,s$ equals the pairing with $P_s$ of the residue in $y$ of
+\begin{equation}\label{eq:movingpole}
+           (e^y-1)^{s-1}\frac{e^{bz+ly}}{1-e^{pz+iy}}\,dy .
+\end{equation}
+We expand first in $z$ at fixed Laurent variable $y$. Indeed differentiation in $z$ generates $P_s(b+pt)$ from the geometric series at the independent origin in $Y$. The symbol $i$ is the integer index.
+
+The residue is the sum
+\begin{equation}\label{eq:bothpoles}
+ -\frac1i e^{-nz/i}(e^{-pz/i}-1)^{s-1}
+        +\mathbf1_{s=0}\frac{e^{bz}}{1-e^{pz}} .
+\end{equation}
+To verify this formally put $c=-pz/i$ and write the integrand without $dy$ as $A(y,z)/(y-c)$ for $s\ge1$, and as $A(y,z)/(y(y-c))$ for $s=0$, with $A$ regular. The expansion of $1/(y-c)$ in powers of $c$ extracts $A(c,z)$ in the first case. In the second it extracts $(A(c,z)-A(0,z))/c$. These are exactly the two expressions in \eqref{eq:bothpoles}, since $b-pl/i=-n/i$. In particular the separate simple poles in $z$ cancel for $s=0$.
+
+For the second term, $P_0(X)=X^{m-1}$. With Bernoulli polynomials defined by $te^{xt}/(e^t-1)$, the contribution is $-p^{m-1}B_m(b/p)/m$. As $i$ varies, $b$ permutes all nonzero classes. Summing the generating series over $0\le b<p$ gives $\sum_b B_m(b/p)=p^{1-m}B_m$. Removing $b=0$ proves the constant term of \eqref{eq:resprofile}.
+
+For the first term put $A=-n/i$, $B'=-p/i$. In the pairing we will use
+\begin{equation}\label{eq:resum}
+ \sum_{s\ge0}P_s(X)e^{Az}(e^{B'z}-1)^{s-1}
+                   =\frac{X^m e^{Az}}{e^{XB'z}-1}.
+\end{equation}
+Although this identity holds coefficientwise in $z$, the pairing also sums over degrees. We justify the exchange. The coefficient of $T^j$ in $((1+T)^X-1)/(XT)$ is $\prod_{a=1}^j(X-a)/(j+1)!$. Since $v_p((j+1)!)\le j/(p-1)$ by summing the floors, the inverse series shows every coefficient of $P_s$ has valuation at least $-\lfloor s/(p-1)\rfloor$. For $s\ge1$,
+\[
+ k![z^k]e^{Az}(e^{B'z}-1)^{s-1}
+          =\sum_{a=0}^{s-1}(-1)^{s-1-a}\binom{s-1}a(A+aB')^k .
+\]
+Expanding the power shows divisibility by $(B')^{s-1}(s-1)!$ over $\Z_p$, since the difference of order $s-1$ kills lower powers and on every monomial gives a multiple of $(s-1)!$ by the integral falling factorial expansion. The resulting lower valuation
+\[
+          s-1+v_p((s-1)!)-\lfloor s/(p-1)\rfloor
+\]
+tends to infinity also for $p=2$. Each $s$ involves finitely many $k$, proving unconditional summability of the paired terms.
+
+On the right of \eqref{eq:resum} the term with $B_j$ has $X$ degree $k=m+j-1$ and $z$ degree $j-1$ before multiplication by $e^{Az}$. Its pairing, including $-1/i$, is
+\[
+   -\frac{A^m}{im}\binom{m+j-1}{m-1}B_j(B')^{j-1}.
+\]
+Summing first in $j$ and then in $i$ gives $(-n)^m V_{p,m}/m$ by \eqref{eq:averageB}. This completes the proof.
+\end{proof}
+
+\subsection{The odd obstruction}
+\begin{theorem}[Prime classes of the alternating family]\label{thm:primeclasses}
+For either initial letter and every available weight, $\lambda_{p,1}=\lambda_{p,2}=0$ when defined, and
+\begin{equation}\label{eq:classformula}
+        \lambda_{p,r}=-c_r^\circ\,\frac{(-1)^{r-1}}{r-1}\,V_{p,r-1}
+                         \qquad(r\ge3).
+\end{equation}
+Every even class vanishes. Every odd weight $r\ge3$ survives at least at two and three.
+\end{theorem}
+\begin{proof}
+For $r=1,2$ apply Proposition~\ref{prop:actualendpoint} to the vanishing coefficients in Lemma~\ref{lem:allshells}. For larger $r$ and unit $n$, the transform of $\varphi^\ell D_r$ at $p^j n$ is zero unless $j=\ell$, by \eqref{eq:ds18} and Theorem~\ref{thm:resprofile}. Hence
+\[
+  S_N(g_r,n)-S_N(g_r,1)=
+  -c_r^\circ\sum_{j=0}^N p^{jm}\frac{(-1)^m(n^m-1)}m V_{p,m}.
+\]
+Use \eqref{eq:raytest} with $n=1+p$ and cancel the nonzero factor in $\Q_p$. The parity and nonvanishing statements follow from Lemma~\ref{lem:volk} and $2^r-3-(-1)^r\ne0$ for $r\ge3$.
+\end{proof}
+
+\begin{example}[The first two longer words]\label{ex:cubic}
+For $XYX$ the first possible nonzero term is the top one. We have $c_3^\circ=1$, so
+\[
+   \lambda_{p,3}=-V_{p,2}/2,\qquad
+   v_2(\lambda_{2,3})=-2,\qquad v_3(\lambda_{3,3})=-1 .
+\]
+In terms of the original root test, $\mathcal O_3=-p^3 V_{p,2}$ has valuation two at both primes. For $XYXY$ the cubic class remains and the quartic class vanishes, although $c_4^\circ=1/2$. In the factorial frame $J_T^3$ has entries $6,24$ in positions $(0,3),(1,4)$. The same scalar therefore acts in two positions. The signs can be checked at two from \eqref{eq:resprofile}, where the first transform on the units is $n^2 V_{2,2}/2+1/12$.
+\end{example}
+
+\begin{corollary}\label{cor:nobounded}
+In length at least three there is no bounded change to pure diagonal prime and winding comparisons with the same normalized step at infinity at $p=2$ or $3$. A pair of integral intertwining maps with product a nonzero integer in both orders cannot achieve that target either.
+\end{corollary}
+\begin{proof}
+After inverting $p$ such maps would give an invertible matrix over $B_{\rm b}$ centralizing the step. Its diagonal is a common unit, fixed by $\varphi$ by the diagonal comparison, hence constant. Remove this scalar and apply Theorem~\ref{thm:tworoot} in degree three. Example~\ref{ex:cubic} contradicts the required zero. A fixed rational diagonal rescaling of the target step can first be undone over $B_{\rm b}$.
+\end{proof}
+The conclusion concerns a specified target. The formal changes over $\Q_p[[u]]$ of \cross{formalforward} need not have bounded denominators. The nonzero class is part of the arithmetic comparison that a common construction must retain.

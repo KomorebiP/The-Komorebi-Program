@@ -1,0 +1,158 @@
+\subsection{What survives at higher precision}\label{sec:higherdegree}
+We return to the same indices $j=p^\ell+2$. Their bounded degree in Theorem~\ref{thm:boundedfamily} disappears as soon as we retain a second digit. Write $\rho_p=\delta_{p,1}(3)$, so $\rho_2=\rho_3=5$ and $\rho_p=p-2$ for $p\ge5$.
+
+\begin{theorem}[Degree at fixed precision]\label{thm:fixedprecision}
+Fix a prime $p$ and $b\ge2$. Put $P=p^\ell$. For odd $p$ and all sufficiently large $\ell$,
+\begin{equation}\label{eq:odddegree}
+             \delta_{p,b}(P+2)=P-P/p^{b-1}+\rho_p .
+\end{equation}
+At two we have, for all sufficiently large $\ell$,
+\[
+             \delta_{2,b}(P+2)=P+\delta_{2,b-1}(3),\qquad \delta_{2,1}(3)=5 .
+\]
+In particular along these indices the limiting ratio of degree to index is $1-p^{1-b}$ for odd primes and $1$ for two.
+\end{theorem}
+
+The formula at odd primes comes from the first binomial coefficient in a reflection identity that survives at precision $b$. It reduces the computation to a long difference at precision one. The dyadic case requires a long difference at the original precision.
+
+\begin{lemma}[Reflection]\label{lem:reflectinverse}
+For a unit input $v$ put $F_v(T)=1/[v]_{1+T}$, and put $F_v=0$ on the other inputs. For odd $j\ge3$ we have
+\[
+             2c_j^*=-\sum_{k=1}^{j-2}\binom{j-2}{k}c_{j-k}^* .
+\]
+\end{lemma}
+\begin{proof}
+On units use the reciprocal coordinate $1+T\mapsto(1+T)^{-1}$. Direct substitution gives
+\[
+           F_v(T)=(1+T)F_v\bigl(-T/(1+T)\bigr)-T .
+\]
+In degree $j\ge2$ a term of index $m\ge2$ on the right has multiplier
+$(-1)^m\binom{1-m}{j-m}=(-1)^j\binom{j-2}{m-2}$.
+The first two terms contribute nothing. Move the term $m=j$ to the left. On nonunits the coefficient identity is zero on both sides.
+\end{proof}
+
+\subsection{A long difference with a small coefficient}\label{sec:blockdifference}
+For a precision $s\ge1$ set $A_s=\Z/p^s\Z$. Brackets $[T^i]$ below may take coefficients of Laurent series over $A_s$. Let $D>1$ be a power of $p$ and $H$ a positive multiple of $p^{s-1}$. To a unit input $v$ associate $Z=(1+T)^v$. The rational function
+\[
+                 L_H(Z)=\left(Z\frac{d}{dZ}\right)^H\frac1{Z-1}
+\]
+has denominator dividing $(Z-1)^{H+1}$. We use the same letter $Z$ as an independent variable before substitution.
+
+\begin{lemma}\label{lem:longdiff}
+Assume $D>H+2$. Then on unit inputs
+\begin{equation}\label{eq:longdiff}
+        \nabla^{DH}c_{DH+2}^*(v)
+                  \equiv [T^1] L_H\bigl((1+T)^v\bigr)\pmod{p^s}.
+\end{equation}
+On nonunits the left side vanishes modulo $p^s$. If $H\ge s$ and $p^{s-1}(p-1)\mid H$, then in $A_s$
+\[
+                        L_H(Z)=\frac1{Z-1}-\frac1{Z^p-1}.
+\]
+After substitution both denominators are invertible in $A_s((T))$.
+\end{lemma}
+\begin{proof}
+In any commutative ring, congruence modulo $p$ becomes congruence modulo $p^s$ on raising both sides to $H$. This follows by taking successive $p$th powers and using the binomial formula. Thus for the shift $E$ we have
+\[
+           \nabla^{DH}\equiv(E^D-1)^H\pmod{p^s}
+\]
+by applying this observation to $(E-1)^D$ and $E^D-1$. The latter difference tests only inputs in the original residue class. This proves the assertion on nonunits.
+
+For the unit calculation introduce the rational series
+\[
+ K_H(Z,X)=\sum_{k=0}^H(-1)^{H-k}\binom Hk
+                          \frac1{Z(1+X)^k-1}.
+\]
+In its expansion in $X$, the coefficient of $X^a$ has denominator dividing $(Z-1)^{a+1}$, by geometric expansion at $X=0$. On the other hand expansion first at $Z=0$ gives
+\[
+                      K_H(Z,X)=-\sum_{m\ge0} Z^m((1+X)^m-1)^H .
+\]
+Thus the $X$-order is at least $H$ and its coefficient there is $L_H(Z)$. These statements hold in the rational coefficient ring because expansion at zero is injective on polynomials localized at $Z-1$. This argument remains valid modulo $p^s$.
+
+Set $X_0=(1+T)^D-1$. Since $X_0\equiv T^D\bmod p$, in the expansion at $Z=0$ each $H$th power is unchanged modulo $p^s$ when $X_0$ is replaced by $T^D$. Coefficientwise injectivity therefore gives the same equality in $A_s[Z,(Z-1)^{-1}][[T]]$. To justify the next substitution, $D\ge p^s$ because $D$ is a power of $p$ exceeding $H\ge p^{s-1}$. The coefficient of $T$ in $X_0$ consequently vanishes in $A_s$. For either argument, after setting $Z=(1+T)^v$ successive powers of $X$ have order at least $2a$ and the corresponding poles cost at most $a+1$. The two expansions therefore specialize coefficientwise with only finitely many contributing terms at each order. Equivalently the geometric expansions converge in the Laurent series ring. This is why the calculation at $Z=0$ may be used near $Z=1$.
+
+The desired difference of reciprocal series is $T K_H(Z,X_0)$ under this substitution. In $T K_H(Z,T^D)$, each $a>H$ contributes in order at least $a(D-1)$, which exceeds $DH+2$ by hypothesis. The term $a=H$ gives exactly \eqref{eq:longdiff}.
+
+Finally, under the two additional hypotheses, $m^H$ is one on units and zero on nonunits modulo $p^s$, by the order of the unit group and $H\ge s$. Summing $-\sum_{p\nmid m}Z^m$ proves the rational identity by clearing the denominators at $Z=0$. On substitution $Z-1$ has unit linear coefficient. The second denominator reduces to $(Z-1)^p$ modulo $p$, so its inverse lifts by a finite geometric series in the nilpotent ideal $(p)$ of $A_s((T))$.
+\end{proof}
+
+\begin{corollary}\label{cor:longblock}
+Under the hypotheses of Lemma~\ref{lem:longdiff} with $H\ge s$ and $p^{s-1}(p-1)\mid H$, one has
+\begin{equation}\label{eq:smallblock}
+             \nabla^{DH}c_{DH+2}^*\equiv 2(p-1)c_3^*\pmod{p^s}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+For unit $v$ put $g_v(X)=(F_v(X)-1/v)/X$. Set $W=(1+T)^p-1$, so $Z^p=(1+W)^v$. In $A_s((T))$ we have
+\[
+              \frac1{Z^p-1}=\frac1{vW}+g_v(W).
+\]
+The inverse $1/W$ has \emph{only negative powers} of $T$. Indeed write $W=T^p(1+pB)$, where $B$ is a Laurent polynomial with strictly negative powers. Invert the parenthesis by the sum of the first $s$ geometric terms. The coefficient of $T$ in the regular part $g_v(W)$ is $p c_2^*(v)$. Subtracting this from $c_2^*(v)$ in the first fraction of Lemma~\ref{lem:longdiff} gives $(1-p)c_2^*(v)$. Use reflection at three. Both sides vanish on the other inputs.
+\end{proof}
+
+\subsection{Proof of the degree formula at odd primes}
+\begin{proof}[Proof of \eqref{eq:odddegree}]
+Take $\ell\ge b$ and write
+\[
+          D=p^{\ell-b+1},\qquad H=p^{b-1}-1,\qquad N=DH=P-D .
+\]
+We use the two sufficient bounds
+\begin{equation}\label{eq:degreeconditions}
+       D>H+2,\qquad v_p(N!)\ge b+\left\lfloor\frac{P-2D+2}{p-1}\right\rfloor .
+\end{equation}
+They hold eventually since $s_p(N)=s_p(H)$ in the digit formula of Theorem~\ref{thm:factor}, while $D$ tends to infinity.
+
+The reflection identity and $c_2^*=-2c_3^*$ give
+\[
+      2c_{P+2}^*=2c_3^*-\sum_{k=1}^{P-1}\binom Pk c_{P+2-k}^* .
+\]
+For $0<k<P$ the binomial coefficient has valuation $\ell-v_p(k)$. Indeed $\binom Pk=(P/k)\binom{P-1}{k-1}$, and $(1+X)^{P-1}$ has alternating unit coefficients modulo $p$ by division of $1+X^P$ by $1+X$. Thus only multiples of $D$ survive. The first, $k=D$, has valuation $b-1$.
+
+Apply $\nabla^N$. The second inequality in \eqref{eq:degreeconditions} and Theorem~\ref{thm:factor} kill the term $c_3^*$ and every term with $k\ge2D$ modulo $p^b$, at every starting index. Indeed all their Newton coefficients from $N$ onwards vanish at this precision. There remains
+\[
+           \nabla^N c_{P+2}^*
+                  \equiv-\tfrac12\binom PD \nabla^N c_{N+2}^*
+                       \pmod{p^b}.
+\]
+In the last difference only precision one is needed. Use Lemma~\ref{lem:longdiff} with $s=1$. Its second fraction after substitution has only powers of $T^p$ in characteristic $p$. Its coefficient of $T^1$ is zero. The first fraction contributes $c_2^*=-2c_3^*$. This also holds for the zero extension. We obtain the identity of sequences
+\begin{equation}\label{eq:sharpjump}
+                \nabla^N c_{P+2}^*\equiv\binom PD c_3^*\pmod{p^b}.
+\end{equation}
+The last nonzero Newton coefficient on the right occurs at $\rho_p$ by Theorem~\ref{thm:boundedfamily}. Thus the last one on the original sequence occurs at $N+\rho_p$, as asserted.
+\end{proof}
+
+\begin{example}[The first two digits at five]\label{ex:precisionfive}
+For $P=125$, $b=2$ we have $D=25$, $H=4$, $N=100$ and $v_5(100!)=24$. The required lower bound in \eqref{eq:degreeconditions} is $21$. Thus at the single index $j=127$ the least degree modulo five is $3$, while that modulo twenty-five is $103$. The table on the first $104$ inputs already witnesses the latter lower bound. Equation \eqref{eq:sharpjump} excludes every subsequent coefficient.
+\end{example}
+
+\subsection{The exceptional prime two}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:fixedprecision}]
+Set $H=2^{b-1}$ and $D=P/H$, taking $\ell$ so large that $D$ is a power of two greater than $H+2$. Lemma~\ref{lem:longdiff} now applies at $s=b$ itself since $H\ge b$. By Corollary~\ref{cor:longblock} we have the exact reduction
+\[
+          \nabla^P c_{P+2}^*\equiv2c_3^*\pmod{2^b}.
+\]
+The right side is nonzero since $c_3^*(3)=-1/9$ is a unit at two. Its last nonzero Newton coefficient is at $\delta_{2,b-1}(3)$. Shifting the difference order by $P$ gives the asserted exact degree. The two limiting ratios follow by division by $P+2$.
+\end{proof}
+
+For instance, for $b=2$ the degree is $P+5$ as soon as $P/2>4$. To compute the offset at an arbitrary precision it suffices to difference the short column $(v^{-1}-v)/24$ on odd inputs, extended by zero, through $D_{2,b-1}(3)$. There is also a check by a different expansion. At two write $Z^2-1=(Z-1)^2(1+2/(Z-1))$. For odd $v$, taking the coefficient of $T$ in the two fractions of Lemma~\ref{lem:longdiff} gives
+\begin{equation}\label{eq:twocorrection}
+      2c_3^*(v)\equiv c_2^*(v)-\sum_{i=0}^{b-1}(-2)^i[T^{3+i}]F_v(T)^{2+i}
+           \pmod{2^b}.
+\end{equation}
+Both Laurent calculations take place after fixing the precision. Expanding the inverse at $T=0$ over $\Q_2$ first would introduce denominators in arbitrarily high powers of two.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.073cm,y=.89cm,>=stealth]
+\foreach \i in {0,25,50,75,100,125}{
+ \draw[black!22] (\i,-.25)--(\i,2.45);
+ \node[below] at (\i,-.25) {$\i$};}
+\foreach \v/\j/\h in {1/3/2,2/103/1,3/123/0}{
+ \node[anchor=east] at (-3,\h) {$5^{\v}$};
+ \draw[line width=1.2pt] (0,\h)--(\j,\h);
+ \fill (\j,\h) circle (2pt);
+ \node[anchor=west] at (\j+1,\h) {$\j$};}
+\draw[->] (0,-.25)--(135,-.25);
+\end{tikzpicture}
+\caption{Least degrees at $j=127$ for three moduli. The first two follow from the two families of theorems. For the third, the finite Newton calculation in Appendix B uses the factorial cutoff to certify the end of the table.}
+\label{fig:jump}
+\end{figure}

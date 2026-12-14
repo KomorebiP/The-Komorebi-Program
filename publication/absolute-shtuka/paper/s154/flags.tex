@@ -1,0 +1,60 @@
+\section{Integral flags from ordered paths}\label{s154:sec:flag}
+Preservation of an algebra kernel need not give a preferred matrix on the represented module. We construct such matrices with one additional datum and calculate the ambiguity if it is lost. The direction of the comparison permits noninvertible prime factors.
+
+Let $\mathcal B_d=\mathcal T_d/(X^2,Y^2)$ over the commutative ring $A$. Fix the first letter of an infinite alternating word and denote the other letter by $Z$. Form the right module
+\[
+                R_d=\mathcal B_d/Z\mathcal B_d,\qquad
+                V_d=\operatorname{Hom}_A(R_d,A).
+\]
+The notation $Z\mathcal B_d$ denotes the right ideal of words beginning with $Z$. The empty word $r_0=1$ and the consecutive prefixes $r_1,\ldots,r_d$ form a free basis of $R_d$. Right multiplication by a letter extends a prefix precisely when it is the next letter. On $V_d$ the dual operators therefore give exactly the column representation of \S\ref{s154:sec:path}. Write it as $\rho_d$. The projections of the row modules dualize to inclusions of the column flags.
+
+\begin{theorem}[Contravariant modification]\label{s154:th:flag}
+Suppose $S$ is an augmentation-preserving endomorphism of $\mathcal B_d$ with
+\[
+   S(X)=b_X U_X^{-1}XU_X,\qquad S(Y)=b_Y U_Y^{-1}YU_Y,
+       \qquad U_X,U_Y\in1+\mathfrak a .
+\]
+Here the $b$'s are arbitrary elements of $A$. Retain the conjugator $U_Z$ of the excluded initial letter. The rule
+\begin{equation}\label{s154:eq:rows}
+           [r]\longmapsto [U_Z S(r)]
+\end{equation}
+is a well-defined map of underlying $A$-modules of prefixes. Its dual matrix $B_S$ satisfies
+\begin{equation}\label{s154:eq:rep}
+               \rho_d(a) B_S=B_S\rho_d(S(a))\qquad(a\in\mathcal B_d).
+\end{equation}
+It is upper triangular and factors as
+\[
+      B_S=\operatorname{diag}(1,c_1,\ldots,c_d)\,U,\qquad
+      c_i=\prod_{j=1}^i b_{w_j},
+\]
+with $U$ upper unipotent over $A$. The construction respects all prefixes for compatible data at successive lengths. For composition take
+\[
+              U_{Z,\,2\circ1}=U_{Z,2}S_2(U_{Z,1}).
+\]
+Then $B_{2\circ1}=B_1 B_2$. If the excluded letter itself maps to $b_Z Z$, the choice $U_Z=1$ works throughout this subcategory.
+\end{theorem}
+\begin{proof}
+The proposed map sends $Zr$ to $b_Z ZU_Z S(r)$, which lies in the right ideal. Writing its action on prefixes as $F_S$, we have
+$F_S([r]a)=F_S([r])S(a)$. Dualizing gives \eqref{s154:eq:rep} including the indicated order.
+
+For the explicit entries, expand $U_Z S(r_i)$ in the prefix basis after projection. The coefficient of $r_j$ is $(B_S)_{ij}$. Every factor $S(w_l)$ contributes a scalar $b_{w_l}$ and a conjugate of $w_l$ starting in degree one with that letter. Extract all $i$ scalars before multiplying. The residual expression begins in degree $i$ with $r_i$, since the initial conjugator has constant one. This proves the factorization even when a scalar is a zero divisor. The construction is compatible with deleting terms above a given length. Finally
+\[
+       F_2 F_1([r])=[U_{Z,2} S_2(U_{Z,1}) S_2S_1(r)] .
+\]
+The indicated product conjugates $Z$ for the composite by direct substitution. Transposition reverses the order, proving the claim.
+\end{proof}
+
+\begin{corollary}[Effective factors]\label{s154:cor:effective}
+For $b_X=b_Y=P=[p]_q$ the matrix is integrally equivalent to $\operatorname{diag}(1,P,\ldots,P^d)$ and has an integral two-sided inverse numerator at denominator $P^d$. At the identity its factors are $1,p,\ldots,p^d$. With common factors $[p]_{q^{p^i}}$ at successive operations the composite has factors $[p^e]_q^j$ for $0\le j\le d$ after $e$ steps.
+\end{corollary}
+\begin{proof}
+Use $U^{-1}\operatorname{diag}(P^{d-j})_{j=0}^d$ for the inverse numerator. Apply the composition formula over a common coefficient ring, substituting in the entries before each operation. The common letter multiplier becomes the product of the successive factors, namely $[p^e]_q$ by telescoping. At $q=1$ the substitution by $p$ on a loop is intrinsic in this quotient since $(1+X)^p-1=pX$ and likewise for $Y$.
+\end{proof}
+
+\begin{example}[The conjugator cannot simply be forgotten]
+Let the first letter be $X$, so $Z=Y$. For the identity endomorphism either $U_Y=1$ or $U_Y=1+XY+YX$ conjugates $Y$ to itself. Indeed $XY+YX$ commutes with both letters modulo squares. In the latter case $r_0$ maps to $r_0+r_2$ for $d\ge2$, and in the former it maps to $r_0$. These are two possible lifts of the same algebra operation, distinguishable on the integral flag. A functor must of course send its identity to identity. The example exhibits the ambiguity of the forgetful map on pairs, before a functorial lift has been chosen.
+\end{example}
+
+\begin{remark}
+The effective factor $[p]_q$ comes from the normal line of Corollary~\ref{s154:cor:divisor}. The theorem proves the row factors and all composition identities for coherently lifted operations. Matching these factors alone cannot identify the particular off-diagonal entries of $G_x$ or the point comparisons. Equation \eqref{s154:eq:rep} tests an action on words, whereas the cyclic Frobenius square also changes the spatial variable. Relating the two is a separate comparison problem.
+\end{remark}

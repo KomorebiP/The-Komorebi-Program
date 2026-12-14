@@ -1,0 +1,95 @@
+\chap{The real lattice from arithmetic arrows}{realnormal}
+We take the positive real locus of the algebraic correspondences just detected, then close their union in the ordinary real topology. Both operations are on maps of lines. We explain what they recover before specifying any metric and what would change if invertibility were required simultaneously at every prime.
+
+\subsection{Algebraic continuation and closure}
+Fix $\alpha=a/b$ as in Theorem~\ref{thm:primrigid}. Take the smallest closed algebraic subset of the torus with coordinates $(q,r,m)$ over $\Q$ containing the formal germ $(q,R,M_\alpha)$. That is, impose all Laurent polynomial equations satisfied by the germ. On the positive real locus the answer is exactly
+\begin{equation}\label{eq:positiveclosure}
+       R=Q^{a/b},\qquad
+       m=\frac{a\,S_b(R)}{b\,S_a(Q)} .
+\end{equation}
+Indeed the equations $r^b=q^a$ and $b m S_a(q)=a S_b(r)$ hold formally and have precisely these solutions, including $m=1$ at $Q=1$. There are no extraneous exclusions. Set $q=z^b,r=z^a$ and substitute the given rational expression for $m$. A Laurent relation at the formal germ yields a rational function of $z$ whose Taylor series at one vanishes. Its numerator vanishes identically. For positive $z$ the displayed denominators never vanish. This proves the assertion without choosing among smooth functions with the same Taylor series.
+
+Let $\mathcal G$ be the union of these positive graphs over all $\alpha\in\Q^\times$. We use the Euclidean closure in $(\mathbb R_{>0})^3$. The coordinates refer to source, target and source-to-target scalar, respectively. Define $H(Q)=\log Q/(Q-1)$ by continuity at one. It is positive and continuous, as is its reciprocal
+\[
+                       C(Q)=\int_0^1 Q^x\,dx .
+\]
+In particular $C$ increases strictly from zero to infinity. For $Q\ne1$ this follows also from the formula $(Q-1)/\log Q$ and the strict increase of the integrand for $x>0$.
+
+\begin{theorem}[The closed comparison]\label{thm:closedgraph}
+The closure of $\mathcal G$ is the graph
+\begin{equation}\label{eq:closedgraph}
+         \left\{(Q,R,H(R)/H(Q)):\ Q,R>0\right\}.
+\end{equation}
+There is exactly one comparison over each pair, and these comparisons compose. The construction gives a canonical lattice in the based line by transport of the arithmetic identity lattice of Proposition~\ref{prop:primitiveanchor}. In cyclic coordinates this lattice and its primitive norm are
+\begin{equation}\label{eq:normallattice}
+             L_Q=H(Q)\Z,\qquad
+                 \|z\|_Q=\frac{|z|}{H(Q)}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+On every positive graph, \eqref{eq:positiveclosure} gives $mH(Q)=H(R)$ by taking ordinary logarithms in $R^b=Q^a$ and evaluating also at one. This closed condition gives one inclusion and uniqueness. For fixed $Q\ne1$, nonzero rationals can approach $\log R/\log Q$ even when that quotient is zero. Taking the corresponding powers realizes every limit with this source. For source one and arbitrary $R$ use the pairs $(R^{1/k},R)$ with exponent $k$. Hence the other inclusion holds. Ratios telescope, proving composition.
+
+The closed arrow from one to $Q$ has scalar $H(Q)$, so sends the arithmetic lattice to the displayed subgroup. A norm on a real line taking the primitive elements of a specified lattice to length one is unique by homogeneity. This gives \eqref{eq:normallattice}. Every comparison preserves it by the scalar identity already proved.
+\end{proof}
+
+The closure is also minimal among closed relations containing the arithmetic graphs. Any larger collection of linear comparisons that admits equivariant lattices with this value at one can add at most the negatives of the same maps. Indeed an invertible linear map taking one rank-one lattice onto another sends a primitive generator to a primitive generator. On positive multipliers no enlargement is possible.
+
+\begin{corollary}[Measured determinant]\label{cor:normaldegree}
+In the sign convention of \eqref{eq:degreefromtrace}, the logarithmic norm of the determinant of the consecutive local frames is
+\[
+ \deg_{\rm meas}(Q;0,\ldots,d)
+       =-\frac{d(d+1)}2\log H(Q).
+\]
+For $XYXYX$ it is $15\log((Q-1)/\log Q)$ away from one, with value zero at one. If a rational frame change is included at every place, its contributions to the degree sum to zero.
+\end{corollary}
+\begin{proof}
+The $i$th tensor power has primitive generator $H(Q)^i$ and the determinant multiplies the resulting norms. Adding their logarithms gives the formula. For a nonzero rational multiplier $r$, $\log|r|=\sum_p v_p(r)\log p$ by factorization. This also gives the cancellation for a factorial change of frame. For the unipotent part the determinant is one.
+\end{proof}
+
+\begin{example}[The point $Q=4$]
+For a single squaring from $2$ to $4$ the multiplier is $2/3$. From $4^{1/k}$ to $4$ it is $k(4^{1/k}-1)/3$. The unique limiting map sends $1$ to $\log(4)/3$, so the chart generator has norm $3/\log(4)$. The image of a unit vector has unit norm, even when the two displayed chart generators have different norms.
+\end{example}
+
+\subsection{An actual arithmetic family of normal lines}
+A cyclic letter evaluated directly at $Q>0$ has trace $[p]_Q>0$. It is not an ordinary nilpotent-trace real point. We construct the image of the measured line on a different family of genuine Witt divisors.
+
+\begin{proposition}[Realization by a universal unit]\label{prop:unitfamily}
+Over $\Z[X,X^{-1}]$, with an ordinary formal parameter $T$, put
+\[
+              d_X(T)=(\partial+[T])[X] .
+\]
+Its special fiber has arithmetic normal square $X^2$. On every ordinary truncation the change from $X$ to $Y$ over the two-variable torus is multiplication by $[Y/X]$, of weight $Y/X$. Its rational section is
+\begin{equation}\label{eq:unitfamily}
+          D_X=X F(T),\qquad
+          F(T)=T\prod_{p,\ i\ge1}(1+T^{p^i}/p).
+\end{equation}
+The positive part of this family, restricted along $X=H(Q)$ on real points, realizes \eqref{eq:closedgraph} and \eqref{eq:normallattice} on the normal line. This is the unique positive assignment into this family taking the identity to $X=1$ and realizing the indicated scalar maps in these frames.
+\end{proposition}
+\begin{proof}
+The first coordinate is $TX$ and $b_{p,i}(d_X)=X^{p^i}$ by \eqref{e:2}, so all required coefficients are units. In \eqref{e:4} each positive factor is one for the Teichm\"uller change. The spatial point can be fixed with ratio one and witness zero. The trace formula gives \eqref{eq:unitfamily} coefficient by coefficient. At $T=0$ Theorem~\ref{thm:resnormal} applies as in Example~\ref{ex:missingfamily}. The differential in the $T$ direction sends the integral parameter generator to the normal coordinate $X$.
+
+To realize the comparison from one to $Q$ the ratio $X(Q)/X(1)$ must be $H(Q)$. The resulting assignment realizes every other arrow by taking quotients. Evaluating the torus variables is legitimate on each truncation. The positive normal square becomes $H(Q)^2$, and its metric agrees with \eqref{eq:normallattice}.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,every node/.style={font=\small},x=1cm,y=1cm]
+\node (a) at (-3.35,0) {Integral normal at $\partial$};
+\node (b) at (3.35,0) {Identity lattice $\Z$};
+\node (c) at (-3.35,-2.05) {$N_{d_X(0)},\quad X\Z$};
+\node (d) at (3.35,-2.05) {Based line at $Q$, \ $H(Q)\Z$};
+\draw[->] (a)--node[above] {common closed fibers} (b);
+\draw[->] (a)--node[left] {$[X]$} (c);
+\draw[->] (b)--node[right] {$H(Q)$} (d);
+\draw[->] (c)--node[below] {$X=H(Q)$} (d);
+\end{tikzpicture}
+\end{center}
+The left side is algebraic with the variable $X$. The substitution below is made on real points. In particular this square compares normal lines. It does not identify the entire arithmetic cyclic divisor with a real one. The prescription $X=H(Q)$ is forced for the given realization, without asserting that all presentations arise from it.
+
+\subsection{Which choices affect the conclusion?}
+If only arrows invertible at every prime are retained, Theorem~\ref{thm:primrigid} gives just identity and inversion. Their positive graphs already form a closed union. For example the lattice
+\[
+                   (1+(\log Q)^2)H(Q)\Z
+\]
+agrees at one and respects inversion but disagrees elsewhere. The new comparisons genuinely use arrows good away from finitely many primes. A power divisible by $p$ has not thereby become an isomorphism at $p$. The effective modifications there remain a separate part of the construction.
+
+Likewise, a germ alone does not select its smooth extension. Multiplying a candidate positive function away from one by $1+\exp(-1/(Q-1)^2)$, extended by $1$ at one, leaves all Taylor coefficients unchanged. Our use of algebraic relations followed by ordinary closure specifies the comparison without this ambiguity. A separate geometry must justify the presence of the resulting comparisons, or furnish another argument determining the same maps. Theorem~\ref{thm:threescales} prevents simply taking all real isomorphisms instead.

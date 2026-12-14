@@ -1,0 +1,30 @@
+[
+  {
+    "archive": "Toward_an_Absolute_Shtuka_v0.8.zip",
+    "sha256": "7a31d4dbd86fd185c9f67440c1eb35610df8ffd64c49f664975b199805ae66e6",
+    "files": 349,
+    "tex": "Witt_Divisors_and_Integral_Descent.tex",
+    "edition": "ShtukaMonograph08"
+  },
+  {
+    "archive": "Komorebi_Gaussian_Binomial_Returns_153.zip",
+    "sha256": "900363f9121357197ec967e51194deee90d276bc76ad4162a13ef8fe88e9fdb3",
+    "files": 20,
+    "tex": "Gaussian_Binomial_Returns.tex",
+    "edition": "Shtuka153"
+  },
+  {
+    "archive": "Komorebi_Mixed_Transport_154.zip",
+    "sha256": "d8a86e0f6173efe0e19b94831e116b11767cd81ca6629c925ba5248c39b2aca9",
+    "files": 27,
+    "tex": "Mixed_Transport.tex",
+    "edition": "Shtuka154"
+  },
+  {
+    "archive": "Komorebi_Ordered_Paths_155.zip",
+    "sha256": "1cc3331ea4eb586f9e87303a39c5c6a20e421747b2263165a7bfea1899afa8ab",
+    "files": 32,
+    "tex": "Ordered_Paths.tex",
+    "edition": "Shtuka155"
+  }
+]

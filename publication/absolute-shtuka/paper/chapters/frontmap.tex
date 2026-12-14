@@ -1,0 +1,32 @@
+\subsection*{Two comparisons and their limits}
+The matrices $N,M$ enter twice. At each prime we start with an ordered product, where $u=q-1$ and $f(x)=x/(x-1)$. Over the rationals we solve a differential equation. The two constructions meet in the arithmetic square of \sref{16}.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+ every node/.style={font=\small},
+ ob/.style={align=center,inner sep=4pt}]
+\node[ob] (w) at (0,0) {Word on $d+1$ grades\\$N,\ M$};
+\node[ob] (cy) at (-3.6,-1.7) {Cyclic step\\$(I+uN)(I+ufM)$};
+\node[ob] (rat) at (3.6,-1.7) {Logarithmic connection\\$N\,dx/x+M\,dx/(x-1)$};
+\node[ob] (loc) at (-3.6,-3.65) {Regular cyclic system\\$A,\ G,\ W_h$};
+\node[ob] (tay) at (3.6,-3.65) {Taylor transport\\$dT=\Omega T,\quad T(x,x)=I$};
+\node[ob] (gl) at (0,-6.05) {Integral filtered bundle on $\mathcal Y$\\local Frobenius modifications};
+\node[ob] (iso) at (0,-8) {Recognition on $\mathcal Y$\\single words and finite sums};
+\draw[->] (w)--(cy);\draw[->] (w)--(rat);
+\draw[->] (cy)--node[left,font=\footnotesize] {\S\S\ref{ch:puncture}--\ref{ch:localapplication}} (loc);
+\draw[->] (rat)--node[right,font=\footnotesize] {\sref{15}} (tay);
+\draw[->] (loc)--node[above,sloped,font=\footnotesize] {marked charts} (gl);
+\draw[->] (tay)--node[above,sloped,font=\footnotesize] {patching} (gl);
+\draw[->] (gl)--node[right,font=\footnotesize] {\cross{unfiltered}} (iso);
+\end{tikzpicture}
+\end{center}
+In Part~5 we construct the step $A$, the Frobenius matrix $G$ and the winding matrices $W_h$. Theorem~\ref{thm:glue} applies to arbitrary filtered bundles with the stated graded pieces. Its application to the alternating family requires \localhyp. In Corollary~\ref{cor:local} we verify this hypothesis using the earlier comparison between the cyclic chart and the marked charts (Appendix~A).
+
+\subsection*{The absolute comparison}
+To compare the arithmetic and real constructions we first study a single lifted loop. If its positive real character has value $Q$, the boundary of a lifted edge is $Q-1$ times the vertex. The continuous action with time-one value $Q$ has generator $\log Q$. For a family of chain maps from the discrete complex to the infinitesimal one fixing the vertex, the boundary equation and continuity at $1$ force the edge multiplier
+\[
+                      C(Q)=\frac{Q-1}{\log Q}\quad(Q\ne1),\qquad C(1)=1 .
+\]
+Theorem~\ref{thm:loopcomparison} gives the norm in this model. The first denominator of $\log\mathsf S/\log q$ detects $p$-curvature (Theorem~\ref{thm:curvature}). At a primitive $p$th root the winding $p+1$ fixes the root and acts on the step line by $1/(p+1)$, precluding an equivariant trivialization (Proposition~\ref{prop:fixedcharacter}).
+
+Part~6 retains these roots by changing the target line. We determine the integral directions (Theorem~\ref{thm:ideal}) and compare full returns on mixed overlaps (Corollary~\ref{cor:allreturns}). Part~7 recovers the lattice $H(Q)\Z$ from primitive normal maps by closing the positive comparison graphs (Theorem~\ref{thm:closedgraph}). Part~8 constructs the real filtered comparison (Theorem~\ref{thm:realglue}). Part~9 computes the prime classes at infinity (Theorem~\ref{thm:primeclasses}) and recovers the real splitting from the same rational products. The full unbased groupoid still has the forbidden doubling symmetry. Independent absolute recognition remains open.

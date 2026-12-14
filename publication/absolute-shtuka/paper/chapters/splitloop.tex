@@ -1,0 +1,70 @@
+\chap{Two comparisons with the same target}{splitloop}
+The prime return of index $p$ and the unit winding of index $p$ come from different finite places. At the real place they have the same target parameter. We use their ratio to recover the filtered splitting and to remove the dependence on the chosen cyclic row up to a unique isomorphism.
+
+\subsection{An endomorphism at the fixed endpoint}
+Work at either zero or infinity in the spatial variable. Fix an odd prime $p$. Use the prime operation at $p$ and the unit winding of index $p$ at a second prime. The real winding formula of Theorem~\ref{thm:jointorbit} is independent of the second prime. Write $C_Q,W_Q$ for the two real comparisons at the fixed endpoint, both from $Q^p$ to $Q$. We continue to write $C(Q)$ for the length function. The two diagonals are $D([p]_Q)$ and $D([p]_Q/p)$. Thus
+\[
+                       E_Q=C_Q W_Q^{-1}
+\]
+has diagonal $1,p,\ldots,p^d$. Inverting the real winding here requires no inverse to an integral modification at a bad prime.
+
+Consider a system of filtered comparisons indexed by $(l,m)$, with $k=lm$ and graded coefficients $([k]_Q/m)^i$ from $Q^k$ to $Q$. For every such matrix $B_Q$ require the two interchange identities
+\begin{equation}\label{eq:interchanges}
+      C_Q B_{Q^p}=B_Q C_{Q^k},\qquad
+      W_Q B_{Q^p}=B_Q W_{Q^k}.
+\end{equation}
+In particular this includes the interchange of the prime and winding operations with one another. The two equations concern real fibers throughout.
+
+\begin{theorem}[Spectral reconstruction]\label{thm:spectral}
+For one-dimensional identified graded lines, \eqref{eq:interchanges} forces a unique simultaneous splitting. Write $P(Q)$ for the frame of that splitting whose column of weight $i$ has graded coordinate $C(Q)^{-i}$. Then
+\begin{equation}\label{eq:spectralnormal}
+                     B_Q=P(Q)D(l)P(Q^k)^{-1}.
+\end{equation}
+Any two such systems with the same graded coordinates have a unique filtered isomorphism inducing the identity on the gradeds and respecting all the comparisons. The splitting varies continuously for continuous data.
+\end{theorem}
+\begin{proof}
+Eliminating $B_{Q^p}$ gives $E_Q B_Q=B_Q E_{Q^k}$. The eigenprojectors of $E_Q$ are
+\[
+                  \Pi_i(Q)=\prod_{j\ne i}
+                       \frac{E_Q-p^j I}{p^i-p^j}.
+\]
+Indeed a triangular matrix with distinct diagonal entries has one eigenvector with any prescribed nonzero leading coordinate in the corresponding grade, by solving backwards in the earlier rows. These vectors give a triangular basis on which the indicated polynomials act as coordinate projections. The projectors are continuous and their lines are carried to one another. Any splitting respected by both operations is respected by their ratio, so must give these lines.
+
+By $C(Q^k)/C(Q)=[k]_Q/k$, the scalar in the normalized columns of grade $i$ is
+\[
+              \left(\frac{[k]_Q}{m}
+                         \frac{C(Q)}{C(Q^k)}\right)^i=l^i .
+\]
+This proves \eqref{eq:spectralnormal}. An isomorphism must carry the normalized columns to one another, which determines it and proves existence by the same formula.
+\end{proof}
+
+\subsection{Verification of the interchange}
+In the model of \cross{twosectors} the endpoint frames are $P_0(Q)=L_QP_Q$ at zero and $P_\infty(Q)=H_\infty(Q)^{-1}$ at infinity. In \eqref{eq:generalreal} on a common chart the two logarithmic exponentials cancel. Taking the endpoint value gives \eqref{eq:spectralnormal} with these respective frames. Thus \eqref{eq:interchanges} follows by matrix multiplication for the constructed real comparisons. In fact the real operations extend to all positive pairs with product $(l,m)(l',m')=(ll',mm')$. We have verified the interchange for the real limits without identifying any two different finite fields.
+
+\begin{example}[Reading the shear from a loop]
+For $XYX$ we have $P_0(1)=I-2\zeta(3)e_{03}$. Hence
+\[
+           (E_1)_{03}=-2(p^3-1)\zeta(3),\qquad
+           (\Pi_3(1))_{03}=\frac{(E_1)_{03}}{p^3-1}.
+\]
+Every odd prime recovers the same coordinate. It is the normalized eigenvector that is intrinsic under change of basis. Its numerical upper entry refers to the cyclic frame.
+\end{example}
+
+\begin{corollary}[Uniqueness of the local real comparisons]\label{cor:realunique}
+Keep the step equations of \cross{twosectors}. At each endpoint allow any analytic spatial comparison germs satisfying the step squares with the indicated graded maps and satisfying \eqref{eq:interchanges} at the endpoint. Assume continuous dependence through $Q=1$. For the logarithmic interpolation of the constant steps, the resulting systems are uniquely isomorphic through a graded-identity isomorphism respecting the endpoints, the steps and the comparisons. This isomorphism extends over the real intervals with the gluing of Theorem~\ref{thm:realglue}.
+\end{corollary}
+\begin{proof}
+For either endpoint write $A_*$ for the constant step and $K_*=\log(A_*)/\log Q$, extended by continuity. The step square gives $A_*^m B_Q=B_Q A_*(Q^k)$. Taking the finite unipotent logarithm gives
+\[
+         K_*(Q) B_Q=l B_Q K_*(Q^k),\qquad
+         K_*(Q) E_Q=p E_Q K_*(Q).
+\]
+The second equation uses the first with $C$ and $W$. Hence $K_*$ takes the eigenspace of weight $i$ into that of weight $i-1$, killing the bottom. In the original coordinates its first band is $C(Q)N$ at zero and $C(Q)J$ at infinity. In the normalized columns this becomes $N$ or $J$, respectively, with no higher entries possible. Thus the isomorphism of Theorem~\ref{thm:spectral} intertwines the two constant steps and their logarithmic interpolations.
+
+Remove the normalized spatial matrices $S_Q$ or $S^\infty_Q$ at both ends of a comparison. The step becomes constant. On a spatial mode of degree $j>0$ the new coefficient would have to be an eigenvector of left and right multiplication by unipotent matrices, one inverted, with eigenvalue $Q^{mj}$ or $Q^{-mj}$. The two multiplications commute and their product is unipotent by the binomial theorem. For $Q\ne1$ the coefficient must vanish. This argument also applies to a change of frame using $m=1$. Therefore the endpoint matrices determine the germs completely. Restore the spatial solutions, continue by the step equation, and use continuity at one. On the overlap the isomorphisms respect the transitions by cancellation in the normalized frames.
+\end{proof}
+
+\subsection{Extent of recognition}
+The two universal problems of \cross{freecomparison} give an arithmetic source. With the marked extension input of Corollary~\ref{cor:local} we have the filtered bundle with effective modifications there. The common rational products give the arithmetic comparisons and a real solution regular at the attracting endpoint. The spectral calculation removes the freedom of the first cyclic row up to the stated isomorphism of compatible real systems.
+
+These results are a characterization under explicit hypotheses. They do not establish that an arbitrary independent absolute geometry has these properties. In particular one must justify its residue and nullhomotopy laws and its real comparison of the different prime operations. The next section compares the arithmetic germs at the second spatial endpoint with the normalized real model. Matching the integral changes of marked chart remains a separate problem. A change defined only in a $p$-adic completion has no automatic evaluation on a real interval. The obstructions of Theorem~\ref{thm:threescales} and Proposition~\ref{prop:monodromyob} prohibit two stronger formulations of the comparison problem.

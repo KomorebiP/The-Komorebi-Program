@@ -1,0 +1,91 @@
+\section{Pairing the cyclic products}\label{s155:sec:pair}
+We now forget the path and work solely from the cyclic formulas. In this section $q=1+u$, $K(V)=V/(V-1)^2$. For a positive odd $h$ put
+\[
+ L_h(V,z)=\frac{1-zK(V)}{1-\Psi_h(z)K(V^h)}
+   =\frac{\Psi_h(t)/t}{(\Psi_h(t)-\Psi_h(z))/(t-z)},\qquad t=\Delta(V).
+\]
+The second quotient is regular at $t=z=0$ since the denominator has constant term $h^2$. It satisfies $L_h(V,0)=1$ and is invariant under inversion of $V$.
+
+We use the following two endpoint formulas of \cite[\S\S\involume{ch:unitpowers}{14}--\involume{ch:compatibility}{16}]{s155:K} for $N=2^k$:
+\begin{align}
+ d_h(q,z)&=\lim_{N\to\infty}
+      \frac{\prod_{j=0}^{N-1}L_h(q^j,z)-1}{q^N-1},\label{s155:eq:dh}\\
+ d_F(q,z)&=\lim_{N\to\infty}
+      \frac{\prod_{j=0}^{N-1}(1-zK(q^{2j+1}))-1}{q^{2N}-1}.
+                                                          \label{s155:eq:df}
+\end{align}
+These are on the completed puncture. Reduction of each displayed finite quotient is taken in the Laurent coefficient ring before the limit. We prove convergence and an error bound for these reduced quotients directly. The identification with the reduction of the existing comparison uses its coefficientwise convergence at each finite precision. No division by $q^N-1$ on a nilpotent test is involved.
+
+\begin{theorem}[Finite precision in characteristic two]\label{s155:th:pair}
+Denote the reduced finite quotients in \eqref{s155:eq:dh}, \eqref{s155:eq:df} by $D_N(z),E_N(z)$ respectively. Let $d(z)\in z\F_2[[z]]$ be the unique solution of
+\begin{equation}\label{s155:eq:AS}
+                    d^2+d=\frac1z+\frac1{\bar\Psi_h(z)} .
+\end{equation}
+For every $N=2^k\ge4$ and $0\le j<N/2$ we have
+\begin{align}
+     \ord_u [z^j](D_N-d)&\ge N/4,\label{s155:eq:boundw}\\
+     \ord_u [z^j]E_N&\ge N/2-2j.\label{s155:eq:boundp}
+\end{align}
+Consequently $\bar d_h(q,z)=d(z)$ is independent of $q$ and $\bar d_F(q,z)=0$.
+\end{theorem}
+
+\subsection{The winding product}
+Work over $\F_2$ and omit bars inside the proof. Set $L(V)=L_h(V,z)$ and $M_N=\prod_{j<N} L(q^j)$, starting at $j=0$. Put $v=u^N$, so $q^N=1+v$. For $1\le j<N/2$ the index $N-j$ has factor
+\[
+       L(q^{N-j})=L(q^j/(1+v))
+               =L(q^j)\big(1+v\,H(q^j)+O(v^2)\big),
+       \qquad H(V)=V\,\frac{\partial_V L(V)}{L(V)}.
+\]
+All errors here are in $\F_2[[u,z]]$. The expansion is integral by binomial substitution in $V-1$. Since $L$ is a function of $\Delta(V)$, $H(1)=0$. For the two unpaired indices $0,N/2$ the extra ratio relative to $M_{N/2}^2$ is
+\[
+        \frac{L(1+u^{N/2})}{L(1)}
+             =1+u^N C(z)+O(u^{N+N/2}),\qquad
+        C(z)=\left.\frac{\partial_t L}{L}\right|_{t=0}.
+\]
+In the definition of $C$, $L$ is written in its $t$ variable. The error follows from $\Delta(1+u^{N/2})=u^N/(1+u^{N/2})$. The logarithmic derivative of the regular quotient gives
+\[
+             C(z)=\frac{[t^2]\Psi_h(t)}{h^2}
+                             +\frac1z-\frac{h^2}{\Psi_h(z)}
+                     \quad\text{before reduction}.
+\]
+The first term is $(h^2-1)/12$ by expansion at $T=1$. This is even at two for odd $h$. After reduction we obtain the right side of \eqref{s155:eq:AS}. It is regular with zero constant term because $L(V,0)=1$. The solution with zero constant term is $\sum_{i\ge0} C(z)^{2^i}$, and uniqueness follows from the lowest nonzero degree.
+
+Since $H(1)=0$ we may adjoin $j=0$ to the sum of derivatives. The terms at $j$ and $j+N/4$ agree modulo $u^{N/4}$, as $q^{N/4}=1+u^{N/4}$. Hence their sum vanishes to this order. We conclude that
+\begin{equation}\label{s155:eq:recwind}
+       M_N=M_{N/2}^2\big(1+u^N C(z)+O(u^{N+N/4})\big).
+\end{equation}
+The weaker congruence $M_N\equiv M_{N/2}^2\bmod u^N$ also holds at $N=2$ by the unpaired ratio alone. Induction gives $M_N\equiv M_1^N\bmod u^N$, so $M_N\equiv1\bmod (u^N,z^N)$.
+
+Subtract one and divide by $u^N$ in \eqref{s155:eq:recwind}. Using the last congruence for $M_{N/2}^2$ gives
+\[
+           D_N=D_{N/2}^2+C(z)
+                     \pmod{(u^{N/4},z^N)}
+\]
+where the congruence means that each coefficient below degree $N$ of the difference has order at least $N/4$. This is a coefficientwise estimate even when the two individual series have Laurent coefficients. Subtraction of \eqref{s155:eq:AS} and induction prove \eqref{s155:eq:boundw}. Only even indices $j$ require the previous bound, at index $j/2$, and squaring doubles the order. For $N=4$ the only even index in the stated range is zero, where all errors vanish identically.
+
+\subsection{The prime product}
+For the proof of \eqref{s155:eq:boundp} first rescale the series variable by $z=u^2 w$. For positive odd $m$ put
+\[
+    A_m=u^2 K(q^m)\in\F_2[[u]],\qquad
+    B_N=\prod_{\substack{1\le m<2N\\m\ {\rm odd}}}(1+w A_m).
+\]
+The valuation of $q^m-1$ is one, so $A_m$ is a unit. This time $v=u^{2N}$, and all indices are paired by $m\leftrightarrow 2N-m$. The exact identity
+\[
+ \frac{K(V/(1+v))}{K(V)}
+            =\frac{1+v}{1+v^2/(V-1)^2}
+\]
+holds in characteristic two. Substituting $V=q^m$ shows that $A_{2N-m}=A_m(1+v+O(u^{4N-2}))$. Therefore
+\[
+ B_N=B_{N/2}^2\left(1+u^{2N}
+    \sum_{\substack{1\le m<N\\m\ {\rm odd}}}\frac{w A_m}{1+w A_m}
+                         +O(u^{4N-2})\right).
+\]
+For $N\ge4$ the terms in the sum pair under $m\mapsto m+N/2$ starting in the first half. Indeed $A_{m+N/2}\equiv A_m\bmod u^{N/2}$. This follows from the same rational identity with the multiplier $1+u^{N/2}$ or its inverse, using $N-2\ge N/2$. Thus for $\widetilde E_N(w)=(B_N-1)/u^{2N}$ we have
+\[
+               \widetilde E_N=\widetilde E_{N/2}^2+O(u^{N/2}).
+\]
+Again the constant term is zero, so induction gives the required bound $N/2$ on each rescaled coefficient of degree less than $N/2$. Undoing the rescaling costs $2j$ orders. This proves \eqref{s155:eq:boundp} and completes the proof of Theorem~\ref{s155:th:pair}.\hfill$\square$
+
+\begin{remark}
+The two products behave differently because the even index set of the winding product has two fixed indices under reflection. The extra term in \eqref{s155:eq:AS} comes entirely from their ratio. The odd index set of the prime product has no such fixed index. The rescaling in the latter proof controls the loss from each Laurent pole before passing to the limit.
+\end{remark}

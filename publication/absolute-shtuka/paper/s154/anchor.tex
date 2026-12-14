@@ -1,0 +1,107 @@
+\section{The first mixed value}\label{s154:sec:input}
+Fix a prime $p$ and put $B=\Z_p[[u]]$, $\m=(p,u)$, $q=1+u$, $P=[p]_q$. Completions and restricted series below are for $\m$. We write $\W$ for the $p$-typical Witt functor, $[a]$ for a Teichm\"uller vector and $d=P([q])$ for $\sum_{i=0}^{p-1}[q]^i$. In particular the first coordinate of $d$ is $P$. The two rooted labels use $x$ and $y$. Their physical first coordinates on the divisor are $x^p$ and $1-y^p$. Ordinary equality of $x$ and $1-y$ is never required.
+
+\subsection{Inputs on the first chart}
+We specify the use of the earlier results to avoid importing the desired mixed comparison. A step sends columns forward. A linearized Frobenius or a winding matrix sends a pulled-back column to the original fiber. We use the following inputs.
+\begin{enumerate}
+\item We have a finite free flag on the $x$ chart, including the reciprocal chart, with ordered integral weights $w_1<\cdots<w_b$, $w_1\ge0$. Its same-label arrows with recorded ratios and witnesses act by matrices $J$ satisfying the identity, composition, Frobenius and winding squares. For fixed divisor frame the maps are upper block unipotent. The step $A_x$, Frobenius $G_x$ and winding $W_{x,m}$ for $m=1+p$ have diagonals $1,P^{w_i},R^{w_i}$, respectively, where $R=[m]_q/m$.
+\item For the alternating words the restored step before regularization on the puncture is
+\[
+             A_x=(1+uN)(1+uf(x)M),\qquad f(x)=x/(x-1).
+\]
+Here $N,M$ have the first upper diagonal entries of the two letters. The indices have consecutive weights. Regularization preserves the adjacent entries, the only entries of this formula needed for the extension proof. Higher entries may change. This formula follows from the ordered rows of the two-state step of \cite[\S4]{s154:G} with the restoration of weights in \cite[\involume{ch:compatibility}{\S16}]{s154:M}. We use the existence and regularity of the same-chart prime and winding matrices in \cite[\S\S\involume{ch:unitpowers}{14}--\involume{ch:lattice}{17},\involume{ch:spectralreal}{46}]{s154:M} and the passage to same-label point ratios in \cite[\S\S147.4--5]{s154:P}. The latter applies before any change of mark.
+\item We work in the marked groupoid of \cite[\involume{ch:witt}{\S4}]{s154:M} using its rooted local presentation. The coefficient atlas and detection of independent winding maps are those of \cite[\S\S139.8--16]{s154:A} and \cite[\S147.5]{s154:P}. We indicate below exactly where the latter detection enters. We use ordinary faithfully flat descent of finite projectives and their maps.
+\end{enumerate}
+These are inputs about the given source. No change from label $0$ to label $1$ is an input.
+
+\subsection{The integral ring of choices}
+Put
+\[
+ R^+=B[y,(1-y)^{-1}]^\wedge,\quad
+ R^\circ=B[y,y^{-1},(1-y)^{-1}]^\wedge .
+\]
+Over $R^\circ$ adjoin $x$ and all ordinary Witt coordinates of $z$ with
+\begin{equation}\label{s154:eq:anchor}
+                    [x]^p+[y]^p-1=d z.
+\end{equation}
+Here $z$ denotes a witness, unrelated to the scalar coordinate of \S\ref{s154:sec:metric}. Let $S$ be the completed algebra. A choice $s=(x,z)$ represents an arrow from $y$ to $x$ with unchanged divisor frame. With the matrix convention of \cite[\involume{e:3}{(4.3)}]{s154:M} its lower left entry is $1-[y]^p-[x]^p$, so the homogeneous witness is $-z$.
+
+\begin{lemma}\label{s154:lem:free}
+At every precision $\m^a$, $S$ is free over $R^\circ$ reduced to the same precision, on the finite-support monomials
+\[
+                   x^e\prod_{i\ge0} z_i^{e_i},\qquad
+                    0\le e,e_i<p.
+\]
+Consequently projection $\pi:S\to R^\circ$ to the coefficient of $1$ is a continuous linear retraction, compatible with reduction. It need not be multiplicative.
+\end{lemma}
+\begin{proof}
+The zeroth equation is $x^p=1-y^p+Pz_0$. The other equations say that every higher Witt coordinate of $1-[y]^p+dz$ vanishes, since $[x]^p=[x^p]$. Modulo $\m$ the divisor is $p=V(1)$ in characteristic $p$, so $dz=V(Fz)$. The equation in slot $i+1$ is monic in $z_i$ of degree $p$ with lower variables only, by triangular addition and $Fz=(z_i^p)_i$. The first equation is monic in $x$. Also $x$ and $1-x$ are units modulo $\m$, hence on the completion.
+
+For a finite prefix filter the polynomial Koszul complex of the equations by powers of $\m$. On each graded layer the equations act by the reduced polynomials. The successive monic divisions are exact over arbitrary coefficient modules, so the complex has no positive homology on the layer and its cokernel has the indicated basis, with later variables unrestricted. Induction on the layers by the homology exact sequence gives the same basis modulo $\m^a$ by lifting and testing linear relations one layer at a time. A finite relation uses only a finite prefix. For spanning, reduce the finite expression modulo $\m$ and repeat on the error at each of the finitely many layers. Passage to the limit gives restricted coefficient families and the retraction. The proof works on iterated tensor products. In particular the two projections give effective descent at each finite precision.
+\end{proof}
+
+\subsection{A single projection}
+Over $S\pp_{R^\circ} S$ let $s_i:y\to x_i$ be the two universal choices. The composite $s_1s_2^{-1}$ has ratio $x_1/x_2$ and divided witness $(z_1-z_2)/[x_2]^p$. These formulas follow by composition of the recorded differences, including on rings where $d$ is a zero divisor. Let $J_{12}$ be its given first-chart matrix.
+\begin{theorem}[First value and triples]\label{s154:th:anchor}
+In the adapted bases set
+\begin{equation}\label{s154:eq:proj}
+       C_*=(1\otimes\pi)J_{12},\qquad
+       C=C_*\,(\pi C_*)^{-1}.
+\end{equation}
+This is the unique upper block unipotent matrix satisfying
+\[
+                      C_1=J_{12}C_2,\qquad \pi C=I .
+\]
+It supplies an actual first mixed value on the punctured chart. All strings of mixed arrows compose. The normalization here applies before regularizing the $y$ frame.
+\end{theorem}
+\begin{proof}
+On the triple ring $J_{12}J_{23}=J_{13}$. Apply the retraction in the third variable. The factor $J_{12}$ is independent of it, giving $J_{12}C_{*,2}=C_{*,1}$. The diagonal is the identity, so both inverses in the construction exist by a finite nilpotent sum. Right normalization preserves this identity and gives $\pi C=I$. For two solutions $C,C'$ the quotient $C^{-1}C'$ has equal pullbacks, hence comes from the base by applying the retraction to one variable. Projection fixes this quotient to the identity for normalized solutions.
+
+For each punctured object $a$ choose such a reference arrow $s_a:a\to x_a$ locally, using the identity on the first chart. Write $C_a$ for its assigned matrix. For a general arrow $f:a\to b$ define
+\begin{equation}\label{s154:eq:all}
+             T(f)=C_b^{-1}J(s_b f s_a^{-1})C_a .
+\end{equation}
+The middle arrow belongs to the first chart, retaining any divisor change. If we change either choice, the additional same-chart factors cancel by the preceding equation. This proves descent. For a second arrow $g:b\to c$, the factors $C_b C_b^{-1}$ and $s_b^{-1}s_b$ cancel, giving $T(g)T(f)=T(gf)$. Identity and inverse follow in the same way. This proof uses the witness law on strings and therefore covers coincident ordinary endpoints. On the inverse chart at infinity one uses the first-chart identification with reciprocal ratio, as in \cite[\S147.5]{s154:P}. Any string changing labels lies on the unit opens of its local equations.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,baseline=(current bounding box.center)]
+\node (a) at (0,0) {$a$}; \node (b) at (3.5,0) {$b$}; \node (c) at (7,0) {$c$};
+\node (x) at (0,-1.55) {$x_a$}; \node (y) at (3.5,-1.55) {$x_b$}; \node (z) at (7,-1.55) {$x_c$};
+\draw[->] (a)--node[above]{$f$}(b);
+\draw[->] (b)--node[above]{$g$}(c);
+\draw[->] (a)--node[left]{$s_a$}(x);
+\draw[->] (b)--node[left]{$s_b$}(y);
+\draw[->] (c)--node[right]{$s_c$}(z);
+\draw[->] (x)--node[below]{$s_b f s_a^{-1}$}(y);
+\draw[->] (y)--node[below]{$s_c g s_b^{-1}$}(z);
+\end{tikzpicture}
+\end{center}
+
+\begin{example}[Three grades]
+If $C_*$ has upper entries $a,b,c$ in positions $12,23,13$, put $\bar a=\pi a$ and similarly for the others. The normalized last entry is $c-\bar c-(a-\bar a)\bar b$. Thus projecting a logarithm and exponentiating would require a separate argument. For the strictly upper matrix units $E_{ij}$, the two factors $I+aE_{12}$ and $I+bE_{23}$ already contribute $abE_{13}$ to an ordered product.
+\end{example}
+
+\subsection{Operations on the puncture}
+Use the following substitutions on \eqref{s154:eq:anchor}, where the entries in each row are the new $q,x,y,z$.
+\[
+\begin{array}{c|cccc}
+ &q&x&y&z\\ \hline
+ \sigma_y&q&x&qy&z+([q]-1)[y]^p\\
+ \sigma_x&q&qx&y&z+([q]-1)[x]^p\\
+ \varphi&q^p&x^p&y^p&Fz\\
+ \gamma&q^m&x&y&v^{-1}z
+\end{array}
+\]
+Here $v=[m]_{[q]^p}/[m]_{[q]}$ is a Witt unit and $P([q]^m)=vP([q])$. Each formula is integral by the geometric sum identity or Witt Frobenius. The descended operations are
+\begin{equation}\label{s154:eq:operations}
+        A_y=(\sigma_y C)^{-1}C,\quad
+        G_y=C^{-1}G_x\varphi C,\quad
+        W_y=C^{-1}W_{x,m}\gamma C.
+\end{equation}
+For instance $\sigma_y$ adds the same displacement to both reference witnesses and fixes $J_{12}$. For $\varphi$ the first-chart square reads $G_{x_1}\varphi J_{12}=J_{12}G_{x_2}$, and similarly for $\gamma$. Substitution of $C_1=J_{12}C_2$ proves descent of all three entries. Conjugating the naturality squares, or applying \eqref{s154:eq:all}, gives
+\begin{equation}\label{s154:eq:squares}
+ (\sigma_y G_y)\varphi A_y=A_y G_y,\qquad
+ (\sigma_y^m W_y)\gamma A_y=A_y^{(m)} W_y ,
+\end{equation}
+where $A^{(m)}=(\sigma_y^{m-1} A)\cdots A$. The step reduces to identity at $q=1$ since the indicated displacement then vanishes. All formulas precede passage to a torsion test.

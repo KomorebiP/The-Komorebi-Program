@@ -1,0 +1,135 @@
+\section{The quadratic period and a fourth root}\label{s155:sec:period}
+Take an algebraic closure of $\Q_2$ and the compatible system $\zeta_{2^n}$ corresponding to the chosen orientation. We now compute the degree-three Frobenius-fixed comparison directly. We only need the additive extension at precision four. We use no equivalence between a category of periods and a category of arithmetic objects.
+
+\subsection{The ring used for the calculation}
+Write $\mathcal O$ for the integral elements of the algebraic closure, $v_2(2)=1$, and put
+\[
+    \mathcal R=\varprojlim_{x\mapsto x^2}\mathcal O/2,\qquad
+    u=(\zeta_{2^n}-1)_{n\ge0}\bmod2,\qquad
+    \mathcal F=\operatorname{Frac}(\mathcal R).
+\]
+To verify the features used here, give a residue modulo two the truncated valuation $\min(v_2,1)$. For a nonzero sequence the valuations from its first nonzero component onwards halve at each following step. Thus $2^n$ times the valuation is eventually constant. This defines a valuation on nonzero sequences by looking sufficiently far along the sequence for products and sums. In particular $\mathcal R$ is a domain. The valuation of $u$ is two, by the Eisenstein polynomial of $\zeta_{2^n}-1$ for $n\ge1$. The ring contains $\F_2[[u]]$ by componentwise series substitution since each component is nilpotent, with injectivity by the valuation. Galois acts componentwise and $g(u)=(1+u)^{\chi(g)}-1$.
+
+The characteristic-two period needed below solves
+\begin{equation}\label{s155:eq:period}
+                 \alpha^2+\alpha=u^{-5}+u^{-1}.
+\end{equation}
+The following finite-level description also proves existence in $\mathcal F$.
+
+\begin{lemma}\label{s155:lem:lift}
+There is a solution of \eqref{s155:eq:period} with $U=u^3\alpha\in\mathcal R$. Put $\pi=\zeta_{16}-1$ and normalize $v(\pi)=1$, hence $v(2)=8$. If $y$ has $v(y)\ge-3$ and
+\[
+            v\big(y^2+y-\pi^{-5}-\pi^{-1}\big)\ge2 ,
+\]
+one of the two solutions may be taken with
+\begin{equation}\label{s155:eq:approx}
+                U_4=\pi^3 y+\text{an error of valuation at least }5
+                       \quad\bmod2 .
+\end{equation}
+The other solution adds one to $\alpha$.
+\end{lemma}
+\begin{proof}
+The integral equation for $U$ is $U^2+u^3 U=u+u^5$. At level $n\ge4$ put $\pi_n=\zeta_{2^n}-1$ and $e=2^{n-1}$. The monic polynomial
+$Y^2+\pi_n^3Y-\pi_n-\pi_n^5$ has two integral roots in the algebraic closure, with difference of $v_2$-valuation $3/e$. This follows from the discriminant $\pi_n^6+4(\pi_n+\pi_n^5)$ since $6/e<2+1/e$. An approximate root modulo two must be within valuation at least $1-3/e$ of one root, by factoring the polynomial. The two classes for this precision are disjoint since $e>6$.
+
+Squaring sends a class at level $n+1$ to a well-defined residue modulo two at level $n$, since $2(1-3/(2e))>1$. The two residues differ by $\pi_n^3$ modulo two. Thus squaring induces a bijection of the two classes at successive levels. Choose compatible classes starting at level four and take the exact residues given by squaring the next class. They are compatible, solve the equation, and lower indices are supplied by squaring. At level four the assumed error on $y$ gives valuation at least eight after multiplication by $\pi^6$. This selects the desired class and gives \eqref{s155:eq:approx}. In the fraction field the two roots differ by one after dividing by $u^3$.
+\end{proof}
+
+\subsection{A finite certificate at level sixteen}
+Take $\theta^4=2$ with the orientations chosen in \S\ref{s155:sec:lift}, so that $\theta^2=\zeta_{16}^2+\zeta_{16}^{-2}$, $i=\zeta_{16}^4$. Set
+\[
+       G(V)=V^2+V^3+V^5+V^8,\qquad
+       y=\frac{\theta/G(\pi)-1}{2} .
+\]
+Here $v(G(\pi))=2$. In the ring $\Z_2[\pi]$ the identity needed for this choice is
+\begin{equation}\label{s155:eq:certificate}
+ v\big(\pi^5\theta^2-(4+4\pi^4+\pi^5)G(\pi)^2\big)=26 .
+\end{equation}
+For explicit verification, reduce the expression inside the valuation modulo $(1+\pi)^8+1$. The coefficients in increasing degree are
+\[
+\begin{split}
+ (&173264,\ 577984,\ 2037880,\ 3486704,\\
+  &3707416,\ 2329272,\ 821688,\ 119592).
+\end{split}
+\]
+For a remainder $\sum_{j=0}^7 a_j\pi^j$ the valuation is $\min_j(8v_2(a_j)+j)$ since the finite values are distinct modulo eight. The minimum here is $26$. Dividing by $4\pi^5 G(\pi)^2$ shows $v(y^2+y-\pi^{-5}-\pi^{-1})=9$. It follows that $v(y)=-5/2$. Lemma~\ref{s155:lem:lift} applies.
+
+\begin{corollary}\label{s155:cor:kernel}
+On the subgroup fixing all $2$-power roots of unity,
+\[
+                         g\alpha-\alpha=\kappa(g)/2 \pmod 2 ,
+\]
+where $\kappa(g)$ is even and the right side lies in $\F_2$.
+\end{corollary}
+\begin{proof}
+The left side is a root of $x^2+x=0$. The element $\theta^2$ is fixed, so $g\theta=\pm\theta$. With the plus sign $gy-y=0$ and with the minus sign $gy-y=-\theta/G(\pi)$, a unit congruent to one modulo the maximal ideal because $\theta/G(\pi)=1+2y$. Using \eqref{s155:eq:approx} and dividing the difference at level four by $\pi^3$ identifies the constant in $\F_2$.
+\end{proof}
+
+\section{The first odd entry modulo four}\label{s155:sec:match}
+We give the full computation, including the action of the units. Only a square-zero block is required. In the length-three prefix representation the shear is in position $(0,3)$ with the initial position numbered zero. The corresponding matrix unit squares to zero. At precision four its even multiples may be read over the characteristic-two period field. More explicitly, for a subfield $L_2\subset\mathcal F$ as above we write
+$a+2w$ with $a\in L_4$ and $w\in\mathcal F$, identifying $(a+2b,w)$ with $(a,w+\bar b)$ for $b\in L_4$. This is the quotient of the additive direct sum by those relations. Multiplication uses $2w\cdot 2w'=0$ and $a(2w)=2\bar a w$. The relations are preserved since the annihilator of two in $L_4$ is $2L_4$. This defines a ring containing $L_4$ with $w\mapsto 2w$ additive and injective. It suffices for all operations below. Frobenius acts by $q\mapsto q^2$ and $w\mapsto w^2$, and $g$ acts by $q\mapsto q^{\chi(g)}$ and the componentwise action on $w$.
+
+\begin{theorem}[Kummer comparison in weight three]\label{s155:th:kummer}
+Choose $A$ in $\mathcal F$ with $A^2+A=\beta$ and put $h=\chi(g)$. With $D_h$ as in \eqref{s155:eq:dpart}, the Frobenius-fixed shear satisfies
+\begin{equation}\label{s155:eq:delta}
+                \delta(g)=D_h+2(gA-A)=-\kappa(g)\qquad\bmod4.
+\end{equation}
+In particular, the shear of the inverse winding after this change is $-h^{-3}\kappa(g)$. Conjugating the geometric generator convention by $\diag(1,-1,1,-1)$ changes it to $R(g^{-1})$. The scalar of \eqref{s155:eq:row} is unchanged. The comparison is at the first tangent through length three.
+\end{theorem}
+\begin{proof}
+By \eqref{s155:eq:beta} we may choose
+\[
+               A=\alpha+t^3+t^2+e,\qquad e\in u\F_2[[u]],
+                      \qquad t=1/u.
+\]
+The remaining positive series is solved by summing successive squares. The other choice of $A$ adds one and gives the same $\delta$.
+
+To see the origin of the equation, compare the shear entries in the prime and winding square of \cite[\involume{ch:compatibility}{\S16}]{s155:K}. The winding has shear $h^{-3}D_h$ and last diagonal $h^{-3}$, while the prime has shear $b$ and last diagonal one. The square gives
+\[
+                 (\varphi-1)D_h=h^3\gamma_h b-b.
+\]
+This holds for odd positive integers and extends at this precision by Remark~\ref{s155:rem:cont}. A change $I+2A E_{0,3}$ on the left and the inverse transformed change on the right kills $b=2\beta$ and gives the shear $h^{-3}\delta(g)$. The signs on terms with factor two agree at precision four. These assertions hold also with the scalar correction retained because its diagonal is one and it commutes with the corner matrix.
+
+Write $\delta(g)=\eta_h+2B$. By \eqref{s155:eq:dpart}, $B$ belongs to $\mathcal F$. The square just proved shows $\varphi\delta=\delta$, hence $B^2=B$, so $B\in\F_2$. It remains to distinguish the two constants. We supply the details of this step since an error by two changes the comparison at $h=5$.
+
+At level four put $k=\kappa(g)$ represented by $0,1,2,3$, $\pi_h=\zeta_{16}^h-1$ and $\rho=i^k G(\pi)/G(\pi_h)-1$. Reduction of $g\theta^2/\theta^2$ gives
+\[
+                 k\equiv (h^2-1)/8\bmod2 .
+\]
+This follows by evaluating $\zeta_{16}^{2h}+\zeta_{16}^{-2h}$ for odd residues modulo eight. The same parity equals that of $\eta_h$. We have
+\begin{equation}\label{s155:eq:rho}
+                   gy-y=\rho y+\rho/2 .
+\end{equation}
+All admissible cases in the table below have $v(\rho)\ge6$. Thus the term $\rho y$ has strictly positive valuation.
+
+To perform the reduction without taking a component of a fraction, multiply $B$ by $u^3\gamma_h(u)^3$ first. At level four divide the lifted equality by $\pi^3\pi_h^3$, of valuation six. The ambiguity modulo two then has valuation at least two. Equation \eqref{s155:eq:approx} leaves error of valuation at least two after division as well. Positive series in $u$ have positive valuation here. Thus the residue of $B$ modulo the maximal ideal is the residue of
+\[
+       \frac{\eta_h}{\pi}+\frac{\rho}{2}
+                  +\frac{1+\pi_h}{\pi_h^3}-\frac{1+\pi}{\pi^3}.
+\]
+Individual summands may have negative valuation. We reduce only the sum. To verify \eqref{s155:eq:delta} it is enough to add $(\eta_h+k)/2$ to this expression and prove strictly positive valuation. Clearing the denominator $2G(\pi_h)\pi^3\pi_h^3$, of valuation sixteen, gives the following polynomial test. Write $N=i^kG(\pi)-G(\pi_h)$ and put
+\begin{align*}
+ E={}&\pi^2\pi_h^3\big(\pi N+
+                ((\eta_h+k)\pi+2\eta_h)G(\pi_h)\big)\\
+    &+2G(\pi_h)\big(\pi^3(1+\pi_h)-\pi_h^3(1+\pi)\big).
+\end{align*}
+Use the least nonnegative representative of $\eta_h\bmod4$ in the polynomial. Changing that representative by four preserves the test $v(E)>16$. The following is the complete finite division, with both possible $k$ in the order indicated.
+\[
+\begin{array}{c|c|c|c|c}
+\toprule
+ h\bmod16 &\eta_h\bmod4& k & v(N)-2 & v(E)\\\midrule
+1&0&0,2&\infty,8&\infty,\infty\\
+3&3&1,3&6,6&19,19\\
+5&1&1,3&7,7&23,25\\
+7&2&0,2&6,6&19,19\\
+9&2&0,2&8,10&18,18\\
+11&3&1,3&6,6&18,18\\
+13&1&1,3&7,7&18,18\\
+15&0&0,2&6,6&18,18\\
+\bottomrule
+\end{array}
+\]
+Each entry follows by replacing $(1+\pi)^8$ by $-1$, equivalently replacing $\pi^8$ by $-2-\sum_{j=1}^7\binom8j\pi^j$ until degree at most seven, then taking the minimum as in \eqref{s155:eq:certificate}. The dependence on $h\bmod16$ suffices since $h^2\bmod32$ is then determined. This proves the required strict inequalities and \eqref{s155:eq:delta}. Changing the coefficient $\eta_h+k$ to $\eta_h-k$ gives valuation exactly sixteen at $h=5,k=1$, a sign check.
+
+Finally simultaneous reversal of the two square-zero letters acts by the alternating diagonal signs, preserving $z$ and negating the odd entry. Theorem~\ref{s155:th:pathfour} now gives the stated agreement. This is the conversion between a horizontal loop and its inverse used in \cite[\S4]{s155:P}. In the raw convention the negative sign in \eqref{s155:eq:delta} remains.
+\end{proof}

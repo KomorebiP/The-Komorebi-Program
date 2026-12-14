@@ -1,0 +1,91 @@
+\chap{Bounded changes of frame at infinity}{endpointclass}
+We first give a test which uses only the first cyclotomic branch and the identity. Its application to the alternating family will require a calculation on the completed puncture. The distinction between bounded and unrestricted coefficients is essential to both arguments.
+
+\subsection{The scalar problem}
+Use $B=\Z_p[[u]]$, $B_{\rm b}=B[1/p]$, $q=1+u$, $\varphi q=q^p$ and $\gamma_h q=q^h$ for every positive integer $h$ prime to $p$. In $B_{\rm b}$ one denominator works for all Taylor coefficients. Put $P=(q^p-1)/u$, $R_h=(q^h-1)/(hu)$. In Proposition~\ref{prop:factorcentral} write
+\[
+ C_i=D(b_i)\exp\left(\sum_{r=1}^d a_{i,r}J_T^r\right),
+ \qquad (b_i,\theta_i)=(P,\varphi)\ \text{or}\ (R_h,\gamma_h).
+\]
+The coefficients in degree $r$ belong to $\frac1{L_r}B$, with $L_r=r!\operatorname{lcm}(1,\ldots,r)$. Indeed read the first row of the finite logarithm and divide by $r!$. Fix $r\ge1$. Write $a=a_{p,r}$, $c_h=a_{h,r}$. In this section allow any coefficients in $B_{\rm b}$ satisfying the composition laws.
+
+By commutativity in the shift, the coefficient of a composite is $(\theta_i b_j)^r a_{i,r}+\theta_i a_{j,r}$. A change of basis by $\exp(f J_T^r)$ subtracts
+\begin{equation}\label{eq:pairchange}
+              P^r f-\varphi f,\qquad R_h^r f-\gamma_h f
+\end{equation}
+from $a,c_h$ respectively. In $L[1/p]$ of \cross{puncture} put
+\[
+       d_p=\frac{a}{(q^p-1)^r},\qquad e_h=\frac{c_h}{(q^h-1)^r},
+                  \qquad F=f/u^r .
+\]
+Thus the mixed and unit laws, and the pair subtracted, are
+\begin{align}
+ (h^{-r}-\gamma_h)d_p&=(1-\varphi)e_h,&
+ e_{hk}&=k^{-r}e_h+\gamma_h e_k, \label{eq:scalarpair}\\
+ &(1-\varphi)F,\qquad (h^{-r}-\gamma_h)F. \nonumber
+\end{align}
+We call a pair satisfying these laws a cocycle. All regular evaluations below use the original coefficients, with the argument denoting $q$.
+
+\begin{theorem}[Two evaluations]\label{thm:tworoot}
+For a primitive $p$th root $\xi$, the number
+\[
+             \mathcal O_r(a)=a(1)+(p^r-1)a(\xi)
+\]
+belongs to $\Q_p$ and is independent of $\xi$. A simultaneous change \eqref{eq:pairchange} killing the cocycle exists over $B_{\rm b}$ if and only if $\mathcal O_r(a)=0$. When it exists it is unique.
+\end{theorem}
+\begin{proof}
+Before division the mixed square says
+\begin{equation}\label{eq:mixreg}
+       (\varphi R_h)^r a-\gamma_h a=(\gamma_h P)^r c_h-\varphi c_h .
+\end{equation}
+At $1$ it gives $(p^r-1)c_h(1)=0$, then at $\xi$ it gives $a(\xi)=a(\xi^h)$. These roots run through the primitive roots. Galois invariance gives the assertion on the field. A change subtracts $(p^r-1)f(1)$ at $1$ and $-f(1)$ at $\xi$.
+
+Suppose the invariant vanishes. Choose a polynomial $f_0$ of degree less than $r$ in $u$ so that after subtraction $a$ vanishes to order $r$ at $1$. The system is triangular with diagonal $p^r-p^j$, $0\le j<r$. The right side of \eqref{eq:mixreg} has the same triangular diagonal on these jets of $c_h$. Consequently each $c_h$ vanishes to order $r$ there. The new $a$ vanishes at $\xi$. For $h=1+p$, the right side at $\xi$ vanishes to order at least $r$. Indeed $\gamma_h P$ vanishes there and $\varphi c_h$ has the required zero. If the order of $a$ were $j$ with $0<j<r$, its leading coefficient on the left would be multiplied by $1-h^j\ne0$, since $\xi^h=\xi$ and $\varphi R_h(\xi)=1$. This proves vanishing to order $r$ at every root of $q^p-1$.
+
+It follows that $d_p,e_h\in B_{\rm b}$. For the first division, clear a scalar denominator and divide by $(q^p-1)^r$, monic in $u$ and congruent to $u^{pr}$ modulo $p$. Successive quotient and remainder division modulo $p$, followed by division of the error by $p$, converges to an integral quotient and a remainder of degree less than $pr$. The zeros with multiplicities force this remainder to be zero. The other divisions use the unit $hR_h$.
+
+Now \eqref{eq:scalarpair} at $1$ gives $d_p(1)=0$ by taking $h>1$. Hence $F_0=\sum_{j\ge0}\varphi^j d_p$ converges in the $(p,u)$ topology after clearing a fixed denominator, since $\varphi^j u\in(p,u)^{j+1}$. Subtraction with $f=u^rF_0$ leaves $d_p=0$. Each remaining $e_h$ is fixed by $\varphi$ and is constant, by the same contraction. Interchanging $h,k$ in the unit law gives $(k^{-r}-1)e_h=(h^{-r}-1)e_k$. A single constant added to $F_0$ therefore kills all these entries.
+
+For uniqueness apply the triangular argument to a change fixing zero. Its first $r$ coefficients vanish. The quotient by $u^r$ is regular, fixed by $\varphi$ and then killed by $h^{-r}-1$ for $h>1$. It is zero.
+\end{proof}
+
+\subsection{The cost of a bounded solution}
+Define
+\[
+ \epsilon_{p,r}=
+ \begin{cases}
+ 0 & p-1\nmid r,\\
+ 1+v_p(r)&p>2,\quad p-1\mid r,\\
+ 1&p=2,\quad r\ \text{odd},\\
+ 2+v_2(r)&p=2,\quad r\ \text{even},
+ \end{cases}
+ \qquad M_r=\prod_p p^{\epsilon_{p,r}} .
+\]
+\begin{proposition}\label{prop:costbounded}
+For integral data with zero invariant the unique solution satisfies $M_r f\in B$. Every nonzero local exponent in this estimate is sharp for scalar cocycles.
+\end{proposition}
+\begin{proof}
+Suppose $g=p^b f$ is integral with $b>0$ minimal. Modulo $p^b$, $g/u^r$ is invariant under $\varphi$ on the puncture. Modulo $p$ the fixed elements of $\mathbb F_p((u))$ under $u\mapsto u^p$ are constants, by comparing exponents. Subtract a constant lift and divide by $p$, then repeat. Thus $g/u^r$ is a constant unit modulo $p^b$. The unit equations give $h^r=1\bmod p^b$ for every positive unit integer $h$.
+
+For odd $p$ cyclicity of $\mathbb F_p^\times$ first forces $p-1\mid r$. Raising $1+pa$ to a $p$th power increases its positive order of difference from one by one, by the binomial expansion. A prime-to-$p$ exponent leaves the order unchanged. Apply this to $h^{p-1}$ for the lower bound and $h=1+p$ for equality. At two, odd exponents give minimum one by $h=3$. Every odd square is one modulo eight and $3^2-1=8$. Each subsequent squaring increases the order by one since the other factor has order one. This gives exactly the displayed minima. Conversely take $f=u^r/p^{\epsilon_{p,r}}$. Its first difference is zero and its unit differences are $(h^{-r}-1)(q^h-1)^r/p^{\epsilon_{p,r}}$, integral by the minima just proved. Uniqueness forces the denominator.
+\end{proof}
+
+\subsection{A representative in each weight}
+Let $\partial=q\,d/dq$ and define Bernoulli numbers by $t/(e^t-1)=\sum B_jt^j/j!$. Put
+\begin{equation}\label{eq:kernelbeta}
+ \beta_r=(-\partial)^{r-1}\frac1u,\qquad
+ \kappa_r=\beta_r-(-1)^{r-1}B_r/r .
+\end{equation}
+In the characteristic-zero Taylor coordinate $t=\log q$ the only polar term of $\kappa_r$ is $(r-1)!t^{-r}$ and its constant term is zero. Thus $(h^{-r}-\gamma_h)\kappa_r$ is regular with zero constant. Boundedness follows directly in $u$ since $q^h-1=u$ times a unit. Define
+\begin{equation}\label{eq:normalpair}
+ d_p^*=\kappa_r,\qquad
+ e_h^*=\sum_{j\ge0}\varphi^j(h^{-r}-\gamma_h)\kappa_r,\qquad
+ \lambda_{p,r}=\frac{\mathcal O_r(a)}{p^r(r-1)!}.
+\end{equation}
+
+\begin{corollary}\label{cor:normalpair}
+Each system has a unique bounded unipotent normalization preserving the factorial step and carrying its scalar pairs to $\lambda_{p,r}(d_p^*,e_h^*)$ in every weight.
+\end{corollary}
+\begin{proof}
+The convergent sum satisfies both laws by telescoping and commutation. Multiplying back by $(q^p-1)^r,(q^h-1)^r$ gives regular coefficients, with denominators dividing the denominator of $B_r/r$. The first has values $p^r(r-1)!$ at one and zero at $\xi$. Subtract the indicated multiple and apply Theorem~\ref{thm:tworoot}. Every unipotent change preserving the step commutes with $J_T$ by the finite logarithm. Its logarithm is a sum of these independent powers by Proposition~\ref{prop:factorcentral}.
+\end{proof}

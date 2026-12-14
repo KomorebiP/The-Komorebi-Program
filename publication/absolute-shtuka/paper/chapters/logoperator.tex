@@ -1,0 +1,109 @@
+\chap{The infinitesimal generator of the cyclic system}{logoperator}
+The loop in \S\ref{sec:loopline} had a scalar multiplier. We now apply the boundary comparison to the entire regular step. A shift of the spatial variable is part of this step. Keeping it produces a connection and, at the first order beyond the root scheme, an obstruction to integrality.
+
+\subsection{The step as an operator on rows}
+Retain the ring $U$, the substitutions and the conventions of \cross{puncture}. We use a system of Theorem~\ref{thm:cyclic}. For rows $b$ over $U$ put
+\[
+ \mathsf S b=(\sigma b)A,\qquad
+ \mathsf S_h b=(\sigma^h b)\gamma_h A,\qquad
+ \mathsf S_\varphi b=(\sigma b)\varphi A .
+\]
+In this section the operators are written on the left. Write $\mathsf W_h b=bW_h$ and $\mathsf G b=bG$. These are operators over $B=\Z_p[[u]]$. Direct iteration gives $\mathsf S^h b=(\sigma^h b)A^{(h)}$. Consequently the step squares of \eqref{eq:squares} say
+\begin{equation}\label{eq:rowintertwine}
+        \mathsf S_h\mathsf W_h=\mathsf W_h\mathsf S^h,\qquad
+        \mathsf S_\varphi\mathsf G=\mathsf G\mathsf S .
+\end{equation}
+For example the first equation has matrix factors $(\sigma^h W_h)\gamma_h A$ on the left and $A^{(h)}W_h$ on the right. In particular replacing $A^{(h)}$ by $A^h$ would change the problem.
+
+\begin{lemma}\label{lem:identitystep}
+One has $A\equiv I\bmod u$. In particular $\mathsf B=(\mathsf S-I)/u$ acts integrally on rows.
+\end{lemma}
+\begin{proof}
+Set $u=0$ and denote this specialization by a subscript zero. The substitution $\sigma$ becomes the identity, and $G_0$ has diagonal $p^i$. The step square gives $A_0G_0=G_0\varphi_0 A_0$. In a positive gap $j$, once the smaller positive gaps of $A_0$ vanish, each entry $a$ of that gap satisfies $p^j a=\varphi_0 a$ after cancelling the lower power of $p$. On the restricted series ring $\Z_p\langle w\rangle$ the reduction of $\varphi_0$ is the injection $w\mapsto w^p$ on $\mathbb F_p[w]$. Hence $a$ is divisible by $p$. Divide the same equation and repeat. Separation gives $a=0$ and induction finishes the proof. Since $\sigma$ reduces to the identity, the difference on any row is divisible by $u$.
+\end{proof}
+
+\subsection{A connection through the whole root scheme}
+At a fixed $u$-order invert $p$ and form the logarithm by its series at the identity. We take the compatible family of these rational operators. Define
+\begin{equation}\label{eq:logoperator}
+ \mathsf D=\frac{\log\mathsf S}{\log q}
+       =C(q)\sum_{m\ge1}\frac{(-1)^{m-1}}{m}\,u^{m-1}\mathsf B^m .
+\end{equation}
+Here $C(q)=u/\log(1+u)$ as in Theorem~\ref{thm:loopcomparison}. Division by $u$ is performed on the original system before truncation. Thus an answer modulo $u^a$ uses the step modulo $u^{a+1}$. We do not divide by a zero divisor on a single test.
+
+\begin{theorem}[Integral comparison through the root]\label{thm:rowconnection}
+Through degree $p-2$ in $u$, the operator $\mathsf D$ is integral. It gives a connection on rows for the derivation
+\[
+                     \theta=x\,\frac{d}{dx}=w(w-1)\frac{d}{dw}.
+\]
+In other words $\mathsf D(gb)=(\theta g)b+g\mathsf D b$ for $g\in U$ at the stated orders. In particular it acts on the base change to $C_p$. With $\mathsf D_h=\log(\mathsf S_h)/(h\log q)$ and $\mathsf D_\varphi=\log(\mathsf S_\varphi)/\log q$ one has
+\[
+          \mathsf D_h\mathsf W_h=\mathsf W_h\mathsf D,\qquad
+          \mathsf D_\varphi\mathsf G=\mathsf G\mathsf D .
+\]
+The identities hold at all rational orders and integrally through degree $p-2$ for $p\nmid h$.
+\end{theorem}
+\begin{proof}
+At the stated orders the sum in \eqref{eq:logoperator} uses only $m\le p-1$, and the multiplier $C(q)$ is integral by Theorem~\ref{thm:loopdenominator}. The same holds for the two other operators since the steps reduce to the identity and $h$ is a unit.
+
+To check the connection rule, work first modulo a power of $u$ over the rationals. The powers $\mathsf S^a$ and $\sigma^a$ interpolate as polynomials in $a$ by the finite binomial expansions at the identity. The equality
+\[
+                    \mathsf S^a(gb)=\sigma^a(g)\mathsf S^a b
+\]
+at every nonnegative integer implies the polynomial identity by interpolation. The derivative at zero gives the logarithms. For the scalar action the interpolation sends $w$ to
+$w/(q^a+(1-q^a)w)$, with the inverse expanded about one. Its derivative at zero is $(\log q)w(w-1)$. This proves the rule for polynomials in $w$ and then for restricted series by continuity. At a fixed order all the operations cost at most a fixed power of $p$, and polynomials are dense for the coefficientwise $p$-adic topology at that order. Division by $\log q$ gives the assertion, using one extra order.
+
+Apply the logarithm series to \eqref{eq:rowintertwine} and use $\log(\mathsf S^h)=h\log\mathsf S$. This last identity follows by differentiating the polynomial interpolation of $\mathsf S^{ha}$. Cancel the scalar series before truncation. Torsion-freeness gives the integral equalities in the indicated range. No inverse of $G$ occurs.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\node (a) at (0,0) {$\mathsf S^h$};
+\node (b) at (5.6,0) {$\mathsf S_h$};
+\node (c) at (0,-2.1) {$\mathsf D$};
+\node (d) at (5.6,-2.1) {$\mathsf D_h$};
+\draw[->] (a)--node[above] {$\mathsf W_h$} (b);
+\draw[->] (c)--node[below] {$\mathsf W_h$} (d);
+\draw[->] (a)--node[left] {$\log/(h\log q)$} (c);
+\draw[->] (b)--node[right] {$\log/(h\log q)$} (d);
+\end{tikzpicture}
+\caption{Horizontal arrows intertwine row operators. The vertical operation takes the normalized logarithm of an operator. Its integral truncation uses the step one order further.}
+\label{fig:operator}
+\end{figure}
+
+\subsection{The coefficient immediately beyond the root}
+Set $\mathsf D_0=\mathsf B\bmod u$ and denote its reduction modulo $p$ by $\overline{\mathsf D}_0$. On $\mathbb F_p[w]$ one has $\theta^p=\theta$. Indeed embed by $w=1/(1-x)$ into $\mathbb F_p[[x]]$ and use $\theta x^m=m x^m$. Thus the $p$-curvature in this direction is
+\[
+                  \Psi=\overline{\mathsf D}_0^{\,p}
+                                     -\overline{\mathsf D}_0 .
+\]
+This is linear over $\mathbb F_p[w]$, since iterating the connection rule $p$ times kills all intermediate binomial coefficients modulo $p$ and the two scalar terms cancel.
+
+\begin{theorem}[The first denominator]\label{thm:curvature}
+Multiplication by $p$ makes $\mathsf D$ integral modulo $u^p$. On this truncation,
+\begin{equation}\label{eq:curvature}
+          p\mathsf D\equiv(-1)^{p-1}u^{p-1}\Psi\pmod{(p,u^p)} .
+\end{equation}
+On the right we reduce a row modulo $(p,u)$, apply $\Psi$ and place the result in the last layer. Consequently $\mathsf D$ is integral modulo $u^p$ exactly when $\Psi=0$. For every nonempty alternating word the obstruction is nonzero at every prime.
+\end{theorem}
+\begin{proof}
+In the second factor of \eqref{eq:logoperator} only $m=p$ can have a denominator divisible by $p$ up to order $p-1$. It contributes $(-1)^{p-1}\mathsf B_0^p/p$ at that order, where $\mathsf B_0=\mathsf D_0$. In the first factor, the coefficient of $u^{p-1}$ in $C(q)$ is $-(-1)^{p-1}/p$ plus an element of $\Z_p$, by inversion of $\log(1+u)/u$. All earlier terms are integral. Multiplying the two expansions proves \eqref{eq:curvature}. This calculation also proves the criterion, since the coefficient ring on rows is $p$-torsion-free and the kernel of reduction is precisely its multiple by $p$.
+
+To detect $\Psi$, keep any two successive grades. The constant row $e_i$ is sent by $\mathsf D_0$ to $a e_{i+1}$ on this quotient, where $a=1$ at $X$ and $a=f$ at $Y$. Here we used the adjacent entries $u$ and $uf$ of Theorem~\ref{thm:cyclic}. On $e_{i+1}$ the connection acts only on coefficients. Hence the adjacent entry of $\Psi$ is
+\[
+          \theta^{p-1}a-a=
+          \begin{cases}
+          -1,&X,\\
+          -f(x^p),&Y .
+          \end{cases}
+\]
+For the second equality expand $f=-\sum_{n\ge1}x^n$. Only the multiples of $p$ survive subtraction, with coefficient one. Both entries are nonzero, also at two.
+\end{proof}
+
+\begin{example}[A pole at the next coefficient]\label{ex:tworow}
+Take the single letter $X$. On constant rows the shift contributes nothing, so $\mathsf B e_0=e_1$ and $\mathsf B e_1=0$. Thus $\mathsf D e_0=C(q)e_1$. At five the pole is the coefficient $-19/720$ of $u^4$ and $5(-19/720)\equiv-1\bmod5$. At two it is the coefficient $1/2$ of $u$. These are the residues of \eqref{eq:curvature}.
+\end{example}
+
+The adjacent connection at $u=0$ is the Euler contraction of $d\log x$ or $d\log(1-x)$, as in \sref{30}. We have a connection on the full cyclic rows through the root scheme, including their higher entries. We have not identified its entire matrix in an independent global frame. An integral invertible change of rows cannot remove this first denominator, since it conjugates the logarithm and its last residue. A different integral model or a different comparison may have other behavior. In particular \eqref{eq:curvature} obstructs extension of this normalized operator on this lattice. It does not obstruct the original step, which remains regular.
+
+\input{chapters/dividedchart}

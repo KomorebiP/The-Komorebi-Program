@@ -1,0 +1,95 @@
+\section{Termination determines the step}
+Use $\Delta(T)=T+T^{-1}-2$, $K(T)=1/\Delta(T)$ and $\delta_n=\Delta(q^n)$. These are the spectral coordinate of the cyclic letter and its values on positive powers. Take $q$ indeterminate. We give a characterization that fixes both the degree hypothesis and the normalization.
+
+\begin{theorem}\label{s153:th:step}
+There is a unique system $U(x,z)=\sum_{j\ge0}c_j(z)x^j$ over $\Q(q)$ with $c_0=1$, $\deg c_j\le j$, such that $U(x,\delta_n)$ is a polynomial of degree $n$ and leading coefficient $a_n(q)$ for all $n\ge0$. With $\sigma x=qx$ it satisfies
+\begin{equation}\label{s153:eq:scalar}
+     \Delta(\sigma)U=z\frac{x}{x-1}U .
+\end{equation}
+Thus on the column $(U,(1-\sigma^{-1})U)^{\mathsf t}$ the step is
+\[
+             \begin{pmatrix}1+zf&1\\zf&1\end{pmatrix},
+                    \qquad f=x/(x-1).
+\]
+\end{theorem}
+\begin{proof}
+The $j$ distinct nodes $\delta_0,\ldots,\delta_{j-1}$ are zeros of $c_j$. Its value at $\delta_j$ fixes the remaining scalar. For $j>0$ the answer is
+\[
+     c_j(z)=-\frac z{\delta_j}\prod_{i=1}^{j-1}(1-z/\delta_i).
+\]
+Indeed
+\[
+     1-\frac{\delta_n}{\delta_i}=
+             \frac{(1-q^{i+n})(1-q^{i-n})}{(1-q^i)^2}.
+\]
+The factors $1-q^{i-n}$ for $i<n$ supply $(-1)^{n-1}q^{-n(n-1)/2}$ times $\prod_{i=1}^{n-1}(1-q^i)$. Multiplying the remaining factors and using the initial minus sign gives $a_n(q)$. Now $\delta_j c_j=(\delta_{j-1}-z)c_{j-1}$. Summation gives $(1-x)\Delta(\sigma)U=-xzU$. Taking the backward difference gives the two rows.
+\end{proof}
+
+For example $U(x,\delta_2)=1-(q+2+q^{-1})x+(q+1+q^{-1})x^2$. Changing $c_j$ by a multiple of $\prod_{i=0}^j(z-\delta_i)$ would preserve the zeros and the prescribed leading values. The degree restriction excludes exactly this ambiguity. The resulting step agrees with the stripped step of \cite[\involume{ch:puncture}{\S13}]{s153:K}. For its alternating realization use the ordered rows $z^i(1,0),z^i(0,1)$, truncate by weight and restore the diagonal as in \cite[\involume{ch:compatibility}{\S16}]{s153:K}.
+
+\section{Recovery on the completed puncture}
+Fix $p$, let $u=q-1$ and write
+\[
+     L=\varprojlim_b(\Z/p^b)[[u]][1/u] .
+\]
+At fixed $b$ the topology is the Laurent topology in $u$. The prime branch uses $n$ divisible by $p$. A winding has fixed label $h\ge1$ prime to $p$. Define
+\[
+ A_p(n)=\frac{a_n(q)}{a_{n/p}(q^p)},\qquad
+ A_h^{\rm un}(n)=\frac{a_n(q)}{a_n(q^h)} .
+\]
+All factors $q^j-1$, $j>0$, are Laurent units, since their order modulo $p$ is $p^{v_p(j)}$ with nonzero leading coefficient.
+
+\subsection{The finite identities}
+Write $\Psi_h(\Delta(T))=\Delta(T^h)$, $g_h(Z)=\Delta(Z^h)/\Delta(Z)$. Use the two kernels
+\[
+ L_p(Z,z)=\prod_{i=1}^{p-1}(1-zK(q^iZ)),\qquad
+ L_h^{\rm un}(Z,z)=\frac{1-zK(Z)}{1-\Psi_h(z)K(Z^h)} .
+\]
+For the latter cancel the common factor $\Delta(Z)-z$ to get $g_h(Z)$ divided by the divided difference of $\Psi_h$ at $\Delta(Z)$ and $z$. This gives $L_h^{\rm un}(1,z)=h^2 z/\Psi_h(z)$.
+
+\begin{lemma}\label{s153:lem:ratio}
+We have the identities
+\begin{align}
+ A_p(n)&=\prod_{j=0}^{n/p-1}L_p(q^{pj},\delta_n),\label{s153:eq:P}\\
+ A_h^{\rm un}(n)&=\frac{g_h(q^n)}{h^2}
+                  \prod_{j=0}^{n-1}L_h^{\rm un}(q^j,\delta_n).\label{s153:eq:W}
+\end{align}
+\end{lemma}
+\begin{proof}
+In the leading coefficient of Theorem~\ref{s153:th:step} the factors with indices divisible by $p$ give exactly the denominator of $A_p$, including the common initial minus sign. For the winding, divide the two leading products at the same index. This gives the product over $1\le j<n$. Reinserting the factor at zero requires the multiplier $\Psi_h(\delta_n)/(h^2\delta_n)=g_h(q^n)/h^2$.
+\end{proof}
+
+\subsection{Why the ratios suffice}
+For each kernel write $b=q^p$ or $q$. Take the normalized primitive $\mathcal H$ of \cite[\involume{ch:unitpowers}{\S14}]{s153:K} and \cite[\involume{ch:primepowers}{\S15}]{s153:K}, with $\mathcal H(1,z)=1$ and
+\[
+                 \mathcal H(bZ,z)=L_\bullet(Z,z)\mathcal H(Z,z).
+\]
+In the winding case $\mathcal H=\exp J_h$ here. Define
+\[
+ P_\bullet(V)=S_\bullet(1+V)\mathcal H(1+V,\Delta(1+V)),
+ \quad S_p=1,\qquad S_h^{\rm un}(Z)=g_h(Z)/h^2 .
+\]
+In the first equation $S_p$ is the constant function one. The new notation $S_\bullet$ is local to this section. At each degree in $V$ this expression uses finitely many degrees in $z$.
+
+\begin{theorem}[Recovery of the punctured jets]\label{s153:th:jets}
+Let $n=p^k$, $V_k=q^n-1$. For either choice of ratio write $A(n)$ for that ratio and $b_i=[V^i]P_\bullet$. Then
+\begin{equation}\label{s153:eq:jets}
+         b_j=\lim_{k\to\infty}
+              \frac{A(p^k)-\sum_{i<j}b_i V_k^i}{V_k^j}
+                          \qquad (j\ge0).
+\end{equation}
+For each fixed $j$ we may clear one scalar denominator before taking the limit at all finite precisions. In particular these ratios determine the actual prime and unit operators at infinity on every finite alternating word.
+\end{theorem}
+\begin{proof}
+We justify the evaluation by truncating in $z$ first. Fix $j$ and choose $M$ with $2(M+1)>j$. As $\Delta(1+V)=V^2/(1+V)$, the terms of degree at most $M$ in the primitive suffice for $b_0,\ldots,b_j$. At each of these $z$ degrees the estimates of \cite[\involume{ch:unitpowers}{\S14}]{s153:K} and \cite[\involume{ch:primepowers}{\S15}]{s153:K} give bounded scalar denominators and, modulo $p^c$ after clearing them, a lower bound $-C-\alpha l$ for the Laurent order of the coefficient of $V^l$. Here $C,\alpha$ can depend on $M,c$. Finite products and multiplication by powers of $\Delta(1+V)$ preserve such a bound. Since the order of $V_k$ at each fixed precision tends to infinity, the truncated Taylor remainder divided by $V_k^j$ tends to zero. The order assertion follows, for example, from $V_k\in(p,u)^{k+1}$.
+
+It remains to control the tail of the \emph{finite product} uniformly as $n$ increases. At every fixed $z$ degree telescoping identifies that product, including its supplementary factor, with the corresponding truncated primitive at $Z=q^n$. In the winding product each factor is integral in $\Z_p[[u,z]]$ by cancellation and the unit $h^2$ in the denominator. In the prime product each factor is $1-zK(q^i)$ with $p\nmid i$, so the coefficient of $z^a$ lies in $u^{-2a}\Z_p[[u]]$ regardless of $n$. On substitution $z=V_k^2/(1+V_k)$ and division by $V_k^j$, the omitted terms therefore have orders at least
+\[
+            (2a-j)\operatorname{ord}_u(V_k)-2a,\qquad a>M
+\]
+at the fixed precision. The lower bound tends to infinity uniformly in $a>M$. In the winding case the evaluated series equals the rational expression since the cancelled denominators are units there. This proves \eqref{s153:eq:jets} without evaluating a primitive of unbounded $z$ degree in the punctured ring.
+
+In cyclic row coordinates $v=\log Z$ the prime acts by multiplication by $P_p(e^v-1)$, and the unit acts on a row $f$ by $f(v/h)P_h^{\rm un}(e^{v/h}-1)$, by \cite[\involume{prop:actualendpoint}{Proposition 42.2} and \involume{eq:unitrowv}{(46.1)}]{s153:K}. The change between $V$ and $v$ is made at each finite order over $L[1/p]$. The ratios thus determine the two rows in all weights.
+\end{proof}
+
+Combining Theorems~\ref{s153:th:step} and \ref{s153:th:jets} with \cite[\involume{thm:spatialjets}{Theorem 46.4}]{s153:K} determines the entire punctured comparison in the stated cyclic class. At spatial degree $i>0$ the linear operator is $(1-q^{-hi})I$ plus a nilpotent operator for the winding, with $h=1$ for the prime. Its inverse is a finite geometric sum. Existence with the required spatial growth and regular extension still uses Part~5 of \cite{s153:K}. In particular, the ratios are evaluated on the puncture before any test on which the divisor is a zero divisor.

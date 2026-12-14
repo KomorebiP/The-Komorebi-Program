@@ -1,0 +1,80 @@
+\chap{All cyclotomic orders and the integral tangent ideal}{allradii}
+We next allow the character to have order $p^n$. Two bounds enter the calculation. The logarithm has simple poles in characteristic zero. The integral lattice of admissible directions has a further condition at the intersection with the special fiber.
+
+\subsection{Increasing the radius}
+For $n\ge1$ put
+\[
+ e_n=(p-1)p^{n-1},\quad s_n=p^{n-1}-1,\qquad
+ A_n=\Z_p\langle z_n\rangle[u]/(u^{e_n}-p z_n).
+\]
+Use $A_{n,w}$ for the same construction with restricted spatial coefficients. Set
+\begin{equation}\label{eq:periodtower}
+ P_i=[p]_{q^{p^i}},\quad
+ \Delta_n=\frac{[p^n]_q}{p}=\frac{1}{p}\prod_{i=0}^{n-1}P_i,\qquad
+ H_n=H(q^{p^n}) .
+\end{equation}
+In particular $\Delta_1=F$. The polynomial $P_i$ is monic of degree $e_{i+1}$ in $u$, is $u^{e_{i+1}}$ modulo $p$, and has constant $p$. This follows by reducing the geometric sum in characteristic $p$. Hence $P_{n-1}/p$ is integral on $A_n$, and $q^{p^n}-1=pu\Delta_n$.
+
+We use the following weighted order in $A_{n,w}[1/p]$. For $a=\sum_{j\ge0} a_j(w)u^j$ put
+\[
+ \nu(a)=\min_j\{e_n v_p(a_j)+j\},\qquad \nu(0)=+\infty ,
+\]
+where $v_p$ is the smallest coefficient valuation. By monic expansion a series with restricted rational coefficients belongs to this localization precisely when the displayed weights tend to infinity. The integral ring is cut out there by $\nu\ge0$. The order is multiplicative in the sense $\nu(ab)=\nu(a)+\nu(b)$. Indeed retain the terms of minimum weight, writing their initial forms in the domain $\mathbb F_p[w,\pi,\pi^{-1},U_0]$ with $\pi$ representing $p$ and $U_0$ representing $u$. Only finitely many terms occur and their product cannot vanish. This proof also applies with $w$ omitted. It gives
+\[
+ \nu(P_i)=\min(e_n,e_{i+1}),\qquad
+ \nu(\Delta_n)=s_n .
+\]
+For $i\ge n$, $P_i/p$ is a unit since $q^{p^i}-1$ is a multiple of $pu$ and the geometric sum divided by $p$ is then one modulo $u$. Likewise $H_n$ is a unit.
+
+\begin{proposition}[Recovery of bounded coefficients]\label{prop:boundeddiscs}
+Restriction $A_{n+1,w}\to A_{n,w}$ is injective and
+\[
+              \varprojlim_n A_{n,w}=U,\qquad
+              \varprojlim_n A_n=B .
+\]
+In particular compatible matrices of maps in the original frames descend entry by entry. This applies to maps between finite projectives given over $U$.
+\end{proposition}
+\begin{proof}
+The substitution is $z_{n+1}=p^{p-1}z_n^p$, with the same exponents of $u$ in the ambient series. A compatible series has each fixed $a_j$ integral, by taking $e_n>j$. Conversely any series with $a_j\in\Z_p\langle w\rangle$ has weights tending to infinity on every disc. Such series are exactly $U$ by \cross{puncture}. The assertion about maps follows by applying fixed idempotents to finite matrices.
+\end{proof}
+
+\subsection{The integral return at every level}
+\begin{theorem}\label{thm:tower}
+On $A_{n,w}$ one has an integral operator
+\begin{equation}\label{eq:towerlog}
+ \mathsf K_n=\Delta_n\mathsf D=p^{n-1}J/H_n,\qquad
+ \operatorname{in}_{s_n}\mathsf K_n=
+ U_0^{s_n}\bigl(\overline{\mathsf D}_0^{\,p^{n-1}}+
+ z_n\overline{\mathsf D}_0^{\,p^n}\bigr).
+\end{equation}
+Here we give the degree $s_n$ part on degree-zero rows for $\nu$, with $z_n=U_0^{e_n}/\pi$ in the graded ring. Its differential symbol is $\Delta_n\theta$. At $q=\zeta_{p^n}$ it acts by the integral matrix
+\begin{equation}\label{eq:resn}
+ B_n(x)=\frac{\log A^{(p^n)}}{p(\zeta_{p^n}-1)},\qquad
+ \frac{B_n(x)}{(\zeta_{p^n}-1)^{s_n}}\bmod(\zeta_{p^n}-1)=-\Psi^{\,p^{n-1}} .
+\end{equation}
+The adjacent entries there are $p^{n-1}$ and $p^{n-1} f(x^{p^n})$ in the two respective cases. The pole at each of these orders is simple and present for every nonempty alternating word in characteristic zero.
+\end{theorem}
+\begin{proof}
+In rational series $p^{n-1}H(q)=\Delta_n H_n$ by taking the logarithm of $q^{p^n}$. For a term of $p^{n-1}J$ with $k=v_p(m)$ the scalar has weight
+\[
+          m-1+(n-1-k)e_n .
+\]
+This tends to infinity with $m$. For $k<n-1$ it is positive. For $k=n-1$ it is at least $s_n$. For $k\ge n$ use
+\[
+ p^k-1=s_n+e_n(1+p+\cdots+p^{k-n})
+                  \ \ge\ s_n+(k-n+1)e_n .
+\]
+Thus the minimum is $s_n$, attained at $m=p^{n-1}$ and $p^n$. In the first range $k<n-1$ we used $s_n<e_n$. This proves convergence and the stronger bound $\nu(\mathsf K_n b)\ge s_n+\nu(b)$ since $\mathsf B$ preserves the weight filtration. The latter assertion follows by applying the integral difference quotient to each $a_j(w)$ and keeping the factor $u^j$.
+
+The initial terms of this weight have scalar parts $u^{s_n}$ and $u^{s_n}z_n$, since the signs are positive in the residue field. On degree zero $\mathsf B$ acts as $\overline{\mathsf D}_0$ on the spatial coefficient, fixing powers of $z_n$ as scalar factors. Also $H_n$ has initial form one. This proves \eqref{eq:towerlog}. For $n>1$ the unscaled reduction modulo $(p,u)$ is zero.
+
+The evaluation into the cyclotomic integers exists because $P_{n-1}$ is Eisenstein and $u^{e_n}/p$ is integral there. Its residue is $-1$ by the constant term of $P_{n-1}/p$. A term of weight $r$ evaluates to a multiple of $(\zeta_{p^n}-1)^r$, since the uniformizer gives $p$ order $e_n$. The symbol vanishes at the root. Evaluate $p^n\log\mathsf S=\log(\mathsf S^{p^n})$ as in Proposition~\ref{prop:resone}. The scalar shift drops out and $H_n=1$, proving the first formula in \eqref{eq:resn}. The initial calculation gives the second since the two powers of the same operator commute and the characteristic is $p$.
+
+The geometric sum over the $p^n$ shifts gives the adjacent entries as before. In characteristic zero each zero of $[p^n]_q$ is simple by differentiation, and the nonzero adjacent entry detects the pole. This also applies to every lower primitive order by restriction to its own disc.
+\end{proof}
+
+\begin{example}[A vanished reduction]
+At $p=n=2$ we have $e_n=2$, $s_n=1$ and $B_2=2$ on the $X$ entry. Even $2/(\zeta_4-1)$ reduces to zero. This agrees with the square of the strictly triangular curvature on a two-dimensional quotient. Formula \eqref{eq:resn} specifies a layer, which can vanish for individual words. It does not assert that the valuation of every entry is exactly $s_n$.
+\end{example}
+
+On restricting to the preceding disc, $\Delta_{n+1}=\Delta_n P_n$ and $\mathsf K_{n+1}=P_n\mathsf K_n$. There $P_n$ is $p$ times a unit. Thus we cannot glue the displayed integral generators by unit changes alone. We next compute the module without a choice of generator.

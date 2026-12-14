@@ -1,0 +1,36 @@
+Lean (version 4.37.0-rc2, x86_64-w64-windows-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+'Komorebi.Mixed.adjoint_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Mixed.field_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Mixed.differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Mixed.square_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Mixed.scalar_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Mixed.local_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Mixed.omitted_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Mixed.conjugate_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Mixed.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Mixed.gauge_injectivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Mixed.column_change' depends on axioms: [propext]
+'Komorebi.Mixed.constant_quotient' depends on axioms: [propext]
+'Komorebi.Mixed.triple_transport' depends on axioms: [propext]
+'Komorebi.Mixed.choice_independent' depends on axioms: [propext]
+'Komorebi.Mixed.transport_translation' depends on axioms: [propext]
+'Komorebi.Mixed.normalize_torsor' depends on axioms: [propext]
+'Komorebi.Mixed.projected_cocycle' does not depend on any axioms
+'Komorebi.Mixed.coefficient_powers' depends on axioms: [propext]
+'Komorebi.Mixed.invariant_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Mixed.normalized_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Mixed.ghost_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Mixed.dyadic_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Mixed.dyadic_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Mixed.mixed_third_control' does not depend on any axioms
+'Komorebi.Mixed.six_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Mixed.conjugate_square' depends on axioms: [propext]
+'Komorebi.Mixed.semilinear_rows' does not depend on any axioms
+'Komorebi.Mixed.row_composite' does not depend on any axioms
+'Komorebi.Mixed.excluded_letter' depends on axioms: [propext]
+'Komorebi.Mixed.numerator_both_sides' does not depend on any axioms
+'Komorebi.Mixed.reciprocal_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Mixed.correction_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Mixed.determinant_adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Mixed.first_band_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Mixed.reciprocal_four_letters' depends on axioms: [propext, Classical.choice, Quot.sound]

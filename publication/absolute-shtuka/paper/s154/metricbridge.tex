@@ -1,0 +1,80 @@
+\section{The correcting series is the reciprocal metric}\label{s154:sec:cost}
+The scalar in Theorem~\ref{s154:th:obstruct} is individually integral. We now ask if one change of frame on the whole system produces all the corrections while leaving the prime operation unchanged. Use the formal power series
+\[
+      \mathcal L(t)=\frac{2\operatorname{arsinh}(\sqrt t/2)}{\sqrt t},
+      \qquad \mathcal C(t)=\mathcal L(t)^{-1}.
+\]
+These are rational series of constant term one. On the positive scalar ray $\mathcal L$ is exactly the primitive lattice coefficient of Theorem~\ref{s154:th:metric}. Here we substitute the central word variable multiplied by $u^2$.
+
+\begin{theorem}[A rational comparison and its first integral obstruction]\label{s154:th:cost}
+Consider spatially constant scalar frame changes $M(u,z)\in1+z\Q_p[[u,z]]$ acting by right multiplication on prefix rows. Use the matrix convention $B\mapsto M B(\theta M)^{-1}$, where $\theta$ changes the coefficient parameter to the one at the other end. There is precisely one such change which fixes the prime matrix and supplies the factor $s_h$ of Theorem~\ref{s154:th:obstruct} on a fixed unit winding $h>1$. It is
+\begin{equation}\label{s154:eq:cost}
+                          M(u,z)=\mathcal C(u^2 z).
+\end{equation}
+It fixes the step and works for all the unit windings. Its first nonintegral coefficient in $z$ occurs at
+\[
+              j_p=\begin{cases}1,&p=2,\\ (p-1)/2,&p>2.\end{cases}
+\]
+The coefficient has denominator of $p$-adic order three at two and one at every odd prime. Hence already in word length $2j_p$ there is no integral change in this class preserving the prime and inducing the prescribed correction.
+\end{theorem}
+\begin{proof}
+The prime row substitution of Theorem~\ref{s154:th:bridge} gives the exact scalar condition
+\begin{equation}\label{s154:eq:primefix}
+               M(u,P^2 z)=M(uP,z).
+\end{equation}
+Indeed the factor on the left of the matrix is carried through the row substitution, whereas the factor on the right is evaluated at $q^p$. We may read equality on the empty row and cancel the unit $K$. For the coefficient $m_i(u)$ of $z^i$ the Laurent series $m_i(u)/u^{2i}$ is therefore invariant under $u\mapsto(1+u)^p-1$. Its lowest nonconstant term of degree $n\ne0$ would require $p^n=1$. Removing the constant first makes this argument valid also for a possible pole. Thus $M(u,z)=C(u^2z)$ for a one-variable series $C$.
+
+For the winding write $t=(hR_hu)^2 z$, $w=\psi_h(t)$. The resulting multiplier is $C(w)/C(t)$. Since $\Psi_h(w)=t$, the relation between the inverse hyperbolic sines gives
+\begin{equation}\label{s154:eq:metricratio}
+             w\mathcal L(w)^2=t\mathcal L(t)^2/h^2,\qquad
+             \mathcal L(t)/\mathcal L(w)=s_h .
+\end{equation}
+For an entirely formal justification put $w=4\sinh^2(v/2)$, so $t=4\sinh^2(hv/2)$. This substitution is injective by its leading term. Squaring the second equality gives $h^2w/t=L(z)$, and both sides have constant term one. Consequently $\mathcal C$ gives the desired change. The ratio of two solutions is invariant under $\psi_h$ by injectivity of substitution of $t$. Its first positive coefficient of degree $i$ would require $h^{-2i}=1$. Hence the ratio is one. The step has identity central substitution and leaves $q$ fixed.
+
+Finally differentiating $\sqrt t\,\mathcal L(t)$, or integrating the binomial expansion of $(1+x^2)^{-1/2}$, gives
+\begin{equation}\label{s154:eq:costcoeff}
+            [t^j]\mathcal L(t)
+               =\frac{(-1)^j}{16^j(2j+1)}\binom{2j}{j}.
+\end{equation}
+For odd $p$ all earlier coefficients are integral and $\binom{p-1}{(p-1)/2}$ is a unit modulo $p$ by its product expression. At two the linear coefficient is $-1/24$. The first nonintegral coefficient of a reciprocal unit series is the negative of that coefficient plus an integral polynomial in the earlier ones. The same valuations therefore hold for $\mathcal C$. Multiplication by $u^{2j}$ does not remove a coefficient denominator in $\Z_p[[u]]$. The argument through degree $j$ uses only terms through that degree, visible on the empty prefix in length $2j$. This proves the finite assertion as well.
+\end{proof}
+
+\begin{example}[Four letters]
+The first terms are
+\[
+       M(u,z)=1+\frac{u^2z}{24}
+                      -\frac{17u^4z^2}{5760}+O(z^3).
+\]
+On $XYXY$ the first correction reaches the second position of the empty row and the next reaches the fourth. The first obstructed primes are two and three in length two, with five appearing in length four. Yet the ratio giving an individual unit winding is integral even at two. The comparison of one operation and the simultaneous change of frame impose different integrality conditions.
+\end{example}
+
+
+\begin{theorem}[Rigidity against arbitrary filtered changes]\label{s154:th:allgauges}
+In the regular first-chart frames of Theorem~\ref{s154:th:bridge}, keep $A_x,G_x$ fixed and change the specified winding by multiplying its \emph{output row} by $s_h(z)$, truncated at the word length. Even among all upper unipotent frame changes depending on the spatial point, \eqref{s154:eq:cost} is the unique rational solution in the regular chart with $p$ inverted. For $d\ge2j_p$ no integral filtered comparison inducing the identity on the graded lines can implement this change in that chart.
+\end{theorem}
+\begin{proof}
+The regularizing changes used in Theorem~\ref{s154:th:bridge} are right multiplications by units of the alternating algebra and hence commute with any central series. The same holds after coefficient substitution. The scalar solution and the specified output correction therefore pass unchanged to the regular frames. At each finite length the scalar is defined over the regular ring with $p$ inverted, since it has only finitely many rational coefficients.
+
+If another solution exists, the quotient in the order $M^{-1}M'$ is an upper unipotent automorphism $T$ of the original matrices. In particular
+\[
+                  T G_x=G_x\varphi T,\qquad
+                  T W_{x,h}=W_{x,h}\gamma_h T .
+\]
+Choose an entry $a$ on a first nonzero strict upper band of distance $k>0$. Shorter strict entries vanish. Comparing the diagonals at its two ends gives
+\[
+             a(q^p,x^p)=P^k a(q,x),\qquad
+             a(q^h,x)=R_h^k a(q,x).
+\]
+Use the injective expansion of the regular first chart at $x=0$ with coefficients in $\Q_p[[u]]$. Indeed at every finite integral precision the coordinate $1/(1-x)$ gives an injective polynomial substitution by clearing the largest denominator. Passing to the limit and then inverting $p$ gives the required injection. If there is a positive spatial degree, take the least one. The left side of the first equation has zero coefficient there, while $P^k$ is regular. Thus $a$ is spatially constant. Dividing by $u^k$ as in \eqref{s154:eq:primefix} now gives $a=c u^k$. The winding equation forces $(h^k-1)c=0$, a contradiction. The rational comparison is unique and its explicit first denominator excludes every integral one as stated.
+\end{proof}
+
+This result rules out a specific identification even after allowing spatially varying unipotent changes. It holds on the fixed regular lattice with its prescribed graded identification and the indicated corrected winding. It does not exclude a different choice of integral source or a comparison changing other operations. In particular the existence of an integral winding correction cannot be used to conclude the existence of an integral isomorphism between the two systems.
+
+\begin{corollary}[Two integral systems in the rational comparison]\label{s154:cor:two}
+At each length keep the regular cyclic matrices and, in a second system, keep the same step and Frobenius but replace every positive unit winding by its output correction. Both are integral cyclic systems satisfying the same squares, with the same graded lines, prime factors and adjacent step entries. They are rationally isomorphic. As systems with the specified graded identifications they are integrally isomorphic for $d<2j_p$ and are inequivalent for $d\ge2j_p$.
+\end{corollary}
+\begin{proof}
+Every correction is an integral upper unipotent matrix since $s_h$ has constant term one and the central variable raises length by two. The squares hold after inverting $p$ by the common rational comparison and hence integrally by torsion-freeness. Equivalently, in the rational space of the first system, if $\Lambda$ is the standard column lattice then $M^{-1}\Lambda$ carries the second system in its transported basis. Below the threshold, $M$ and its unipotent inverse are integral. At and above the threshold use Theorem~\ref{s154:th:allgauges} with $h=1+p$.
+\end{proof}
+
+The nonuniqueness here concerns the supplied cyclic operations with only their graded identifications, step and prime matrices held fixed. The earlier uniqueness theorem for regular extension holds with the entire punctured identification, including the windings, fixed. The two systems have different punctured winding data in the given integral frames.

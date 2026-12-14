@@ -1,0 +1,46 @@
+\chap{The remaining mark}{localapplication}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:cyclic}]
+Start with an alternating word beginning with $X$. Proposition~\ref{prop:composition} and the restored frames give all four identities of \eqref{eq:squares} on the puncture. Lemma~\ref{lem:firstband} supplies the regular representatives in difference one. Theorem~\ref{thm:regular} makes the system regular by changes in larger gaps. It preserves the adjacent step entries. The inclusion of an initial segment on columns is an intertwining map on the puncture. The same theorem extends it uniquely, so all composites agree. It remains a split inclusion of the underlying modules since it induces the stated inclusions on free graded pieces.
+
+For a word beginning with $Y$, take one extra letter $X$ at the beginning, then quotient by weight zero. Renumber the remaining weights from zero. Keep the step and divide the quotient matrices of Frobenius and winding by $P$ and $R_h$ respectively. These are integral operations because of the row factors, and $P$ is regular in $U$. The two step squares are preserved since $\sigma$ fixes the dividing scalars. The identity for two windings follows from $R_{hj}=R_h\gamma_h R_j$. The mixed identity follows from
+\[
+ P\varphi R_h=R_h\gamma_h P=\frac{[ph]_q}{h}.
+\]
+Both formulas follow by grouping the geometric sum into blocks. Hence all squares persist, and the row factors have precisely the required new exponents. Inclusions descend to the quotients. The case with a single grade takes the unit system.
+\end{proof}
+
+\subsection{Effectivity on this chart}
+Write $G=D(P)H$ with $H$ upper unipotent. Its inverse is integral by a finite geometric sum. Thus
+\[
+ H^{-1}\operatorname{diag}(P^{d-i})_{0\le i\le d}
+\]
+is a two-sided inverse numerator with product $P^d$ on either side. These are polynomial identities over $U$ and remain identities on tests where multiplication by $P$ has a kernel. For $a$ successive prime returns the row factors are $[p^a]_q^i$. Indeed a triangular integral unipotent matrix can be moved from the left of $D(v)$ to the right by multiplying its entry $(i,j)$ by $v^{j-i}$. Now multiply the successive factors $\varphi^j P$ and use $\prod_{j=0}^{a-1}[p]_{q^{p^j}}=[p^a]_q$.
+
+
+\input{chapters/interpolation}
+
+\subsection{What is used to leave the cyclic chart}
+We use the following result from \scite{147}{1--6} with the atlas of \scite{139}{8--16, 22--23}. For the prescribed powers of the winding line, a regular system with \eqref{eq:squares} and the row factors extends to the marked local geometry, with its comparisons and effective modification, if the following test holds at every weight difference one. For the adjacent step $a(x)=\sum_{k\ge0}a_k(u)x^k$ and a primitive $p$th root $\zeta$, the sequence
+\begin{equation}\label{eq:boundarytest}
+ a_{pk}(\zeta-1),\qquad k\ge1,
+\end{equation}
+must be constant. The result includes extension of intertwining maps. Theorem~\ref{thm:windinginterpolation} supplies the matrix over the polynomial overlap. We use the earlier geometric interpretation of that overlap, the comparisons of lifts and the descent on the other chart. It goes beyond regularity of matrices on the cyclic chart.
+
+To see what the test measures, set $X=x^p$ and compute over characteristic zero
+\[
+ \frac1p\sum_{j=0}^{p-1}a(\zeta^j x)\big|_{u=\zeta-1}
+      = a_0(\zeta-1)+\sum_{k\ge1}a_{pk}(\zeta-1)X^k.
+\]
+The projection is integral by the formula on the right, obtained by summing each character. Constancy in \eqref{eq:boundarytest} says exactly that this is linear or constant in $1/(1-X)$. It leaves the actual constant mode free. A change of splitting on this band adds a step difference, whose cyclic sum vanishes.
+
+\begin{corollary}\label{cor:local}
+With the stated cyclic reconstruction and atlas results, the systems of Theorem~\ref{thm:cyclic} give the flags in \localhyp\ for all primes and all finite alternating words.
+\end{corollary}
+\begin{proof}
+For the letter $X$ the step is $u$ and all positive modes vanish. For the letter $Y$ it is $uf$, with every positive mode equal to $-u$. Thus the two sequences in \eqref{eq:boundarytest} have respective values $0$ and $1-\zeta$. This includes the pair $0,2$ at the dyadic prime. Apply the stated reconstruction to the objects and their inclusions. Full faithfulness preserves the identities between the inclusions.
+\end{proof}
+
+For $XYXYX$ this supplies the input to \cross{candidate}. Identifying a previously given representative in the last entry is a separate calculation in \scite{149}{19--21}. The construction here concerns every finite prefix. Its compatibility makes no assertion that an inverse limit of increasing ranks is a finite bundle. It also leaves open the comparison of the common arithmetic geometry with an independently specified absolute source.
+\concord{The boundary test and the application follow \scite{147}{6} and \scite{149}{18}.}
+
+\input{chapters/markexchange}

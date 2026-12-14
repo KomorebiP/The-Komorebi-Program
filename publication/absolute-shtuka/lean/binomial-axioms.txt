@@ -1,0 +1,17 @@
+Lean (version 4.37.0-rc2, x86_64-w64-windows-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+'Komorebi.Binomial.centered_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Binomial.root_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Binomial.eigenpair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Binomial.node_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Binomial.square_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Binomial.return_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Binomial.prime_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Binomial.row_difference' depends on axioms: [propext]
+'Komorebi.Binomial.scalar_return' depends on axioms: [propext, Quot.sound]
+'Komorebi.Binomial.mixed_translation' does not depend on any axioms
+'Komorebi.Binomial.reflection_forced' depends on axioms: [propext]
+'Komorebi.Binomial.complementary_even' depends on axioms: [propext, Quot.sound]
+'Komorebi.Binomial.tangent_powers' depends on axioms: [propext]
+'Komorebi.Binomial.tangent_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Komorebi.Binomial.tangent_products' does not depend on any axioms
+'Komorebi.Binomial.invisible_slot' depends on axioms: [propext]

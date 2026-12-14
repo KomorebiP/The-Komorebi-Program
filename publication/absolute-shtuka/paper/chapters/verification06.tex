@@ -1,0 +1,32 @@
+\clearpage
+\subsection{Arithmetic normals and exceptional windings}
+The arguments of \cross{normal}--\cross{towerpowers} use the chart and integral line of \cross{witt}--\cross{integral}, the rational transport \eqref{e:11}, the ideals \eqref{eq:twoideal} and the cyclic frame \eqref{e:5}. Research note 152, \emph{The normal direction and the real metric}, and its supplement, \emph{Divided powers and the lifting of changes of parameter}, supply the starting calculations for \cross{normal} and \cross{pdlifts}. Both notes and their original checks are preserved in the source edition. The square test, rigidity arguments, comparison by closure and level-change calculations are developed here.
+
+The note's calculation uses total degree ten in two variables. Its $429$ checks comprise $288$ ordinary Witt coordinate tests, $117$ tests of parameter coefficients and $24$ normalized windings. The separate calculation for Part~7 uses exact integers, rational series and modular arithmetic. We give the counts to specify the extent of the examples.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Calculation & Grouped checks\\
+\midrule
+Coefficients at primitive branches & $11\,242$\\
+Finite cyclic ratios and normalized germs & $234+78$\\
+Normal squares and stabilizing ghost rows & $3\,049+45$\\
+Defect ranks and level changes & $233+233$\\
+Denominator specializations & $552$\\
+Compositions on torsion tuples & $2\,304$\\
+Paired tangent tuples & $80$\\
+First failures of the reverse ratio law & $4$\\
+Ambiguous top digits at two & $7$\\
+\midrule
+Total for the separate calculation & $18\,061$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, in the torsion calculation we choose $q=1+p^2$ and work modulo $p^b$ for $b=2,3,5$. We divide the integer lift of each $P_i$ by $p$ at one extra digit, solve using that unit, and vary the witness by $p^{b-1}$. We compare composite and direct tuples through eight indices. In the reverse ratio calculation we take $k=p$, $n=2$ and reduce further by $u^p$. Then $s=u^{p-1}$ has square zero. We expand all mixed coefficients for $p=2,3,5,7$ and find the first failures in degrees $2,3,5,7$.
+
+\subsection{Extent of the Lean verification}
+The accompanying file \texttt{Normal.lean} contains eighteen lemmas. These include equality from unbounded congruences after clearing denominators, covariance and uniqueness given separating reductions, positivity of $H$, the limit equation for convergent comparison scalars, lattice transport, the six-grade logarithm and the algebraic contradictions for a thickening and a nilpotent derivative. Individual witness identities and the arithmetic of the interval length are checked as well.
+
+The geometric separation lemma, the construction of the Witt maps, the cyclotomic evaluation arguments, existence of the limiting arrows, the ideal calculation and the identification of the subgroups in the nonlinear obstruction are written proofs. They are not consequences of running the Lean file alone. In particular neither computation verifies an independent absolute comparison.

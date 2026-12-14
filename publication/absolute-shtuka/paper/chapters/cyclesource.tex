@@ -1,0 +1,92 @@
+\chap{A presentation by finite multisets and their limits}{cyclesource}
+We seek a description in which the power operations, the divisor test and the scalar line arise before we choose a word or a prime. We start with tensor products of multisets on the affine line. This gives a particular answer to the comparison problem of \cross{recognition}. The construction also makes it possible to specify which inputs to that problem we have retained.
+
+\subsection{The coefficient ring}
+For an ordinary ring $R$ use the series
+\[
+     \mathcal C(R)=1+Z R[[Z]],\qquad
+     \alpha(x)=(1-xZ)^{-1},\qquad \tau(f)=[Z]f .
+\]
+Addition of elements of $\mathcal C$ is multiplication of series. The empty multiset has series $1$. For finite lists of letters form a product by the rule
+\begin{equation}\label{eq:tensoralph}
+ \left(\prod_i\alpha(x_i)\right)\star
+ \left(\prod_j\alpha(y_j)\right)=\prod_{i,j}\alpha(x_i y_j).
+\end{equation}
+We require the coefficients through $Z^b$ to be polynomial laws in the input coefficients through the same order, for all $b$. A letter equal to zero may be inserted in either list. We use $\tau$ as the ordinary trace. A change of a letter to its $m$th power on every finite list will be denoted by $F_m$.
+
+\begin{lemma}\label{lem:multisets}
+These prescriptions define uniquely a functorial commutative ring with unit $\alpha(1)$, a ring homomorphism $\tau$ and commuting power operations $F_m$ with $F_m F_j=F_{mj}$. Computing $F_m$ through order $b$ is allowed to use input through order $mb$.
+\end{lemma}
+\begin{proof}
+For lists of at least $b$ variables, a coefficient of degree $k\le b$ in \eqref{eq:tensoralph} is separately symmetric, of degree $k$ in each alphabet. The integral theorem on symmetric polynomials expresses it in elementary functions through degree $k$. These are polynomials in the first $k$ coefficients of the corresponding series by taking the inverse series. Conversely those coefficients are algebraically independent in the indicated range by the triangular change from elementary functions. One proof of the integral assertion subtracts the product of elementary functions with the same highest lexicographic monomial as a given symmetric polynomial, successively in each degree. For a decreasing exponent sequence $\lambda$ the powers in that product are $\lambda_i-\lambda_{i+1}$, giving leading coefficient one. The same leading terms prove independence. Inserting zero letters proves stability as list length increases.
+
+This proves existence and uniqueness of the product laws. The corresponding degree for $F_m$ is $mk$, so the same proof works with the larger input bound. Every finite coefficient of the ring and power identities can now be tested on sufficiently long independent lists. They hold there by list operations. Additive inverses are reciprocal series. The coefficient of $Z$ gives the trace identity.
+\end{proof}
+
+Write $\tau_j=\tau F_j$. For the next result we impose a single condition on an element $d$ over a ring. For every map to an algebraically closed field $K$ require
+\begin{equation}\label{eq:geometricimage}
+  \operatorname{im}\bigl(d\star -:\mathcal C(K)\to\mathcal C(K)\bigr)
+                   =\ker\bigl(\tau:\mathcal C(K)\to K\bigr).
+\end{equation}
+Thus the only ordinary quotient left by multiplication is the trace. We impose this condition on divisors only. The arrows below are evaluated on all rings.
+
+\begin{theorem}[Geometric image criterion]\label{thm:geomimage}
+With their indicated ring laws the series identify naturally with the full presentation of \sref{31}. Condition \eqref{eq:geometricimage} is equivalent to exactly the three geometric tests there, including primitivity in positive characteristic.
+\end{theorem}
+\begin{proof}
+Factor uniquely
+\[
+       f(Z)=\prod_{j\ge1}(1-c_j Z^j)^{-1}.
+\]
+After the factors of lower index have been removed the coefficient of $Z^j$ determines $c_j$. These are mutually inverse integral polynomial changes at every truncation. By evaluation on independent finite lists,
+\[
+       \sum_{j\ge1}\tau_j(f) Z^j=Z f'(Z)/f(Z),\qquad
+       \tau_j(f)=\sum_{i\mid j} i c_i^{j/i}.
+\]
+Since the traces are ring homomorphisms, the laws are the full Witt laws on universal torsion-free rings by triangular injection and hence on all rings. The letter $\alpha(x)$ is the straight representative. We use additive ring notation below.
+
+In characteristic zero the traces identify the ring with the product of copies of $K$ by triangular inversion. The image criterion says precisely that the first trace vanishes and every other trace is a unit.
+
+In characteristic $p$ use the map
+\begin{equation}\label{eq:cycledecomp}
+       \mathcal C(K)\longrightarrow\prod_{p\nmid m} W_p(K),
+       \qquad f\longmapsto\bigl((F_m f)|_{1,p,p^2,\ldots}\bigr)_m .
+\end{equation}
+This is an isomorphism. In the coordinate of index $p^i$ in the $m$th component the newest variable $c_{mp^i}$ has coefficient $m$, and all others have smaller index. Indeed compare the trace at $mp^i$ with the $i$th ghost of the component universally, where cancellation of $p^i$ is valid. The coefficient $m$ is invertible in $K$, so recursion gives the inverse. The ring structure follows by restriction of the ghost laws.
+
+The trace $\tau$ is the first coordinate of the component $m=1$. In every other component surjectivity of multiplication means that the first coordinate $\tau_m(d)$ is nonzero, by the unit test. In component one the kernel is the image of $V_p$. Write $d^{(1)}=V_p(D)$ when $\tau(d)=0$. The identity $V_p(D)z=V_p(D F_p z)$ follows from ghosts. Over $K$ the Frobenius is coordinatewise $p$th power and is surjective by perfection. For the coordinate assertion compare successively the shifted ghost with the ghost of the coordinatewise powers over the integers. At stage $i$ the extra term is divisible by $p^{i+1}$ and each previous difference is divisible by $p$ before taking its indicated power. The binomial theorem then gives divisibility by $p^{i+1}$ for its weighted contribution. This proves the asserted congruence after cancelling $p^i$ universally. Consequently $V_p(D)$ generates the kernel exactly when $D$ is a unit, that is, when $c_p\ne0$. These are exactly the tests of \sref{31}.
+\end{proof}
+
+\begin{example}[Why a field test needs the image]
+Over $\overline{\mathbb F}_2$ in component one, the elements $V_2(1)$ and $V_2^2(1)$ both have trace zero. Every positive ghost in that component vanishes for both. Only the former generates the trace kernel. Indeed the latter has second ordinary coordinate zero and cannot produce $V_2(1)$ by multiplication. Set the other components to one using \eqref{eq:cycledecomp}. The example then satisfies every required nonvanishing test on indices prime to two in both cases.
+\end{example}
+
+\subsection{Marked equations and the two-term complex}
+The following choice specifies the geometric problem on the series ring. We use the three ordinary logarithmic charts of the ordered marked projective line. On each retain its local equation $a$ with $1-a$ a unit and lift it by the one-letter operation. The lift is forced among unital multiplicative natural laws on the affine monoid with trace the identity. Indeed each trace of such a law is a polynomial over $\Z$ in a universal variable $x$. Comparing coefficients in the multiplicativity identity makes it $x^{b_j}$ for some $b_j\ge0$. Since $\tau_{pj}\equiv\tau_j^p\bmod p$ on polynomials, equality of monomials modulo $p$ gives $b_{pj}=p b_j$. Starting with $b_1=1$ gives $b_j=j$ and universal trace injection proves uniqueness. On the local root charts this same lift is applied to the $p$th power of the section.
+
+For each divisor satisfying \eqref{eq:geometricimage} use the two-term complex of additive groups
+\begin{equation}\label{eq:cyclecomplex}
+                  \mathcal C(R)\xrightarrow{\ d\star-\ }\mathcal C(R).
+\end{equation}
+By a path from $A$ to $B$ we mean a degree-one element $k$ with $B-A=d k$. The paths form the action groupoid of this homomorphism. In changing the presentation to $d'=d v$ by a unit, degree-one elements of the new presentation map to the old ones by $v$. These conventions imply the sum $k+v k'$ on successive ordinary paths.
+
+On a chart a change of equation is a ratio $b$ with $a'=ba$ and a path from $1$ to $\alpha(b)$, keeping the ratio also at the marked zero. Composing ratios multiplies them and translates the second path by $\alpha(b)$ before addition. On a change of chart both equations are units. Use paths between the lifted ordinary points in a common affine coordinate. A change of coordinate $g$ transports a path from $A$ to $B$ by the divided difference of $g$ at these endpoints. For the complement this is $-1$, for the reciprocal it is $-1/(AB)$. On the unit open the passage from a ratio path to an ordinary one multiplies it by $\alpha(a)$. We impose faithfully flat descent of these data over the input rings.
+
+\begin{theorem}[Comparison for the series presentation]\label{thm:cyclesource}
+The resulting ringed groupoid after descent is equivalent to $\Y$. The equivalence preserves the ordinary coefficient ring, the three section lines, all orders of $\tau(d)$, the local root projection and the witness actions. On $p$-nilpotent tests the operation on the surviving component induced by $F_p$ gives the local modification problem of \sref{28}, including its integral inverse numerators.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:geomimage} objects are full Witt presentations satisfying precisely the field tests of \sref{31}. Ratios carry the single-label equations of \sref{3}. For a changed label write the homogeneous columns as $S_i(X_i,1)^{\rm tr}$ as in \sref{4}. The denominator $S_i$ on the overlap is a unit because it is one or a straight unit. The path $X_j-X_i=d_i k$ is equivalent to the lower-left witness $-S_i S_j k$. The determinant identity and the two first-column expansions of \sref{4} take path addition to \eqref{e:3}, without cancellation of $d_i$. These are identities on the full ring, since the expansions only use the two by two matrix laws. For inversion the composition formula follows also from
+\[
+   \frac{-k}{AB}+\frac{-v k'}{BC}
+       =\frac{-(k+v k')}{AC},
+       \qquad B-A=d k,\quad C-B=dv k' .
+\]
+Multiplication by $ABC$ cancels the two occurrences of $d v k k'$. Complementation is additive with sign. Thus the comparison includes inverse arrows and all strings.
+
+We have reached the full groupoid of \sref{31} before forgetting any coordinates. The restriction of \sref{33} is fully faithful on arrows and locally surjective on objects. Its cover adjoins the missing coordinates and inverts their mixed traces. The nonempty-fiber argument there applies to every base change, so the cover also refines any required pullback cover. In the reverse direction all constructions preserve the input ring and hence faithfully flat covers. This proves equivalence after descent with the specified coefficient rings. The equality of $\tau(d)$ and the first coordinate gives the assertion on orders. The section lines and their roots are preserved since the equations and recorded ratios are unchanged.
+
+On a $p$-nilpotent test first project to the surviving $p$-component, as in \sref{4}. The power $F_p$ shifts its ghosts and acts as the usual Witt Frobenius by universal injection. On a letter it raises the letter to its $p$th power. It respects the divided differences on the indicated opens. Thus taking this operation on the surviving component and restoring the irrelevant components up to their unique identifications gives exactly \sref{28}. We make no assertion that $F_p d$ satisfies the global field tests in all components. The divisor frame changes by the same $v_0^{-1}$ and the value of its map is still $t$. Therefore both inverse-numerator equations are carried to the identical equations. This last step needs no division at a zero of $t$.
+\end{proof}
+
+The hypothesis of a path in \eqref{eq:cyclecomplex} is substantial. For example the zero map in a complex of nonzero groups gives every object the entire source group as automorphisms. Its ordinary cokernel loses these arrows. Theorem~\ref{thm:cyclesource} derives the arithmetic comparison for the specified complex and marked paths. It does not deduce a path convention from the set of residual points.

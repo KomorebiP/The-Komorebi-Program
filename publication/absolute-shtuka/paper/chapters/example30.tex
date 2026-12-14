@@ -1,0 +1,29 @@
+\begin{example}[A doubled frame]
+At $Q=2$ the chord has length $1$ in the ordinary coordinate, while the additive response on $D$ is $\log 2$. Thus $e_2=D/\log 2$. At order $3$ the leading finite difference contributes $6/(\log 2)^3$. Its prime contribution is $\log 2+\log 3=\log6$. The balanced logarithmic cost per order is $-\log\log 2$. On the six graded lines it is $-15\log\log 2$. At $Q=1$ this calculation is read by continuity. Indeed $(Q-1)/\log Q=\int_0^1 Q^s\,ds$.
+\end{example}
+
+\subsection{A different use of the factorial series}\label{sec:bernoulli}
+The same scalar function of a displacement also appears in an earlier two-weight calculation. It is useful to check precisely what the resulting integrality restriction says. For a formal variable $u$ and an integer $d\ge1$ put
+\[
+ C_d(u)=\left[\left(\frac{u}{\log(1+u)}\right)^d\right]_{\le d},
+ \qquad \beta_d=[z^d]\frac{z e^z}{e^z-1}.
+\]
+Here the brackets in the definition of $C_d$ mean truncation through degree $d$. The variable $u$ plays the role of $q-1$ in this calculation.
+
+\begin{proposition}[A necessary top coefficient]\label{prop:beta}
+Let $b\in\Q$. For every prime $p$ set $s=(1+u)^p-1$ and $P=s/u$. Suppose there exists $U_p\in u\Q_p[u]$ of degree less than $d$, allowing zero, for which
+\[
+ U_p(s)+P^d\bigl(bC_d(u)-U_p(u)\bigr)\in\Z_p[u].
+\]
+Then $b\beta_d\in\Z$.
+\end{proposition}
+\begin{proof}
+The two terms involving $U_p$ have degrees at most $p(d-1)$ and $pd-1$, respectively. The polynomial $P$ is monic of degree $p-1$. The coefficient of $u^{pd}$ is therefore $b[u^d]C_d$. Taking a formal residue and using $u=e^z-1$ gives
+\[
+ [u^d]C_d=\operatorname{Res}_{u=0}\frac{du}{u\log(1+u)^d}
+ =\operatorname{Res}_{z=0}\frac{e^z\,dz}{(e^z-1)z^d}=\beta_d.
+\]
+For the substitution, the monomials $u^j\,du$ with $j\ne-1$ are exact, while $du/u$ becomes $dz/z$ plus a regular differential. The common rational coefficient is integral at every prime, hence is an integer.
+\end{proof}
+
+For $d=2$ this gives $b/12\in\Z$. For $d=3$ it gives no restriction because $\beta_3=0$. More generally the odd coefficients above degree one vanish since subtracting $z/2$ from the generating function gives an even series. This is one reason a single top coefficient cannot carry the full local classification. In the scalar problem the other coefficient conditions and winding equations remain in force \scite{147}{13, 29--30}. The proposition assumes a common rational $b$. It cannot manufacture one from unrelated local parameters.

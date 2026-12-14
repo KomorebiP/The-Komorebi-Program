@@ -211,7 +211,15 @@ class Renderer:
         for category,label in CATEGORY_LABELS.items():
             rows = [r for r in values if r['category']==category]
             if rows:
-                text += '\n## '+label+'\n\n'+table(['Work','Scope' if boundary else 'Focus']+(['Files'] if self.browser else []),self.rows(rows,page,boundary))
+                entries = self.rows(rows, page, boundary)
+                if page == 'research/README.md' and category == 'arithmetic':
+                    paper = (
+                        '[Toward an Absolute Shtuka](../publication/absolute-shtuka/README.md)',
+                        'Working paper on integral descent and ordered paths. The full dyadic first-tangent comparison modulo four reaches word length 46. Independent absolute recognition remains open.',
+                        '[Paper](../publication/absolute-shtuka/Toward_an_Absolute_Shtuka_Illustrated.pdf) · [Guide](../publication/absolute-shtuka/Komorebi_Visual_Guide.pdf) · [Proof status](../publication/absolute-shtuka/STATUS.md)',
+                    )
+                    entries.insert(0, paper if self.browser else paper[:2])
+                text += '\n## '+label+'\n\n'+table(['Work','Scope' if boundary else 'Focus']+(['Files'] if self.browser else []),entries)
         text += '\n'+extra if extra else ''
         text += '\nAll executable software is **beta and work in progress**.\n\n'+link('Reading guide','docs/START_HERE.md',page)+' · '+link('Complete component index','docs/COMPONENT_INDEX.md',page)+' · '+link('Collection','README.md',page)+'\n'
         self.put(page,text)
@@ -241,6 +249,9 @@ causal pairs modulo 900, with overlapping scopes. Coverage is 89,624/401,918 lab
 and select any of the 41,013 archived rational models by name or identifier. Browse targets under rational, four-lane full/tail, and 16 modular scopes; inspect exact values, construct checked certificates, compare plots, and save the shared selection in notebooks.
 [Unified workspace, compact indexes and audit](research/sequence-workspace-2026-11-29/README.md).
 [Construction and independent checks](research/sequence-inspector-2026-11-28/README.md).
+
+**Working paper** · [Toward an Absolute Shtuka](publication/absolute-shtuka/README.md) by Komorebi P.
+[Illustrated PDF](publication/absolute-shtuka/Toward_an_Absolute_Shtuka_Illustrated.pdf) · [Visual guide](publication/absolute-shtuka/Komorebi_Visual_Guide.pdf) · [Proof status and finite checks](publication/absolute-shtuka/STATUS.md) · [Lean sources](publication/absolute-shtuka/lean/README.md)
 
 ## Future Developments
 

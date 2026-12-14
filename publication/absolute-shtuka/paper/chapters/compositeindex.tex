@@ -1,0 +1,33 @@
+\subsection{All indices with two distinct prime factors of exponent one}
+Take the data of $\partial$. At an index $n=pr$ with $p<r$ distinct primes the proper nonzero terms of its ghost are fixed by the prime coordinates. We can decide the integral lifting question at every such index.
+
+\begin{proposition}\label{prop:twoindex}
+For the divisor-closed set consisting of the prime powers, $1$ and the extra index $pr$, a lift of $\partial$ over $\Z$ with admissible mixed ghost exists exactly for $(p,r)=(2,3)$. In that case $z_6=-1$ and the mixed ghost is $-1$.
+\end{proposition}
+\begin{proof}
+We have $w_{pr}=p+r+pr z_{pr}$. The value must be $1$ or $-1$. Since $1<p+r<pr$, the only possible solution has $z_{pr}=-1$ and $pr-p-r=1$. This says $(p-1)(r-1)=2$, with the unique indicated pair. Substitution proves the converse.
+\end{proof}
+
+\begin{example}[Two principal opens suffice at ten]
+An explicit cover at index ten is given by $D(7)$ and $D(3)$ in $\operatorname{Spec}\Z$. Here $D(k)=\operatorname{Spec}\Z[1/k]$. On the first use $z_{10}=0$ and on the second use $z_{10}=-1$. The ghosts are $7$ and $-3$, respectively. On $D(21)$ the arrow fixing the lower data has $v_1=1$ and $v_e=0$ for all prime powers $e>1$. Thus $w_{10}(v)=1+10v_{10}$ and the equation for the divisor is
+\[
+                   7(1+10v_{10})=-3,\qquad v_{10}=-1/7.
+\]
+Its inverse has ghost $-7/3$ and coordinate $-1/3$. The corresponding Witt product is the identity by the ghost equations in the torsion-free overlap. The arrow fixes the marked coordinate with zero witness.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\node (l) at (0,0) {$D(7),\quad w_{10}=7$};
+\node (r) at (8.3,0) {$D(3),\quad w_{10}=-3$};
+\node (t) at (4.15,1.65) {$D(21)$};
+\node (b) at (4.15,-1.65) {$\operatorname{Spec}\Z$};
+\draw[->] (t)--(l);\draw[->] (t)--(r);
+\draw[->] (l)--(b);\draw[->] (r)--(b);
+\draw[->,dashed] (l)--node[above] {$w_{10}(v)=-3/7$} (r);
+\end{tikzpicture}
+\caption{The solid arrows are localizations on spectra. The dashed comparison is over the intersection. Neither coordinate by itself gives an admissible integral ghost over the whole base.}\label{fig:coverten}
+\end{figure}
+
+The same construction works at the single extra index $pr$ using the constants $p+r$ and $p+r-pr$. They are relatively prime because $\gcd(p+r,pr)=1$. This finite cover deals with one mixed index at a time. For infinitely many indices the simultaneous extension in \sref{33} avoids assuming that infinitely many such choices can be made on one fixed finite open cover.

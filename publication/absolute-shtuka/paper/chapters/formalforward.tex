@@ -1,0 +1,99 @@
+\chap{The formal comparison on the arithmetic chart}{formalforward}
+We now compare the actual arithmetic chart at infinity with the real normalization. The comparison can be made through every formal order in characteristic zero. Keeping track of the ring in this assertion exposes an integral obstruction even for $XY$.
+
+\subsection{Removing all unit windings at once}
+Work with a regular system $A,G,W_h$ of Theorem~\ref{thm:cyclic} with its stated row factors. Put
+\[
+          R=\Q_p\langle w\rangle,\quad t=\log q,\quad
+              U\longrightarrow R[[t]],\qquad q\longmapsto e^t.
+\]
+In this section $t$ is the logarithmic letter parameter, not the trace of the Witt divisor. The homomorphism is injective by the coefficient description of \cross{puncture} and the formal inverse substitution. We allow a different bound on $p$ denominators at each degree of $t$. Write $\sigma_t$ for $x\mapsto e^t x$, and $\phi_0$ for $x\mapsto x^p$ on spatial coefficients. Thus $\varphi$ also sends $t$ to $pt$. The symbols $A_0,G_0,W_{h,0}$ denote specialization at $t=0$.
+
+\begin{theorem}[Simultaneous formal normalization]\label{thm:formalforward}
+There is a unique upper triangular invertible matrix $B(t,w)$ over $R[[t]]$ with $B(0,w)=I$ such that
+\[
+                 W_h\,\gamma_h B=B\qquad (p\nmid h).
+\]
+Its diagonal is $D(H(q))$ with $H(q)=t/(e^t-1)$. In the frames given by the columns of $B$ put
+\[
+       \widehat G=B^{-1}G\varphi B,\qquad
+       \widehat A=(\sigma_t B)^{-1}A B,\qquad
+       \mathsf T_t b=(\sigma_t b)\widehat A
+\]
+for spatial rows $b$. Then
+\begin{equation}\label{eq:formalcollapse}
+       \widehat G=G_0(w),\qquad
+       \mathsf T_t=\exp(t\nabla),\qquad
+       \nabla b=x\,\partial_x b+b\, [t]A .
+\end{equation}
+In particular no positive power of $t$ remains in the normalized Frobenius. Its compatibility equation is
+\[
+   ([t]A) G_0=x\partial_x G_0+pG_0\phi_0([t]A).
+\]
+\end{theorem}
+\begin{proof}
+At $t=0$ the mixed square gives $G_0\phi_0 W_{h,0}=W_{h,0}G_0$. The diagonal of the winding is one there. Induct on the first remaining upper gap $j>0$. Since the diagonal of $G_0$ is $D(p)$, each entry $b$ of that gap satisfies $\phi_0 b=p^j b$. In its formal spatial expansion at zero the constant vanishes, and the positive coefficients vanish first at indices prime to $p$ and then by induction on the valuation. The expansion is injective on $R$: clear a common denominator and use Lemma~\ref{lem:continuity} or reduce restricted series successively modulo $p^n$. Thus $W_{h,0}=I$. For any $h>1$ prime to $p$ the other square now gives $A_0^h=A_0$. A unipotent matrix of finite order in characteristic zero is identity by the finite logarithm. Hence $A_0=I$.
+
+Fix one such $h$. In degree $n>0$ the equation for $B_n=[t^n]B$ reads
+\[
+           (1-h^n)B_n=\sum_{i=1}^n [t^i]W_h\,h^{n-i}B_{n-i}.
+\]
+It has a unique solution. By commutation of winding squares $W_j\gamma_j B$ solves the same equation with the same initial matrix for every unit index $j$. Uniqueness gives all windings. The stated diagonal has this initial value and satisfies $([h]_q/h)H(q^h)=H(q)$.
+
+In the new frames every winding is identity. The mixed square becomes $\widehat G(t,w)=\widehat G(ht,w)$ and the step square becomes $\mathsf T_{ht}=\mathsf T_t^h$. The first forces a constant series. For the second use the ring of $\Q_p$-linear operators on spatial rows with formal series coefficients, extending the operators coefficientwise. The substitution in $w$ has an expansion of this kind, since $w/(e^t+(1-e^t)w)$ has constant $w$ and the Taylor substitutions of each restricted series converge coefficientwise. For a fixed derivative order the binomial coefficients of the monomials are integral and the restricted coefficients tend to zero. Now $\mathsf T_0=1$, so its formal logarithm exists. Comparing the two logarithms forces all coefficients except degree one to vanish since $h^n\ne h$ for $n\ne1$. The degree-one terms of $B$ and $(\sigma_t B)^{-1}$ cancel since $B_0=I$, giving the displayed generator. Finally the prime square reads $\widehat A G_0=(\sigma_t G_0)\varphi\widehat A$. Comparing first coefficients proves the last formula, including the derivative of the spatial matrix on the right.
+\end{proof}
+
+The normalization has no dependence on the auxiliary integer $h$. It does depend on a frame at confluence. The theorem also explains why simply substituting an arbitrary positive real character into an integral power series would have been unjustified. Even the coefficients after the reduction belong in general to a $p$-adic spatial ring.
+
+\subsection{Both fixed spatial endpoints}
+At $x=0$ and $x=\infty$ the coordinate $w$ is respectively one and zero. Both substitutions fix both values. At either endpoint choose the upper unipotent matrix $K$ satisfying $G_0 K=K D(p)$. It exists uniquely by distinct diagonal entries. It is integral over $\Z_p$. Indeed solve the column of index $j$ in reverse order. In row $i<j$ all terms of the right hand sum involve entries divisible by $p^i$ by the row factors, while the denominator is $p^j-p^i=p^i(p^{j-i}-1)$. Only a unit remains after division.
+
+\begin{corollary}[The two formal endpoint systems]\label{cor:formalend}
+At either endpoint, in the columns of $B K$, the unit windings are identity, the prime modification is $D(p)$ and the step is $\exp(tN)$ at zero or $\exp(tJ)$ at infinity, $J=N+M$. These are the same constant generators and comparisons as those in the normalized real endpoint frames of \cross{twosectors}.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:formalforward} gives the first two assertions after the constant conjugation. At the endpoint the spatial derivation vanishes. Write $L=K^{-1}([t]A)K$. The generator equation gives $L D(p)=pD(p)L$, so only the first upper band survives. Conjugation by an upper unipotent matrix preserves that band for a strictly upper triangular input. Since $f$ takes the values zero and one at the respective endpoints, the band is $N$ or $J$. Exponentiate. The endpoint calculation of \cross{splitloop} proves the real assertion. This compares the normalized systems without applying any map of $p$-adic scalars to real scalars.
+\end{proof}
+
+\begin{corollary}[Formal spatial neighborhoods]\label{cor:formalspatial}
+The identification with the constant endpoint system extends uniquely with the prescribed endpoint value to the formal spatial disc among comparisons preserving the normalized unit windings over $\Q_p[[t]]$. It respects the normalized modifications and windings there.
+\end{corollary}
+\begin{proof}
+Use $x$ or $1/x$ as variable. After the constant gauge at the endpoint, the connection matrix of \eqref{eq:formalcollapse} has constant $L=N$ or $J$. Solve for the spatial gauge with value identity reducing this connection to its constant part. In degree $j>0$ the operator to invert is $\pm j$ times identity minus the commutator with $L$. The commutator is nilpotent since left and right multiplication by $L$ commute and are nilpotent. Hence there is a unique solution by finite geometric inversion. This gauge is independent of $t$, so preserves the normalized windings. Exponentiation gives the step equation. Conversely the step determines the connection by its linear term. A gauge preserving the normalized windings is independent of $t$ by invariance under $t\mapsto ht$. After applying this gauge the modification satisfies the constant generator equation. In spatial degree $j>0$ the operator is $\pm j$ times identity plus a signed combination of left multiplication by $L$ and right multiplication by $pL$. It is invertible for the same reason, so every positive coefficient is zero. Its constant is $D(p)$.
+\end{proof}
+
+\subsection{The cost of comparing the actual chart at infinity}
+We compute the gauge of Corollary~\ref{cor:formalend} in the regular three-grade $XY$ model of \S\ref{sec:secondband}. In that model $K=I$. Let $u=q-1$, $R_h=[h]_q/h$. At $w=0$ one obtains
+\begin{equation}\label{eq:actualinfty}
+  G=D([p]_q),\qquad W_h=
+   \begin{pmatrix}
+     1&0&(uR_h)^2(h^2-1)/12\\
+     0&R_h&uR_h^2(h-1)/2\\
+     0&0&R_h^2
+   \end{pmatrix}.
+\end{equation}
+Indeed for an expansion in $x$ of a restricted series the value at $w=0$ is the actual constant coefficient minus the continuous extension of the positive coefficients at index zero. To see this on $w^b$ for $b>0$, its positive coefficients extend to $\binom{b-1}{b-1}=1$ at zero. Constants give zero positive coefficients. Pass to restricted sums at each precision. The prime coefficients of \eqref{eq:fourfunctions} vanish on multiples of $p$. For the winding put $Z=e^v$ and use the constant terms of the cancelled differences
+\[
+   \frac1{e^v-1}-\frac h{e^{hv}-1}\ \longrightarrow\ \frac{h-1}2,
+ \qquad
+   K(e^v)-h^2 K(e^{hv})\ \longrightarrow\ \frac{h^2-1}{12}.
+\]
+Here $K(Z)=Z/(Z-1)^2$ is the function of \cross{puncture}. Both substitutions compute the removable values of rational functions at $Z=1$. This proves \eqref{eq:actualinfty} including the signs.
+
+\begin{proposition}[An integral obstruction in the first mixed word]\label{prop:costinfty}
+For this frame the unique upper unipotent gauge normalizing the endpoint comparisons to $D([p]_q),D(R_h)$ with initial value $I$ is
+\[
+             Z(u)=\begin{pmatrix}
+                 1&0&-u^2/12\\
+                 0&1&-u/2\\
+                 0&0&1
+                 \end{pmatrix}.
+\]
+It also takes the step to $\exp(uJ)$. The least positive integer clearing both $Z$ and its inverse in all integral power series rings is $12$. At $p=2$ even the adjacent correction fails integrality.
+\end{proposition}
+\begin{proof}
+Multiply out $Z(u)D(R_h)Z(q^h-1)^{-1}$ using $q^h-1=hR_hu$. This is exactly \eqref{eq:actualinfty}. Similarly $Z(u)D([p]_q)=D([p]_q)Z(q^p-1)$. With $A_\infty=(I+uN)(I+uM)$ one checks $A_\infty Z(u)=Z(u)\exp(uJ)$, the upper right coefficient being $u^2/2$ on each side. Consequently $Z(u)D(H(q))$ is $B$ of Theorem~\ref{thm:formalforward} by uniqueness. This proves uniqueness with the specified diagonal. The strictly upper part squares to zero. The coefficient of $u^2$ in the top right entry has denominator twelve in lowest terms, giving necessity and sufficiency.
+\end{proof}
+
+\subsection{The outstanding integral comparison}
+Thus the actual arithmetic system on the second chart, including its germs of all spatial orders, has the same normalized endpoint model as the real system in characteristic zero. This calculation sharpens the last qualification in \cross{splitloop}. A proof of independent integral recognition still needs compatible changes on the overlaps of the two arithmetic charts, with the given lattices and all witnesses on torsion tests, and a justification of the real comparison from that source. The unique formal normalization here is not integral in general. Even replacing the lattice by one with denominator twelve in the example would require a descent argument for that change. The original effective integral modifications remain intact. The obstruction concerns a proposed identification of frames.

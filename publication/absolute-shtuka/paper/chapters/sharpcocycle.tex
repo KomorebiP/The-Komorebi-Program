@@ -1,0 +1,92 @@
+\subsection{An exact extension group on the zero fiber}\label{sec:torsionclass}
+The factor $k$ in \sref{11} can be attained. We compute the extension group where this first occurs. Throughout this calculation we work on $\mathcal H$, so $t=0$ and the weight-line transition is $v_0$. We consider underlying bundles with identified end terms, with no Frobenius specified.
+
+Let $\mathcal E_k$ denote the additive group of equivalence classes of sequences
+\[
+              0\longrightarrow\mathcal O\longrightarrow E
+                 \longrightarrow\mathcal L^k\longrightarrow0 .
+\]
+On each affine chart the quotient is free and a splitting exists. The transport in a splitting and the change on replacing a splitting are given by
+\begin{equation}\label{eq:splitc}
+ A_c(\gamma)=
+ \begin{pmatrix}1&c(\gamma)\\0&v_0(\gamma)^k\end{pmatrix},
+ \qquad
+ (\delta_k B)(\gamma)=v_0(\gamma)^k B_{\rm target}-B_{\rm source}.
+\end{equation}
+Multiplication in traversal order gives \eqref{e:7}. Upper unipotent changes give precisely addition of $\delta_k B$. Conversely any such cocycle gives the transition on the split chart modules. Addition of cocycles gives addition of extensions, as one sees by taking the fiber product over the common quotient and adding the two kernel coordinates.
+
+\begin{theorem}[The exact cost of one weight]\label{thm:exactcost}
+For every integer $k>1$ there is an isomorphism
+\[
+          \mathcal E_k\xrightarrow{\ \sim\ }\Z/k\Z,\qquad
+          [c]\longmapsto B(\partial,2)\pmod k,
+          \qquad k c=\delta_k B .
+\]
+Here $B$ is the unique integral solution of the last equation. There is a representative of the class of $1$ whose unique rational splitting correction has denominator exactly $k$.
+\end{theorem}
+
+\begin{proof}
+By \sref{11} the indicated $B$ exists and is unique. The translation coefficient $A$ there is zero because $k>1$ and the spatial rings are integer-torsion-free. Changing $c$ by $\delta_k b$ changes $B$ by $kb$. This proves that evaluation modulo $k$ is well defined and additive.
+
+We prove injectivity without assuming that a mixed witness has a prescribed integral first coordinate. Over $\partial$ reduce $B$ modulo $k$. On every mixed arrow with $v=1$ the equation says that its values at the two ends agree. Such an arrow exists faithfully flat locally by \sref{10}, also after reduction modulo $k$. Hence the three restrictions glue to an ordinary function on $\mathbb P^1_{\Z/k\Z}$. It is a constant by comparing the polynomial expansions in $x$ and $1/x$ in the Laurent ring. Its value is the evaluation at $(\partial,2)$.
+
+If this value vanishes, the reduction of $B$ on every $\partial$ chart vanishes. For any other divisor at $t=0$ choose a faithfully flat local arrow to $\partial$. Then $B_{\rm source}=v_0^k B_{\rm target}$ modulo $k$, so $B$ vanishes modulo $k$ on that cover and hence on the chart itself. Thus $B=kb$ in the chart rings. Integer torsion-freeness of the arrow rings gives $c=\delta_k b$.
+
+To construct a generator, write $p^a\Vert k$ and $m_p=k/p$ for each $p\mid k$. Put $b_p(d)=b_{p,1}(d)$ in this proof. Choose integers $\lambda_p$ with
+\[
+                 \sum_{p^a\Vert k}\lambda_p\,k/p^a=1
+\]
+by the gcd of these complementary divisors. Define one regular chart function at all spatial points by
+\begin{equation}\label{eq:generator}
+             B(d)=\sum_{p^a\Vert k}\lambda_p\,
+                         \frac{k}{p^a}\, b_p(d)^{-m_p}.
+\end{equation}
+It has value one at $\partial$. Since $t=0$, \eqref{e:2} gives $b_p(dv)=b_p(d)w_{p,1}(v)$. The contribution of this prime to $\delta_k B/k$ is
+\[
+       \frac{\lambda_p b_p(d)^{-m_p}}{p^a}
+       \left[\left(1-\frac{p v_{p,1}}{w_{p,1}(v)}\right)^{m_p}-1\right].
+\]
+The denominator $w_{p,1}(v)$ is a unit. If $y\in 1+p^b A$ for any commutative ring $A$ and $b\ge1$, then $y^p\in1+p^{b+1}A$ by the binomial formula. Applying this $a-1$ times, since $v_p(m_p)=a-1$, shows that the bracket has a polynomial factor $p^a$. Thus $c=\delta_k B/k$ is integral. The cocycle identity follows by rational calculation and torsion-freeness on strings. This gives the required generator. The only rational function producing $c$ as a coboundary is $B/k$ by the vanishing of invariant splitting changes in \sref{11}. Its value at the integral point is $1/k$, so a smaller positive denominator is impossible.
+\end{proof}
+
+\begin{example}[One class of order six]\label{ex:sixclass}
+Take $k=6$. The identity $3-2=1$ gives
+\[
+                  B(d)=3 b_2(d)^{-3}-2 b_3(d)^{-2}.
+\]
+On the stabilizer of $\partial$ the cocycle is $(v_0^6-1)/6$. Its integrality follows from the two relations
+$v_0^2+2v_{2,1}=1$ and $v_0^3+3v_{3,1}=1$. The full formula \eqref{eq:generator} is needed away from this frame. No multiplication of the class by $2$ or by $3$ alone makes it split. Multiplication by $6$ does.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\node (a) at (0,0) {$c$};
+\node (b) at (4,0) {$kc=\delta_k B$};
+\node (c) at (9,0) {$B(\partial,2)\bmod k$};
+\node (d) at (0,-1.8) {$c+\delta_k b$};
+\node (e) at (4,-1.8) {$\delta_k(B+kb)$};
+\node (f) at (9,-1.8) {$B(\partial,2)\bmod k$};
+\draw[->] (a)--node[above] {$\times k$} (b);
+\draw[->] (b)--node[above] {evaluate $B$} (c);
+\draw[->] (d)--node[below] {$\times k$} (e);
+\draw[->] (e)--node[below] {evaluate $B+kb$} (f);
+\draw[->] (a)--(d);\draw[->] (b)--(e);
+\draw[double] (c)--(f);
+\end{tikzpicture}
+\caption{Changing the chart splitting moves $B$ by an integral multiple of $k$. Detection of the class uses one value after the descent to the ordinary projective line.}\label{fig:cocycle}
+\end{figure}
+
+\begin{corollary}[A lower bound at a fixed deformation order]\label{cor:toplayer}
+At $t^L=0$, fix a weight gap $j\ge1$ with $k=j+L-1>1$. There is an integral two-line transport with diagonal $1,U^j$ for which an identity-graded rational comparison with the split transport requires denominator exactly $k$. Consequently a universal clearing integer for all such comparisons in gaps $1$ through $d$ must be divisible by
+\[
+                      \operatorname{lcm}(L,L+1,\ldots,L+d-1).
+\]
+\end{corollary}
+\begin{proof}
+Set $r=L-1$. Send the generator $c$ just constructed to the top layer by multiplication by $t_{\rm source}^r$, using Lemma~\ref{thm:flat}. This is independent of the lifts of its coefficients. On a composite the second term is multiplied by $U^j$ from the first transport and by $v_0^r$ from the change of layer. Their effect on the coefficient is $v_0^{j+r}$, so the result satisfies the cocycle equation for diagonal $1,U^j$. The change by $t^r B/k$ produces this entry from the split one. It is the unique rational change with specified diagonal by the positive character argument in \sref{13}.
+
+If an integer $n$ clears the entry of this change, its integral representative has zero reduction below the top layer by torsion-freeness of the lower quotient. Its top coefficient must then be $nB/k$. Evaluation at $(\partial,2)$ forces $k\mid n$. This proves the lower bound for each gap separately. A possible factor one imposes no condition.
+\end{proof}
+
+At $d=5,L=2$ the common lower bound is $60$ and the constructive upper bound of \eqref{e:10} is $86400$. The example settles the exact cost of one layer. We now account for the cancellation between successive layers of a longer flag.

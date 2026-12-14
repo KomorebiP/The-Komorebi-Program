@@ -1,0 +1,139 @@
+{
+  "degree_and_denominator_order": {
+    "11": [
+      10,
+      1
+    ],
+    "13": [
+      12,
+      1
+    ],
+    "17": [
+      16,
+      1
+    ],
+    "19": [
+      18,
+      1
+    ],
+    "2": [
+      2,
+      3
+    ],
+    "23": [
+      22,
+      1
+    ],
+    "3": [
+      2,
+      1
+    ],
+    "5": [
+      4,
+      1
+    ],
+    "7": [
+      6,
+      1
+    ]
+  },
+  "groups": {
+    "V_instead_of_VF_control": 1,
+    "XYXY_obstruction": 1,
+    "artin_hasse_product": 16,
+    "commuting_jets": 75,
+    "conjugator_ambiguity": 48,
+    "determinant_correction": 15,
+    "digit_units": 538,
+    "disjoint_matrix_entries": 2035,
+    "double_trace": 5,
+    "dyadic_signs": 1,
+    "first_denominator": 9,
+    "first_winding_term": 15,
+    "flag_composition": 48,
+    "flag_intertwining": 288,
+    "flag_row_factors": 144,
+    "ghost_valuation": 15,
+    "impossible_3adic_ghosts": 81,
+    "inconsistent_charts": 1,
+    "integral_mixed_solution": 4,
+    "integral_shift": 16,
+    "integral_unit_ratio": 70,
+    "inverse_trace_polynomial": 15,
+    "missing_prime_control": 25,
+    "mixed_V1_ghost": 11,
+    "noncommuting_control": 12,
+    "nonlinear_word_rows": 48,
+    "normalized_projection": 12,
+    "odd_winding_square_root": 7,
+    "ordered_inertia_substitution": 1476,
+    "path_word_kernel": 2035,
+    "prime_residue": 15,
+    "projected_equivariance": 108,
+    "pure_exponential": 16,
+    "quadratic_higher_ghosts": 2949,
+    "quadratic_two_congruences": 2949,
+    "reverse_word_control": 9,
+    "same_mixed_endpoints": 44,
+    "square_factor": 100,
+    "strict_recovery": 15,
+    "substitution_composition": 24,
+    "triple_transport": 324,
+    "unit_cocycle": 75
+  },
+  "jet_degree": 12,
+  "quadratic_rings": {
+    "2": {
+      "first_pass_second_fail": 0,
+      "n": 1,
+      "s": 1,
+      "soluble": 2,
+      "tested": 8
+    },
+    "3": {
+      "first_pass_second_fail": 6,
+      "n": 1,
+      "s": 0,
+      "soluble": 0,
+      "tested": 63
+    },
+    "5": {
+      "first_pass_second_fail": 18,
+      "n": 2,
+      "s": 0,
+      "soluble": 2,
+      "tested": 575
+    },
+    "7": {
+      "first_pass_second_fail": 42,
+      "n": 1,
+      "s": 0,
+      "soluble": 98,
+      "tested": 2303
+    }
+  },
+  "run_status": "completed",
+  "total": 13695,
+  "witness_coordinates": {
+    "2": [
+      "-1",
+      "-1",
+      "-1"
+    ],
+    "3": [
+      "-1",
+      "0",
+      "0"
+    ],
+    "5": [
+      "0",
+      "0",
+      "0"
+    ],
+    "7": [
+      "0",
+      "0",
+      "0"
+    ]
+  }
+}

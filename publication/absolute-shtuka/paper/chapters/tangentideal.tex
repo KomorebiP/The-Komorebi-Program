@@ -1,0 +1,58 @@
+\subsection{What the witness equation permits}
+Use the rooted chart of \sref{4} with $d=P([q])$. Fix the divisor frame. For a square-zero variable $\epsilon$ consider the recorded ratio $1+\epsilon a$ and a witness with ordinary Witt coordinates $\epsilon h_i$ for $i\ge0$. The equation $[1+\epsilon a]^p=1+d h$ is precisely
+\begin{equation}\label{eq:tanideal}
+                  P_i h_i=p a\quad (i\ge0).
+\end{equation}
+Here we use $\epsilon h_i$ for the coordinates of the whole witness denoted by $h$. In fact the ghosts of a Witt vector with these coordinates are $\epsilon p^i h_i$. Multiplication by $d$ acts diagonally by $w_i(d)$ on the coordinates, and the coordinates of $[1+\epsilon a]^p-1$ are all $\epsilon p a$. These are polynomial identities proved by ghost injection over torsion-free variables with $\epsilon^2=0$, so they remain true on rings killed by $p$. Recording the ratio makes the test meaningful even at the marked zero.
+
+\begin{theorem}[Exact ideal of directions]\label{thm:ideal}
+Let $A=A_{n,w}$ or $A_n$ and write $e=e_n$, $s=s_n$. The image of the space of solutions of \eqref{eq:tanideal} under projection to $a$ is
+\begin{equation}\label{eq:twoideal}
+ I_n=\Delta_n A+\Delta_n\frac{u^{e-s}}p A .
+\end{equation}
+Over $A$ the projection is injective. For every nonempty alternating word this is also exactly the ideal of scalars $a\in A$ for which $a\mathsf D$ preserves the integral rows over $A_{n,w}$. For $n=1$ the ideal is principal. For $n>1$ it needs two generators at $(p,u,z_n)$ with the spatial variable omitted.
+\end{theorem}
+\begin{proof}
+In $A[1/p]$ the factors $P_i$, $i<n$, are pairwise comaximal by the polynomial Euclidean algorithm over $\Q_p$. The quotient by each is the cyclotomic field with restricted spatial coefficients when present. For the latter assertion one can divide in the variable $u$ by the monic polynomial $P_i$. Here are details concerning the topology. Use the weighted norm defined by $\nu$. In reducing a monomial $u^j$ with $j\ge e_{i+1}$, replacing $u^{e_{i+1}}$ by lower terms of $-P_i+u^{e_{i+1}}$ never lowers weight, since those coefficients are multiples of $p$. The quotient terms lose at most $e_{i+1}$ in weight. Thus quotients and remainders of a converging series converge, with remainder of degree less than $e_{i+1}$. Its evaluation is injective by the field basis. The claim follows, and the quotient is a domain by expansion in $w$.
+
+It follows that \eqref{eq:tanideal} forces $a=\Delta_n b$ for $b\in A[1/p]$, with $\nu(b)\ge-s$ since $a$ is integral. Conversely this inequality suffices. For $i<n$ put
+\[
+                  h_i=b\prod_{\substack{0\le j<n\\j\ne i}}P_j .
+\]
+The product has weight at least $s$, by subtracting at most $e$ from $e+s$. For $i\ge n$ take $h_i=a/(P_i/p)$. Thus all witnesses exist and they are unique since the ring is a domain. In the monic basis $u^r z_n^k$ with $0\le r<e$, the bound on $b$ allows a single factor $1/p$ precisely for $r\ge e-s$. This proves \eqref{eq:twoideal}.
+
+For the operator, the bound in Theorem~\ref{thm:tower} proves sufficiency because $a\mathsf D=b\mathsf K_n$. For necessity, if the operator is integral, reduction of $a\mathsf K_n=\Delta_n(a\mathsf D)$ at each primitive order $p^{i+1}$ forces $a$ to vanish there. Indeed $\mathsf K_n$ is the smaller return times the remaining factors, which at that root are powers of $p$. Some adjacent entry is nonzero in the domain by \eqref{eq:resn}. Hence $\Delta_n$ divides $a$ after inverting $p$. The preceding weight argument applies.
+
+For $s=0$ the second generator is $z_n$ times the first. For $0<s<e$ multiply the fractional factor $A+(u^{e-s}/p)A$ by $p$. The result is $(p,u^{e-s})$. In the local ring at the stated ideal neither generator divides the other. Modulo $p$ the indicated power of $u$ is nonzero, and modulo $u$ the element $p$ survives by setting $z_n=0$. A principal ideal with two generators in a local domain has one of the two as a generator, since their coefficients relative to a generator must generate the unit ideal. This proves the assertion.
+\end{proof}
+
+\begin{corollary}[No single bounded direction]\label{cor:boundedzero}
+Over the original ring $U$ the only solution of \eqref{eq:tanideal} is zero. For a nonempty alternating system the only scalar $a\in U$ for which $a\mathsf D$ preserves the original integral rows is zero.
+\end{corollary}
+\begin{proof}
+In the witness case $p a$ is divisible by each $P_i$. In the operator case evaluation on constant basis rows and the identity $\Delta_n(a\mathsf D)=a\mathsf K_n$ imply vanishing of $a$ at every primitive order, exactly as above. In either case $a$ vanishes at all those characters. Division by $P_i$ in $U$ is integral. Indeed in reducing $u^j$ each decrease of the exponent by at most $e_{i+1}$ gains a factor $p$ in the remainder, so the reductions converge in $(p,u)$, including the quotient terms before each reduction. Evaluation detects the remainder. Thus $a\bmod p$ is divisible by $u^{e_{i+1}}$ for every $i$, so it is zero. Divide $a$ by $p$ and repeat the vanishing argument in the characteristic-zero fields. Separation gives $a=0$, and regularity gives the assertion on the witnesses.
+\end{proof}
+
+\begin{example}[The second generator at four]
+For $p=n=2$ the two directions are $\Delta_2=(2+u)(1+z_2+u)$ and $u\Delta_2/2$. The latter is integral since $u(2+u)/2=u+z_2$. The quotient $u/2$ itself is not integral. In degree zero for $\nu$, the second direction has initial form $z_2(1+z_2)$. This direction survives away from the two indicated points of the special line even though the first direction reduces to zero.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\node(a) at (0,0) {$I_n$};
+\node(b) at (5.5,0) {$\{(a,(h_i)):\ P_i h_i=pa\}$};
+\node(c) at (0,-1.8) {$A_{n,w}$};
+\node(d) at (5.5,-1.8) {$\operatorname{End}_{A_n}(A_{n,w}^{d+1})$};
+\draw[->](a)--node[above]{$\simeq$}(b);
+\draw[->](a)--node[left]{$a$}(c);
+\draw[->](b)--node[right]{$\text{differentiation}$}(d);
+\draw[->](a)--node[below,sloped,pos=.52]{$a\mathsf D$}(d);
+\end{tikzpicture}
+\caption{The two descriptions of an integral direction. The diagonal and the right side agree by Theorem~\ref{thm:derivative}. The symbol determines the scalar on the lower left.}
+\label{fig:tangent}
+\end{figure}
+
+The zero result concerns a compatible integral direction in the original coefficient ring. It leaves the entire system of ideals on the increasing discs. Even at a fixed radius the solution module on a torsion test must be defined by \eqref{eq:tanideal}. Its formation need not commute with tensor product. We next retain all its coordinates when changing charts.
+
+\input{chapters/radiusrestriction}

@@ -1,0 +1,67 @@
+\clearpage
+\begingroup
+\setcounter{section}{0}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\theHsection}{s153.\arabic{section}}
+\renewcommand{\theHtheorem}{s153.\thesection.\arabic{theorem}}
+\renewcommand{\theHequation}{s153.\thesection.\arabic{equation}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\sqb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\Mref}[1]{\cite[\S#1]{s153:K}}
+\newcommand{\opref}[2]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/#1-December-11-2026/build/main.tex}{\emph{#2}}}
+\addtocontents{toc}{\protect\vspace{-2pt}}
+\part[Gaussian binomial returns]{Gaussian Binomial Returns and~the~Absolute~Shtuka~Comparison}\label{volume:s153}
+\markboth{KOMOREBI P.}{\MakeUppercase{Supplement 153. Gaussian binomial returns}}
+\noindent {\small\textsc{Abstract.} We construct a family of terminating solutions of the cyclic two-state equation from exterior and symmetric powers of ordinary jets on the ordered projective line. Their leading coefficients are centered Gaussian binomial coefficients. Prime and winding ratios determine all endpoint jets of the punctured comparisons. The ordinary central binomial sequence recovers the normalized prime classes by a factorial quotient, and its real moments recover the confluence matrix and the based length. We also determine exactly how much of a characteristic-$p$ Witt witness can be seen by a unipotent flag of fixed length. The comparison still requires a marked source and a choice of primitive character.\par}
+\section{Introduction}
+Consider the two integer sequences
+\[
+             b_n=\binom{2n}{n},\qquad
+             a_n(1)=(-1)^n\binom{2n-1}{n-1}\quad(n\ge1).
+\]
+The identity $b_n=2(-1)^na_n(1)$ is elementary. We ask which data of a filtered comparison we can recover before and after specializing a polynomial lift of this identity. The two trace constructions of Section~\ref{s153:sec:geometry} give the lift
+\begin{equation}\label{s153:eq:base}
+ B_n(q)=\sqb{2n}{n},\qquad
+ a_n(q)=(-1)^n q^{-n(n-1)/2}\sqb{2n-1}{n-1}.
+\end{equation}
+The brackets denote Gaussian binomial coefficients. We set $B_0=a_0=1$. The coefficient $a_n$ is an integer Laurent polynomial. It counts, with the displayed sign and centering, partitions in an $(n-1)$ by $n$ rectangle. We will use the elementary product formula, which also follows from the recursion separating partitions according to whether a maximal part occurs.
+
+\subsection{The comparison problem}
+At infinity the alternating system of \cite{s153:K} has one nilpotent shift in each length. Its bounded comparison classes $\lambda_{p,r}$ survive at odd weights. The prime and real systems have different coefficient rings. We ask for one explicit arithmetic input from which both calculations follow. The statements that use \cite{s153:K} refer to its specified cyclic systems. We do not assume an identification with an independent absolute geometry.
+
+The prime class of weight $r$ is recovered here with the factor $(r-1)!$. For $x$ a nonnegative multiple of $p$ put $b(x)=b_x$. The analytic germ determined by
+\[
+            x\longmapsto \log_p\frac{b(x)}{b(x/p)}
+\]
+has coefficient $(r-1)!\lambda_{p,r}$ in degree $r$. At the real place the same moments determine the log of the confluence matrix by a reflection identity. At $q\ne1$ the centered coefficients themselves recover the two semilinear comparisons. We prove the statements separately to specify precisely where each limit takes place.
+
+\subsection{Relation to the motivating papers}
+The path construction in \cite{s153:OZ} compares several realizations of a common object. Its relative faces at distinct ordinary endpoints also give the simplices of iterated integration for the real equation here. The orbit theorem of \cite{s153:OM} requires a compatible cohomological presentation. A family of numerical coefficients does not supply one. The tensor functionals of \cite{s153:OA,s153:OT} concern placed tensors with local norms. We do not use them to assign a primitive vector to our normal line.
+
+The filtration on positive Witt coordinates in \cite{s153:OV} and the use of integral probes in \cite{s153:OB} suggest a separate question about the smallest weight needed to distinguish two arrows with identical endpoints. We compute that weight below. No theorem on transcendence, heights or the abc conjecture is used in our proofs.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,font=\small]
+\node (a) at (0,0) {centered Gaussian coefficients $a_n(q)$};
+\node (b) at (-3.3,-1.35) {terminating solutions};
+\node (c) at (3.3,-1.35) {ordinary moments $b_n$};
+\node (d) at (-3.3,-2.68) {prime and winding jets};
+\node (e) at (3.3,-2.68) {prime classes and real length};
+\draw[->] (a)--node[above left] {interpolation} (b);
+\draw[->] (a)--node[above right] {$q=1$} (c);
+\draw[->] (b)--node[left] {ratios} (d);
+\draw[->] (c)--node[right] {two limits} (e);
+\end{tikzpicture}
+\end{center}
+
+\input{s153/geometry}
+\input{s153/eigen}
+\input{s153/returns}
+\input{s153/moments}
+\input{s153/witness}
+\input{s153/status}
+\clearpage
+\endgroup

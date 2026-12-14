@@ -1,0 +1,76 @@
+\chap{An arithmetic source from Frobenius lifts}{freecomparison}
+In \cross{cyclesource} we began with multisets and prescribed a complex of paths. Here we start with rings on which prime powers admit commuting lifts. We derive the coefficient algebra from a free object and the path law from a second universal property. We retain the ordered three-pointed line, ordinary affine faithfully flat descent, and the requirement that a geometric residue be the ground field. We will distinguish what these inputs force from a recognition statement allowing the inputs themselves to vary.
+
+\subsection{The free coordinate}
+Let $\mathcal F$ be the category of integer-torsion-free rings $S$ with commuting ring endomorphisms $\phi_p$ such that $\phi_p(a)-a^p\in pS$. Morphisms commute with them. Write $\phi_n=\prod_p\phi_p^{v_p(n)}$. Consider the problem of freely adjoining one element to the initial object of $\mathcal F$.
+
+\begin{theorem}[The free coordinate and its points]\label{thm:freecoordinate}
+The forgetful functor to sets on $\mathcal F$ is represented by a ring $B$ with one distinguished element $c$. Addition and multiplication of the distinguished elements in the free ring on two generators make
+\[
+                   A(R)=\operatorname{Hom}_{\rm rings}(B,R)
+\]
+a ring on every ordinary test $R$, including torsion tests. Its evaluation at $c$ is a ring map $\tau:A(R)\to R$. Precomposition gives commuting operations $F_n$. These objects and operations agree with the series ring, trace and powers of \cross{cyclesource}.
+\end{theorem}
+\begin{proof}
+We construct the representing object to verify existence. Use independent variables $c_j$, $j\ge1$, over $\Z$, put $c=c_1$ and set
+\[
+                   w_n=\sum_{j\mid n} j c_j^{n/j}.
+\]
+We recall the divisibility argument. If a sequence $b_n$ in $S$ satisfies
+\[
+             b_n\equiv\phi_p(b_{n/p})\pmod {p^{v_p(n)}S}
+                              \quad(p\mid n),
+\]
+then $b_n=\sum_{j\mid n}j x_j^{n/j}$ for unique $x_j\in S$. Suppose the earlier coordinates known. Compare the partial sum for $n$ with the lifted sum at $n/p$. The indices dividing $n$ but not $n/p$ are multiples of $p^{v_p(n)}$. For $j\mid n/p$ compare $x_j^p$ and $\phi_p(x_j)$, then raise to the power $n/(pj)$ and multiply by $j$. Each further $p$th power gains one factor of $p$ in the difference by the binomial theorem. This proves divisibility of the remaining error by each prime power in $n$, hence by $n$ by comaximality. Torsion-freeness gives uniqueness. The same comparison proves the congruences for any list of the displayed form.
+
+First give the polynomial ring the auxiliary endomorphisms raising the independent variables to prime powers. With these lifts $w_{mn}$ as a sequence in $n$ satisfies the congruences, even with precision $v_p(mn)$ at $p\mid n$. Thus there is an integral substitution $\Phi_m$ sending $w_n$ to $w_{mn}$. The substitutions compose by triangular injection. To check $\Phi_p(c_j)\equiv c_j^p\bmod p$, compare $w_{pn}$ with the sum for $w_n$ evaluated on $c_j^p$. The omitted indices are all multiples of $p^{v_p(n)+1}$. Inductively the earlier coordinate differences each contribute a multiple of that same power after exponentiation and multiplication by their index. It follows that $n(\Phi_p(c_n)-c_n^p)$ is divisible by $p^{v_p(n)+1}$, proving the claim over $\Z$. Use the $\Phi_p$ as the required structure.
+
+For $a\in S$ take $b_n=\phi_n(a)$. The congruences are identities. The resulting unique map sending $w_n$ to $\phi_n(a)$ commutes with the lifts by evaluation on the $w_n$ and torsion-freeness. Conversely sending $c$ to $a$ forces all these values. The same construction in disjoint sets of variables gives the free objects on any finite number of elements. Ring identities for the resulting co-operations follow by evaluating on the free generators. Their ghost formulas are componentwise addition and multiplication. The factorization in Theorem~\ref{thm:geomimage} now identifies the ring and powers, first universally over the integers and then over arbitrary $R$. No attempt was made to divide by an integer in $R$.
+\end{proof}
+
+The ordinary multiplicative line also has a distinguished place in this construction. Give $\Z[T]$ its lifts $T\mapsto T^p$. The map $B\to\Z[T]$ carrying $c$ to $T$ induces the one-letter lift $\alpha$ on points. It is forced by freeness. On the open torus we may invert $T$. In particular the powering of this letter and the powering on coefficients have the same origin.
+
+\subsection{The quotient with a specified nullhomotopy}
+We require the equation of a divisor to become zero with a specified isomorphism to zero. More precisely use groupoids internal to commutative rings. Their object and arrow sets are rings and all structure maps are ring homomorphisms on the appropriate fiber products. A ring maps in as a discrete groupoid. For a ring $A$ and $d\in A$ ask for the universal such groupoid under $A$ with an arrow $0\to d$. This requirement specifies a universal problem before choosing any witnesses.
+
+\begin{theorem}[The universal quotient]\label{thm:nullarrow}
+The universal groupoid has object ring $A$, arrow ring $A[e]/(e^2-de)$, source and target evaluation at $e=0,d$ respectively, and distinguished arrow $e$. Its connected components form $A/(d)$ and the automorphisms of zero form the additive group $\operatorname{ann}_A(d)$.
+\end{theorem}
+\begin{proof}
+An arrow $x+he$ has endpoints $x,x+dh$. The identity is the constant polynomial. Composition adds the two $e$ coefficients in their common frame, and inversion negates the coefficient starting at the new point. These maps respect ring operations. For example multiplication of two arrows gives coefficient $xk+yh+dhk$ for initial values $x,y$ and increments $h,k$. On composing, the two cross terms come from the new initial values. This proves the interchange law directly.
+
+In any receiving groupoid write $i$ for its identity map on objects. The product of an arrow of target zero and one of source zero is zero. Indeed compose the first with the zero arrow, and the zero arrow with the second, and use multiplicativity of composition. Thus for the chosen $\beta:0\to f(d)$ we have $(\beta-i(f(d)))\beta=0$. The only possible ring map on arrows is
+\[
+              x+he\longmapsto i(f(x))+i(f(h))\beta .
+\]
+It exists by this relation, and preserves composition since the composite of arrows $b,b'$ through $y$ in an additive groupoid is $b+b'-i(y)$. This last formula follows by adding the pairs $(b,i(y))$ and $(0,b'-i(y))$. The assertions on components and automorphisms follow from the endpoints.
+\end{proof}
+
+This property is different from asking for an ordinary quotient set. In particular, the element $e$ still records an arrow when $d=0$. For $d'=dv$, $v$ a unit, the comparison to the original quotient sends $e'$ to $ve$ by universality. A change of presentation therefore has a prescribed effect on every path.
+
+\subsection{Logarithmic markings and the comparison}
+Here is the source we obtain. Use $A=A(R)$ from Theorem~\ref{thm:freecoordinate}. A local divisor equation is an element $d\in A$, up to a unit change of frame. Require that on every algebraically closed geometric fiber $K$ the trace induce an isomorphism from the component ring of the universal quotient to $K$. This requires both factorization and bijectivity. Descent is on the ordinary affine tests $R$. The coefficient ring on a test is $R$.
+
+On a marked chart take its equation $a$ with $1-a$ a unit. Let the ordinary units act on this equation through the kernel, in the sense of groupoids, of the homomorphism from units to the units of the universal quotient induced by $\alpha$. An element of this kernel consists of a unit and an identification of the identity with its image. On the open where the equation is a unit, use the isomorphisms of the corresponding points of the quotient in a common projective coordinate. These two descriptions agree there by multiplication by the initial lifted unit. Changes of ordinary coordinates use the ring operations in the groupoid. A unit arrow with invertible endpoints has an inverse for multiplication, as follows from the formula in the proof below.
+
+\begin{theorem}[Comparison on the stated source]\label{thm:sourcefree}
+After ordinary faithfully flat descent this construction gives the ringed groupoid $\Y$. The comparison preserves the marked section lines, orders of trace nilpotence and the local effective modification equations. At residue characteristic $p$ the root diagram obtained by pulling a marked section back along the prime power operation on the multiplicative line is the $p$th-root diagram of \sref{4}.
+\end{theorem}
+\begin{proof}
+On fields the condition is precisely $d A(K)=\ker\tau$, since $\tau\alpha$ is the identity. Theorem~\ref{thm:geomimage} identifies these divisors with the full Witt divisors of \sref{31}. The single-chart kernel calculation of Theorem~\ref{thm:nullarrow} gives $1+he$ with target $\alpha(v)$, hence $\alpha(v)=1+dh$. Multiplying two such arrows, with the next divisor frame changed by $w$, gives $h+\alpha(v)w h'$ for the new coefficient. This retains the unit $v$ even at $a=0$.
+
+An arrow $X+he$ ending at $Y=X+dh$, with both endpoints units, has multiplicative inverse $X^{-1}-h e/(XY)$. Complementation negates the coefficient. Thus the coordinate changes on the overlap are exactly the divided differences of \cross{cyclesource}. In the homogeneous frames there, the coefficient $h$ of an additive path becomes the lower-left witness $-S_i S_j h$. This proves equality of the groupoids on the full coordinates, including all compositions. Restriction to prime powers is fully faithful on arrows and surjective on objects after the faithfully flat refinements of \sref{33}. Those refinements work after base change, while the earlier identifications keep the input rings unchanged. This proves the claim on covers as well as on objects. The order parameter is $\tau(d)$ throughout.
+
+The endomorphism on the marked multiplicative line is $T\mapsto T^p$ and on a change of its frame is $v\mapsto v^p$. Its fiber over a section consists locally of a root $z$ with $z^p=a$, with the changes of root frame acting by $p$th roots of unity. Equivalently the pullback is on the stack of lines with a section. This description requires no choice of a root on the original ring. Under the local projection the contraction line is the line of the equation $\tau(d)$ with frame change $w_0^{-1}$, so both inverse-numerator equations in \cross{local} are preserved. The prime operation on arrows is the map of the universal quotients carrying $e_d$ to $e_{F_p d}$ over $F_p$. Its projection is the functor of Theorem~\ref{thm:forwardpower}.
+\end{proof}
+
+\begin{proposition}[Domains of the power maps]\label{prop:powerdomain}
+On any nonzero ordinary test with an admissible full divisor, $F_k d$ for $k>1$ is admissible exactly when $k=p^a$ for some prime $p$, $a>0$, and $p$ is nilpotent on the test.
+\end{proposition}
+\begin{proof}
+At a geometric field of characteristic zero the first trace of the proposed divisor is $w_k(d)\ne0$. In characteristic $p$ write $k=p^a m$, $p\nmid m$. The first trace is $w_m(d)^{p^a}$, which vanishes exactly for $m=1$. Hence $k$ is a power of a single prime and all geometric fibers have that characteristic. Membership of $p$ in every prime ideal is nilpotence.
+
+Conversely on such a fiber all prime-to-$p$ traces of index $j>1$ become $w_j(d)^{p^a}\ne0$. The component at $p$ remains primitive by the coordinatewise Frobenius calculation of Theorem~\ref{thm:geomimage}. This proves all field conditions, hence suffices on the test.
+\end{proof}
+
+In particular the operation $F_k$ for a composite with two distinct prime factors cannot act on any nonzero full divisor test. A correspondence using this integer must separate a prime return from a change of letter. The free construction explains why such a separation is necessary. Its universal property is relative to the chosen category of lifts and the nullhomotopy problem. It does not assert that arbitrary coefficient geometries have those properties.

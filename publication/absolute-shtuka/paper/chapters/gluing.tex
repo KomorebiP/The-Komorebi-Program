@@ -1,0 +1,91 @@
+\chap{Integral descent for filtered bundles}{gluing}
+The first band records a pair of integral matrices. The entries above it may depend on the prime. To keep them, we glue actual bases after correcting the comparison on the arithmetic overlap.
+
+\subsection{The descent theorem}\label{s:14}
+Use the ringed groupoid $\mathcal Y$ of \sref{3} with finite filtrations in increasing integral weights, the lower weights forming subobjects. For now take the graded pieces to be $\mathcal L^i\otimes V_i$ with finite free integral multiplicities, allowing choices of their identifications. The morphisms preserve filtrations. The output at a prime is the restriction to its nilpotent tests followed by the root pullback of \sref{4}. We can retain local effective Frobenius maps on these outputs in the sense of \scite{139}{16}. They are local data, and maps in that case must respect them.
+
+\begin{theorem}[Integral descent]\label{thm:glue}\normalfont The category with these specified grades is equivalent to the following data.
+
+\begin{itemize}
+\item A finite common list of free multiplicities $V_i$ with local graded identifications, and filtered bundles on the $\mathcal X_p$ with those grades in the lines of \sref{9}.
+\item The two adjacent residue matrices of \sref{12}, in those identifications, are the reductions into $\mathbb Z_p$ of two integral adjacent matrices.
+\item Maps are local filtered maps whose graded matrices come from integer matrices on the $V_i$. No assumption on common higher entries is made.
+\end{itemize}
+
+The claim also holds when both sides carry the indicated local Frobenius maps. It does not assert the existence of those maps for arbitrary underlying bundles. 
+\end{theorem}
+Section~\ref{s:19} explains the extent to which the global graded lattices are intrinsic.
+
+The necessity of the integral residues and of integral graded maps follows from \sref{7} and \sref{12}. Local filtered bundles in the data descend to the unrooted local charts by \sref{4}, using the underlying bundles and their filtrations. The rest of the proof constructs the integral bundle and its maps on the global charts.
+
+\subsection{Rational model from the adjacent arrows}\label{s:15}
+Write $N,M$ for the two integral arrays and $\Omega=N\,dx/x+M\,d\log(1-x)$. Each nonzero block lowers weight by exactly one. We need a rational model on the whole diagram, including the nilpotent direction. On a same-label arrow with spatial source $a$, use target $a'=a(1+t h_0)$. On the mixed unit opens express the target in the source coordinate. Its difference from the source is a multiple of $t$ by the first-coordinate witness equation, with the multiplier defined by that equation even where $t=0$.
+
+Take the formal Taylor solution $T$ from source to target of $dT=\Omega T$, with initial value identity. More explicitly for target $a(1+z)$ and $\Omega=F_i(a)da/a$ solve
+\[
+ \frac{dT}{dz}=\frac{F_i(a(1+z))}{1+z}\,T,\qquad T(0)=I .
+\]
+The three $F_i$ are regular at their respective zero, with only the other marked point at 1 allowed as finite pole. Coefficient recursion divides only by the positive displacement index. Substitution $z=t h_0$ works even at the marked zero. On mixed opens the coordinate is a unit and the same recursion applies. Each block $T_{i,i+j}$ vanishes to displacement order at least $j$ by induction on the recursion, since the differential lowers weight only by one. Ordinary Taylor uniqueness under change of coordinate and composition follows by differentiating in the final endpoint with the intermediate one fixed. In a log chart one can first perform this identity with invertible spatial coordinate, then use injectivity of localization of the symbolic coefficient ring in the spatial indeterminate to extend to its zero.
+
+Use the rational transports
+\begin{equation}
+A_{i,i+j}=U^i\,\frac{T_{i,i+j}}{(t g(d))^j}.         \label{e:11}
+\end{equation}
+Compute formally first and cancel the indicated $t^j$ before truncation. At order $t^N$ only finitely many Taylor coefficients through displacement order $N-1+j$ enter. To verify composition, before dividing one can work in the inverse limit of the universal rational string rings. Multiplication by $t$ is injective there by \sref{6}. The matrix is then $\operatorname{diag}((D')^i)\,T\,\operatorname{diag}(D^{-i})$ after inverting $t$, where $D=tg(d)$. Cancellation of intermediate diagonal factors proves the required identity, which therefore holds integrally in the formal parameter over the rationals. Reduce to the desired order afterwards. This avoids cancelling a nilpotent element on a test. The first adjacent coefficient on $\partial$ is just $F_i(a) h_0$ in the corresponding logarithmic frame. The residues are precisely $N,M$.
+
+This is a rational model of the common chart diagram. Equality of its characteristic-zero displacement variable with the old parameter $q-1$ is neither assumed nor true.
+
+\subsection{The arithmetic patching step}\label{s:16}
+For each chart or string ring $C=C_N$ let
+\[
+ R=C[1/\mathbb N],\quad B=\prod_p\widehat C_p,\quad
+ U_{\rm ar}=B[1/\mathbb N].
+\]
+Here $\widehat C_p=\lim_m C/p^mC$ and the last localization has one common denominator. We use the arithmetic square argument of \scite{103}{2} in a version needing only integer torsion-freeness. There is an exact sequence
+\begin{equation}
+0\longrightarrow C\longrightarrow R\oplus B
+                          \xrightarrow{r-b} U_{\rm ar}\longrightarrow0.
+                                                                    \label{e:12}
+\end{equation}
+Indeed $C/nC=B/nB$ by the Chinese remainder theorem and $\widehat C_p/p^k=C/p^k$ for integer-torsion-free $C$. For the latter, elements vanishing at precision $k$ can be divided compatibly by $p^k$ using the next $k$ digits and torsion-freeness. Given $b/n$, represent $b\bmod n$ by $c\in C$ and use $b/n=c/n+(b-c)/n$. For equal images of $c/n,b$, the equation $c=nb$ holds already in $B$ by torsion-freeness. Then $c\in nC$ and the pair comes from $C$. This also proves the kernel assertion when $C\to B$ has not separately been proved injective. The inclusion into $R$ suffices.
+
+Choose adapted bases at each vertex. The rational model and local filtered systems become isomorphic over $U_{\rm ar}$ by \sref{13}. Indeed solve with identity graded map at each prime. The order-one obstruction at gap one vanishes by \eqref{e:9} and the assumed residues. The bound in \eqref{e:10} and the fixed rational denominators of \eqref{e:11} bound all denominators by one integer at each fixed $N$. Thus the resulting upper unipotent $F$ from the completed to the rational frames is an actual matrix over $U_{\rm ar}$. Its inverse is there too by nilpotence. It intertwines over every arrow ring since an equality with a common denominator can be checked at the separate completions. This boundedness is essential.
+
+On each vertex factor $F=G H^{-1}$ with $G$ upper unipotent over $R$, $H$ upper unipotent over $B$. Solve $G=F H$ in increasing upper bands. In the current band, the needed difference of entries of $G$ and $H$ is known by the earlier bands. Use surjectivity in \eqref{e:12}. Write $A_R,A_B$ for the respective transports. Then
+\[
+         G_{\rm target}^{-1} A_R G_{\rm source}
+                  = H_{\rm target}^{-1} A_B H_{\rm source}
+                     \qquad\text{over } U_{\rm ar}.
+\]
+Apply \eqref{e:12} over the arrow rings to glue the two sides. The diagonal is unchanged. Invertibility and composition hold by \eqref{e:12} on the appropriate strings. This gives an integral filtered system at the prescribed order with the desired identifications. The factorization is only a change of chart bases.
+\input{chapters/example16}
+
+\subsection{Maps, uniqueness and every infinitesimal order}\label{s:17}
+A filtered local morphism with common graded maps intertwines the adjacent residues, by applying it to $[e]$ on the two-grade subquotients. The rational models then have a morphism given by the same block diagonal, since the Taylor recursion respects intertwiners. The rational and completed maps agree after conjugation into the same frames over $U_{\rm ar}$ by uniqueness in \sref{13}. Equation \eqref{e:12} glues their entries. This proves full faithfulness for the objects just constructed.
+
+For an arbitrary global object of the stated graded type, its rationalization is isomorphic to \eqref{e:11} in the identified grades. The same induction of \sref{13} works over $\mathbb Q$ directly, using the zero-fiber calculation over $\mathbb Q$. For example at $t=0$ one can equivalently work with ordinary $v_0$ and $h_0$ as all other ghosts of the inertia are fixed. The isomorphism with identity on grades is unique. Now the comparison of this arbitrary object with the glued one, or of a map between arbitrary objects, follows by exactly the same patching using \eqref{e:12}. In particular a global map killed at all local tests has zero grades, has zero rationalization by positive-gap uniqueness and is zero by torsion-freeness. On a finite-order diagram the same conclusions hold when using all $p$ precisions at that order.
+
+Restrict the construction at order $N+1$ to order $N$. The identity of the local data lifts to a unique graded-identity isomorphism with the construction at $N$. Their compositions agree by uniqueness, including on overlaps. This gives the full compatible system on $\mathcal Y$, with no uniform bound in $N$ required. Local Frobenius structures are transported along the recovered local isomorphisms. This proves \sref{14}. The construction respects direct sums, tensor products with the induced weight filtrations, and the maps of the corresponding flags. Indeed their local data agree by construction, the adjacent derivative of a tensor is the sum on the two factors, and all coherence diagrams follow by full faithfulness.
+
+\subsection{Recovering the grade lattice at the zero fiber}\label{s:18}
+The following refinement explains how to avoid specifying the graded bases globally in advance. Suppose $P$ is a bundle on $\mathcal Y$ whose local pullbacks are isomorphic, as underlying bundles, to copies of $\mathcal L^i$ for one fixed integer $i$. Untwist by $\mathcal L^i$ and call the result $J$. Its local restrictions are trivial on the unrooted site as well by \sref{4}. We first show that on $\mathcal H$ it descends to a bundle on $\mathbb P^1_\mathbb Z$.
+
+On the $\partial$ charts all stabilizers act trivially at every nilpotent prime test. To prove the same over the integers, work on one of these charts. The stabilizer ring is integer-torsion-free by the flatness proof of \sref{10}, now applied simultaneously to $Fv=1,Fh=0$. Over the rationals it is a Laurent polynomial ring in $v_0$ and a polynomial ring in $h_0$ over the spatial chart. We claim the restrictions at finite primes detect its regular functions. For any positive $m$ use the torsion-free test over the spatial chart with two independent variables $X,Y$ truncated by $(X,Y)^m=0$. There exist integral elements of $K$ with first coordinates $D X,D Y$ for some positive integer $D$. In fact specifying all higher ghosts to be zero recursively gives the $p^j$ coordinate as a rational multiple of the $p^j$th power of the first coordinate. Only $p^j<m$ matter and one $D$ clears all those denominators. Their Frobenius is zero by ghosts over this torsion-free ring. Take $v$ to be 1 plus the first such element, $h$ the second. This tests all Taylor orders at $(1,0)$ over $\mathbb Q$. The integral test rings inject into the product of their finite reductions since the spatial rings are localizations in the coordinate and $1-a$ with their ordinary partial fraction bases. Vanishing on nilpotent prime tests thus kills the Taylor series. A Laurent polynomial is detected by this series, after clearing a power of $v_0$. This proves the claim. Apply it to the stabilizer action minus identity using a finite free summand presentation of the bundle. It is zero.
+
+On the mixed opens the comparison now depends only on the classical pair of endpoints, since different arrows differ by stabilizers. Existence faithfully flat locally is \sref{10}. Descent of the matrix entries gives comparisons on the ordinary overlaps and hence a bundle $J_0$ on $\mathbb P^1_\mathbb Z$. At every prime its reduction is trivial by the given local trivialization. The local trivializations descend too, since they respect all comparison arrows.
+
+\subsection{The lattice of a global graded piece}\label{s:19}
+For clarity here is the elementary bundle fact needed for $J_0$. On the two usual affine lines take the sections $P,Q$ and on their intersection $M$. The cokernel of $P\oplus Q\to M$ is finitely generated over $\mathbb Z$. Indeed choose generators of $P$ over $\mathbb Z[x]$. They generate $M$ over the Laurent ring, and sufficiently negative powers of each generator belong to $Q$ by localization. Only finitely many negative powers remain. Modulo every prime this cokernel vanishes since the bundle is trivial there. Thus it vanishes over $\mathbb Z$. The kernel is also finitely generated. Embed $P$ into a finite free module. Generators of $Q$ map on the overlap to Laurent vectors of bounded upper degree, so every polynomial vector representing a global section has that bound. The kernel is a finite free abelian group $V$. Since $M$ is integer-torsion-free, reduction gives all sections modulo any prime.
+
+Evaluation $V\otimes\mathcal O\to J_0$ is now an isomorphism modulo every prime, hence everywhere. Here is one verification of the last inference on the two charts. The ideal of full-size minors for surjectivity, computed by adding a projective complement and adjoining the identity on it, is the unit ideal modulo every prime. A proper ideal of $\mathbb Z[x]$ with this property cannot contain a nonzero integer, by passing to a maximal ideal containing it. If it contains no such integer it stays proper over $\mathbb Q[x]$ and has a common zero in a number field. After inverting one integer the zero is integral over the localized integers. The subring it generates there is finite and torsion-free, hence free and nonzero over that localization. Reducing this ring modulo a prime outside the denominator gives a nonzero ring where the minors all vanish, again impossible. This proves surjectivity. The ranks agree by reduction and constancy on the connected charts, proving the isomorphism.
+
+Consequently $J|_{\mathcal H}$ is the constant bundle on its lattice at the point $d=\partial,a=2$. This identification extends uniquely to all orders. Here the leading gap is zero but the comparison is already prescribed at $t=0$. At every order $r>0$ the exponent in \sref{13} is $r$. Use the unique rational extension over $\mathbb Q$, and the local trivializations normalized to agree at $\mathcal H$. Such normalization uses only constant invertible matrices over $\mathbb Z_p$, since on the zero fiber functions descend to the projective line. They agree on the arithmetic overlap by positive-order uniqueness. Apply \eqref{e:12} entrywise in summand presentations on each chart, including the inverse. This yields the promised extension. In particular
+\[
+ P\simeq\mathcal L^i\otimes
+        (P\otimes\mathcal L^{-i})|_{(\partial,\,a=2)} .
+\]
+This removes an initial choice of graded identifications on a global filtered object when its local graded types are known. It does not give an integral lattice to arbitrary isolated local objects without a common source. For the converse construction in \sref{14} one can specify the multiplicities and comparisons, or recover them from primitive arrows and a normalized bottom as in the application below.
+
+\concord{Adapted from \scite{151}{14--19}.}
+
+\input{chapters/taylortable}

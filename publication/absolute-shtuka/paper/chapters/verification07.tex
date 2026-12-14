@@ -1,0 +1,33 @@
+\clearpage
+\subsection{Forward comparisons and the real matrices}
+Part~8 adds a free construction of the coefficient ring and the quotient groupoid. The geometric fiber test and the comparison with the full arithmetic coordinates use Theorems~\ref{thm:geomimage} and \ref{thm:cyclesource}. The two finite-place primitives in Theorem~\ref{thm:jointorbit} use the convergence theorems of Parts~5 and~6. The mixed square in Proposition~\ref{prop:mixedforward} uses the marked extension of Corollary~\ref{cor:local}. In particular checking that square after reframing does not constitute an independent proof of the extension theorem.
+
+We have added the following finite calculations. They use integer residues and exact rational arithmetic. We count a tuple once even when the calculation checks several identities on that tuple.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Calculation & Grouped checks\\
+\midrule
+Universal quotient and interchange modulo $2,3,4$ & $18\,699$\\
+Spatial equations at zero and infinity & $540$\\
+Row substitutions and linearization & $75$\\
+First mixed spatial coefficients & $108$\\
+Finite prime shears and their reflection & $81$\\
+First jets of the joint rational expression & $36$\\
+Odd coefficients after scaling & $126$\\
+Spectral projectors & $36$\\
+Perturbations of a winding & $6$\\
+Three arithmetic matrices at infinity & $135$\\
+Projection numerators and step squares & $22+44$\\
+Factorial bases at the endpoint & $120$\\
+\midrule
+Total & $20\,028$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the spatial recursions we retain modes one through nine, ranks $2,3,4,6,8$, both initial letters, both spatial endpoints and $Q=2/3,1,3/2$. At $Q=1$ we check the differential recurrence separately. The row calculation uses a rational indeterminate in place of logarithmic time, specialized to nonzero rational values. For the spectral check we use finite rational shear sums and test the projectors on all six columns. The perturbation changes an upper entry of the winding while keeping the grades. It changes the loop. The infinity calculation checks the step, prime and unit matrices of Proposition~\ref{prop:costinfty}. For the factorial basis we test ranks two through nine with varied higher entries. The finite products do not by themselves prove convergence or the values of the limiting odd sums.
+
+\subsection{Additional formal verification}
+The file \texttt{Forward.lean} adds twenty-four declarations to the eighteen in \texttt{Normal.lean}. They include the product and interchange identities for the universal quotient, the algebra of the mixed square and spectral loop, continuity under a contracting unit winding, separation of two different weights, the two upper corrections at infinity, the two scalar composites of the projections, factorial divisibility and uniqueness in a single coefficient equation. The elementary limit lemmas there concern real sequences with supplied limits. In particular the finite-place convergence, the real fundamental solutions, the geometric comparison and the simultaneous formal normalization remain written proofs. The source edition contains the compiler reports for both files and the exact scope of each calculation.

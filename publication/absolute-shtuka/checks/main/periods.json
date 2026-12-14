@@ -1,0 +1,42 @@
+{
+  "counts": {
+    "averages": 24,
+    "denominator_exponents": 480,
+    "interpolated_congruence": 45,
+    "interpolated_exact": 45,
+    "interpolated_real_end": 30,
+    "leading_unit": 8,
+    "odd_m": 12,
+    "residue_cutoffs": 144,
+    "spatial_comparisons": 60,
+    "spectral_factor": 42,
+    "unit_supplement": 27
+  },
+  "cubic": [
+    {
+      "p": 2,
+      "p_times_twice_lambda_mod_p4": 3,
+      "r": 3,
+      "valuation_capped_at_4": -2
+    },
+    {
+      "p": 3,
+      "p_times_twice_lambda_mod_p4": 10,
+      "r": 3,
+      "valuation_capped_at_4": -1
+    },
+    {
+      "p": 5,
+      "p_times_twice_lambda_mod_p4": 155,
+      "r": 3,
+      "valuation_capped_at_4": 0
+    },
+    {
+      "p": 7,
+      "p_times_twice_lambda_mod_p4": 1064,
+      "r": 3,
+      "valuation_capped_at_4": 0
+    }
+  ],
+  "total": 917
+}

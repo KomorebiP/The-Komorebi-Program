@@ -1,0 +1,16 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ obj/.style={draw=Accent!60,fill=Soft,inner sep=6pt,align=center,font=\small,text width=5.35cm},
+ patha/.style={->,>=stealth,draw=Accent,thick}]
+\node[obj] (g) at (0,0) {Common filtered bundle on $\mathcal Y$\\with integral graded lattices};
+\node[obj] (r) at (7.6,0) {Rational Taylor model\\with residues $N,M$};
+\node[obj] (l) at (0,-2.4) {Integral local flags\\after descent from the roots};
+\node[obj] (c) at (7.6,-2.4) {Comparison at fixed order\\over $U_{\rm ar}$};
+\draw[patha] (g)--node[above,font=\footnotesize] {$\otimes\,\Q$} (r);
+\draw[patha] (g)--node[right,font=\footnotesize] {complete} (l);
+\draw[patha] (l)--node[above,font=\footnotesize] {invert} (c);
+\draw[patha] (r)--node[right,font=\footnotesize] {extend scalars} (c);
+\end{tikzpicture}
+\caption{Read clockwise to restrict a proposed bundle. To construct it, start with the two models, compare at lower right with a common denominator, and factor the comparison as in \sref{16}.}\label{fig:gluing}
+\end{figure}

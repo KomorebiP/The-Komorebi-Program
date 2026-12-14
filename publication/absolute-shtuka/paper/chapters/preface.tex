@@ -1,0 +1,54 @@
+\section*{Introduction}
+
+\noindent A complete flag in rank six has six one-dimensional graded pieces. In an adapted basis, a transport matrix has fifteen entries above the diagonal. Five of them join consecutive grades. Suppose we are given such a flag with its transport at every prime. Which local data must agree across the primes for the flags to descend to a single integral bundle?
+
+On the three-pointed line we need only compare the five adjacent positions. In the systems we study, each gives a differential with at most simple poles at $0,1,\infty$. Its residues at $0$ and $1$ determine it. In fixed graded bases, these ten residues must be the images of ten integers independent of the prime.
+
+The other ten entries carry information that the residues cannot recover. To see this on just three grades, write $e_{ij}$ for the matrix unit in row $i$, column $j$. Then
+\[
+ (I+r e_{01})(I+s e_{12})-(I+s e_{12})(I+r e_{01})=rs e_{02}.
+\]
+The two products agree on consecutive grades, yet the upper-right entry records the order of the steps. We keep the complete local transports throughout the construction. The theorem says that their higher entries impose no further compatibility condition across primes.
+
+\subsection*{The two-step return}
+How do we read a residue from a discrete step? Let $z\mapsto qz$ and write $a=z^2$ for the coordinate on the marked line. At $q=-1$ the path $z\mapsto-z\mapsto z$ returns to its starting point. Before taking this value of $q$, divide the relative change of $a$ in two steps by the equation $1+q$ of the root. The polynomial identity
+\[
+             \frac{q^4-1}{1+q}=(q-1)(1+q^2)
+\]
+gives the value $-4$ at the return. Specializing the two endpoints first would leave the equation $0\cdot H=0$, with no way to recover $H$.
+
+The two elementary steps used in this book have adjacent entries $q-1$ and $(q-1)f(z)$, where $f(z)=z/(z-1)$. Since $f(z)+f(-z)=2f(a)$, the two-step returns are $-4$ and $-4f(a)$. Cancelling the common factor in the torsion-free ring and using $da/a$ as the local frame gives
+\[
+               \frac{da}{a},\qquad f(a)\frac{da}{a}=\frac{da}{a-1}.
+\]
+At an arbitrary prime the corresponding factor is $p(\zeta-1)$ for a primitive $p$th root $\zeta$ (Proposition~\ref{prop:adjacent}). The quotient retained in the arrow makes the return visible.
+
+\subsection*{The descent theorem}
+We construct a groupoid $\mathcal Y$ from three charts of the marked line. A divisor consists of a Witt vector at each prime, with a common nilpotent first coordinate $t$. We impose the unit conditions of \eqref{e:1}. An arrow records a change of divisor frame and a solution of the equation expressing divisibility by the divisor. We call this solution the \emph{witness}. On the zero fiber, different witnesses can give different automorphisms of the same point. The calculation at two explains why we keep them.
+
+Let $\mathcal L$ be the line with transition \eqref{e:4}. Fix finite free $\Z$-modules $V_i$, only finitely many nonzero, and prescribe the graded pieces $\mathcal L^i\otimes V_i$. At each prime $p$ take a filtered bundle on the rooted charts $\mathcal X_p$ with the corresponding graded identifications. Its two adjacent residue matrices $N_p,M_p$ lower weight by one.
+
+\medskip
+\noindent\textbf{Integral descent (Theorem~\ref{thm:glue}).}
+\emph{The given bundles descend to $\mathcal Y$ if and only if there exist integral matrices $N,M$ on $\bigoplus_i V_i$ such that}
+\[
+             (N_p,M_p)=(N,M)\otimes_{\Z}\Z_p
+                       \qquad\text{\emph{for every prime }}p .
+\]
+\emph{A family of local filtered maps descends precisely when its graded maps are induced by integral maps between the corresponding multiplicity modules. The equivalence respects the local effective Frobenius modifications when these are supplied.}
+
+\medskip
+The rational comparison is the Taylor transport of
+\[
+                  \Omega=N\,\frac{dx}{x}+M\,\frac{dx}{x-1}.
+\]
+To patch it with all the completed bundles we need one denominator at each fixed order of $t$. Allowing a separate denominator at each prime would give no such bound. The key observation is that a correction between weights $i$ and $i+j$ in the coefficient of $t^r$ transforms with exponent $j+r$. The adjacent residues settle the case $j+r=1$. At every subsequent exponent $k$ we solve all equations with $j+r=k$ after a single multiplication by $k$.
+
+For weights $0,\ldots,d$ and $t^L=0$ this gives the bound $(d+L-1)!$ for rational comparisons between integral flags whose prescribed integral graded map intertwines the residues. Theorems~\ref{thm:antidiagonal} and \ref{thm:shortprime} give sharpness at each prime with $2p>L$. For six grades the optimal multipliers at orders two and three are $720$ and $5040$. At order four in two grades the answer drops from the bound $24$ to $12$ (Theorem~\ref{thm:dropfour}).
+
+\subsection*{The alternating systems}
+Number the letters of a word from $0$ to $d-1$. At position $i$, the letter $X$ contributes $e_{i,i+1}$ to $N$ and the letter $Y$ contributes it to $M$. For $XYXYX$ the sum $N+M$ is a single nilpotent Jordan block. Its successive kernels recover the six-step filtration in the rational model. To recover an integral filtration we must also descend comparisons that were never assumed to preserve it.
+
+Theorem~\ref{thm:sign} carries this out for each finite alternating word with the bottom line normalized. On $\mathcal Y$ the local isomorphism classes determine the global bundle, and all its automorphisms are simultaneous signs. For finite direct sums the automorphisms can also mix words. Theorem~\ref{thm:sums} describes the allowed blocks by inclusions of initial segments.
+
+\input{chapters/frontmap}

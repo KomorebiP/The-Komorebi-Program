@@ -1,0 +1,42 @@
+\chap{One rational construction of all endpoint jets}{orbitjets}
+We next give a common formula for the higher coefficients of the two primitives. In \cross{orbitnormal} we needed only a first derivative to read the constant spatial mode at zero. The comparison at infinity reads an entire Taylor series. The same finite products recover it by interpolating at the end of a long orbit.
+
+\subsection{Interpolation of the translated end}
+Fix either row $(b,L)$ of \eqref{eq:orbitkernels}. Here $L$ denotes the kernel. Write $\mathcal J(1)=0$ and
+\[
+       \mathcal J(bZ)-\mathcal J(Z)=\log L(Z).
+\]
+Use the finite-place solution of \cross{primepowers} or the integral expression for $J_h$ of \cross{unitpowers}, and at the real place use the logarithm of Theorem~\ref{thm:escapeprimitive}. In the unit case the row operator also has the factor $g(Z)/h^2$. We restore it after interpolation.
+
+Let $E=Z\partial_Z$ and $R(Z)=Z^2-Z+1$. The quadratic is positive on the real axis, has $R(1)=1$ and satisfies $R(1/Z)=Z^{-2}R(Z)$. These three features allow the same rational interpolation at both real ends and at the prime two. Write $U_n(Z)=\prod_{j=0}^{n-1}L(b^j Z)$, $U_0=1$. For $a\ge1$ put $y=b^N$ and form
+\[
+ I_{a,N}(Z)=\frac{P_{a,N}(Z)}{R(Z)^a},\quad \deg P_{a,N}\le 2a,\qquad
+ I_{a,N}(y^j)=\log U_{jN}(1)\quad(0\le j\le 2a).
+\]
+In a fixed $z$ degree these operations, including the logarithm, are rational in $q$. The nodes are distinct for an indeterminate $q$ and on both open positive real intervals. Define
+\begin{equation}\label{eq:jetformula}
+     T_{a,N}=(E^a I_{a,N})(y)-(E^a\log U_N)(1).
+\end{equation}
+
+\begin{theorem}[Common jet limits]\label{thm:jetformula}
+As $N=k!$ with $k\to\infty$, each $z$ coefficient of $T_{a,N}$ tends to $(E^a\mathcal J)(1)$ at every allowed finite place in the Laurent topology after clearing a fixed denominator, and for each positive real $Q\ne1$. At a fixed prime one may also take $N=p^k$. Consequently one family of finite rational expressions gives the logarithmic primitives at $Z=e^v$, $z=z(v)$ to every finite order, for both rows of \eqref{eq:orbitkernels}.
+\end{theorem}
+\begin{proof}
+For a finite product, telescoping gives
+\begin{equation}\label{eq:jetend}
+      \log U_N(Z)=\mathcal J(yZ)-\mathcal J(Z).
+\end{equation}
+The interpolation data are exactly $\mathcal J(y^j)$. We must show that the first term of \eqref{eq:jetformula} approximates $(E^a\mathcal J)(y)$.
+
+At the finite place put $V=Z-1$. Interpolate $R(1+V)^a\mathcal J(1+V)$ on $V_j=y^j-1$. Distinct differences are Laurent units up to powers of $q$, since they are multiples by units of $q^n-1$ for $n\ne0$. We explain the limit without dividing by close nodes.
+
+For a monomial $V^l$ its divided difference of order $k$ at nodes $V_0,\ldots,V_k$ is zero for $l<k$ and otherwise the complete homogeneous polynomial of degree $l-k$ in the nodes. This follows by taking coefficients in the divided difference of $(1-tV)^{-1}$, namely $t^k/\prod_{i=0}^k(1-tV_i)$. Modulo $p^c$ the orders of the nonzero $V_j$ tend to infinity, uniformly for $1\le j\le 2a$, since $v_p(N)\to\infty$. At each fixed $z$ degree, after one scalar denominator is cleared, the Taylor coefficients of $\mathcal J$ have orders bounded below by $-C-\lambda l$ at that precision by \cross{primepowers} and \cross{unitpowers}. Thus in a divided difference only $l=k$ survives in the limit. Newton interpolation gives the Taylor polynomial through degree $2a$ in the limit. The same bounds permit taking each of the first $a$ derivatives at $V_1\to0$.
+
+Division by $R(1+V)^a$ and evaluation of its first $a$ derivatives at $V_1$ preserve the limit since its constant coefficient is one. This is a reason to avoid a denominator $1+Z$ at two, where the hypothetical limiting denominator would be a nonunit. We have proved convergence of both differentiated terms at the translated end to $(E^a\mathcal J)(1)$ in the finite topology.
+
+On the real interval let $W=Z$ if $y\to0$ and $W=1/Z$ if $y\to\infty$. In either coordinate the interpolation space is the same by reciprocity of $R$. The nodes other than one tend to $W=0$. The numerator coefficients remain bounded. Indeed divided differences among these nodes are bounded by derivatives of the analytic numerator function near zero, by the monomial formula above or the mean value theorem. Put the remaining node one last in Newton order. Each further recursion using that node has a denominator bounded away from zero and bounded data. This proves the bound. Since $E=\pm W\partial_W$ and $a>0$, the differentiated interpolant tends to zero at the moving end. The derivative of $\mathcal J$ there tends to zero for the same reason. Equation~\eqref{eq:jetend} now gives the claimed limit in both settings.
+
+Finally $\mathcal J(e^v)=\sum_{a\ge1}v^a(E^a\mathcal J)(1)/a!$. Substitution of $z(v)$ uses only finitely many of these coefficients per weight. For the unit row the supplementary factor $g(e^v)/h^2$ is already a rational formal expression independent of the interpolation.
+\end{proof}
+
+The proof also works for a monic reciprocal polynomial of degree $k$ with value one at one and no positive real zero, using $ka+1$ nodes. Thus the limiting jets are independent of this auxiliary choice. At the prime row the index $p$ is part of the kernel. The simultaneous assertion for arbitrary finite places concerns the unit row with $h$ invertible there, and the prime row at its own prime.

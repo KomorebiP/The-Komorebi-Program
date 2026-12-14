@@ -1,0 +1,29 @@
+\subsection{What the section detects}
+The smallest useful comparison is a point with a chosen section. At the prime $2$ consider
+\[
+ A_m=(\Z/2^m\Z)[z]/(z^2-2),\qquad m\ge1.
+\]
+The ring $A_m$ is free of rank two over $\Z/2^m\Z$ with basis $1,z$, by division by a monic polynomial. Hence $z$ has additive order $2^m$. In the first reduction $A_1$ the square of $z$ vanishes, yet $z$ does not vanish. Every map to a field sends it to zero.
+
+This calculation explains the choice of an arithmetic point in \sref{5}. If multiplication by two scalar integers $a,b$ has the same effect on $z$ in $A_m$, then $2^m$ divides $a-b$. Agreement at every precision forces $a=b$. Field values alone give no such constraint. The section detects the coefficient even at a mark with nonreduced fiber.
+
+\begin{center}
+\begin{tabularx}{.96\linewidth}{@{}lXl@{}}
+\toprule
+\textbf{Observation}&\textbf{Value of the section}&\textbf{Distinguishes $z$ and $-z$?}\\
+\midrule
+Any residue field&$0$&No\\
+$A_1$&Nonzero with $z^2=0$&No\\
+$A_2$&An element of order $4$&Yes\\
+All $A_m$&A compatible section&Yes\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+There is a second loss even when every prime is examined at every precision. In the ring $\prod_p\Z_p$ one can assign a sign separately at each prime. A family of such assignments need not come from one integer. This is why the test at a section and the construction of a common ring of functions have different roles. The first detects an integer once it exists. The second constrains the source of the action.
+
+\begin{insight}
+\textbf{Main result on the chosen geometry.} Under \localhyp, the six lines of Figure~\ref{fig:word} fit into a common integral filtered bundle at every infinitesimal order. Any other bundle on the same geometry with the same local effective isomorphism types is isomorphic to it, uniquely up to one simultaneous sign, even if no filtration is supplied on the second bundle. The local effective modifications stay on the prime parts.
+
+The comparison rests on Theorem~\ref{thm:glue}. Proposition~\ref{prop:adjacent} verifies its residue hypothesis, Corollary~\ref{thm:word} constructs the bundle, and Theorem~\ref{thm:sign} recovers the filtration.
+\end{insight}

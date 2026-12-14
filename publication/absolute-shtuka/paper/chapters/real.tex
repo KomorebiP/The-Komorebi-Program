@@ -1,0 +1,52 @@
+\chap{From the rational direction to real length}{real}
+The same line has two distinct roles. Its transition functions preserve an integral lattice. Its rational section normalizes a differential equation. The first role does not give an integral generator for the second.
+
+\subsection{The domain of Frobenius}\label{s:28}
+One can use the following intrinsic local modification on the coefficient geometry of \sref{3}. At a prime pass to the $p$-nilpotent tests and use the equivalence of \sref{4} forgetting the invertible off-prime ghosts. Apply the ordinary Witt Frobenius, and raise the spatial coordinate to its $p$th power on a straight chart. Apply the Witt Frobenius also to the witnesses and frame units. These prescriptions preserve the equations since $F([a])=[a^p]$, the matrices of \sref{3} have integer coefficients, and all their composition rules are polynomial with the displayed units. The new divisor has nilpotent first coordinate and distinguished first positive coordinate by \scite{139}{6}. This defines a local endomorphism on the unrooted groupoid up to the unique identification of the forgotten coordinates. Its square with the root projection commutes by powering.
+
+The divisor line with map to the unit is the frame of $t$ with transition $v_0^{-1}$. It pulls back to the divisor line of \scite{139}{6}. For the descended underlying bundles the local Frobenius map and the two inverse-numerator equations of \scite{139}{16} descend by full faithfulness of \sref{4}, including the inverse numerator when it exists. Thus the modification may equally be specified on the prime part of $\mathcal Y$ itself. The use of separate primes in the modification is essential. The Witt Frobenius changes $t$ to $t^p+p b_{p,1}$, which need not be nilpotent over the integers, as is already seen on $\partial$. There is no claim that these are endomorphisms on the whole uncompleted groupoid.
+
+\subsection{The rational direction and its denominators}\label{s:29}
+The coordinate $D=tg(d)$ is a rational formal section of $\mathcal L$ in the sense of a compatible family on the rational finite orders. It has linear term $t$. It is uniquely characterized by that term. In fact change frames by $g^{-1}$ over the rationals so the transition is $v_0$. Invariance under changes of the higher divisor ghosts reduces to a function of $t$ and the spatial coordinate. Homogeneity under $t\mapsto\lambda t$ forces degree one. On the three charts the coefficient glues to a regular function of the projective line and is constant. The same argument for weight $m>0$ gives the one-dimensional rational space on $D^m$ when the truncation order exceeds $m$.
+
+\begin{proposition}[Vanishing of integral sections] For every $m>0$ the global integral sections of $\mathcal L^m$ are zero. This assertion is about sections on the full system of infinitesimal orders. 
+\end{proposition}
+
+\begin{proof}
+Use the integral slice $d_{p,1}=1$, $d_{p,j}=0$ for $j>1$ at all primes and $a=2$. There
+\[
+                   D^m=t^m\prod_{l,j\ge1}
+                          (1+t^{l^j}/l)^m,
+\]
+with $l$ prime. In the coefficient of $t^{m+p}$ the terms involving the prime $p$ contribute exactly $m/p$, and the rest are integral at $p$. A fixed nonzero rational multiplier cannot clear this coefficient at every prime outside the divisors of its numerator, denominator and $m$. Torsion-freeness of the chart rings excludes any section invisible over the rationals. In weight one the first failure on this slice is $t^3/2$. 
+\end{proof}
+
+
+This distinguishes three maps. The integral root section of the marked-point test lives on the root quotient. The divisor map uses the line with transition $v_0^{-1}$. The normalized direction $D$ lives in the \emph{rational} weight line. Confusing these would give a false integral consequence of the gluing theorem. In particular the order-by-order denominators in \eqref{e:10} cannot simply be replaced in all related constructions by one integer independent of the order.
+
+\subsection{Real transport and the measured degree}\label{s:30}
+On an adjacent subquotient of \eqref{e:11}, evaluate its upper response on the rational direction $D$. The factors cancel and give the formal increment of the integral of the corresponding logarithmic form. More generally remove the diagonal powers of $D$ in \eqref{e:11} before truncation, obtaining precisely the Taylor recursion of \sref{15} on the formal spatial diagonal. This is a recovery of the ordinary connection by its coefficients. It is independent of any attempt to evaluate a nilpotent parameter at 1. The normalization of \sref{29} removes a possible constant dilation of this rational direction.
+
+The resulting connection on the rank-six word is
+\[
+               \Omega=N\,d\log x+M\,d\log(1-x)
+\]
+with the two matrices of \sref{21}. On a compact subinterval of $0<x<1$ its iterated integrals are ordinary integrals of analytic functions. Solving $S'= \Omega(\partial_x)S$ from any interior basepoint gives the identity plus the ordered iterated integrals of lengths at most five, since longer products vanish. Differentiation gives the equation, and uniqueness follows by induction in the gap. The comparison between endpoints is $S(v)S(u)^{-1}$, independent of basepoint, and the local Taylor coefficients agree by the same recursion. This supplies an actual positive real transport on the ordinary connection. It does not assert convergence of the integral frame factors \eqref{e:4} for arbitrary real $t$.
+
+For the first $X$ edge the response to a positive ratio $u$ on this direction is $\log u$. The integral generator in the point experiment changes a unit frame by $Q$ and therefore has ordinary coordinate difference $Q-1$. Matching that displacement to the additive response selects, for $Q\ne1$, the unique vector $e_Q$ satisfying
+\[
+             \delta_{e_Q}(Q)=Q-1,\qquad
+             e_Q=c(Q)D,\quad c(Q)=(Q-1)/\log Q .
+\]
+Use $e_1=D$ by continuity. Any $u>0$ can occur as the ratio of two points in the first open interval. The response of $bD$ exponentiates to $u^b$, which is induced by an integral pointed operation in the sectioned arithmetic experiment precisely when $b$ is an integer. This follows by evaluating on the universal Laurent variable as in the unit calculation \scite{U}{1--5}, or by the Kummer argument of \scite{150}{3}. Therefore the arithmetic response lattice in this real space is $\mathbb Z D$. The rank-one primitive covolume convention gives $\|e_Q\|=c(Q)$. In particular the observed length is fixed once the chord experiment and lattice convention are retained.
+
+In the polynomial observation the $n$th difference with increment $c(Q)$ gives $n! c(Q)^n$ on the leading monomial. On the consecutive integer nodes $0,\ldots,n$ the basis $\binom Xj$ is triangular with diagonal 1, so the leading coefficient lattice at order $n$ is generated by $1/n!$ independently at each prime. For $n\ge1$ the balanced cost per order is therefore
+\[
+    \frac{\log(n!c(Q)^n)-\sum_p v_p(n!)\log p}{n}=\log c(Q).
+\]
+In weight sum $15$ this gives $15\log c(Q)$ with value zero at confluence, as in \scite{148}{18}. A change of integral multiplicity basis has determinant $\pm1$ and rational changes balance by prime factorization. This is a consequence for the measured, based realization, with the same sign convention as in the earlier degree calculation. If one forgets the measurement, rescaling each weight-$i$ norm by $\lambda^i$ still preserves unit-winding isometries and tensor products and shifts this degree by $15\log\lambda$. A theorem identifying the absolute volume law cannot be replaced by the unit calculation alone.
+\input{chapters/example30}
+
+\concord{The direction and degree follow \scite{151}{28--30}. The coefficient calculation is adapted from \scite{147}{13, 29}.}
+
+\input{chapters/realpaths}

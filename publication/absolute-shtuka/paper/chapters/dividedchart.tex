@@ -1,0 +1,80 @@
+\subsection{An integral extension and the divisor it loses}\label{sec:dividedchart}
+The last residue suggests adjoining one specific quotient. We can work out the result at every order. For this calculation put $e=p-1$ and use the subring
+\[
+ R=\left\{\sum_{n\ge0} a_nu^n\in\Q_p[[u]]:
+                    v_p(a_n)\ge-\lfloor n/e\rfloor\right\},
+             \qquad z=\frac{u^e}{p}.
+\]
+The letter $z$ in this subsection denotes this quotient alone. There is a presentation
+\begin{equation}\label{eq:dividedchart}
+                  R=\Z_p[[z]][u]/(u^e-pz).
+\end{equation}
+Indeed the right side has unique expansions $\sum_{i=0}^{e-1}u^i b_i(z)$ by monic division. Substitution identifies their coefficients at $u^{ke+i}$ with $p^{-k}[z^k]b_i$, giving exactly the displayed ring. In particular this ring has no integer torsion. For the spatial coefficients use $R_w$ defined in the same way with $\Z_p$ replaced by $\Z_p\langle w\rangle$. We take the topology of formal series in $z$ with $p$-adically complete coefficients. The elements $u$ and $z$ are topologically nilpotent. These assertions include $p=2$, where $u=2z$.
+
+\begin{theorem}[An integral generator at every order]\label{thm:dividedchart}
+The substitutions $\sigma,\gamma_h,\varphi$ of \cross{puncture} extend to $R_w$. The logarithmic connection of Theorem~\ref{thm:rowconnection}, its two comparison operators and their intertwining identities extend integrally to this ring for $p\nmid h$. On the fiber $(p,u)=0$ one has
+\begin{equation}\label{eq:curvaturefamily}
+             \mathsf D=\overline{\mathsf D}_0+
+                       \frac{z}{1+z}\,\Psi
+       \qquad\text{on rows over }\mathbb F_p[w][[z]] .
+\end{equation}
+The quotient by $(p,z)$ is $C_p[w]$, retaining the spatial variable.
+\end{theorem}
+
+\begin{proof}
+The first substitution fixes $z$. A power substitution with $q\mapsto q^a$ sends $u$ to $u[a]_q$ and $z$ to $z[a]_q^e$, including $a=p$. These formulas respect the defining equation and converge in the indicated topology. The spatial denominators described in \cross{puncture} remain units. For example the denominator of the spatial Frobenius is one modulo $p$. Substitution in a restricted series converges by $p$-adic completeness in each order.
+
+For $m\ge1$ the inequality $v_p(m)\le(m-1)/e$ gives $u^{m-1}/m\in R$. Its $z$-order in the expansion \eqref{eq:dividedchart} tends to infinity. Consequently both
+\[
+             H=\frac{\log q}{u},\qquad
+             J=\sum_{m\ge1}(-1)^{m-1}\frac{u^{m-1}}m\,\mathsf B^m
+\]
+are integral. Here $\mathsf B$ extends from the original rows by $R$-linearity and continuity. To see this, use the unique expansion in $u^i z^k$ with $i<e$ and coefficients in $\Z_p\langle w\rangle$. On such coefficients the difference of the step and the identity was already divisible by $u$ in $U$. The substitution fixes $u,z$. Thus the extension agrees with formal division of the difference in the containing rational series ring and preserves each power of $z$. The same proof applies to the two changed steps.
+
+The constant of $H$ at $u=z=0$ is one, so $H$ is a unit. This also follows by expanding the inverse in $(u,z)$, whose powers tend to zero since $u^e=pz$. We obtain $\mathsf D=H^{-1}J$. In the winding case divide the corresponding expression also by $h$. The connection rule and the comparison equations hold by injection into the rational series ring and their coefficientwise proofs above. In that ring $z=u^e/p$ is fixed by $\theta$.
+
+Only $m=1$ and $m=p$ survive in the two sums modulo $(p,u)$. In fact a surviving term must have $m-1=ke$ and $v_p(m)=k$. The inequalities $m-1\ge p^k-1\ge ke$ force $k=0$ or $1$. The sign $(-1)^{p-1}$ is one in the residue field. Thus $H$ becomes $1+z$ and $J$ becomes $\overline{\mathsf D}_0+z\overline{\mathsf D}_0^{\,p}$. This proves \eqref{eq:curvaturefamily}. Finally the quotient by $(p,z)$ has $u^e=0$, as claimed.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\node (r) at (0,0) {$R$};
+\node (a) at (-3.1,-1.5) {$\mathbb F_p[u]/u^{p-1}$};
+\node (b) at (3.1,-1.5) {$\mathbb F_p[[z]]$};
+\node (f) at (0,-3) {$\mathbb F_p$};
+\draw[->] (r)--node[above,sloped] {$(p,z)$} (a);
+\draw[->] (r)--node[above,sloped] {$(p,u)$} (b);
+\draw[->] (a)--node[below,sloped] {$u=0$} (f);
+\draw[->] (b)--node[below,sloped] {$z=0$} (f);
+\end{tikzpicture}
+\caption{Two quotients of the new coefficient ring. One retains the old nilpotent direction. The other records the variation of the connection with initial derivative $\Psi$.}
+\label{fig:dividedchart}
+\end{figure}
+
+\begin{example}[The two directions at two]
+At $p=2$ the original root ring is just $\mathbb F_2$. On the new fiber the $X$ entry of the connection is $1+z/(1+z)=1/(1+z)$. Its first derivative at zero equals one. On the original dyadic root the variable detecting it has disappeared.
+\end{example}
+
+There is an essential restriction on the use of this extension. The arithmetic divisor of \cross{puncture} was $P=[p]_q$. In $R$ it satisfies
+\[
+              P=p\left(1+\sum_{i=1}^{p-2}
+                        \frac{\binom p{i+1}}p\,u^i+z\right).
+\]
+The parenthesis is a unit. Thus $(P)=(p)$ on this chart. In particular a primitive root point of characteristic zero cannot lift to it. This also proves that the original map $B\to R$ is not faithfully flat. The nonzero $B$-module $(B/PB)[1/p]$ becomes zero. To see that this module is nonzero, $P$ is monic in $u$ of degree $e$ with all lower coefficients divisible by $p$. In the finite free algebra $\Z_p[u]/P$ one has $u^e\in p\,\Z_p[u]/P$. Evaluation of series therefore defines a surjection from $B/PB$ to that algebra. After inverting $p$ the target is still nonzero.
+
+\subsection{A fixed character obstructs a common frame}\label{sec:fixedcharacter}
+The preceding loss is forced for a particular type of comparison even if we change the coefficient ring.
+
+\begin{proposition}\label{prop:fixedcharacter}
+At a primitive $p$th root $\zeta$ in characteristic zero there is no invertible comparison of the normalized step line with a line on which the normalized time winding acts trivially, if the comparison is equivariant at that point for the single unit label $h=p+1$.
+\end{proposition}
+\begin{proof}
+The label fixes the character since $\zeta^{p+1}=\zeta$. On the step line its multiplier is
+\[
+                       \frac{[p+1]_\zeta}{p+1}=\frac1{p+1}.
+\]
+This is different from one. An intertwiner to the identity on a line must be zero. At $p=2$ the same argument uses $\zeta=-1$ and $h=3$.
+\end{proof}
+
+The argument requires an actual fixed point with the indicated stabilizer action. A lift carrying an additional moving coordinate need not be fixed by this label. On the reduced characteristic-$p$ point the two scalars agree. The proposition explains why a comparison valid for the infinitesimal roots and positive characters cannot be extended as the same equivariant trivialization over all the characteristic-zero roots. It leaves open a comparison that retains a nontrivial action on the added data.

@@ -1,0 +1,82 @@
+\chap{The arithmetic normal line}{normal}
+Write $\mathcal H$ for the closed locus $t=0$. In this part a lattice on a real line means a discrete cyclic subgroup spanning the line. We shall construct one on a class of arithmetic families specified by a test on the divisor alone. Every object of $\mathcal H$ over $\Z$ passes the test. We also give an example over $\Z[1/2]$ that fails it. Our comparison with the based real character will use a different argument, at the intersections of the cyclotomic branches.
+
+\subsection{The normal representation}
+In an object chart the trace ideal has free first layer by \sref{6} and the calculation of Lemma~\ref{thm:flat}. An infinitesimal displacement $t=\epsilon c$, $\epsilon^2=0$, becomes $t'=\epsilon v_0 c$. Thus the \emph{normal} line $N$ of the trace equation, with source-to-target transport, is $\LL|_{\mathcal H}$ by \eqref{e:4}. The differential of $D=tg(d)$ is this same identification since $g=1$ at zero. A vector with coordinate $c$ changes by $\lambda=v_0$, and a section of $N^{\otimes 2}$ changes by $\lambda^2$.
+
+Fix the presentation $\partial$ of \sref{2}. It is defined over $\Z$. At $(\partial,a=2)$ the integral normal module has generator $t=\epsilon$ in the trace chart. In particular its realification includes the lattice $\Z$. We want to recover this lattice after changing the presentation, without carrying a chosen generator along as extra data.
+
+\subsection{A test on the first Witt coordinates}
+We use reduced, integer-torsion-free rings $A$ of finite type over $\Z$. We allow localization at any finite list of elements. For $d$ at trace zero put $\beta_p=b_{p,1}(d)=d_{p,1}$. All $\beta_p$ are units. Consider the following condition on $d$.
+\begin{equation}\label{eq:squaretest}
+ \text{There exists } B\in A^\times \text{ with }\quad
+                B^p\equiv\beta_p^2\pmod {pA}
+                \quad\text{for all but finitely many primes }p.
+\end{equation}
+We square before comparing since the desired lattice has two primitive generators. The exponent $p$ comes from the Witt multiplication law. It cannot generally be omitted on a base with variables.
+
+\begin{lemma}[Detection in the fibers]\label{lem:resdetect}
+If $z\in A$ satisfies $z^p\in pA$ at infinitely many primes, then $z=0$.
+\end{lemma}
+\begin{proof}
+Otherwise $A[1/z]\otimes\Q$ is nonzero by reducedness and integer torsion-freeness. It has a field quotient finite over $\Q$. For completeness, take a maximal ideal and a transcendence basis among the finite algebra generators of its residue field. After inverting a single nonzero polynomial in the basis, the other generators become integral over the resulting polynomial localization by clearing their equations. A subring over which a field is integral is a field, by applying a monic equation to the inverse of each nonzero element. A polynomial ring over $\Q$ in a positive number of variables cannot become a field by inverting a single polynomial, as some linear factor remains uninverted. Thus the basis is empty.
+
+The images of a finite set of generators of $A[1/z]$ in this number field are integral over $\Z[1/M]$ for some $M$ by clearing denominators. They generate there a finite torsion-free algebra $E$, free of positive rank over the principal ideal domain $\Z[1/M]$. For every $p\nmid M$ its reduction modulo $p$ is nonzero and the image of $z$ is a unit. This contradicts $z^p\in pA$ at any such prime.
+\end{proof}
+
+\begin{theorem}[Recovery of the normal square]\label{thm:resnormal}
+Condition \eqref{eq:squaretest} defines a full subgroupoid on these tests. On it the solution is unique, is natural in the test, and gives a nowhere vanishing section of $N^{\otimes 2}$. At a real specialization $\sigma:A\to\mathbb R$ the formulas
+\begin{equation}\label{eq:resnorm}
+ L_\sigma(d)=\sqrt{|\sigma B|}\,\Z,\qquad
+             \|z\|_{\sigma,d}=\frac{|z|}{\sqrt{|\sigma B|}}
+\end{equation}
+give an equivariant lattice and its primitive norm. They vary continuously within each such real family. Every integral presentation over $\Z$ satisfies the condition. On the subcategory obtained from those presentations by base change and isomorphism the formulas are forced by transport of their integral normal modules.
+\end{theorem}
+\begin{proof}
+Two solutions $B,C$ have $(B-C)^p\in pA$ for almost all $p$, so Lemma~\ref{lem:resdetect} applies. Agreement at infinitely many of the good primes already determines a proposed value. For a divisor arrow $d'=dv$, equation \eqref{e:2} gives
+\[
+       \beta_p'=\beta_p w_{p,1}(v)
+                    \equiv \beta_p\lambda^p\pmod{pA}.
+\]
+Hence $\lambda^2B$ solves the test at $d'$. Apply the inverse arrow for the converse. Spatial ratios and choices of witnesses leave this equation unchanged. A ring map preserves all the congruences with the same finite exceptional set. Uniqueness therefore gives base change, including restrictions to open subsets. These are precisely the transition laws claimed.
+
+The positive square root in \eqref{eq:resnorm} changes by $|\sigma\lambda|$. Thus multiplication by $\sigma\lambda$ preserves the lattice and is an isometry. Continuity follows since $B$ is a regular unit. At an integral presentation every $\beta_p$ belongs to $\{\pm1\}$. Thus $B=1$ works everywhere and the lattice is the integral normal module in its trace coordinate. Its image under an isomorphism is necessarily the lattice just calculated. This proves the last assertion, including independence of the chosen integral origin.
+\end{proof}
+
+\begin{remark}
+The ring $A$ and its map to $\mathbb R$ form part of the test. The statement compares specializations linked by the indicated arithmetic maps. In particular it does not assert independence under an arbitrary real isomorphism between specializations. The absolute value in \eqref{eq:resnorm} also allows a negative $B$ at a real place. On an orbit from $\Z$ the value is positive.
+\end{remark}
+
+\begin{proposition}[Faithfully flat descent]\label{prop:squaredescent}
+For a faithfully flat map $A\to A'$ between the stated rings, condition \eqref{eq:squaretest} can be checked after extension to $A'$.
+\end{proposition}
+\begin{proof}
+Let $B'$ be the solution upstairs. The tensor square $A'\otimes_A A'$ is flat over $A$, so injects into the product of its fibers at the finitely many minimal primes of $A$. Indeed $A$ embeds in the product of their fraction fields, and tensoring preserves the injection. Each field has characteristic zero, by integer torsion-freeness and reducedness. Over each field the base change of $A'$ is a localization of a reduced ring. Its tensor square over the field is reduced. To see this, embed each factor in the finite product of its component fields, then tensor these embeddings. For two finitely generated fields over a characteristic-zero field, write the second as a finite separable extension of a pure transcendental extension. Tensoring the first with the pure transcendental field gives a localized polynomial domain. After adjoining the finite extension the result is free over that domain and embeds in a separable algebra over its fraction field. This proves reducedness.
+
+The tensor square thus satisfies the hypotheses of Lemma~\ref{lem:resdetect}. The two images of $B'$ coincide by uniqueness. The faithfully flat equalizer gives $B\in A$, with the same argument for its inverse. Here the equalizer sequence becomes split exact at its first two terms after tensoring with $A'$, by multiplying the added factor with the first one. Faithful flatness reflects exactness. Finally $A/pA\to A'/pA'$ is injective. Each good congruence descends, with its original exceptional set.
+\end{proof}
+
+\begin{example}[A family, and a missing family]\label{ex:missingfamily}
+Over $\Z[X,X^{-1}]$ take $d=\partial[X]$ where juxtaposition denotes multiplication by the Teichm\"uller unit. Then $\beta_p=X^p$ and $B=X^2$. At $X=2$ the primitive length in chart coordinates is $2$, so a chart unit has norm $1/2$. In contrast, partition the odd primes into two infinite subsets. Over $\Z[1/2]$ take the $p$-component $V_p([e_p])$ with $e_p=1$ on the first subset and $e_p=2$ on the second, and take $e_2=1$. This is a divisor since all positive $b_{p,i}=e_p^{p^{i-1}}$ are units. A solution would equal $1$ on comparing with the first subset by Lemma~\ref{lem:resdetect}, and $4$ on comparing with the second. Thus even faithfully flat refinements as in Proposition~\ref{prop:squaredescent} cannot supply this square. This example excludes the proposed congruence rule there. It alone does not exclude other rules.
+\end{example}
+
+\subsection{Three different obstructions}
+\begin{theorem}\label{thm:threescales}
+The following assertions hold at the trace boundary.
+\begin{enumerate}
+\item No positive norm on the weight line, or on the determinant in weights zero through five, is invariant under all real arrows.
+\item No invertible algebraic normal square at $\partial$ extends equivariantly to all integral dual-number tests.
+\item Even requiring equivariance only under arrows over $\Z[1/2]$, a positive norm on the real presentations passing the square test cannot be continuous in the subspace topology of the product of the real Witt coordinates.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For the first assertion fix $(\partial,a=2)$. Over $\mathbb R$ choose $v_0=\lambda\ne0$ and all positive ghosts of $v$ equal to one by triangular inversion. Then $\partial v=\partial$. Use spatial ratio one and witness zero. Its action on the line is $\lambda$ and on the determinant $\lambda^{15}$. Taking $\lambda=2$ contradicts homogeneity of any positive norm.
+
+For the second assertion put $A=\Z[\epsilon]/(\epsilon^2)$ and use the Witt sum $v=1+[\epsilon]$. Its first coordinate is $1+\epsilon$ and its positive ghosts are one. It is a unit by $[\epsilon]^2=0$. Ghost injectivity over $A$ gives $\partial v=\partial$. Multiplication by $(1+\epsilon)^2=1+2\epsilon$ fixes no unit of $A$. This excludes an algebraic extension to the thickening even though all its ordinary real points forget $\epsilon$.
+
+For the third assertion let $j\ge2$ and $\lambda_j=2^{j!}$. For $p\le j+1$ choose a Witt unit with first coordinate $\lambda_j$ and all positive ghosts one. This is possible at $2$ by inversion. At the odd primes $\lambda_j\equiv1\bmod p$ by Fermat's theorem. The ghost congruences with the identity as Frobenius lift now hold at every order, giving the unit by the recursion in Lemma~\ref{lem:ghostlift} below. For $p>j+1$ take $[\lambda_j]$. These choices give one simultaneous unit $v_j$ over $\Z[1/2]$.
+
+Put $d_j=\partial v_j$. Its entire $p$-component agrees with $\partial$ for $p\le j+1$. Therefore $d_j\to\partial$ in the stated topology, even with all the coordinates at each fixed prime eventually equal. Each $d_j$ passes the test with $B_j=\lambda_j^2$. If the length of the chart unit at $\partial$ is $l>0$, equivariance gives length $l/\lambda_j$ at $d_j$. This tends to zero, a contradiction.
+\end{proof}
+
+The third obstruction concerns a topology on the collection of presentations. It coexists with the continuity on each arithmetic family in Theorem~\ref{thm:resnormal}. The second concerns an algebraic section on nilpotent rings, a stronger demand than a metric on real points. Finally, integral automorphisms at $\partial$ over $\Z$ have $\lambda=\pm1$ and $1=\lambda^3+3v_{3,1}$, so only $+1$ occurs there.

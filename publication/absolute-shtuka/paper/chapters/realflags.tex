@@ -1,0 +1,152 @@
+\chap{Real transport of the filtered systems}{realflags}
+We work in the original cyclic frames on the puncture, before choosing the integral gauges of \cross{lattice}. This matters since a general $p$-adic gauge has no given real evaluation. We will prove a common comparison there for every finite alternating word and show exactly what the construction gives at a second mark.
+
+\subsection{The spatial fundamental matrix}
+Let $N,M$ be the adjacent matrices of the word. Thus $N^2=M^2=0$. For $Q>0$ write $u=Q-1$ and put
+\[
+      A_Q(x)=(I+uN)(I+uf(x)M),\qquad J_Q=I+uN .
+\]
+We seek an upper unipotent matrix $S_Q(x)$, normalized to $I$ at zero, such that
+\begin{equation}\label{eq:realspat}
+                 A_Q(x)S_Q(x)=S_Q(Qx)J_Q.
+\end{equation}
+Here $S_Q$ in finite rank denotes the restored spatial matrix. Geometric sums will be written $[k]_Q$ in this section.
+
+\begin{theorem}[Convergence in the spatial variable]\label{thm:spatconv}
+For $Q\ne1$ the normalized formal solution is unique. Every coefficient is rational in $Q$ without poles on the positive axis, after removing the singularity at one. The series and its spatial derivatives converge locally uniformly on $Q>0$, $|x|<1$. Its limit $S_1$ at one satisfies
+\[
+          x S_1'=(N+fM)S_1-S_1N .
+\]
+For an alternating word starting in $X$ this is the finite-row realization of Lemma~\ref{lem:fund} after restoring the diagonal frames. Starting in $Y$ is obtained by deleting the first grade of the longer word.
+\end{theorem}
+\begin{proof}
+Write $S_Q=\sum S_j x^j$, with $S_0=I$. Since every positive coefficient of $f$ is $-1$, comparison of positive coefficients and cancellation of $u$ gives
+\begin{equation}\label{eq:realrec}
+    [j]_Q S_j=N S_j-Q^j S_j N
+                 -(M+u NM)\sum_{i=0}^{j-1}S_i .
+\end{equation}
+The terms involving $S_j$ on the right use a strictly smaller gap. The diagonal is zero for $j>0$. Thus the equation constructs the solution in increasing gaps with division only by $[j]_Q>0$, including its value $j$ at one.
+
+On a compact positive interval, $1/[j]_Q\le1$ and $Q^j/[j]_Q\le Q$ for $j\ge1$. By induction on the gap $g$ the entries of $S_j$ are bounded by $C_g(1+j)^g$. Indeed the two terms at index $j$ use gap $g-1$, and summing the earlier terms of gap at most $g-1$ raises polynomial growth by at most one. These estimates prove the convergence assertions. Substitution of $Q=1$ in \eqref{eq:realrec} proves the differential equation. In \eqref{eq:realspat} as an analytic equation one initially requires both arguments in the disc. Lemma~\ref{lem:fund} yields the same normalized formal solution by uniqueness, since its constant step in the stripped frames is $I+N$. Restricting or taking the indicated quotient preserves the recursion.
+\end{proof}
+
+\subsection{Restoring the constant modes}
+First start in $X$. For a two by two power series matrix we use the action on rows $z^i(1,0)$ and $z^i(0,1)$ of weights $2i,2i+1$ as in \S\ref{sec:recurrence}. The matrix of a row rule has as its $j$th row the output on the $j$th basis element. Products are read from left to right on rows. Use only as many rows and columns as the word needs. Define $L_Q^\flat$ by the rule
+\[
+             F(z)\longmapsto F(z)(I+\delta(Q,z)e_{01})
+\]
+and $V_m^\flat$ by $F(z)\longmapsto F(\psi_m(z))\operatorname{diag}(1,1/m)$, where $\psi_m$ is inverse to $\Psi_m$ at zero. Define
+\[
+ \begin{aligned}
+ L_Q&=D(u)^{-1}L_Q^\flat D(u),&
+ V_{m,Q}&=D(u)^{-1}V_m^\flat D(Q^m-1),\\
+ U_Q(x)&=S_Q(x)L_Q,& D(v)&=\operatorname{diag}(v^i).
+ \end{aligned}
+\]
+The only off-diagonal entries of $L_Q$ occur from an even row $i$ to $i+2r+1$ for $r\ge1$, with value $u^{2r+1}[z^r]\delta(Q,z)$. In particular $L_Q$ commutes with $N$. The matrix $V_{m,Q}$ is upper triangular with diagonal $D([m]_Q/m)$. Every entry of positive gap $g$ is a constant times $u^g [m]_Q^{i+g}$ in row $i$. Consequently it tends to the identity at $Q=1$.
+
+\begin{theorem}[All-entry real comparison]\label{thm:allrealflags}
+For $l=p^a$, $p\nmid m$, $k=lm$, the real matrices defined by the prime and winding formulas of Part~5 with the real limits of Theorem~\ref{thm:jointorbit} are given by
+\begin{equation}\label{eq:realall}
+ \mathcal B_{l,m}(Q,x)
+   =U_Q(x)\, D([l]_Q)\,V_{m,Q^l}\, U_{Q^k}(x^l)^{-1}.
+\end{equation}
+They have diagonal entries $([k]_Q/m)^i$. They obey both identities of \eqref{eq:combinedpower} on their domains, with $x$ taken sufficiently near zero for the step identity. They extend continuously to $Q=1$. Put
+\[
+ L_* = I-2\!\!\sum_{\substack{i\ {\rm even},\ r\ge1\\ i+2r+1\le d}}
+                  \zeta(2r+1)e_{i,i+2r+1}.
+\]
+At confluence the comparison is
+\begin{equation}\label{eq:realconfluence}
+      S_1(x) L_*D(l)L_*^{-1} S_1(x^l)^{-1}.
+\end{equation}
+For words beginning in $Y$ take the tail quotient and divide the comparison by its new bottom diagonal $[k]_Q/m$. The assertions hold with this renumbering.
+\end{theorem}
+\begin{proof}
+On stripped rows the prime comparison factors into the two spatial matrices with constant middle shear $I+d_{F,\infty} e_{01}$. Formula \eqref{eq:realprime} gives precisely the intervening product $L_Q^\flat(L_{Q^p}^\flat)^{-1}$. Restoring the two frames inserts $D([p]_Q)$ between $L_Q$ and $L_{Q^p}^{-1}$. Iterating cancels the intermediate factors and multiplies the geometric sums.
+
+For the unit comparison compute in the stripped frames. The middle rule $L_Q^\flat V_m^\flat (L_{Q^m}^\flat)^{-1}$ acts by substitution $z\mapsto\psi_m(z)$ and right multiplication by
+\[
+ \begin{pmatrix}
+  1 & \delta(Q,\psi_m(z))/m-\delta(Q^m,z)\\
+  0 & 1/m
+ \end{pmatrix}.
+\]
+By \eqref{eq:realwinding} the upper entry is $d_{m,\infty}(Q,\psi_m(z))/m$. This is exactly the ordering of the row rule in \cross{compatibility}. Inserting the spatial matrices and restoring the diagonal frames proves the unit case. Combining the two cases proves \eqref{eq:realall}. In particular every occurrence of the constant shear comes from a limit of the rational products, with no choice of a single off-diagonal constant at the real place.
+
+For composition remove the $U$ factors at the intermediate point. In stripped frames the remaining prime map is identity and the unit rules compose by $\psi_m\circ\psi_j=\psi_{mj}$. This proves composition and the mixed identity. Also $A_Q U_Q=(\sigma U_Q)J_Q$ since $L_Q$ commutes with $N$. In stripped frames the middle rule intertwines $(I+N)^m$ with $I+N$, by direct multiplication with the diagonal $(1,1/m)$ in two states. Thus
+\[
+       J_Q^m D([l]_Q)V_{m,Q^l}
+                  =D([l]_Q)V_{m,Q^l}J_{Q^k}.
+\]
+Iterate \eqref{eq:realspat}, noting $(Q^m x)^l=Q^k x^l$, to obtain the step square.
+
+Theorem~\ref{thm:oddconfluence} gives $L_Q\to L_*$. Now use Theorem~\ref{thm:spatconv} and the limit of $V_{m,Q^l}$. All arguments respect initial segments. In the tail quotient the diagonal is divided by $[k]_Q/m$ exactly as in \cross{localapplication}. The scalar division respects composition since the geometric sums multiply under the indicated substitutions.
+\end{proof}
+
+\begin{example}[Three successive tests]
+For $X$ the prime matrix is $D([p]_Q)$. For $XY$ the elementary matrix and the positive coefficients of the comparison are
+\[
+ A_Q=\begin{pmatrix}1&u&u^2 f\\0&1&uf\\0&0&1\end{pmatrix},\qquad
+ \begin{aligned}
+ {}[x^j]\mathcal B_{p,1;12}
+     &=-[p]_Q\,\frac{Q^p-1}{Q^j-1}\,\mathbf1_{p\nmid j},\\
+ {}[x^j]\mathcal B_{p,1;02}
+     &=-(Q^p-1)^2 K(Q^j)\,\mathbf1_{p\nmid j}.
+ \end{aligned}
+\]
+For the second formula \eqref{eq:realrec} gives $[x^j]S_{02}=-u^2K(Q^j)$, and the coefficient in row $01$ vanishes. Subtract the transformed coefficient at indices divisible by $p$. The same calculation in row $12$ gives the first formula. For $XYX$ the first shear occurs in entry $03$. At $x=0,Q=1$ the restored entry of the prime comparison is
+\[
+                 -2(p^3-1)\zeta(3).
+\]
+Indeed $S_1(0)=I$ and conjugating $D(p)$ by $I-2\zeta(3)e_{03}$ supplies the factor $p^3-1$. For $p=2$ the entry is $-14\zeta(3)$.
+\end{example}
+
+\subsection{A transport independent of the shear}
+On $0<x,y<1$ the step now gives transport for arbitrary endpoints. Put
+\begin{equation}\label{eq:pairtransport}
+ T_Q(x,y)= S_Q(y)\exp\!\left(C(Q)\log(y/x)\,N\right)S_Q(x)^{-1}.
+\end{equation}
+The exponential terminates after degree one. Equivalently use $U_Q$ in both places because $L_Q$ commutes with $N$.
+
+\begin{theorem}[Endpoint comparison]\label{thm:pairtransport}
+The transport \eqref{eq:pairtransport} composes, equals $A_Q(x)$ when $y=Qx$ is in the interval, and satisfies
+\[
+ T_Q(x,y)\mathcal B_{l,m}(Q,x)
+       =\mathcal B_{l,m}(Q,y) T_{Q^k}(x^l,y^l).
+\]
+At $Q=1$ it is ordinary parallel transport for $N\,dx/x+M\,dx/(x-1)$. The logarithmic residue at zero of the connection obtained by differentiating in $y$ is $C(Q)N$. Thus for a word containing $X$ its adjacent residue recovers the length of the weight-one chart generator.
+\end{theorem}
+\begin{proof}
+The middle exponentials add and $C(Q)\log Q=u$. This gives composition and the single step. In the previous proof the middle matrix $V=D([l]_Q)V_{m,Q^l}$ satisfies $m u N V=(Q^k-1) V N$. Hence
+\[
+               C(Q)NV=l\, C(Q^k) V N
+\]
+by $\log(Q^k)=lm\log Q$, with the identity at one following by continuity. This proves the comparison after cancelling the spatial matrices. Differentiating at $y=x$ gives the connection matrix
+\[
+      S_Q'(x) S_Q(x)^{-1}
+       +\frac{C(Q)}x S_Q(x)N S_Q(x)^{-1}.
+\]
+At zero the first term is regular and $S_Q(0)=I$. At one in the parameter $Q$ apply Theorem~\ref{thm:spatconv} and $f(x)/x=1/(x-1)$.
+\end{proof}
+
+\subsection{An obstruction on the other side of the mark}
+The common real matrices have been obtained on a based spatial chart. We show why global regularity in this frame cannot be inferred from the agreement at confluence.
+
+\begin{proposition}[Propagated poles]\label{prop:propagated}
+For $Q>1$ the $Y$ band of $S_Q$ extends meromorphically in the spatial variable and has a simple pole at every $Q^j$, $j\ge1$. The first $Y$ band of the prime comparison in the rank-two word $Y$ has poles there as well. In particular there is no continuation of these germs regular on the entire complex three-pointed line in the same frames.
+\end{proposition}
+\begin{proof}
+The entry of $S_Q$ is
+\[
+        -u\sum_{n\ge1}\frac{x^n}{Q^n-1}
+          =-u\sum_{j\ge1}\frac{x}{Q^j-x}.
+\]
+The sums can be interchanged in the unit disc by absolute convergence. The right side converges locally uniformly away from its indicated poles by geometric decay, and each pole occurs in a single term. For the prime matrix of $Y$ replace $u$ by $Q^p-1$ and omit the indices $p\mid n$. The resulting inner sum for $z=x/Q^j$ is
+\[
+                \frac{z}{1-z}-\frac{z^p}{1-z^p}.
+\]
+The coefficient of $(1-z)^{-1}$ at one is $1-1/p$, which is nonzero. The other summands are regular there. Uniqueness of analytic continuation proves the claim.
+\end{proof}
+
+A pole of a matrix in this frame does not preclude gluing by another lattice. It does rule out one direct coefficientwise continuation. We next examine which lattice changes can actually remove the poles of the forward maps.

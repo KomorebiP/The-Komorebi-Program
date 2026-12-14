@@ -1,0 +1,67 @@
+\subsection{Every entry of the two-step return}\label{sec:pathentries}
+We can compute on all six grades without multiplying two dense matrices. For a scalar $b$ let
+\[
+ S(b)=(I+uN)(I+ubM)=
+ \begin{pmatrix}
+ 1&u&u^2b&0&0&0\\
+ 0&1&ub&0&0&0\\
+ 0&0&1&u&u^2b&0\\
+ 0&0&0&1&ub&0\\
+ 0&0&0&0&1&u\\
+ 0&0&0&0&0&1
+ \end{pmatrix}.
+\]
+This is the step in the original frames used in Part 5 before changes of splitting in the larger gaps. We compute it on the first chart only. Changing the splitting can change the higher entries.
+
+\begin{lemma}[Ordered choices]\label{lem:ordered}
+For a word of length $d$ on $X,Y$ let $N,M$ be its two adjacent arrays. Write $E_X=N,E_Y=M$. In an ordered product $\prod_{\nu=1}^s(I+t_\nu E_{L_\nu})$ the entry $(i,j)$ for $i<j$ is
+\[
+ \sum_{\substack{1\le\nu_1<\cdots<\nu_{j-i}\le s\\
+        L_{\nu_1}\cdots L_{\nu_{j-i}}=w_{i+1}\cdots w_j}}
+        t_{\nu_1}\cdots t_{\nu_{j-i}},
+\]
+where $w_1,\ldots,w_d$ are the letters of the word. Here the first factor is written on the left.
+\end{lemma}
+\begin{proof}
+Distribute the product. A term using $r$ adjacent matrices can contribute only to gap $r$, by $e_{ab}e_{cd}=\delta_{bc}e_{ad}$. Starting in row $i$ there is only one chain of $j-i$ successive adjacent positions ending at column $j$. Its labels must be exactly the displayed letters. Each admissible choice has coefficient one before the scalar factors are inserted.
+\end{proof}
+
+Write $b=f(z)$ and $c=f(-z)$ in the remainder of this calculation. With the later step on the left the letters available in $S(c)S(b)$ are $X,Y,X,Y$, with coefficients $u,uc,u,ub$.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.1cm,y=1cm,>=stealth]
+\foreach \i/\v/\s in {0/X/u,1/Y/uc,2/X/u,3/Y/ub}{
+ \node[draw,minimum width=9mm,minimum height=7mm] (x\i) at (\i,0) {$\v$};
+ \node at (\i,-.7) {$\s$};
+}
+\draw[->] (x0.north) to[bend left=31] node[above] {$u^2c$} (x1.north);
+\draw[->] (x2.north) to[bend left=31] node[above] {$u^2b$} (x3.north);
+\draw[->] (x0.north) to[out=83,in=97,looseness=1.06] node[above] {$u^2b$} (x3.north);
+\end{tikzpicture}
+\caption{The three choices for an $XY$ entry. For $YX$ there is only the middle pair. These choices distinguish the two orders of the return.}\label{fig:choices}
+\end{figure}
+
+Set $l=2u$, $m=u(b+c)$, $r=u^2(c+2b)$, $s=u^2c$, $v=u^3c$, $w=u^3bc$ and $y=u^4bc$. Applying Lemma~\ref{lem:ordered} gives
+\begin{equation}\label{eq:return6}
+ S(c)S(b)=\begin{pmatrix}
+ 1&l&r&v&y&0\\
+ 0&1&m&s&w&0\\
+ 0&0&1&l&r&v\\
+ 0&0&0&1&m&s\\
+ 0&0&0&0&1&l\\
+ 0&0&0&0&0&1
+ \end{pmatrix}.
+\end{equation}
+The only four-letter term starts with $X$, and no five-letter term occurs. At $u=-2$ the two first-band values are $-4$ and $-4f(z^2)$. Reversing the steps leaves this band unchanged. The change in the $(0,2)$ entry, in the order displayed minus the reversed order, is
+\[
+ u^2(b-c)=\frac{8z}{z^2-1}.
+\]
+The two products are conjugate since both steps are invertible. They need not be equal in fixed frames.
+
+\begin{example}
+At $z=2$ one has $b=2$, $c=2/3$. The first row of the displayed return is
+\[
+ (1,-4,56/3,-16/3,64/3,0).
+\]
+For the reverse order its third entry is $40/3$. All denominators are odd. This is a calculation of the step in its given splitting, without any appeal to a real period or to a global choice of lattice.
+\end{example}

@@ -1,0 +1,60 @@
+\chap{An integral correspondence retaining the prime classes}{classlattice}
+The preceding obstruction does not prevent comparison by a single system of integral maps. We will give an explicit lattice on the target. Its diagonal depends only on the weight, even when we enlarge the word.
+
+\subsection{One denominator for each column}
+Write $\operatorname{den}$ for the positive reduced denominator of a rational number. Use $L_r,M_r$ from \cross{endpointclass}, and set
+\[
+ \begin{split}
+   A_1=A_2&=1,\qquad A_r=r!(r-1)\prod_{p\le r}p\quad(r\ge3),\\
+   E_j&=\prod_{r=1}^j L_r M_r A_r\operatorname{den}(B_r/r),\qquad
+   D_j=j!\,E_j^j,\qquad
+   \Lambda_j=\prod_{k=1}^j D_k^2 .
+ \end{split}
+\]
+Empty products are one. These are upper bounds for clearing denominators. No optimality is intended.
+
+\begin{lemma}\label{lem:uniuniform}
+In the factorial frame let $Z=\exp(\sum_{r=1}^d f_r J_T^r)$ be the simultaneous change of Corollary~\ref{cor:normalpair}. On each leading block in weights $0,\ldots,j$, both $D_j Z$ and $D_j Z^{-1}$ are integral for all primes.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:volk}, $V_{p,r-1}$ is integral for $p>r$ and $pV_{p,r-1}$ is integral everywhere. Thus $A_r\lambda_{p,r}\in\Z_p$. For the target pair in \eqref{eq:normalpair} after multiplying back to the regular coefficients, the extra denominator divides $\operatorname{den}(B_r/r)$. In particular the bound for the unit sum is uniform in $h$ because the contraction is integral. The source logarithm has denominator dividing $L_r$. Clear the difference by their product. Proposition~\ref{prop:costbounded} now gives $E_j f_r\in B$ for each $r\le j$. In the two finite exponentials every nonconstant term on this block uses at most $j$ factors and the denominator of the exponential divides $j!$.
+\end{proof}
+
+\subsection{The correspondence on the whole chart}
+Set $\Lambda=\operatorname{diag}(\Lambda_i)_{i=0}^d$. Regard $Z$ as a matrix constant in the spatial coordinate $w$, with the same dependence on $q$ as at infinity.
+
+\begin{theorem}\label{thm:classlattice}
+On the cyclic chart, perform the change of basis $V=Z\Lambda$ on the factorial system. All resulting matrices are integral, with the prescribed prime row factors. There are integral maps
+\[
+\begin{tikzpicture}[>=stealth,baseline=(current bounding box.center)]
+\node (a) at (0,0) {original};
+\node (b) at (4,0) {factorial};
+\node (c) at (8,0) {normalized};
+\draw[->] ([yshift=3pt]b.west)--node[above] {$H^{-1}T$} ([yshift=3pt]a.east);
+\draw[->] ([yshift=-3pt]a.east)--node[below] {$d!\,T^{-1}H$} ([yshift=-3pt]b.west);
+\draw[->] ([yshift=3pt]c.west)--node[above] {$V$} ([yshift=3pt]b.east);
+\draw[->] ([yshift=-3pt]b.east)--node[below] {$\Lambda_d V^{-1}$} ([yshift=-3pt]c.west);
+\end{tikzpicture}
+\]
+with products $d!I$ and $\Lambda_d I$ on the two respective edges in either order. Here $H$ denotes the cyclic row matrix of \cross{factorialspan}. At infinity the normalized system has step $\exp(uJ')$ with $J'=\Lambda^{-1}J_T\Lambda$. Its comparisons are
+\begin{equation}\label{eq:fullnormal}
+ \begin{split}
+  &D(P)\exp\left(\sum_{r=1}^d
+       \lambda_{p,r}(q^p-1)^r\kappa_r (J')^r\right),\\
+  &D(R_h)\exp\left(\sum_{r=1}^d
+       \lambda_{p,r}(q^h-1)^r e_{h,r}^* (J')^r\right),
+ \end{split}
+\end{equation}
+where $e_{h,r}^*$ denotes the unit sum of \eqref{eq:normalpair} in weight $r$.
+
+With the marked extension and full faithfulness of \cross{localapplication}, the systems and the maps descend to $\Y$ with their effective comparisons. For compatible cyclic representatives the changes restrict to standard prefixes.
+\end{theorem}
+\begin{proof}
+For $i<j$ the entry $(i,j)$ of $Z^{-1}M\theta Z$ has denominator dividing $D_j^2$ for any integral upper triangular $M$ and any of the substitutions used in the squares. Indeed only the leading block through column $j$ contributes. For the prime every term still contains the factor $P^i$ before division by this scalar denominator, since the intermediate row of $M$ has index at least $i$. The final ratio $\Lambda_j/\Lambda_i$ clears the entire denominator. Diagonal entries are unchanged. The entry of $V$ in column $j$ uses $\Lambda_j$, and an off-diagonal entry of the inverse numerator uses $\Lambda_d/\Lambda_i$, divisible by $D_j$. Thus both maps are integral and their products are as stated. Corollary~\ref{cor:normalpair} proves \eqref{eq:fullnormal} because $Z$ centralizes the step there.
+
+The squares, the intertwining identities and the identities with the inverse numerators hold after inverting $p$. They hold integrally by torsion-freeness on the chart, using the integral inverse numerators of \cross{localapplication}. Pullback preserves the identities even on torsion tests. As $\sigma$ fixes $Z$, conjugation by $Z$ leaves the adjacent entries of the upper unipotent step unchanged. The entry in row $i$ of the original step thus acquires the integer factor $(i+1)D_{i+1}^2$. This preserves \eqref{eq:boundarytest} and gives common integral residues at the two marks. The graded maps are integral diagonal matrices independent of the prime. The imported extension and Theorem~\ref{thm:glue} apply to the objects and maps.
+
+For a prefix the factorial change restricts by Theorem~\ref{thm:factorialspan}. Each equation for $f_r$ uses only the corresponding scalar coefficient. Uniqueness and the column definition of $\Lambda_j$ prove restriction of the forward changes. The reverse numerators restrict with the appropriate scalar ratios.
+\end{proof}
+
+The construction preserves the original lattice on one side and changes the grades on the other. It gives integral comparisons at every finite length, with no single scalar bound asserted for all lengths. In particular \eqref{eq:fullnormal} retains a nontrivial prime action even after the step has been put in exponential form.

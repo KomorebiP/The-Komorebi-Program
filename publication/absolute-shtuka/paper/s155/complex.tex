@@ -1,0 +1,78 @@
+\section{An independent calculation on the complex interval}\label{s155:sec:complex}
+Write $\tau=2\pi i$. We use the connection
+\begin{equation}\label{s155:eq:KZ}
+             dH=\frac1\tau\left(X\frac{dx}{x}+Y\frac{dx}{x-1}\right)H
+\end{equation}
+on the open interval $(0,1)$ with positive terminal parameters $x,1-x$. Let $H_0,H_1$ be the fundamental solutions normalized to have analytic left factors equal to the identity at their respective endpoints, followed by $x^{X/\tau}$ and $(1-x)^{Y/\tau}$. Existence and uniqueness in each word length follow by solving for the analytic factor in increasing degree. At degree $j$ the polar term is a commutator of the residue with the previous degree divided by the parameter. It is regular since that previous term vanishes at the endpoint for $j>1$ and is the identity for $j=1$. Integrating with zero constant term gives the factor. The two determinants are one by the trace-zero equation and the boundary normalization. Define $f_\C=H_1^{-1}H_0$.
+
+\begin{theorem}[Regularized first row]\label{s155:th:complex}
+Write $A_\C=(f_\C)_{11}$, $r_\C=(f_\C)_{12}/A_\C$. As power series at the origin,
+\begin{align}
+       A_\C(z)&=\frac{2\sinh(\sqrt z/2)}{\sqrt z},\label{s155:eq:complexA}\\
+       r_\C(z)&=2\sum_{n\ge1}\frac{\zeta(2n+1)}{\tau^{2n+1}}z^n .
+                                                        \label{s155:eq:complexR}
+\end{align}
+In particular, the interval recovers an even scalar and an independent series of odd periods.
+\end{theorem}
+\begin{proof}
+First consider the local monodromies in the frame at zero. They are $x=1+X$ and $f_\C^{-1}y f_\C$, where $x,y$ now denote the two loop matrices of \eqref{s155:eq:letter}. At infinity the same degree construction gives a conjugate of $\exp(-(X+Y))$. Indeed the residue is $-(X+Y)/\tau$. A product of the three based positive loops in the appropriate order is one by the boundary relation on the punctured sphere. The trace of a determinant-one matrix of size two is unchanged by inversion, and the two cyclic orders of the product of two matrices have the same trace. Hence
+\[
+             2+z A_\C(z)^2=\Tr\exp(X+Y)=2\cosh\sqrt z ,
+\]
+since $(X+Y)^2=zI$. This proves \eqref{s155:eq:complexA} with constant one.
+
+For the second entry, use $v$ for the spatial variable, put $\lambda^2=z/\tau^2$, and write $\theta=v\,d/dv$. The lower component in a solution column is $\tau\theta U$ for its top component $U$. Thus
+\[
+                      (1-v)\theta^2 U=-\lambda^2 v U .
+\]
+Introduce a parameter $s$ and take $U_s=v^s\sum_{n\ge0}b_n(s)v^n$ with $b_0=1$ and
+\[
+              b_n(s)=\frac{(n-1+s)^2-\lambda^2}{(n+s)^2}\,b_{n-1}(s).
+\]
+The equation has residual $s^2v^s$, so the first row of $H_0$ is $(U_0,\tau^{-1}\partial_s U_s|_{s=0})$. This follows from the two leading terms $1,\log(v)/\tau$ and the prescribed lower components. Since the first row of $(1-v)^{Y/\tau}$ is $(1,0)$, the limit of this row at one is the first row of $f_\C$. Terms from the vanishing analytic remainder times powers of the logarithm tend to zero coefficientwise.
+
+To first order at $s=0$ the coefficients may be replaced by
+\[
+                   \widetilde b_n(s)
+                  =\frac{(s+\lambda)_n(s-\lambda)_n}
+                         {n!\,(1+2s)_n},
+\]
+where $(a)_n$ is the rising factorial. Indeed $(n+s)^2$ and $n(n+2s)$ agree to first order. Both recurrences have ratio $1-2/n+O(n^{-2})$ uniformly for $s,\lambda$ in a small complex disk, so the coefficients are uniformly $O((n+1)^{-2})$ there by multiplication of the bounds. Cauchy's estimate on a smaller disk justifies differentiating the sum with respect to $s$ at the terminal endpoint.
+
+For completeness, with $a=s+\lambda$, $b=s-\lambda$, $c=1+2s$, sum by integrating the binomial series of $(1-vt)^{-a}$ against $t^{b-1}(1-t)^{c-b-1}$ on $(0,1)$ and dividing by the beta integral of that weight. For small real parameters with $a,b>0$ take $v\uparrow1$. The quotient of beta integrals is
+\[
+         \sum_{n\ge0}\widetilde b_n(s)
+            =\frac{\Gamma(1+2s)}
+             {\Gamma(1+s-\lambda)\Gamma(1+s+\lambda)}
+\]
+since $c-a-b=1$. The beta identity follows by setting the sum and ratio of variables in the product of the two defining gamma integrals. Analyticity extends the equality to the small parameter disks. Differentiating the logarithm at zero gives
+\[
+       \tau r_\C=2\psi(1)-\psi(1-\lambda)-\psi(1+\lambda),
+                   \qquad \psi=\Gamma'/\Gamma .
+\]
+To see the expansion directly, the functions
+$N^w\prod_{j=1}^N(1+w/j)^{-1}$ tend to $\Gamma(1+w)$ locally uniformly near zero. Indeed they equal $N^{1+w}\int_0^1 t^w(1-t)^{N-1}dt$ by integration by parts. Substitute $t=v/N$ and dominate by $(v^{-1/2}+v^{1/2})e^{-v/2}$ for $N\ge2$. In the indicated combination of logarithmic derivatives the $\log N$ terms cancel and we obtain
+\[
+           \sum_{j\ge1}\left(\frac1{j-\lambda}
+                        +\frac1{j+\lambda}-\frac2j\right)
+                   =2\sum_{n\ge1}\zeta(2n+1)\lambda^{2n}.
+\]
+This proves \eqref{s155:eq:complexR}.
+\end{proof}
+
+\begin{corollary}[Identification of the normal series]\label{s155:cor:real}
+Put $\ell(t)^2=4\asinh^2(\sqrt t/2)$, interpreted first as a series with leading term $t$. Then
+\[
+  A_\C(\ell(t)^2)=\frac{\sqrt t}{2\asinh(\sqrt t/2)}
+        =:\mathcal C(t),\qquad
+  c_a(t)=\frac{\mathcal C(\Psi_a(t))}{\mathcal C(t)}.
+\]
+The second identity holds as an identity over $\Q_p$ at each unit exponent. On the nonnegative real trace ray $\mathcal C$ is the reciprocal lattice coefficient of \cite[\involume{s154:th:metric}{Theorem 5.1}]{s155:M}.
+\end{corollary}
+\begin{proof}
+The first identity follows by composition. In the second, substitute $t=4\sinh^2(v/2)$ and $\Psi_a(t)=4\sinh^2(av/2)$. The ratio is $\sinh(av/2)/(a\sinh(v/2))$. Squaring gives \eqref{s155:eq:scalar}. These operations are formal in $v$, coefficientwise rational in the exponent, and the ratio has constant one. The positive-ray assertion uses the positive square root of the scalar metric. In this assertion only the explicit real function is continued. We make no global convergence assertion about the odd series.
+\end{proof}
+
+\begin{example}
+The interval starts with $A_\C=1+z/24+z^2/1920+\cdots$. Changing to the trace parameter gives $\mathcal C(t)=1+t/24-17t^2/5760+\cdots$. The two quadratic terms differ. In length four it would be incorrect to use the word parameter and the scalar trace parameter interchangeably.
+\end{example}

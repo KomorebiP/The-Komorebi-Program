@@ -1,0 +1,117 @@
+\subsection{The lifted loop and its boundary}\label{sec:loopline}
+We now start with an oriented circle with one vertex, independently of the Witt presentation. The construction will give the line of Proposition~\ref{prop:auglaw}, its maps on all finite tests and an actual real comparison. For this experiment we can deduce isometry. We specify below how far its comparison with the arithmetic system extends.
+
+Write $\tau$ for the positive deck translation on the line covering the circle. A lift of the vertex and the edge from it to its translate freely generate the two cellular modules over $\Z[\tau,\tau^{-1}]$. The boundary of the lifted edge is the translated vertex minus the initial vertex. For a commutative ring $B$ and $T\in B^\times$ let $\tau$ act by $T$. The resulting complex in degrees one and zero is
+\[
+              K(T)=\bigl[B e\xrightarrow{\ T-1\ } B o\bigr] .
+\]
+A change of lift by $a$ translates both generators by $T^a$. It cancels in the generator $e\otimes o^\vee$ of $\operatorname{Hom}(K_0,K_1)$. This is the line we use, with a further normalization by the dual of its fiber at $T=1$. All these constructions commute with change of coefficient ring. They work as well with a rank-one coefficient module in both places, since the endomorphisms of an invertible module are canonically scalars. Thus changes of local coefficient bases cancel on overlaps.
+
+Over $A=\Z[T,T^{-1}]$ the boundary identifies $\operatorname{Hom}(K_0,K_1)$ with the identity ideal $I$ by sending $e\otimes o^\vee$ to $T-1$. This is an isomorphism onto $I$ since $T-1$ is regular over $A$. Its fiber at the identity is $J=I/I^2$. The normalized line is consequently $\mathcal P$ of \S\ref{sec:augmentation}, with frame $\eta$. We take this identification before base change. At a test with zero divisors it is the tensor product of $I$ that occurs, even when its map into $B$ is no longer injective.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\foreach \x/\lab in {0/o,3.2/To,6.4/T^2o,9.6/T^3o}{
+ \fill (\x,0) circle (1.6pt);
+ \node[below] at (\x,-.08) {$\lab$};}
+\foreach \i/\lab in {0/e,1/Te,2/T^2e}{
+ \draw[->] (3.2*\i+.12,0)--node[above] {$\lab$} (3.2*\i+3.08,0);}
+\draw[->] (0, .3)--(0,1.3)--node[above] {$e+Te+T^2e$} (9.6,1.3)--(9.6,.3);
+\end{tikzpicture}
+\caption{A threefold winding of the edge. The intermediate vertices cancel in the boundary. At trivial character the induced edge map is multiplication by three.}
+\label{fig:liftededge}
+\end{figure}
+
+\begin{proposition}[Maps determined by the boundary]\label{prop:loopmap}
+For every $h\ge1$ there is a unique chain map $K(T^h)\to K(T)$ natural in the unit $T$ over all rings and equal to the identity on vertices. Its edge factor is $[h]_T$. The same uniqueness holds on the category of all nilpotent $u=T-1$ over any fixed base ring, provided the maps are compatible over all orders. After inverting $h$ the map induced on the normalized line is $\Pi_h$.
+\end{proposition}
+\begin{proof}
+The lifted path is the sum $\sum_{a=0}^{h-1}\tau^a e$. Its boundary is $(\tau^h-1)o$, proving existence. Universally the equation for an edge scalar $a_h$ is
+\[
+                    (T-1)a_h=T^h-1.
+\]
+Cancel over the universal Laurent ring and then specialize. For the nilpotent assertion fix $d\ge1$ and solve first over the universal ring $B_0[u]/u^{d+1}$ over the chosen base $B_0$. The kernel of multiplication by $u$ is $(u^d)$. Hence the solution is forced modulo $u^d$. Every test of that order is a specialization. The same argument applies for every $d$. Composition follows by concatenation or uniqueness. At the identity the edge map is $h$, so taking the dual inverse of its identity fiber divides by $h$.
+\end{proof}
+
+\begin{example}[The lost top coefficient]\label{ex:losttop}
+On $C_5$ alone the edge scalar for label two could be $2+u+a u^3$ with any $a\in\mathbb F_5$. All five candidates commute with the two boundaries. Only $a=0$ lifts to a solution over $\mathbb F_5[u]/u^5$. It gives normalized multiplier $1+3u$ on $C_5$. The extra order in the proof is essential.
+\end{example}
+
+For each $d$ the universal unit $1+u$ on $\Z[u]/u^d$ specializes to the truncated root via coefficient reduction for $p>d$. On rings the map goes to $C_p/(u^d)$, and on affine tests its direction is reversed. It commutes with the power substitutions. For $p\nmid h$ the normalized comparison therefore agrees on these tests with the graded winding in the cyclic frame. Before normalizing at a nonunit label $p$, the edge map itself is $[p]_T$, the weight-one diagonal factor of the prime modification. We have obtained the scalar comparison from an ordinary complex without dividing by the boundary of an individual test.
+
+\subsection{Comparing a step with its infinitesimal generator}\label{sec:generatorcomparison}
+For a nilpotent unit $T=1+u$ with $u^d=0$ over a rational algebra the unique polynomial one-parameter action extending integral translation is
+\[
+                   a_T(x)=\sum_{j=0}^{d-1}\binom{x}{j}u^j .
+\]
+The binomial identity gives $a_T(x+y)=a_T(x)a_T(y)$. Uniqueness follows by evaluating a polynomial at consecutive integers, since all nonzero integer differences are invertible. The generator $a'_T(0)$ is $\log(1+u)$ by differentiating the binomial polynomials.
+
+For an ordinary real $Q>0$ there is also a unique continuous positive one-parameter action with time-one value $Q$. The values at rational times are forced by positive roots. They are dense in the time parameter and $a_Q(x)=Q^x$ gives the extension. In both cases write $\ell_T=a'_T(0)$, using $T=Q$ on the real chamber. We take the infinitesimal complex $K_{\rm inf}(T)$ with the same vertices and with boundary $\ell_T$. Its degree-one generator denotes the primitive unit of time. For the comparison from a step to the infinitesimal complex consider the following square.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\node (a) at (0,0) {$K_1(T)$};
+\node (b) at (6,0) {$K_0(T)$};
+\node (c) at (0,-2) {$K_{{\rm inf},1}(T)$};
+\node (d) at (6,-2) {$K_{{\rm inf},0}(T)$};
+\draw[->] (a)--node[above] {$T-1$} (b);
+\draw[->] (c)--node[below] {$\ell_T$} (d);
+\draw[->] (a)--node[left] {$C(T)$} (c);
+\draw[double] (b)--(d);
+\end{tikzpicture}
+\caption{The vertex is unchanged. The edge comparison is determined one order higher in the formal problem, and away from the identity in the real problem.}
+\label{fig:infcomparison}
+\end{figure}
+
+\begin{theorem}[The comparison for the lifted loop]\label{thm:loopcomparison}
+There is exactly one natural chain comparison $K(T)\to K_{\rm inf}(T)$ equal to the identity on vertices over all rational nilpotent tests. On positive real characters there is exactly one such family continuous at $1$. Their edge multipliers are respectively the Taylor series and the real function
+\[
+             C(Q)=\frac{Q-1}{\log Q},\qquad C(1)=1 .
+\]
+They intertwine all positive windings. In particular the norm on the normalized step line obtained by the ordinary absolute value in the primitive time coordinate makes all the normalized winding maps isometries.
+\end{theorem}
+\begin{proof}
+Over the rational formal ring $\ell_T=u(1-u/2+\cdots)$ has a unit second factor. The boundary equation $\ell_T C(T)=u$ has a unique solution there, with constant term one. The universal nilpotent tests and the extra-order argument of Proposition~\ref{prop:loopmap} prove the assertion at all orders. At $Q\ne1$ the boundary is invertible over the reals. Continuity gives the remaining value since the derivative of $\log Q$ at one is one. The power series of the logarithm gives the same Taylor coefficients near one. Existence on the entire positive chamber follows from the one-parameter action, without evaluating a formal series away from its disk.
+
+Winding by $h$ acts on the time coordinate by $h$, since $a_{T^h}(x)=a_T(hx)$. In the step complex its factor is $[h]_T$. We therefore have
+\begin{equation}\label{eq:loopcomparison}
+                C(T)[h]_T=h\,C(T^h),
+\end{equation}
+by the boundary equations and cancellation universally, or by continuity at $Q=1$. The normalized time factor is one. In the normalized step frame the absolute value of the comparison is $C(Q)>0$, so \eqref{eq:loopcomparison} gives the required isometries.
+\end{proof}
+
+This proves the norm formula in the loop experiment without assuming subdivision or isometry. Its normalization uses the primitive integral generator of deck time. Replacing the lift of the vertex does not change the result. Reversing the orientation replaces the generator by $-\tau^{-1}e$, hence the normalized frame by $T^{-1}\eta$. The identity $C(Q^{-1})=Q^{-1}C(Q)$ gives precisely the length in this frame. For weights zero through five the tensor determinant cost is $15\log C(Q)$.
+
+\subsection{Exactly which denominators are needed?}\label{sec:loopdenominator}
+Write $C(1+u)=\sum_{n\ge0} a_n u^n$. The following computation also specifies the integral domain on which the comparison is a natural rule at a given order.
+
+\begin{theorem}[Least multiplier for the step comparison]\label{thm:loopdenominator}
+For $d\ge1$ the least positive integer clearing the coefficients of $C(1+u)$ modulo $u^d$ is
+\[
+                    M_d=\prod_{p\le d}p^{\lfloor(d-1)/(p-1)\rfloor}.
+\]
+The same integer clears the inverse series, though it need not be least for the inverse. On $C_p$ the step comparison is defined by reduction through degree $p-2$. Its winding identity holds there for every $h$ prime to $p$.
+\end{theorem}
+\begin{proof}
+The inverse is the series $1+\sum_{j\ge1}(-1)^ju^j/(j+1)$. For a fixed prime write $a=v_p(j+1)$. Then
+\[
+                  j\ge p^a-1\ge a(p-1).
+\]
+For $j>0$ equality between the two ends occurs only for $j=p-1$. In the geometric expansion of the reciprocal, a composition of $n$ contributes a product whose denominator has valuation at most $\lfloor n/(p-1)\rfloor$. For $n=k(p-1)$ equality requires every part to be $p-1$. That single ordered composition has valuation $-k$ and cannot cancel against the other terms. Taking the largest such $n<d$ proves necessity for each prime. The bound proves sufficiency for both series.
+
+Since $p$ does not divide $M_{p-1}$, we can reduce the comparison and its inverse over the entire ring $C_p$. Equation \eqref{eq:loopcomparison} is a rational identity with integral terms at this order over $\Z_{(p)}$, so it reduces as well. The action is by units when $p\nmid h$.
+\end{proof}
+
+\begin{example}[The first excluded coefficient]
+We have
+\[
+           C(1+u)=1+\frac u2-\frac{u^2}{12}
+                         +\frac{u^3}{24}-\frac{19u^4}{720}+\cdots .
+\]
+Modulo five the first four terms give $1+3u+2u^2+4u^3$. The next coefficient has valuation $-1$ at five. Thus the root scheme sees exactly the initial segment before the first forbidden coefficient. In contrast, the normalized winding for $h=2$ continues as $1+u/2$ through every order over $\Z_{(5)}$.
+\end{example}
+
+\begin{scopebox}
+\textbf{Extent of the comparison.} On the based cyclic tests we have a common construction of the graded maps, including a real realization, from the lifted edge and the primitive time direction. In the frames of \sref{9} it agrees with the arithmetic winding. The argument uses only the diagonal of the step system. It does not assign a spatial lift or a mixed witness to a character, nor recover the upper triangular entries from its value. For an independent recognition theorem we would still have to obtain this complex, with its primitive comparison, functorially from the same geometry that supplies those arrows.
+\end{scopebox}

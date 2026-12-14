@@ -1,0 +1,109 @@
+\subsection{Reconstructing the second winding variable}\label{sec:secondwinding}
+We now prove the interpolation step that passes from integer unit powers to a single matrix over a completed coefficient ring. Identifying the ring with the geometric overlap uses \scite{136}{29--30}. We can prove the convergence and the matrix identity directly.
+
+Keep $U=\Z_p[[u]]\langle w\rangle$, $\mathfrak m=(p,u)$. Enumerate the positive integers prime to $p$ as $a_0=1,a_1,\ldots$ in increasing order. For an indeterminate $X$ put
+\[
+ D_n=\prod_{i<n}(a_n-a_i),\qquad
+ g_n(X)=\frac{\prod_{i<n}(X-a_i)}{D_n},\qquad
+ e_n=u^n g_n(X).
+\]
+Here $e_n$ denotes a polynomial basis element, with $e_0=1$. Let $\mathcal J$ be the completion of the $U$-span of these polynomials for $\mathfrak m$. Its elements have unique expressions $\sum c_n e_n$ with $c_n\in U$ tending to zero for $\mathfrak m$. Let $\mathcal J^+$ allow arbitrary sequences $c_n\in U$.
+
+\begin{lemma}[Unit interpolation]\label{lem:unitbasis}
+Both modules are rings and evaluation at the $a_i$ is jointly injective on the larger ring. With $d_\ell=(p-1)p^{\ell-1}$,
+\[
+ v_p(D_n)=\sum_{\ell\ge1}\left\lfloor\frac{n}{d_\ell}\right\rfloor .
+\]
+An integer-valued polynomial on $\Z_p^\times$ of degree at most $n$ is a $\Z_p$-linear combination of $g_0,\ldots,g_n$.
+\end{lemma}
+\begin{proof}
+Modulo $p^\ell$ the enumeration consists of repeated blocks of the $d_\ell$ unit classes in the same order. At least $\lfloor n/d_\ell\rfloor$ of the first $n$ entries agree with any chosen unit modulo $p^\ell$, with equality for the next entry $a_n$. Counting factors at every precision gives the formula and the integrality of $g_n$ on the units. Successive evaluation at $a_0,\ldots,a_n$ determines the expansion by subtraction, since $g_j(a_j)=1$ and $g_j(a_i)=0$ for $i<j$.
+
+In the product $g_i g_j$ only indices $k$ between $\max(i,j)$ and $i+j$ occur, by vanishing at the initial nodes and by degree. For $e_i e_j$ the coefficient of $e_k$ gains $u^{i+j-k}$. Thus each output coordinate of a product is a finite sum. For large $k$ at least one input index is at least $k/2$, so restricted sums are closed under multiplication. At $a_j$ only the first $j+1$ entries occur. When the preceding ones are zero, evaluation gives $u^j c_j$, which detects $c_j$ because $u$ is regular. This proves injectivity and the ring identities by evaluation.
+\end{proof}
+
+\begin{example}
+At $p=2$ we have $a_i=2i+1$ and
+\[
+ g_n(X)=\binom{(X-1)/2}{n},\qquad D_n=2^n n!.
+\]
+In particular $e_1^2=u e_1+2e_2$. Thus reduction modulo $(2,u)$ contains a nonzero element of square zero, namely the class of $e_1$ in the free coordinate description. Every integer evaluation followed by reduction kills it. Injectivity requires full precision.
+\end{example}
+
+\subsection{The universal scalar series}
+Consider the two sums
+\begin{equation}\label{eq:uniscalars}
+ r=\sum_{n\ge0}u^n\binom Xn,\qquad
+ R=\sum_{n\ge0}u^n\frac{(X-1)(X-2)\cdots(X-n)}{(n+1)!}.
+\end{equation}
+Empty products are one. At a positive unit integer $h$ these specialize to $q^h$ and $R_h(q)$ by the binomial theorem.
+
+\begin{lemma}\label{lem:scalarsrestricted}
+The series in \eqref{eq:uniscalars} converge in $\mathcal J$. Both $r-1$ and $R-1$ are topologically nilpotent. The map $\varphi$ on $U$, extended by fixing $X$, sends $e_j$ to $P^j e_j$ and sends $\mathcal J^+$ into $\mathcal J$. Moreover
+\[
+                 [p]_r=P\,(\varphi R) R^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+Both polynomials at index $n$ are integer-valued on the units, the second because at a positive unit $h$ it equals $\binom h{n+1}/h$, and those integers are dense in $\Z_p^\times$. After expansion on $g_j$ write $d_{nj}$ for either coefficient at index $j\le n$. We have
+\[
+ v_p(d_{nj})\ \ge\ \max\{0,v_p(D_j)-v_p((n+1)!)\}.
+\]
+Indeed multiplication by $(n+1)!$ yields an integral polynomial. Expansion on the monic polynomials $\prod_{i<j}(X-a_i)$ uses only integer subtractions, then changing to $g_j$ multiplies by $D_j$.
+
+The $e_j$ coefficient at index $n$ is $u^{n-j}d_{nj}$. At any prescribed precision the terms with large $n-j$ can be dropped. For each bounded $n-j$, the displayed lower bound tends to infinity with $j$. Retain the first two terms of the valuation of $D_j$ and use $v_p((n+1)!)\le(n+1)/(p-1)$. The excess is at least
+\[
+                  \frac{j}{p(p-1)}-\frac{n+1-j}{p-1}-2 .
+\]
+This proves convergence for the restricted sums, including at two.
+
+For $j>0$, $(g_j^p-g_j)/p$ is integer-valued of degree at most $pj$. Consequently $e_j^p-u^{j(p-1)}e_j\in p\mathcal J$. Each positive basis element has $p$th power zero modulo $\mathfrak m$. The reductions of $r-1$ and $R-1$ are finite sums of such elements since their coefficients at $e_0$ are $u$ and zero. This proves topological nilpotence and invertibility of $R$.
+
+Finally $\varphi u=uP$, so the coefficient of index $j$ gains $P^j\in\mathfrak m^j$. The asserted identity between $[p]_r$ and $P$ holds at every $a_i$ by grouping the geometric sums of length $p a_i$ in both orders. Lemma~\ref{lem:unitbasis} proves it in the ring.
+\end{proof}
+
+\subsection{Convergence of the winding matrices}
+\begin{theorem}\label{thm:windinginterpolation}
+For a regular system of Theorem~\ref{thm:cyclic} there is a unique invertible matrix $\mathcal W$ over $\mathcal J$ whose value at each positive unit integer $h$ is $W_h$. It is upper triangular with diagonal $D(R)$ and satisfies
+\begin{equation}\label{eq:unimixed}
+               \mathcal W G(r,x)=G(q,x)\varphi\mathcal W .
+\end{equation}
+\end{theorem}
+\begin{proof}
+First $W_h=I$ at $u=0$ by the augmentation argument in \cross{lattice}. Write $A_0=\varprojlim_b(\Z/p^b)[w]$, so that $U=A_0[[u]]$. Over $A_0[1/p][[u]]$ choose $H=1+p$ and solve
+\[
+ E(u)=W_H(u)E((1+u)^H-1),\qquad E(0)=I .
+\]
+The degree-$k$ unknown for $k>0$ has coefficient $1-H^k$, a nonzero rational scalar. Thus a unique solution exists. Commutativity of the winding composition in \eqref{eq:squares} implies that $W_h(u)E((1+u)^h-1)$ is another solution with the same constant, so
+\[
+              W_h(u)=E(u) E((1+u)^h-1)^{-1}.
+\]
+The coefficient of $u^k$ on the right is a polynomial in $h$ of degree at most $k$. Indeed in a product of coefficients of $(1+u)^h-1$ the sum of their degrees in $h$ is bounded by the sum of their orders in $u$. We first take the inverse series $E^{-1}$ and then substitute.
+
+Expand the coefficient at order $k$ as $\sum_{j\le k} d_{kj}g_j(h)$. Triangular interpolation at the positive unit nodes gives $d_{kj}\in M_{d+1}(A_0)$ since every $W_h$ is integral. The candidate
+\[
+       \mathcal W=\sum_{j\ge0}\left(\sum_{k\ge j}d_{kj}u^{k-j}\right)e_j
+\]
+is now a matrix in the larger ring $\mathcal J^+$. It has the required values. We must prove that the coefficients tend to zero.
+
+The substitution defining $G(r,x)$ exists in the restricted ring by Lemma~\ref{lem:scalarsrestricted} and completeness. The right side of \eqref{eq:unimixed} belongs to the same ring by the factor $P^j$ in Frobenius. Equality holds in $\mathcal J^+$ by evaluation and the original mixed square. The determinant of $G(r,x)$ is $[p]_r^b$ for $b=\sum_{i=0}^d i$. By the scalar lemma it is $P^b$ times a unit of the restricted ring. Right multiplication by the adjugate and removal of this unit put $P^b\mathcal W$ in the restricted ring.
+
+The associated graded ring of $U$ for $\mathfrak m$ is $\mathbb F_p[w][\bar p,\bar u]$, as follows by expanding in $u$ and reducing the coefficients of each $p$-power. It is a domain. The initial form of $P$ is $\bar p$ for odd $p$ and $\bar p+\bar u$ at two. Hence multiplication by $P^b$ raises the order of a nonzero coefficient by exactly $b$. Decay of the coefficients of $P^b\mathcal W$ implies decay for $\mathcal W$. Its diagonal is $D(R)$ by evaluation, so the matrix is invertible. Injectivity gives uniqueness.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth,x=1cm,y=1cm]
+\node (a) at (0,0) {$\mathcal W\in M_{d+1}(\mathcal J^+)$};
+\node (b) at (8,0) {$\varphi\mathcal W\in M_{d+1}(\mathcal J)$};
+\node (c) at (8,-2.3) {$P^b\mathcal W\in M_{d+1}(\mathcal J)$};
+\node (d) at (0,-2.3) {$\mathcal W\in M_{d+1}(\mathcal J)$};
+\draw[->] (a)--node[above] {$e_j\mapsto P^j e_j$} (b);
+\draw[->] (b)--node[right,font=\small] {\eqref{eq:unimixed}} (c);
+\draw[->] (c)--node[above,font=\small] {fixed loss of $b$ orders} (d);
+\end{tikzpicture}
+\caption{How the matrix acquires convergent coefficients. The last implication is a statement about completed coefficients. Cancelling a divisor in a finite quotient would not prove it.}\label{fig:restricted}
+\end{figure}
+
+This proves convergence of the unit comparison in the explicit polynomial model. Identifying that model with the overlap of the geometric tests, and passing to independent changes of the point lift, are additional steps. Joint injectivity of the integer evaluations by itself is no covering assertion.
+\concord{The interpolation proof develops \scite{136}{29--31} and \scite{147}{2--3}. We give a direct coefficient estimate for both scalar series.}

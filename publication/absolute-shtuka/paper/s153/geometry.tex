@@ -1,0 +1,56 @@
+\section{Ordinary jets on the ordered line}\label{s153:sec:geometry}
+Let $C=\mathbb P^1_{\Z}$ with three ordered sections $o,e,b$ represented by $0,1,\infty$. Use the group of automorphisms fixing $o,b$ separately. In the coordinate $x$ taking $e$ to one these are dilations. Indeed locally a projective matrix fixing the two coordinate lines is diagonal, and its ratio is unchanged under a scalar change of matrix. Conversely every unit gives such a dilation. Its character on the cotangent at $o$, with pullback by $x\mapsto qx$, is $q$. In particular this character is primitive. We let the third point fix the coordinate and allow it to move under the dilation. Fixing all three points in the group action would leave only the identity.
+
+\subsection{An exterior trace}
+For $n\ge1$ take $\mathcal E_n=H^0(C,\omega_{C/\Z}^{\,1-n})$. On the affine chart the basis
+\[
+           x^i(dx)^{1-n},\qquad 0\le i\le 2n-2
+\]
+extends at infinity. Indeed in $y=1/x$ the exponent of $y$ becomes $2n-2-i$, which also proves that the list is exhaustive. These sections have weights $1-n,\ldots,n-1$. All modules in the following identities are free over $\Z$ and the identities are Laurent polynomial laws.
+
+\begin{proposition}\label{s153:prop:exterior}
+For pullback by dilation we have
+\[
+          a_n(q)=(-1)^n\operatorname{Tr}
+                    \left(q\mid\bigwedge^{n-1}\mathcal E_n\right).
+\]
+\end{proposition}
+\begin{proof}
+For consecutive weights $0,\ldots,m-1$ the exterior trace in degree $j$ is $q^{j(j-1)/2}\sqb{m}{j}$. Choose $j$ strictly increasing indices and subtract $0,1,\ldots,j-1$ from them. This gives weakly increasing indices between $0$ and $m-j$, the rectangle enumerated by the Gaussian coefficient. Shifting all weights by $1-n$ adds $(n-1)(1-n)$ to the total exponent in degree $n-1$. Combining this with $(n-1)(n-2)/2$ gives the centering in \eqref{s153:eq:base}.
+\end{proof}
+
+\subsection{The entire polynomial without interpolation}
+The structure sheaf of the $n$th neighborhood cut out by $\mathcal I_o^n$ gives the ordinary jet algebra $E_n=\Z[x]/(x^n)$. Put $E_0=0$. We consider a graded trace pairing built from exterior powers of this algebra as a module and symmetric powers of its dual. Use $X$ as a variable of the trace polynomial.
+
+\begin{theorem}[The jet formula]\label{s153:th:jetsource}
+For $n\ge0$ put
+\[
+ U_n(X)=\sum_{j\ge0}(-X)^j
+       \operatorname{Tr}\left(q\mid
+             \bigwedge^j E_n\otimes\operatorname{Sym}^j E_n^\vee\right).
+\]
+Then $U_n$ has degree $n$ and top coefficient $a_n(q)$. For $1\le j\le n$,
+\begin{equation}\label{s153:eq:middle}
+ [X^j]U_n=(-1)^jq^{-nj+j(j+1)/2}
+                \sqb{n}{j}\sqb{n+j-1}{j}
+       =\prod_{l=0}^{j-1}
+           \frac{\Delta(q^l)-\Delta(q^n)}{\Delta(q^{l+1})}.
+\end{equation}
+Consequently the entire cyclic equation of Theorem~\ref{s153:th:step} is realized on this family. Its polynomial dependence of degree at most $j$ on the spectral value at spatial degree $j$ follows from the trace formula.
+\end{theorem}
+\begin{proof}
+The weights of $E_n$ are $0,\ldots,n-1$. The weights of $E_n^\vee$ form the same interval shifted by $1-n$. A symmetric monomial uses weakly increasing indices, so its trace is $q^{j(1-n)}\sqb{n+j-1}{j}$. Multiply by the exterior trace and the sign. At $j=n$ we obtain \eqref{s153:eq:base}. Higher exterior powers vanish.
+
+For the last equality of \eqref{s153:eq:middle} use
+\[
+ \Delta(q^l)-\Delta(q^n)=-q^{-n}(1-q^{n-l})(1-q^{n+l}),
+ \qquad \Delta(q^{l+1})=q^{-l-1}(1-q^{l+1})^2 .
+\]
+Multiplying gives the two Gaussian factors. At $j>n$ the product vanishes because $l=n$ occurs. Thus one polynomial in $\Delta(q^n)$ works for every $n$ in each fixed degree. The case $n=0$ contributes only the unit. Although we computed the product in the rational function field, the trace gives its integral interpretation before specialization. In particular no vanishing denominator needs to be inverted at a root of unity.
+\end{proof}
+
+\begin{example}
+For $n=2$ the jet weights are $0,1$. In degree one the negative trace of $E_2\otimes E_2^\vee$ is $-(2+q+q^{-1})$. In degree two the product of the determinant $q$ and the symmetric trace $1+q^{-1}+q^{-2}$ gives $1+q+q^{-1}$. The latter also occurs as the trace on the three global vector fields.
+\end{example}
+
+The alternating sign and the use of matching exterior and symmetric degrees specify a functor on the ordered line. The theorem derives the polynomials for that functor without a chosen Frobenius matrix or winding matrix. A characterization of this functor among all possible constructions on the marked line would be stronger.

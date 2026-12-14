@@ -1,0 +1,35 @@
+\subsection{A calculation with two root charts}\label{sec:rootchart}
+We spell out the pullback at one mark. Let $C$ be the base ring, $a\in C$, and $B=C[z]/(z^p-a)$. A choice of root frame is an ordinary point of $\operatorname{Spec}B$. Changing that frame acts by $z\mapsto \xi z$, with $\xi^p=1$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\node (a) at (0,0) {$\operatorname{Spec} B\times\mu_p$};
+\node (b) at (7.8,0) {$\operatorname{Spec} B$};
+\node (c) at (0,-2.0) {$\operatorname{Spec} B$};
+\node (d) at (7.8,-2.0) {$[\operatorname{Spec} B/\mu_p]$};
+\node (e) at (7.8,-3.4) {$\operatorname{Spec} C$};
+\draw[->] (a)--node[above] {$(z,\xi)\mapsto \xi z$} (b);
+\draw[->] (a)--node[left] {$\mathrm{pr}_1$} (c);
+\draw[->] (b)--node[right] {forget frame} (d);
+\draw[->] (c)--node[above] {forget frame} (d);
+\draw[->] (d)--node[right] {$z^p=a$} (e);
+\end{tikzpicture}
+\caption{Two choices of a frame of the same root object differ by a recorded element of $\mu_p$. The upper square is a fiber square over the quotient, including when the section is zero.}\label{fig:rootchart}
+\end{figure}
+
+Indeed an isomorphism of the two trivialized lines is a unit $\xi$ identifying their sections. Preservation of the given $p$th powers says exactly $\xi^p=1$. This proves the description of the square on every test algebra. If $z=0$, the equality of the two sections does not determine $\xi$.
+
+\begin{lemma}[Taking the degree-zero summand]\label{lem:degreezero}
+For a $B$-module $P$ with a compatible $\mu_p$ action, the action gives a decomposition $P=\bigoplus_{j\in\Z/p}P_j$. The assignment $P\mapsto P_0$ is exact. A graded finite projective with an equivariant presentation as an extension of $B\otimes_C V$ by $B\otimes_C U$, for finite projective $C$-modules $U,V$ in degree zero, is recovered by the map
+\[
+ B\otimes_C P_0\longrightarrow P,\qquad b\otimes y\longmapsto by.
+\]
+\end{lemma}
+\begin{proof}
+Write the coaction of $y$ uniquely as $\sum_j y_j\otimes Z^j$ using the free basis of $C[Z]/(Z^p-1)$. The counit says $y=\sum y_j$. Coassociativity and $\Delta Z=Z\otimes Z$ give the coaction $y_j\mapsto y_j\otimes Z^j$ by comparing coefficients. The projections are orthogonal and commute with equivariant maps, proving exactness. Since $B_0=C$, the map in the statement is an isomorphism for both end terms. Apply exactness, then tensor the resulting sequence with the free $C$-module $B$ and compare with the given sequence. Injectivity and surjectivity in the middle follow by lifting a vector to the quotient and then treating the kernel.
+\end{proof}
+
+\begin{example}[The frame lost on field points]
+Take $C=\mathbb F_2$ and $a=0$. Let $P=B e$ with $\deg e=1$. Then $P_0=\mathbb F_2 ze$. The comparison $B\otimes_C P_0\to P$ is multiplication by $z$ in these bases. Its image is $zBe$ and its kernel is the span of $z\otimes ze$. On a field the only square root of unity in characteristic two is one. On $C[\epsilon]/\epsilon^2$ the unit $1+\epsilon$ acts nontrivially on $e$. This is an explicit line outside the pullback category of the lemma.
+\end{example}

@@ -1,0 +1,63 @@
+\section{Recognition and its boundary}
+We return to the common source question. The following observation reduces the degree choices left in the scalar calculation.
+
+\begin{proposition}[Two restrictions on the jet prescription]\label{s154:prop:central}
+Let $E_n=\Z[x]/x^n$ with its dilation action. On
+$\bigwedge^\bullet E_n\otimes\operatorname{Sym}^\bullet E_n^\vee$
+take the submodule invariant under scalar changes of frame of $E_n$. Its signed exterior-degree character is exactly the polynomial $U_n$ of \cite[\involume{s153:th:jetsource}{Theorem 2.2}]{s154:G}. In the separate construction by a single exterior power of $V_{n-1}$ in \S2, prescribing the unsigned ordinary dimension $\binom{2n-1}{n-1}$ forces the same leading character up to the external sign.
+\end{proposition}
+\begin{proof}
+On bidegree $(i,j)$ the central group scheme $\mathbb G_m$ acts with character $t^{i-j}$. Comparing Laurent coefficients in the coaction selects exactly the diagonal over any ground ring. The answer is
+\[
+       \sum_{j=0}^n(-X)^j\Tr\bigl(\bigwedge^j E_n
+                        \otimes\operatorname{Sym}^j E_n^\vee\bigr).
+\]
+For the second assertion the dimensions of exterior powers increase strictly to the middle pair, by the consecutive binomial quotient, and then decrease. Only $n-1,n$ qualify. The multiset of weights is invariant under negation and has sum zero, so complementary subsets give equal characters after inversion, which preserves each character. This includes $n=1$.
+\end{proof}
+
+Thus matching degrees follows from scalar invariance once the two functors are specified. Termination and the interpolation degree in \cite[\involume{s153:th:step}{Theorem 4.1}]{s154:G} recover the cyclic step, and the endpoint comparison uses \cite[\involume{s153:th:jets}{Theorem 5.2}]{s154:G}. Theorems~\ref{s154:th:anchor}, \ref{s154:th:return} and \ref{s154:th:extend} then give the complementary charts for the stated inputs. The scalar square and the integral identity of the conormal yield the metric. These implications prove Theorem~\ref{s154:th:main}.
+
+\subsection{A test for a proposed independent source}
+The distinction between a common family and a list of independent prime observations is necessary. For example take $f_2(u)=[2](u)$ and $f_3(u)=h^{-1}([3](h(u)))$ with $h=u+u^2$. Both satisfy their prime tests. The quadratic coefficient of $f_3$ is $-3$. The coefficients of $u^2$ in $f_2\circ f_3$ and $f_3\circ f_2$ are respectively $3$ and $-9$. They cannot have a common change of coordinate. Testing just the prime fibers cannot supply the commutation hypothesis. Likewise a real automorphism of a line acting by two cannot preserve a primitive rank-one lattice, since $2\Z$ is proper in $\Z$. Any groupoid retaining that automorphism on the proposed identity line fails the integral recognition test.
+
+The precise remaining task is to produce, from an independently specified source, the common pointed trace dynamics or the compatible formal and real operations, together with the marked comparison on the first chart and the identification of its weight line with the normalized conormal. The comparison must identify the arrow laws, the integral lattices and the real realization functorially. The trace calculation does not by itself select a category of flags. An object on the prescribed marked tests and a theorem forcing those tests from independent input have different conclusions. We have not proved the latter, an unconditional absolute shtuka theorem or a radical inequality.
+
+\subsection{A concrete next comparison}
+Fix the two ordered loops and $d$. On the path side form the finite free quotient of Theorem~\ref{s154:th:kernel} over $\Z_p$. On the marked side retain the flag, its modifications and the actual witness action. An integral comparison, if supplied, can be tested on the two generators for the path algebra and on the first chart for its extension, provided it respects the same-label operations there. Theorem~\ref{s154:th:extend} then removes any further choice of extension over the complementary mark. Theorem~\ref{s154:th:bridge} specifies the desired matrix on words. We must still obtain its two conjugators and the spatial coefficient changes from an independent realization. Theorem~\ref{s154:th:obstruct} rules out the literal determinant-one lift in the stated frame. Theorem~\ref{s154:th:allgauges} also rules out absorbing the correction by a filtered integral change on the fixed chart. Corollary~\ref{s154:cor:two} supplies both integral systems. An independent construction must identify which lattice it carries and match the actual arrows.
+
+\begin{proposition}[The first pair of distinct lattices]\label{s154:prop:indices}
+Put $l=2j_p$ and $a=3$ at two, $a=1$ at odd primes. On the coefficient module of length $l$ over $B=\Z_p[[u]]$ let $\Lambda=B^{l+1}$ and $\Lambda'=M^{-1}\Lambda$ in the rational comparison. If $\Lambda_0=\Lambda\cap\Lambda'$, then
+\[
+            \Lambda/\Lambda_0\simeq B/p^a B,\qquad
+            \Lambda'/\Lambda_0\simeq B/p^a B,\qquad
+            \det\Lambda'=\det\Lambda.
+\]
+\end{proposition}
+\begin{proof}
+Let $Z_2$ denote the matrix of multiplication on rows by the central word variable. It has entries one in positions $(i,i+2)$ and zero elsewhere. At the first threshold separate the last term of the scalar matrix by writing
+\[
+                 M=M_{<}+c u^l E_{0,l},\qquad
+                 v_p(c)=-a .
+\]
+The truncated part $M_{<}$ is integral upper unipotent. Both left and right multiplication of the corner matrix by $M_{<}$ leave it fixed. Hence $\Lambda'=(I-c u^l E_{0,l})\Lambda$. For a column in $\Lambda$ to lie in the intersection its last coordinate must lie in $p^a B$, since $u^l$ is regular modulo $p^a$. The identical condition on the last coordinate in the sheared basis describes the intersection in $\Lambda'$. The last coordinate gives both isomorphisms. The determinant is unchanged by the shear.
+\end{proof}
+
+In length two, the lattices share their first two basis vectors. Their final basis vectors are $e_2$ and $e_2-u^2 e_0/24$. For $h=1+p$ the change in the upper corner of the winding matrix is precisely $-(h^2-1)R_h^2u^2/24$. At two this is $-R_3^2u^2/3$, at three it is $-5R_4^2u^2/8$. Both are integral in the indicated local rings. At two and three, the quotients of either lattice by the intersection are, respectively, $B/8B$ and $B/3B$. At five the first shear is in length four and the quotient is $B/5B$. The measured determinant alone cannot decide which of these lattices is carried by a path realization.
+\clearpage
+\subsection{A finite audit of the two-congruence test}
+For each row below let $O=\Z_p[t]/(t^2-st+n)$ with $\phi(t)=s-t$. The four quadratics are irreducible on reduction by direct evaluation. We enumerate every $X$ modulo $p^2$ for which $X$ and $1-X$ are units. The two excluded residue classes each remove $p^2$ elements from $p^4$. We take coefficient representatives from $0$ to $p^2-1$, compute the required ghosts through index five modulo the needed powers of $p$, and compare with Theorem~\ref{s154:th:ordinary}. The final column counts pairs passing the first congruence but failing the second.
+\[
+\begin{array}{rrrrrr}
+\toprule
+ p&s&n&\text{tested}&\text{soluble}&\text{first only}\\
+\midrule
+ 2&1&1&8&2&0\\
+ 3&0&1&63&0&6\\
+ 5&0&2&575&2&18\\
+ 7&0&1&2303&98&42\\
+\bottomrule
+\end{array}
+\]
+For example, take $p=3$, $t^2=-1$ and $X=3+t$. The first three prescribed ghosts modulo $27$ are $5+5t$, $5-5t$, $23+23t$. The first comparison succeeds modulo nine, but the second difference is $18+18t$ modulo $27$. Thus the second congruence is essential in general.
+
+The finite audit in \texttt{checks.py} comprises $13\,695$ grouped assertions. Its matrix tests use a split cover with a signed linear retraction and noncommuting triangular matrices. The Witt tests use the actual ghost equations separately. The prefix tests include nonunit slopes and nonlinear substitutions through length seven. We also compare the formal scalar correction with independent polynomial inversion for $2\le h\le16$ and check the first denominator at the nine primes through 23. In \texttt{Mixed.lean} we verify 35 selected algebraic implications, including projection, triple composition, the two-equation determinant, conjugation of a square-zero element and prefix composition. The descent, convergence, classification and comparison theorems are written proofs. We retain earlier results with their stated hypotheses. No independent review is implied.

@@ -1,0 +1,129 @@
+\chap{Formal lifts and divided powers}{pdlifts}
+We compare the ordinary torus family with arcs in a single presentation. We then determine exactly which changes of parameter lift on one integral divided-power test. These results include the constructions of research note 152 and its supplement.
+
+\subsection{Arcs in the fixed slice}
+Use compatible formal tests $\mathbb R[[s]]/(s^N)$ and compute in their inverse limit. On the slice $d(t)=\partial+[t]$ the section of \sref{29} is
+\[
+       D=F(t),\qquad
+       F(T)=T\prod_{p,\ i\ge1}(1+T^{p^i}/p).
+\]
+Each coefficient is a finite calculation and $F'(0)=1$. Write $G$ for its compositional inverse. A positive letter now gives an actual arc of divisor presentations
+\[
+         t_Q=G(sH(Q)),\qquad d_Q=\partial+[t_Q],\qquad D_Q=sH(Q).
+\]
+In each component $b_{p,i}=1$. For the winding from $Q$ to $Q'=Q^h$ give $v$ first coordinate $t_{Q'}/t_Q$ and positive ghosts $(p+t_{Q'}^{p^i})/(p+t_Q^{p^i})$. Cancel $s$ in the first ratio in the formal ring before taking finite quotients. All these expressions are units and specify an actual Witt unit by triangular inversion. They send $d_Q$ to $d_{Q'}$ and compose by cancellation. At a fixed spatial equation use ratio one and witness zero. The weight multiplier is exactly $D_{Q'}/D_Q=h/[h]_Q$. This constructs the based real family with arrows on all formal orders. It does not set $q=Q$ in a prime divisor.
+
+The torus realization of Proposition~\ref{prop:unitfamily} instead has trace $XG(s)$ after setting $T=G(s)$. At $X=H(Q)$ the two sections agree. The unique divisor change on complete real arcs has first coordinate $G(sX)/(XG(s))$, of constant one, and positive ghosts the corresponding quotients of divisor ghosts. Its weight is one. At the special fiber it changes the positive ghosts of the object. In general it does not identify the arithmetic square $X^2$ with the square $1$ of the fixed presentation $\partial$. Transporting the measured vector to that presentation retains $X$ as additional information. Confusing the two lifts would assign every scale to the same unbased fiber.
+
+\subsection{All entries on the interior}
+There is a more general statement on the open complement of the three marks. Take an arc $\alpha$ with $D_\alpha=c_\alpha s+O(s^2)$, $c_\alpha\ne0$, and spatial coordinate $x_\alpha$ reducing to $x_*$. Express all points in the same ordinary coordinate on the overlap. For the consecutive-weight model of \sref{15} let $\Lambda(z)=\operatorname{diag}(z^i)$ and $T(x,y)$ be the formal Taylor transport from $x$ to $y$. Put
+\[
+     B_\alpha=\Lambda(D_\alpha)\,T(x_*,x_\alpha)\,\Lambda(s)^{-1}.
+\]
+Then $B_\alpha$ belongs to $\operatorname{GL}_{d+1}(\mathbb R[[s]])$. In weight gap $j$ the Taylor term has order at least $j$ in the displacement, hence in $s$. The row factor supplies $s^i$ and the column denominator is $s^{i+j}$. The diagonal entries are $(D_\alpha/s)^i$, all units. For any arrow between such arcs the constant spatial point is shared. Taylor composition and \sref{15} give
+\[
+        B_\beta B_\alpha^{-1}
+          =\Lambda(D_\beta)T(x_\alpha,x_\beta)\Lambda(D_\alpha)^{-1}
+          =A_{\beta\alpha}.
+\]
+The identity holds first in the Laurent field, then on the formal lattice by the entry bounds. On the interior the ratio and witness are determined for a fixed pair of endpoints on these complete real arcs, since $t$ is regular and all positive divisor ghosts are units. This calculation does not discard any extra witnesses on an isolated torsion test. It makes no assertion that every arrow on such a test lifts to these arcs.
+
+The determinant of $B_\alpha(0)$ is $c_\alpha^{d(d+1)/2}$. Measuring in its inverse frame gives the normal-vector norm above. A parameter change $s\mapsto\rho(s)=b s+O(s^2)$ changes $B_\alpha$ to
+\[
+                 B_\alpha(\rho(s))\Lambda(\rho(s)/s).
+\]
+The six-grade cost in the fixed local frame therefore changes by $-15\log|b|$. All higher coefficients of the parameter change disappear from this determinant at zero. A change preserving an integral primitive tangent has $b=\pm1$ and causes no cost change.
+
+At a marked zero a different phenomenon occurs. Take $a=0$, $d=\partial+[s]$, divisor unit one and ratio $1+sk$ with real $k\ne0$. The same marked value is preserved. There is a witness with first coordinate $k$, the positive ghosts being uniquely solved by division by the corresponding units. The specialized two-grade $X$ transport at zero is the unipotent matrix with upper entry $k$ by the logarithmic Taylor formula. Its powers have upper entry $mk$ and cannot preserve a positive definite norm on this two-dimensional fiber. Its determinant is one. This separates the problems of measuring a determinant and making all transports of the whole flag isometric.
+
+\subsection{The divided-power algebra}
+
+The formal inverse above has a useful integral realization. Let $\Gamma_{\mathbb Z}$ be the degree completion of the divided power algebra with basis $s^{[n]}=s^n/n!$ inside $\mathbb Q[[s]]$. Its multiplication has binomial structure constants. We have $F,G\in\Gamma_{\mathbb Z}$, with the variable renamed as necessary. Indeed $(p^i)!/p$ is integral, proving the assertion for each factor of $F$. Composition of series with integral divided-power coefficients and zero inner constant preserves these coefficients. For an outer monomial of divided degree $k$, the coefficient for $m_j$ blocks of size $j$ with $\sum m_j=k$ and $\sum j m_j=n$ contains the integer
+\[
+                \frac{n!}{\prod_j (j!)^{m_j}m_j!},
+\]
+which counts set partitions of the given type. Solving $F(G(s))=s$ recursively now gives each new divided-power coefficient of $G$ with leading coefficient one. Thus $\partial+[G(s)]$ exists on every degree truncation of this integral test. Its rational section is $s$ by construction. This is a particular family of tests, consistent with the absence of a global integral section in \sref{29}.
+
+Even preserving the primitive tangent does not suffice for integral passage between these lifts. Compare the parameters $s$ and $\rho=s+s^{[2]}$. The latter is an invertible substitution by the same integer recursion, and both have slope one. An integral divisor arrow between $d(G(s))$ and $d(G(\rho))$ would have integral weight multiplier $U$. Rationally $U=\rho/s=1+s/2$, outside $\Gamma_{\mathbb Z}$. Already through degree two the coefficient of $s^{[2]}$ in $sU$ would have to be one and is twice the integral linear coefficient of $U$. This also prevents such an arrow after a faithfully flat integral base change of that truncated test. Indeed after that base change the relation $sU=\rho$ holds rationally and hence integrally by integer torsion-freeness and flatness. Membership of $\rho$ in the ideal $(s)$ descends by faithful flatness, contradicting the same coefficient calculation.
+
+\subsection{The determinant on divided-power tests}
+Let $A$ carry a divided-power ideal $J$ with operations $\gamma_m$. We use complete separated filtered tests with $J$ in filtration one, its divided powers in their respective filtrations, and multiplicative filtration. One may first work through each finite filtration quotient. Let $d$ be a divisor of \cross{witt} with $t=d_0\in J$, and set $b_i=b_{p,i}(d)$ when a prime is fixed. There is a natural integral expression
+\[
+ D_{\rm PD}(d)=t\prod_{p,\ i\ge1}
+ \left(1+\frac{(p^i)!}{p}\,\gamma_{p^i}(t)b_i^{-1}\right).
+\]
+It has first term $t$ and agrees with the rational determinant wherever the rational expression can be evaluated. Each finite filtration sees only finitely many terms. We claim $D_{\rm PD}(dv)=U(d,v)D_{\rm PD}(d)$, including on divided-power tests with torsion.
+
+Write $m=p^i$, $r=(m!/p)\gamma_m(t)$ and $\lambda=v_0$. Under $d'=dv$ we have $r'=\lambda^m r$ and $pr=t^m$. Therefore
+\[
+ b_{p,i}(d')+r'=b_i w_{p,i}(v)+t^m b_{p,i}(v)+\lambda^m r
+                   =(b_i+r)w_{p,i}(v).
+\]
+Divide by the unit $b_{p,i}(d')$, multiply over the indices and use $t'=\lambda t$. This is exactly the integral transition of \sref{8}. No cancellation of $p$ on the input ring occurs.
+
+\subsection{A lifting criterion on a normalized slice}
+
+Write $\Gamma=\Gamma_{\mathbb Z}(s)$ for the degree-completed divided-power algebra above. We also use the version on $s,x$, with basis $s^a x^b/(a!b!)$ and total degree filtration. The augmentation sends the variables to zero. Positive-degree series $f$ satisfy $f^m\in m!\Gamma$. Indeed for a positive-degree basis monomial $s^{[a]}x^{[b]}$ its $m$th power has coefficient $(ma)!(mb)!/((a!)^m(b!)^m)$, a multiple of $m!$ by grouping equal-sized blocks in any nonzero index. The multinomial theorem gives the assertion for sums, then for series by completeness. Consequently $f^p\equiv0\bmod p$ and any series with constant one has $p$th power one modulo $p$.
+
+For any positive-degree $t$ put $d(t)=\partial+[t]$. A divisor arrow means a Witt unit $v$ with $d(t)v=d(t')$ over the completed algebra, equivalently a compatible system over all degree truncations. We fix the spatial point by using ratio one and witness zero.
+
+\begin{lemma}[Integral ghost lifting]\label{lem:ghostlift}
+Over a $p$-torsion-free ring with an endomorphism $\phi$ lifting the $p$th power modulo $p$, a sequence $a_i$ with $a_i\equiv\phi(a_{i-1})\bmod p^i$ for $i\ge1$ is the ghost sequence of a unique $p$-typical Witt vector.
+\end{lemma}
+\begin{proof}
+Call the ring $A$. Take $v_0=a_0$. Suppose the coordinates through $i-1$ have been constructed. Apply $\phi$ to the preceding ghost equation. For each previous $v_j$ the difference between $\phi(v_j)$ and $v_j^p$ is divisible by $p$. Raising to $p^{i-1-j}$ and multiplying by $p^j$ makes it divisible by $p^i$, by repeated binomial expansion. Thus $a_i-\sum_{j<i}p^jv_j^{p^{i-j}}$ belongs to $p^i A$. This gives $v_i$ uniquely by torsion-freeness.
+\end{proof}
+
+\begin{lemma} If $t'=t u$ with $u$ of constant one, such an arrow exists with $v_0=u$. It is unique for the specified $u$.
+\end{lemma}
+\begin{proof} The prescribed positive ghosts are necessarily
+\[
+       a_i=\frac{1+(t^{p^i}/p)u^{p^i}}{1+t^{p^i}/p}.
+\]
+These are integral units. For $i\ge1$ we have $a_i-1\in p^i\Gamma$. Indeed $t^{p^i}/p$ has at least $v_p((p^i)!)-1$ factors of $p$ and $u^{p^i}-1$ has at least one. Their product has at least $i$ by the factorial valuation formula. With $a_0=u$, this gives $a_i\equiv\phi(a_{i-1})\bmod p^i$, where $\phi$ is the constant-term projection viewed as an endomorphism. The preceding paragraph shows $\phi(z)\equiv z^p\bmod p$ for every $z$.
+
+Apply Lemma~\ref{lem:ghostlift}. The calculation works at every prime with the same first coordinate. All ghosts are units, hence so is the Witt vector. Ghost injection gives the divisor equation. Uniqueness follows from the prescribed ghosts and the regularity of $p+t^{p^i}$ in $\Gamma$. \end{proof}
+
+Let $F,G$ be the two inverse series above, so $D_{\rm PD}(d(G(s)))=s$. These identities can be computed in the completed rational power series ring, into which $\Gamma$ injects. If $f$ has positive degree, then $G(f)=f E_f$ where
+\[
+            E_f=\prod_{p,\ i\ge1}
+                         (1+G(f)^{p^i}/p)^{-1}
+\]
+is an integral unit of constant one. The composition is integral by the divided-power property above.
+
+\begin{proposition}\label{prop:pdchanges} For a one-variable invertible parameter change $\rho(s)=\sum_{n\ge1}r_n s^{[n]}$ over $\mathbb Z$, a divisor arrow from $d(G(s))$ to $d(G(\rho))$ exists over the whole completed algebra exactly when
+\[
+                     r_1=1,\qquad n\mid r_n\quad(n\ge2).
+\]
+The arrow is then unique.
+\end{proposition}
+\begin{proof} The integral determinant law forces $\rho=sU$. In the divided-power basis multiplication by $s$ in degree $n-1$ has coefficient $n$, giving the divisibilities. At augmentation the multiplier is $r_1=\pm1$. The equation for the ghost at three excludes $-1$ as at the end of \cross{normal}. Conversely the conditions imply $\rho=sV$ for an integral unit $V$ of constant one. We have $G(\rho)=G(s)V E_\rho/E_s$, so the lemma applies. The source trace is regular in the completion, fixing $v_0$ uniquely. This uniqueness does not assert uniqueness on an isolated truncated test. \end{proof}
+
+For example $\rho=s+s^{[2]}$ fails and $\rho=s+2s^{[2]}=s+s^2$ lifts, though their tangent maps coincide.
+
+\subsection{A common integral family after a quadratic substitution}
+
+There is a way to put the real comparison germ on these arithmetic tests at all orders. Let $q=1+x^2$ or $1-x^2$ with $x$ independent of $s$. For $j\ge1$ put
+\[
+                H_j=H(q^j)=\frac{\log(q^j)}{q^j-1}
+                    \quad\text{as a formal series at } x=0 .
+\]
+Each $H_j$ belongs to $\Gamma_{\mathbb Z}(s,x)$ and has constant one. Indeed $q^j-1=x^2 B_j(x)$ with ordinary integral polynomial $B_j$. The summand $(q^j-1)^r/(r+1)$ of the logarithm quotient, up to sign, is integral in the divided-power basis since $(r+1)\mid(2r)!$ for every $r\ge1$. The unsquared parameter $q=1+x$ fails at the coefficient of $x$ already, which is $-1/2$.
+
+Take $d_j=d(G(sH_j))$. For each $h\ge1$ there is a unique divisor arrow from $d_j$ to $d_{jh}$. In fact the two trace parameters have ratio
+\[
+              (H_{jh}/H_j)(E_{sH_{jh}}/E_{sH_j}),
+\]
+an integral unit of constant one. Apply the lemma. The arrows compose by uniqueness and the weight multiplier is
+\[
+              U_{j,h}=H_{jh}/H_j=\frac{h}{[h]_{q^j}} .
+\]
+The last equality is first a rational identity. Its left side gives its integral interpretation. Thus the inverse weight multipliers are the normalized step factors in \cross{determinantlimit}, with all positive Witt ghosts lifted simultaneously. Over real power series these same inputs give the Taylor expansions of the positive-letter arcs above at $Q=(1\pm x^2)^j$. We assert equality of germs, without evaluating a general divided-power series at a real number.
+
+\subsection{Why this does not furnish a covering theorem}
+
+\begin{enumerate}
+\item On the ordinary marked tests $t$ need not admit divided powers. Take $R=\mathbb F_p[t]/t^{p+1}$ and $d=\partial+[t]$. Every $b_{l,i}$ is one, so this is an allowed object. If $t$ belonged to a divided-power ideal, $t^p=p!\gamma_p(t)$ would vanish. Here $t^p\ne0$ and it remains nonzero after a faithfully flat extension or multiplication of $t$ by a unit. Thus these divided-power tests cannot supply all ordinary objects by such covers.
+\item The quadratic substitution has zero differential at the identity. Moreover $[p]_q/p=H_1/H_p$ is a unit on this formal family. There is no characteristic-zero specialization on which $[p]_q=0$. The arrow for $h=p$ is a normalized divisor change and cannot replace an effective prime modification. In particular one must still retain the separate primitive charts of \cross{closeddisc} and \cross{allradii}.
+\item The obstruction only addresses a covering argument with this divided-power condition. A comparison could use the displayed family as one probe among several, with extra charts detecting the missing arithmetic directions. A proposed proof must show how the probes jointly detect the actual arrows, including witnesses, and why the relevant real normal scale belongs to the chosen source.
+\end{enumerate}

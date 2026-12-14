@@ -1,0 +1,35 @@
+\clearpage
+\subsection{Prime classes and common jets}
+In Part~9 we use the regularization and punctured calculations of Part~5. The marked descent statement of Theorem~\ref{thm:classlattice} uses the geometric input in \cross{localapplication}. The limits of Theorem~\ref{thm:jetformula} use the finite-place estimates for both primitives and the analytic solution of Theorem~\ref{thm:escapeprimitive}. We give the scalar classification, the Bernoulli calculation and the comparison of the spectral rows in the text.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Calculation in \texttt{periods.py} & Grouped checks\\
+\midrule
+Positive unit exponents for $1\le r\le60$ and eight primes & 480\\
+Direct residues from the original rational functions & 144\\
+Unit sums, parity and leading residues & 44\\
+Rational interpolation and Taylor coefficients at two real ends & 120\\
+Spectral numerator and the initial winding factor & 69\\
+Spatial reconstruction through degree six & 60\\
+\midrule
+Total & 917\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+For the residue calculation we take $p=2,3,5,7$, $2\le m\le7$ and the six labels $0,1,-1,p,p+1,2p+3$ per prime. For each $0\le s\le18$ we interpolate $P_s(b+pt)$ directly from the reciprocal series at integer arguments. For a power $t^k$ in that polynomial we differentiate $1/(1-e^x)$ $k$ times at $x=iy$. This computes \eqref{eq:movingpole} without using the two-pole evaluation. We compare the sum through $s=18$ with \eqref{eq:resprofile} using \eqref{eq:averageB} through $j=17$, modulo $p^6$ in the sense of an error of valuation at least six. We also check that each of the last three summands has valuation at least six. The latter is a finite check on the truncation. The convergence proof in \cross{unitaverage} controls the infinite sum.
+
+For a second comparison we compute the sums in \eqref{eq:volk} directly with modular inverses at $N=10,8,6,5$ in the indicated prime order. We compare to the Bernoulli calculation to precision four. In the cubic case the Bernoulli truncation gives the following residues.
+\[
+\begin{array}{c|rrrr}
+p&2&3&5&7\\ \hline
+2p\lambda_{p,3}\bmod p^4&3&10&155&1064
+\end{array}
+\]
+The tests of the interpolation rule use rational functions $Z^k/R(Z)^k-1$. They include exact reproduction when $k\le a$, congruences at $y=1+p^3$ and differentiated errors at $y=10^{\pm6}$ when $a<k\le a+3$, through $a=5$. These models test the interpolation algorithm. We test the spectral factor through degree fourteen. For spatial reconstruction we compare the finite operator inverse with the independent spatial frame recursion in ranks two, four and five, including mixed powers and cubic perturbations of the endpoint.
+
+\subsection{Formal scope of the endpoint calculation}
+The file \texttt{Periods.lean} adds 27 statements. They include invariance and splitting of the two evaluation values, telescoping, uniqueness of geometric coefficients modulo differences with a common limiting value, the initial unit factor and inversion of a nilpotent perturbation in an associative ring. The profile uniqueness theorem works in a Hausdorff topological commutative ring with the specified convergence. The derivation of the profile from the punctured primitive, bounded lifting of a zero class and the geometric extensions remain written proofs. The three Lean files together contain 69 checked statements.
