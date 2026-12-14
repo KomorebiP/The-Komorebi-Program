@@ -1,0 +1,109 @@
+\section{The kernel character from five marked points}\label{s155:sec:pent}
+Theorem~\ref{s155:th:freedom} left an arbitrary cocycle at odd primes. We now use the geometric interval on a larger configuration space. A single matrix entry of the pentagon will give all the coefficients of the shear. We specify the geometric input separately, since an abstract solution of the three inertia conditions need not satisfy it.
+
+Write $H=\ker\chi_p$ in the local Galois group, and set
+\[
+ W_m(a)=\binom{a+m}{2m}+\binom{a+m-1}{2m}.
+\]
+As a polynomial in $a$ this is even, has zero constant term and is integer-valued. Equivalently
+\[
+ [z^m]\Psi_a(z)=W_m(a)\qquad(m\ge1).
+\]
+Indeed the trace recurrence in $a$ gives the second difference $W_{m-1}(a)$ for $m>1$, and $W_1(a)=a^2$. The binomial formula satisfies the same recurrence with the same values at zero and one.
+
+For $g\in H$ and a nonzero cyclotomic number $c$ in the $p$-power tower, denote by $\kappa_{p^b,g}(c)$ the exponent of $\zeta_{p^b}$ in $g(c^{1/p^b})/c^{1/p^b}$. The compatible roots of unity have the orientation of the interval. The character is independent of the radical chosen. On $H$ it kills all $p$-power roots of unity and also $-1$.
+
+\begin{theorem}[The path on the kernel]\label{s155:th:momentall}
+Assume the tangential path action and the geometric pentagon specified below. For every prime $p$, every $g\in H$, every $m,b\ge1$ and every sufficiently large power $N$ of $p$,
+\begin{equation}\label{s155:eq:momentall}
+ [z^m]r_g=-\sum_{a=1}^{N-1}W_m(a)\,
+         \kappa_{p^b,g}(1-\zeta_N^a)\pmod {p^b}.
+\end{equation}
+It suffices that $W_m$ be periodic modulo $p^b$ with period $N$. Such periods exist by clearing the fixed denominator of the polynomial.
+\end{theorem}
+
+\subsection{The five paths and their conventions}
+We use the usual Galois pentagon on parenthesized braids as a geometric input, in addition to the path conventions of \cite{s155:P}. Here is the precise form used. Paths are composed rightmost first. In four ordered finite strands, with infinity the fifth point, let $D_I$ be the positive full twist of a consecutive interval of strands. Paths from the real chamber to the indicated collision are taken inside the ordered chamber. For consecutive blocks $A,B,C$ write
+\[
+ F_{A,B,C}=f_g(D_{AB},D_{BC}).
+\]
+Here $AB$ is concatenation. Internal twists may be removed from each argument since they commute with both arguments and $f_g$ is in the closed commutator group. Our inputs in this notation are
+\begin{align}
+ f_g(y,x)&=f_g(x,y)^{-1},\label{s155:eq:dual}\\
+ F_{2,3,4}F_{1,23,4}F_{1,2,3}
+     &=F_{1,2,34}F_{12,3,4}.\label{s155:eq:pent}
+\end{align}
+Only the images in the pro-$p$ quotients are required. We make no inference of \eqref{s155:eq:pent} from the inertia classes.
+
+To explain the conventions, reflection of the three-pointed interval by $s\mapsto1-s$ takes the interval to its inverse and exchanges the two loops when based using that interval. This gives \eqref{s155:eq:dual}. In the five-point construction the closure of the chamber of four ordered points modulo translation and positive scale is a pentagon. Indeed the three consecutive gaps, normalized to have sum one, form a triangle, and at the two vertices of triple collision one retains the ratio of the two vanishing gaps. The two chains in Figure~\KLink{pentagon} join the same tangential vertices. On an edge changing $((AB)C)$ to $(A(BC))$, the moving coordinate is the middle point of the three blocks with the outside points normalized to zero and one. The two peripheral loops twist $AB$ and $BC$. A choice of scale inside a block contributes only internal twists. The geometric input identifies the tangential action on this edge with the action on the oriented three-point interval. Transporting all corrections back along the real chamber, the last edge contributes on the left, giving \eqref{s155:eq:pent}. Equivalently one may work modulo the global full twist and then use the matrices below, where this twist acts trivially. The use of tangential specialization and compatibility of this action with the boundary maps is part of the input. The calculation that follows proves the implication of these identities algebraically.
+\KDiagram{pentagon}{The two ways of changing the parentheses. The upper route contributes three factors and the lower route two. Each edge records the three blocks that move.}
+
+\subsection{A representation with alternating colors}
+Put $T=1+s$ and give the strands colors $t_1,t_2,t_3,t_4=T,T^{-1},T,T^{-1}$ in order. In the module of crossed derivatives of the free group on four meridians put $d(wv)=d(w)+t(w)d(v)$, where $t$ sends each meridian to its color. Start with the four derivatives of the generators as a free basis. Use instead the derivatives $e_j$ of the first $j$ meridians multiplied in order, with $e_0=0$. This is a basis since its change of coordinates is triangular with unit diagonal.
+
+For precision about the representation, cut a disk from a boundary basepoint to its four punctures in order. Going around a consecutive group of cuts gives their product. Twisting the small disk of these punctures once changes the access paths by a turn about its boundary. Thus each enclosed meridian is conjugated by their product and the other meridians are fixed, with the direction chosen so the conjugator is the positive product. Matrices with the images in rows give right substitution. If the disk action is read in the opposite order, precompose the resulting antihomomorphism by reversing paths and reflecting in the real axis. This reverses multiplication and fixes each consecutive full twist. Equivalently the adjacent braid acts on two consecutive generators $u,v$ by $(uvu^{-1},u)$, whose square conjugates both by $uv$. Adjacent substitutions obey the braid relation by substitution, and the reversal of a braid word fixes each consecutive full twist. This gives a homomorphism with the stated rows. Pure braids preserve colors and act trivially modulo $s$. The matrices therefore extend continuously to the pro-$p$ completion, since each image modulo $(p^b,s^d)$ is in a finite $p$-group.
+
+All twists fix $e_4$. Pass to the quotient by this vector. For a twist on indices $a+1,\ldots,b$, put $L=\prod_{a<k\le b}t_k$ and $M_j=\prod_{a<k\le j}t_k$. The only changed rows are
+\[
+ e_j\longmapsto L e_j+(1-M_j)e_b+(M_j-L)e_a\qquad(a<j<b),
+\]
+by the derivative of a conjugate. In particular $D_{1234}$ acts as the identity. Write $d=T-1$, $h=1-T^{-1}$ and $z=dh=\Delta(T)$. Denote the images of $D_{12},D_{23},D_{34},D_{123},D_{234}$ by $A,B,C,L,R$ respectively. We obtain
+\[
+ A=1-dE_{12},\qquad B=1+h(E_{23}-E_{21}),\qquad C=1+dE_{32},
+\]
+\[
+ L=\begin{pmatrix}T&0&-d\\0&T&0\\0&0&1\end{pmatrix},
+ \qquad R=\begin{pmatrix}1&0&0\\0&T^{-1}&0\\h&0&T^{-1}\end{pmatrix}.
+\]
+
+\subsection{The decisive row}
+Write $f=f_g$. For an ordinary commutator word collect the powers of $x$ to the right and put
+\[
+             f=\prod_j x^{a_j}y^{n_j}x^{-a_j},\qquad
+             K(V)=\sum_j n_j V^{a_j}.
+\]
+Here $K$ is a temporary notation for the winding counts. Both total exponents vanish. The series $K(V)$ at $1$ extends continuously to the closed commutator group over $\Z_p$. Indeed in the semidirect product with first coordinate the total $x$ exponent, send $x$ to $(1,0)$ and $y$ to $(0,1)$ with multiplication $(a,F)(b,G)=(a+b,F+V^aG)$. Each finite truncation and precision factors through a finite $p$-group by reducing the exponent modulo a sufficiently large power of $p$. This also proves independence of collection.
+
+The two square-zero differences $A-1,B-1$ satisfy the same alternating multiplication for the first row as the two letters in \eqref{s155:eq:letter}. More explicitly $(A-1)(B-1)=z(E_{11}-E_{13})$, while a word beginning with $B-1$ kills $e_1$. The pure $X$ coefficient is zero and the top-left series of $f$ in the two-row algebra is one on $H$ by Theorem~\ref{s155:th:trace}. Consequently
+\[
+             e_1 f(A,B)=e_1-d r_g(z)e_2,\qquad e_3 f(A,B)=e_3 .
+\]
+Also $e_1 f(B,C)=e_1$. The matrices $L,R$ act on the span of $e_1,e_3$ with row sums one, and on $e_2$ by scalars. Thus
+$e_1 f(L,R)=(1+w)e_1-w e_3$ for a series $w$.
+
+Set $J=E_{12}+E_{32}$, so $J^2=0$. The two remaining factors are computed by
+\[
+ [L,C]=1-zJ,\quad LJL^{-1}=T^{-1}J,\quad CJC^{-1}=J,
+\]
+\[
+ [A,R]=1+d^2J,\quad RJR^{-1}=TJ,\quad AJA^{-1}=J .
+\]
+Here $[a,b]=aba^{-1}b^{-1}$. If $[a,b]=1+kJ$, conjugation by $a$ multiplies $J$ by $v$ and $b$ fixes it, then
+\[
+ f(a,b)=1+k\,K(v)/(v-1)\,J.
+\]
+Indeed $[a^j,b]=1+k(v^j-1)/(v-1)J$ for every integer $j$. The commutator factors add and the residual powers of $b$ cancel. The quotient is integral by $K(1)=0$. Apply this rule first to $(L,C)$ and then to $(R,A)$ using \eqref{s155:eq:dual}. It gives
+\[
+ f(L,C)=1+dK(T^{-1})J,\qquad f(A,R)=1+dK(T)J .
+\]
+Now \eqref{s155:eq:pent} reads $f(B,C)f(L,R)f(A,B)=f(A,R)f(L,C)$. Its first row is
+\[
+ (1+w)e_1-(1+w)d r_g e_2-w e_3
+                 =e_1+d\big(K(T)+K(T^{-1})\big)e_2.
+\]
+Thus $w=0$. Cancelling $d$ over $\Z_p[[s]]$ gives the full series identity
+\begin{equation}\label{s155:eq:Kidentity}
+             r_g(\Delta(T))=-K(T)-K(T^{-1}).
+\end{equation}
+We cancel before truncating. Substitution by $\Delta(T)$ is injective. On ordinary collected words the right side has coefficient $-\sum_j n_j W_m(a_j)$ in the trace variable. This conclusion for the left side uses the pentagon.
+
+\subsection{Reading the winding counts}
+On the spatial cover $t^N=s_{\rm sp}$ label the initial sheets by $\zeta_N^j$. For $1\le a<N$ adjoin a $p^b$th root of $1-\zeta_N^a t$. The initial branch equal to one has coefficients fixed by $H$. At the terminal tangent on the positive lift it has value a $p^b$th root of $1-\zeta_N^a$. Hence continuation by $b^{-1}g(b)$, using $b$ here for the interval, adds $\kappa_{p^b,g}(1-\zeta_N^a)$ to the exponent. In the collected conjugate $x^j y^n x^{-j}$ the rightmost path goes to sheet $-j$. It detects the simple zero exactly at $j=a\bmod N$ and then contributes $n$. These are finite $p$-group actions, so the equality passes to the closure. The residue class zero has weight zero. This proves Theorem~\ref{s155:th:momentall}.
+
+\begin{example}[An ordered sum in weight five]\label{s155:ex:pair}
+For the collected word put $D=\sum_{i<j} n_i n_j a_i a_j(a_i-a_j)$. The coefficient of $z$ in the conjugate matrix is $n_i(a_i,1)^t(1,-a_i)$. Multiplying shows that the second upper coefficient of $f$ is $D$. Since the top-left entry is one on $H$, \eqref{s155:eq:Kidentity} gives
+\[
+                     12D+\sum_i n_i(a_i^4-a_i^2)=0
+\]
+on the actual interval, by continuity. In contrast, writing $u_j=x^jyx^{-j}$, the word $[u_1,u_2][u_{-2},u_{-1}]$ has every single winding count zero and $D=-8$. The top-left quadratic contributions $3,-3$ cancel. This word fails the asserted identity by $-96$, so counting windings alone on arbitrary words cannot prove it.
+\end{example}

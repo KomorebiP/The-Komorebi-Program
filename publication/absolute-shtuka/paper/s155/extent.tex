@@ -1,0 +1,55 @@
+\section{Extension tests and the scope of the comparison}\label{s155:sec:scope}
+\subsection{The remaining unit test at two}
+Choose the simultaneous solution of \S\ref{s155:sec:status} modulo four, lifted to an integral solution as in \S\ref{s155:sec:restore}. Write $J_g=C_g-r_g$. Thus $J$ is divisible by four on the whole group. Under Theorem~\ref{s155:th:eight}, its reduction modulo eight vanishes on $H$. Take lifts $s,b$ of $-1,5$ respectively.
+
+\begin{proposition}\label{s155:prop:eightunit}
+In the full series module one has $J_s=0\bmod8$. The remaining obstruction to equality after a change of constants modulo eight is the class
+\[
+       [J_b/4]\ \in\ z\F_2[[z]]/(1-\bar\rho_5)z\F_2[[z]].
+\]
+In particular the coefficients in degrees one and two must vanish. Agreement on the commutator $[s,b]$ modulo sixteen suffices to remove the obstruction.
+\end{proposition}
+\begin{proof}
+By the commutator formula of Theorem~\ref{s155:th:twoelements},
+$(1-\rho_5)J_s=2J_b\bmod8$. Therefore $J_s/4\bmod2$ is fixed by substitution by $\bar\Psi_5=z+z^3+z^5$. A nonconstant term $z^m$, $m=2^e a$ with $a$ odd, first changes at $m+2^{e+1}$. This index has valuation $e$, so the indices of first change are distinct. In a nonzero series the least such index cannot cancel. Thus $J_s=0\bmod8$. A change $B-\rho_hB$ preserving this equality has $2B=0\bmod8$, hence $B=4T$ at this precision. Its effect on $J_b/4$ is exactly the displayed image. The two slopes topologically generate the units, and the kernel equality is unchanged. Finally if $J_{[s,b]}=0\bmod16$ take $B=-J_s/2$ over the integral ring. Then $J_s$ is killed and the adjusted $J_b$ equals $-J_{[s,b]}/2$, divisible by eight.
+\end{proof}
+
+\subsection{What a further cover must measure}
+For a determinant-one matrix $M$ write $R(M)=M_{12}/M_{11}$ when defined. If $N_{11}=a,N_{21}=c$, direct multiplication gives
+\begin{equation}\label{s155:eq:rowlift}
+         R(MN)=R(N)+\frac{R(M)}{a(a+cR(M))}.
+\end{equation}
+On matrices congruent to one modulo two this is additive modulo eight. Indeed $a^2-1$ and $acR(M)$ are multiples of four. The following obstruction shows why replacing square roots by successively higher radicals on the same cover is insufficient:
+\[
+ [x^2,y^2]=
+ \begin{pmatrix}1+4z+16z^2&-8z\\8z^2&1-4z\end{pmatrix},
+ \qquad R([x^2,y^2])=-8z\pmod{16}.
+\]
+The entire dihedral cover subgroup cannot be treated as abelian for this observation at precision sixteen. This does not contradict \eqref{s155:eq:Kidentity}, which uses the five-point relation on the Galois paths.
+
+For a finite coefficient ring truncated in $z$ let $I$ be a nilpotent ideal. On the subgroup with first row $(1,0)$ modulo $I$, \eqref{s155:eq:rowlift} is additive modulo $I^2$ because $R(M)\in I$ and $a=1\bmod I$. If a reference word $W$ with first column $(a,c)^t$ agrees with the top row of a path $f$ modulo $I$, then
+\[
+ R(fW^{-1})=\frac{a^2(R(f)-R(W))}{1-ac(R(f)-R(W))}
+                   \equiv a^2(R(f)-R(W))\pmod {I^2}.
+\]
+Thus an abelian calculation on a smaller subgroup recovers a further block. This construction by itself does not evaluate the required characters.
+
+\subsection{A separate test for mixed arrows}
+A comparison at the first tangent is an assertion about one restriction. We record the obstruction to extending an objectwise identification across the next square-zero ideal. It applies also when a tangent comparison holds at every prime.
+
+\begin{proposition}[The discrepancy on an arrow]\label{s155:prop:thickening}
+Let two finite locally free representations of a groupoid be identified on a quotient by a square-zero ideal $\mathcal I$. Suppose we have lifted this identification on objects, locally if necessary. In the resulting common frames write $A_\gamma,B_\gamma$ for the two arrow maps in the direction from source to target. The matrices
+\[
+       c_\gamma=B_\gamma A_\gamma^{-1}-1
+         \in\mathcal I\operatorname{End}(E_{t(\gamma)})
+\]
+satisfy $c_{\gamma\delta}=c_\gamma+\operatorname{Ad}(A_\gamma)c_\delta$ on composable arrows with all entries pulled back there. There exists a compatible correction of the chosen lifts if and only if this cocycle is a coboundary, including the overlaps of the chosen frames. If one exists, all such lifts form a torsor under the invariant sections of $\mathcal I\operatorname{End}(E)$.
+\end{proposition}
+\begin{proof}
+Substitute $B_\gamma=(1+c_\gamma)A_\gamma$ in the composition law and discard products of two ideal entries. Changing the object frames by $1+t_x$ on the second system adds $t_{t(\gamma)}-\operatorname{Ad}(A_\gamma)t_{s(\gamma)}$. The inverse is $1-t_x$, so every such correction is permitted. Taking the difference between two corrections gives the invariance condition. With local frames the transition arrows give the same calculation on their common refinement.
+\end{proof}
+
+In particular, a loop acting by the identity on the reduced fiber detects an unalterable value of the discrepancy. On the test with $[\delta]$ of \S\ref{s155:sec:bounds}, this says precisely that any mismatch on a witness reducing to the identity survives every change of the lifted identification. A positive comparison needs the actual action on these arrows. The proposition does not supply this action or a lift on the whole site.
+
+\subsection{Boundary of the results}
+The odd-prime theorem gives one residue digit in every length. At two the full group and the descended regular lattice are compared modulo four. The kernel comparison extends to eight. The next tasks are integral control of the characters, the action on moving charts and nilpotent witnesses, and recovery of the primitive normal lattice together with the real measurement and degree. Equality of determinants does not force equality of lattices, as the example in Supplement~154 shows. None of the preceding local comparisons proves independent absolute recognition.

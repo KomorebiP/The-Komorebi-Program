@@ -215,7 +215,7 @@ class Renderer:
                 if page == 'research/README.md' and category == 'arithmetic':
                     paper = (
                         '[Toward an Absolute Shtuka](../publication/absolute-shtuka/README.md)',
-                        'Working paper on integral descent and ordered paths. We prove the odd square-class identity and descend the dyadic first-tangent comparison modulo four in every word length. Independent absolute recognition remains open.',
+                        'Edition 1.0. Under the geometric pentagon, we compare every length at the first tangent modulo each odd prime and on the dyadic cyclotomic kernel modulo eight. Independent absolute recognition remains open.',
                         '[Illustrated paper](../publication/absolute-shtuka/Toward_an_Absolute_Shtuka_Illustrated.pdf) · [Proof status](../publication/absolute-shtuka/STATUS.md)',
                     )
                     entries.insert(0, paper if self.browser else paper[:2])
@@ -250,8 +250,8 @@ and select any of the 41,013 archived rational models by name or identifier. Bro
 [Unified workspace, compact indexes and audit](research/sequence-workspace-2026-11-29/README.md).
 [Construction and independent checks](research/sequence-inspector-2026-11-28/README.md).
 
-**Working paper** · [Toward an Absolute Shtuka](publication/absolute-shtuka/README.md) by Komorebi P.
-[Illustrated working paper](publication/absolute-shtuka/Toward_an_Absolute_Shtuka_Illustrated.pdf) · [Proof status and finite checks](publication/absolute-shtuka/STATUS.md) · [Lean sources](publication/absolute-shtuka/lean/README.md)
+**Monograph · Edition 1.0** · [Toward an Absolute Shtuka](publication/absolute-shtuka/README.md) by Komorebi P.
+[Illustrated paper, 311 pages](publication/absolute-shtuka/Toward_an_Absolute_Shtuka_Illustrated.pdf) · [Proof status and finite checks](publication/absolute-shtuka/STATUS.md) · [Lean sources](publication/absolute-shtuka/lean/README.md)
 
 ## Future Developments
 

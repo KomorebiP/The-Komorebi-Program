@@ -1,0 +1,13 @@
+\node[km] (a) at (44,81) {$(((12)3)4)$};
+\node[km] (b) at (133,152) {$((1(23))4)$};
+\node[km] (c) at (292,152) {$(1((23)4))$};
+\node[km] (d) at (382,81) {$(1(2(34)))$};
+\node[km] (e) at (213,10) {$((12)(34))$};
+\draw[kt,->] (a) --node[above left,km,text=Kpine] {$1,2,3$} (b);
+\draw[kt,->] (b) --node[above,km,text=Kpine] {$1,23,4$} (c);
+\draw[kt,->] (c) --node[above right,km,text=Kpine] {$2,3,4$} (d);
+\draw[kc,->,dashed] (a) --node[below left,km,text=Kclay] {$12,3,4$} (e);
+\draw[kc,->,dashed] (e) --node[below right,km,text=Kclay] {$1,2,34$} (d);
+\node[kl] at (213,101) {Strand colors};
+\foreach \x/\v/\col in {147/T/Kpine,191/T^{-1}/Kclay,235/T/Kpine,279/T^{-1}/Kclay}{
+\KDot{\x}{83}{\col}\node[below,km] at (\x,75) {$\v$};}
