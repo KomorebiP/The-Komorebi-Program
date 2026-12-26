@@ -1,0 +1,330 @@
+{
+  "source_revision": "d5f5222c534ad80e160497b584e3032b85194656",
+  "editions": [
+    {
+      "id": "I",
+      "file": "Paper_I_Projector_Resolved_Seed_Calculus.pdf",
+      "pages": 105,
+      "bookmarks": 93,
+      "sha256": "35f0f7511ed0fbeffac16977ec50028c0e93e5da57c1e6c7748cee89c70a5183",
+      "work": "paper-i",
+      "date_time": [
+        2026,
+        12,
+        26,
+        12,
+        38,
+        32
+      ],
+      "title": "Projector Resolved Seed Calculus I",
+      "original_sha256": "35f0f7511ed0fbeffac16977ec50028c0e93e5da57c1e6c7748cee89c70a5183",
+      "atlas": 82
+    },
+    {
+      "id": "II",
+      "file": "Paper_II_Projector_Resolved_Seed_Calculus.pdf",
+      "pages": 82,
+      "bookmarks": 71,
+      "sha256": "179a8db60894732925b56037c6b8b12a670c73a2dcc644eafb192f652c56684e",
+      "work": "paper-ii",
+      "date_time": [
+        2026,
+        12,
+        26,
+        12,
+        38,
+        32
+      ],
+      "title": "Projector Resolved Seed Calculus II",
+      "original_sha256": "460efdb92bbd39bb304fbd535ecbfe814d89f704de3dd4563e1e40af1abd6eee",
+      "atlas": 57
+    },
+    {
+      "id": "III",
+      "file": "Paper_III_Projector_Resolved_Seed_Calculus.pdf",
+      "pages": 100,
+      "bookmarks": 79,
+      "sha256": "9b8e179acb29c3fe168c4979c9ad3cb57f45f086b6f299e15855e8e50b0e886e",
+      "work": "paper-iii",
+      "date_time": [
+        2026,
+        12,
+        26,
+        12,
+        38,
+        32
+      ],
+      "title": "Projector Resolved Seed Calculus III",
+      "original_sha256": "fb5d7a81487ef1e37bb4aa8fed12bd4cce9b6d9b2df667429173ed8299e8db77",
+      "atlas": 75
+    },
+    {
+      "id": "IV",
+      "file": "Paper_IV_Projector_Resolved_Seed_Calculus.pdf",
+      "pages": 79,
+      "bookmarks": 52,
+      "sha256": "7b107222f238e0024c34623152455e6904ba7e96ebf32af7f83dc3d25bf8dca8",
+      "work": "paper-iv",
+      "date_time": [
+        2026,
+        12,
+        26,
+        12,
+        38,
+        32
+      ],
+      "title": "Projector Resolved Seed Calculus IV",
+      "original_sha256": "ef1ec83aa82e2709a334bb4ce98a17824d040549da03297165b783ecee9a5c4e",
+      "atlas": 53
+    },
+    {
+      "id": "V",
+      "file": "Paper_V_Multiresolution_Signal_Calculus.pdf",
+      "pages": 132,
+      "bookmarks": 112,
+      "sha256": "af478b6ac301fb8477918a2019f632074941ea99d5c6b9bb316593a77b58318f",
+      "work": "paper-v",
+      "date_time": [
+        2026,
+        12,
+        26,
+        12,
+        38,
+        32
+      ],
+      "title": "Multiresolution Signal Calculus",
+      "original_sha256": "fac98850eb07c5258c62f09773218d16f3213f12733a38944d4d73812e7c93f0",
+      "atlas": 91
+    },
+    {
+      "id": "VI",
+      "file": "Paper_VI_Transfer_Semigroups_and_Memory.pdf",
+      "pages": 155,
+      "bookmarks": 109,
+      "sha256": "ead14fba87a12646339ee781ca46be4aa4c8b81ff1f9500a7dea90cfc106f386",
+      "work": "paper-vi",
+      "date_time": [
+        2026,
+        12,
+        26,
+        12,
+        38,
+        32
+      ],
+      "title": "Transfer Semigroups and Memory",
+      "original_sha256": "61c1109c20c785f59b08d8602884a7256cdc5c73bb7aea1a3e83b83a036fd438",
+      "atlas": 112
+    },
+    {
+      "id": "VII",
+      "file": "Paper_VII_Quantum_Seeds_and_Effective_Dynamics.pdf",
+      "pages": 160,
+      "bookmarks": 190,
+      "sha256": "40dc043ef5da31528af074c1df6839c6d8b101bb16025eb269d059e5cf9fe850",
+      "work": "paper-vii",
+      "date_time": [
+        2026,
+        12,
+        26,
+        12,
+        38,
+        32
+      ],
+      "title": "Quantum Seeds and Effective Dynamics",
+      "original_sha256": "a4648faa8a1e6d3c15233eae64db2d1f7205ff2330a0dd861125313ea680d19e",
+      "atlas": 119
+    },
+    {
+      "id": "VIII",
+      "file": "Paper_VIII_Packet_Operator_Algorithms.pdf",
+      "pages": 123,
+      "bookmarks": 122,
+      "sha256": "5346c8a224a9babb58d0a7023f28217d3e42ee45ab3f638c4aa7ebb3f206b70d",
+      "work": "paper-viii",
+      "date_time": [
+        2026,
+        12,
+        26,
+        12,
+        38,
+        32
+      ],
+      "title": "Packet Operator Algorithms",
+      "original_sha256": "0b25167cdddd5c07cc36252ba13abb7db423392d6387ccef0dbd0ddb813b5042",
+      "atlas": 90
+    },
+    {
+      "id": "IX",
+      "file": "Paper_IX_Euler_Congruences.pdf",
+      "pages": 235,
+      "bookmarks": 203,
+      "sha256": "2b7867c501cca25023e8117eef093fd80941bf637c5e56812d6c0a1672f94111",
+      "work": "paper-ix",
+      "date_time": [
+        2026,
+        12,
+        26,
+        12,
+        38,
+        32
+      ],
+      "title": "Euler Congruences",
+      "original_sha256": "1975d95d124cdb303452950c272917c2e3fc20c19fdc882ad39b8f9744d328ca",
+      "atlas": 226
+    },
+    {
+      "id": "X",
+      "file": "Paper_X_Universal_Residual_Seeds.pdf",
+      "pages": 93,
+      "bookmarks": 72,
+      "sha256": "389dbafdd9e762829b08ce242fc9e27b1d28f098f05f5a8ab5347ff05215114c",
+      "work": "paper-x",
+      "date_time": [
+        2026,
+        12,
+        26,
+        12,
+        38,
+        34
+      ],
+      "title": "Universal Residual Seeds",
+      "original_sha256": "ae8a83ce63ac10d54b6fa23016987dc61d1758e30da047ce3c94f57e4e0b5868",
+      "atlas": 63
+    },
+    {
+      "id": "XI",
+      "file": "Paper_XI_Tame_and_Wild_Packet_Geometry_for_Local_Langlands.pdf",
+      "pages": 174,
+      "bookmarks": 234,
+      "sha256": "9c721936ed5d12fae4b170ce63554dd4152b1f4d63c31703be28674a53bf20e9",
+      "work": "paper-xi",
+      "date_time": [
+        2026,
+        12,
+        26,
+        12,
+        38,
+        34
+      ],
+      "title": "Tame and Wild Packet Geometry for Local Langlands",
+      "original_sha256": "a15f5ba78334f3b9ea5969b9de53c72b17af55c16151f4c2b619b014052b0210",
+      "atlas": 126
+    },
+    {
+      "id": "XII",
+      "file": "Paper_XII_Patching_Support_and_Hecke_Packets.pdf",
+      "pages": 73,
+      "bookmarks": 49,
+      "sha256": "1cef305de0ddc7361c76718aeb4abe2f8cb2e8db2a335b8d7514bdb195b070bf",
+      "work": "paper-xii",
+      "date_time": [
+        2026,
+        12,
+        26,
+        12,
+        38,
+        32
+      ],
+      "title": "Patching Support and Hecke Packets",
+      "original_sha256": "24358e5607b1d51561131c9475f2177d146b548836aa29cc18747b43fb7bd53e",
+      "atlas": 46
+    },
+    {
+      "id": "SR",
+      "file": "Sufficient_Resolution.pdf",
+      "pages": 94,
+      "bookmarks": 141,
+      "sha256": "3849afd4b072d47af3b37fb0491e7c85fcf5258695d99b16d5713a0180cbcd1b",
+      "work": "sufficient-resolution",
+      "date_time": [
+        2026,
+        12,
+        26,
+        12,
+        38,
+        34
+      ],
+      "title": "Sufficient Resolution",
+      "original_sha256": "ba4828e03f9c5318766ccae491159dd9dfc1c133ea6696cfd46e66d8f0c0b48e",
+      "atlas": 51
+    },
+    {
+      "id": "KS",
+      "file": "Komorebi_Space.pdf",
+      "pages": 169,
+      "bookmarks": 54,
+      "sha256": "a1c984c2243f7b42c407049e9dbdd9de28bbfa25262415fda211e9eb788c12a0",
+      "work": "komorebi-space",
+      "date_time": [
+        2026,
+        12,
+        26,
+        11,
+        56,
+        26
+      ],
+      "title": "Komorebi Space",
+      "original_sha256": "8581ac20e2665885d1c9432ec50674e7ae0bad43ca5b12220994f9c270afcffb",
+      "atlas": 152
+    },
+    {
+      "id": "RB",
+      "file": "Realization_Boundaries.pdf",
+      "pages": 62,
+      "bookmarks": 89,
+      "sha256": "87b01bb5a6b2f9d2fb01006e850185ec43b332911575e13c925a123eefa86422",
+      "work": "realization-boundaries",
+      "date_time": [
+        2026,
+        12,
+        26,
+        11,
+        56,
+        26
+      ],
+      "title": "Realization Boundaries",
+      "original_sha256": "f40336e5f63122014339a44a38fad4f9c8e8dc4272f61a065ef1dc81f2f2a13e",
+      "atlas": 45
+    },
+    {
+      "id": "RC",
+      "file": "Realization_Calculus.pdf",
+      "pages": 2714,
+      "bookmarks": 2233,
+      "sha256": "a01654ecc279db1c720d125b2e7b0aea0d4f2bf801142c546b8be5d2c489f90f",
+      "work": "realization-calculus-book",
+      "date_time": [
+        2026,
+        12,
+        26,
+        11,
+        55,
+        0
+      ],
+      "title": "Realization Calculus: Projectors, Transfer and Arithmetic",
+      "original_sha256": "9f557736a27163e361170fcc969c3add4b9c01730c325305e4d987d076e45946",
+      "atlas": 85
+    }
+  ],
+  "reader_date_time": [
+    2026,
+    12,
+    26,
+    12,
+    39,
+    46
+  ],
+  "baseline_date_time": [
+    2026,
+    12,
+    26,
+    11,
+    56,
+    24
+  ],
+  "inputs_sha256": {
+    "papers-inputs.zip": "e1a2871f63c3b539a039b776d8c364a66bf45255bdc201e544c7d0d751105402",
+    "books-inputs.zip": "172bb30adb4732db5f963e726ed231625c9f9955c77199a9a59f2313e860f3f0"
+  },
+  "baseline_sha256": "9f557736a27163e361170fcc969c3add4b9c01730c325305e4d987d076e45946"
+}

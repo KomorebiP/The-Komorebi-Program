@@ -28,7 +28,10 @@ SOURCE_ZIPS = {'downloads/komorebi-sequence-formula-integration-srd02.zip', 'dow
                'assets/chemistry/stage15-replay.zip', 'assets/chemistry/stage16-replay.zip',
                'assets/chemistry/stage17-replay.zip', 'assets/chemistry/stage18-replay.zip',
                'downloads/komorebi-lean-runner.zip'}
-PAPER_DOWNLOADS = {'assets/weighted-central-binomial-hankel.pdf',
+from foundation_editions import READER, SOURCES, COLLECTION
+
+PAPER_DOWNLOADS = {READER, SOURCES, COLLECTION,
+                   'assets/weighted-central-binomial-hankel.pdf',
                    'assets/weighted-central-binomial-hankel.html'}
 
 

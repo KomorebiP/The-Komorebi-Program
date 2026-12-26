@@ -302,7 +302,12 @@ class ReadingDocuments:
                 routes.append(('Visual guide',visual))
             if BOOKS[work].get('diagram_guide'):
                 routes.append(('Diagram descriptions', BOOKS[work]['diagram_guide']))
-        if pdf: routes.append(('Original PDF' if edition else 'Read PDF', pdf['url']))
+        foundation = getattr(self.site, 'foundations', {}).get(work)
+        if foundation and foundation['id'] != 'I':
+            routes.append(('Read PDF', foundation['url']))
+            routes.append(('Original PDF', pdf['url']))
+        elif pdf:
+            routes.append(('Original PDF' if edition else 'Read PDF', pdf['url']))
         if work in getattr(self,'lean_works',{}):
             from lean_reader import directory
             routes.append(('Inspect Lean', directory(work)))
@@ -536,6 +541,18 @@ class ReadingDocuments:
         pdfs = [r for r in self.records.values() if r['format'] == 'pdf' and not r.get('figure_source')]
         editions=list(getattr(self.site,'editorial_editions',{}).values())
         body = '<h1>Papers and PDFs</h1><p><a class="button" href="read/index.html">Read the HTML editions</a></p><p>HTML editions provide chapter navigation, selectable equations, and links between statements and proofs. Other papers, visual guides, and formal companions are available below as PDFs with search, page controls, zoom, printing, and a direct download.</p><p><a href="works.html">Browse all works and their evidence</a> · <a href="collection/HAND_WORKED_EXAMPLES.html">Worked examples</a></p><label for="work-query">Find a work or document</label><input id="work-query" type="search" data-result-label="PDFs"><p id="work-count" role="status" aria-live="polite">'+str(len(pdfs)+len(editions))+' PDFs</p><div class="work-list">'
+        revised = [item for item in getattr(self.site, 'foundations', {}).values() if item['id'] != 'I']
+        if revised:
+            body = body.replace('</h1>', '</h1><p><a class="button" href="foundations.html">Foundational papers and books</a> · <a href="downloads/Komorebi_Foundations_16_PDFs.zip" download>All 16 PDFs and offline index</a></p>', 1)
+            body = body.replace(str(len(pdfs)+len(editions))+' PDFs</p>', str(len(pdfs)+len(editions)+len(revised))+' PDFs</p>')
+        for item in revised:
+            work = item['work']
+            label = ('Paper '+item['id']+' · ') if work.startswith('paper-') else ''
+            title = e(label + item['title'])
+            query = e((label + item['title']+' '+self.site.components[work]['title']+' foundations reading edition PDF').lower(), quote=True)
+            body += (f'<article class="work" data-search="{query}"><p class="eyebrow">Foundations · Reading edition</p>'
+                     f'<h2><a href="{item["url"]}">{title}</a></h2><p>{item["pages"]:,} pages · '
+                     f'<a href="{item["file_url"]}" download>Download PDF</a> · <a href="{item["original"]}">Original PDF</a></p></article>')
         for edition in editions:
             body+='<article class="work" data-search="'+e((edition['title']+' revised reading edition monograph').lower(),quote=True)+'"><p class="eyebrow">Revised reading edition</p><h2><a href="'+edition['url']+'">'+e(edition['title'])+'</a></h2><p>'+str(edition['pages'])+' pages · Editable sources and HTML reading version available.</p><p><a href="'+edition['manuscript_url']+'">Read as HTML</a> · <a href="collection/works/'+edition['work']+'.html">Work and evidence</a></p></article>'
         for r in sorted(pdfs, key=lambda r: (self.site.components[r['work']]['title'], r['title'])):

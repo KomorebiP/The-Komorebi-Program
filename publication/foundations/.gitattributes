@@ -1,0 +1,4 @@
+*.pdf binary
+*.zip binary
+*.license text eol=lf
+*.json text eol=lf
