@@ -83,6 +83,36 @@ def download_links(page, rel):
             f'<a href="{rel(SOURCES, page)}" download>Sources and verification files</a>')
 
 
+def pdf_routes(site, record, label='Read PDF'):
+    """Expand only the exact original reader route, never a guide or a page citation."""
+    if not record:
+        return []
+    edition = getattr(site, 'foundations', {}).get(record['work'])
+    if edition and record['url'] == edition['original'] and edition['url'] != edition['original']:
+        return [('Read PDF', edition['url']), ('Original PDF', record['url'])]
+    return [(label, record['url'])]
+
+
+def pdf_list(site, records, page):
+    return ''.join(f'<li><a href="{escape(site.rel(url, page))}">{escape(label)}</a></li>'
+                   for record in records for label, url in pdf_routes(site, record, record['title']))
+
+
+def reading_links(site, page, content):
+    """Pair the plain PDF links in rendered Markdown without editing source files."""
+    if '>PDF</a>' not in content and '>Read PDF</a>' not in content:
+        return content
+    for edition in getattr(site, 'foundations', {}).values():
+        original = site.rel(edition['original'], page)
+        if original not in content or edition['original'] == edition['url']:
+            continue
+        routes = pdf_routes(site, dict(work=edition['work'], url=edition['original']))
+        pair = ' · '.join(f'<a href="{escape(site.rel(url, page))}">{label}</a>' for label, url in routes)
+        for label in ('Read PDF', 'PDF'):
+            content = content.replace(f'<a href="{original}">{label}</a>', pair)
+    return content
+
+
 def publish(site):
     rows = assemble(site.root, site.output)
     site.foundations = {r['work']: r for r in rows}
@@ -120,6 +150,8 @@ def publish(site):
         body += f'<a href="collection/works/{work}.html">Work and evidence</a></p></article>'
         if i == 'I':
             continue
+        # This title is site metadata used by the source reader, search, and PDF catalogue.
+        original['title'] = 'Original PDF'
         local = site.rel(file, page)
         heading = (f'<nav class="breadcrumbs" aria-label="Document navigation"><a href="../{overview}">Foundations</a> / '
                    f'<a href="../collection/works/{work}.html">Work and evidence</a></nav>'

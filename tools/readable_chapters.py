@@ -1152,6 +1152,7 @@ def render(reader):
 
 def render_reading_index(reader):
     site=reader.site
+    from foundation_editions import pdf_routes
     page='read/index.html'
     from reading_navigation import entries
     from reading_paths import guide_enabled
@@ -1170,8 +1171,8 @@ def render_reading_index(reader):
             visual=config.get('atlas_index') or config.get('visual_guide_index')
             if visual:body+='<a href="'+site.rel(visual,page)+'">Visual guide</a>'
             if config.get('verification_index'):body+='<a href="'+site.rel(config['verification_index'],page)+'">Verification and sources</a>'
-            pdf=reader.primary_pdf(work)
-            if pdf:body+='<a href="'+site.rel(pdf['url'],page)+'">Read PDF</a>'
+            for label, url in pdf_routes(site, reader.primary_pdf(work)):
+                body+='<a href="'+site.rel(url,page)+'">'+label+'</a>'
             body+='</nav></section>'
         if not core:
             body+='<section class="work"><p class="eyebrow">Expanded Machine-Native Reasoning</p><h3>Machine-Native Reasoning: complete reading edition</h3><p>97 chapters in 13 parts, plus glossary, appendices, and references.</p><nav aria-label="Expanded Machine-Native Reasoning reading formats"><a class="button" href="research-machine-native-reasoning-wider/preface.html">Start reading</a><a href="research-machine-native-reasoning-wider/reconstructed-edition.html">Contents</a><a href="research-machine-native-reasoning-wider/book.html">PDF and source</a></nav></section>'
@@ -1558,9 +1559,10 @@ def render_book_index(reader,book,reports):
         parser.citations={r['key']:(r['key'],parser.relative(config['bib_page'])+'#ref-'+r['key']) for r in book['references']}
         body+='<section id="abstract"><h2>Abstract</h2>'+parser.paragraphs(abstract[1])+'</section>'+proofreading_notes(reader,page,'abstract')
     body+='<h2>PDF and companion guides</h2><ul>'
-    for record in reader.records.values():
-        if record['work']==work and record['format']=='pdf' and not record.get('figure') and not record.get('figure_source'):
-            body+='<li><a href="'+site.rel(record['url'],page)+'">'+html.escape(record['title'])+'</a></li>'
+    from foundation_editions import pdf_list
+    pdfs=(r for r in reader.records.values() if r['work']==work and r['format']=='pdf'
+          and not r.get('figure') and not r.get('figure_source'))
+    body+=pdf_list(site,pdfs,page)
     body+='</ul>'
     if config.get('atlas_index'):
         body+='<p><a href="'+site.rel(config['atlas_index'],page)+'">'+html.escape(config.get('atlas_link_text','Explore all 26 atlas plates in HTML'))+'</a> '+html.escape(config.get('atlas_note','With drawings, text descriptions, equations, and tables.'))+'</p>'

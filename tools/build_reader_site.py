@@ -477,6 +477,7 @@ class Site:
         return github(self.repos[repo],self.revisions[repo],resolved)+('#'+parts.fragment if parts.fragment else '')
     def markdown_pages(self):
         import markdown
+        from foundation_editions import pdf_routes, reading_links
         for (repo,path),text in self.documents.items():
             if repo == 'collection':
                 from reader_copyediting import apply_markdown
@@ -496,7 +497,7 @@ class Site:
             title_match=re.search(r'^#\s+(.+)',text,re.M)
             title=title_match[1] if title_match else Path(path).stem
             section={'collection':'Collection','math':'Komorebi Math','polyphase':'Polyphase Float'}[repo]
-            content=''.join(rewrite.out)
+            content=reading_links(self, page, ''.join(rewrite.out))
             if repo=='collection' and path=='docs/GLOSSARY.md':
                 from glossary_reader import glossary_reader_page
                 glossary_config=json.loads((self.root/'manifests/reader-experience.json').read_bytes())
@@ -517,9 +518,9 @@ class Site:
                 if identifier in {'monographs-machine-native-reasoning','research-machine-native-reasoning-wider'}:
                     from machine_native_reasoning_expanded import teaser
                     content=re.sub(r'(</h1>)',lambda m:m[1]+teaser(self,page),content,count=1)
-                pdf=self.reader.primary_pdf(identifier)
-                if pdf and not self.assessments[identifier].get('editorial_edition'):
-                    link='<p><a href="'+self.rel(pdf['url'],page)+'">Read the written arguments in the PDF</a>. The manuscript source remains available below.</p>'
+                routes=pdf_routes(self, self.reader.primary_pdf(identifier))
+                if routes and not self.assessments[identifier].get('editorial_edition'):
+                    link='<p><a href="'+self.rel(routes[0][1],page)+'">Read the written arguments in the PDF</a>. The manuscript source remains available below.</p>'
                     content=content.replace('<h2 id="written-proofs">Written proofs</h2>','<h2 id="written-proofs">Written proofs</h2>'+link)
             elif not (repo=='collection' and path=='docs/GLOSSARY.md'):
                 contents=page_contents(content)

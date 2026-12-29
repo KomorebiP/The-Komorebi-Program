@@ -49,7 +49,10 @@ def guide_model(reader, component):
         if record:
             if record['work']!=work:raise ValueError('Cross-work reading resource: '+work)
             resources.append((resource,record))
-    def selected(kind):return [(r['label'],record['url']) for r,record in resources if r['kind']==kind]
+    def selected(kind):
+        from foundation_editions import pdf_routes
+        return [route for r,record in resources if r['kind']==kind
+                for route in pdf_routes(site, record, r['label'])]
     def step(title,url,description):return dict(title=title,url=url,description=description)
     def unique(steps):
         seen=set();result=[]

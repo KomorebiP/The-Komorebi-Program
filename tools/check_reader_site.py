@@ -23,6 +23,7 @@ class Page(HTMLParser):
         self.iframes=[]
         self.navigation=0;self.menu_buttons=[];self.menu_panels=[]
         self.metadata=[];self.canonicals=[];self.head_title=[]
+        self.pdf_actions=[];self._href=None
         self._head_open=False;self._title_open=False
         from reading_payload import expand
         self.feed(expand(text))
@@ -43,7 +44,9 @@ class Page(HTMLParser):
         if tag in {'a','link','script','img','iframe'}:
             target=a.get('href',a.get('src'))
             if target:self.links.append(target)
-        if tag=='a' and a.get('href')=='#main':self.skip=True
+        if tag=='a':
+            self._href=a.get('href')
+            if self._href=='#main':self.skip=True
         if tag in {'input','select','textarea'} and a.get('type') not in {'submit','hidden'}:self.inputs.append(a)
         if tag=='label' and a.get('for'):self.labels.add(a['for'])
         if tag=='img' and 'alt' not in a:self.images_without_alt+=1
@@ -55,10 +58,45 @@ class Page(HTMLParser):
 
     def handle_data(self,text):
         if self._title_open:self.head_title.append(text)
+        if self._href and text.strip() in {'Read PDF','Original PDF','PDF','Read the typeset paper',
+                                          'Read the written arguments in the PDF'}:
+            self.pdf_actions.append((text.strip(),self._href))
 
     def handle_endtag(self,tag):
+        if tag=='a':self._href=None
         if tag=='head':self._head_open=False
         if tag=='title':self._title_open=False
+
+
+def check_pdf_editions(pages, documents, editions):
+    """Check the link labels too. Both the current and the archived URLs exist."""
+    sources = {(r['work'], r['sha256']): r for r in documents['files'] if r['format'] == 'pdf'}
+    pairs = {}
+    for row in editions:
+        if row['sha256'] == row['original_sha256']:
+            continue
+        work = row['work']
+        original = sources[work, row['original_sha256']]
+        assert original['title'] == 'Original PDF', work
+        pairs[work] = ('foundations/'+work+'.html', original['url'])
+    current = {url for url, _ in pairs.values()}
+    originals = {url for _, url in pairs.values()}
+    targets = current | originals
+    actions = collections.defaultdict(set)
+    for page, parsed in pages.items():
+        for label, href in parsed.pdf_actions:
+            parts = urlsplit(href)
+            if parts.scheme or parts.netloc or (parts.fragment and label == 'PDF'):
+                continue
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(page), unquote(parts.path)))
+            if target not in targets:
+                continue
+            assert (label == 'Original PDF') == (target in originals), (page, label, href)
+            actions[page].add((label, target))
+    for work, (new, old) in pairs.items():
+        hub = 'collection/works/'+work+'.html'
+        assert {('Read PDF', new), ('Original PDF', old)} <= actions[hub], hub
+        assert ('Original PDF', old) in actions[new], new
 
 
 def check_search_targets(index, pages):
@@ -420,6 +458,9 @@ def inspect_site(root, *, compact_html=False, delivery_artifacts=None):
     for name, entry in python['examples'].items():
         assert editors['code-'+name] == (root/entry['url']).read_text(encoding='utf-8')
     documents=json.loads((root/'documents/index.json').read_bytes())
+    from foundation_editions import INPUT
+    foundations = json.loads((Path(__file__).resolve().parents[1]/INPUT/'editions.json').read_bytes())
+    check_pdf_editions(pages, documents, foundations['editions'])
     from machine_native_reasoning_html import verify as verify_mnr_html
     verify_mnr_html(root)
     from machine_native_reasoning_expanded import verify as verify_expanded_mnr

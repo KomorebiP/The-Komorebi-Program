@@ -6,6 +6,7 @@ from pathlib import PurePosixPath
 import posixpath
 import re
 from urllib.parse import quote, unquote, urlsplit
+from foundation_editions import pdf_list, pdf_routes, reading_links
 
 TEXT_SUFFIXES = {'.md', '.tex', '.sty', '.txt', '.json', '.lean', '.py', '.bib', '.bbl', '.aux', '.c', '.h'}
 
@@ -205,8 +206,9 @@ class ReadingDocuments:
         prepare_special_functions_atlas(self)
 
     def primary_pdf(self, work):
+        """Return the receipt-bound source, including after a reading edition is published."""
         candidates = [r for r in self.records.values() if r['work'] == work and r['format'] == 'pdf']
-        preferred = next((r for r in candidates if r['title'] == 'Read PDF'), None)
+        preferred = next((r for r in candidates if r['title'] in ('Read PDF', 'Original PDF')), None)
         return preferred or (candidates[0] if len(candidates) == 1 else None)
 
     def image_url(self, path, page):
@@ -302,12 +304,7 @@ class ReadingDocuments:
                 routes.append(('Visual guide',visual))
             if BOOKS[work].get('diagram_guide'):
                 routes.append(('Diagram descriptions', BOOKS[work]['diagram_guide']))
-        foundation = getattr(self.site, 'foundations', {}).get(work)
-        if foundation and foundation['id'] != 'I':
-            routes.append(('Read PDF', foundation['url']))
-            routes.append(('Original PDF', pdf['url']))
-        elif pdf:
-            routes.append(('Original PDF' if edition else 'Read PDF', pdf['url']))
+        routes.extend(pdf_routes(self.site, pdf, 'Original PDF' if edition else 'Read PDF'))
         if work in getattr(self,'lean_works',{}):
             from lean_reader import directory
             routes.append(('Inspect Lean', directory(work)))
@@ -475,16 +472,16 @@ class ReadingDocuments:
                     rewrite = Rewriter(lambda target, image: self.site.resolve('collection', path, page, target, image))
                     rewrite.h1_count = 1
                     rewrite.feed(math_fences(rendered))
-                    body += '<article class="edition-text">'+''.join(rewrite.out)+'</article>'
+                    body += '<article class="edition-text">'+reading_links(self.site, page, ''.join(rewrite.out))+'</article>'
                 else:
                     if not lean_source:
                         body += '<p>This is the original '+('TeX manuscript source. Use the paper’s PDF for typeset equations.' if path.endswith('.tex') else 'source text. Reading it does not run or verify the program.')+'</p>'
                     included = self.inclusions.get(path, [])
                     if included:
                         body += '<h2>Included manuscript sections</h2><ul>'+''.join('<li><a href="'+self.resolve(p, page)+'">'+e(PurePosixPath(p).name)+'</a></li>' for p in included)+'</ul>'
-                    pdf = self.primary_pdf(work)
-                    if pdf and not lean_source:
-                        body += '<p><a class="button" href="'+self.site.rel(pdf['url'], page)+'">Read the typeset paper</a></p>'
+                    routes = pdf_routes(self.site, self.primary_pdf(work))
+                    if routes and not lean_source:
+                        body += '<p><a class="button" href="'+self.site.rel(routes[0][1], page)+'">Read the typeset paper</a></p>'
                     from readable_chapters import readable_url
                     readable = readable_url(path)
                     if readable:
@@ -497,7 +494,7 @@ class ReadingDocuments:
                 limit = 15000 if record['format'] == 'markdown' else 4000
                 self.site.search.append(dict(title=title+' / '+record['title'], group='Collection', kind=self.search_kind(record), work_ids=[work], url=page, text=re.sub(r'\s+', ' ', text)[:limit]))
             if siblings and not lean_source:
-                body += '<section><h2>Other PDFs for this work</h2><ul>'+''.join('<li><a href="'+self.site.rel(r['url'], page)+'">'+e(r['title'])+'</a></li>' for r in siblings)+'</ul></section>'
+                body += '<section><h2>Other PDFs for this work</h2><ul>'+pdf_list(self.site, siblings, page)+'</ul></section>'
             body += '<details class="document-provenance"><summary>Original file and source record</summary><p>This copy matches the recorded source file. Its publication here does not change the work’s review status.</p><p>SHA-256: <code>'+record['sha256']+'</code></p><p><a href="'+github(self.site.repos['collection'], self.site.revision, path)+'">Original source on GitHub</a></p></details><p><a href="'+work_url+'">Back to '+e(title)+'</a></p>'
             if lean_source: body += '</section>'
             self.site.page(page, title+' / '+record['title'], body, github(self.site.repos['collection'], self.site.revision, path))

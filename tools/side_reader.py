@@ -104,14 +104,14 @@ def catalogue(site):
     for row in site.registry['components']:
         work = row['id']
         hub = 'collection/works/'+work+'.html'
-        pdf = site.reader.primary_pdf(work)
-        left = BOOKS[work]['index'] if work in BOOKS else pdf['url'] if pdf else hub
+        routes = site.reader.work_route_targets(work)
+        left = BOOKS[work]['index'] if work in BOOKS else dict(routes).get('Read PDF', hub)
         edition = site.editorial_editions.get(work)
         if edition:
             left = edition['manuscript_url']
         works.append(dict(id=work, title=site.components[work]['title'],
                           left=left, right=hub+'#written-proofs',
-                          routes=[dict(label=label, url=url) for label, url in site.reader.work_route_targets(work)]))
+                          routes=[dict(label=label, url=url) for label, url in routes]))
     return dict(schema=1, revision=site.revision, pages=pages, works=works, entries=entries)
 
 

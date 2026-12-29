@@ -64,7 +64,8 @@ class ClaimDirectoryPageTests(unittest.TestCase):
             resolve=lambda path, page, fragment='': site.rel(
                 'documents/test.tex.html', page) +
                 ('#' + fragment if fragment else ''),
-            primary_pdf=lambda wid: dict(url='documents/test.pdf'))
+            primary_pdf=lambda wid: dict(work=wid, url='documents/test.pdf'))
+        site.foundations={'paper-xii':dict(original='documents/test.pdf',url='foundations/paper-xii.html')}
         pages = {}
         site.page = lambda path, title, body: pages.setdefault(path, body)
         render_claim_index(site)
@@ -85,6 +86,8 @@ class ClaimDirectoryPageTests(unittest.TestCase):
             self.assertEqual(body.count('<article class="claim"'), 1)
             self.assertIn('id="claim-filters"', body)
         self.assertIn('side-by-side.html?', pages['claims/paper-i.html'])
+        self.assertEqual(Page(pages['claims/paper-xii.html']).pdf_actions,
+                         [('Read PDF','../foundations/paper-xii.html'),('Original PDF','../documents/test.pdf')])
         # Local claims-page links retain their relative ../ prefix.
         self.assertIn('href="../documents/test.tex.html#L7"', pages['claims/paper-i.html'])
         direct = [item for item in site.search if item['kind'] == 'Claims']
@@ -1412,6 +1415,37 @@ class ReaderSiteTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'integrity mismatch'):
                 extract(b'not the released ZIP',output)
             self.assertFalse(output.exists())
+
+    def test_current_and_original_pdf_actions_across_reader_pages(self):
+        from check_reader_site import check_pdf_editions
+        from foundation_editions import pdf_list, pdf_routes, reading_links
+        work='paper-xii'
+        old='read/paper-xii/traditional.html'
+        new='foundations/paper-xii.html'
+        edition=dict(work=work,original=old,url=new,original_sha256='before',sha256='after')
+        site=SimpleNamespace(foundations={work:edition},rel=lambda target,page:Site.rel(site,target,page))
+        original=dict(work=work,format='pdf',title='Original PDF',url=old,sha256='before')
+        guide=dict(work=work,format='pdf',title='Visual guide',url='read/paper-xii/guide.html')
+        hub='collection/works/paper-xii.html'
+        self.assertEqual(pdf_routes(site,original),[('Read PDF',new),('Original PDF',old)])
+        self.assertEqual(pdf_routes(site,dict(work='paper-i',url='one.html')),[('Read PDF','one.html')])
+        companion=pdf_list(site,[original,guide],guide['url'])
+        self.assertEqual(Page(companion).links,['../../'+new,'traditional.html','guide.html'])
+        self.assertIn('>Visual guide</a>',companion)
+        source='<a href="../../'+old+'">Read PDF</a>'
+        citation='<a href="../../'+old+'#page=8">PDF</a>'
+        for label in ('PDF','Read PDF'):
+            body=reading_links(site,hub,source.replace('Read PDF',label)+citation)
+            self.assertIn(citation,body)
+            self.assertEqual(reading_links(site,hub,body),body)
+            self.assertEqual(Page(body).pdf_actions[:2],[('Read PDF','../../'+new),('Original PDF','../../'+old)])
+        pages={hub:Page(body),new:Page('<a href="../'+old+'">Original PDF</a>'),
+               guide['url']:Page(companion)}
+        check_pdf_editions(pages,dict(files=[original]),[edition])
+        for wrong in (source,'<a href="../../'+new+'">Original PDF</a>'):
+            pages[hub]=Page(body+wrong)
+            with self.assertRaises(AssertionError):
+                check_pdf_editions(pages,dict(files=[original]),[edition])
 
     def test_line_references_and_pdf_page_bookmarks_keep_their_targets(self):
         reader=ReadingDocuments.__new__(ReadingDocuments)

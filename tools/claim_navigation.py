@@ -197,6 +197,7 @@ def render_claim_index(site):
     import html
     from urllib.parse import urlsplit
     from readable_chapters import readable_url, BOOKS
+    from foundation_editions import pdf_routes
     from side_reader import pair_link
     e = html.escape
     records = site.claims['records']
@@ -272,7 +273,7 @@ def render_claim_index(site):
         title = site.components[wid]['title']
         hub = rel('collection/works/' + wid + '.html')
         rows = [r for r in records if r['work_id'] == wid]
-        pdf = site.reader.primary_pdf(wid)
+        pdfs = pdf_routes(site, site.reader.primary_pdf(wid))
         formal = next(c for c in site.registry['components'] if c['id'] == wid)
         guide = next((site.reader.resolve(
             site.components[wid]['destination'] + '/' + resource['path'], page_path)
@@ -307,8 +308,8 @@ def render_claim_index(site):
             '<nav class="document-routes" aria-label="Reading routes for Paper ' +
             wid[6:].upper() + '">'
         )
-        routes = [
-            ('Read PDF',rel(pdf['url'])), ('Paper overview',hub),
+        routes = [(label, rel(url)) for label, url in pdfs] + [
+            ('Paper overview',hub),
             ('Lean guide',guide or hub+'#lean'),
             ('Inspect Lean',rel('lean/'+wid+'/index.html')),
             ('Lean coverage',hub+'#lean'), ('Code',hub+'#code'),
