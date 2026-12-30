@@ -129,7 +129,7 @@
       "status": "PASS",
       "returncode": 0,
       "seconds": 1.469,
-      "stdout_sha256": "6ef5ea6b37f203b12c598dee55b3488796027584d26c1b62fbfd76e90beb0690",
+      "stdout_sha256": "e4412be7e8b4c8e55336c07cf600e8402cc8d99b635f127a628a8e8a71cecf39",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
