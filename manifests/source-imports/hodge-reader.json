@@ -1,6 +1,6 @@
 {
   "component": "hodge-reader",
-  "component_sha256": "d060e63a822a316143c6a5f5260a8e889cf38af65855a887864f628e085ee619",
+  "component_sha256": "b5e3b384392c74d6dbf46f146ddf3410d950a18d07fdfae63d6784e684b8e617",
   "destination": "research/hodge-reader",
   "file_count": 574,
   "files": [
@@ -852,11 +852,11 @@
       "size": 2712
     },
     {
-      "git_blob_sha1": "fde562d862a91c0916002e1a172d66745d9765e0",
+      "git_blob_sha1": "56047a9f575af8acc7d5b70750b0d96800f91262",
       "mode": "100644",
       "path": "evidence/computation/work/carrier70/PROOF.md",
-      "sha256": "8012dfd39c5f29d7f0eb4c1c285eacec2aa5226c2c15bd45b00ea93692b36cf3",
-      "size": 18211
+      "sha256": "c49f2456d87bd288e419a096bfd67f2513143eb42928fb926bb7ba57d6e2eae2",
+      "size": 18205
     },
     {
       "git_blob_sha1": "5833f33907375ab9cce03134bd15b22287441b07",
@@ -950,11 +950,11 @@
       "size": 4309
     },
     {
-      "git_blob_sha1": "d1b0453372d641a97e098113f157506b7c21c01f",
+      "git_blob_sha1": "5d441a4162a3179837afac75e1d0f7cfbedc737e",
       "mode": "100644",
       "path": "evidence/computation/work/dual_cycles/PROOF.md",
-      "sha256": "f4c3597550d425c7207fa462cc96964b56b067694355558ca8d482faba16b5d0",
-      "size": 20624
+      "sha256": "be81dd3434fad56006388eaac0ccbdad0207b477c601174a6c55e5a599acf5e2",
+      "size": 20618
     },
     {
       "git_blob_sha1": "d496d12140806e34b466f202f54cf4e20bcbf6ea",
@@ -971,11 +971,11 @@
       "size": 1617
     },
     {
-      "git_blob_sha1": "7ed2a42f88a2652ede528a93550b594e9b954443",
+      "git_blob_sha1": "97919d12823bee426b7af0f415a7f91ba7cfefb2",
       "mode": "100644",
       "path": "evidence/computation/work/dual_cycles/SOURCES.md",
-      "sha256": "da706fe5c64ad31cb7f0a0a6ad386c6f55a260d4c91bc212ed6c542d3fe06d8d",
-      "size": 5007
+      "sha256": "4a47faaec8cf10b390e9d55b9035461a1248ed18b83a63c9bf5b81f6429c8962",
+      "size": 5001
     },
     {
       "git_blob_sha1": "571b4fd9660f62eb85135bdc35cfc5bfbb2e6054",
@@ -1426,11 +1426,11 @@
       "size": 2712
     },
     {
-      "git_blob_sha1": "fde562d862a91c0916002e1a172d66745d9765e0",
+      "git_blob_sha1": "56047a9f575af8acc7d5b70750b0d96800f91262",
       "mode": "100644",
       "path": "evidence/recovered/Komorebi_Hodge_Carrier70_v0.1.0/Komorebi_Hodge_Carrier70_v0.1.0/PROOF.md",
-      "sha256": "8012dfd39c5f29d7f0eb4c1c285eacec2aa5226c2c15bd45b00ea93692b36cf3",
-      "size": 18211
+      "sha256": "c49f2456d87bd288e419a096bfd67f2513143eb42928fb926bb7ba57d6e2eae2",
+      "size": 18205
     },
     {
       "git_blob_sha1": "5833f33907375ab9cce03134bd15b22287441b07",
@@ -1629,11 +1629,11 @@
       "size": 4309
     },
     {
-      "git_blob_sha1": "d1b0453372d641a97e098113f157506b7c21c01f",
+      "git_blob_sha1": "5d441a4162a3179837afac75e1d0f7cfbedc737e",
       "mode": "100644",
       "path": "evidence/recovered/Komorebi_Hodge_Dual_and_Cycles_v0.2.0/Komorebi_Hodge_Dual_and_Cycles_v0.2.0/PROOF.md",
-      "sha256": "f4c3597550d425c7207fa462cc96964b56b067694355558ca8d482faba16b5d0",
-      "size": 20624
+      "sha256": "be81dd3434fad56006388eaac0ccbdad0207b477c601174a6c55e5a599acf5e2",
+      "size": 20618
     },
     {
       "git_blob_sha1": "d496d12140806e34b466f202f54cf4e20bcbf6ea",
@@ -1650,11 +1650,11 @@
       "size": 1617
     },
     {
-      "git_blob_sha1": "7ed2a42f88a2652ede528a93550b594e9b954443",
+      "git_blob_sha1": "97919d12823bee426b7af0f415a7f91ba7cfefb2",
       "mode": "100644",
       "path": "evidence/recovered/Komorebi_Hodge_Dual_and_Cycles_v0.2.0/Komorebi_Hodge_Dual_and_Cycles_v0.2.0/SOURCES.md",
-      "sha256": "da706fe5c64ad31cb7f0a0a6ad386c6f55a260d4c91bc212ed6c542d3fe06d8d",
-      "size": 5007
+      "sha256": "4a47faaec8cf10b390e9d55b9035461a1248ed18b83a63c9bf5b81f6429c8962",
+      "size": 5001
     },
     {
       "git_blob_sha1": "571b4fd9660f62eb85135bdc35cfc5bfbb2e6054",
@@ -2812,11 +2812,11 @@
       "size": 5896
     },
     {
-      "git_blob_sha1": "bf62bdf13f0882550d1c3907d11864f392ab31e2",
+      "git_blob_sha1": "56a03256e2bfac6b1147b484aefd1a11cf6a9776",
       "mode": "100644",
       "path": "paper/assemble_latest.py",
-      "sha256": "2b8e751499a9b410a7f07560c6f05b8a8eecc270ebad6bf8207045dcf719762b",
-      "size": 9992
+      "sha256": "9b019c7105d8798c4e20207f819ddf93e97bca07b72dac0b16cf7defb6fd1612",
+      "size": 9986
     },
     {
       "git_blob_sha1": "32fae714030550009850c6239b9c0a128c39a5b4",
@@ -2840,18 +2840,18 @@
       "size": 22117
     },
     {
-      "git_blob_sha1": "bf8337465bb53518165a0ca8f538a5932c8c7850",
+      "git_blob_sha1": "56c74e57101890f28ed7b70fa952fb31bf2bab7f",
       "mode": "100644",
       "path": "paper/capacity_cycles.md",
-      "sha256": "aa453fb93152e2a02ad25b85a203cc5a266b2e62d1adc6268f0203c13a50d0ba",
-      "size": 20468
+      "sha256": "ea3cc4fea8344142d653a9a415290cfc6797ccf94181b681b065ba5371618df5",
+      "size": 20462
     },
     {
-      "git_blob_sha1": "b47ba3d3a4376814c0321ada5cf8df2483082751",
+      "git_blob_sha1": "01345341ddbe8551210a221a55ec92c17348a706",
       "mode": "100644",
       "path": "paper/capacity_cycles.tex",
-      "sha256": "c35bafcd4b4c956e5985297f22b4ca0ab3a37da9505197e813d557e900a68c37",
-      "size": 24973
+      "sha256": "e4445a7497b52b535ec310ae15e6104d9ba24fa7aee27294c6867f10c30c4d42",
+      "size": 24967
     },
     {
       "git_blob_sha1": "bbcdca0187dbd05df2bf42b4a54a105c7f3fecc6",
@@ -3442,11 +3442,11 @@
       "size": 11917
     },
     {
-      "git_blob_sha1": "4ddbd1207a45657648f5a6655e5a26d146188cb0",
+      "git_blob_sha1": "914e98b6d8bb604af4924429c74a7bbae6868c38",
       "mode": "100644",
       "path": "pdf/Komorebi_Hodge_Conjecture_Piece_v1.0.pdf",
-      "sha256": "9fe0ad078543e195cbf8d1ff7bd0115de23c9adefbb09a7e4b7e48c3a71775ee",
-      "size": 816196
+      "sha256": "949482a7d4ad517fe4473fb5c8aabd659297dce9fc50794bd79a085d345b9d14",
+      "size": 1015042
     },
     {
       "git_blob_sha1": "15295142cc7afee012ccc9cc91c6c97e8d1559be",
@@ -4114,5 +4114,10 @@
     "sha256": "cdfc1c31645f819f7d76cebb8e9b2849407a85409a8c3a7808ff67ddbf2edcc4",
     "size": 12527904
   },
-  "tree_sha256": "8b6829e1bfef30e85a94d2b9028b0d452fde3ff77a3516cb8e6d6e918546be62"
+  "tree_sha256": "9193ee5a4b60cac8cff6bc7aab664ec55409d3092a90d31ef46c79bdcb057aef",
+  "public_edition": {
+    "original_tree_sha256": "8b6829e1bfef30e85a94d2b9028b0d452fde3ff77a3516cb8e6d6e918546be62",
+    "edited_files": 10,
+    "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+  }
 }

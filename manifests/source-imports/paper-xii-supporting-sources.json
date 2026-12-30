@@ -1,6 +1,6 @@
 {
   "component": "paper-xii-supporting-sources",
-  "component_sha256": "329cd5198beae9c43161e71dfc69dc4aa44fba2a55fd7faef5a5aae0f715a9a9",
+  "component_sha256": "520d997acf6172d71b1a21fc0388be0beef72e5a227a0bb13173bb689677f9d2",
   "destination": "papers/paper-xii/current/supporting-sources",
   "file_count": 121,
   "files": [
@@ -138,11 +138,11 @@
       "size": 2015
     },
     {
-      "git_blob_sha1": "3207beb3918001c53315ee0d261471ea8a2982f1",
+      "git_blob_sha1": "e57f6d7548a4706d4b358104ed29d98c2fd3e753",
       "mode": "100644",
       "path": "prsc-xii-v0-16-0-fitting-block-checked-56b7835e3271/LATEST_STATUS.md",
-      "sha256": "567cf9327ae7356c1cac753dbf305dac86754de470c919320447027ab8ddd940",
-      "size": 1703
+      "sha256": "ddc00fa28965f0f47b391415729c8854f9abedf76c3b6a7548636ec174cc7787",
+      "size": 1697
     },
     {
       "git_blob_sha1": "b5e0398d74650e01c211ec788b9598da6163b98d",
@@ -879,5 +879,10 @@
     "sha256": "80ae8e6dd41dcd29480b500df7affb1afc09549ef193fae9e6bd45dd2d0f43e7",
     "size": 176936
   },
-  "tree_sha256": "6231338608057a04e4a65d78aeed7561c7e381cdb5f133c1b8c37de2fa9cb67a"
+  "tree_sha256": "b66ec296f0ec1db7334dbe12334c500d8dd711b9cbfeb975f6fc69a09c5131fb",
+  "public_edition": {
+    "original_tree_sha256": "6231338608057a04e4a65d78aeed7561c7e381cdb5f133c1b8c37de2fa9cb67a",
+    "edited_files": 1,
+    "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+  }
 }

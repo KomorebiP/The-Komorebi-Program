@@ -1,6 +1,6 @@
 {
   "component": "paper-x",
-  "component_sha256": "2b5c25f77fe2e41cd4b925f8e6fdd6a6efdf0367d086ccfa3687275805d56dbb",
+  "component_sha256": "9b413eeaa479afb5978fa445851cc25b8b93b76936c52ad2a8f8a24db5bbb110",
   "destination": "papers/paper-x/current",
   "file_count": 4178,
   "files": [
@@ -26,11 +26,11 @@
       "size": 1623
     },
     {
-      "git_blob_sha1": "de966834b957739fc89f7aa22a1a7c567a22dee8",
+      "git_blob_sha1": "7f82008c2d248bfdb0f95bfa5747cf7b9f2026e5",
       "mode": "100644",
       "path": "FREEZE_RECORD.json",
-      "sha256": "5d4c01d522ebd13d3251b06c676cde4b5c0027e94a2c7695025d52b9a32a2ecd",
-      "size": 5375
+      "sha256": "5bbbf1f35586ef62ad70f78ad7c4d198555f3422c0baf9882541b431cfc36bc2",
+      "size": 5369
     },
     {
       "git_blob_sha1": "16b8f22c3e58f2f79c884ef4a5be38968ca699b5",
@@ -257,11 +257,11 @@
       "size": 1856515
     },
     {
-      "git_blob_sha1": "bb17819b9713fc4dd9a98674699db7766ce624bf",
+      "git_blob_sha1": "f08e64986439d6acc84bc3d941a5b76ee4b831e8",
       "mode": "100644",
       "path": "PROGRESS_LEDGER.md",
-      "sha256": "02d77b6edfbe8a542bff36f8586daf7f1253bbd0b4a9fde7f43de39b56d7cf71",
-      "size": 4829
+      "sha256": "c9cc89c40ddd70fc6cbdfad1d8a74fd77516575b07419b92f5671d0fc5011b59",
+      "size": 4823
     },
     {
       "git_blob_sha1": "c803d24f2ac59cd464baf428d40b52f7c4dbdf5f",
@@ -278,11 +278,11 @@
       "size": 6282
     },
     {
-      "git_blob_sha1": "25bfc46a769a45c6807dad9f3231f13607e3c58a",
+      "git_blob_sha1": "8467cb384dd08ceef4dc77dc9586f54644069139",
       "mode": "100644",
       "path": "README.md",
-      "sha256": "1bfe996d8b8214c72ef2c6136e06a060ec49e8820b6645a660f71532ae378624",
-      "size": 7910
+      "sha256": "51e3e20f27a581574d9a2e1b6886a452ee4a5253df0cbb15c72e09870b83ebeb",
+      "size": 7904
     },
     {
       "git_blob_sha1": "1fe682d254c1c210dc11fbb0bd6c90b7afe45d73",
@@ -54374,5 +54374,10 @@
     "sha256": "77bed1edfb5b9e1064e7a19a813a69ab3a58e8c2f37da2d1e55f0f8c7364a639",
     "url": "https://github.com/KomorebiP/Operation-KOMOREBI/releases/download/papers-2026-10-25/Paper_X_Frozen_Release_2026-10-21.zip"
   },
-  "tree_sha256": "96304b5e8bf829590227906aac66ad0276e30230bd159651682d4de85a785e20"
+  "tree_sha256": "5cdfc0d1ede5a0951cfb9e51dce6f2633dd2cc9c9171a96fe1b709e2d76d2a3f",
+  "public_edition": {
+    "original_tree_sha256": "96304b5e8bf829590227906aac66ad0276e30230bd159651682d4de85a785e20",
+    "edited_files": 3,
+    "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+  }
 }

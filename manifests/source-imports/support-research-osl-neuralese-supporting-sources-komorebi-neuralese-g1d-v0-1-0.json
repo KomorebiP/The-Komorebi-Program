@@ -1,6 +1,6 @@
 {
   "component": "support-research-osl-neuralese-supporting-sources-komorebi-neuralese-g1d-v0-1-0",
-  "component_sha256": "6f4ce82ba61c889077a3e9eba2261582a343769d8f42bb03884f4e54d6bd6ea8",
+  "component_sha256": "21b3375b5584615ea1116e892a4657c7c66967009b7e3eec1e832d0097d1242a",
   "destination": "research/osl-neuralese/supporting-sources/komorebi-neuralese-g1d-v0-1-0",
   "file_count": 59,
   "files": [
@@ -96,11 +96,11 @@
       "size": 1
     },
     {
-      "git_blob_sha1": "9f50e302fb21774b4e7fb59ed6ec1e4b9447a6ad",
+      "git_blob_sha1": "ebc5fd34776d468f8288e70d86d915d23bc97a54",
       "mode": "100644",
       "path": "input_run/pilot-711001/checkpoint.pt",
-      "sha256": "ea0f9506334f6958c43e73596eb7404f785abd92be7668024b0c01efac1eae75",
-      "size": 4051181
+      "sha256": "dffddccbcb5cfba3f8fa04e269c14978eda324b79fb677e9f9237b5908484e8a",
+      "size": 4046172
     },
     {
       "git_blob_sha1": "ee99c542560c0c9ff92f3a2d302242dad17453a0",
@@ -124,10 +124,10 @@
       "size": 2990911
     },
     {
-      "git_blob_sha1": "d3cf8d79496a58772e7603c49c2ade2cde806421",
+      "git_blob_sha1": "27896d2d622835c8b371b219699c127f5c8a273f",
       "mode": "100644",
       "path": "input_run/pilot-711001/preflight.json",
-      "sha256": "717431cf961c8c11710149a834e46b4c8019160364f8e7365b5b8eb8f4fd2750",
+      "sha256": "3445617cc1da9266eca2994bd9a9810a2fa339c38b0339e649da7dcff1f591bc",
       "size": 4071
     },
     {
@@ -444,5 +444,10 @@
     "sha256": "7e680a0c76bcea85ccfa9c8b05371015abd01a0d3b2e19dec594b6fd75636a6e",
     "size": 3890060
   },
-  "tree_sha256": "445c5cf8fa1664f825ee05915a670c1875d6f7b2c013533fc6031a6daeff638f"
+  "tree_sha256": "fd76041d43176d4da0787909a376ff8eec705f79012259fc8fb09048e63d8f42",
+  "public_edition": {
+    "original_tree_sha256": "445c5cf8fa1664f825ee05915a670c1875d6f7b2c013533fc6031a6daeff638f",
+    "edited_files": 2,
+    "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+  }
 }

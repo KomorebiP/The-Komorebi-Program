@@ -1,6 +1,6 @@
 {
   "component": "research-certified-bayesian-inference",
-  "component_sha256": "7c5bfaf01e5c6f8681149be11f634cea8a38f5e801b3e886828b01facaeacc55",
+  "component_sha256": "9482b11d3c9b249851477df4a9e2033c0f53de940a592d4decbce1b6006729b6",
   "destination": "research/certified-bayesian-inference",
   "file_count": 113,
   "files": [
@@ -684,11 +684,11 @@
       "size": 4044
     },
     {
-      "git_blob_sha1": "c8398269cb595f4387e3201cd4cb91f29483800b",
+      "git_blob_sha1": "43335e29d193a429a7286bd9faf40015a371b5a7",
       "mode": "100644",
       "path": "Certified_Bayesian_Publication_1.0/reviews/literature_publication_check.md",
-      "sha256": "f72770367a8382ff12c9da02ca707c2e2978b90e4ce98e74cf7dfe7e081825f1",
-      "size": 2821
+      "sha256": "6962f6a5a34f40dde8eebb840a47859253319d120f853639824b48401217b768",
+      "size": 2815
     },
     {
       "git_blob_sha1": "10823618ccd90da74b9bdcb80c3ba399a5476468",
@@ -826,5 +826,10 @@
     "sha256": "a208eb65fa3b5ad343aab97efe467b36e7cc05da0dd66796a847930c7070c0db",
     "size": 3433792
   },
-  "tree_sha256": "9a5899f2eb49763190343ef5939e7170e1e365737e6b68dad2c2a55bb615a7d9"
+  "tree_sha256": "6bb5c8b24bbc5abaef519493163d6b858a228e2fd167e216ad26eba738350950",
+  "public_edition": {
+    "original_tree_sha256": "9a5899f2eb49763190343ef5939e7170e1e365737e6b68dad2c2a55bb615a7d9",
+    "edited_files": 1,
+    "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+  }
 }

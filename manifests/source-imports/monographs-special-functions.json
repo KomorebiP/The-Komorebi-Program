@@ -1,6 +1,6 @@
 {
   "component": "monographs-special-functions",
-  "component_sha256": "93128ef95a2fe9b73c5c276c4842750526759509eb05159f50bcdb41ab28c996",
+  "component_sha256": "7fad44aaa60ebf9ca170bee960f20729174eb2a9f2e0740b7f4b171751d23c7f",
   "destination": "monographs/special-functions",
   "file_count": 1745,
   "files": [
@@ -1405,11 +1405,11 @@
       "size": 5368
     },
     {
-      "git_blob_sha1": "5f7928a28f75ee99ae61e8958d7ffa0512b87ee8",
+      "git_blob_sha1": "7a3c6a95ba82bb0302471d0b77f94c86c00cf3a7",
       "mode": "100644",
       "path": "expanded_visual/evidence/edition_v0.2/iv_vi_author_qa.json",
-      "sha256": "abb646c0f58da2f2b247b6407bce5573bdd6671bf04906f82f1191beea52c255",
-      "size": 21500
+      "sha256": "a6b9cfd9ec0df41d560fa566f48cfffac7b32e032c8a5b28df899a2f560170d8",
+      "size": 21494
     },
     {
       "git_blob_sha1": "75abb0dc534a74071ac43844a8b73e8647656054",
@@ -2000,11 +2000,11 @@
       "size": 5368
     },
     {
-      "git_blob_sha1": "5f7928a28f75ee99ae61e8958d7ffa0512b87ee8",
+      "git_blob_sha1": "7a3c6a95ba82bb0302471d0b77f94c86c00cf3a7",
       "mode": "100644",
       "path": "expanded_visual/evidence/edition_v0.3/iv_vi_author_qa.json",
-      "sha256": "abb646c0f58da2f2b247b6407bce5573bdd6671bf04906f82f1191beea52c255",
-      "size": 21500
+      "sha256": "a6b9cfd9ec0df41d560fa566f48cfffac7b32e032c8a5b28df899a2f560170d8",
+      "size": 21494
     },
     {
       "git_blob_sha1": "102d1bf5e46d84b2cf481dcf9e6dd948d1d5bc0c",
@@ -2623,11 +2623,11 @@
       "size": 5368
     },
     {
-      "git_blob_sha1": "5f7928a28f75ee99ae61e8958d7ffa0512b87ee8",
+      "git_blob_sha1": "7a3c6a95ba82bb0302471d0b77f94c86c00cf3a7",
       "mode": "100644",
       "path": "expanded_visual/evidence/iv_vi_author_qa.json",
-      "sha256": "abb646c0f58da2f2b247b6407bce5573bdd6671bf04906f82f1191beea52c255",
-      "size": 21500
+      "sha256": "a6b9cfd9ec0df41d560fa566f48cfffac7b32e032c8a5b28df899a2f560170d8",
+      "size": 21494
     },
     {
       "git_blob_sha1": "20f7be4b8c3e6a095cc62256440ebf2acf284c72",
@@ -12291,5 +12291,10 @@
     "sha256": "c1e625274450991083e99e99f102e04f1270232c92a74cd54bbe22777d092b01",
     "url": "https://github.com/KomorebiP/Operation-KOMOREBI/releases/download/papers-2026-10-25/Special_Functions_Lean_B01_COMPLETE.zip"
   },
-  "tree_sha256": "0d489fe9f89524ac4ebd569994de739780fac34cba59fd1af8f492407c556f9b"
+  "tree_sha256": "76ecd3020ac3b8b5c68ff88a08624ab84af4925083e13a0263e947bdf359ff29",
+  "public_edition": {
+    "original_tree_sha256": "0d489fe9f89524ac4ebd569994de739780fac34cba59fd1af8f492407c556f9b",
+    "edited_files": 3,
+    "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+  }
 }

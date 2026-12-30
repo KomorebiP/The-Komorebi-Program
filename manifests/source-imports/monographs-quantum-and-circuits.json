@@ -1,6 +1,6 @@
 {
   "component": "monographs-quantum-and-circuits",
-  "component_sha256": "43f69345a4dee3baf8c51dd99254b3c4a102c7a4df338d153da3cd1579238a6d",
+  "component_sha256": "ab21ccfb04e8525df2e55236ca5b768d5a3d725497e4dd3ccbcfecf7ab9a75e9",
   "destination": "monographs/quantum-and-circuits",
   "file_count": 2022,
   "files": [
@@ -8825,11 +8825,11 @@
       "size": 6186
     },
     {
-      "git_blob_sha1": "f1be985007edd92664bbe2479dfc7522ec655215",
+      "git_blob_sha1": "0b4f0304b68cde6561edcd8143d2a2fb593bff86",
       "mode": "100644",
       "path": "sources/quantum/Quantum_Arithmetic_Complete_Release/RELEASE_STATUS.json",
-      "sha256": "4667e9bed979fb8da1855268ff1145490149fdcf7ebaca2613181fc950548447",
-      "size": 2915
+      "sha256": "d98a50d866ece3e2e9ca17236001c814f332dea04a7db2a49a91dc2415f060c0",
+      "size": 2909
     },
     {
       "git_blob_sha1": "010c25d9de33c5f4cea70ec7498ad863abc7e1ec",
@@ -8846,11 +8846,11 @@
       "size": 21050
     },
     {
-      "git_blob_sha1": "c8dd192e6f8bc260e4e37ff54f7ae608e933b866",
+      "git_blob_sha1": "f92bd30ba949f63fd09abba33f1d8cf4b97db13e",
       "mode": "100644",
       "path": "sources/quantum/Quantum_Arithmetic_Complete_Release/checks/package_release.py",
-      "sha256": "70e8cc83a4d3847da5328911872aa44dfc3de00e07eb830a7e4a6a509e5dc7fc",
-      "size": 6858
+      "sha256": "6cd9fbd0d1648c689d059649a43193564da3e2b14a99d26caad81c7d7f2bbe1c",
+      "size": 6852
     },
     {
       "git_blob_sha1": "d53c30a6482358f43a23d001cba97cd70ff535b0",
@@ -11156,11 +11156,11 @@
       "size": 9248
     },
     {
-      "git_blob_sha1": "a616c11ee431d324de6057eb6a8cf9ac82c824a2",
+      "git_blob_sha1": "ecf40c3f9c2e23cbe9ea45b7472b204eaec55190",
       "mode": "100644",
       "path": "sources/quantum/Quantum_Arithmetic_Complete_Release/literature/LITERATURE_CHECK.md",
-      "sha256": "b21ee30512272b047100bb5123dd489dfa8775aa87d3297b7180aa97525b1d5a",
-      "size": 10566
+      "sha256": "6054fc0557c98d09d1b320238f705f7be83eb9ebbf61bd7be2d2e7ec241227f6",
+      "size": 10560
     },
     {
       "git_blob_sha1": "0da98bcab46014eaae34fa78ae5bc9552a1c8422",
@@ -14330,5 +14330,10 @@
     "sha256": "111f375d1cf2911fb7e43a9b435442994d1e85c5d4c485e892486cbd78e89b6c",
     "size": 36374992
   },
-  "tree_sha256": "91fb3197a6271b28444adcb3aebea0a0be1646624b5df9bcf30cd5b0f047fef2"
+  "tree_sha256": "934b6b320c963b7d430385ae405e86bef644993143ab2aad8a7ba54fb3eb8802",
+  "public_edition": {
+    "original_tree_sha256": "91fb3197a6271b28444adcb3aebea0a0be1646624b5df9bcf30cd5b0f047fef2",
+    "edited_files": 3,
+    "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+  }
 }

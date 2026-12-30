@@ -1,6 +1,6 @@
 {
   "component": "strong-artin-reader",
-  "component_sha256": "074d57b355b6a29f75a399a0ec8fd5c32befe112eca8a9105fb714deaa2c6546",
+  "component_sha256": "49005d47a8f4a919c71548c41791e3831512964cac5523ccb117db6af56289b9",
   "destination": "research/strong-artin-reader",
   "file_count": 1088,
   "files": [
@@ -2700,11 +2700,11 @@
       "size": 7458
     },
     {
-      "git_blob_sha1": "74fd69c7d03ce9c212f36f1c393fbf45e85d3915",
+      "git_blob_sha1": "44ee6bb0082657070cafe192b9d5a55bdeef2b75",
       "mode": "100644",
       "path": "lean/history/v0.26/README.md",
-      "sha256": "69e401c07baac35ae60c185b1994f35166f5ef1c6652fc85cffcfe64f8e3a6aa",
-      "size": 6007
+      "sha256": "9cc970aa29c69b309e4d9417e105af7dd6a88b993461ed0a971e08e6a5a9d03f",
+      "size": 6001
     },
     {
       "git_blob_sha1": "84ef4bbb3c84f4873bd8e3d22f565720447e2017",
@@ -2721,11 +2721,11 @@
       "size": 2534
     },
     {
-      "git_blob_sha1": "283489a4b5aec2c352ad594bb99476b2b7c18ece",
+      "git_blob_sha1": "fbb1e6130723eced36b5e86e8802fbc4228c5e54",
       "mode": "100644",
       "path": "lean/history/v0.26/RESEARCH_LOG.md",
-      "sha256": "82640849451d38b6b54109c83b5d702c729414481748029693becc59346e49d9",
-      "size": 483
+      "sha256": "d05afc6bada99b5f452e99c5708ce73837f41f2c8075545ff9807aa7be8057cd",
+      "size": 477
     },
     {
       "git_blob_sha1": "eeb6dbb9e41d39c8eff16f593f06e48f22cd14de",
@@ -3386,11 +3386,11 @@
       "size": 2483
     },
     {
-      "git_blob_sha1": "bdaeeaa00c906f22ee35e8a4356de380238886d5",
+      "git_blob_sha1": "7923e164a051d2f930e7b1aef53dffdcd130464b",
       "mode": "100644",
       "path": "lean/history/v0.29/LITERATURE_BOUNDARY.md",
-      "sha256": "250c69f8d7b7f3d5d899e5234c85d44eac096fb8cb6cff35576fb50211f52e3b",
-      "size": 1045
+      "sha256": "4b88a4a8a3cf98a06c03ef254aebdf3c7799abfeb42db45d7c9cb3cf21883a1a",
+      "size": 1039
     },
     {
       "git_blob_sha1": "a4ce90556e41dcfdabde8674d25bcb1e6f12fc9b",
@@ -7665,5 +7665,10 @@
     "sha256": "0ef90513e81c14a6600d4305e009b8b19fcb5fabbc9b5099a8ae9d5d7ff55c40",
     "size": 3347644
   },
-  "tree_sha256": "3b3b793f2a5ea84ca46e5c00dc215d3185b74a5a573b802d253591f24cf2f064"
+  "tree_sha256": "513e09f160c1fd9db69564579a8ebc0b5ddf2cdd1185637c67349919ec7af2a8",
+  "public_edition": {
+    "original_tree_sha256": "3b3b793f2a5ea84ca46e5c00dc215d3185b74a5a573b802d253591f24cf2f064",
+    "edited_files": 3,
+    "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+  }
 }

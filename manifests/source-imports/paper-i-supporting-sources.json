@@ -1,6 +1,6 @@
 {
   "component": "paper-i-supporting-sources",
-  "component_sha256": "6daf1b3a17156af3193513dfa29a89bb7ebab44a19844ab6513c5a7b7259c239",
+  "component_sha256": "c77fab197b82beaf832dab3f5591cab5346570e86e50b1d3f9f2eaa4dc0907ad",
   "destination": "papers/paper-i/current/supporting-sources",
   "file_count": 966,
   "files": [
@@ -3491,11 +3491,11 @@
       "size": 7990
     },
     {
-      "git_blob_sha1": "13d22d88637363a75f9c384a7553e5b9cdcf1c42",
+      "git_blob_sha1": "4fe24d7237fab3d34741e8830d32df3d3a36c432",
       "mode": "100644",
       "path": "komorebi-paper-i-completion-block08-v0-8-0-2026-10-12-16d3c743b06f/predecessor/predecessor/predecessor/predecessor/VERIFICATION.json",
-      "sha256": "980bfc03facf0ed29449bd94553b950ed7fd3e24bf6021e3d55d4eebdd80c4dc",
-      "size": 4588
+      "sha256": "7c6ddad490edb2e29042f9cfc52a463212a1c034ea9d18863e9989ce99a29181",
+      "size": 4582
     },
     {
       "git_blob_sha1": "8c105bcedd62fb8e17eec697fac6438f386b0afc",
@@ -3526,11 +3526,11 @@
       "size": 16314
     },
     {
-      "git_blob_sha1": "7573527ed9a1e622c9c8f081d08654cc74901af7",
+      "git_blob_sha1": "b06d95952cfa510438e0fe194b317d83116080c3",
       "mode": "100644",
       "path": "komorebi-paper-i-completion-block08-v0-8-0-2026-10-12-16d3c743b06f/predecessor/predecessor/predecessor/predecessor/docs/EXECUTION_AND_REPRODUCTION.md",
-      "sha256": "6e06177491255b0c15bfcda3569593b5cc676a0e4b4c40a694f4d449b42539a7",
-      "size": 2518
+      "sha256": "fbff2f10b1e848cc277a1f146dc1786795984d3dc2da15fbcfd4cc81098aa7e2",
+      "size": 2512
     },
     {
       "git_blob_sha1": "940d43f01252b0027bdb10e2a11d751f39af116c",
@@ -6123,11 +6123,11 @@
       "size": 4248
     },
     {
-      "git_blob_sha1": "a10124c771ff9504244c4e9b788f56438195c07a",
+      "git_blob_sha1": "b0be4871ac00b9bc2d71068a4275e47425128822",
       "mode": "100644",
       "path": "komorebi-paper-i-completion-block08-v0-8-0-2026-10-12-16d3c743b06f/predecessor/predecessor/predecessor/predecessor/scripts/assemble_handoff.py",
-      "sha256": "94bebd57c6586c31d7180869e1197d4f955e87b49f7df143f94d528bc5991664",
-      "size": 21657
+      "sha256": "bec4cd503bbc37b2a4964953134ae091a99f1665c2df332ab3f03259f8ccf50f",
+      "size": 21651
     },
     {
       "git_blob_sha1": "9c1ae6c847ac9204f95981567b63a64ba397cc91",
@@ -6794,5 +6794,10 @@
     "sha256": "df2513aec36327bf43bc6a54755064e8f3eb2e127d479812b883e9bbdfdca798",
     "size": 1487988
   },
-  "tree_sha256": "7dd7851e5e29abbd645fb81c9263d4598395fda77399ed7894186bf19e6912e0"
+  "tree_sha256": "670b5e2d69b93b8afc51c53cba524046d9e23a302d8fafcbb4ecd61de46f1305",
+  "public_edition": {
+    "original_tree_sha256": "7dd7851e5e29abbd645fb81c9263d4598395fda77399ed7894186bf19e6912e0",
+    "edited_files": 3,
+    "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+  }
 }

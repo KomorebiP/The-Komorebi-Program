@@ -1,6 +1,6 @@
 {
   "component": "paper-vii",
-  "component_sha256": "73dd30d06a3c8718b9275034795bbb87dd88ec11b3308449f99c0f9859471e2d",
+  "component_sha256": "a56c7848fb1d2e6628a0e9429a959444720de6415ea26275104ff8d4ea3b6055",
   "destination": "papers/paper-vii/current",
   "file_count": 3299,
   "files": [
@@ -33,11 +33,11 @@
       "size": 8061
     },
     {
-      "git_blob_sha1": "93176c33309a050278a927821ed8ec582817b947",
+      "git_blob_sha1": "59db50a14622f8c1e24c8c4089efb59845da6217",
       "mode": "100644",
       "path": "FREEZE_RECORD.json",
-      "sha256": "43018338605952fcbe6eb308b7755be86718c8db5be0c76ddb0a861dc0e63695",
-      "size": 2748
+      "sha256": "306309e115a9e063ecb98f9fb75d068acc059c5febb6cc0389b6222cc1446ccc",
+      "size": 2742
     },
     {
       "git_blob_sha1": "7aa4c47db71e85c669069ead8c1f51ccfa04d564",
@@ -110,11 +110,11 @@
       "size": 732727
     },
     {
-      "git_blob_sha1": "6c3b79432ac270fe860969bacafebf62f4595357",
+      "git_blob_sha1": "91e4864c7972f61c47409abb266083b2a8b28801",
       "mode": "100644",
       "path": "PROGRESS_LEDGER.md",
-      "sha256": "a5e0840726c429a9a94290a21a27dc20e29a688eec80f04d35644a4e838e4b46",
-      "size": 2665
+      "sha256": "7c7ac0bc4b7b087cb5a2737d1a1fa623649f80b742def384d5f1c665c71db3fd",
+      "size": 2659
     },
     {
       "git_blob_sha1": "9c9f527086be11e241806f3ee2b600c771242eb0",
@@ -124,11 +124,11 @@
       "size": 16334
     },
     {
-      "git_blob_sha1": "c9a4f2fab0a212f3f71d8edfe6a0975be3704b1f",
+      "git_blob_sha1": "a5670e3fd27cb636ba99a6cfd3f540a59d5b432d",
       "mode": "100644",
       "path": "README.md",
-      "sha256": "6945978e8d47d5bc94274b21487cf94e3586806fe9a2b3f5fbeb8fcd6cffe0cc",
-      "size": 4872
+      "sha256": "ca667145cdbdc149559606219fbce240a72813c09f3853e47f01b7be94eeef35",
+      "size": 4866
     },
     {
       "git_blob_sha1": "fee5e6af7666ba68aa07dcc2a376bf9bbdaa7a16",
@@ -23133,5 +23133,10 @@
     "sha256": "1b6614080fb9570e813a4f7c675d0aed3e464ee8d98256d7e8b3e92d2eea5ce1",
     "url": "https://github.com/KomorebiP/Operation-KOMOREBI/releases/download/papers-2026-10-25/Paper_VII_Frozen_Release_2026-10-20.zip"
   },
-  "tree_sha256": "9bcdd28e68da9a84f04be1c3642a4026cf885b169dcd5b8f17031fff3c27ee0b"
+  "tree_sha256": "2a773575402c143be5bd3568ffa633a081ef6f5ad8c63c85f1186509c4ccfc0f",
+  "public_edition": {
+    "original_tree_sha256": "9bcdd28e68da9a84f04be1c3642a4026cf885b169dcd5b8f17031fff3c27ee0b",
+    "edited_files": 3,
+    "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+  }
 }

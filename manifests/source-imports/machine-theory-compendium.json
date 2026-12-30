@@ -1,6 +1,6 @@
 {
   "component": "machine-theory-compendium",
-  "component_sha256": "f47b3df3771c1f9d21bf7f4faaec1f6ea57864233abc177f1a23dd4860811481",
+  "component_sha256": "bd7edf903c35985f2a1ecd93caa3d3007f4a18142ad6d4e87ddc964512c76498",
   "destination": "monographs/machine-theory-compendium",
   "file_count": 159,
   "files": [
@@ -159,11 +159,11 @@
       "size": 15063
     },
     {
-      "git_blob_sha1": "ea5e9c77f0c2239c0c1863062b68dc2d2d0cbe5b",
+      "git_blob_sha1": "c0b3866ed7c68f8b2e34ae03728bd34b6742f55a",
       "mode": "100644",
       "path": "editorial/Komorebi_Proof_Research_CrossChat_Handoff_2026-09-06_v1_START_HERE.md",
-      "sha256": "fcc9605ecd8a7ff81295101355cad25c99a60e57422dda4ada773f7ca7ad9c32",
-      "size": 3472
+      "sha256": "92c7316c58872e548050f64f78241e8285f40e4a59b4205fb9101988ab4388f6",
+      "size": 3466
     },
     {
       "git_blob_sha1": "4dd45eaaa7e09eee90ac1c3e7589f2e38e116fcd",
@@ -1186,5 +1186,10 @@
     "sha256": "66c18452cfa567e3f23737f806506d3d1efed9a72d3e88303cc5bc99993ab790",
     "size": 20662424
   },
-  "tree_sha256": "441fc48b50ac71ec498e9945834f4813601378561183515b0cf318dec149977f"
+  "tree_sha256": "beef90f43032093c70dc3a774d0cfe4ae5b3bcbb50cc19f69d3af2f71ebc4307",
+  "public_edition": {
+    "original_tree_sha256": "441fc48b50ac71ec498e9945834f4813601378561183515b0cf318dec149977f",
+    "edited_files": 1,
+    "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+  }
 }

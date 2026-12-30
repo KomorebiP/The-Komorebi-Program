@@ -1,6 +1,6 @@
 {
   "component": "paper-iii",
-  "component_sha256": "e61c640019cc84e5160094b7737413a8317ad9b7df1d7d585a1dd355ac9bc8e9",
+  "component_sha256": "76167373db6ab03baff36a4b286e745ebb1d89abce0bc07c530be977803cf407",
   "destination": "papers/paper-iii/current",
   "file_count": 2172,
   "files": [
@@ -159,11 +159,11 @@
       "size": 213415
     },
     {
-      "git_blob_sha1": "e5851209478130778e233a44b46eb6a8b625983a",
+      "git_blob_sha1": "02bad9e78b4e0fbf959071de9f45bf10d319a66f",
       "mode": "100644",
       "path": "checkpoint_v0.3.0/PROGRESS_LEDGER_v0.2.0.json",
-      "sha256": "d537c3ade9c291cd357a550a31e0416736e5103f08681548964fe6070161090f",
-      "size": 3557
+      "sha256": "362163aefe948e7d11dc0dbf479ea0cdc0fa47b73df3774e19d1d78b129f8bd2",
+      "size": 3551
     },
     {
       "git_blob_sha1": "3f80f5ac5130a7b7a086cebd696e54862593cdc4",
@@ -194,11 +194,11 @@
       "size": 3634
     },
     {
-      "git_blob_sha1": "4dad87c02a21d8925202bc034128358da654afb6",
+      "git_blob_sha1": "a92ca05459198fdc12013cdb337cda0aa19ff9bf",
       "mode": "100644",
       "path": "checkpoint_v0.3.0/REPORT.md",
-      "sha256": "af346290e0a8d4636849715aebdb7bfd830eed22fd5e602247fc4e67d9acd33f",
-      "size": 5845
+      "sha256": "15faecad116ab6d8abb1e8ecf04c2a3218f5528d1c19a93ae0d62888b3a95a09",
+      "size": 5839
     },
     {
       "git_blob_sha1": "590f865ccfdbb7426af8f0770d7a379177c1fca6",
@@ -5465,18 +5465,18 @@
       "size": 209282
     },
     {
-      "git_blob_sha1": "9b01c0bb685b0a9ec10e23a3750374ea6e4b8fc8",
+      "git_blob_sha1": "d995ed646155efcc08f6e46ff0e30ded0af30823",
       "mode": "100644",
       "path": "checkpoint_v0.3.0/docs/Packet_Coordinate_Continuation.tex",
-      "sha256": "b66a5c91493293ecf9909f755c6db594b522140d2e6221df528f959e297835e6",
-      "size": 13460
+      "sha256": "2763281e32ed58d9de606b9008a4f0ee513ff298e739d523f9448c93a624ac8d",
+      "size": 13454
     },
     {
-      "git_blob_sha1": "323f32a13977ac21272f8b17a477cd57d9f6c57d",
+      "git_blob_sha1": "633febb8b2efdb354030efe43912f47eb5c0fd7f",
       "mode": "100644",
       "path": "checkpoint_v0.3.0/docs/section17/PROOF_AND_BOUNDARIES.md",
-      "sha256": "8cd439f2708914d9c0c7551390b3fc9f06b86fdd74c5a4d9e5e93f28240b9187",
-      "size": 9607
+      "sha256": "1d75fa478289e271028fe6f2157f6f5aefcc65981625c2717951f09ccf242490",
+      "size": 9601
     },
     {
       "git_blob_sha1": "b97253a9ed24bc7a6427befd6753436c0127b160",
@@ -5829,11 +5829,11 @@
       "size": 6598
     },
     {
-      "git_blob_sha1": "2108a4444bd5e46fdd879ccce4178c2f293df91f",
+      "git_blob_sha1": "1b239cf9611fb6ca63b6fc7bd48e631b0c26b713",
       "mode": "100644",
       "path": "checkpoint_v0.3.0/readers/Packet_Coordinate_Continuation_v0.2.0.pdf",
-      "sha256": "4c6a7ea5f42a0663c2cbd3ff1e07aaaddb18080efde046c278ffae96961baea9",
-      "size": 260150
+      "sha256": "a9344902703ca8349fce548ffb79fa7f9c25be3c3d5172b0c1280ed462610214",
+      "size": 276358
     },
     {
       "git_blob_sha1": "da884076635105dfc5281eaad01843048be1d52e",
@@ -15832,5 +15832,10 @@
     "sha256": "5ac92df41d7478d7393d6b95f1538f3002540a787c751d9a9c1bedb4afb3e048",
     "url": "https://github.com/KomorebiP/Operation-KOMOREBI/releases/download/papers-2026-10-25/Paper_III_Frozen_Release_2026-10-20.zip"
   },
-  "tree_sha256": "bb7d838cbefb6a6185fb6cdf8a57924670a9786c0bd79cdb9b888fb833ff9530"
+  "tree_sha256": "7cfbda0c6f5be6f011e3afc31c3b75a15df506220cb1291df3fbbdcc27a1ec35",
+  "public_edition": {
+    "original_tree_sha256": "bb7d838cbefb6a6185fb6cdf8a57924670a9786c0bd79cdb9b888fb833ff9530",
+    "edited_files": 5,
+    "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+  }
 }

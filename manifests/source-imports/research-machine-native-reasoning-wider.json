@@ -1,6 +1,6 @@
 {
   "component": "research-machine-native-reasoning-wider",
-  "component_sha256": "5cbd6e0104a593e9a30da32bdcb09a659509c3103ddde152e512e0ebae6ff110",
+  "component_sha256": "81169d2c61faa9a225e7a54fa0da20090a2c84d4657eeb4c03f14f104e199a23",
   "destination": "research/machine-native-reasoning-wider",
   "file_count": 402,
   "files": [
@@ -26,18 +26,18 @@
       "size": 613796
     },
     {
-      "git_blob_sha1": "3019db7715aabbaf2f51b144e9a69995e1bae48c",
+      "git_blob_sha1": "21ba9ff90ed68ddde291ea2f356e5fa52e2b6a2a",
       "mode": "100644",
       "path": "PROGRESS_LEDGER.md",
-      "sha256": "6385715a95e9132e98b28c5434c804071ba23de726d5ac3b02bf8187ebb9521a",
-      "size": 6210
+      "sha256": "e567bfd2a3914ff984c92b4a68bea53d7de999372a96ac81a635d5eb1c59b954",
+      "size": 6204
     },
     {
-      "git_blob_sha1": "2738dac47b67988bf66579f6c64d62924d684f24",
+      "git_blob_sha1": "2a589a14a837103b82830031cfdbe03ca44308ff",
       "mode": "100644",
       "path": "PROOFREADING_AND_CONTINUATION_REPORT.md",
-      "sha256": "f599613f38e16fd156554bcad161b142eb5accc8a41cd256d2489e499c763d41",
-      "size": 10268
+      "sha256": "1021fac840e8ee76eb7eae6baa02f2a552ad6d350b2f16dedd4a248e9491d510",
+      "size": 10262
     },
     {
       "git_blob_sha1": "fb0de46332a20f28696d48a5e0fa67cfcd5c7ac1",
@@ -2855,5 +2855,10 @@
     "sha256": "1fdc0ecf4cf6edb0ffefa787a9c88906374cfe2d3045da857b334603ba0e3131",
     "size": 4066904
   },
-  "tree_sha256": "251ed9af365651ab4a8716a08624f0bd91e0119f558007a9223b9db3ac4c831b"
+  "tree_sha256": "44ac0bd286772ed82b2bcbfcf78c89bc6f01c464fdffd5168827d1a58b5bfb9e",
+  "public_edition": {
+    "original_tree_sha256": "251ed9af365651ab4a8716a08624f0bd91e0119f558007a9223b9db3ac4c831b",
+    "edited_files": 2,
+    "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+  }
 }

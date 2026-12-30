@@ -1,6 +1,6 @@
 {
   "component": "paper-ix-supporting-sources",
-  "component_sha256": "9ee128a47f4fcfa674174cad0546d171502273839d00b15a428a2a6ddc9a6d5a",
+  "component_sha256": "3d597b947b79be362cfc1444c84b3b918fd0717df580b1ca56ac4b6f426b2845",
   "destination": "papers/paper-ix/current/supporting-sources",
   "file_count": 3273,
   "files": [
@@ -6711,11 +6711,11 @@
       "size": 496791
     },
     {
-      "git_blob_sha1": "49ec5004db8ed23c1d398b78bd55f05ef9bde2ab",
+      "git_blob_sha1": "8c857026d2cead76020c0c8da89d4d2b0d0d6356",
       "mode": "100644",
       "path": "euler-radix-audit-2026-10-05-d48a4386afa2/radix_closure/sources/materialized/MANUSCRIPT_CLAIMS.csv",
-      "sha256": "6dc39d33472f8dab0b8c7524134b5d14a601f7d7e95adf1bc9f954205d2863aa",
-      "size": 2781735
+      "sha256": "4a4ed4601bc63aa8009533d5c56c7e7c387c9157e32d697e6b9f1e133e28d552",
+      "size": 2781723
     },
     {
       "git_blob_sha1": "00c4723fbc12d9f2f02b3330e8470a17bd87ebb1",
@@ -22955,5 +22955,10 @@
     "sha256": "54f2cdf4b4496559704c1e72a7bf093111018a15f196afb573bb984bb53ac112",
     "size": 19840852
   },
-  "tree_sha256": "bcd68ce439871bf418e94445224d8d42ca6cef9eecbcc3e5b4b0f6baa03e6faf"
+  "tree_sha256": "5e0f93cf317998adf885d50249575f2f8ed23a2143bee3aaa0ee453251e5b23c",
+  "public_edition": {
+    "original_tree_sha256": "bcd68ce439871bf418e94445224d8d42ca6cef9eecbcc3e5b4b0f6baa03e6faf",
+    "edited_files": 1,
+    "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+  }
 }

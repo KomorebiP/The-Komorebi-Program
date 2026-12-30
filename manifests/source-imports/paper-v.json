@@ -1,6 +1,6 @@
 {
   "component": "paper-v",
-  "component_sha256": "2e3254e2483301bc461b8ecca27f2d08a31dc75a0475a00e87b4505f53dda8f8",
+  "component_sha256": "f589f39cc606d74ea7fc3c290e9ae894d6ddfb79dfdc999db6b46c1ff6fc26e5",
   "destination": "papers/paper-v/current",
   "file_count": 1523,
   "files": [
@@ -47,11 +47,11 @@
       "size": 1434
     },
     {
-      "git_blob_sha1": "ad726ddccdf9ff0280b7d68333d5e52a99af08fe",
+      "git_blob_sha1": "8c5a75e4d74eecb7f08016ff6fda33b333010473",
       "mode": "100644",
       "path": "FREEZE_RECORD.json",
-      "sha256": "695763824782412a81eb477ed6943adaed9d48dbe556d20241357c63260b96a8",
-      "size": 2014
+      "sha256": "b2e679999bd351cb4efd4bf35f5d9a20007941302b2bdfd388bdf77330767ac4",
+      "size": 2008
     },
     {
       "git_blob_sha1": "152e71a160c283351fa6beee724a569149401a52",
@@ -103,11 +103,11 @@
       "size": 303496
     },
     {
-      "git_blob_sha1": "554c8f3ff99281c869544fb05132ce653150c538",
+      "git_blob_sha1": "6c8f73f02c07a221b8508f556d367d3a1721d992",
       "mode": "100644",
       "path": "PROGRESS_LEDGER.md",
-      "sha256": "d53fd37048c166836721dd24032374bba5c47508ca9d8b4e71c924d1ed5daae3",
-      "size": 1931
+      "sha256": "698e9c036c278f41e7fa817f7493cd64e560f3e55075503333b772091fe244f0",
+      "size": 1925
     },
     {
       "git_blob_sha1": "99225e6525e8c4ecc7ef68d91f768285393ac7ae",
@@ -117,11 +117,11 @@
       "size": 1254
     },
     {
-      "git_blob_sha1": "3b0eb72805bc8f87ab2b4e27770db895d9543108",
+      "git_blob_sha1": "75b8924e468577cbbdea79f775c705c062fb0864",
       "mode": "100644",
       "path": "README.md",
-      "sha256": "3e4e561fa551ae721c85205762e0604ee2f3dc3dbffd741d443fbbd32d9770cb",
-      "size": 3577
+      "sha256": "8eec4b3ea85538cdba25658888e7f6b791fc67aa66b03eda77521b276a0b9b3a",
+      "size": 3571
     },
     {
       "git_blob_sha1": "a2a63a073ed5efb5ef19165cf8babdacb2ce90ab",
@@ -166,11 +166,11 @@
       "size": 6733
     },
     {
-      "git_blob_sha1": "b9b06337fa1295034c8ac62e9aa9c075797781e2",
+      "git_blob_sha1": "875382d8ecdfa3d40b9c4df8c322e03bb47d85e2",
       "mode": "100644",
       "path": "audit/LITERATURE_CHECK_GIBBS.txt",
-      "sha256": "36083f06ad6570de572b7e06b652b3844840d22d35dc9e4e1702bed4f452d5df",
-      "size": 2263
+      "sha256": "93ee00a05380fde9964a8e1a5f0e551f1124febc0602c65c78e67aaa7be6b83d",
+      "size": 2257
     },
     {
       "git_blob_sha1": "ef519541c39a0464e09693e92dc81f49c388afcf",
@@ -1321,11 +1321,11 @@
       "size": 1237
     },
     {
-      "git_blob_sha1": "14f7aa2f1196163ef04fb43349b1ee0e9047103a",
+      "git_blob_sha1": "096ba4cdb3ef3f7d17347c57ad1dde9885e2f8ac",
       "mode": "100644",
       "path": "editable/lean_guide/historical_assembly/pre_monograph_2026-10-05/PROOFREAD_REPORT.txt",
-      "sha256": "5765349316dcc258cedefbf81448e14f5da21820436be4a905ef402955e76234",
-      "size": 2808
+      "sha256": "aa0e5ca0b6bcfd621035ad8dc587396f3fd713d8833622531686531f53dc6319",
+      "size": 2802
     },
     {
       "git_blob_sha1": "b98d32f1bbd5c200f58040cc3d6e851380dcc1d4",
@@ -4513,11 +4513,11 @@
       "size": 7939
     },
     {
-      "git_blob_sha1": "def53f9b32945e28df4ccd2bbb82e7b37297ca7f",
+      "git_blob_sha1": "3f34b4eeada0b8b6f58c45182812e8fcd9f90c9c",
       "mode": "100644",
       "path": "provenance/pre_monograph_metadata/verification/README.txt",
-      "sha256": "b986f9cbbe82bb56a78ed4e2f0a1bb31d866e6a27cdea1b78a11af9e97a38994",
-      "size": 4495
+      "sha256": "bb640ea7ac2a74be45ec9b1ff1f89bc01dc028300491df01b8cd9591b2ff5bd3",
+      "size": 4489
     },
     {
       "git_blob_sha1": "131c61e6aa4aad487576b0f5f05dc78b61691400",
@@ -10731,5 +10731,10 @@
     "sha256": "fb8eee74d4a43759517c804a4e85c01095c1d06a3edb9e1191a742a7b991b15c",
     "url": "https://github.com/KomorebiP/Operation-KOMOREBI/releases/download/papers-2026-10-25/Paper_V_Frozen_Release_2026-10-20.zip"
   },
-  "tree_sha256": "d3b0b448da7744fe58786be657065e5468fa6c05f4d2e14e20bf7dad3e6b44a6"
+  "tree_sha256": "abb2f5801c10b96b7020f9d6d4549d6b8bd3e505bdfddaccf20b22332961ad95",
+  "public_edition": {
+    "original_tree_sha256": "d3b0b448da7744fe58786be657065e5468fa6c05f4d2e14e20bf7dad3e6b44a6",
+    "edited_files": 6,
+    "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+  }
 }

@@ -1,6 +1,6 @@
 {
   "component": "realization-calculus-book",
-  "component_sha256": "a01d466d8d9e848e2e091be71e168774b6437e3c52af3efaf9b51777cea64216",
+  "component_sha256": "7e2a25af0c8f7a1eef660d390df26a4a8478efd2d36655d879fce9260f88ba1e",
   "destination": "monographs/realization-calculus",
   "file_count": 14963,
   "files": [
@@ -15916,11 +15916,11 @@
       "size": 2828
     },
     {
-      "git_blob_sha1": "d80188aea26e9b240ae780ad335855382fdc943b",
+      "git_blob_sha1": "bdd17a7b740a437d4a1192346fc3a55b9c68ed7a",
       "mode": "100644",
       "path": "register_current.txt",
-      "sha256": "235ff5e2cc0c0cdfe8cc8b9af70d679a6e6d1a968021dc72f20f95d20b530496",
-      "size": 69278
+      "sha256": "50a23a184826c345257b0a471a9bbdf68cc2549a2b1eff7de6de995564b15a39",
+      "size": 69242
     },
     {
       "git_blob_sha1": "ec4e3321ced7c48f79d7f9d1eff4da55d65652d5",
@@ -22510,11 +22510,11 @@
       "size": 101503
     },
     {
-      "git_blob_sha1": "ba6f6fd3b0268f58a00aa8eafa9dc3b8e2ba654d",
+      "git_blob_sha1": "b5d470696b34bd1ec1d627cc464e511872800bf3",
       "mode": "100644",
       "path": "source_i_iv/IV/Paper_IV_Verification_Closeout_v1.1.0/publication_baseline/editable/visual_guide/checks/EXACT_CHECKS_MONOGRAPH.json",
-      "sha256": "0d714045d3415bfa1de8c04f61fcd10b111ccd461cf432a5fbfc8ce51fd6bfa5",
-      "size": 102135
+      "sha256": "11a80a3f9b5455c5be31c6c80b817aa8b5d457198e5f3634054916a593ed2b3f",
+      "size": 102129
     },
     {
       "git_blob_sha1": "cefcc18a92b27c27306b2fed6ba3efdb0dd4892b",
@@ -38764,11 +38764,11 @@
       "size": 2558
     },
     {
-      "git_blob_sha1": "cfe90e031b4881162bc23ae6a76a8c3530752e70",
+      "git_blob_sha1": "4e7f9c1b51b22f192c3d99bd7c7958e0ac77dbcd",
       "mode": "100644",
       "path": "source_ix_xii/XII/publication/source/traditional/source_preserved/evidence/LATEST_STATUS.md",
-      "sha256": "b6acb99530fb20c899bf246b59a9a709c2ec66f47d656723d64408303432ed48",
-      "size": 2557
+      "sha256": "9fec5e107828aee38451958d27be9b5a6bc6bafdbedd5f9f05f25505aa0dc73b",
+      "size": 2551
     },
     {
       "git_blob_sha1": "b4f4c526c82ddfe877a6e6a2f2c09d6c1b64bbde",
@@ -40311,11 +40311,11 @@
       "size": 2558
     },
     {
-      "git_blob_sha1": "cfe90e031b4881162bc23ae6a76a8c3530752e70",
+      "git_blob_sha1": "4e7f9c1b51b22f192c3d99bd7c7958e0ac77dbcd",
       "mode": "100644",
       "path": "source_ix_xii/XII_build/traditional/source_preserved/evidence/LATEST_STATUS.md",
-      "sha256": "b6acb99530fb20c899bf246b59a9a709c2ec66f47d656723d64408303432ed48",
-      "size": 2557
+      "sha256": "9fec5e107828aee38451958d27be9b5a6bc6bafdbedd5f9f05f25505aa0dc73b",
+      "size": 2551
     },
     {
       "git_blob_sha1": "b4f4c526c82ddfe877a6e6a2f2c09d6c1b64bbde",
@@ -65707,11 +65707,11 @@
       "size": 2558
     },
     {
-      "git_blob_sha1": "cfe90e031b4881162bc23ae6a76a8c3530752e70",
+      "git_blob_sha1": "4e7f9c1b51b22f192c3d99bd7c7958e0ac77dbcd",
       "mode": "100644",
       "path": "source_ix_xii/book_rebuild_xi_xii/XII/traditional/source_preserved/evidence/LATEST_STATUS.md",
-      "sha256": "b6acb99530fb20c899bf246b59a9a709c2ec66f47d656723d64408303432ed48",
-      "size": 2557
+      "sha256": "9fec5e107828aee38451958d27be9b5a6bc6bafdbedd5f9f05f25505aa0dc73b",
+      "size": 2551
     },
     {
       "git_blob_sha1": "b4f4c526c82ddfe877a6e6a2f2c09d6c1b64bbde",
@@ -67254,11 +67254,11 @@
       "size": 2558
     },
     {
-      "git_blob_sha1": "cfe90e031b4881162bc23ae6a76a8c3530752e70",
+      "git_blob_sha1": "4e7f9c1b51b22f192c3d99bd7c7958e0ac77dbcd",
       "mode": "100644",
       "path": "source_ix_xii/book_rebuild_xii_scope/traditional/source_preserved/evidence/LATEST_STATUS.md",
-      "sha256": "b6acb99530fb20c899bf246b59a9a709c2ec66f47d656723d64408303432ed48",
-      "size": 2557
+      "sha256": "9fec5e107828aee38451958d27be9b5a6bc6bafdbedd5f9f05f25505aa0dc73b",
+      "size": 2551
     },
     {
       "git_blob_sha1": "b4f4c526c82ddfe877a6e6a2f2c09d6c1b64bbde",
@@ -76081,11 +76081,11 @@
       "size": 2558
     },
     {
-      "git_blob_sha1": "cfe90e031b4881162bc23ae6a76a8c3530752e70",
+      "git_blob_sha1": "4e7f9c1b51b22f192c3d99bd7c7958e0ac77dbcd",
       "mode": "100644",
       "path": "source_ix_xii/prose_rebuild_xi_xii/XII/traditional/source_preserved/evidence/LATEST_STATUS.md",
-      "sha256": "b6acb99530fb20c899bf246b59a9a709c2ec66f47d656723d64408303432ed48",
-      "size": 2557
+      "sha256": "9fec5e107828aee38451958d27be9b5a6bc6bafdbedd5f9f05f25505aa0dc73b",
+      "size": 2551
     },
     {
       "git_blob_sha1": "b4f4c526c82ddfe877a6e6a2f2c09d6c1b64bbde",
@@ -85153,11 +85153,11 @@
       "size": 2558
     },
     {
-      "git_blob_sha1": "cfe90e031b4881162bc23ae6a76a8c3530752e70",
+      "git_blob_sha1": "4e7f9c1b51b22f192c3d99bd7c7958e0ac77dbcd",
       "mode": "100644",
       "path": "source_ix_xii/rhythm_rebuild_xi_xii/XII/traditional/source_preserved/evidence/LATEST_STATUS.md",
-      "sha256": "b6acb99530fb20c899bf246b59a9a709c2ec66f47d656723d64408303432ed48",
-      "size": 2557
+      "sha256": "9fec5e107828aee38451958d27be9b5a6bc6bafdbedd5f9f05f25505aa0dc73b",
+      "size": 2551
     },
     {
       "git_blob_sha1": "b4f4c526c82ddfe877a6e6a2f2c09d6c1b64bbde",
@@ -89360,11 +89360,11 @@
       "size": 9582
     },
     {
-      "git_blob_sha1": "2de2b001489d25857868949e3c68d2af2fdae0cd",
+      "git_blob_sha1": "883409987cd5cee4b4aac6f295b3ca59792018d1",
       "mode": "100644",
       "path": "source_v_viii/VI/editable/lean_guide/assemble.py",
-      "sha256": "5593196374d534c821f9c0ae5eb22cd1a133c5b9625a43e9c15a94e54feecb2b",
-      "size": 8161
+      "sha256": "8ae750254319067f5df8c7defe1445c90bb83858add598650eb41cfa87b455d0",
+      "size": 8155
     },
     {
       "git_blob_sha1": "d0d2a9ddf02cde7e6b579a97085a0a538b47dff2",
@@ -90214,11 +90214,11 @@
       "size": 233
     },
     {
-      "git_blob_sha1": "17c6ea33cfadaf67a3ab0adb286ca3a38821d004",
+      "git_blob_sha1": "61499cbbad79a9d47ae3bf34a036d34b02c643c2",
       "mode": "100644",
       "path": "source_v_viii/VI/editable/lean_guide/generated/evidence_provenance.json",
-      "sha256": "27e1fdc435f3e97afbdf61467eb4ac3bc5948cdbb5869219a4972b3ccf6dc96a",
-      "size": 30822
+      "sha256": "4d9ad485bc783cd3c4e03c582842271a2a0fdf4abcf4c2799dca94aa7a882c61",
+      "size": 30816
     },
     {
       "git_blob_sha1": "4d027a1f5b03bc277c41b3bd75747c933a870382",
@@ -104758,5 +104758,10 @@
     "sha256": "1f90d055d6d337e30ee42e024509923ce857dc3fe463cb1243880bc1bbf3ed11",
     "url": "https://github.com/KomorebiP/Operation-KOMOREBI/releases/download/papers-2026-10-25/Realization_Calculus_Publication_Package.zip"
   },
-  "tree_sha256": "1bcc708f29e86040ade703da67320f88d65985828cf759addf2d308c643fbd7d"
+  "tree_sha256": "8a86b30f07a994aafcec0e120f0aefe1eca6a192f3166e6e8a5238644c84d2e6",
+  "public_edition": {
+    "original_tree_sha256": "1bcc708f29e86040ade703da67320f88d65985828cf759addf2d308c643fbd7d",
+    "edited_files": 10,
+    "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+  }
 }

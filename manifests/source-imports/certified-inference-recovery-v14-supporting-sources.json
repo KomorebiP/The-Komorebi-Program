@@ -1,6 +1,6 @@
 {
   "component": "certified-inference-recovery-v14-supporting-sources",
-  "component_sha256": "9862606885e76dc6c87e1d2e575cc4b511b247aa51fd8cccf21a6f0a86578f3f",
+  "component_sha256": "705d32ea9c8345e70735befffe64c58102da0bbcab2d5fa34e332ce4e7843427",
   "destination": "packages/certified-inference/supporting-sources/recovery-v14",
   "file_count": 1356,
   "files": [
@@ -1503,11 +1503,11 @@
       "size": 3301
     },
     {
-      "git_blob_sha1": "484b1e7da8b11bc58d68334b2740ec70e36a1033",
+      "git_blob_sha1": "f54dee4039489d9d4ed79ac0d0295d54dac6e81d",
       "mode": "100644",
       "path": "komorebi-inference-full-source-v14-recovery-2026-09-19-518d7181b9d1/Komorebi_Unified_Inference_Stochastic_Bayesian_CONTINUATION_v14_2026-09-12/CHECKED_RELEASES/FD_Gaussian_Bayesian_Conditioning_v0.1.0_Checked/FINAL_VERIFICATION_RECEIPT.json",
-      "sha256": "7011479905157ff5278d0fe3097bd4dcce1a0d7f8ce329e42e4e5a3a37746bb3",
-      "size": 24625
+      "sha256": "b3f47a22f9f974a2a51e254959ee707881d51b47aae7e141401bdf8f94e3aa21",
+      "size": 24619
     },
     {
       "git_blob_sha1": "f0a3ef65dbdf8044a0c7d09842fc1eaf32993a33",
@@ -1944,11 +1944,11 @@
       "size": 1662
     },
     {
-      "git_blob_sha1": "b7497b714149c78d0f54f34717125286ec3c765f",
+      "git_blob_sha1": "5106869e0c67145df2404fb8ff600799745beeba",
       "mode": "100644",
       "path": "komorebi-inference-full-source-v14-recovery-2026-09-19-518d7181b9d1/Komorebi_Unified_Inference_Stochastic_Bayesian_CONTINUATION_v14_2026-09-12/CHECKED_RELEASES/FD_Gaussian_Bayesian_Conditioning_v0.1.0_Checked/checks/prepare_release_from_session.py",
-      "sha256": "4b0b8a7240ec2dc8e2c2e8cea5bd4a5b9a70bce0a9e13f0f605b903057751bb0",
-      "size": 5656
+      "sha256": "4db5da848c6bd538b37e9ed1bc1e18d0def1fdbde4dbec38b372fd1d6a4d7111",
+      "size": 5650
     },
     {
       "git_blob_sha1": "a68c3c398dd601d766ddd3ce7309c81e6b7ef5d5",
@@ -2196,11 +2196,11 @@
       "size": 1027
     },
     {
-      "git_blob_sha1": "ece72c0e0ac0cb8b5ef57b14a981cf620fdbcd8a",
+      "git_blob_sha1": "39e136a4d738aca0e44c4de11125419818fff81a",
       "mode": "100644",
       "path": "komorebi-inference-full-source-v14-recovery-2026-09-19-518d7181b9d1/Komorebi_Unified_Inference_Stochastic_Bayesian_CONTINUATION_v14_2026-09-12/CHECKED_RELEASES/FD_Multiscale_Posterior_Semantic_Bridge_v0.1.0_Checked/README.md",
-      "sha256": "4979cd34f974f05f6aa6e03f5a9906b259df222a7230ed1d6c2625d818d3c640",
-      "size": 4206
+      "sha256": "8ad2f765a5b346608310e3f74dfc809a00e28b2877e0e8873437e8f001e8635b",
+      "size": 4200
     },
     {
       "git_blob_sha1": "f75b8278271b6468300f48af2f113019ca4caf00",
@@ -8636,18 +8636,18 @@
       "size": 325
     },
     {
-      "git_blob_sha1": "6dbcf7379e92d21f2a1b3084be2c009cde15dcdf",
+      "git_blob_sha1": "070318a47312236927e1044f5ec1fd8c3f897aee",
       "mode": "100644",
       "path": "komorebi-inference-full-source-v14-recovery-2026-09-19-518d7181b9d1/Komorebi_Unified_Inference_Stochastic_Bayesian_CONTINUATION_v14_2026-09-12/HISTORY/v2_root_control/AUDIT.json",
-      "sha256": "ab64545f8e3e5203b80005a53eb7ab9ff06dce12cd52de658d647eae75230cc3",
-      "size": 3290
+      "sha256": "aede1d4bdb5028e1564ef5e250961454503e51111edcbce24f47116d7d65a784",
+      "size": 3284
     },
     {
-      "git_blob_sha1": "9eb5523b5a9d2afe233145f3db6f885dd4dcfc90",
+      "git_blob_sha1": "2b0ff6397afaf74f0ba46b4a531ba50aaae765a8",
       "mode": "100644",
       "path": "komorebi-inference-full-source-v14-recovery-2026-09-19-518d7181b9d1/Komorebi_Unified_Inference_Stochastic_Bayesian_CONTINUATION_v14_2026-09-12/HISTORY/v2_root_control/CONTINUE_HERE.md",
-      "sha256": "baf59a9f37c66626a27354158b398e3cc40a47ecd19842f407f98040a873afcf",
-      "size": 7551
+      "sha256": "74dfb5c53c1f29353c8e81ddf9c9ae06bc544fa2b998463b62a96e669df4e5f2",
+      "size": 7545
     },
     {
       "git_blob_sha1": "45a5163440aeaf752e22a1d5911eb072cb4c2a6c",
@@ -8685,11 +8685,11 @@
       "size": 643
     },
     {
-      "git_blob_sha1": "3a7c945e237215e6852085d440d736624552a843",
+      "git_blob_sha1": "0cf26aa4fcb4a25f8b56d12b746e17cae153982b",
       "mode": "100644",
       "path": "komorebi-inference-full-source-v14-recovery-2026-09-19-518d7181b9d1/Komorebi_Unified_Inference_Stochastic_Bayesian_CONTINUATION_v14_2026-09-12/HISTORY/v3_root_control/AUDIT.json",
-      "sha256": "5212e0a2587f36229bdb0e0848d7b9a16abf5fce27b45a0b926af7b96484c633",
-      "size": 2484
+      "sha256": "992c253416e178734b153874abfbe8d2d8d1124c4d068d3fdb23383f0de1b21c",
+      "size": 2478
     },
     {
       "git_blob_sha1": "ccec36483d561115bb580ea0d627decee713bf5a",
@@ -8734,18 +8734,18 @@
       "size": 1468
     },
     {
-      "git_blob_sha1": "0ea693ebd90b90359a10c37054235f77c872ef3a",
+      "git_blob_sha1": "e0741163620e8210d7cdf443e6dfb463169edd1b",
       "mode": "100644",
       "path": "komorebi-inference-full-source-v14-recovery-2026-09-19-518d7181b9d1/Komorebi_Unified_Inference_Stochastic_Bayesian_CONTINUATION_v14_2026-09-12/HISTORY/v4_root_control/AUDIT.json",
-      "sha256": "0fd27d6277670846d463d1eee24b9c0016db54fc0fedea8476099bd00ffe48f1",
-      "size": 4798
+      "sha256": "fad127ed18d42e562a874a0641ec8e01fcfc165273ab8d06a263a248848c4836",
+      "size": 4792
     },
     {
-      "git_blob_sha1": "99350f5e56a5b49beb0f29420bcda3da9fc22960",
+      "git_blob_sha1": "f8b3983f832d2bb68d472c6a6e35dcb4111a0751",
       "mode": "100644",
       "path": "komorebi-inference-full-source-v14-recovery-2026-09-19-518d7181b9d1/Komorebi_Unified_Inference_Stochastic_Bayesian_CONTINUATION_v14_2026-09-12/HISTORY/v4_root_control/CONTINUE_HERE.md",
-      "sha256": "c89368ff06e437e2ade1dcdafca90209c706ef07632d63ff2cdcc48c08bc9243",
-      "size": 4065
+      "sha256": "80edd2915dda15971253380f4b71f6a8831c128ff5e3adb8b30c96cc0a524bcd",
+      "size": 4059
     },
     {
       "git_blob_sha1": "d9233ae13a7ff5152cd7c3e67a9b88d0e46d80c8",
@@ -8783,18 +8783,18 @@
       "size": 971
     },
     {
-      "git_blob_sha1": "c5b4665a3f0cef629b2a6643a5d44e7143c170e5",
+      "git_blob_sha1": "75a691e97f4bf152bbbcbdc57d26c77bb1e7dd42",
       "mode": "100644",
       "path": "komorebi-inference-full-source-v14-recovery-2026-09-19-518d7181b9d1/Komorebi_Unified_Inference_Stochastic_Bayesian_CONTINUATION_v14_2026-09-12/HISTORY/v5_root_control/AUDIT.json",
-      "sha256": "0401cb77393ccba077d1187dd59036f7a65c35436c6715e30116746b0da16f36",
-      "size": 6899
+      "sha256": "60734c34d16bc6ceb19d15e175a788c5bcae5038aa61ce91c80d64deea1208b6",
+      "size": 6893
     },
     {
-      "git_blob_sha1": "7850f635032d52baf2027e5399960753719c715a",
+      "git_blob_sha1": "1cfe129e0ca440b9801c2420b919981a0f679b41",
       "mode": "100644",
       "path": "komorebi-inference-full-source-v14-recovery-2026-09-19-518d7181b9d1/Komorebi_Unified_Inference_Stochastic_Bayesian_CONTINUATION_v14_2026-09-12/HISTORY/v5_root_control/CONTINUE_HERE.md",
-      "sha256": "e819d11d5749c6aab491f6c139ac4b2805a12898320febbf539920e19396f714",
-      "size": 4519
+      "sha256": "196423f3669a87d387236a71ea18d8e15f8ee9d4df71f63db0c85c408f816615",
+      "size": 4513
     },
     {
       "git_blob_sha1": "4c2f584a7e36e8bef50489a44eab36b83911af69",
@@ -8818,11 +8818,11 @@
       "size": 599
     },
     {
-      "git_blob_sha1": "ed98f9947e673af4e1f05c5e75389042931bf406",
+      "git_blob_sha1": "3d36685ac0f06e14d6754d6debc1ad2059cc67bd",
       "mode": "100644",
       "path": "komorebi-inference-full-source-v14-recovery-2026-09-19-518d7181b9d1/Komorebi_Unified_Inference_Stochastic_Bayesian_CONTINUATION_v14_2026-09-12/HISTORY/v6_root_control/AUDIT.json",
-      "sha256": "a61684db8cdf1dd9aa05f9c631436b00c5a092bc90e54ca63f5bdc087a00dad8",
-      "size": 8501
+      "sha256": "a9517af772131a03869c9019ea50997f8a13867bdbe536ca32c548412a4e8edf",
+      "size": 8495
     },
     {
       "git_blob_sha1": "bae4dbf97977959bf71c343030e1e7dd655a8b9f",
@@ -9524,5 +9524,10 @@
     "sha256": "ae62283defab8985ce540b7095a9749394937faaec13028e0af7d16966b0ec0c",
     "size": 814792
   },
-  "tree_sha256": "bb41488e979ccca2ddefd8dc46867e3224d461a8e144ff324229b8092d938f8d"
+  "tree_sha256": "9090f1a0c159d73b35c74cf2e150cacfd0dde87bd79efaa222e5210a7cc7c01d",
+  "public_edition": {
+    "original_tree_sha256": "bb41488e979ccca2ddefd8dc46867e3224d461a8e144ff324229b8092d938f8d",
+    "edited_files": 11,
+    "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+  }
 }

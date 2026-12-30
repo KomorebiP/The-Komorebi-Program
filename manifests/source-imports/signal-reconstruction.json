@@ -1,6 +1,6 @@
 {
   "component": "signal-reconstruction",
-  "component_sha256": "e1db4bf8038adb12c38398eaa48d60ce4aff8cf63f68cb6aaf68fa422792c857",
+  "component_sha256": "24717bf0699b9c93bd51cb2cc864152d8199ab1794975d2d8bebf7dd728dff0c",
   "destination": "research/signal-reconstruction",
   "file_count": 1155,
   "files": [
@@ -1118,11 +1118,11 @@
       "size": 12178
     },
     {
-      "git_blob_sha1": "91849c1525c65cf7332d45ed8b3ad48e8fc656b4",
+      "git_blob_sha1": "0af424cdb8611f06cfab9049aa847d4995572d22",
       "mode": "100644",
       "path": "reviews/SIGNAL_SCOPE_REVIEW.md",
-      "sha256": "6c2491867687a07e48b1ff280991dc65da8c021df5bebcb0ddf9ee1fe4f8430e",
-      "size": 18960
+      "sha256": "e92cd8283872b6d7a31b414fb71aa0f6ffa616a58dd43421ea6a4d5a1f5d4f8b",
+      "size": 18954
     },
     {
       "git_blob_sha1": "944fa7d8e61f9190abeb005399ebef1da3cdf0f6",
@@ -8154,5 +8154,10 @@
     "sha256": "1aac7ff8c3968bde9a8ee46bbf8d7e060baa9175d8dbd8d8293f06e4fc8ca148",
     "size": 66868892
   },
-  "tree_sha256": "6c82d891575c333a52e89796b3452f3245b72dc22bd3f1669d5a3cd3b5ec1d2d"
+  "tree_sha256": "a720aa7512cb3cde04d88152bba2ad5044fa1ac50850d176c9ff82b3b2575c2e",
+  "public_edition": {
+    "original_tree_sha256": "6c82d891575c333a52e89796b3452f3245b72dc22bd3f1669d5a3cd3b5ec1d2d",
+    "edited_files": 1,
+    "scope": "Public metadata and associated integrity records. Original archive hashes describe the imported edition."
+  }
 }
