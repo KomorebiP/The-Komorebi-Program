@@ -6,7 +6,7 @@ Recorded 2026-10-27 · **Komorebi P.**
 
 **Completion, Lean coverage, and confidence describe different things.** A finished book may contain open research. A checked Lean proof may belong to an unfinished project. Choose a completion stage below, open a work's evidence record, then follow its paper, proofs, Lean, and code link.
 
-This guide summarizes the existing release and status records at [source revision `4c09d41f2793`](https://github.com/KomorebiP/The-Komorebi-Program/commit/4c09d41f2793cde15485eb52b789c081d1cfa27c). It covers **91 primary components** and **71 supporting collections**. The labels report those records, rather than a new proof review or Lean run. Each recorded pass keeps its original date and scope.
+This guide summarizes the existing release and status records at [source revision `a28a5fd3e45e`](https://github.com/KomorebiP/The-Komorebi-Program/commit/a28a5fd3e45ef4be6e5c04220a0b08930d070cc7). It covers **91 primary components** and **71 supporting collections**. The labels report those records, rather than a new proof review or Lean run. Each recorded pass keeps its original date and scope.
 
 [Finalization queue](FINALIZATION_QUEUE.md) · [Detailed evidence catalogue](STATUS_CATALOG.md) · [Component/file index](COMPONENT_INDEX.md) · [Machine-readable status](../manifests/project-status.json)
 

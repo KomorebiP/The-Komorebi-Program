@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-10-27",
-  "source_revision": "33537b585dd30e8d755ad987865ff3a55a810d65",
+  "source_revision": "587602444625d57ba1a11edee26ab618bde5c5d9",
   "scope": "Eight written statement/proof pairs: identifiability, memory, composition, simulation, symmetry, governance quotient/refinement, and institutional language transport.",
   "provenance": "AI-assisted sequential self-review; not independent peer review.",
   "new_lean_execution": false,

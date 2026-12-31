@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-10-27",
-  "source_revision": "c1ac19ba8e5c5557be02145f56d2f0e5bf37dd69",
+  "source_revision": "8a2a20db37bd0ed1ac9c2f9a901d9e1783e4e70f",
   "scope": "Six written statement/proof pairs: controlled lumpability, finite-horizon closure, implementation dependence, transport defects, finite-block averaging, and robust reduced-model enforcement.",
   "provenance": "AI-assisted sequential self-review; not independent peer review.",
   "new_lean_execution": false,

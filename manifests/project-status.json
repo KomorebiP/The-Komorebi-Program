@@ -2,7 +2,7 @@
   "schema": 1,
   "as_of": "2026-10-27",
   "assessment_kind": "Editorial evidence triage, committed-source identity checks, and separately recorded bounded software qualification",
-  "source_revision": "4c09d41f2793cde15485eb52b789c081d1cfa27c",
+  "source_revision": "a28a5fd3e45ef4be6e5c04220a0b08930d070cc7",
   "new_lean_execution": false,
   "new_mathematical_proof_audit": false,
   "confidence_is_probability": false,
@@ -2037,7 +2037,7 @@
       "reader_guide": "docs/demonstrations/EULER_PACKETS.md",
       "worked_example": {
         "record": "manifests/euler-packets-worked-example-2026-10-29.json",
-        "sha256": "f48f89b13a01533941d0f019b4836af95ddda58e411ee0b9bdff59f271486099"
+        "sha256": "371ef17b4949e93f67431ff10fab526e8934d78ff454b0789d07cb0ee67b1a77"
       }
     },
     {
@@ -5285,31 +5285,31 @@
   "reader_curation_reviews": [
     {
       "path": "manifests/reader-curation-2026-10-27.json",
-      "sha256": "ade1e13655d25561769da6cbf66a98f3bcedd0d1f549d6ac0d3b3b0c48ec00b1"
+      "sha256": "db3acb0c1dcb5ec699036915621d58599803000300a614951ef09c504f141c56"
     },
     {
       "path": "manifests/sric-admission-review-2026-10-27.json",
-      "sha256": "563d09ec41b125f1fe26773f3e0c48f4c77532c7da174ffeca169496a8a28a62"
+      "sha256": "7552f607a759f0c347c8b8a2942442597a3223fc1efb6376c24d21cf95b0b5cc"
     },
     {
       "path": "manifests/sric-repair-review-2026-10-27.json",
-      "sha256": "ed84046508167f186058ec2e1f9f689261b83cc0a684de8c1faf72dc92d7aba8"
+      "sha256": "9c89de03868ed78714e0882cbb8a63e197e581e8d2718d83c8651a059b0f7ecc"
     },
     {
       "path": "manifests/machine-societies-review-2026-10-27.json",
-      "sha256": "fce334d652fc20453b339adec56888b33aa70b4df05c56ee525bb672794e7526"
+      "sha256": "18bea31af5b835ea5ea0db007c1a2626cc1736127435bd12ffe8c1de0e150371"
     },
     {
       "path": "manifests/machine-societies-review-batch2-2026-10-27.json",
-      "sha256": "f22f669c59e72a151a5e4fb0c86e07c8c64a69cfbaecb70a52e9d44988aeae2e"
+      "sha256": "d472a962f07d52e9c777dc6e9377961f53fc1c49303e2903b54938865fd18c18"
     },
     {
       "path": "manifests/machine-societies-review-batch3-2026-10-27.json",
-      "sha256": "30ffcd0e8760e6f8360ad31845b96c1ad957d001c6e40efb74bb5f489e2ab804"
+      "sha256": "f1612a7602872453fe62c0aa1f2f32a01c34b149ed53f11b0ac53cdf3c5164bb"
     },
     {
       "path": "manifests/machine-societies-review-batch4-2026-10-27.json",
-      "sha256": "861e30a63d076dbe237889660af682644880c6ee86908f902b87a91f608e90c2"
+      "sha256": "10648989453fb9ced25507f7ca8fbe6c502c87657b36ea34ff2f69ebb05d14b3"
     }
   ],
   "assessment_artifacts": [

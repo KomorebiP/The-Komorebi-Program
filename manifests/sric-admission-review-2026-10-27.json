@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-10-27",
-  "source_revision": "91ed38283ad924cd56f0b0179f41ec8d19acb00c",
+  "source_revision": "aa64333ca6fa7773244f2828fa35ce51a517b903",
   "scope": "Block 24 Python admission counterexamples and Block 23 documentation scope comparison.",
   "provenance": "AI-assisted sequential self-review; no independent reviewer or peer-review certification.",
   "lean_required": false,

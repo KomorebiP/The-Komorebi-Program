@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-10-27",
-  "source_revision": "ad2b5089b2738bbe1c67345aaa634a45075995a2",
+  "source_revision": "6f11715a8d80d9f3e81c103e3c59678022b12d57",
   "scope": "Known admission defects repaired in a separate source edition. Finite qualification only.",
   "provenance": "AI-assisted sequential self-review; no independent reviewer.",
   "new_lean_execution": false,

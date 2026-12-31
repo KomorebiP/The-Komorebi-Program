@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "as_of": "2026-10-27",
-  "source_revision": "3cc5bd4d728265f489a1e5fdc2ad68ec6c78eb93",
+  "source_revision": "0131f284db2622849d4f7c09364674a4299d9d38",
   "scope": "Six written statement/proof pairs: inductive safety, finite-horizon viability, amendment confluence, quiescent replication, exclusive service, and the computability boundary.",
   "provenance": "AI-assisted sequential self-review; not independent peer review.",
   "new_lean_execution": false,

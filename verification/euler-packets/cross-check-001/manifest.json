@@ -108,8 +108,8 @@
     },
     {
       "path": "manifests/reader-site-libraries.json",
-      "sha256": "a8dafab7fa8cec8ad27da671e2d0efb3b9e2834ab186c5884598e581265e76b5",
-      "sha256_after": "a8dafab7fa8cec8ad27da671e2d0efb3b9e2834ab186c5884598e581265e76b5"
+      "sha256": "e0302803d24d2558fcfeec287a35fc877589ea30aa23a5720219e7b420704070",
+      "sha256_after": "e0302803d24d2558fcfeec287a35fc877589ea30aa23a5720219e7b420704070"
     },
     {
       "path": "verification/euler-packets/run-001/manifest.json",
