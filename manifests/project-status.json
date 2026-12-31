@@ -5541,7 +5541,7 @@
   "proof_review_coverage": [
     {
       "path": "manifests/machine-societies-review-index.json",
-      "sha256": "403d421d133979c1e1a6980e2e9102c33400612f627c16e1892cf2d8ab46c70e"
+      "sha256": "cf560e045fbed6d935b1efb32da6bddfdf841a578b952b2e571938f12365fc71"
     }
   ],
   "maintenance_focus": "Repository navigation, edition records, and reproducibility instructions are the current maintenance priority. Further proof reviews are deferred. Their existing findings and completion requirements remain open.",
