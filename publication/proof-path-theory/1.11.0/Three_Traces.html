@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proof Path Theory · Three traces</title>
+<style>
+:root{--ink:#151515;--green:#202020;--line:#bbbbbb;--gold:#111111;--red:#353535;--paper:#ffffff;--pale:#f6f6f6;--muted:#464646}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.48 Georgia,serif}
+main{width:min(1120px,94%);margin:0 auto}header,footer,.row,.rail,.steps,.choices{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding:20px 0;color:var(--green);font-size:.81rem}header{border-bottom:1px solid #c8c8c8}footer{border-top:1px solid var(--line);margin:24px 0 12px}
+.kicker,header b{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:.15em;color:var(--green)}
+h1,h2,p{margin:0}h1,h2,.display{font-family:Georgia,serif;font-weight:400;line-height:1.18}h1{font-size:clamp(31px,4vw,48px);letter-spacing:-.035em;margin:23px 0 9px}
+h2{font-size:25px;letter-spacing:-.02em;margin:6px 0 10px}.intro{color:var(--muted);max-width:79ch}
+.choices{justify-content:start;margin:18px 0;gap:7px}button,select{font:inherit;font-size:.9rem;font-weight:600;border:1px solid #c1c1c1;background:white;color:var(--green);border-radius:5px;min-height:39px;padding:7px 13px;cursor:pointer}button:hover,select:hover{border-color:var(--green);background:#f6f6f6}
+button[aria-pressed=true],.primary{background:var(--green);color:white;border-color:var(--green)}button:disabled{cursor:default;opacity:.48}.primary:hover{background:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible+span{outline:3px solid #838383;outline-offset:3px}
+.panel{background:white;border:1px solid var(--line);border-radius:9px;padding:23px;min-width:0}article{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,34%);gap:16px}
+.rail{font-size:.9rem;color:var(--muted)}.rail label{font-size:14px;font-weight:600}.rail select{margin-left:6px}
+.stage{margin:18px 0 10px;background:#f7f7f7;border-radius:7px}svg{width:100%;display:block;height:auto}
+svg text{font:17px Georgia,serif;fill:var(--muted)}.edge path{stroke:#939393;stroke-width:2;fill:none;marker-end:url(#arr)}.edge.active path{stroke:var(--gold);stroke-width:3.25;marker-end:url(#used)}.edge.active text{fill:var(--gold);font-weight:bold}
+.node text{font:italic 27px Georgia,serif;fill:var(--ink)}.node circle{fill:white;stroke:#a0a0a0;stroke-width:1.8}.known circle{fill:var(--green);stroke:var(--green)}.known text{fill:white}.node .forbid{display:none;fill:none;stroke:var(--red);stroke-width:2.6;stroke-dasharray:5 3}.blocked .forbid{display:block}
+.legend{padding:0 10px 15px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.legend span::before{content:"";width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:-1px;background:var(--green)}.legend span:nth-child(2)::before{background:none;border:1.5px dashed var(--red)}.legend span:nth-child(3)::before{background:var(--gold);width:16px;border-radius:1px;height:3px;vertical-align:3px}
+.steps{margin:15px 0 9px}.steps div{display:flex;gap:7px} #step{font-size:14px;font-weight:600;color:var(--green)}#action{min-height:3.25em;font-size:15px}.math{font-family:Georgia,serif;font-size:1.07em}
+#count{font-size:14px;color:var(--muted)}.sets{padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:16px 0;font-size:15px}
+table{width:100%;font-size:14px;text-align:center;border-spacing:0 5px}th{font-weight:500}tbody th,thead th:first-child{text-align:left}thead th{font:italic 18px Georgia,serif}
+td label{display:block;position:relative;cursor:pointer}td input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+td span{display:grid;place-items:center;min-width:26px;height:34px;color:#707070;border-radius:4px;border:1px solid var(--line);pointer-events:none}
+input:checked+span{background:var(--green);color:white;border-color:var(--green)}tr+tr input:checked+span{background:var(--red);border-color:var(--red)}
+td input+span::after{content:"·";font-size:20px}td input:checked+span::after{content:"✓";font-size:17px}
+.small{font-size:14px;color:var(--muted)}.verdict{padding:15px;margin-top:19px;background:var(--pale);border-radius:6px;border-left:3px solid var(--green)}.verdict.bad{background:#f1f1f1;border-color:var(--red)}.bad .kicker{color:var(--red)}.display{font-size:24px;margin:6px 0 9px}
+details{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;color:var(--green);font-weight:600;font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:var(--paper);padding:12px}summary+*{margin-top:12px}
+@media(max-width:840px){article{grid-template-columns:1fr}.panel{padding:16px}.rail select{margin-left:0}.choices button{font-size:13px;padding:6px 9px}header{padding:14px 0}.intro{font-size:15px}.legend{gap:8px;font-size:12px}.steps{gap:6px}main{width:94%}.row h2{font-size:21px}}
+@media(max-width:440px){header{font-size:11px;gap:4px}.rail label{display:flex;width:100%;align-items:center;justify-content:space-between}.steps button{padding:7px 10px}svg .edge text{font-size:22px}.stage{margin-top:12px}.legend{font-size:11px;gap:6px;padding:5px 2px 12px} .legend span::before{margin-right:4px} #action{min-height:0}}
+header,footer{font-variant:small-caps;letter-spacing:.04em}
+.panel,.stage,.verdict,button,select,td span{border-radius:0}
+.panel{border:0;border-top:1.5px solid #222;border-bottom:1px solid #555}
+.stage{background:white;border-top:1px solid #bdbdbd;border-bottom:1px solid #bdbdbd}
+h1,h2{letter-spacing:0;font-weight:500}
+.kicker,header b{letter-spacing:.09em;font-size:.76rem;font-weight:500}
+.edge.active path{stroke-width:3.5}.edge:not(.active) path{stroke:#999}
+.verdict.bad{background:#f5f5f5;border-left:4px double #222}
+@media(max-width:500px){.panel{padding:14px 5px}}
+</style>
+<main><header><b>Proof Path Theory</b><span>§ 9.19 &nbsp; / &nbsp; Worked example</span></header>
+<h1>Two proofs, three complete traces</h1>
+<p class="intro">Start with <i>a</i>. You can reach <i>c</i> directly or through <i>b</i>. Replay each order, then change the observations to see when the separate cycle matters.</p>
+<div class="choices" aria-label="Examples"><button data-s="1" data-n="4">Book example</button><button data-s="1" data-n="16">Forbid e instead</button><button data-s="9" data-n="16">Seed the cycle</button></div>
+<article><section class="panel">
+<div class="rail"><span class="kicker">Strict replay</span><label>Complete trace <select id="trace"></select></label></div>
+<div class="stage">
+<svg viewBox="0 0 550 210" role="img" aria-labelledby="picture desc">
+<title id="picture">Five rules on five nodes</title>
+<desc id="desc">a leads to b and c, b leads to c. d and e lead to each other.</desc>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#939393"/></marker>
+<marker id="used" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5Z" fill="#646464"/></marker></defs>
+<g text-anchor="middle">
+<g class="edge" id="r1"><path d="M82 127 L146 72"/><text x="96" y="83">r₁</text></g>
+<g class="edge" id="r0"><path d="M199 70 L265 126"/><text x="248" y="83">r₀</text></g>
+<g class="edge" id="r2"><path d="M90 148 L256 148"/><text x="174" y="177">r₂</text></g>
+<path d="M351 30 V181" stroke="#d8d8d8" stroke-dasharray="3 4"/>
+<g class="edge" id="r3"><path d="M475 57 Q536 105 475 152"/><text x="525" y="111">r₃</text></g>
+<g class="edge" id="r4"><path d="M425 152 Q364 105 425 57"/><text x="375" y="111">r₄</text></g>
+<g id="nodes"></g></g></svg>
+<div class="legend"><span>Known</span><span>Forbidden</span><span>Rule used</span></div></div>
+<div class="steps"><span id="step"></span><div><button id="back">Back</button><button id="next" class="primary">Next step</button></div></div>
+<p id="action" aria-live="polite"></p>
+<div class="sets row"><span>Known now &nbsp;<b class="math" id="known"></b></span><span>Least closure &nbsp;<b class="math" id="closure"></b></span></div><p id="count"></p>
+<details><summary>Inspect the full certificate</summary><p class="small">The two lines give the problem and the complete result. Slots 0 through 4 mean a through e. A negative answer reuses the selected full trace as its causal witness.</p><pre id="json"></pre><button id="download">Save JSON pair</button></details>
+</section>
+<aside class="panel"><span class="kicker">Protected request</span><h2>Change the observations</h2>
+<p class="small">The admitted leaf <i>a</i> stays true. A positive observation acts as another leaf. A forbidden node must stay false.</p>
+<table><thead><tr><th>Node</th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th></tr></thead><tbody id="options"></tbody></table>
+<div class="verdict" aria-live="polite"><span class="kicker">Full answer</span><div id="verdict" class="display"></div><p id="why"></p></div>
+<details open><summary>Why length is fixed</summary><p class="small" id="length"></p></details>
+</aside></article>
+<footer><span>Komorebi P. &nbsp; · &nbsp; Monograph 1.11.0</span><span>Finite indexed field &nbsp; / &nbsp; Runs offline</span></footer></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), names=[..."abcde"], rules=[[1,2],[0,1],[0,2],[3,4],[4,3]];
+const slots=m=>names.map((_,i)=>i).filter(i=>m&(1<<i)), show=m=>m?"{"+slots(m).map(i=>names[i]).join(", ")+"}":"∅";
+$("nodes").innerHTML=[[59,148],[173,49],[289,148],[450,42],[450,167]].map(([x,y],i)=>'<g class="node" id="n'+i+'" transform="translate('+x+' '+y+')"><circle class="forbid" r="30"/><circle r="23"/><text y="8">'+names[i]+'</text></g>').join("");
+$("options").innerHTML=["Positive","Forbidden"].map((label,j)=>'<tr><th scope="row">'+label+'</th>'+names.map((v,i)=>'<td><label><input id="o'+j+i+'" type="checkbox" aria-label="'+label+' '+v+'"><span></span></label></td>').join("")+'</tr>').join("");
+function runs(k,seq=[],states=[k]){
+  const paths=[];
+  rules.forEach(([a,b],r)=>{
+    if((k&(1<<a))&&!(k&(1<<b))){
+      const u=k|(1<<b);
+      paths.push(...runs(u,[...seq,r],[...states,u]));
+    }
+  });
+  return paths.length?paths:[{seq,states,k}];
+}
+function records(s,n,p){
+  const conflict=slots(p.k&n);
+  return [["proof-path/problem/1",5,[0],rules.map(([a,b])=>[[a],b]),slots(s),slots(n)],
+          ["proof-path/certificate/1",!conflict.length,slots(p.k),p.seq,conflict.length?[conflict[0],p.seq]:null]];
+}
+let s,n,paths,step;
+function reset(pos,neg){
+  s=pos;n=neg;step=0;paths=runs(s|1);
+  document.querySelectorAll("[data-s]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.s===s&&+b.dataset.n===n)));
+  [s,n].forEach((mask,j)=>names.forEach((v,i)=>$("o"+j+i).checked=!!(mask&(1<<i))));
+  $("trace").replaceChildren(...paths.map(({seq},i)=>new Option(seq.length?"("+seq.join(", ")+")":"Empty trace",i)));
+  draw();
+}
+const selected=()=>paths[+$("trace").value];
+function draw(){
+  const p=selected(),known=p.states[step],complete=step===p.seq.length,hit=n&p.k;
+  names.forEach((v,i)=>{
+    $("n"+i).classList.toggle("known",!!(known&(1<<i)));
+    $("n"+i).classList.toggle("blocked",!!(n&(1<<i)));
+    $("r"+i).classList.toggle("active",p.seq.slice(0,step).includes(i));
+  });
+  $("step").textContent="Step "+step+" of "+p.seq.length;
+  $("back").disabled=!step;$("next").disabled=!p.seq.length;
+  $("next").textContent=complete?"Restart":"Next step";
+  const r=p.seq[step-1],last=step?"Rule "+r+" uses "+names[rules[r][0]]+" to add "+names[rules[r][1]]+". ":"Begin with the leaf and all positive observations. ";
+  $("action").textContent=last+(complete?"No enabled rule adds a new node. The closure is complete.":"Next, rule "+p.seq[step]+" can add "+names[rules[p.seq[step]][1]]+".");
+  $("known").textContent=show(known);$("closure").textContent=show(p.k);
+  $("count").textContent=paths.length+(paths.length===1?" complete strict trace":" complete strict traces")+" for this seed set. "+(p.k&24?"The cycle has a seed.":"The cycle needs d or e as a seed.");
+  $("verdict").textContent=hit?"Infeasible":"Feasible";
+  $("verdict").parentElement.classList.toggle("bad",!!hit);
+  $("why").textContent=hit?"Every model containing the seeds must include "+(slots(hit).length===1?"the forbidden node "+names[slots(hit)[0]]:"the forbidden nodes "+show(hit))+".":"The least closure itself is a model that avoids every forbidden node.";
+  $("length").textContent="The closure has "+slots(p.k).length+" nodes. The initial set has "+slots(s|1).length+". Each strict step adds one node, so the length is "+slots(p.k).length+" − "+slots(s|1).length+" = "+p.seq.length+".";
+  $("json").textContent=records(s,n,p).map(x=>JSON.stringify(x)).join("\n");
+}
+$("trace").onchange=()=>{step=0;draw()};
+$("back").onclick=()=>{step=Math.max(step-1,0);draw()};
+$("next").onclick=()=>{step=step===selected().seq.length?0:step+1;draw()};
+$("options").onchange=()=>reset(...[0,1].map(j=>names.reduce((m,v,i)=>m|($("o"+j+i).checked?1<<i:0),0)));
+document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>reset(+b.dataset.s,+b.dataset.n));
+$("download").onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(records(s,n,selected()))+"\n"],{type:"application/x-ndjson"}));
+  const a=document.createElement("a");a.href=url;a.download="proof-path-pair.ndjson";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+reset(1,4);
+</script></html>

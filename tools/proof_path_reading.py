@@ -39,7 +39,7 @@ BOOK = dict(
                      "Bcal", "Tcal", "Fcal", "Anc", "AncL", "Desc", "Reach",
                      "Cost", "Loss", "Debt", "argmin", "argmax"},
     reading_introduction=(
-        "Read the full manuscript online, from its preface and five parts to "
+        "Read edition 1.8.0 online, from its preface and five parts to "
         "the theorem ledger and reproducible examples. This presentation preserves "
         "source lines and the original mathematical expressions. The full PDF "
         "and visual sampler remain available alongside it."

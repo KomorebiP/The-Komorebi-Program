@@ -1531,6 +1531,11 @@ def render_book_index(reader,book,reports):
     page,work,label=config['index'],config['work'],config['label']
     introduction=(config.get('reading_introduction') or 'Read the '+str(config['main_chapters'])+' main manuscript chapters in order, or choose a topic below.')
     body='<p class="eyebrow">Read '+label+'</p><h1>'+html.escape(config['title'])+'</h1><p>'+html.escape(introduction)+'</p>'+reader.work_routes(work,page)
+    if config.get('custom_reader') == 'proof_path':
+        edition = 'https://github.com/KomorebiP/The-Komorebi-Program/blob/main/publication/proof-path-theory/1.11.0/'
+        body += ('<p><strong>Edition 1.11.0</strong> · <a href="'+edition+'Proof_Path_Theory.pdf">Read the 102-page book</a>'
+                 ' · <a href="'+edition+'Part_VI.pdf">Read Part VI</a>'
+                 ' · <a href="'+edition+'README.md">Research package and AMS source</a></p>')
     body+='<p class="reading-start"><a class="button" href="'+site.rel(config['chapters'][0]['url'],page)+'">Start reading</a></p>'
     if config.get('custom_reader')=='kcos':
         from kcos_routes import reading_paths

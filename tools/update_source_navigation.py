@@ -250,6 +250,9 @@ and select any of the 41,013 archived rational models by name or identifier. Bro
 [Unified workspace, compact indexes and audit](research/sequence-workspace-2026-11-29/README.md).
 [Construction and independent checks](research/sequence-inspector-2026-11-28/README.md).
 
+**Monograph · Edition 1.11.0** · [Proof Path Theory](publication/proof-path-theory/1.11.0/README.md) by Komorebi P.
+[Book, 102 pages](publication/proof-path-theory/1.11.0/Proof_Path_Theory.pdf) · [Part VI, transformations, prediction, and reuse](publication/proof-path-theory/1.11.0/Part_VI.pdf) · [Research package](publication/proof-path-theory/1.11.0/Proof_Path_Theory_1.11.0.zip)
+
 **Monograph · Edition 1.0** · [Toward an Absolute Shtuka](publication/absolute-shtuka/README.md) by Komorebi P.
 [Illustrated paper, 311 pages](publication/absolute-shtuka/Toward_an_Absolute_Shtuka_Illustrated.pdf) · [Proof status and finite checks](publication/absolute-shtuka/STATUS.md) · [Lean sources](publication/absolute-shtuka/lean/README.md)
 

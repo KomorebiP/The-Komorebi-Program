@@ -177,6 +177,8 @@ class Browser:
         text += link('Browse hub','docs/BROWSE.md',page)+' / '+link(GROUPS[c['group']],page_for(c['group']),page)+'\n\n'
         text += '<a id="work-navigation"></a>\n\n'+self.work_navigation()+examples+'\n\n'
         text += self.status_line(c,page)+'\n\n'+s.get('reader_summary',c['summary'])+'\n\n'
+        if c['id'] == 'proof-path-theory':
+            text += '**Edition 1.11.0** · [Read the 102-page book](../../publication/proof-path-theory/1.11.0/Proof_Path_Theory.pdf) · [Part VI](../../publication/proof-path-theory/1.11.0/Part_VI.pdf) · [Research package and AMS source](../../publication/proof-path-theory/1.11.0/README.md)\n\nThe HTML chapters, formal status and component links below describe the preserved edition 1.8.0.\n\n'
         text += intro
         if self.held(c):
             text += '**Incubator:** '+link('Limits and return criteria','docs/INCUBATOR.md#'+c['id'],page)+'.\n\n'

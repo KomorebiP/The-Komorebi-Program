@@ -10,6 +10,10 @@
 
 Proof validity, discovery paths, interpretation, and review.
 
+**Edition 1.11.0** · [Read the 102-page book](../../publication/proof-path-theory/1.11.0/Proof_Path_Theory.pdf) · [Part VI](../../publication/proof-path-theory/1.11.0/Part_VI.pdf) · [Research package and AMS source](../../publication/proof-path-theory/1.11.0/README.md)
+
+The HTML chapters, formal status and component links below describe the preserved edition 1.8.0.
+
 ## Before you start
 
 **Suggested background:** Begin with the introduction and glossary. Then use the volume's own definitions to identify the background needed for its subject.
